@@ -482,13 +482,13 @@ export const MANIFEST = [
     id: 'the-expanding-universe',
     title: 'The Expanding Universe',
     subtitle:
-      'Hubble’s line of 1929, and what the same line says of 955 modern supernovae',
+      'Hubble’s line of 1929, and how the slope of the same line changes with how far out you look',
     duration: '12-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-expanding-universe.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {

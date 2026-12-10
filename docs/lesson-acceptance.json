@@ -377,10 +377,7 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -701,27 +698,29 @@
       "leakFree": false
     },
     "the-expanding-universe": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-expanding-universe",
       "object": "panel:hubble-law",
       "control": "hubble-law/zmax",
-      "quantity": "the slope through the origin of velocity against distance for the supernovae, out to z = 0.1 against out to z = 0.5",
+      "quantity": "the slope through the origin of velocity against distance for the supernovae, at five ranges the student chooses between z = 0.05 and z = 0.5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-further-out", "a-modern-sample"],
+      "loop": ["predict-the-trend", "scan-the-range"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which five ranges of the supernova sample to take the slope at, spread between the lowest and the highest the control allows, and then which range to quote as the Hubble constant; a scan that stays in one corner of the control, or that repeats a range, cannot show the drift and is refused.",
       "leakFree": true
     },
     "standard-candles": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.standard-candles",
       "object": "panel:hubble-diagram",
       "control": "hubble-diagram/calib",
-      "quantity": "the Hubble constant implied by an error in the supernovae’s absolute magnitude",
+      "quantity": "the Hubble constant implied by four shifts of the supernovae’s absolute magnitude that the student chooses, beside the chi-square of the curve, which does not move",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-a-calibration-error", "a-calibration-error"],
+      "loop": ["predict-what-calibration-moves", "a-calibration-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which four shifts of the absolute magnitude to set, positive or negative and at least 0.2 magnitude apart, and whether the matter density and the curve’s Hubble constant stay where they are while only the shift changes; a scan at one shift, or one that moves another control, is refused.",
       "leakFree": true
     },
     "the-shape-of-expansion": {
@@ -1015,7 +1014,6 @@
       "decision": "Which diameter to count above, which world to ask the same question on, and where the verdict changes as the diameter rises (the deeper step finds the diameter at which Mars stops telling its two regions apart); a diameter below the completeness limit is refused, and a verdict of no significant difference is read as not enough craters, not as the same age.",
       "leakFree": true
     },
-
     "counts-to-magnitudes": {
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
@@ -1041,7 +1039,6 @@
       "decision": "Which region and which smallest diameter to fit from, how many craters each fit holds before predicting whose slope is better known, and, in the roll-off, how much of the count to leave out; the instrument's flag on the slope is read, not set.",
       "leakFree": true
     },
-
     "what-a-crater-diameter-is-worth": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-crater-diameter-is-worth",
@@ -1055,7 +1052,6 @@
       "decision": "How much uncertainty to put on where a rim is: the student sets it at three values, records which term is largest at each, and says which setting to defend; the largest term is the rim only while the setting is above the 1.6 percent of placing the circle, and the choice is a claim about how closely two people would place the same rim.",
       "leakFree": true
     },
-
     "the-turning-sun": {
       "centralExperimentId": "ce.the-turning-sun",
       "object": "panel:sun-rotation",

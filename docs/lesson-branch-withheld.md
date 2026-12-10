@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-211 steps in 66 lessons (of 1034 scene steps in those lessons).
+208 steps in 64 lessons (of 1018 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -37,8 +37,6 @@ of each lesson, for a reader who walks it in order.
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
-| standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
 | where-galaxies-live | 9 | 2 | predict-the-clumping, predict-the-thinning |
 | what-a-ccd-records | 11 | 1 | predict-the-flat |

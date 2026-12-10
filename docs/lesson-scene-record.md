@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1564 steps: 1049 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
+running integration, 1020 show a prescribed model result, 149 draw
+on a stored dataset, 897 put a self-contained panel beside the text,
 409 keep something, and 90 are prose.
 Of 220 prediction loops, 219 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 472; 1059 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -570,31 +570,33 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## The Expanding Universe (`the-expanding-universe`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** near, far.
+- **Objects the steps declare:** none.
 - **Instruments:** hubble-law.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-slope → hubbles-slope, does-it-need-the-origin, a-modern-sample → hubbles-slope; predict-further-out → further-out, why-it-changes, what-you-worked-out → further-out.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-slope → hubbles-slope, does-it-need-the-origin, a-modern-sample → hubbles-slope; predict-the-trend → scan-the-range, which-range-to-quote, why-it-changes, what-you-worked-out → scan-the-range.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-law`, control hubble-law/zmax, measures the slope through the origin of velocity against distance for the supernovae, out to z = 0.1 against out to z = 0.5, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-law`, control hubble-law/zmax, measures the slope through the origin of velocity against distance for the supernovae, at five ranges the student chooses between z = 0.05 and z = 0.5, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Standard Candles (`standard-candles`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** cepheid, supernova.
+- **Objects the steps declare:** none.
 - **Instruments:** hubble-diagram.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-a-calibration-error → a-calibration-error, the-degeneracy, the-rung-below, what-you-worked-out → a-calibration-error.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-what-calibration-moves → a-calibration-shift, the-degeneracy, the-rung-below, what-you-worked-out → a-calibration-shift.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-diagram`, control hubble-diagram/calib, measures the Hubble constant implied by an error in the supernovae’s absolute magnitude, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-diagram`, control hubble-diagram/calib, measures the Hubble constant implied by four shifts of the supernovae’s absolute magnitude that the student chooses, beside the chi-square of the curve, which does not move, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Shape of Expansion (`the-shape-of-expansion`)
 

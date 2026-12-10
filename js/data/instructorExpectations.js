@@ -865,13 +865,13 @@ export default {
         'Hubble’s 24 nebulae: slope 423.9 (within 3) and error 42 (within 2.5).',
       'a-modern-sample':
         'Supernovae to z = 0.1: 197 objects and slope 66.33 (within 0.3).',
-      'further-out':
-        'Supernovae to z = 0.5: 955 objects and slope 59.35 (within 0.3).',
+      'scan-the-range':
+        'Five supernova ranges the student chooses, spread at least 0.25 in z; the slope falls from about 66.7 (z up to 0.05) to 59.35 (z up to 0.5). Checked: five different ranges, all on the supernovae, and a fall of more than 3.',
     },
     'standard-candles': {
       'the-sample': '1,829 supernovae and chi-square 1688 (within 2).',
-      'a-calibration-error':
-        '0.10 mag: implied H0 66.85 (within 0.15) and 4.5 percent per 0.1 mag (within 0.1).',
+      'a-calibration-shift':
+        'Four shifts the student chooses (not zero, at least 0.2 mag apart): implied H0 is 70 × 10^(−shift ÷ 5), for example 66.85 at 0.10 and 63.84 at 0.20; the chi-square of the curve is the same at every shift; about 4.5 percent per 0.1 mag (accepted 3.9 to 5).',
     },
     'the-shape-of-expansion': {
       'a-matter-only-universe':

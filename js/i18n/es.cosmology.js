@@ -28,6 +28,7 @@ export const ES_COSMOLOGY = {
   'cosW.h.row.n': 'Objetos en el ajuste',
   'cosW.h.row.h0': 'Pendiente por el origen (constante de Hubble)',
   'cosW.h.row.h0line': 'Pendiente con ordenada libre',
+  'cosW.h.row.sigma': 'Error de la pendiente',
   'cosW.h.row.times': 'Pendiente entre 70 km/s/Mpc',
   'cosW.h.row.how': 'Cómo leerlo',
   'cosW.h.value.how.0':
