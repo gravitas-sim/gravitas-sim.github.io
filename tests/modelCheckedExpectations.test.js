@@ -255,7 +255,8 @@ describe('the instructor expectations record', () => {
     // 568: one fewer with The Sky Background's five retired steps (sky-in-the-aperture, sky-over-the-star, a-sky-limited-plan, the-moon-and-a-bright-star, a-redder-sky) replaced by four (sky-against-the-star, the-best-aperture, the-moon-on-two-stars, sky-in-g-and-i).
     // 570: the distance read before and after a cut in What Gaia does not see, over v4's 569.
     // 570: Why We Cannot See Earth From Here gains an expectation for its new reading step (read-the-separation), over 569 (its two revised steps keep one each).
-    expect(total).toBe(570);
+    // 572: the image lessons gain an expectation for each of their two new measure steps (fewest-epochs, a-circle-tried), over 570; the other revised steps keep one each.
+    expect(total).toBe(572);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

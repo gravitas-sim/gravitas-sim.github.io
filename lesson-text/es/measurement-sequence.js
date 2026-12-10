@@ -2,8 +2,6 @@
 // Un archivo para las tres: el cierre del paquete de materiales para docentes está limitado por el número de archivos.
 // Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores quedan en inglés, como en las demás investigaciones.
 
-import IMAGES from './measurement-images.js';
-
 export const WHAT_IS_A_MEASUREMENT = {
   title: '¿Qué es una medición?',
   subtitle: 'Marcar una estrella una y otra vez, y qué pueden decir las marcas',
@@ -1100,7 +1098,6 @@ export default {
   'what-does-plus-minus-claim': WHAT_DOES_PLUS_MINUS_CLAIM,
   'when-the-method-must-refuse': WHEN_THE_METHOD_MUST_REFUSE,
   'measuring-the-moon': MEASURING_THE_MOON,
-  ...IMAGES,
   'which-surface-is-older': WHICH_SURFACE_IS_OLDER,
   'craters-by-size': CRATERS_BY_SIZE,
   'what-a-crater-diameter-is-worth': WHAT_A_CRATER_DIAMETER_IS_WORTH,

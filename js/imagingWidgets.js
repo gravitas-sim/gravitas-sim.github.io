@@ -612,6 +612,7 @@ const STAR_FIT = {
     if (f.waiting) {
       rows.push(
         { id: 'parallax', label: t('imgW.p.row.parallax'), value: '-' },
+        { id: 'absolute', label: t('imgW.p.row.absolute'), value: '-' },
         { id: 'distance', label: t('imgW.p.row.distance'), value: '-' }
       );
       rows.push({ label: t('imgW.row.how'), value: t('imgW.waiting') });
@@ -1417,7 +1418,6 @@ const COMPLETENESS = {
     for (const b of c.bins.filter(x => x.n))
       rows.push({
         id: `bin${Math.round(b.lo * 10)}`,
-        // The first number is the share found: the count of added stars is in the text beside it.
         text: fix(100 * b.p, 0),
         label: t('imgW.c.row.bin', { bin: bin(b) }),
         value: t('imgW.c.value.bin', {

@@ -1835,7 +1835,6 @@
         "js/data/investigations/depth/es/craters-by-size.js",
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/es/craters-by-size.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js"
       ],
       "instrument_files": ["js/craterWidgets.js"],
@@ -4900,7 +4899,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/measuring-the-moon.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/measuring-the-moon.js"
       ],
@@ -9923,7 +9921,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-a-crater-diameter-is-worth.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-a-crater-diameter-is-worth.js"
       ],
@@ -10136,7 +10133,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-does-plus-minus-claim.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-does-plus-minus-claim.js"
       ],
@@ -10370,7 +10366,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-is-a-measurement.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-is-a-measurement.js"
       ],
@@ -10859,7 +10854,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/when-the-method-must-refuse.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/when-the-method-must-refuse.js"
       ],
@@ -11202,7 +11196,6 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/which-surface-is-older.js",
-        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/which-surface-is-older.js"
       ],
