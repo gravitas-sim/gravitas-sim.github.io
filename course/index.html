@@ -28,6 +28,75 @@
         align-items: center;
         margin: var(--space-3) 0 var(--space-6);
       }
+      .ch-tools {
+        margin: var(--space-6) 0 var(--space-2);
+        padding: var(--space-2) var(--space-3);
+        border: 1px solid var(--border, currentColor);
+        border-radius: var(--radius-md, 8px);
+      }
+      .ch-tools .ch-bar {
+        margin: var(--space-2) 0;
+      }
+      .ch-progress {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2) var(--space-3);
+        align-items: center;
+        font-size: var(--text-base);
+      }
+      .ch-units ol {
+        display: grid;
+        gap: var(--space-1);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        counter-reset: chu;
+      }
+      .ch-units li {
+        counter-increment: chu;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-1) var(--space-3);
+        align-items: baseline;
+      }
+      .ch-units li > a {
+        display: inline-block;
+        padding: 0.6rem 0;
+      }
+      .ch-units h2 {
+        margin-top: var(--space-4);
+        font-size: var(--text-lg);
+      }
+      .ch-unit > h2 {
+        padding-top: var(--space-3);
+        border-top: 2px solid currentColor;
+        font-size: var(--text-xl, 1.5rem);
+      }
+      .ch-items {
+        counter-reset: chi;
+      }
+      .ch-item {
+        counter-increment: chi;
+      }
+      .ch-item-head h3::before {
+        content: counter(chi) '. ';
+        font-variant-numeric: tabular-nums;
+      }
+      .ch-item[data-state='done'] .ch-item-head h3::before {
+        content: '\2713  ' counter(chi) '. ';
+      }
+      .ch-item[data-state='going'] .ch-item-head h3::before {
+        content: '\25D0  ' counter(chi) '. ';
+      }
+      .ch-item[data-state='next'] {
+        border: 3px solid var(--accent);
+      }
+      .ch-item[data-state='next'] .ch-item-head h3 {
+        font-size: var(--text-lg);
+      }
+      .ch-item[data-state='next'] .ch-item-head h3::before {
+        content: '\2192  ' counter(chi) '. ';
+      }
       .ch-wrap h1 {
         margin: 0 0 var(--space-2);
       }
@@ -91,8 +160,10 @@
         .ch-wrap a {
           color: #000;
         }
+        .ch-tools,
         .ch-bar,
         #langSwitch,
+        #ch-continue,
         .ch-actions a:not([data-print]) {
           display: none !important;
         }
@@ -114,8 +185,19 @@
         .ui-note {
           color: #333;
         }
-        .ch-item {
-          border-color: #999;
+        .ch-item,
+        .ch-item[data-state='next'] {
+          border: 0;
+          border-top: 1px solid #999;
+          border-radius: 0;
+          box-shadow: none;
+          background: none;
+          break-inside: avoid;
+        }
+        .ch-unit > h2 {
+          break-after: avoid;
+        }
+        .ch-units li {
           break-inside: avoid;
         }
       }
@@ -180,33 +262,71 @@ try {
       data-i18n-aria-label="courseHome.label"
     >
       <div
-        id="langSwitch"
-        class="ch-bar"
+        id="ch-tools"
+        class="ch-tools"
         role="group"
-        aria-label="Language"
-        data-i18n-aria-label="courseHome.lang"
-      ></div>
-
-      <div
-        class="ch-bar"
-        role="group"
-        aria-label="What to show"
-        data-i18n-aria-label="courseHome.controls"
+        aria-label="Page controls"
+        data-i18n-aria-label="courseHome.tools"
       >
-        <label for="ch-path" data-i18n="courseHome.show">Show</label>
-        <select class="ui-select is-inline" id="ch-path">
-          <option value="all" data-i18n="courseHome.show.all">Every item</option>
-          <option value="core" data-i18n="courseHome.show.core">The core only</option>
-          <option value="intro" data-i18n="courseHome.show.intro">The core and the introductions</option>
-          <option value="advanced" data-i18n="courseHome.show.advanced">The core and the advanced items</option>
-        </select>
-        <label>
-          <input id="ch-teacher" type="checkbox" />
-          <span data-i18n="courseHome.teacherToggle">Notes for instructors</span>
-        </label>
-        <button id="ch-print" type="button" class="ui-button" data-i18n="courseHome.print">Print the syllabus</button>
-        <button id="ch-open" type="button" class="ui-button" data-i18n="courseHome.openFile">Open a course file</button>
-        <input class="ui-file" id="ch-file" type="file" accept="application/json,.json" hidden />
+        <div
+          id="langSwitch"
+          class="ch-bar"
+          role="group"
+          aria-label="Language"
+          data-i18n-aria-label="courseHome.lang"
+        ></div>
+
+        <div
+          class="ch-bar"
+          role="group"
+          aria-label="What to show"
+          data-i18n-aria-label="courseHome.controls"
+        >
+          <label for="ch-path" data-i18n="courseHome.show">Show</label>
+          <select class="ui-select is-inline" id="ch-path">
+            <option value="all" data-i18n="courseHome.show.all">
+              Every item
+            </option>
+            <option value="core" data-i18n="courseHome.show.core">
+              The core only
+            </option>
+            <option value="intro" data-i18n="courseHome.show.intro">
+              The core and the introductions
+            </option>
+            <option value="advanced" data-i18n="courseHome.show.advanced">
+              The core and the advanced items
+            </option>
+          </select>
+          <label>
+            <input id="ch-teacher" type="checkbox" />
+            <span data-i18n="courseHome.teacherToggle"
+              >Notes for instructors</span
+            >
+          </label>
+          <button
+            id="ch-print"
+            type="button"
+            class="ui-button"
+            data-i18n="courseHome.print"
+          >
+            Print the syllabus
+          </button>
+          <button
+            id="ch-open"
+            type="button"
+            class="ui-button"
+            data-i18n="courseHome.openFile"
+          >
+            Open a course file
+          </button>
+          <input
+            class="ui-file"
+            id="ch-file"
+            type="file"
+            accept="application/json,.json"
+            hidden
+          />
+        </div>
       </div>
 
       <p class="ch-print-only ui-note" data-i18n="courseHome.printNote"></p>
@@ -214,17 +334,40 @@ try {
       <article id="ch-course" aria-labelledby="ch-title" hidden></article>
 
       <section id="ch-empty" aria-labelledby="ch-empty-h" hidden>
-        <h1 id="ch-empty-h" data-i18n="courseHome.empty.heading">No course is open</h1>
+        <h1 id="ch-empty-h" data-i18n="courseHome.empty.heading">
+          No course is open
+        </h1>
         <p data-i18n="courseHome.empty.text"></p>
-        <p><a href="?course=intro-astronomy" data-i18n="courseHome.empty.example"></a></p>
         <p>
-          <button id="ch-open-empty" type="button" class="ui-button" data-i18n="courseHome.openFile">Open a course file</button>
+          <a
+            href="?course=intro-astronomy"
+            data-i18n="courseHome.empty.example"
+          ></a>
         </p>
-        <p><a href="/studio/course/" data-i18n="courseHome.empty.builder"></a></p>
+        <p>
+          <button
+            id="ch-open-empty"
+            type="button"
+            class="ui-button"
+            data-i18n="courseHome.openFile"
+          >
+            Open a course file
+          </button>
+        </p>
+        <p>
+          <a href="/studio/course/" data-i18n="courseHome.empty.builder"></a>
+        </p>
       </section>
 
-      <section id="ch-refused" aria-labelledby="ch-refused-h" role="alert" hidden>
-        <h1 id="ch-refused-h" data-i18n="courseHome.refused.heading">This course cannot be opened</h1>
+      <section
+        id="ch-refused"
+        aria-labelledby="ch-refused-h"
+        role="alert"
+        hidden
+      >
+        <h1 id="ch-refused-h" data-i18n="courseHome.refused.heading">
+          This course cannot be opened
+        </h1>
         <p data-i18n="courseHome.refused.text"></p>
         <p id="ch-refused-why" class="ui-note"></p>
       </section>

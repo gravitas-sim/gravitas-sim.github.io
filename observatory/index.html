@@ -22,6 +22,85 @@
       /* Local to this page: the plot beside the image and the table, the
          column-mapping rows of an import and the guided investigations'
          layout. Everything else is css/page.css's component language. */
+      /* The panel index: state is read from the panels themselves (open, hidden). */
+      .ow-index { margin: var(--space-4) 0 }
+      .ow-ix-title { margin: 0 0 var(--space-2); font-weight: var(--weight-semibold) }
+      .ow-ix-groups { display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)) }
+      .ow-ix-label { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .04em }
+      .ow-index ul { list-style: none; margin: 0; padding: 0 }
+      .ow-ix-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); padding: 0.0625rem 0 }
+      .ow-ix-item a { display: inline-block; min-height: 1.5rem; line-height: 1.5rem }
+      .ow-ix-name, .ow-ix-state { display: none }
+      .ow-ix-state { color: var(--text-secondary); font-size: var(--text-xs) }
+      .ow-ix-name { color: var(--text-secondary) }
+      .ow-ix-item .is-closed { display: inline }
+      body:has(#obsSeeingPanel[open]) .ow-ix-item[data-for="obsSeeingPanel"] .is-open { display: inline }
+      body:has(#obsSeeingPanel[open]) .ow-ix-item[data-for="obsSeeingPanel"] .is-closed { display: none }
+      body:has(#obsChangesPanel[open]) .ow-ix-item[data-for="obsChangesPanel"] .is-open { display: inline }
+      body:has(#obsChangesPanel[open]) .ow-ix-item[data-for="obsChangesPanel"] .is-closed { display: none }
+      body:has(#obsMarksPanel[open]) .ow-ix-item[data-for="obsMarksPanel"] .is-open { display: inline }
+      body:has(#obsMarksPanel[open]) .ow-ix-item[data-for="obsMarksPanel"] .is-closed { display: none }
+      body:has(#obsMarksPanel[hidden]) .ow-ix-item[data-for="obsMarksPanel"] a, body:has(#obsMarksPanel[hidden]) .ow-ix-item[data-for="obsMarksPanel"] .is-closed { display: none }
+      body:has(#obsMarksPanel[hidden]) .ow-ix-item[data-for="obsMarksPanel"] .ow-ix-name { display: inline }
+      body:has(#obsMarksPanel[hidden]) .ow-ix-item[data-for="obsMarksPanel"] .is-na { display: inline }
+      body:has(#obsPhotoPanel[open]) .ow-ix-item[data-for="obsPhotoPanel"] .is-open { display: inline }
+      body:has(#obsPhotoPanel[open]) .ow-ix-item[data-for="obsPhotoPanel"] .is-closed { display: none }
+      body:has(#obsPhotoPanel[hidden]) .ow-ix-item[data-for="obsPhotoPanel"] a, body:has(#obsPhotoPanel[hidden]) .ow-ix-item[data-for="obsPhotoPanel"] .is-closed { display: none }
+      body:has(#obsPhotoPanel[hidden]) .ow-ix-item[data-for="obsPhotoPanel"] .ow-ix-name { display: inline }
+      body:has(#obsPhotoPanel[hidden]) .ow-ix-item[data-for="obsPhotoPanel"] .is-na { display: inline }
+      body:has(#obsDetectPanel[open]) .ow-ix-item[data-for="obsDetectPanel"] .is-open { display: inline }
+      body:has(#obsDetectPanel[open]) .ow-ix-item[data-for="obsDetectPanel"] .is-closed { display: none }
+      body:has(#obsDetectPanel[hidden]) .ow-ix-item[data-for="obsDetectPanel"] a, body:has(#obsDetectPanel[hidden]) .ow-ix-item[data-for="obsDetectPanel"] .is-closed { display: none }
+      body:has(#obsDetectPanel[hidden]) .ow-ix-item[data-for="obsDetectPanel"] .ow-ix-name { display: inline }
+      body:has(#obsDetectPanel[hidden]) .ow-ix-item[data-for="obsDetectPanel"] .is-na { display: inline }
+      body:has(#obsMeasurePanel[open]) .ow-ix-item[data-for="obsMeasurePanel"] .is-open { display: inline }
+      body:has(#obsMeasurePanel[open]) .ow-ix-item[data-for="obsMeasurePanel"] .is-closed { display: none }
+      body:has(#obsInjectPanel[open]) .ow-ix-item[data-for="obsInjectPanel"] .is-open { display: inline }
+      body:has(#obsInjectPanel[open]) .ow-ix-item[data-for="obsInjectPanel"] .is-closed { display: none }
+      body:has(#obsInjectPanel[hidden]) .ow-ix-item[data-for="obsInjectPanel"] a, body:has(#obsInjectPanel[hidden]) .ow-ix-item[data-for="obsInjectPanel"] .is-closed { display: none }
+      body:has(#obsInjectPanel[hidden]) .ow-ix-item[data-for="obsInjectPanel"] .ow-ix-name { display: inline }
+      body:has(#obsInjectPanel[hidden]) .ow-ix-item[data-for="obsInjectPanel"] .is-na { display: inline }
+      body:has(#obsSpecPanel[open]) .ow-ix-item[data-for="obsSpecPanel"] .is-open { display: inline }
+      body:has(#obsSpecPanel[open]) .ow-ix-item[data-for="obsSpecPanel"] .is-closed { display: none }
+      body:has(#obsSpecPanel[hidden]) .ow-ix-item[data-for="obsSpecPanel"] a, body:has(#obsSpecPanel[hidden]) .ow-ix-item[data-for="obsSpecPanel"] .is-closed { display: none }
+      body:has(#obsSpecPanel[hidden]) .ow-ix-item[data-for="obsSpecPanel"] .ow-ix-name { display: inline }
+      body:has(#obsSpecPanel[hidden]) .ow-ix-item[data-for="obsSpecPanel"] .is-na { display: inline }
+      body:has(#obsClusterPanel[open]) .ow-ix-item[data-for="obsClusterPanel"] .is-open { display: inline }
+      body:has(#obsClusterPanel[open]) .ow-ix-item[data-for="obsClusterPanel"] .is-closed { display: none }
+      body:has(#obsClusterPanel[hidden]) .ow-ix-item[data-for="obsClusterPanel"] a, body:has(#obsClusterPanel[hidden]) .ow-ix-item[data-for="obsClusterPanel"] .is-closed { display: none }
+      body:has(#obsClusterPanel[hidden]) .ow-ix-item[data-for="obsClusterPanel"] .ow-ix-name { display: inline }
+      body:has(#obsClusterPanel[hidden]) .ow-ix-item[data-for="obsClusterPanel"] .is-na { display: inline }
+      body:has(#obsFitPanel[open]) .ow-ix-item[data-for="obsFitPanel"] .is-open { display: inline }
+      body:has(#obsFitPanel[open]) .ow-ix-item[data-for="obsFitPanel"] .is-closed { display: none }
+      body:has(#obsFitPanel[hidden]) .ow-ix-item[data-for="obsFitPanel"] a, body:has(#obsFitPanel[hidden]) .ow-ix-item[data-for="obsFitPanel"] .is-closed { display: none }
+      body:has(#obsFitPanel[hidden]) .ow-ix-item[data-for="obsFitPanel"] .ow-ix-name { display: inline }
+      body:has(#obsFitPanel[hidden]) .ow-ix-item[data-for="obsFitPanel"] .is-na { display: inline }
+      body:has(#obsComparePanel[open]) .ow-ix-item[data-for="obsComparePanel"] .is-open { display: inline }
+      body:has(#obsComparePanel[open]) .ow-ix-item[data-for="obsComparePanel"] .is-closed { display: none }
+      body:has(#obsComparePanel[hidden]) .ow-ix-item[data-for="obsComparePanel"] a, body:has(#obsComparePanel[hidden]) .ow-ix-item[data-for="obsComparePanel"] .is-closed { display: none }
+      body:has(#obsComparePanel[hidden]) .ow-ix-item[data-for="obsComparePanel"] .ow-ix-name { display: inline }
+      body:has(#obsComparePanel[hidden]) .ow-ix-item[data-for="obsComparePanel"] .is-na { display: inline }
+      body:has(#obsOverlayPanel[open]) .ow-ix-item[data-for="obsOverlayPanel"] .is-open { display: inline }
+      body:has(#obsOverlayPanel[open]) .ow-ix-item[data-for="obsOverlayPanel"] .is-closed { display: none }
+      body:has(#obsOverlayPanel[hidden]) .ow-ix-item[data-for="obsOverlayPanel"] a, body:has(#obsOverlayPanel[hidden]) .ow-ix-item[data-for="obsOverlayPanel"] .is-closed { display: none }
+      body:has(#obsOverlayPanel[hidden]) .ow-ix-item[data-for="obsOverlayPanel"] .ow-ix-name { display: inline }
+      body:has(#obsOverlayPanel[hidden]) .ow-ix-item[data-for="obsOverlayPanel"] .is-na { display: inline }
+      body:has(#obsCalPanel[open]) .ow-ix-item[data-for="obsCalPanel"] .is-open { display: inline }
+      body:has(#obsCalPanel[open]) .ow-ix-item[data-for="obsCalPanel"] .is-closed { display: none }
+      body:has(#obsCalPanel[hidden]) .ow-ix-item[data-for="obsCalPanel"] a, body:has(#obsCalPanel[hidden]) .ow-ix-item[data-for="obsCalPanel"] .is-closed { display: none }
+      body:has(#obsCalPanel[hidden]) .ow-ix-item[data-for="obsCalPanel"] .ow-ix-name { display: inline }
+      body:has(#obsCalPanel[hidden]) .ow-ix-item[data-for="obsCalPanel"] .is-na { display: inline }
+      body:has(#obsSkyPanel[open]) .ow-ix-item[data-for="obsSkyPanel"] .is-open { display: inline }
+      body:has(#obsSkyPanel[open]) .ow-ix-item[data-for="obsSkyPanel"] .is-closed { display: none }
+      body:has(#obsSkyPanel[hidden]) .ow-ix-item[data-for="obsSkyPanel"] a, body:has(#obsSkyPanel[hidden]) .ow-ix-item[data-for="obsSkyPanel"] .is-closed { display: none }
+      body:has(#obsSkyPanel[hidden]) .ow-ix-item[data-for="obsSkyPanel"] .ow-ix-name { display: inline }
+      body:has(#obsSkyPanel[hidden]) .ow-ix-item[data-for="obsSkyPanel"] .is-na { display: inline }
+      body:has(#obsGuidePanel[open]) .ow-ix-item[data-for="obsGuidePanel"] .is-open { display: inline }
+      body:has(#obsGuidePanel[open]) .ow-ix-item[data-for="obsGuidePanel"] .is-closed { display: none }
+      body:has(#obsArchivePanel[open]) .ow-ix-item[data-for="obsArchivePanel"] .is-open { display: inline }
+      body:has(#obsArchivePanel[open]) .ow-ix-item[data-for="obsArchivePanel"] .is-closed { display: none }
+      body:has(#obsSeqPanel[open]) .ow-ix-item[data-for="obsSeqPanel"] .is-open { display: inline }
+      body:has(#obsSeqPanel[open]) .ow-ix-item[data-for="obsSeqPanel"] .is-closed { display: none }
       .ow-views {
         display: grid;
         gap: var(--space-4);
@@ -324,18 +403,18 @@ try {
           tied to the sky.
         </p>
         <details id="obsArchivePanel" class="ui-disclosure" style="margin-top: var(--space-4)">
-          <summary data-i18n="obs.arc.title">
+          <summary id="obsArchiveSum" data-i18n="obs.arc.title">
             Or find a star's Gaia epochs at CDS (live, opt-in)
           </summary>
         </details>
         <details id="obsSeqPanel" class="ui-disclosure" style="margin-top: var(--space-4)">
-          <summary data-i18n="obs.sq.title">Frames to a light curve</summary>
+          <summary id="obsSeqSum" data-i18n="obs.sq.title">Frames to a light curve</summary>
           <div id="obsSeqBody"><p data-i18n="obs.sq.offline"></p></div>
         </details>
       </section>
 
       <details id="obsGuidePanel" class="ui-card ui-disclosure ow-panel">
-        <summary data-i18n="obs.gd.title">Guided investigations</summary>
+        <summary id="obsGuideSum" data-i18n="obs.gd.title">Guided investigations</summary>
       </details>
 
       <section
@@ -442,8 +521,8 @@ try {
       <section id="obsWork" hidden aria-labelledby="obsTitle">
         <h2 id="obsTitle" tabindex="-1"></h2>
         <dl id="obsSource" class="ui-meta"></dl>
-        <details class="ui-card ui-disclosure ow-panel" open>
-          <summary data-i18n="obs.seeing.title">What you are seeing</summary>
+        <details id="obsSeeingPanel" class="ui-card ui-disclosure ow-panel" open>
+          <summary id="obsSeeingSum" data-i18n="obs.seeing.title">What you are seeing</summary>
           <ul id="obsSeeing"></ul>
         </details>
 
@@ -533,8 +612,51 @@ try {
           </div>
         </div>
 
-        <details class="ui-card ui-disclosure ow-panel">
-          <summary data-i18n="obs.changes.title">Change what you are looking at</summary>
+        <nav id="obsIndex" class="ui-card ow-index" aria-labelledby="obsIndexName">
+          <p id="obsIndexName" class="ow-ix-title" data-i18n="obs.ix.title">Panels, by what they are for</p>
+          <div class="ow-ix-groups">
+            <div class="ow-ix-group">
+              <p id="obsIx-look" class="ow-ix-label" data-i18n="obs.ix.g.look">Look</p>
+              <ul aria-labelledby="obsIx-look">
+                <li class="ow-ix-item" data-for="obsSeeingPanel"><a href="#obsSeeingSum" data-i18n="obs.ix.seeing">What you are seeing</a><span class="ow-ix-name" data-i18n="obs.ix.seeing">What you are seeing</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+                <li class="ow-ix-item" data-for="obsChangesPanel"><a href="#obsChangesSum" data-i18n="obs.ix.changes">Change what you look at</a><span class="ow-ix-name" data-i18n="obs.ix.changes">Change what you look at</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+              </ul>
+            </div>
+            <div class="ow-ix-group">
+              <p id="obsIx-measure" class="ow-ix-label" data-i18n="obs.ix.g.measure">Measure</p>
+              <ul aria-labelledby="obsIx-measure">
+                <li class="ow-ix-item" data-for="obsMarksPanel"><a href="#obsMarksSum" data-i18n="obs.ix.marks">Marks and scale</a><span class="ow-ix-name" data-i18n="obs.ix.marks">Marks and scale</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsPhotoPanel"><a href="#obsPhotoSum" data-i18n="obs.ix.photo">Photometry</a><span class="ow-ix-name" data-i18n="obs.ix.photo">Photometry</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsDetectPanel"><a href="#obsDetectSum" data-i18n="obs.ix.detect">Sources</a><span class="ow-ix-name" data-i18n="obs.ix.detect">Sources</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsMeasurePanel"><a href="#obsMeasureSum" data-i18n="obs.ix.measure">Measure and pipeline</a><span class="ow-ix-name" data-i18n="obs.ix.measure">Measure and pipeline</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+                <li class="ow-ix-item" data-for="obsInjectPanel"><a href="#obsInjectSum" data-i18n="obs.ix.inject">Completeness</a><span class="ow-ix-name" data-i18n="obs.ix.inject">Completeness</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsSpecPanel"><a href="#obsSpecSum" data-i18n="obs.ix.spec">Spectrograph</a><span class="ow-ix-name" data-i18n="obs.ix.spec">Spectrograph</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.spec">Not available: needs a spectrum</span></li>
+                <li class="ow-ix-item" data-for="obsClusterPanel"><a href="#obsClusterSum" data-i18n="obs.ix.cluster">Cluster</a><span class="ow-ix-name" data-i18n="obs.ix.cluster">Cluster</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.cluster">Not available: needs a table with g and r magnitudes</span></li>
+              </ul>
+            </div>
+            <div class="ow-ix-group">
+              <p id="obsIx-compare" class="ow-ix-label" data-i18n="obs.ix.g.compare">Compare</p>
+              <ul aria-labelledby="obsIx-compare">
+                <li class="ow-ix-item" data-for="obsFitPanel"><a href="#obsFitSum" data-i18n="obs.ix.fit">Fit a model</a><span class="ow-ix-name" data-i18n="obs.ix.fit">Fit a model</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.fit">Not available: needs a table, or a ratio or velocity against time</span></li>
+                <li class="ow-ix-item" data-for="obsComparePanel"><a href="#obsCompareSum" data-i18n="obs.ix.cmp">Model against data</a><span class="ow-ix-name" data-i18n="obs.ix.cmp">Model against data</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.cmp">Not available: needs a flux or velocity against time</span></li>
+                <li class="ow-ix-item" data-for="obsOverlayPanel"><a href="#obsOverlaySum" data-i18n="obs.ix.overlay">Catalogs and blink</a><span class="ow-ix-name" data-i18n="obs.ix.overlay">Catalogs and blink</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsCalPanel"><a href="#obsCalSum" data-i18n="obs.ix.cal">Sky coordinates</a><span class="ow-ix-name" data-i18n="obs.ix.cal">Sky coordinates</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.image">Not available: needs an image</span></li>
+                <li class="ow-ix-item" data-for="obsSkyPanel"><a href="#obsSkySum" data-i18n="obs.ix.sky">Sky map</a><span class="ow-ix-name" data-i18n="obs.ix.sky">Sky map</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span><span class="ow-ix-state is-na" data-i18n="obs.ix.na.sky">Not available: needs columns of RA and Dec</span></li>
+              </ul>
+            </div>
+            <div class="ow-ix-group">
+              <p id="obsIx-more" class="ow-ix-label" data-i18n="obs.ix.g.more">Bring in more</p>
+              <ul aria-labelledby="obsIx-more">
+                <li class="ow-ix-item" data-for="obsGuidePanel"><a href="#obsGuideSum" data-i18n="obs.ix.guide">Guided investigations</a><span class="ow-ix-name" data-i18n="obs.ix.guide">Guided investigations</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+                <li class="ow-ix-item" data-for="obsArchivePanel"><a href="#obsArchiveSum" data-i18n="obs.ix.arc">Gaia epochs at CDS</a><span class="ow-ix-name" data-i18n="obs.ix.arc">Gaia epochs at CDS</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+                <li class="ow-ix-item" data-for="obsSeqPanel"><a href="#obsSeqSum" data-i18n="obs.ix.seq">Frames to a light curve</a><span class="ow-ix-name" data-i18n="obs.ix.seq">Frames to a light curve</span> <span class="ow-ix-state is-open" data-i18n="obs.ix.open">open</span><span class="ow-ix-state is-closed" data-i18n="obs.ix.closed">closed</span></li>
+              </ul>
+            </div>
+          </div>
+        </nav>
+
+        <details id="obsChangesPanel" class="ui-card ui-disclosure ow-panel">
+          <summary id="obsChangesSum" data-i18n="obs.changes.title">Change what you are looking at</summary>
           <p class="ui-hint" data-i18n="obs.changes.hint">
             Every change can be undone, and the saved file lists them all.
           </p>
@@ -685,61 +807,61 @@ try {
         </details>
 
         <details id="obsFitPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.fit.title">Fit a model (diagnostic)</summary>
+          <summary id="obsFitSum" data-i18n="obs.fit.title">Fit a model (diagnostic)</summary>
           <div id="obsFitBody"></div>
         </details>
 
         <details id="obsSkyPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.sky.title">Sky: Galactic map and proper-motion vectors</summary>
+          <summary id="obsSkySum" data-i18n="obs.sky.title">Sky: Galactic map and proper-motion vectors</summary>
           <div id="obsSkyBody"></div>
         </details>
 
         <details id="obsComparePanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.cmp.title">Compare a model with the data</summary>
+          <summary id="obsCompareSum" data-i18n="obs.cmp.title">Compare a model with the data</summary>
           <div id="obsCompareBody"></div>
         </details>
 
         <details id="obsSpecPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="specObs.title">Spectrograph: fit a line with the instrument model</summary>
+          <summary id="obsSpecSum" data-i18n="specObs.title">Spectrograph: fit a line with the instrument model</summary>
           <div id="obsSpecBody"></div>
         </details>
 
         <details id="obsClusterPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="clusterObs.title">Cluster: fit an age and a distance</summary>
+          <summary id="obsClusterSum" data-i18n="clusterObs.title">Cluster: fit an age and a distance</summary>
           <div id="obsClusterBody"></div>
         </details>
 
         <details id="obsMarksPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary>Marks and scale on the image</summary>
+          <summary id="obsMarksSum">Marks and scale on the image</summary>
           <div id="obsMarksBody"></div>
         </details>
 
         <details id="obsPhotoPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.ph.title">Photometry on the image</summary>
+          <summary id="obsPhotoSum" data-i18n="obs.ph.title">Photometry on the image</summary>
           <div id="obsPhotoBody"><p data-i18n="obs.ph.offline"></p></div>
         </details>
 
         <details id="obsDetectPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.dt.title">Sources and the width of the stars</summary>
+          <summary id="obsDetectSum" data-i18n="obs.dt.title">Sources and the width of the stars</summary>
           <div id="obsDetectBody"><p data-i18n="obs.dt.offline"></p></div>
         </details>
 
         <details id="obsInjectPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.inj.title">Completeness: what the detector misses</summary>
+          <summary id="obsInjectSum" data-i18n="obs.inj.title">Completeness: what the detector misses</summary>
           <div id="obsInjectBody"><p data-i18n="obs.inj.offline"></p></div>
         </details>
 
         <details id="obsOverlayPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.ov.title">Catalogs, blink and compare</summary>
+          <summary id="obsOverlaySum" data-i18n="obs.ov.title">Catalogs, blink and compare</summary>
           <div id="obsOverlayBody"><p data-i18n="obs.ov.offline"></p></div>
         </details>
 
         <details id="obsMeasurePanel" class="ui-card ui-disclosure ow-panel">
-          <summary data-i18n="obs.ms.title">Measure, and the pipeline</summary>
+          <summary id="obsMeasureSum" data-i18n="obs.ms.title">Measure, and the pipeline</summary>
         </details>
 
         <details id="obsCalPanel" class="ui-card ui-disclosure ow-panel" hidden>
-          <summary data-i18n="obs.cal.title">Sky coordinates for the image</summary>
+          <summary id="obsCalSum" data-i18n="obs.cal.title">Sky coordinates for the image</summary>
           <div id="obsCalBody"><p data-i18n="obs.cal.offline"></p></div>
         </details>
 

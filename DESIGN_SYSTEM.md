@@ -367,6 +367,23 @@ a phone (criterion I-8 holds on the three scenes in
 `e2e/sandboxWorkspace.spec.js`). A new control goes in a tier before it goes in
 a place.
 
+**The authoring tools (Prompt 492).** The builders apply the same three tiers
+(`/studio/`, `/studio/lesson/`, `/studio/course/`; the figure builder and the
+packs page have no check model and gain none). One line above the workspace
+states the checks' count and links to their panel at every width the builder
+edits at; below 768 px the three are read-only, as before. The aside is ordered
+by tier; panels keep ids, headings and content.
+
+| Page | At hand | One step away | Advanced |
+|---|---|---|---|
+| Studio | file name, new, open, save, export, check count (the line, and the Checks panel first in the aside) | Preview, Changes | Raw data, the conflict dialog |
+| Composer | the same, with Save the question bank | Preview, Changes, Translation, Estimate, Publish, Kept, Key, Report | Raw data, the conflict dialog |
+| Course builder | the same, with the manifest and syllabus | Preview, Changes, Translation, Estimate, Review, Graph, Links | Raw data, the conflict dialog |
+
+Measured widths: the three builders 76rem (a 1216 px column at 1366), the
+packs page 64rem (1024 px), the figure builder 72rem (1152 px); the heading is
+32 px on all five. Recorded, none changed.
+
 **The other panels (Prompt 483).** The same three tiers hold for every panel
 and state the sandbox opens, at 1366x800 and 375x812; `docs/workspace-states.md`
 has the placement table (control, tier, where, why) and the measurements.
@@ -388,6 +405,17 @@ The rules it adds:
   field; in the rail the dialogs (Settings, the builder) sit together at the end
   of the Scenario section.
 - *One way out in reach.* A phone dialog shows one close button.
+
+**The labs (Prompt 494).** The 3-D lab, the mission lab and the bench apply the
+same hierarchy as pages: the control that runs the page is at hand under the
+title (`#l3-play` with Step and Restart; `#ml-go` with Save the plan and
+Evidence), the buttons that open a panel are one step away, and the language
+bar, the note and the link row come after. The bench keeps its four fieldsets in
+order and Run after the price line; Run is at y 836 at 1366 in English, one
+short scroll, and no input is folded. Each lab and its diagnostics page link to
+each other in a sentence that says what is on the other page, and the "not for"
+alerts keep their words. Register rows D-R4-494-01 to -03 hold the three places
+the 3-D controls were compared and the numbers.
 
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
@@ -490,6 +518,68 @@ widths in both languages; Tab presses per stage at 1280 are 53, 21, 26, 8, 33
 and 2 (390: 47, 15, 20, 8, 33, 2). The first stage is long because the
 adoption pages are linked from the Teach page's "Find something to teach"
 section, below the start card; that order is Prompt 491's.
+
+**The generated pages of the family (investigation, activity, Find, alignment).**
+One frame in `tools/build-adoption-pages.mjs` gives all 152 pages the same
+opening, and the same inline style block is the only place their look is set.
+
+- Investigation pages (146): the title, the lede and the investigation's own
+  Library picture beside them (from 768 px up; the picture is
+  decorative and loads lazily), then Start and Preview, the facts, a labelled
+  "On this page" row of links to the headings below, "Hand it out" and
+  "Instructor materials" (both with a primary action), then the long sections in
+  their earlier order, with the step outline before what is marked. The four
+  pages that only point to a moved investigation keep their single section.
+- Activity pages: the formats, each with its start action, directly under the
+  lede; then the facts and the question.
+- Find: the filters before the table, as before. Alignment: the same contents
+  row, with the chapter numbers as links, before the 26 chapters. The adoption
+  guide keeps its own contents list, now in the same row style.
+- The facts are a compact two-column list from 901 px wide and a stacked list
+  below it; the step list has a rule between steps so a long outline can be
+  scanned, and each step's kind stays in words.
+
+The contents row is a wrapped row of links, not a disclosure and not a
+two-column list. Matched captures of both are in `spike/teaching-contents/`
+(1366 and 375 px, two themes, both languages): the row is 114 px tall against
+341 px for the two columns at 1366 and the same at 375 px (398 against 407),
+so it takes less of the first screens.
+
+**The frame of the Teach pages (Prompt 491).** One rule: a page read from top
+to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
+page falls under it:
+
+| Page | Frame | Why |
+|---|---|---|
+| `/teaching/` | `.doc-main is-wide` | read down the path of eight steps |
+| `/teaching/adopt/` and the 152 generated pages | `.doc-main is-wide` | read down |
+| `/instructors/` | `.doc-main is-wide` | a sign-in and a list of documents, read down |
+| `/evaluation/` | `.doc-main is-wide` | the exception: ten forms in the document column; it is read and filled in, and its `h2` is 22 px |
+| `/teaching/kit/` | `.ui-page` | worked in: choose, then make the link and the handout |
+| `/instructors/submissions/` | `.ui-page` | worked in: drop files, read the table |
+
+`/evaluation/` is the exception because its forms sit inside the document
+column. **Alternative, captured, not built:** move its frame to `.ui-page`, so
+its `h2` falls from 22 to 18 px and its forms take the tool-page column. No
+frame changes (maintainer decision 2026-12-10, go with the recommendation;
+register row D-R4-491-01).
+
+**`/evaluation/` opens with its tasks.** After the lede and the "not yet used
+in a class" note come three links for where to start (before you collect, give an
+instrument, export and analyse) and a contents list of all ten sections, in
+columns that fall to one on a phone. Tab presses and Enter from the top of the
+page to the first control of a section, before and after (identical at both
+widths and both languages): ethics 11 to 10, the concept assessment 17 to 11,
+the usability questionnaire 45 to 19, the export 54 to 12. The page is 0.5
+viewport heights longer. Two compositions of the contents are captured in
+`spike/evaluation-contents/` (1366 and 375, two themes, both languages): A a
+wrapped row, B columns (built; 221 px against 228 px at 1366, 570 px both at
+375).
+
+**`/teaching/` reads in the order of the work.** "Quick start" is step 1 and
+"Why and how it works" step 2, because the first control of the quick start is
+6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375) and its heading is
+about 4,000 px nearer the top. The contents list is written in the same order.
 
 ### Entry page for starting (Home)
 
@@ -1177,6 +1267,43 @@ at a phone of 375 x 812 and a tablet of 768 x 1024, touch emulation, Chromium):
   rule and what each page measured. The inline exception is read as a link in a
   block that is not a flex or grid row and has at least eight letters or digits
   of other text; a browser-drawn picker is the user-agent exception.
+
+## Course and sequence pages: a path for following
+
+Chosen by maintainer decision of 2026-12-10 (go with the recommendation;
+register rows D-R4-489-01 to -03). A course or a sequence is for following, so
+the page says where the reader is, what is next and in what order, before it
+offers anything else.
+
+- Course page order: title, term, progress and Continue; the units as a
+  labelled navigation (a numbered column of links, each with its item count);
+  then the controls in one labelled group (language, Show, notes for
+  instructors, Print, Open a course file); then the summary, time, objectives
+  and prerequisites; then the units.
+- Continue is a link to the next lesson, made once the address is known, and
+  leaves the same next-step record as the item's own button. Until then, and
+  for an item the Show filter hides, it scrolls to the item. The units links
+  scroll and focus the unit heading and never change the fragment, because a
+  course link lives in it.
+- Item states are told apart without colour: a position number, a mark in the
+  heading (finished, going, next), the status badge in words and, for the
+  next item, a heavier border, a larger heading and the badge "Next".
+- Units are groups: a rule above each unit heading and a larger heading than
+  the items'.
+- Sequences: each card carries its place in the whole sequence (a CSS counter
+  set from `--pos`, so a filter never renumbers), and one line above the list
+  says how many are finished and which is next.
+- Print: the controls and Continue are hidden; items are ruled lines, not boxes.
+
+## Reference page, for finding
+
+The family direction for long reference pages (the model, validation and glossary pages) is the one the model page was built with. Maintainer decision, 2026-12-10 (go with the recommendation), register row D-R4-DIRECTION-03, citing D-R4-454-02. The job is finding one thing in a long page, so the page says what it is, offers its common tasks and lists what it holds before any of it.
+
+- **Opening.** The lede, then (model) a purpose paragraph or (glossary) one line naming what the page holds with its counts computed, then a task card (`.doc-tasks`, a labelled group, three tasks, each a bold action and the link that does it). A figure the page can read from its own data, such as the validation pass count and date, is read from that data and never typed.
+- **Contents.** A labelled `nav` that names every section and, where the page has many entries, every entry (`.doc-toc`). From 768 px it is an open list in two columns (`.doc-toc-wide`); at 375 px a long list is a closed native `details.ui-disclosure` labelled with its count (`.doc-toc-narrow`), because it is navigation and every entry stays in the page. A short list (five sections) stays open. A contents list built from data is written by the code that writes the sections, from the same grouping.
+- **Reading measure.** Running text is at most 75 characters wide (the validation page's text blocks are 72ch inside a 1080 px frame; the glossary's definitions 62ch).
+- **Row and entry setting.** A check is a table row a reader can scan: quantity, measured, expected, error, tolerance and a bar, the verdict as a word and a mark; a glossary entry is a term and its definition, with a link to where it is used where there is one. Anchors never change.
+- **Alternatives considered** (matched measurements in the pull request of 2026-12-10): the validation areas as a list in columns (chosen, 49 links, two columns from 768 px, one closed disclosure at 375) or grouped by kind (not chosen: 25 of the 49 areas hold checks of more than one kind, so a group by kind would file an area under a kind only some of its checks have); the glossary as topics (chosen) or an A to Z index (not built; 81 terms, a longer list than the seven topics it would replace).
 
 ## Token proposals
 

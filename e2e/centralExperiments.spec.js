@@ -2675,7 +2675,7 @@ test.describe('the central experiment of each investigation', () => {
     await expectVerdictRevealed(page, plan, predict);
   });
 
-  test('the-suns-motion: a nearby-star sample gives the Sun about 10, 22 and 9 km/s against the stars @accepts:ce.the-suns-motion', async ({
+  test('the-suns-motion: the Sun’s motion is minus the stars’ mean, about 10, 22 and 9 km/s against the stars @accepts:ce.the-suns-motion', async ({
     page,
     app,
   }) => {
@@ -2684,6 +2684,10 @@ test.describe('the central experiment of each investigation', () => {
     const entry = declared(id);
     const { control } = controlOf(entry);
     const [predictSid, measureSid] = entry.loop;
+    const field = f =>
+      page.locator(
+        `#investigationBody [data-field="${id}:${measureSid}:${f}"]`
+      );
 
     await openInvestigation(page, app, id);
     const plan = await lessonPlan(page, id);
@@ -2692,9 +2696,21 @@ test.describe('the central experiment of each investigation', () => {
     const predict = await walkToSid(page, plan, predictSid);
     await commitPredictionHeld(page, predict);
 
-    // 2. the declared control, moved, on the declared screen
+    // 2. the instrument opens in a frame and at a limit that are not the answer
     await walkToSid(page, plan, measureSid);
     expect(step(plan, measureSid).tool).toBe('solar-motion');
+    await expect(page.locator('#investigationToolReadout')).toContainText(
+      /Sun.s V/i,
+      { useInnerText: true }
+    );
+    const opening = await readout(page);
+    expect(
+      Math.abs(reading(opening, /Sun.s V/i) - 21.9),
+      'the instrument does not open on the answer'
+    ).toBeGreaterThan(5);
+
+    // 3. the declared control, moved, with the frame the step names
+    await setControl(page, 'frame', 0);
     const at = {};
     for (const pc of [50, 100]) {
       const { before, after } = await setControl(page, control, pc);
@@ -2705,26 +2721,55 @@ test.describe('the central experiment of each investigation', () => {
         W: reading(after, /Sun.s W/i),
       };
     }
-
-    // 3. the model's numbers, within the validator's tolerances
     expect(Math.abs(at[100].U - 10.5)).toBeLessThan(1.5);
     expect(Math.abs(at[100].V - 21.9)).toBeLessThan(2);
     expect(Math.abs(at[100].W - 9.1)).toBeLessThan(1.5);
 
-    // 4. the evidence, written down and kept
-    const evidence = {
-      U: at[100].U.toFixed(1),
-      V: at[100].V.toFixed(1),
-      W: at[100].W.toFixed(1),
-    };
-    await recordFields(page, id, measureSid, evidence);
-    await expectEvidenceRetained(page, id, measureSid, evidence);
+    // 4. the stars' sign, typed where the Sun's motion goes, is met with the authored words
+    await recordFields(page, id, measureSid, {
+      crossU: '-10',
+      crossV: '-22',
+      sunU: String(-at[100].U.toFixed(1)),
+      sunV: String(-at[100].V.toFixed(1)),
+      sunW: String(-at[100].W.toFixed(1)),
+    });
+    await field('sunW').blur();
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a stars’ sign is named in words'
+    ).toContainText(/stars’ sign/);
 
-    // 5. and only now is the prediction settled
+    // 5. the right readings, taken by a press (the number printed, the controls recorded)
+    for (const f of ['sunU', 'sunV', 'sunW'])
+      await page.locator(`[data-take="${f}"]`).click();
+    // The text taken is the number as printed (three figures), never rounded again.
+    const evidence = {};
+    for (const [f, v] of [
+      ['sunU', at[100].U],
+      ['sunV', at[100].V],
+      ['sunW', at[100].W],
+    ]) {
+      evidence[f] = await field(f).inputValue();
+      expect(Number(evidence[f])).toBeCloseTo(v, 1);
+    }
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a reading taken with the right sign clears it'
+    ).toBeHidden();
+    await expectEvidenceRetained(page, id, measureSid, {
+      ...evidence,
+      crossU: '-10',
+      crossV: '-22',
+    });
+
+    // 6. and only now is the prediction settled, beside the readings
     await expectVerdictRevealed(page, plan, predict);
+    await expect(page.locator('#investigationBody .inv-verdict')).toContainText(
+      /Sun.s U/
+    );
   });
 
-  test('the-rotating-disk: weighting by distance gives the Oort constants, and weighting all alike does not @accepts:ce.the-rotating-disk', async ({
+  test('the-rotating-disk: counting every star alike hides the double wave, and weighting by distance gives the Oort constants @accepts:ce.the-rotating-disk', async ({
     page,
     app,
   }) => {
@@ -2737,13 +2782,24 @@ test.describe('the central experiment of each investigation', () => {
     await openInvestigation(page, app, id);
     const plan = await lessonPlan(page, id);
 
-    // 1. the prediction, committed and held
+    // 1. the prediction, committed and held, with no instrument on the screen
     const predict = await walkToSid(page, plan, predictSid);
+    expect(predict.tool, 'the prediction shows no instrument').toBeNull();
+    await expect(page.locator('#investigationTool')).toBeHidden();
     await commitPredictionHeld(page, predict);
 
-    // 2. the declared control, moved, on the declared screen
+    // 2. the declared control, on the declared screen: it opens at the setting that fails
     await walkToSid(page, plan, measureSid);
     expect(step(plan, measureSid).tool).toBe('rotating-disk');
+    await expect(page.locator('#investigationToolReadout')).toContainText(
+      /Oort A/i,
+      { useInnerText: true }
+    );
+    const opening = await readout(page);
+    expect(
+      reading(opening, /Oort A/i),
+      'the opening A is not the answer'
+    ).toBeLessThan(5);
     const at = {};
     for (const w of [1, 0]) {
       const { before, after } = await setControl(page, control, w);
@@ -2756,12 +2812,36 @@ test.describe('the central experiment of each investigation', () => {
     expect(Math.abs(at[0].B + 15.2)).toBeLessThan(1);
     expect(Math.abs(at[1].A - at[0].A)).toBeGreaterThan(5);
 
-    // 4. the evidence, written down and kept
-    const evidence = { A: at[0].A.toFixed(1), B: at[0].B.toFixed(1) };
-    await recordFields(page, id, measureSid, evidence);
-    await expectEvidenceRetained(page, id, measureSid, evidence);
+    // 4. a reading taken at the setting that counts every star alike is named in words
+    await setControl(page, control, 1);
+    for (const f of ['A', 'B'])
+      await page.locator(`[data-take="${f}"]`).click();
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'the fit with every star alike is named in words'
+    ).toContainText(/every star counted alike/);
 
-    // 5. and only now is the prediction settled
+    // 5. the right pair, taken at the setting whose curve follows the points
+    await setControl(page, control, 0);
+    for (const f of ['A', 'B'])
+      await page.locator(`[data-take="${f}"]`).click();
+    const evidence = {};
+    for (const [f, v] of [
+      ['A', at[0].A],
+      ['B', at[0].B],
+    ]) {
+      evidence[f] = await page
+        .locator(`#investigationBody [data-field="${id}:${measureSid}:${f}"]`)
+        .inputValue();
+      expect(Number(evidence[f].replace('−', '-'))).toBeCloseTo(v, 1);
+    }
+    await expectEvidenceRetained(page, id, measureSid, evidence);
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a reading taken at the weighted fit clears it'
+    ).toBeHidden();
+
+    // 6. and only now is the prediction settled
     await expectVerdictRevealed(page, plan, predict);
   });
 
@@ -3696,6 +3776,8 @@ test.describe('the central experiment of each investigation', () => {
         'the-saturated-star: the clipped sum of the brightest star reads 30 percent of its flux at V = 9.5 and 55 at V = 10.5 @accepts:ce.the-saturated-star',
       row: /^Star S$/i,
       nth: 1,
+      // The step opens at 5 s, where the tool still measures S; the share the clipped sum reads is at 60 s.
+      preset: [['exposure', 3]],
       values: [
         [9.5, 30.2, 1],
         [10.5, 54.6, 1],

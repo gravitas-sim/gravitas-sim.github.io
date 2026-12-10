@@ -939,6 +939,13 @@ export function termsByTopic() {
 /** The anchor of a term on the glossary page. */
 export const termAnchor = id => `t-${id}`;
 
+/** A word's id part: lower-case letters and digits, one hyphen between runs. */
+const anchorSlug = text =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
 /**
  * The two lazy modules of definitions, as source (js/explain/terms.en.js and
  * terms.es.js): id -> [name, definition, model section or '']. They are what
@@ -1004,6 +1011,70 @@ export function render() {
     )}</p>`
   );
   out.push('</div>');
+  const topics = termsByTopic();
+  const termCount = topics.reduce((n, t) => n + t.terms.length, 0);
+  const holds = {
+    en: `This page holds ${NOUNS.length} nouns, ${termCount} terms of the science in ${topics.length} topics, the ${METHODS.length} words for where an uncertainty comes from, ${RETIRED.length} words we no longer use and ${STAY.length} words that stay.`,
+    es: `Esta página reúne ${NOUNS.length} sustantivos, ${termCount} términos de la ciencia en ${topics.length} temas, las ${METHODS.length} palabras que dicen de dónde viene una incertidumbre, ${RETIRED.length} palabras que ya no usamos y ${STAY.length} palabras que se quedan.`,
+  };
+  out.push(`<p>${both(holds.en, holds.es)}</p>`);
+  out.push(
+    `<div class="doc-tasks" role="group" aria-labelledby="tasks-h"><p class="doc-tasks-label" id="tasks-h">${both('Three common tasks', 'Tres usos frecuentes')}</p><ul>`
+  );
+  out.push(
+    `<li>${both(
+      '<strong>Look up a word of the science.</strong> Pick its <a href="#terms-contents">topic</a>; each term is defined once, in order of name.',
+      '<strong>Buscar una palabra de la ciencia.</strong> Elige su <a href="#terms-contents">tema</a>; cada término se define una sola vez, por orden de nombre.'
+    )}</li>`
+  );
+  out.push(
+    `<li>${both(
+      '<strong>Check which word to use.</strong> <a href="#retired">Words we no longer use</a> gives the one replacement for each.',
+      '<strong>Comprobar qué palabra usar.</strong> <a href="#retired">Palabras que ya no usamos</a> da el único reemplazo de cada una.'
+    )}</li>`
+  );
+  out.push(
+    `<li>${both(
+      '<strong>Learn the eight nouns.</strong> <a href="#nouns">The eight nouns</a> name everything there is to open, run or make.',
+      '<strong>Aprender los ocho sustantivos.</strong> <a href="#nouns">Los ocho sustantivos</a> nombran todo lo que hay para abrir, ejecutar o crear.'
+    )}</li>`
+  );
+  out.push('</ul></div>');
+  const sections = [
+    ['nouns', 'The eight nouns', 'Los ocho sustantivos'],
+    [
+      'terms',
+      'Terms of the science, by topic',
+      'Términos de la ciencia, por tema',
+    ],
+    [
+      'uncertainty',
+      'Uncertainty, and how it was found',
+      'La incertidumbre y cómo se obtuvo',
+    ],
+    ['retired', 'Words we no longer use', 'Palabras que ya no usamos'],
+    ['stay', 'Words that stay', 'Palabras que se quedan'],
+  ];
+  out.push(
+    `<nav class="doc-toc" id="contents" aria-labelledby="contents-h"><h2 id="contents-h">${both('On this page', 'En esta página')}</h2><ol>`
+  );
+  for (const [id, en, es] of sections)
+    out.push(`<li><a href="#${id}">${both(en, es)}</a></li>`);
+  out.push('</ol>');
+  const topicLinks = topics
+    .map(t => `<li><a href="#terms-${t.id}">${both(t.en, t.es)}</a></li>`)
+    .join('');
+  const topicsHead = both(
+    `Topics of the science (${topics.length})`,
+    `Temas de la ciencia (${topics.length})`
+  );
+  out.push(
+    `<div id="terms-contents"><div class="doc-toc-wide"><h3>${topicsHead}</h3><ul>${topicLinks}</ul></div>`
+  );
+  out.push(
+    `<div class="doc-toc-narrow"><details class="ui-disclosure"><summary>${topicsHead}</summary><ul>${topicLinks}</ul></details></div></div>`
+  );
+  out.push('</nav>');
   out.push(`<section id="nouns" aria-labelledby="nouns-h">`);
   out.push(
     `<h2 id="nouns-h">${both('The eight nouns', 'Los ocho sustantivos')}</h2>`
@@ -1033,7 +1104,6 @@ export function render() {
       'Cada término de abajo se define una sola vez, aquí. Dondequiera que una página, una explicación o una nota use uno, se abre esta misma definición.'
     )}</p>`
   );
-  const topics = termsByTopic();
   out.push('<ul class="gl-topics">');
   for (const t of topics)
     out.push(`<li><a href="#terms-${t.id}">${both(t.en, t.es)}</a></li>`);
@@ -1100,7 +1170,7 @@ export function render() {
   out.push('<dl class="gl-terms">');
   for (const s of STAY) {
     out.push(
-      `<div><dt>${both(s.en[0], s.es[0])}</dt><dd>${both(s.en[1], s.es[1])}</dd></div>`
+      `<div id="${termAnchor(`stay-${anchorSlug(s.en[0])}`)}"><dt>${both(s.en[0], s.es[0])}</dt><dd>${both(s.en[1], s.es[1])}</dd></div>`
     );
   }
   out.push('</dl>');

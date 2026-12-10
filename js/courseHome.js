@@ -107,6 +107,15 @@ function remember(item) {
   }
 }
 
+/** A click that scrolls to an element and focuses it, leaving the fragment alone. */
+const scrollTo = id => e => {
+  const at = $(id);
+  if (!at) return;
+  e.preventDefault();
+  at.scrollIntoView();
+  (at.querySelector('a.ui-button, h3') || at).focus?.();
+};
+
 /** What an item is called, in the reader's language. */
 function titleOf(item) {
   const own = words(item.title);
@@ -239,8 +248,16 @@ async function openFile(file) {
   }
 }
 
+/** The controls sit under the units of an open course, above anything else otherwise. */
+function toolsAbove() {
+  const main = $('main');
+  const tools = $('ch-tools');
+  if (tools.parentNode !== main) main.insertBefore(tools, main.firstChild);
+}
+
 function showRefusal(e) {
   pack = null;
+  toolsAbove();
   $('ch-course').hidden = true;
   $('ch-empty').hidden = true;
   const box = $('ch-refused');
@@ -252,6 +269,7 @@ function showRefusal(e) {
 }
 
 function showEmpty() {
+  toolsAbove();
   $('ch-course').hidden = true;
   $('ch-refused').hidden = true;
   $('ch-empty').hidden = false;
@@ -284,10 +302,12 @@ function render() {
   const lessons = all.filter(({ item }) => item.lesson && has.has(item.lesson));
   const finished = lessons.filter(({ item }) => status(item.lesson) === 'done');
   const next = lessons.find(({ item }) => status(item.lesson) !== 'done')?.item;
+  // Continue is a link to the next lesson, made once its address is known; until
+  // then (and for a filtered-out item) it keeps scrolling to the item.
   const progress = lessons.length
     ? el(
         'p',
-        { className: 'ui-note', id: 'ch-progress' },
+        { className: 'ui-note ch-progress', id: 'ch-progress' },
         t('courseHome.progress', {
           done: finished.length,
           total: lessons.length,
@@ -295,27 +315,51 @@ function render() {
         next
           ? [
               ' ',
-              // A button, not a #link: the pack itself lives in this page's fragment.
+              // A link with a fragment of its own would replace the pack's: the
+              // pack itself lives in this page's fragment.
               Object.assign(
-                el('button', {
-                  type: 'button',
-                  className: 'ui-button subtle',
+                el('a', {
+                  href: `#ch-item-${next.id}`,
+                  id: 'ch-continue',
+                  className: 'ui-button is-primary',
                   text: t('courseHome.continue', { title: titleOf(next) }),
                 }),
-                {
-                  onclick: () => {
-                    const at = $(`ch-item-${next.id}`);
-                    at.scrollIntoView();
-                    at.querySelector('a, h3')?.focus?.();
-                  },
-                }
+                { onclick: scrollTo(`ch-item-${next.id}`) }
               ),
             ]
           : null
       )
     : null;
+  const nextId = next?.id;
 
-  const head = [
+  const unitNav = el(
+    'nav',
+    { className: 'ch-units', 'aria-labelledby': 'ch-units-h' },
+    el('h2', { id: 'ch-units-h', text: t('courseHome.units') }),
+    el(
+      'ol',
+      {},
+      ...pack.units.map((u, ui) =>
+        el(
+          'li',
+          {},
+          Object.assign(
+            el('a', {
+              href: `#ch-unit-${ui}`,
+              text: t('courseHome.unit', { n: ui + 1, title: words(u.title) }),
+            }),
+            { onclick: scrollTo(`ch-unit-${ui}`) }
+          ),
+          el('span', {
+            className: 'ui-note',
+            text: t('courseHome.unitItems', { n: u.items.length }),
+          })
+        )
+      )
+    )
+  );
+
+  const top = [
     el('h1', { id: 'ch-title', text: words(pack.title) }),
     pack.term
       ? el('p', {
@@ -325,6 +369,9 @@ function render() {
         })
       : null,
     progress,
+    unitNav,
+  ];
+  const head = [
     pack.profile === 'collection'
       ? el('p', { className: 'ch-keep', id: 'ch-keep' })
       : null,
@@ -421,6 +468,7 @@ function render() {
       { className: 'ch-unit', 'aria-labelledby': `ch-unit-${ui}` },
       el('h2', {
         id: `ch-unit-${ui}`,
+        tabindex: '-1',
         text: t('courseHome.unit', { n: ui + 1, title: words(u.title) }),
       }),
       u.summary ? el('p', { text: words(u.summary) }) : null,
@@ -455,6 +503,13 @@ function render() {
                 id: `ch-item-${item.id}`,
                 'data-kind': item.kind,
                 'data-path': path,
+                'data-state': missing
+                  ? null
+                  : item.id === nextId
+                    ? 'next'
+                    : item.lesson || item.kind === 'pack'
+                      ? status(lessonKeyOf(item), item.pin?.n)
+                      : null,
               },
               el(
                 'div',
@@ -463,7 +518,13 @@ function render() {
                   className: 'ch-kind',
                   text: t(`courseHome.kind.${item.kind}`),
                 }),
-                el('h3', { text: titleOf(item) }),
+                el('h3', { text: titleOf(item), tabindex: '-1' }),
+                item.id === nextId
+                  ? el('span', {
+                      className: 'ui-badge is-next',
+                      text: t('courseHome.status.next'),
+                    })
+                  : null,
                 missing ||
                   !(item.lesson || item.kind === 'pack') ||
                   status(lessonKeyOf(item), item.pin?.n) === 'new'
@@ -530,6 +591,8 @@ function render() {
 
   box.replaceChildren(
     ...[
+      ...top,
+      $('ch-tools'),
       ...head,
       guide,
       objectives,
@@ -543,6 +606,7 @@ function render() {
     ].filter(Boolean)
   );
   fillLinks(pending);
+  if (next) wireContinue(next);
   // A collection can be kept in the Library (Prompt 164): its controls load
   // only for one.
   if (pack.profile === 'collection') keepControls();
@@ -589,6 +653,24 @@ function citation(item) {
     );
   bits.push(' ', el('span', { text: t(`courseHome.access.${item.access}`) }));
   return el('p', { className: 'ch-muted ch-cite' }, ...bits);
+}
+
+/**
+ * Continue opens the next lesson the way the item's own button does and leaves
+ * the same next-step record; until the address is made it only scrolls.
+ */
+async function wireContinue(item) {
+  const link = await itemLink(item, {
+    root: ROOT,
+    locale: language(),
+    level: pack?.courseLevel,
+  });
+  const go = $('ch-continue');
+  if (!link || !go || link.kind === 'external') return;
+  go.href = link.href;
+  go.target = '_blank';
+  go.rel = 'noopener';
+  go.onclick = () => remember(item);
 }
 
 let linkSeq = 0;

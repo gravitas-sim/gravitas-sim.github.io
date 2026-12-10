@@ -35,6 +35,23 @@
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-crumb a { display: inline-block; padding: 5px 0; }
+      section[aria-labelledby="assign-h"] li { padding: 4px 0; line-height: 1.75; }
+      section[aria-labelledby="assign-h"] li a ~ a { display: inline-block; padding: 4px 0; }
+      .ad-back a { display: inline-block; padding: 4px 0; margin-top: var(--space-3); }
+      .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+      .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
+      .ad-facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }
+      .ad-facts > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--space-3); } }
+      .ad-facts dt { align-self: baseline; }
+      .ad-facts dd { margin-bottom: 0; }
+      .ad-facts dd { margin: 0; }
+      @media (min-width: 901px) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+      .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+      .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
@@ -99,13 +116,14 @@ try {
 <p class="doc-eyebrow"><span class="gs-en">Adoption page: investigation</span><span class="gs-es" lang="es">Página de adopción: investigación</span></p>
 <h1><span class="gs-en">Spectra Tell Temperature and Gravity</span><span class="gs-es" lang="es">Los espectros dicen temperatura y gravedad</span></h1>
 <p class="doc-lede"><span class="gs-en">This investigation moved into A Universe of Stars, which reads the same four SDSS spectra. No investigation shows how gravity broadens a line, because that needs the spectrum of a giant, which the bundled spectra do not include.</span><span class="gs-es" lang="es">Esta investigación pasó a Un universo de estrellas, que lee los mismos cuatro espectros del SDSS. Ninguna investigación muestra cómo la gravedad ensancha una línea, porque eso exige el espectro de una gigante, que los espectros incluidos no tienen.</span></p>
+
 </div>
 <section aria-labelledby="moved-h">
 <h2 id="moved-h"><span class="gs-en">Where it went</span><span class="gs-es" lang="es">Adónde fue</span></h2>
 <p><span class="gs-en">This investigation was retired and its steps moved into another. The link below still opens, on that investigation, with a line saying so. Answers saved under the old steps stay readable as an earlier version, and activities and course pins made before are told that the investigation moved.</span><span class="gs-es" lang="es">Esta investigación se retiró y sus pasos pasaron a otra. El enlace de abajo sigue abriéndose, en esa investigación, con una línea que lo dice. Las respuestas guardadas con los pasos antiguos siguen siendo legibles como de una versión anterior, y las actividades y los anclajes de curso hechos antes reciben el aviso de que la investigación se movió.</span></p>
 <p><a class="ui-button is-primary" href="/#investigation=spectra-tell-temperature-and-gravity"><span class="gs-en">Open the investigation it moved into</span><span class="gs-es" lang="es">Abrir la investigación a la que pasó</span></a> <a href="/teaching/investigation/a-universe-of-stars/"><span class="gs-en">A Universe of Stars</span><span class="gs-es" lang="es">Un universo de estrellas</span></a></p>
 </section>
-<p><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
+<p class="ad-back"><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
     </main>
     <!-- shell:footer -->
 <footer class="gs-foot">

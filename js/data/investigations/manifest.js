@@ -413,8 +413,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-suns-motion.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 7,
+    stepCount: 12,
+    gradedCount: 9,
     objectiveCount: 5,
   },
   {
@@ -426,8 +426,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-rotating-disk.webp',
     depths: 3,
-    stepCount: 12,
-    gradedCount: 9,
+    stepCount: 14,
+    gradedCount: 11,
     objectiveCount: 5,
   },
   {
@@ -1106,7 +1106,7 @@ export const MANIFEST = [
     id: 'the-saturated-star',
     title: 'The Saturated Star',
     subtitle:
-      'Why the brightest star in the frame has the wrong magnitude, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
+      'What a very bright star does to its own measurement, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-saturated-star.webp',

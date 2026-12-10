@@ -35,6 +35,23 @@
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-crumb a { display: inline-block; padding: 5px 0; }
+      section[aria-labelledby="assign-h"] li { padding: 4px 0; line-height: 1.75; }
+      section[aria-labelledby="assign-h"] li a ~ a { display: inline-block; padding: 4px 0; }
+      .ad-back a { display: inline-block; padding: 4px 0; margin-top: var(--space-3); }
+      .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+      .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
+      .ad-facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }
+      .ad-facts > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--space-3); } }
+      .ad-facts dt { align-self: baseline; }
+      .ad-facts dd { margin-bottom: 0; }
+      .ad-facts dd { margin: 0; }
+      @media (min-width: 901px) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+      .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+      .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
@@ -99,7 +116,17 @@ try {
 <p class="doc-eyebrow"><span class="gs-en">Adoption page: classroom activity</span><span class="gs-es" lang="es">Página de adopción: actividad de clase</span></p>
 <h1><span class="gs-en">Orbital motion: why do planets change speed?</span><span class="gs-es" lang="es">Movimiento orbital: ¿por qué cambian de velocidad los planetas?</span></h1>
 <p class="doc-lede"><span class="gs-en">A planet on a fixed elliptical orbit speeds up and slows down, with nothing pushing it and no fuel burned. What is being traded, and what is conserved?</span><span class="gs-es" lang="es">Un planeta en una órbita elíptica fija acelera y frena, sin que nada lo empuje y sin quemar combustible. ¿Qué se intercambia y qué se conserva?</span></p>
+
 </div>
+<section aria-labelledby="formats-h">
+<h2 id="formats-h"><span class="gs-en">The formats</span><span class="gs-es" lang="es">Los formatos</span></h2>
+<div class="doc-table-wrap" tabindex="0"><table class="doc-table"><thead><tr><th scope="col"><span class="gs-en">Where it runs</span><span class="gs-es" lang="es">Dónde se ejecuta</span></th><th scope="col"><span class="gs-en">Time</span><span class="gs-es" lang="es">Tiempo</span></th><th scope="col"><span class="gs-en">Steps</span><span class="gs-es" lang="es">Pasos</span></th><th scope="col"><span class="gs-vh"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></span></th></tr></thead><tbody>
+<tr><td><span class="gs-en">A demonstration</span><span class="gs-es" lang="es">Una demostración</span></td><td>5 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>3</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=demonstration#activity=orbital-speed/demonstration"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
+<tr><td><span class="gs-en">A short route</span><span class="gs-es" lang="es">Una ruta corta</span></td><td>5 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>4</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=route#activity=orbital-speed/route"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
+<tr><td><span class="gs-en">A guided activity</span><span class="gs-es" lang="es">Una actividad guiada</span></td><td>20 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>6</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=guided#activity=orbital-speed/guided"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
+<tr><td><span class="gs-en">A full lab</span><span class="gs-es" lang="es">Un laboratorio completo</span></td><td>50 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>11</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=lab#activity=orbital-speed/lab"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
+</tbody></table></div>
+</section>
 <dl class="ad-facts">
 <div><dt><span class="gs-en">Written for</span><span class="gs-es" lang="es">Escrita para</span></dt><dd><span class="gs-en">Introductory</span><span class="gs-es" lang="es">Introductorio</span></dd></div>
 <div><dt><span class="gs-en">Course it suits</span><span class="gs-es" lang="es">Curso al que se ajusta</span></dt><dd><span class="gs-en">A survey course for non-majors</span><span class="gs-es" lang="es">Un curso general para quienes no estudian ciencias</span></dd></div>
@@ -112,19 +139,10 @@ try {
 <h2 id="question-h"><span class="gs-en">The question it asks</span><span class="gs-es" lang="es">La pregunta que plantea</span></h2>
 <p><span class="gs-en">A planet on a fixed elliptical orbit speeds up and slows down, with nothing pushing it and no fuel burned. What is being traded, and what is conserved?</span><span class="gs-es" lang="es">Un planeta en una órbita elíptica fija acelera y frena, sin que nada lo empuje y sin quemar combustible. ¿Qué se intercambia y qué se conserva?</span></p>
 </section>
-<section aria-labelledby="formats-h">
-<h2 id="formats-h"><span class="gs-en">The formats</span><span class="gs-es" lang="es">Los formatos</span></h2>
-<div class="doc-table-wrap" tabindex="0"><table class="doc-table"><thead><tr><th scope="col"><span class="gs-en">Where it runs</span><span class="gs-es" lang="es">Dónde se ejecuta</span></th><th scope="col"><span class="gs-en">Time</span><span class="gs-es" lang="es">Tiempo</span></th><th scope="col"><span class="gs-en">Steps</span><span class="gs-es" lang="es">Pasos</span></th><th scope="col"><span class="gs-vh"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></span></th></tr></thead><tbody>
-<tr><td><span class="gs-en">A demonstration</span><span class="gs-es" lang="es">Una demostración</span></td><td>5 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>3</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=demonstration#activity=orbital-speed/demonstration"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
-<tr><td><span class="gs-en">A short route</span><span class="gs-es" lang="es">Una ruta corta</span></td><td>5 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>4</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=route#activity=orbital-speed/route"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
-<tr><td><span class="gs-en">A guided activity</span><span class="gs-es" lang="es">Una actividad guiada</span></td><td>20 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>6</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=guided#activity=orbital-speed/guided"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
-<tr><td><span class="gs-en">A full lab</span><span class="gs-es" lang="es">Un laboratorio completo</span></td><td>50 <span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span></td><td>11</td><td><a class="ui-button" href="/?activity=orbital-speed&amp;format=lab#activity=orbital-speed/lab"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a></td></tr>
-</tbody></table></div>
-</section>
 <p class="doc-note" id="ad-band-note"><span class="gs-en">Editorial estimate; no observed class data.</span><span class="gs-es" lang="es">Estimación editorial; sin datos observados en clase.</span></p>
 <p><span class="gs-en">Everything for this activity is on its investigation page.</span><span class="gs-es" lang="es">Todo lo de esta actividad está en la página de su investigación.</span></p>
 <p><span class="gs-en">Where the key is: each investigation’s card on the instructor resources page holds its answer key and teaching notes, and an activity cut from it uses the same key. The page explains how to ask for the passphrase.</span><span class="gs-es" lang="es">Dónde está la clave: la tarjeta de cada investigación en la página de recursos para docentes tiene su clave de respuestas y sus notas docentes, y una actividad recortada de ella usa la misma clave. La página explica cómo pedir la frase de acceso.</span></p>
-<p><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
+<p class="ad-back"><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
     </main>
     <!-- shell:footer -->
 <footer class="gs-foot">
