@@ -1492,12 +1492,12 @@ export const MANIFEST = [
     title: 'Un planeta, todos los métodos',
     subtitle:
       'Sigue a un planeta por el tránsito, la curva de velocidades, el ajuste conjunto y la lista de comprobación, y anota cada registro con su incertidumbre',
-    duration: '10-14 min',
+    duration: '12-16 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/one-planet-every-method.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 8,
+    gradedCount: 6,
     objectiveCount: 4,
   },
   {
@@ -1509,8 +1509,8 @@ export const MANIFEST = [
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/what-kinds-of-planets-exist.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 3,
+    stepCount: 8,
+    gradedCount: 4,
     objectiveCount: 4,
   },
   {

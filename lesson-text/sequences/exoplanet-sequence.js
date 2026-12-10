@@ -6,7 +6,7 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
     'Decir qué da un tránsito (una razón de radios, una profundidad, la forma) y qué da una curva de velocidades (una amplitud), y que una densidad necesita las dos',
     'Leer la densidad de un planeta con su incertidumbre en un ajuste conjunto, y decir qué parte de esa incertidumbre es de la estrella',
     'Decir que un candidato que supera una lista de comprobación no está validado, y qué debe llevar un informe además de los valores',
-    'Decir qué lleva un registro por método: su valor, su incertidumbre, su método y su suposición',
+    'Escribir un registro por método, a partir de tus propias lecturas: su valor, su incertidumbre, su método y su suposición',
   ],
   steps: {
     'two-methods-one-planet': {
@@ -41,36 +41,26 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
     },
     'read-the-record': {
       title: 'Lee la densidad y lo que lleva',
-      body: `Con la masa de la estrella incierta en un 5 por ciento, su radio en un 3,5 y los dos correlacionados (los valores con que se abre el panel), lee la <strong>densidad media</strong> del planeta y su <strong>incertidumbre a una sigma</strong> (el «más menos») en g/cm³. Un valor sin su incertidumbre todavía no es un registro.`,
+      body: `El panel se abre con la estrella tomada como exacta. Pon la <strong>incertidumbre de la masa</strong> de la estrella en 5 por ciento y la <strong>incertidumbre de su radio</strong> en 3,5 por ciento, con la correlación en 0,5, como lo estaría una estrella declarada. Luego toma del panel la <strong>densidad media</strong> del planeta y su <strong>incertidumbre a una sigma</strong> (el «más menos»). Un valor sin su incertidumbre todavía no es un registro.`,
       fields: [
         { label: 'Densidad media' },
         { label: 'Su incertidumbre a una sigma (más menos)' },
       ],
     },
-    'the-star-share': {
-      title: 'Cuánto es de la estrella',
-      body: `La incertidumbre de la densidad tiene dos fuentes: los datos del propio planeta (el tránsito y las velocidades) y la masa y el radio declarados de la estrella. Pon las dos incertidumbres de la estrella en <strong>0</strong> y lee otra vez la incertidumbre de la densidad, y luego vuelve a ponerlas.`,
+    'star-share-hunt': {
+      title: 'Dónde la parte de la estrella llega a la mitad',
+      body: `La incertidumbre de la densidad tiene dos fuentes: los datos propios del planeta (el tránsito y las velocidades) y la masa y el radio declarados de la estrella. El panel se abre con la estrella tomada como exacta, así que solo cuentan los datos. Sube juntas la <strong>incertidumbre de la masa</strong> y la <strong>incertidumbre del radio</strong> de la estrella, un paso cada vez, y mira la parte de la varianza de la densidad que es de la estrella. Busca el ajuste en el que la parte de la estrella se acerca más a la de los datos, que es una mitad.`,
+      fields: [
+        { label: 'La incertidumbre de la estrella (masa y radio puestos a ella) donde su parte se acerca más a la mitad' },
+      ],
+    },
+    'record-density': {
+      title: 'Escribe el registro de la densidad',
+      body: `Usa la densidad y la incertidumbre que tomaste, y el ajuste que encontraste para la parte de la estrella. Un registro tiene cuatro partes: el <strong>valor</strong>, su <strong>incertidumbre</strong>, el <strong>método</strong> que lo dio y la <strong>suposición</strong> en que se apoya.`,
       prompt:
-        '¿Qué fracción de la varianza de la densidad viene de la incertidumbre de la estrella con los valores iniciales?',
-      options: [
-        'Cerca de la mitad: los datos del planeta y la estrella aportan una parte parecida',
-        'Casi nada: los datos deciden la densidad y la estrella solo fija una escala',
-        'Casi todo: los datos no aportan nada',
-        'No se puede decir sin conocer la densidad verdadera del planeta',
-      ],
-      hints: [
-        'La lectura da la parte de la varianza que añade la estrella. Con la estrella exacta, la incertidumbre baja de 13,8 a cerca de 10 por ciento.',
-      ],
-      because:
-        'Cerca de la mitad (el 46 por ciento de la varianza). Con la estrella tomada como exacta, la densidad sigue siendo incierta en cerca de un 10 por ciento por los datos del planeta, y la masa y el radio de la estrella añaden el resto. Una estrella mejor ayudaría tanto como una curva de luz mejor.',
-      misconceptions: [
-        {
-          say: 'La estrella no es solo una escala: su radio fija el radio del planeta y su masa fija la masa del planeta, y la densidad hereda las dos.',
-        },
-        {
-          say: 'Los datos sí aportan: con la estrella exacta la densidad sigue siendo incierta en cerca de un 10 por ciento.',
-        },
-      ],
+        'Escribe el registro de la densidad media del planeta: su valor, su incertidumbre, su método y su suposición, a partir de tus propias lecturas.',
+      rubric:
+        'Valor: unos 0,365 g/cm³. Incertidumbre: más o menos unos 0,050 g/cm³ (una sigma, cerca del 14 por ciento), con cerca de la mitad de la varianza de la estrella con las incertidumbres estelares de apertura de 5 y 3,5 por ciento. Método: el ajuste conjunto del tránsito (el radio en radios estelares) y las velocidades (la masa, con la masa de la estrella dentro). Suposición: la masa y el radio de la estrella declarados (1,10 y 1,15 unidades solares, con sus incertidumbres y una correlación de 0,5), una órbita circular con un solo planeta, y un sistema sintético. Un registro que da el valor sin la incertidumbre, o que no nombra ninguna suposición sobre la estrella, todavía no está completo.',
     },
     'a-dip-is-a-candidate': {
       title: '¿Es un planeta?',
@@ -96,10 +86,18 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
         },
       ],
     },
+    'record-verdict': {
+      title: 'Escribe el registro del candidato',
+      body: `El candidato del paso anterior superó las profundidades pares e impares, un segundo eclipse medio periodo después y dónde cae la luz en el cielo. Su fila del informe tiene las mismas cuatro partes que la de la densidad.`,
+      prompt:
+        'Escribe el registro del veredicto de comprobación del candidato: su valor, su incertidumbre, su método y su suposición.',
+      rubric:
+        'Valor: superó las tres pruebas (no rechazado), no validado. Incertidumbre: no es un número de estas pruebas; los falsos positivos que ninguna de las tres puede ver siguen abiertos, y se listan los fallos y las pruebas sin decidir. Método: la lista de tres pruebas (profundidades pares e impares, un segundo eclipse, dónde cae la luz). Suposición: que las pruebas habrían rechazado los falsos positivos a los que son sensibles, en un sistema sintético distinto del de la densidad; validar necesita la verosimilitud de cada alternativa, que un recuento de pruebas superadas no da.',
+    },
     'the-record': {
       title: 'El registro',
-      body: `Un informe de este planeta lleva una fila por cada cosa que dice, y cada fila tiene su <strong>valor</strong>, su <strong>incertidumbre</strong>, su <strong>método</strong> y su <strong>suposición</strong>: el periodo (el tránsito), la profundidad del 1,40 por ciento (el tránsito), la amplitud de velocidad de 85,6 m/s (las velocidades), la masa de 0,684 &plusmn; 0,024 masas de Júpiter (el ajuste conjunto, con la masa de la estrella dentro), el radio de 1,325 &plusmn; 0,064 radios de Júpiter (el ajuste conjunto, en radios estelares y por tanto con el radio de la estrella dentro), la densidad de 0,365 &plusmn; 0,050 g/cm³ y, junto a ellas, la fila de la comprobación: <em>supera tres pruebas, no validado</em>.
-             \n\nHay dos cosas que van en el informe y no son valores: la parte de cada incertidumbre que es de la estrella, porque dice dónde ayudaría una medida mejor, y los fallos y las pruebas sin decidir, porque quien lee necesita saber qué se intentó. Los pasos más profundos ponen el cuarto método, un eclipse, junto a estos.`,
+      body: `Pon tus dos registros junto a las filas que lleva un informe de este planeta. Cada fila tiene su <strong>valor</strong>, su <strong>incertidumbre</strong>, su <strong>método</strong> y su <strong>suposición</strong>: el periodo (el tránsito), la profundidad del 1,40 por ciento (el tránsito), la amplitud de velocidad de 85,6 m/s (las velocidades), la masa de 0,684 &plusmn; 0,024 masas de Júpiter (el ajuste conjunto, con la masa de la estrella dentro), el radio de 1,325 &plusmn; 0,064 radios de Júpiter (el ajuste conjunto, en radios estelares y por tanto con el radio de la estrella dentro), la densidad de 0,365 &plusmn; 0,050 g/cm³ y, junto a ellas, la fila de la comprobación: <em>supera tres pruebas, no validado</em>.
+             \n\nHay dos cosas que van en el informe y no son valores: la parte de cada incertidumbre que es de la estrella, porque dice dónde ayudaría una medida mejor, y los fallos y las pruebas sin decidir, porque quien lee necesita saber qué se intentó. Los pasos más profundos ponen el cuarto método, un eclipse, junto a estos, con la suposición que debe llevar su registro.`,
     },
   },
 };
@@ -120,49 +118,15 @@ export const ONE_PLANET_EVERY_METHOD_DEEPER_ES = {
         off: '0,1184 × 0,1184 × 100.',
       },
     },
-    'what-the-star-costs': {
-      title: 'La parte del propio planeta',
-      body: `Pon las incertidumbres de masa y radio de la estrella en <strong>0</strong>: la incertidumbre de la densidad que queda es solo la de los datos del planeta. Lee el «más menos» y divídelo entre la densidad para obtener un porcentaje.`,
-      prompt:
-        'La incertidumbre de la densidad con la estrella exacta, como porcentaje del valor',
-      hints: ['Léela con las dos incertidumbres de la estrella en 0 %.'],
-      worked:
-        'Cerca del 10,1 por ciento. Con los valores iniciales era 13,8, y las dos partes se suman en cuadratura: la parte de la estrella sola es cerca de 9,3 por ciento, y 10,1² + 9,3² es 13,8².',
-      feedback: {
-        close:
-          'Casi. Lee la incertidumbre relativa de la densidad con las dos incertidumbres de la estrella en 0.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es de unos pocos por ciento a unas pocas decenas, no una décima ni mil.',
-        off: 'Pon las dos incertidumbres de la estrella en 0 % y lee la de la densidad.',
-      },
-    },
-    'a-worse-star': {
-      title: 'Una estrella mal conocida',
-      body: `Ahora pon las incertidumbres de masa y radio de la estrella en <strong>8 por ciento</strong> (el sexto paso de los controles), con la misma correlación, y lee la incertidumbre de la densidad como porcentaje de su valor (el «más menos» entre la densidad).`,
-      prompt:
-        'La incertidumbre de la densidad con la estrella al 8 por ciento, como porcentaje del valor',
-      hints: [
-        'Es más que el 13,8 por ciento de los valores iniciales, y la parte de la estrella crece.',
-      ],
-      worked:
-        'Cerca del 24,1 por ciento, y el 82 por ciento de la varianza es ya de la estrella. Pasado este punto una curva de luz mejor no compra nada: la estrella es el límite, y por eso los parámetros estelares de un anfitrión se miden antes de interpretar sus planetas.',
-      feedback: {
-        close:
-          'Casi. Pon las dos incertidumbres en 8 por ciento y lee la de la densidad.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: son unas pocas decenas de por ciento, no unos pocos ni cientos.',
-        off: 'Las dos incertidumbres de la estrella en 8 por ciento, correlación 0,5: lee la incertidumbre relativa de la densidad.',
-      },
-    },
     'the-eclipse': {
       title: 'Un cuarto método: el eclipse',
-      body: `Cuando un planeta pasa detrás de su estrella, la luz que emite desaparece un rato, y la <strong>profundidad del eclipse</strong> en una banda es el brillo propio del planeta entre el de la estrella. El panel muestra cuatro bandas de un planeta <strong>sintético</strong> (otro sistema, declarado como tal; no se comparó ninguna tabla publicada). Con la luz reflejada en <strong>suponer ninguna</strong>, lee la temperatura de brillo en la banda de 3,2 a 4,0 micras.`,
+      body: `Cuando un planeta pasa detrás de su estrella, la luz que emite desaparece un rato, y la <strong>profundidad del eclipse</strong> en una banda es el brillo propio del planeta entre el de la estrella. El panel muestra cuatro bandas de un planeta <strong>sintético</strong> (otro sistema, declarado como tal; no se comparó ninguna tabla publicada). preparado con la luz reflejada en <strong>suponer ninguna</strong>. Lee la temperatura de brillo en la banda de 3,2 a 4,0 micras, y fíjate en lo que debe llevar el registro de ese número además de él.`,
       prompt: 'La temperatura de brillo en la banda de 3,2 a 4,0 micras',
       hints: [
         'Es la temperatura del cuerpo negro que daría esa profundidad en esa banda.',
       ],
       worked:
-        'Cerca de 2094 K. Es una cota bajo suposiciones que declara la lectura (un cuerpo negro uniforme, sin luz reflejada, una sola capa isoterma): es el lado diurno del planeta en una banda, no su temperatura, y va en el informe con esas palabras.',
+        'Cerca de 2094 K. Es una cota bajo suposiciones que declara la lectura (un cuerpo negro uniforme, sin luz reflejada, una sola capa isoterma): es el lado diurno del planeta en una banda, no su temperatura, y va en el informe con esas palabras. El registro de este número lleva al lado la suposición: toda la profundidad del eclipse es brillo propio del planeta. Si parte fuera luz estelar reflejada, el brillo propio, y con él la temperatura, sería menor.',
       feedback: {
         close:
           'Casi. Lee la fila de 3,2 a 4,0 micras con la luz reflejada en suponer ninguna.',
@@ -179,66 +143,86 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
   subtitle:
     'Lee los planetas por su masa y su radio, y luego la cuadrícula de tamaños y periodos de un sondeo frente a lo que el sondeo podía ver',
   objectives: [
-    'Leer la densidad media de un planeta por su lugar entre las líneas de densidad constante de un diagrama masa-radio, y decir qué dice y qué no dice una densidad baja',
-    'Decir que un sondeo ve más fácilmente los planetas grandes y cercanos, y leer la probabilidad de que recupere un planeta de un tamaño y periodo dados',
+    'Situar un planeta entre los tipos del Sistema Solar por su densidad media en un diagrama masa-radio, y decir qué dice y qué no dice una densidad media',
+    'Predecir qué casillas de la cuadrícula de tamaños y periodos de un sondeo cuenta de menos, y comparar luego el listado con la verdad',
     'Leer una tasa a partir de unos pocos planetas listados, y decir por qué un intervalo sin listados es un límite superior en un sitio y no está acotado en otro',
     'Decir que un diagrama de masa y radio no puede decir si un planeta conserva una atmósfera',
   ],
   steps: {
     'a-diagram-of-planets': {
       title: 'Un diagrama de planetas',
-      body: `Pon cada planeta en una gráfica de su <strong>masa</strong> contra su <strong>radio</strong>, ambos en unidades terrestres, y añade líneas de <strong>densidad media</strong> constante. Los planetas del Sistema Solar caen en grupos: la Tierra, Venus y Mercurio cerca de 5,5 gramos por centímetro cúbico, roca y metal; Júpiter y Saturno cerca de 1,3 y 0,7, sobre todo hidrógeno; Urano y Neptuno cerca de 1,3 a 1,6, en medio.
+      body: `¿Qué tipos de planetas existen, y cuánto de cualquier retrato de ellos es lo que un sondeo podía ver? Dos diagramas responden a mitades distintas. Este pone cada planeta en una gráfica de su <strong>masa</strong> contra su <strong>radio</strong>, ambos en unidades terrestres, y añade líneas de <strong>densidad media</strong> constante. Los planetas del Sistema Solar caen en grupos: la Tierra, Venus y Mercurio cerca de 5,5 gramos por centímetro cúbico, roca y metal; Júpiter y Saturno cerca de 1,3 y 0,7, sobre todo hidrógeno; Urano y Neptuno cerca de 1,3 a 1,6, en medio.
              \n\nEl panel muestra las líneas y el Sistema Solar, con la caja del Júpiter caliente sintético de la investigación <em>Un planeta, todos los métodos</em>, dibujada con su incertidumbre. Nada de esto dice de qué está hecho un planeta; dice qué densidad tiene, y varias mezclas pueden tener una misma densidad.`,
     },
-    'what-the-density-says': {
-      title: 'Qué dice la caja',
-      body: `La caja del Júpiter caliente está en unas 217 masas terrestres y 14,9 radios terrestres, con las líneas de 0,3, 1, 3, 5,51 y 12 gramos por centímetro cúbico alrededor.`,
-      prompt: '¿Qué afirmación apoya su lugar?',
+    'place-among-the-planets': {
+      title: 'Dónde está entre los planetas',
+      body: `Busca el punto del Júpiter caliente sintético y su caja entre los puntos verdes de los planetas del Sistema Solar, y lee su fila <em>Densidad</em> frente a las líneas. <em>¿De qué está hecho?</em> lee qué dice una densidad sobre la composición; aquí la pregunta es dónde pone a este planeta entre los planetas que conocemos.`,
+      prompt: '¿Qué afirmación apoya su lugar entre los planetas del Sistema Solar?',
       options: [
-        'Su densidad es cerca de 0,37 g/cm³, muy por debajo de cualquier roca: la mayor parte de su volumen debe ser un gas ligero',
-        'Está hecho sobre todo de roca, porque es pesado',
+        'Su densidad media está por debajo de la de cualquier planeta del Sistema Solar, la de Saturno incluida: es un tipo de planeta que el Sistema Solar no tiene',
         'Es un gemelo de Júpiter, porque tiene casi la misma masa',
-        'Tiene una atmósfera fina, porque su densidad es baja',
+        'Está hecho sobre todo de roca, porque es pesado',
+        'Se parece a Saturno, porque tienen la misma densidad',
       ],
       hints: [
-        'Busca la línea de densidad constante más cercana y compárala con la línea de 5,51 de la Tierra.',
+        'Compáralo por densidad, no por masa: ¿qué línea tiene más cerca, y qué puntos del Sistema Solar quedan por encima y por debajo de esa línea?',
       ],
       because:
-        'Una densidad entre 0,3 y 0,4 g/cm³ está muy por debajo de la roca, así que gran parte del volumen es un gas de baja densidad. Un diagrama puede decir tanto; no puede decir cómo se mezclan el gas y un posible núcleo, y no dice nada del grosor de una atmósfera.',
+        'Su densidad media está cerca de la línea de 0,3, por debajo de la de Saturno, el planeta más ligero del Sistema Solar. Por masa se parece a Júpiter y por densidad a ninguno de nuestros planetas: un planeta tan grande y tan ligero es un tipo que el Sistema Solar no tiene. Una densidad dice a qué familia pertenece un planeta, no de qué está hecho.',
       misconceptions: [
+        {
+          say: 'Júpiter es más denso (1,33 g/cm³) y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
+        },
         {
           say: 'La masa sola no es densidad: este planeta es pesado y muy grande, y el gran volumen da la densidad baja.',
         },
         {
-          say: 'Júpiter es más denso (1,33 g/cm³) y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
+          say: 'Saturno es el planeta más ligero del Sistema Solar, pero el punto de este planeta queda por debajo, más cerca de la línea de 0,3 que Saturno.',
         },
       ],
     },
     'what-the-survey-sees': {
       title: 'Lo que un sondeo podía ver',
-      body: `Un diagrama de los planetas que halló un sondeo es un diagrama de lo que el sondeo <em>podía</em> hallar. El panel muestra, para un sondeo sintético de 2000 estrellas, la probabilidad de que se recupere un planeta en tránsito de un tamaño y un periodo dados: la <strong>eficiencia</strong>. Combina la caída menos profunda de un planeta pequeño, los menos tránsitos de un periodo largo y la propia búsqueda del sondeo. Los planetas sintéticos salen de una verdad conocida, así que los pasos siguientes pueden decir cuánto se aleja el recuento del sondeo de ella.`,
+      body: `Un diagrama de los planetas que halló un sondeo es un diagrama de lo que el sondeo <em>halló</em>. El panel es la cuadrícula de un sondeo sintético de 2000 estrellas: para cada casilla de tamaño de planeta y periodo orbital lista cuántos planetas halló el sondeo y la tasa por estrella en que la completitud del sondeo convierte ese recuento. Los planetas sintéticos se sortearon de una verdad conocida, que el panel oculta hasta que activas <strong>Mostrar las tasas verdaderas</strong>.`,
     },
-    'larger-is-easier': {
-      title: 'Más grande es más fácil',
-      body: `Con periodos de 32 a 64 días, el panel da la eficiencia de los planetas de 0,5 a 1 radios terrestres y de los de 4 a 8 radios terrestres.`,
-      prompt: '¿Cómo se comparan?',
+    'which-bins-are-missed': {
+      title: 'Dónde un sondeo cuenta de menos',
+      body: `Cuatro casillas de la cuadrícula, por radio del planeta y periodo orbital. La verdad sigue oculta. Piensa qué tiene que hacer un sondeo de tránsitos para hallar un planeta en cada uno.`,
+      prompt:
+        '¿En cuál de estas casillas se quedará el listado del sondeo más corto respecto de los planetas que hay?',
       options: [
-        'Los planetas grandes se recuperan unas cuatro veces más a menudo (81 por ciento frente a 20), así que un recuento de planetas grandes está más cerca de la verdad',
-        'Se recuperan por igual, porque el periodo es el mismo',
-        'Los planetas pequeños se recuperan más a menudo, porque hay más',
-        'Ninguno se recupera, porque 32 a 64 días es demasiado largo para un sondeo',
+        'Planetas de 4 a 8 radios terrestres con periodos de 2 a 4 días',
+        'Planetas de 4 a 8 radios terrestres con periodos de 32 a 64 días',
+        'Planetas de 0,5 a 1 radios terrestres con periodos de 32 a 64 días',
+        'Planetas de 0,5 a 1 radios terrestres con periodos de 128 a 256 días',
       ],
       hints: [
-        'Lee las dos barras del panel en el intervalo de periodos de 32 a 64 días.',
+        'Un sondeo tiene que ver la caída al menos unas cuantas veces, y la caída de un planeta pequeño es poco profunda.',
       ],
       because:
-        'La eficiencia entre 32 y 64 días es 81 por ciento para 4 a 8 radios terrestres y 20 por ciento para 0,5 a 1: la caída de un planeta pequeño es poco profunda, y el sondeo halla uno de cada cinco. La abundancia no cambia la probabilidad de recuperar un planeta dado; cambia cuántos hay que recuperar.',
+        'Planetas pequeños en periodos largos: sus caídas son poco profundas y ocurren con demasiada poca frecuencia para que el sondeo las vea a menudo. En cualquier casilla de ese tipo casi todos se pierden, así que un listado corto allí es una prueba débil de cuántos existen.',
+    },
+    'truth-beside-the-count': {
+      title: 'El listado junto a la verdad',
+      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de período orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
+      prompt: '¿Qué muestran las cuatro casillas sobre el listado de un sondeo?',
+      options: [
+        'El listado es una medida razonable de la verdad donde el sondeo buscó a fondo y una mala donde apenas podía ver: la casilla de planetas pequeños en los periodos más largos es la más lejana de la verdad',
+        'El listado coincide con la verdad en todas las casillas, porque un sondeo lista todos los planetas que hay',
+        'El listado está más lejos de la verdad para los planetas grandes, porque hay menos',
+        'La verdad es la misma en todas las casillas, así que las diferencias son ruido',
+      ],
+      hints: [
+        'Compara el recuento listado con la verdad en cada casilla y pregunta en cuál de las cuatro el listado es la fracción más pequeña de ella.',
+      ],
+      because:
+        'Donde el sondeo buscó a fondo, un listado vacío o corto es una afirmación justa de lo que hay (la casilla de planetas grandes y cercanos tiene pocos en la verdad). Donde apenas podía ver, el mismo listado corto está junto a una tasa verdadera grande: los planetas pequeños en los periodos más largos abundan y casi ninguno figura en el listado. Una tasa de una casilla débil necesita la completitud declarada, y la verdad, que un sondeo real nunca tiene, es lo que muestra cuánto se equivoca el listado en bruto.',
       misconceptions: [
         {
-          say: 'El periodo es el mismo, pero la caída no: la del planeta pequeño es mucho menos profunda y a menudo se pierde en el ruido.',
+          say: 'Un sondeo lista lo que pudo ver; con la verdad activada puedes comparar las dos cosas, y se separan en las casillas débiles.',
         },
         {
-          say: 'Cuántos planetas hay no es lo mismo que la probabilidad de hallar uno que está ahí; la eficiencia es lo segundo.',
+          say: 'Cuántos planetas hay no es lo mismo que la probabilidad de hallar uno que está ahí: los planetas grandes son fáciles de ver, así que el sondeo recupera casi todos.',
         },
       ],
     },
@@ -253,7 +237,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
     'what-an-atmosphere-needs': {
       title: '¿Podría tener una atmósfera?',
       body: `Una pregunta natural es si un planeta de una masa y un radio dados conserva un gas, y el diagrama no la responde. Una densidad baja dice que el planeta <em>tiene</em> una envoltura gruesa; si un mundo pequeño y caliente puede <em>retener</em> una es un equilibrio entre lo rápido que se mueve el gas a su temperatura y lo que tarda en escapar, y depende de la luz de la estrella a lo largo del tiempo, que ningún diagrama de masa y radio lleva.
-             \n\nEl cálculo del escape de un gas de un mundo quedó fuera de esta unidad, así que este es un paso de lectura y no una investigación. La afirmación honesta de este diagrama es la de la caja: una densidad media, con su incertidumbre, y nada sobre lo que un planeta conserva.`,
+             \n\nEsta investigación no tiene un instrumento para el escape de un gas de un mundo, así que este paso es lectura y no se mide nada. La afirmación honesta desde este diagrama es la de la caja: una densidad media, con su incertidumbre, y nada sobre lo que un planeta conserva.`,
     },
     'kinds-and-what-they-hide': {
       title: 'Tipos, y lo que oculta cada diagrama',
@@ -278,20 +262,6 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: un gigante gaseoso tiene cerca de una cuarta parte de la densidad de la Tierra, no diez veces ni una décima.',
         off: '5,51 × 317,8 / 10,96³.',
-      },
-    },
-    'efficiency-ratio': {
-      title: 'Cuánto más fácil',
-      body: `Entre 32 y 64 días la eficiencia es 81 por ciento para planetas de 4 a 8 radios terrestres y 20 por ciento para planetas de 0,5 a 1.`,
-      prompt: '¿Cuántas veces es más probable recuperar el planeta grande?',
-      hints: ['Divide la eficiencia mayor entre la menor.'],
-      worked:
-        '81 / 20 = 4,05, que es 4,0 con la precisión que da el panel. Para contar los planetas pequeños con honradez, cada uno listado tiene que representar unos cinco que había.',
-      feedback: {
-        close: 'Casi. Divide 81 entre 20.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la razón es unos pocos, no decenas.',
-        off: '81 / 20.',
       },
     },
     'an-upper-limit': {
