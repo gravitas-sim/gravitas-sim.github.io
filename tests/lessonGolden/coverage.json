@@ -13,10 +13,10 @@
     "binary-star-planets",
     "black-holes",
     "tides",
+    "a-binary-stars-orbit",
     "a-night-at-the-telescope",
     "color-and-temperature",
     "extending-an-experiment",
-    "phases-and-eclipses",
     "plan-an-exposure",
     "power-law-gravity",
     "propose-an-observation",
@@ -230,6 +230,9 @@
       "key:explore.canvas",
       "key:read.allowInspector"
     ],
+    "a-binary-stars-orbit": [
+      "key:measure.hints"
+    ],
     "a-night-at-the-telescope": [
       "key:question.reflect"
     ],
@@ -238,9 +241,6 @@
     ],
     "extending-an-experiment": [
       "key:measure.compute"
-    ],
-    "phases-and-eclipses": [
-      "key:measure.hints"
     ],
     "plan-an-exposure": [
       "key:predict.range"
@@ -330,14 +330,14 @@
   ],
   "totals": {
     "investigations": 120,
-    "steps": 2039,
+    "steps": 2042,
     "activityCuts": 6,
     "lessonTokens": 189,
     "activityTokens": 29,
     "stepTypes": {
       "read": 379,
-      "predict": 239,
-      "measure": 548,
+      "predict": 240,
+      "measure": 550,
       "ellipse": 1,
       "question": 729,
       "explore": 142,

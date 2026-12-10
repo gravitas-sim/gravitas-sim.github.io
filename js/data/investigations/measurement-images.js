@@ -873,7 +873,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
       sid: 'predict-the-noise',
       type: 'predict',
       kind: 'estimate',
-      unit: 'sources',
+      unit: 'count',
       reveal: 'what-a-list-cannot-say',
       title: 'How many of the new sources are noise?',
       body: `Lower the threshold from 4 to 2.5 sigma and the list grows by 14 sources. A list does
@@ -892,9 +892,9 @@ export const WHAT_IS_IN_THIS_FIELD = {
              to shown. Take how many sources are listed, and how many of them are not a star
              that was placed.`,
       fields: [
-        TAKE('n', 'Sources listed', 'sources', { unit: 'sources', want: '44' }),
+        TAKE('n', 'Sources listed', 'sources', { unit: 'count', want: '44' }),
         TAKE('noise', 'Sources that are not a star that was placed', 'false', {
-          unit: 'sources',
+          unit: 'count',
           want: '7',
         }),
       ],

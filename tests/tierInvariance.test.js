@@ -98,7 +98,9 @@ describe('render-only reductions', () => {
 });
 
 describe('a result computed from fewer draws', () => {
-  const step = A_BINARY_STARS_ORBIT.steps.find(s => s.sid === 'the-mass-sum');
+  const step = A_BINARY_STARS_ORBIT.steps.find(
+    s => s.sid === 'the-mass-of-the-pair'
+  );
   let W;
   beforeAll(async () => {
     const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
@@ -112,9 +114,10 @@ describe('a result computed from fewer draws', () => {
     const f = W.orbitView({ n: 12, model: 0, plx: 100 });
     const two = x => Number(x.toFixed(2));
     return {
+      a: Number(f.fit.elements.a.value.toFixed(3)),
+      P: two(f.fit.elements.P.value),
+      plx: 100,
       m: two(f.mass.value),
-      lo: two(f.mass.intervals[0].lo),
-      hi: two(f.mass.intervals[0].hi),
     };
   };
   const binary = () => W.IMAGING_WIDGETS.find(w => w.id === 'binary-orbit');

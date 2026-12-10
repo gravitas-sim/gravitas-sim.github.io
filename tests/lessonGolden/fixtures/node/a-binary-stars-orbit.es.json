@@ -1,0 +1,1029 @@
+{
+ "id": "a-binary-stars-orbit",
+ "locale": "es",
+ "title": "La órbita de una estrella binaria",
+ "steps": 15,
+ "depths": [
+  [
+   "core",
+   10
+  ],
+  [
+   "quantitative",
+   12
+  ],
+  [
+   "advanced",
+   15
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "predict-the-circle",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-refusal-says",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "which-count-to-trust",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  },
+  {
+   "sid": "from-arcseconds-to-au",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.1,
+   "grades": [
+    [
+     "9,08",
+     true,
+     "correct",
+     9.08,
+     null,
+     false,
+     null
+    ],
+    [
+     "9,13",
+     true,
+     "correct",
+     9.13,
+     null,
+     false,
+     null
+    ],
+    [
+     "9,38",
+     false,
+     "incorrect",
+     9.38,
+     null,
+     false,
+     null
+    ],
+    [
+     "9,08 AU",
+     true,
+     "correct",
+     9.08,
+     "AU",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "say-what-the-sum-needs",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  },
+  {
+   "sid": "the-mass-by-hand",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.1,
+   "grades": [
+    [
+     "3,75",
+     true,
+     "correct",
+     3.75,
+     null,
+     false,
+     null
+    ],
+    [
+     "3,8",
+     true,
+     "correct",
+     3.8,
+     null,
+     false,
+     null
+    ],
+    [
+     "4,05",
+     false,
+     "incorrect",
+     4.05,
+     null,
+     false,
+     null
+    ],
+    [
+     "3,75 M_sun",
+     true,
+     "correct",
+     3.75,
+     "M_sun",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "a-nearer-star",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.4,
+   "grades": [
+    [
+     "7,3",
+     true,
+     "correct",
+     7.3,
+     null,
+     false,
+     null
+    ],
+    [
+     "7,5",
+     true,
+     "correct",
+     7.5,
+     null,
+     false,
+     null
+    ],
+    [
+     "8,5",
+     false,
+     "incorrect",
+     8.5,
+     null,
+     false,
+     null
+    ],
+    [
+     "7,3 M_sun",
+     true,
+     "correct",
+     7.3,
+     "M_sun",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "eight-epochs",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.3,
+   "grades": [
+    [
+     "2,5",
+     true,
+     "correct",
+     2.5,
+     null,
+     false,
+     null
+    ],
+    [
+     "2,65",
+     true,
+     "correct",
+     2.65,
+     null,
+     false,
+     null
+    ],
+    [
+     "3,4",
+     false,
+     "incorrect",
+     3.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "2,5",
+     true,
+     "correct",
+     2.5,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "the-node",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "the-reference-frame",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "a-binary-stars-orbit",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:which-count-to-trust": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:from-arcseconds-to-au": "9,08",
+    "a-binary-stars-orbit:from-arcseconds-to-au:locale": "es",
+    "a-binary-stars-orbit:say-what-the-sum-needs": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:the-mass-by-hand": "3,75",
+    "a-binary-stars-orbit:the-mass-by-hand:locale": "es",
+    "a-binary-stars-orbit:a-nearer-star": "7,3",
+    "a-binary-stars-orbit:a-nearer-star:locale": "es",
+    "a-binary-stars-orbit:eight-epochs": "2,5",
+    "a-binary-stars-orbit:eight-epochs:locale": "es",
+    "a-binary-stars-orbit:the-node": 2,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "attempts": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:from-arcseconds-to-au": 1,
+    "a-binary-stars-orbit:the-mass-by-hand": 1,
+    "a-binary-stars-orbit:a-nearer-star": 1,
+    "a-binary-stars-orbit:eight-epochs": 1,
+    "a-binary-stars-orbit:the-node": 1,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "visited": [
+    "twelve-positions",
+    "predict-the-circle",
+    "a-circle-tried",
+    "what-the-refusal-says",
+    "the-orbit-at-three-counts",
+    "which-count-to-trust",
+    "from-arcseconds-to-au",
+    "the-mass-of-the-pair",
+    "say-what-the-sum-needs",
+    "the-mass-by-hand",
+    "a-nearer-star",
+    "eight-epochs",
+    "the-node",
+    "the-reference-frame",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:which-count-to-trust": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:from-arcseconds-to-au": "9,08",
+    "a-binary-stars-orbit:from-arcseconds-to-au:locale": "es",
+    "a-binary-stars-orbit:say-what-the-sum-needs": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:the-mass-by-hand": "3,75",
+    "a-binary-stars-orbit:the-mass-by-hand:locale": "es",
+    "a-binary-stars-orbit:a-nearer-star": "7,3",
+    "a-binary-stars-orbit:a-nearer-star:locale": "es",
+    "a-binary-stars-orbit:eight-epochs": "2,5",
+    "a-binary-stars-orbit:eight-epochs:locale": "es",
+    "a-binary-stars-orbit:the-node": 2,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "attempts": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:from-arcseconds-to-au": 1,
+    "a-binary-stars-orbit:the-mass-by-hand": 1,
+    "a-binary-stars-orbit:a-nearer-star": 1,
+    "a-binary-stars-orbit:eight-epochs": 1,
+    "a-binary-stars-orbit:the-node": 1,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "visited": [
+    "a-circle-tried",
+    "a-nearer-star",
+    "eight-epochs",
+    "from-arcseconds-to-au",
+    "predict-the-circle",
+    "say-what-the-sum-needs",
+    "the-mass-by-hand",
+    "the-mass-of-the-pair",
+    "the-node",
+    "the-orbit-at-three-counts",
+    "the-reference-frame",
+    "twelve-positions",
+    "what-the-refusal-says",
+    "what-you-worked-out",
+    "which-count-to-trust"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "a-binary-stars-orbit",
+    "title": "La órbita de una estrella binaria",
+    "stepCount": 15
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "twelve-positions",
+     "predict-the-circle",
+     "a-circle-tried",
+     "what-the-refusal-says",
+     "the-orbit-at-three-counts",
+     "which-count-to-trust",
+     "from-arcseconds-to-au",
+     "the-mass-of-the-pair",
+     "say-what-the-sum-needs",
+     "the-mass-by-hand",
+     "a-nearer-star",
+     "eight-epochs",
+     "the-node",
+     "the-reference-frame",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "a-binary-stars-orbit:predict-the-circle": 1,
+     "a-binary-stars-orbit:what-the-refusal-says": 1,
+     "a-binary-stars-orbit:which-count-to-trust": "A fixed sentence for the golden.",
+     "a-binary-stars-orbit:from-arcseconds-to-au": "9,08",
+     "a-binary-stars-orbit:from-arcseconds-to-au:locale": "es",
+     "a-binary-stars-orbit:say-what-the-sum-needs": "A fixed sentence for the golden.",
+     "a-binary-stars-orbit:the-mass-by-hand": "3,75",
+     "a-binary-stars-orbit:the-mass-by-hand:locale": "es",
+     "a-binary-stars-orbit:a-nearer-star": "7,3",
+     "a-binary-stars-orbit:a-nearer-star:locale": "es",
+     "a-binary-stars-orbit:eight-epochs": "2,5",
+     "a-binary-stars-orbit:eight-epochs:locale": "es",
+     "a-binary-stars-orbit:the-node": 2,
+     "a-binary-stars-orbit:the-reference-frame": 1
+    },
+    "attempts": {
+     "a-binary-stars-orbit:predict-the-circle": 1,
+     "a-binary-stars-orbit:what-the-refusal-says": 1,
+     "a-binary-stars-orbit:from-arcseconds-to-au": 1,
+     "a-binary-stars-orbit:the-mass-by-hand": 1,
+     "a-binary-stars-orbit:a-nearer-star": 1,
+     "a-binary-stars-orbit:eight-epochs": 1,
+     "a-binary-stars-orbit:the-node": 1,
+     "a-binary-stars-orbit:the-reference-frame": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "twelve-positions",
+     "fingerprint": "read|-|binary-orbit|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "predict-the-circle",
+     "fingerprint": "predict|-|binary-orbit|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 2,
+     "sid": "a-circle-tried",
+     "fingerprint": "measure|-|binary-orbit|-|chi2|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "what-the-refusal-says",
+     "fingerprint": "question|choice|binary-orbit|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 4,
+     "sid": "the-orbit-at-three-counts",
+     "fingerprint": "measure|-|binary-orbit|-|p8+s8+p10+s10+p12+s12|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "which-count-to-trust",
+     "fingerprint": "question|short|binary-orbit|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 6,
+     "sid": "from-arcseconds-to-au",
+     "fingerprint": "question|numeric|binary-orbit|-|-|-|a=9.08;t=0.1;u=AU",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "the-mass-of-the-pair",
+     "fingerprint": "measure|-|binary-orbit|-|a+P+plx+m|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "say-what-the-sum-needs",
+     "fingerprint": "question|short|binary-orbit|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "the-mass-by-hand",
+     "fingerprint": "question|numeric|binary-orbit|-|-|-|a=3.75;t=0.1;u=M_sun",
+     "optionCount": null
+    },
+    {
+     "index": 10,
+     "sid": "a-nearer-star",
+     "fingerprint": "question|numeric|binary-orbit|-|-|-|a=7.3;t=0.4;u=M_sun",
+     "optionCount": null
+    },
+    {
+     "index": 11,
+     "sid": "eight-epochs",
+     "fingerprint": "question|numeric|binary-orbit|-|-|-|a=2.5;t=0.3",
+     "optionCount": null
+    },
+    {
+     "index": 12,
+     "sid": "the-node",
+     "fingerprint": "question|choice|binary-orbit|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 13,
+     "sid": "the-reference-frame",
+     "fingerprint": "question|choice|binary-orbit|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 14,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|binary-orbit|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:which-count-to-trust": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:from-arcseconds-to-au": "9,08",
+    "a-binary-stars-orbit:from-arcseconds-to-au:locale": "es",
+    "a-binary-stars-orbit:say-what-the-sum-needs": "A fixed sentence for the golden.",
+    "a-binary-stars-orbit:the-mass-by-hand": "3,75",
+    "a-binary-stars-orbit:the-mass-by-hand:locale": "es",
+    "a-binary-stars-orbit:a-nearer-star": "7,3",
+    "a-binary-stars-orbit:a-nearer-star:locale": "es",
+    "a-binary-stars-orbit:eight-epochs": "2,5",
+    "a-binary-stars-orbit:eight-epochs:locale": "es",
+    "a-binary-stars-orbit:the-node": 2,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "attempts": {
+    "a-binary-stars-orbit:predict-the-circle": 1,
+    "a-binary-stars-orbit:what-the-refusal-says": 1,
+    "a-binary-stars-orbit:from-arcseconds-to-au": 1,
+    "a-binary-stars-orbit:the-mass-by-hand": 1,
+    "a-binary-stars-orbit:a-nearer-star": 1,
+    "a-binary-stars-orbit:eight-epochs": 1,
+    "a-binary-stars-orbit:the-node": 1,
+    "a-binary-stars-orbit:the-reference-frame": 1
+   },
+   "visited": [
+    "a-circle-tried",
+    "a-nearer-star",
+    "eight-epochs",
+    "from-arcseconds-to-au",
+    "predict-the-circle",
+    "say-what-the-sum-needs",
+    "the-mass-by-hand",
+    "the-mass-of-the-pair",
+    "the-node",
+    "the-orbit-at-three-counts",
+    "the-reference-frame",
+    "twelve-positions",
+    "what-the-refusal-says",
+    "what-you-worked-out",
+    "which-count-to-trust"
+   ],
+   "stepIndex": 14,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-a-binary-stars-orbit",
+  "record": {
+   "ids": [
+    "golden-a-binary-stars-orbit"
+   ],
+   "rows": [
+    [
+     "golden-a-binary-stars-orbit",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "4fdff50d942d6f785bd6ec629fb916701a0ad763f24d10565c6a1e9a29992862"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-circle",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-refusal-says",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "which-count-to-trust",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "from-arcseconds-to-au",
+     "value": "9,08",
+     "locale": "es"
+    },
+    {
+     "sid": "say-what-the-sum-needs",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "the-mass-by-hand",
+     "value": "3,75",
+     "locale": "es"
+    },
+    {
+     "sid": "a-nearer-star",
+     "value": "7,3",
+     "locale": "es"
+    },
+    {
+     "sid": "eight-epochs",
+     "value": "2,5",
+     "locale": "es"
+    },
+    {
+     "sid": "the-node",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "the-reference-frame",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-circle",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-refusal-says",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "which-count-to-trust",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "from-arcseconds-to-au",
+     "value": "9,08",
+     "locale": "es"
+    },
+    {
+     "sid": "say-what-the-sum-needs",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "the-mass-by-hand",
+     "value": "3,75",
+     "locale": "es"
+    },
+    {
+     "sid": "a-nearer-star",
+     "value": "7,3",
+     "locale": "es"
+    },
+    {
+     "sid": "eight-epochs",
+     "value": "2,5",
+     "locale": "es"
+    },
+    {
+     "sid": "the-node",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "the-reference-frame",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "4fdff50d942d6f785bd6ec629fb916701a0ad763f24d10565c6a1e9a29992862",
+     "i": [
+      "golden-a-binary-stars-orbit"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-a-binary-stars-orbit",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-circle",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-refusal-says",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "which-count-to-trust",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "from-arcseconds-to-au",
+     "value": "9,08",
+     "locale": "es"
+    },
+    {
+     "sid": "say-what-the-sum-needs",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "the-mass-by-hand",
+     "value": "3,75",
+     "locale": "es"
+    },
+    {
+     "sid": "a-nearer-star",
+     "value": "7,3",
+     "locale": "es"
+    },
+    {
+     "sid": "eight-epochs",
+     "value": "2,5",
+     "locale": "es"
+    },
+    {
+     "sid": "the-node",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "the-reference-frame",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-circle",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-refusal-says",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "which-count-to-trust",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "from-arcseconds-to-au",
+     "value": "9,08",
+     "locale": "es"
+    },
+    {
+     "sid": "say-what-the-sum-needs",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "the-mass-by-hand",
+     "value": "3,75",
+     "locale": "es"
+    },
+    {
+     "sid": "a-nearer-star",
+     "value": "7,3",
+     "locale": "es"
+    },
+    {
+     "sid": "eight-epochs",
+     "value": "2,5",
+     "locale": "es"
+    },
+    {
+     "sid": "the-node",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "the-reference-frame",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  }
+ }
+}
