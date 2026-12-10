@@ -863,9 +863,10 @@ describe('the byte cost', () => {
   // DELEGATED, D-FORMULA-01: the module's own ceiling, recorded when it
   // landed (5,808 bytes gzipped, minified, for the grammar, the dimension
   // table and the evaluator). Raising it is a decision in DECISION_REGISTER.md.
-  test('the language is within 6144 bytes gzipped, and the question grader within 6656', () => {
+  test('the language is within 6157 bytes gzipped, and the question grader within 6656', () => {
     const s = sizes();
-    expect(s.engine.gzip).toBeLessThanOrEqual(6144);
+    // 6157 (D-R4-T4-CI-12): the count-per-solid-angle dimension row, CI's measured figure.
+    expect(s.engine.gzip).toBeLessThanOrEqual(6157);
     expect(s.grade.gzip).toBeLessThanOrEqual(6656);
   });
 });
