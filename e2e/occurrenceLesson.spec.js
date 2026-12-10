@@ -188,13 +188,15 @@ test('how-many-earths: a bin the survey cannot see gives no rate and no limit, a
   await walkToSid(page, plan, predict.sid);
   // The wrong option on purpose: nothing on the screen may say whether it is right yet.
   await commitPredictionHeld(page, predict);
-  await expectVerdictRevealed(page, plan, predict);
 
-  // The step that settles the prediction opens at 0.5 to 1 Earth radii; at 1 to 2 the efficiency is higher.
-  await walkToSid(page, plan, 'who-the-survey-sees');
-  const { before, after } = await setControl(page, 'radius', 1);
+  // The step that reads the efficiency opens at 1 to 2 Earth radii, not at the bin it asks for; at 0.5 to 1 the efficiency is lower.
+  await walkToSid(page, plan, 'read-the-efficiency');
+  const { before, after } = await setControl(page, 'radius', 0);
   const first = n => Number.parseFloat(n.match(/[\d.]+/)[0]);
-  expect(first(before.Efficiency)).toBeLessThan(first(after.Efficiency));
+  expect(first(after.Efficiency)).toBeLessThan(first(before.Efficiency));
+  // The reveal is the step after it, which shows the choice beside the reading.
+  await walkToSid(page, plan, 'how-many-it-lists');
+  await expectVerdictRevealed(page, plan, predict);
   expect(after.Efficiency).not.toMatch(/NaN|undefined/);
 
   // The step with the bin the survey cannot see: no rate, no limit.

@@ -1511,11 +1511,15 @@
       "object": "panel:occurrence-efficiency",
       "control": "occurrence-efficiency/radius",
       "quantity": "the share of transiting planets the search recovers in a synthetic survey of 2000 stars, by planet radius and orbital period: a third of the smallest at 8 to 16 days, most of them above one Earth radius, and the rate a count of listings becomes when it is divided by that completeness",
-      "evidence": "none",
+      "evidence": "notebook-fields",
       "test": "e2e/occurrenceLesson.spec.js",
-      "loop": ["what-is-easy-prediction", "who-the-survey-sees"],
+      "loop": [
+        "what-is-easy-prediction",
+        "read-the-efficiency",
+        "how-many-it-lists"
+      ],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which radius and period bin to set before taking the share of transiting planets the search recovers, and what that share says about a count of listings: the student predicts the share first, takes it from the panel, and sets the two side by side.",
       "leakFree": true
     },
     "what-is-it-made-of": {
@@ -1525,10 +1529,11 @@
       "quantity": "the planet's radius, mass and bulk density from the stored joint fit of a synthetic hot Jupiter when the star's stated radius changes: radius and density move with the star, the mass does not, and the density's uncertainty carries the star's share",
       "evidence": "none",
       "test": "e2e/jointLesson.spec.js",
-      "loop": ["bigger-star-prediction", "a-bigger-star"],
+      "loop": ["bigger-star-prediction", "move-the-star"],
       "evidenceFrom": "model",
-      "decision": "none",
-      "leakFree": true
+      "decision": "How far to move the stated stellar radius, and which of the planet's numbers to take once it has moved; the density is read after the prediction of it is committed.",
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "the-metallicity-term": {
       "centralExperimentId": "ce.the-metallicity-term",
@@ -1591,20 +1596,22 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["what-needs-both", "read-the-record"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
+      "decision": "Where to stop raising the star's uncertainty (the setting at which its share of the density's variance comes closest to half), and what to write in each of the four parts of the density's record and the candidate's.",
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "what-kinds-of-planets-exist": {
       "centralExperimentId": "ce.what-kinds-of-planets-exist",
-      "object": "panel:occurrence-efficiency",
-      "control": "occurrence-efficiency/period",
-      "quantity": "the share of transiting planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars recovers, by orbital period: 20 percent at 32 to 64 days and 64 percent at 1 to 2 days, the rate a count of listings becomes being the count over that completeness",
-      "evidence": "notebook-fields",
+      "object": "panel:occurrence-grid",
+      "control": "occurrence-grid/period",
+      "canvas": ["quiet"],
+      "quantity": "the true rate of planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars lists almost none of, by orbital period, shown beside its listing once the truth is switched on: 0.25 planets per star at 32 to 64 days and 0.43 at 128 to 256 days",
+      "evidence": "none",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["what-the-survey-sees", "larger-is-easier"],
+      "loop": ["which-bins-are-missed", "truth-beside-the-count"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which of four bins of size and period the survey under-counts most, committed before the truth is switched on.",
+      "leakFree": true
     },
     "the-transit-that-was-a-star": {
       "centralExperimentId": "ce.the-transit-that-was-a-star",
@@ -1623,12 +1630,12 @@
       "centralExperimentId": "ce.planning-a-transit-campaign",
       "object": "panel:strategy-plan",
       "control": "strategy-plan/nights",
-      "quantity": "the nights of a synthetic weather draw that the planner marks observed out of the nights asked, for a southern target from Cerro Tololo: 2 of 5 and 4 of 10, the weather taking nights at random",
+      "quantity": "the nights the student lists as holding a whole transit and its baseline (five of ten, from the ephemeris), and the clear ones among them over ten synthetic weather draws, for a southern target from Cerro Tololo: counts from 2 to 5 with a mean of 3.1, the weather taking nights at random (the planner marks 4 of 10 nights observed and 2 of 5 at the draw it opens on)",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-nights", "what-the-weather-left"],
+      "loop": ["mark-the-transit-nights", "run-the-weather-draws"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which nights hold the whole transit and its baseline inside the window, which weather draws to read and which nights to count in each, and what a plan can state when the count moves from draw to draw.",
       "leakFree": true
     }
   }

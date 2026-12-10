@@ -268,11 +268,11 @@
     {
       "page": "/instructors/",
       "html": "runtime",
-      "requests": 46,
+      "requests": 47,
       "core": 18,
       "optional": 0,
       "idle": 2,
-      "never": 26,
+      "never": 27,
       "runtime": 0,
       "outside": [
         {
@@ -285,6 +285,10 @@
         },
         {
           "path": "/js/data/investigations/binary-masses-sequence.js",
+          "tier": "never"
+        },
+        {
+          "path": "/js/data/investigations/campaign-sequence.js",
           "tier": "never"
         },
         {

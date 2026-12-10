@@ -254,6 +254,9 @@ const EFFICIENCY = {
         value: t('occW.v.bin', { r: radiusLabel(k), p: periodLabel(j) }),
       },
       {
+        id: 'efficiency',
+        // The share in percent, for a reading taken from the row.
+        text: fixed(100 * (e ?? 0), 0),
         label: t('occW.row.efficiency'),
         value: t('occW.v.efficiency', {
           e: fixed(100 * (e ?? 0), 0),

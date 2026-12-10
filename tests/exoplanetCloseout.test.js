@@ -73,6 +73,7 @@ out.joint = {
   rhoSigma: p0.rhoP.sigma, mEarth: p0.MpEarth.value,
   box: J.planetBox({ massPct: 5, radiusPct: 3.5, correlation: 0.5 }),
   rhoSigmaFit: p0.rhoP.sigmaFit,
+  shareBySetting: [0, 1, 2, 3, 4, 5, 6].map(i => joint(i, i, 0.5).rhoP.share),
 };
 const sys = J.solarSystemPoints();
 out.sys = Object.fromEntries(sys.map(p => [p.name, { mass: p.mass, radius: p.radius }]));
@@ -116,6 +117,7 @@ const F = JSON.parse(
     maxBuffer: 1 << 26,
   })
 );
+const J_STEP = pct => [0, 1, 2, 3.5, 5, 8, 12].indexOf(pct);
 const rho = (m, r) => (5.51 * m) / r ** 3;
 const ok = (sid, v) => expect(step(sid).validate(v).level).toBe('ok');
 const bad = (sid, v) => expect(step(sid).validate(v).level).toBe('error');
@@ -144,8 +146,8 @@ describe('One Planet, Every Method: the numbers the steps state', () => {
   });
   test('the star is 46 percent of the variance; with the star exact the density is 10.1 percent, and at 8 percent it is 24.1 with the star 82 percent', () => {
     expect(near(j.rhoShare, 0.457, 0.005)).toBe(true);
-    answers('what-the-star-costs', j.rhoPctExact);
-    answers('a-worse-star', j.rhoPctWorse);
+    expect(near(j.rhoPctExact, 10.1, 0.3)).toBe(true);
+    expect(near(j.rhoPctWorse, 24.1, 0.8)).toBe(true);
     expect(near(j.rhoShareWorse, 0.823, 0.005)).toBe(true);
     // the two parts add in quadrature: the star's part is 9.3 percent
     expect(
@@ -158,6 +160,38 @@ describe('One Planet, Every Method: the numbers the steps state', () => {
     expect(near(Math.sqrt(j.rhoPct ** 2 - j.rhoPctExact ** 2), 9.3, 0.05)).toBe(
       true
     );
+  });
+  test('the star-share hunt: the share is nearest half at 3.5 percent, and the grader says which side a wrong setting is on', () => {
+    const share = pct => j.shareBySetting[J_STEP(pct)];
+    const settings = [0, 1, 2, 3.5, 5, 8, 12];
+    const nearest = settings.reduce((a, b) =>
+      Math.abs(share(b) - 0.5) < Math.abs(share(a) - 0.5) ? b : a
+    );
+    expect(nearest).toBe(3.5);
+    ok('star-share-hunt', { pct: nearest });
+    expect(step('star-share-hunt').validate({ pct: 8 }).message).toMatch(
+      /more than half/
+    );
+    expect(step('star-share-hunt').validate({ pct: 1 }).message).toMatch(
+      /under half/
+    );
+    expect(step('star-share-hunt').tool.values.massPct).toBe(0);
+    expect(step('star-share-hunt').tool.values.radiusPct).toBe(0);
+  });
+  test('the writing steps: both records are short answers with a rubric, the first requiring the readings it is written from; the panel opens away from the density it is read at', () => {
+    for (const sid of ['record-density', 'record-verdict']) {
+      const s = step(sid);
+      expect(s.kind).toBe('short');
+      expect(s.rubric).toMatch(/Value/);
+      expect(s.rubric).toMatch(/Assumption/);
+    }
+    expect(step('record-verdict').rubric).toMatch(/not validated/);
+    expect(step('record-density').requires).toEqual(['read-the-record', 'star-share-hunt']);
+    // read-the-record opens with the star exact, where the density's uncertainty is not the answer.
+    expect(step('read-the-record').tool.values.massPct).toBe(0);
+    expect(step('read-the-record').validate({ rho: j.rho, sigma: j.rhoSigmaFit }).level).toBe('error');
+    for (const sid of ['read-the-record'])
+      for (const f of step(sid).fields) expect(f.source.tool).toBeTruthy();
   });
   test('the record: 0.684 +- 0.025 Jupiter masses (217 Earth masses), 1.325 +- 0.065 radii, 0.365 +- 0.050', () => {
     expect(near(j.mp, 0.684, 0.0005)).toBe(true);
@@ -199,7 +233,8 @@ describe('What Kinds of Planets Exist?: the numbers the steps state', () => {
     const e = F.occ.eff;
     expect(near(e[3][5], 0.807, 0.0005)).toBe(true);
     expect(near(e[0][5], 0.2, 0.001)).toBe(true);
-    answers('efficiency-ratio', e[3][5] / e[0][5]);
+    expect(near(e[3][5] / e[0][5], 4.0, 0.1)).toBe(true);
+    expect(step('efficiency-ratio')).toBeUndefined();
     expect(F.occ.bins.period[0][0]).toBe(32);
     expect(F.occ.bins.period[0][1]).toBe(64);
     expect(F.occ.bins.radius[0]).toEqual([0.5, 1]);
@@ -281,12 +316,10 @@ describe('Planning a Transit Campaign: the numbers the steps state', () => {
   const p = F.plan;
   test('a 2-day transit fits the window on nights 1, 3, 5, 7 and 9; the weather leaves 1 and 9', () => {
     expect(p.rows.map(r => r.night)).toEqual([1, 3, 5, 7, 9]);
-    ok('which-nights', { nights: p.rows.length });
-    bad('which-nights', { nights: 10 });
-    const clear = p.rows.filter(r => r.clear).length;
+    // The student lists the nights (tests/campaignLesson.test.js runs the weather table against the panel's own field).
+    ok('mark-the-transit-nights', { nights_text: '1, 3, 5, 7, 9' });
+    bad('mark-the-transit-nights', { nights_text: '1 2 3 4 5 6 7 8 9 10' });
     expect(p.rows.filter(r => r.clear).map(r => r.night)).toEqual([1, 9]);
-    ok('what-the-weather-left', { observed: clear });
-    bad('what-the-weather-left', { observed: 3 });
   });
   test('the first window is 8.81 hours from -4.16 to +4.65 h; a transit with baseline takes 54 percent of it; the expected count is 3.0', () => {
     expect(near(p.window0, 8.81, 0.005)).toBe(true);
@@ -380,7 +413,8 @@ describe('the structure, the Spanish and the instructor content', () => {
   test('the gated-out items are reading steps, not invented lessons', () => {
     const atm = KINDS.steps.find(s => s.sid === 'what-an-atmosphere-needs');
     expect(atm.type).toBe('read');
-    expect(atm.body).toMatch(/gated out/);
+    expect(atm.body).toMatch(/no instrument for the escape/);
+    expect(atm.body).not.toMatch(/Prompt|gated/);
     expect(LESSONS.map(([l]) => l.id)).not.toContain(
       'could-it-hold-an-atmosphere'
     );

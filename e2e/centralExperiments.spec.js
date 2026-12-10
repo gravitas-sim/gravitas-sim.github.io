@@ -3916,11 +3916,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'what-kinds-of-planets-exist',
       title:
-        'what-kinds-of-planets-exist: the survey recovers 20 percent of the smallest planets at 32 to 64 days and 64 percent at 1 to 2 days @accepts:ce.what-kinds-of-planets-exist',
-      row: /^Efficiency$/i,
+        'what-kinds-of-planets-exist: with the truth switched on, the smallest planets are 0.25 per star at 32 to 64 days and 0.43 at 128 to 256, where the survey lists almost none @accepts:ce.what-kinds-of-planets-exist',
+      row: /^The truth$/i,
       values: [
-        [5, 20, 1],
-        [0, 64, 1],
+        [5, 0.25, 0.01],
+        [7, 0.43, 0.01],
       ],
     },
     {

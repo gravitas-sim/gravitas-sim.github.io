@@ -37,36 +37,22 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const JOINT_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    {
-      role: 'star',
-      name: 'A star with a hot Jupiter',
-      teffK: 5900,
-      lumSun: 1.4,
-    },
-  ],
+// Planning a Transit Campaign moved to its own module (the line ceiling of this one); the names stay here.
+import { PLANNING_A_TRANSIT_CAMPAIGN } from './campaign-sequence.js';
+import {
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER,
+  PLANNING_A_TRANSIT_CAMPAIGN_ES,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES,
+} from './campaign-sequence.js';
+export {
+  PLANNING_A_TRANSIT_CAMPAIGN,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER,
+  PLANNING_A_TRANSIT_CAMPAIGN_ES,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES,
 };
-const SURVEY_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'One of 2000 stars', teffK: 5800, lumSun: 1 }],
-};
-const VET_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a dip', teffK: 5800, lumSun: 1 },
-    { role: 'star', name: 'A neighbor', teffK: 5200, lumSun: 0.4 },
-  ],
-};
-const PLAN_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'The target', teffK: 5800, lumSun: 1 }],
-};
+
+/** A step this lesson no longer has under its old id, and what took its place (`to` null: nothing did). */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 /** The joint-fit panel: stellar mass and radius uncertainty by step index (4 is 5 percent, 3 is 3.5, 0 is none), correlation. */
 const JOINT = (values = {}) => ({
@@ -108,26 +94,6 @@ const GRID = (values = {}) => ({
     ...values,
   },
 });
-/** The observing-window planner: Cerro Tololo, 10 nights, a weather seed; target 0 is the southern one, 1 the northern. */
-const PLAN = (values = {}) => ({
-  id: 'strategy-plan',
-  values: {
-    site: 0,
-    target: 0,
-    nights: 10,
-    perNight: 3,
-    spacing: 1.5,
-    exposure: 300,
-    overhead: 60,
-    pClear: 0.6,
-    persistence: 0.5,
-    seed: 3,
-    period: 0.8,
-    snr: 5,
-    run: 0,
-    ...values,
-  },
-});
 /** The dilution panel: the companion's contrast in magnitudes and the radius the blended curve gave. */
 const DIL = (values = {}) => ({
   id: 'dilution',
@@ -148,7 +114,7 @@ export const ONE_PLANET_EVERY_METHOD = {
   title: 'One Planet, Every Method',
   subtitle:
     'Follow one planet through the transit, the velocity curve, the joint fit and the checklist, and write down every record with its uncertainty',
-  duration: '10-14 min',
+  duration: '12-16 min',
   level: 'Introductory to upper-level astronomy',
   audience: 'intro',
   textbook: { chapter: 21, section: null },
@@ -158,16 +124,33 @@ export const ONE_PLANET_EVERY_METHOD = {
   tags: ['exoplanets', 'observing'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
+  retired: {
+    'the-star-share': gone(
+      'star-share-hunt',
+      'Set both of the star’s uncertainties to 0 and read the density’s uncertainty again; what fraction of the density’s variance comes from the star at the opening values (about half, almost none, almost all, or cannot be said).',
+      'Pon las dos incertidumbres de la estrella en 0 y lee otra vez la incertidumbre de la densidad; qué fracción de la varianza de la densidad viene de la estrella con los valores de apertura (cerca de la mitad, casi nada, casi toda, o no se puede decir).'
+    ),
+    'what-the-star-costs': gone(
+      'star-share-hunt',
+      'With both of the star’s uncertainties at 0, the density’s uncertainty as a percent of its value.',
+      'Con las dos incertidumbres de la estrella en 0, la incertidumbre de la densidad como porcentaje de su valor.'
+    ),
+    'a-worse-star': gone(
+      'star-share-hunt',
+      'With both of the star’s uncertainties at 8 percent, the density’s uncertainty as a percent of its value.',
+      'Con las dos incertidumbres de la estrella en 8 por ciento, la incertidumbre de la densidad como porcentaje de su valor.'
+    ),
+  },
   objectives: [
     'Say what a transit gives (a radius ratio, a depth, the shape) and what a velocity curve gives (an amplitude), and that a density needs both',
     'Read a planet’s density with its uncertainty from a joint fit, and say how much of that uncertainty is the star’s',
     'Say that a candidate that survives a checklist is not validated, and what a report must carry besides the values',
-    'Say what one record per method carries: its value, its uncertainty, its method and its assumption',
+    'Write one record per method, from your own readings: its value, its uncertainty, its method and its assumption',
   ],
   steps: [
     {
       sid: 'two-methods-one-planet',
-      stage: JOINT_STAGE,
       type: 'read',
       title: 'Two methods, one planet',
       body: `A planet that passes in front of its star dims it, and the dip is the planet&rsquo;s area as a
@@ -183,7 +166,6 @@ export const ONE_PLANET_EVERY_METHOD = {
     },
     {
       sid: 'what-needs-both',
-      stage: JOINT_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What needs both',
@@ -217,29 +199,40 @@ export const ONE_PLANET_EVERY_METHOD = {
     },
     {
       sid: 'read-the-record',
-      stage: JOINT_STAGE,
       type: 'measure',
       title: 'Read the density and what it carries',
-      body: `With the star&rsquo;s mass uncertain by 5 percent, its radius by 3.5 percent and the two correlated
-             (the panel&rsquo;s opening values), read the planet&rsquo;s <strong>bulk density</strong> and its
-             <strong>one-sigma uncertainty</strong> (the &ldquo;plus or minus&rdquo;) in g/cm³. A value without
-             its uncertainty is not yet a record.`,
+      body: `The panel opens with the star taken as exact. Set the star&rsquo;s <strong>mass uncertainty</strong> to
+             5 percent and its <strong>radius uncertainty</strong> to 3.5 percent, with the correlation at 0.5, as a stated
+             star would be. Then take the planet&rsquo;s <strong>bulk density</strong> and its <strong>one-sigma
+             uncertainty</strong> (the &ldquo;plus or minus&rdquo;) from the panel. A value without its uncertainty is not yet a
+             record.`,
       fields: [
         {
           id: 'rho',
           label: 'Bulk density',
           unit: 'g/cm³',
-          want: '0.365',
+          source: { tool: 'density' },
         },
         {
           id: 'sigma',
           label: 'Its one-sigma uncertainty (plus or minus)',
           unit: 'g/cm³',
-          want: '0.050',
+          source: { tool: 'densitySigma' },
         },
       ],
-      validate: v => {
+      validate: (v, _ctx, got = {}) => {
         if (!Number.isFinite(v.rho) || !Number.isFinite(v.sigma)) return null;
+        // Taken with the star's uncertainties at 5 and 3.5 percent (control steps 4 and 3), where the panel recorded where.
+        const at = id =>
+          got[id]?.s === undefined ||
+          (got[id].s.massPct === 4 && got[id].s.radiusPct === 3);
+        if (!at('rho') || !at('sigma')) {
+          return {
+            level: 'error',
+            message:
+              'Set the star’s mass uncertainty to 5 percent and its radius uncertainty to 3.5 percent, then take the density and its uncertainty again.',
+          };
+        }
         if (near(v.rho, 0.365, 0.01) && near(v.sigma, 0.0501, 0.003)) {
           return {
             level: 'ok',
@@ -250,51 +243,71 @@ export const ONE_PLANET_EVERY_METHOD = {
         return {
           level: 'error',
           message:
-            'Leave the controls at their opening values and read the bulk density and its uncertainty from the readout: about 0.365 g/cm³, plus or minus about 0.050.',
+            'Set the star’s mass uncertainty to 5 percent and its radius uncertainty to 3.5 percent, and take the density and its uncertainty from the panel: about 0.365 g/cm³, plus or minus about 0.050.',
         };
       },
-      tool: JOINT(),
+      tool: JOINT({ massPct: 0, radiusPct: 0 }),
     },
     {
-      sid: 'the-star-share',
-      stage: JOINT_STAGE,
+      sid: 'star-share-hunt',
+      type: 'measure',
+      title: 'Where the star’s share reaches half',
+      decides:
+        'Which setting to stop at: the star’s uncertainty is stepped, so you choose the setting at which the star’s share of the density’s variance comes closest to the planet’s own data’s.',
+      body: `The density&rsquo;s uncertainty has two sources: the planet&rsquo;s own data (the transit and the velocities) and the star&rsquo;s
+             stated mass and radius. The panel opens with the star taken as exact, so only the data count. Raise the
+             star&rsquo;s <strong>mass uncertainty</strong> and <strong>radius uncertainty</strong> together, one step at a time, and
+             watch the share of the density&rsquo;s variance that is the star&rsquo;s. Find the setting at which the star&rsquo;s share comes
+             closest to the data&rsquo;s own, which is one half.`,
+      fields: [
+        {
+          id: 'pct',
+          label:
+            'The star’s uncertainty (mass and radius both set to it) where its share is closest to half',
+          unit: '%',
+        },
+      ],
+      validate: v => {
+        if (!Number.isFinite(v.pct)) return null;
+        if (near(v.pct, 3.5, 0.2)) {
+          return {
+            level: 'ok',
+            message:
+              'At 3.5 percent the star’s share is 47 percent and the data’s 53: the two are about level. Below it the planet’s own data are the larger part of the uncertainty and a better light curve helps; above it the star is, and a better star helps more. At 8 percent the star holds 82 percent of the variance.',
+          };
+        }
+        if (v.pct > 3.7)
+          return {
+            level: 'error',
+            message:
+              'At that setting the star’s share is already more than half. Step the two uncertainties down and look for the setting where the star’s share is nearest to one half.',
+          };
+        return {
+          level: 'error',
+          message:
+            'At that setting the star’s share is still well under half. Raise the two uncertainties together and look for the setting where the star’s share is nearest to one half.',
+        };
+      },
+      tool: JOINT({ massPct: 0, radiusPct: 0 }),
+    },
+    {
+      sid: 'record-density',
+      requires: ['read-the-record', 'star-share-hunt'],
       type: 'question',
-      kind: 'choice',
-      title: 'How much is the star’s',
-      body: `The density&rsquo;s uncertainty has two sources: the planet&rsquo;s own data (the transit and the
-             velocities) and the star&rsquo;s stated mass and radius. Set both of the star&rsquo;s uncertainties to
-             <strong>0</strong> and read the density&rsquo;s uncertainty again, then put them back.`,
+      kind: 'short',
+      title: 'Write the density’s record',
+      decides:
+        'What goes into each of the four parts of the record, and what has to be left out because the panel does not support it.',
+      body: `Use the density and its uncertainty you took, and the setting you found for the star&rsquo;s share. A record has four
+             parts: the <strong>value</strong>, its <strong>uncertainty</strong>, the <strong>method</strong> that gave it and the
+             <strong>assumption</strong> it rests on.`,
       prompt:
-        'What fraction of the density’s variance comes from the star’s uncertainty at the opening values?',
-      options: [
-        'About half: the planet’s own data and the star each contribute a similar share',
-        'Almost none: the data decide the density and the star only sets a scale',
-        'Almost all: the data contribute nothing',
-        'It cannot be said without knowing the planet’s true density',
-      ],
-      answer: 0,
-      hints: [
-        'The readout states the share of the variance the star adds. With the star exact, the uncertainty falls from 13.8 to about 10 percent.',
-      ],
-      because:
-        'About half (46 percent of the variance). With the star taken as exact, the density is still uncertain by about 10 percent from the planet’s own data, and the star’s mass and radius add the rest. A better star would help as much as a better light curve.',
-      misconceptions: [
-        {
-          id: 'scale',
-          option: 1,
-          say: 'The star is not only a scale: its radius sets the planet’s radius and its mass sets the planet’s mass, and the density inherits both.',
-        },
-        {
-          id: 'all',
-          option: 2,
-          say: 'The data do contribute: with the star exact the density is still uncertain by about 10 percent.',
-        },
-      ],
-      tool: JOINT(),
+        'Write the record for the planet’s bulk density: its value, its uncertainty, its method and its assumption, from your own readings.',
+      rubric:
+        'Value: about 0.365 g/cm³. Uncertainty: plus or minus about 0.050 g/cm³ (one sigma, about 14 percent), with about half of the variance the star’s at the opening stellar uncertainties of 5 and 3.5 percent. Method: the joint fit of the transit (the radius in stellar radii) and the velocities (the mass, with the star’s mass in it). Assumption: the star’s mass and radius as stated (1.10 and 1.15 solar units, with their uncertainties and a correlation of 0.5), a circular orbit with one planet, and a synthetic system. A record that gives the value without the uncertainty, or names no assumption about the star, is not yet complete.',
     },
     {
       sid: 'a-dip-is-a-candidate',
-      stage: VET_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Is it a planet?',
@@ -331,11 +344,25 @@ export const ONE_PLANET_EVERY_METHOD = {
       tool: VET(),
     },
     {
+      sid: 'record-verdict',
+      requires: ['a-dip-is-a-candidate'],
+      type: 'question',
+      kind: 'short',
+      title: 'Write the candidate’s record',
+      decides:
+        'What verdict the three tests support, and what to say about the false positives they cannot see.',
+      body: `The candidate of the last step passed odd and even dips, a second eclipse half an orbit later, and where the light dips on
+             the sky. Its row of the report has the same four parts as the density&rsquo;s.`,
+      prompt:
+        'Write the record for the candidate’s vetting verdict: its value, its uncertainty, its method and its assumption.',
+      rubric:
+        'Value: survived the three tests (not rejected), not validated. Uncertainty: not a number from these tests; the false positives that none of the three can see are still open, and the failures and undecided tests are listed. Method: the checklist of three tests (odd and even depths, a second eclipse, where the light dips). Assumption: that the tests would have rejected the false positives they are sensitive to, on a different synthetic system from the density’s; validation needs the likelihood of each alternative, which a count of tests passed does not give.',
+    },
+    {
       sid: 'the-record',
-      stage: JOINT_STAGE,
       type: 'read',
       title: 'The record',
-      body: `A report of this planet carries one row for each thing it says, and every row has its
+      body: `Set your two records beside the rows a report of this planet carries. Each row has its
              <strong>value</strong>, its <strong>uncertainty</strong>, its <strong>method</strong> and its
              <strong>assumption</strong>: the period (the transit), the depth of 1.40 percent (the transit), the
              velocity amplitude of 85.6 m/s (the velocities), the mass of 0.684 &plusmn; 0.024 Jupiter masses
@@ -346,7 +373,7 @@ export const ONE_PLANET_EVERY_METHOD = {
              \n\nTwo things belong in the report that are not values: the star&rsquo;s share of each uncertainty,
              because it says where a better measurement would help, and the failures and the undecided tests,
              because a reader needs to know what was tried. The deeper steps put the fourth method, an
-             eclipse, beside these.`,
+             eclipse, beside these, with the assumption its record must carry.`,
       tool: JOINT(),
     },
   ],
@@ -380,64 +407,6 @@ export const ONE_PLANET_EVERY_METHOD_DEEPER = {
       tool: JOINT(),
     },
     {
-      sid: 'what-the-star-costs',
-      after: 'the-star-share',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The planet’s own part',
-      body: `Set the star&rsquo;s mass and radius uncertainties both to <strong>0</strong>: the density&rsquo;s
-             uncertainty that remains is the planet&rsquo;s own data alone. Read the &ldquo;plus or minus&rdquo; and divide it by
-             the density to get a percent.`,
-      prompt:
-        'The density’s uncertainty with the star exact, as a percent of the value',
-      unit: '%',
-      answer: 10.1,
-      tolerance: 0.3,
-      hints: [
-        'Read it from the readout with both of the star’s uncertainties at 0 %.',
-      ],
-      worked:
-        'About 10.1 percent. At the opening values it was 13.8, and the two parts add in quadrature: the star’s part alone is about 9.3 percent, and 10.1² + 9.3² is 13.8².',
-      feedback: {
-        close:
-          'Close. Read the density’s relative uncertainty with both star uncertainties set to 0.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is a few percent to a few tens of percent, not a tenth or a thousand.',
-        off: 'Set both of the star’s uncertainties to 0 % and read the density’s uncertainty.',
-      },
-      tool: JOINT({ massPct: 0, radiusPct: 0 }),
-    },
-    {
-      sid: 'a-worse-star',
-      after: 'what-the-star-costs',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'A poorly known star',
-      body: `Now set the star&rsquo;s mass and radius uncertainties both to <strong>8 percent</strong> (the
-             controls&rsquo; sixth step), with the same correlation, and read the density&rsquo;s uncertainty as a percent of its
-             value (the &ldquo;plus or minus&rdquo; over the density).`,
-      prompt:
-        'The density’s uncertainty with the star at 8 percent, as a percent of the value',
-      unit: '%',
-      answer: 24.1,
-      tolerance: 0.8,
-      hints: [
-        'It is more than the 13.8 percent of the opening values, and the star’s share of it grows.',
-      ],
-      worked:
-        'About 24.1 percent, and 82 percent of the variance is now the star’s. Past this point a better light curve buys nothing: the star is the limit, which is why the stellar parameters of a host are measured before its planets are interpreted.',
-      feedback: {
-        close:
-          'Close. Set both uncertainties to 8 percent and read the density’s uncertainty.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is a few tens of percent, not a few percent or hundreds.',
-        off: 'Both star uncertainties at 8 percent, correlation 0.5: read the density’s relative uncertainty.',
-      },
-      tool: JOINT({ massPct: 5, radiusPct: 5 }),
-    },
-    {
       sid: 'the-eclipse',
       after: 'a-dip-is-a-candidate',
       depth: 'advanced',
@@ -447,8 +416,8 @@ export const ONE_PLANET_EVERY_METHOD_DEEPER = {
       body: `When a planet passes behind its star, the light it gives out disappears for a while, and the
              <strong>eclipse depth</strong> in a band is the planet&rsquo;s own glow over the star&rsquo;s. The panel
              shows four bands for a <strong>synthetic</strong> planet (another system, labeled as one; no published
-             table was compared). With reflected light set to <strong>assume none</strong>, read the brightness
-             temperature in the 3.2 to 4.0 micron band.`,
+             table was compared), prepared with reflected light set to <strong>assume none</strong>. Read the brightness
+             temperature in the 3.2 to 4.0 micron band, and notice what the record of that number has to carry besides it.`,
       prompt: 'The brightness temperature in the 3.2 to 4.0 micron band',
       unit: 'K',
       answer: 2094,
@@ -457,7 +426,7 @@ export const ONE_PLANET_EVERY_METHOD_DEEPER = {
         'It is the temperature of the blackbody that would give that depth in that band.',
       ],
       worked:
-        'About 2094 K. It is a bound under assumptions that the readout states (a uniform blackbody, no reflected light, one isothermal layer): it is the planet’s day side in one band, not its temperature, and it belongs in the report with those words.',
+        'About 2094 K. It is a bound under assumptions that the readout states (a uniform blackbody, no reflected light, one isothermal layer): it is the planet’s day side in one band, not its temperature, and it belongs in the report with those words. The record of this number carries the assumption beside it: all of the eclipse depth is the planet’s own glow. If some of it were reflected starlight, the glow, and so the temperature, would be lower.',
       feedback: {
         close:
           'Close. Read the 3.2 to 4.0 micron row with reflected light set to assume none.',
@@ -489,21 +458,39 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
   tags: ['exoplanets', 'observing'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
+  retired: {
+    'what-the-density-says': gone(
+      'place-among-the-planets',
+      'The hot Jupiter’s box sits at about 217 Earth masses and 14.9 Earth radii: which statement does its place support (a density about 0.37 g/cm³, far below any rock; made mostly of rock; a twin of Jupiter; a thin atmosphere).',
+      'La caja del Júpiter caliente está en unas 217 masas terrestres y 14,9 radios terrestres: qué afirmación respalda su lugar (una densidad de unos 0,37 g/cm³, muy por debajo de cualquier roca; hecho sobre todo de roca; un gemelo de Júpiter; una atmósfera fina).'
+    ),
+    'larger-is-easier': gone(
+      'which-bins-are-missed',
+      'At periods of 32 to 64 days, how the efficiency for planets of 0.5 to 1 Earth radii compares with that for 4 to 8 Earth radii (81 percent against 20).',
+      'Con períodos de 32 a 64 días, cómo se compara la eficiencia para planetas de 0,5 a 1 radio terrestre con la de 4 a 8 radios terrestres (81 por ciento frente a 20).'
+    ),
+    'efficiency-ratio': gone(
+      null,
+      'How many times more likely a planet of 4 to 8 Earth radii is to be recovered than one of 0.5 to 1, at 32 to 64 days (81 percent over 20).',
+      'Cuántas veces más probable es recuperar un planeta de 4 a 8 radios terrestres que uno de 0,5 a 1, con 32 a 64 días (81 por ciento entre 20).'
+    ),
+  },
   objectives: [
-    'Read a planet’s bulk density from its place between lines of constant density on a mass-radius diagram, and say what a low density does and does not say',
-    'Say that a survey sees large and close-in planets most easily, and read the chance it recovers a planet of a given size and period',
+    'Place a planet among the Solar System’s kinds by its bulk density on a mass-radius diagram, and say what a bulk density does and does not say',
+    'Predict which bins of a survey’s grid of sizes and periods it under-counts, then compare the listing with the truth',
     'Read a rate from a few listed planets, and say why a bin with no listing is an upper limit in one place and unconstrained in another',
     'Say that a diagram of mass and radius cannot say whether a planet keeps an atmosphere',
   ],
   steps: [
     {
       sid: 'a-diagram-of-planets',
-      stage: JOINT_STAGE,
       type: 'read',
       title: 'A diagram of planets',
-      body: `Put each planet on a graph of its <strong>mass</strong> against its <strong>radius</strong>, both in
-             Earth units, and add lines of constant <strong>bulk density</strong>. The Solar System&rsquo;s planets fall
-             in groups: Earth, Venus and Mercury near 5.5 grams per cubic centimeter, rock and metal; Jupiter and
+      body: `What kinds of planets exist, and how much of any picture of them is what a survey could see? Two diagrams answer
+             different halves. This one puts each planet on a graph of its <strong>mass</strong> against its
+             <strong>radius</strong>, both in Earth units, with lines of constant <strong>bulk density</strong>. The Solar System&rsquo;s
+             planets fall in groups: Earth, Venus and Mercury near 5.5 grams per cubic centimeter, rock and metal; Jupiter and
              Saturn near 1.3 and 0.7, mostly hydrogen; Uranus and Neptune near 1.3 to 1.6, in between.
              \n\nThe panel shows the lines and the Solar System, with the box of the synthetic hot Jupiter of the
              <em>One Planet, Every Method</em> investigation, drawn with its uncertainty. Nothing here says what a planet is
@@ -511,90 +498,117 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
       tool: MR(),
     },
     {
-      sid: 'what-the-density-says',
-      stage: JOINT_STAGE,
+      sid: 'place-among-the-planets',
       type: 'question',
       kind: 'choice',
-      title: 'What the box says',
-      body: `The hot Jupiter&rsquo;s box sits at about 217 Earth masses and 14.9 Earth radii, with the lines of
-             0.3, 1, 3, 5.51 and 12 grams per cubic centimeter around it.`,
-      prompt: 'Which statement does its place support?',
+      title: 'Where it sits among the planets',
+      decides:
+        'Which Solar System planets to compare the hot Jupiter with, by mass or by bulk density, and what to conclude if it matches none.',
+      body: `Find the synthetic hot Jupiter&rsquo;s point and its box among the green points of the Solar System&rsquo;s planets, and
+             read its <em>Density</em> row against the lines. <em>What Is It Made Of?</em> reads what a density says about
+             makeup; here the question is where it puts this planet among the planets we know.`,
+      prompt:
+        'Which statement does its place among the Solar System’s planets support?',
       options: [
-        'Its density is about 0.37 g/cm³, far below any rock: most of its volume must be a light gas',
-        'It is made mostly of rock, because it is heavy',
+        'Its bulk density is below every planet of the Solar System, Saturn’s included: it is a kind of planet the Solar System does not have',
         'It is a twin of Jupiter, because it is about as massive',
-        'It has a thin atmosphere, because its density is low',
+        'It is made mostly of rock, because it is heavy',
+        'It is like Saturn, because they have the same density',
       ],
       answer: 0,
       hints: [
-        'Find the nearest line of constant density, and compare it with the 5.51 line of the Earth.',
+        'Compare it by density, not by mass: which line is it nearest, and which Solar System points lie above and below that line?',
       ],
       because:
-        'A density near 0.3 to 0.4 g/cm³ is far below rock, so a large part of the volume is a gas of low density. A diagram can say that much; it cannot say how the gas and any core are mixed, and it says nothing about an atmosphere’s thickness.',
+        'Its bulk density sits near the 0.3 line, below Saturn’s, the lightest planet of the Solar System. By mass it is like Jupiter and by density it is like none of our planets: a planet that large and that light is a kind the Solar System lacks. A density says what family a planet belongs to, not what it is made of.',
       misconceptions: [
         {
-          id: 'heavy',
+          id: 'twin',
           option: 1,
+          say: 'Jupiter is denser (1.33 g/cm³) and smaller. A planet of Jupiter’s mass but much larger radius is a different object.',
+        },
+        {
+          id: 'heavy',
+          option: 2,
           say: 'Mass alone is not density: this planet is heavy and very large, and the large volume gives the low density.',
         },
         {
-          id: 'twin',
-          option: 2,
-          say: 'Jupiter is denser (1.33 g/cm³) and smaller. A planet of Jupiter’s mass but much larger radius is a different object.',
+          id: 'saturn',
+          option: 3,
+          say: 'Saturn is the lightest planet of the Solar System, but this planet’s point lies below it, nearer the 0.3 line than Saturn is.',
         },
       ],
       tool: MR(),
     },
     {
       sid: 'what-the-survey-sees',
-      stage: SURVEY_STAGE,
       type: 'read',
       title: 'What a survey could see',
-      body: `A diagram of the planets a survey found is a diagram of what the survey <em>could</em> find. The panel
-             shows, for a synthetic survey of 2000 stars, the chance that a transiting planet of a given size and period is
-             recovered: the <strong>efficiency</strong>. It combines the shallower dip of a small planet, the fewer transits
-             of a long period, and the survey&rsquo;s own search. The synthetic planets are drawn from a known truth, so
-             the next steps can say how far the survey&rsquo;s count is from it.`,
-      tool: EFF({ radius: 0, period: 5 }),
+      body: `A diagram of the planets a survey found is a diagram of what the survey <em>found</em>. The panel is the grid of a
+             synthetic survey of 2000 stars: for each bin of planet size and orbital period it lists how many planets the survey
+             found and the rate per star that the survey&rsquo;s completeness turns that count into. The synthetic planets were
+             drawn from a known truth, which the panel hides until you switch <strong>Show the true rates</strong> on.`,
+      tool: GRID({ radius: 1, period: 3 }),
     },
     {
-      sid: 'larger-is-easier',
-      stage: SURVEY_STAGE,
+      sid: 'which-bins-are-missed',
+      type: 'predict',
+      reveal: 'truth-beside-the-count',
+      title: 'Where a survey under-counts',
+      body: `Four bins of the grid, listed by planet radius and orbital period. The truth is still hidden. Think about what a
+             transit survey has to do to find a planet in each.`,
+      prompt:
+        'In which of these bins will the survey’s listing fall furthest short of the planets that are there?',
+      options: [
+        'Planets of 4 to 8 Earth radii with periods of 2 to 4 days',
+        'Planets of 4 to 8 Earth radii with periods of 32 to 64 days',
+        'Planets of 0.5 to 1 Earth radii with periods of 32 to 64 days',
+        'Planets of 0.5 to 1 Earth radii with periods of 128 to 256 days',
+      ],
+      answer: 3,
+      hints: [
+        'A survey has to see the dip at least a few times, and a small planet’s dip is shallow.',
+      ],
+      because:
+        'Small planets on long periods: their dips are shallow and fall too seldom for the survey to see them often. Any bin of such planets is mostly missed, so a short listing there is weak evidence of how many exist.',
+      tool: GRID({ radius: 1, period: 3, truth: 0 }),
+    },
+    {
+      sid: 'truth-beside-the-count',
       type: 'question',
       kind: 'choice',
-      title: 'Larger is easier',
-      body: `At periods of 32 to 64 days, the panel gives the efficiency for planets of 0.5 to 1 Earth radii and
-             for planets of 4 to 8 Earth radii.`,
-      prompt: 'How do the two compare?',
+      title: 'The listing beside the truth',
+      body: `Switch <strong>Show the true rates</strong> on. For each of the four bins of the last step, set <strong>Planet radius bin</strong>
+             and <strong>Orbital period bin</strong> and compare the planets the survey listed with the true rate.`,
+      prompt: 'What do the four bins show about a survey’s listing?',
       options: [
-        'The large planets are recovered about four times as often (81 percent against 20), so a count of large planets is closer to the truth',
-        'They are recovered equally, because the period is the same',
-        'The small planets are recovered more often, because there are more of them',
-        'Neither is recovered, because 32 to 64 days is too long for a survey',
+        'The listing is a fair measure of the truth where the survey searched thoroughly and a poor one where it could hardly see: the bin of small planets on the longest periods is furthest from the truth',
+        'The listing matches the truth in every bin, because a survey lists every planet there is',
+        'The listing is furthest from the truth for the large planets, because there are fewer of them',
+        'The truth is the same in every bin, so the differences are noise',
       ],
       answer: 0,
       hints: [
-        'Read the two bars of the panel at the period bin 32 to 64 days.',
+        'Compare the listed count with the truth in each bin, and ask in which of the four the listing is the smallest fraction of it.',
       ],
       because:
-        'The efficiency at 32 to 64 days is 81 percent for 4 to 8 Earth radii and 20 percent for 0.5 to 1: a small planet’s dip is shallow, and the survey finds one in five. Abundance does not change the chance that a given planet is recovered; it changes how many are there to recover.',
+        'Where the survey searched thoroughly, an empty or short listing is a fair statement of what is there (the large close-in bin has few planets in truth). Where it could hardly see, the same short listing sits beside a large true rate: the small planets on the longest periods are plentiful and almost none are listed. A rate from a faint bin needs the completeness stated, and the truth, which a real survey never has, is what shows how far off the raw listing is.',
       misconceptions: [
         {
-          id: 'equal',
+          id: 'all',
           option: 1,
-          say: 'The period is the same, but the dip is not: the small planet’s dip is far shallower and often lost in the noise.',
+          say: 'A survey lists what it could see; where the truth is switched on you can compare the two, and they part company in the faint bins.',
         },
         {
-          id: 'more',
+          id: 'fewer',
           option: 2,
-          say: 'How many planets there are is not the same as the chance of finding one that is there; the efficiency is the second.',
+          say: 'How many planets there are is not the same as the chance of finding one that is there: large planets are easy to see, so the survey recovers most of them.',
         },
       ],
-      tool: EFF({ radius: 0, period: 5 }),
+      tool: GRID({ radius: 0, period: 5, truth: 1 }),
     },
     {
       sid: 'a-rate-from-few',
-      stage: SURVEY_STAGE,
       type: 'measure',
       title: 'A rate from a few',
       body: `In the grid, the bin of <strong>0.5 to 1 Earth radii</strong> and <strong>32 to 64 days</strong> lists
@@ -633,21 +647,19 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
     },
     {
       sid: 'what-an-atmosphere-needs',
-      stage: JOINT_STAGE,
       type: 'read',
       title: 'Could it hold an atmosphere?',
       body: `A natural next question is whether a planet of a given mass and radius keeps a gas, and the diagram
              does not answer it. A low density says the planet <em>has</em> a thick envelope; whether a small, hot world
              can <em>hold on to</em> one is a balance between how fast gas moves at its temperature and how fast it takes
              to leave, and it depends on the star&rsquo;s light over time, which no diagram of mass and radius carries.
-             \n\nThe calculation of the escape of a gas from a world was gated out of this unit, so this is a reading step and not
-             an investigation. The honest statement from this diagram is the one in the box: a bulk density, with its
+             \n\nThis investigation has no instrument for the escape of a gas from a world, so this step is reading and nothing is
+             measured. The honest statement from this diagram is the one in the box: a bulk density, with its
              uncertainty, and nothing about what a planet keeps.`,
       tool: MR({ lines: 1 }),
     },
     {
       sid: 'kinds-and-what-they-hide',
-      stage: SURVEY_STAGE,
       type: 'read',
       title: 'Kinds, and what each diagram hides',
       body: `Two diagrams, two kinds of statement. The mass&ndash;radius diagram says what a planet&rsquo;s bulk density
@@ -666,7 +678,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_DEEPER = {
   steps: [
     {
       sid: 'jupiters-density',
-      after: 'what-the-density-says',
+      after: 'place-among-the-planets',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -688,30 +700,6 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_DEEPER = {
         off: '5.51 × 317.8 / 10.96³.',
       },
       tool: MR(),
-    },
-    {
-      sid: 'efficiency-ratio',
-      after: 'larger-is-easier',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How much easier',
-      body: `At 32 to 64 days the efficiency is 81 percent for planets of 4 to 8 Earth radii and 20 percent for planets of
-             0.5 to 1.`,
-      prompt: 'How many times more likely is the large planet to be recovered?',
-      unit: '',
-      answer: 4.0,
-      tolerance: 0.1,
-      hints: ['Divide the larger efficiency by the smaller.'],
-      worked:
-        '81 / 20 = 4.05, which is 4.0 to the precision the panel gives. To count the small planets honestly, each one listed has to stand for about five that were there.',
-      feedback: {
-        close: 'Close. Divide 81 by 20.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the ratio is a few, not tens.',
-        off: '81 / 20.',
-      },
-      tool: EFF({ radius: 0, period: 5 }),
     },
     {
       sid: 'an-upper-limit',
@@ -1092,276 +1080,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
   ],
 };
 
-// -----------------------------------------------------------------------------
-// 4. Planning a Transit Campaign
-// -----------------------------------------------------------------------------
-export const PLANNING_A_TRANSIT_CAMPAIGN = {
-  id: 'planning-a-transit-campaign',
-  thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
-  title: 'Planning a Transit Campaign',
-  subtitle:
-    'A planet with a known ephemeris, a site, ten nights and the weather: which transits can be caught whole, and what the sky leaves',
-  duration: '8-12 min',
-  level: 'Introductory to upper-level astronomy',
-  audience: 'intro',
-  textbook: { chapter: 21, section: null },
-  courseLevel: 'majors',
-  mathematics: 'algebra',
-  prerequisites: ['design-the-schedule'],
-  tags: ['exoplanets', 'observing'],
-  lock: { placement: true, inspector: true },
-  depths: ['core', 'quantitative', 'advanced'],
-  objectives: [
-    'Say that a transit campaign needs a whole transit and a baseline on each side inside the night’s window, and find the nights that qualify from an ephemeris',
-    'Say that the weather takes nights at random and that a plan states an expected count, not a promise',
-    'Say that a cadence built to find a period is not a transit sequence',
-    'Say that a target that is up for too short a time cannot be planned at all, and what an aging ephemeris does to the baseline',
-  ],
-  steps: [
-    {
-      sid: 'what-a-campaign-needs',
-      stage: PLAN_STAGE,
-      type: 'read',
-      title: 'What a campaign needs',
-      body: `A planet with a known period transits at times you can predict, so the question is not <em>whether</em>
-             to look but <em>when it can be caught whole</em>. Suppose a planet transits every <strong>2 days</strong>, the
-             first transit is centered <strong>1.0 hour after local midnight</strong> on the first night, and a transit lasts
-             <strong>2.8 hours</strong>. To measure its depth you want an hour of baseline on each side, so
-             <strong>4.8 hours</strong> of target, dark sky and good weather in a row.
-             \n\nThe panel is the observing-window planner for a telescope on Cerro Tololo and a southern target. Each
-             night it shows the window in which the target is up and the sky is dark (from 4.2 hours before local midnight to
-             4.7 hours after, on the first night: 8.8 hours), and which nights the weather took (a synthetic draw, with a seed).
-             The visits it also plans are a cadence for finding a period; this investigation uses only the windows and the
-             weather.`,
-      tool: PLAN(),
-    },
-    {
-      sid: 'which-nights',
-      stage: PLAN_STAGE,
-      type: 'measure',
-      title: 'Which nights',
-      body: `A transit every 2 days lands at the same hour of the night every <em>second</em> night, and the
-             nights between hold none. Of the 10 nights in the panel, count the nights on which a whole transit plus its baseline fits in the window, with the weather ignored.`,
-      fields: [
-        {
-          id: 'nights',
-          label: 'Nights with a whole transit and baseline',
-          unit: '',
-          want: '5',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.nights)) return null;
-        if (near(v.nights, 5, 0.01)) {
-          return {
-            level: 'ok',
-            message:
-              'Five nights, the first, third, fifth, seventh and ninth: every 2 days the transit comes back to the same hour of the night, and the nights between hold none. A 2-day period gives a transit in the window on every second night.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'The transit returns to the same hour every 2 days, so it is in the window on nights 1, 3, 5, 7 and 9.',
-        };
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'what-the-weather-left',
-      stage: PLAN_STAGE,
-      type: 'measure',
-      title: 'What the weather left',
-      body: `The panel marks the nights the weather took. Of the nights you found, count the ones that are
-             clear.`,
-      fields: [
-        {
-          id: 'observed',
-          label: 'Of those nights, clear',
-          unit: '',
-          want: '2',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.observed)) return null;
-        if (near(v.observed, 2, 0.01)) {
-          return {
-            level: 'ok',
-            message:
-              'Two: nights 1 and 9 are clear and nights 3, 5 and 7 are lost. That is one draw of the weather; another seed would give another count, and a plan states the expected number.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Check nights 1, 3, 5, 7 and 9 in the panel: the first and the ninth are clear, the others are lost to weather.',
-        };
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-other-target',
-      stage: PLAN_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'A northern target',
-      body: `Change the target to the <strong>northern</strong> one (the second). From the same telescope its
-             window on the first night is only about 1.2 hours, from 4.3 hours before local midnight to 3.2 before.`,
-      prompt: 'What does that do to the campaign?',
-      options: [
-        'It ends it: a transit with its baseline needs 4.8 hours and the target is up for 1.2, so no transit can be caught whole from this site',
-        'It halves the number of transits, because the window is shorter',
-        'Nothing: a transit lasts 2.8 hours, and the window only needs to be that long',
-        'It helps: a short window means less weather',
-      ],
-      answer: 0,
-      hints: ['Compare 4.8 hours of target with the window the panel shows.'],
-      because:
-        'A window shorter than the transit plus baseline cannot hold one, however many nights there are. This is the first thing to check in a plan, before weather or cadence: the target has to be up long enough. A different site, or a time of year when the target is higher, is the remedy.',
-      misconceptions: [
-        {
-          id: 'half',
-          option: 1,
-          say: 'It is not a fraction of the transits: no night has a window long enough, so the count is zero.',
-        },
-        {
-          id: 'duration',
-          option: 2,
-          say: 'The baseline matters: without time on each side the depth cannot be measured against a flat star, so the window needs the transit and the baseline both.',
-        },
-      ],
-      tool: PLAN({ target: 1 }),
-    },
-    {
-      sid: 'visits-are-not-a-transit',
-      stage: PLAN_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Visits are not a transit',
-      body: `The panel also plans three short visits a night, an hour and a half apart: a cadence designed to find an
-             unknown period without being fooled by aliases.`,
-      prompt: 'What sampling does a known transit want instead?',
-      options: [
-        'One continuous sequence from an hour before the predicted ingress to an hour after egress, because the shape of the dip is the measurement',
-        'The same three visits a night, because a cadence that finds a period finds a transit',
-        'One visit at the predicted mid-transit',
-        'A visit every night for the whole ten nights',
-      ],
-      answer: 0,
-      hints: [
-        'A transit is a shape in time. What does a visit every hour and a half see of it?',
-      ],
-      because:
-        'A transit lasts under three hours, and three visits spread over four and a half hours would sample it at three points. The sequence that measures a depth, a duration and a mid-transit time is continuous across the event with baseline on both sides. The cadence of the plan is for another question.',
-      misconceptions: [
-        {
-          id: 'cadence',
-          option: 1,
-          say: 'That cadence tells a period from its aliases when the period is unknown; with a known ephemeris the question is a different one.',
-        },
-        {
-          id: 'one',
-          option: 2,
-          say: 'A single point cannot give a depth against a baseline or a duration, and an error in the ephemeris would put it off the dip.',
-        },
-      ],
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-campaign-in-one-line',
-      stage: PLAN_STAGE,
-      type: 'read',
-      title: 'The campaign in one line',
-      body: `A transit campaign is the intersection of three things: the <strong>ephemeris</strong> (when the
-             transits are), the <strong>window</strong> (when the target is up in a dark sky, long enough for the transit and
-             its baseline) and the <strong>weather</strong> (which takes nights at random). The answer is a list of nights and
-             an expected number of whole transits, with the plan&rsquo;s assumptions: the ephemeris is exact, the baseline is
-             an hour, the weather is the stated fraction.
-             \n\nThe deeper steps put numbers on the share of the night a transit takes, on the expected count, and on what an
-             ephemeris that is slowly wrong does to the baseline.`,
-      tool: PLAN(),
-    },
-  ],
-};
-
-export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER = {
-  id: 'planning-a-transit-campaign',
-  steps: [
-    {
-      sid: 'the-share-of-the-night',
-      after: 'which-nights',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The share of the night',
-      body: `A transit with its baseline takes 4.8 hours. The window on the first night is 8.81 hours.`,
-      prompt: 'The share of the night’s window that one transit uses',
-      unit: '%',
-      answer: 54,
-      tolerance: 1,
-      hints: ['Divide 4.8 by 8.81 and express it as a percent.'],
-      worked:
-        '4.8 / 8.81 = 0.545: more than half of the window. A transit that is centered an hour off the middle of the night still fits; one that falls more than about 2 hours from the middle of the window does not.',
-      feedback: {
-        close: 'Close. Divide 4.8 by 8.81 and multiply by 100.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is about half the window.',
-        off: '4.8 / 8.81 × 100.',
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-expected-count',
-      after: 'what-the-weather-left',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The expected count',
-      body: `Five nights qualify, and each night is clear with probability 0.6 (the panel&rsquo;s setting).`,
-      prompt: 'The expected number of whole transits caught',
-      unit: '',
-      answer: 3.0,
-      tolerance: 0.05,
-      hints: ['Multiply the number of nights by the chance a night is clear.'],
-      worked:
-        '5 × 0.6 = 3.0. The panel’s draw gave 2, but the expectation is the plan’s statement, and the real count may be anywhere from 0 to 5: with correlated weather a bad stretch can take them all.',
-      feedback: {
-        close: 'Close. Multiply 5 by 0.6.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the expected count is between 0 and 5.',
-        off: '5 × 0.6.',
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-ephemeris-grows-old',
-      after: 'visits-are-not-a-transit',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'An ephemeris that grows old',
-      body: `The period is known only to 0.001 days, and the last measured transit is 30 cycles before the one you
-             plan. The error in the mid-transit time grows with the number of cycles.`,
-      prompt: 'The uncertainty in the predicted mid-transit time',
-      unit: 'h',
-      answer: 0.72,
-      tolerance: 0.02,
-      hints: [
-        'Multiply the period’s uncertainty by the number of cycles, then by 24 hours.',
-      ],
-      worked:
-        '30 × 0.001 d = 0.03 d = 0.72 h. The hour of baseline covers it, but after about 60 cycles the uncertainty reaches 1.44 hours and the baseline has to widen or the ephemeris has to be remeasured.',
-      feedback: {
-        close: 'Close. 30 cycles times 0.001 days, converted to hours.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is a fraction of an hour.',
-        off: '30 × 0.001 × 24.',
-      },
-      tool: PLAN(),
-    },
-  ],
-};
-
 // =============================================================================
 // Spanish words, step for step (the index is the alignment)
 // =============================================================================
@@ -1374,7 +1092,7 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
     'Decir qué da un tránsito (una razón de radios, una profundidad, la forma) y qué da una curva de velocidades (una amplitud), y que una densidad necesita las dos',
     'Leer la densidad de un planeta con su incertidumbre en un ajuste conjunto, y decir qué parte de esa incertidumbre es de la estrella',
     'Decir que un candidato que supera una lista de comprobación no está validado, y qué debe llevar un informe además de los valores',
-    'Decir qué lleva un registro por método: su valor, su incertidumbre, su método y su suposición',
+    'Escribir un registro por método, a partir de tus propias lecturas: su valor, su incertidumbre, su método y su suposición',
   ],
   steps: [
     {
@@ -1409,36 +1127,29 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
     },
     {
       title: 'Lee la densidad y lo que lleva',
-      body: `Con la masa de la estrella incierta en un 5 por ciento, su radio en un 3,5 y los dos correlacionados (los valores con que se abre el panel), lee la <strong>densidad media</strong> del planeta y su <strong>incertidumbre a una sigma</strong> (el «más menos») en g/cm³. Un valor sin su incertidumbre todavía no es un registro.`,
+      body: `El panel se abre con la estrella tomada como exacta. Pon la <strong>incertidumbre de la masa</strong> de la estrella en 5 por ciento y la <strong>incertidumbre de su radio</strong> en 3,5 por ciento, con la correlación en 0,5, como lo estaría una estrella declarada. Luego toma del panel la <strong>densidad media</strong> del planeta y su <strong>incertidumbre a una sigma</strong> (el «más menos»). Un valor sin su incertidumbre todavía no es un registro.`,
       fields: [
         { label: 'Densidad media' },
         { label: 'Su incertidumbre a una sigma (más menos)' },
       ],
     },
     {
-      title: 'Cuánto es de la estrella',
-      body: `La incertidumbre de la densidad tiene dos fuentes: los datos del propio planeta (el tránsito y las velocidades) y la masa y el radio declarados de la estrella. Pon las dos incertidumbres de la estrella en <strong>0</strong> y lee otra vez la incertidumbre de la densidad, y luego vuelve a ponerlas.`,
+      title: 'Dónde la parte de la estrella llega a la mitad',
+      body: `La incertidumbre de la densidad tiene dos fuentes: los datos propios del planeta (el tránsito y las velocidades) y la masa y el radio declarados de la estrella. El panel se abre con la estrella tomada como exacta, así que solo cuentan los datos. Sube juntas la <strong>incertidumbre de la masa</strong> y la <strong>incertidumbre del radio</strong> de la estrella, un paso cada vez, y mira la parte de la varianza de la densidad que es de la estrella. Busca el ajuste en el que la parte de la estrella se acerca más a la de los datos, que es una mitad.`,
+      fields: [
+        {
+          label:
+            'La incertidumbre de la estrella (masa y radio puestos a ella) donde su parte se acerca más a la mitad',
+        },
+      ],
+    },
+    {
+      title: 'Escribe el registro de la densidad',
+      body: `Usa la densidad y la incertidumbre que tomaste, y el ajuste que encontraste para la parte de la estrella. Un registro tiene cuatro partes: el <strong>valor</strong>, su <strong>incertidumbre</strong>, el <strong>método</strong> que lo dio y la <strong>suposición</strong> en que se apoya.`,
       prompt:
-        '¿Qué fracción de la varianza de la densidad viene de la incertidumbre de la estrella con los valores iniciales?',
-      options: [
-        'Cerca de la mitad: los datos del planeta y la estrella aportan una parte parecida',
-        'Casi nada: los datos deciden la densidad y la estrella solo fija una escala',
-        'Casi todo: los datos no aportan nada',
-        'No se puede decir sin conocer la densidad verdadera del planeta',
-      ],
-      hints: [
-        'La lectura da la parte de la varianza que añade la estrella. Con la estrella exacta, la incertidumbre baja de 13,8 a cerca de 10 por ciento.',
-      ],
-      because:
-        'Cerca de la mitad (el 46 por ciento de la varianza). Con la estrella tomada como exacta, la densidad sigue siendo incierta en cerca de un 10 por ciento por los datos del planeta, y la masa y el radio de la estrella añaden el resto. Una estrella mejor ayudaría tanto como una curva de luz mejor.',
-      misconceptions: [
-        {
-          say: 'La estrella no es solo una escala: su radio fija el radio del planeta y su masa fija la masa del planeta, y la densidad hereda las dos.',
-        },
-        {
-          say: 'Los datos sí aportan: con la estrella exacta la densidad sigue siendo incierta en cerca de un 10 por ciento.',
-        },
-      ],
+        'Escribe el registro de la densidad media del planeta: su valor, su incertidumbre, su método y su suposición, a partir de tus propias lecturas.',
+      rubric:
+        'Valor: unos 0,365 g/cm³. Incertidumbre: más o menos unos 0,050 g/cm³ (una sigma, cerca del 14 por ciento), con cerca de la mitad de la varianza de la estrella con las incertidumbres estelares de apertura de 5 y 3,5 por ciento. Método: el ajuste conjunto del tránsito (el radio en radios estelares) y las velocidades (la masa, con la masa de la estrella dentro). Suposición: la masa y el radio de la estrella declarados (1,10 y 1,15 unidades solares, con sus incertidumbres y una correlación de 0,5), una órbita circular con un solo planeta, y un sistema sintético. Un registro que da el valor sin la incertidumbre, o que no nombra ninguna suposición sobre la estrella, todavía no está completo.',
     },
     {
       title: '¿Es un planeta?',
@@ -1465,9 +1176,17 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
       ],
     },
     {
+      title: 'Escribe el registro del candidato',
+      body: `El candidato del paso anterior superó las profundidades pares e impares, un segundo eclipse medio periodo después y dónde cae la luz en el cielo. Su fila del informe tiene las mismas cuatro partes que la de la densidad.`,
+      prompt:
+        'Escribe el registro del veredicto de comprobación del candidato: su valor, su incertidumbre, su método y su suposición.',
+      rubric:
+        'Valor: superó las tres pruebas (no rechazado), no validado. Incertidumbre: no es un número de estas pruebas; los falsos positivos que ninguna de las tres puede ver siguen abiertos, y se listan los fallos y las pruebas sin decidir. Método: la lista de tres pruebas (profundidades pares e impares, un segundo eclipse, dónde cae la luz). Suposición: que las pruebas habrían rechazado los falsos positivos a los que son sensibles, en un sistema sintético distinto del de la densidad; validar necesita la verosimilitud de cada alternativa, que un recuento de pruebas superadas no da.',
+    },
+    {
       title: 'El registro',
-      body: `Un informe de este planeta lleva una fila por cada cosa que dice, y cada fila tiene su <strong>valor</strong>, su <strong>incertidumbre</strong>, su <strong>método</strong> y su <strong>suposición</strong>: el periodo (el tránsito), la profundidad del 1,40 por ciento (el tránsito), la amplitud de velocidad de 85,6 m/s (las velocidades), la masa de 0,684 &plusmn; 0,024 masas de Júpiter (el ajuste conjunto, con la masa de la estrella dentro), el radio de 1,325 &plusmn; 0,064 radios de Júpiter (el ajuste conjunto, en radios estelares y por tanto con el radio de la estrella dentro), la densidad de 0,365 &plusmn; 0,050 g/cm³ y, junto a ellas, la fila de la comprobación: <em>supera tres pruebas, no validado</em>.
-             \n\nHay dos cosas que van en el informe y no son valores: la parte de cada incertidumbre que es de la estrella, porque dice dónde ayudaría una medida mejor, y los fallos y las pruebas sin decidir, porque quien lee necesita saber qué se intentó. Los pasos más profundos ponen el cuarto método, un eclipse, junto a estos.`,
+      body: `Pon tus dos registros junto a las filas que lleva un informe de este planeta. Cada fila tiene su <strong>valor</strong>, su <strong>incertidumbre</strong>, su <strong>método</strong> y su <strong>suposición</strong>: el periodo (el tránsito), la profundidad del 1,40 por ciento (el tránsito), la amplitud de velocidad de 85,6 m/s (las velocidades), la masa de 0,684 &plusmn; 0,024 masas de Júpiter (el ajuste conjunto, con la masa de la estrella dentro), el radio de 1,325 &plusmn; 0,064 radios de Júpiter (el ajuste conjunto, en radios estelares y por tanto con el radio de la estrella dentro), la densidad de 0,365 &plusmn; 0,050 g/cm³ y, junto a ellas, la fila de la comprobación: <em>supera tres pruebas, no validado</em>.
+             \n\nHay dos cosas que van en el informe y no son valores: la parte de cada incertidumbre que es de la estrella, porque dice dónde ayudaría una medida mejor, y los fallos y las pruebas sin decidir, porque quien lee necesita saber qué se intentó. Los pasos más profundos ponen el cuarto método, un eclipse, junto a estos, con la suposición que debe llevar su registro.`,
     },
   ],
 };
@@ -1489,48 +1208,14 @@ export const ONE_PLANET_EVERY_METHOD_DEEPER_ES = {
       },
     },
     {
-      title: 'La parte del propio planeta',
-      body: `Pon las incertidumbres de masa y radio de la estrella en <strong>0</strong>: la incertidumbre de la densidad que queda es solo la de los datos del planeta. Lee el «más menos» y divídelo entre la densidad para obtener un porcentaje.`,
-      prompt:
-        'La incertidumbre de la densidad con la estrella exacta, como porcentaje del valor',
-      hints: ['Léela con las dos incertidumbres de la estrella en 0 %.'],
-      worked:
-        'Cerca del 10,1 por ciento. Con los valores iniciales era 13,8, y las dos partes se suman en cuadratura: la parte de la estrella sola es cerca de 9,3 por ciento, y 10,1² + 9,3² es 13,8².',
-      feedback: {
-        close:
-          'Casi. Lee la incertidumbre relativa de la densidad con las dos incertidumbres de la estrella en 0.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es de unos pocos por ciento a unas pocas decenas, no una décima ni mil.',
-        off: 'Pon las dos incertidumbres de la estrella en 0 % y lee la de la densidad.',
-      },
-    },
-    {
-      title: 'Una estrella mal conocida',
-      body: `Ahora pon las incertidumbres de masa y radio de la estrella en <strong>8 por ciento</strong> (el sexto paso de los controles), con la misma correlación, y lee la incertidumbre de la densidad como porcentaje de su valor (el «más menos» entre la densidad).`,
-      prompt:
-        'La incertidumbre de la densidad con la estrella al 8 por ciento, como porcentaje del valor',
-      hints: [
-        'Es más que el 13,8 por ciento de los valores iniciales, y la parte de la estrella crece.',
-      ],
-      worked:
-        'Cerca del 24,1 por ciento, y el 82 por ciento de la varianza es ya de la estrella. Pasado este punto una curva de luz mejor no compra nada: la estrella es el límite, y por eso los parámetros estelares de un anfitrión se miden antes de interpretar sus planetas.',
-      feedback: {
-        close:
-          'Casi. Pon las dos incertidumbres en 8 por ciento y lee la de la densidad.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: son unas pocas decenas de por ciento, no unos pocos ni cientos.',
-        off: 'Las dos incertidumbres de la estrella en 8 por ciento, correlación 0,5: lee la incertidumbre relativa de la densidad.',
-      },
-    },
-    {
       title: 'Un cuarto método: el eclipse',
-      body: `Cuando un planeta pasa detrás de su estrella, la luz que emite desaparece un rato, y la <strong>profundidad del eclipse</strong> en una banda es el brillo propio del planeta entre el de la estrella. El panel muestra cuatro bandas de un planeta <strong>sintético</strong> (otro sistema, declarado como tal; no se comparó ninguna tabla publicada). Con la luz reflejada en <strong>suponer ninguna</strong>, lee la temperatura de brillo en la banda de 3,2 a 4,0 micras.`,
+      body: `Cuando un planeta pasa detrás de su estrella, la luz que emite desaparece un rato, y la <strong>profundidad del eclipse</strong> en una banda es el brillo propio del planeta entre el de la estrella. El panel muestra cuatro bandas de un planeta <strong>sintético</strong> (otro sistema, declarado como tal; no se comparó ninguna tabla publicada). preparado con la luz reflejada en <strong>suponer ninguna</strong>. Lee la temperatura de brillo en la banda de 3,2 a 4,0 micras, y fíjate en lo que debe llevar el registro de ese número además de él.`,
       prompt: 'La temperatura de brillo en la banda de 3,2 a 4,0 micras',
       hints: [
         'Es la temperatura del cuerpo negro que daría esa profundidad en esa banda.',
       ],
       worked:
-        'Cerca de 2094 K. Es una cota bajo suposiciones que declara la lectura (un cuerpo negro uniforme, sin luz reflejada, una sola capa isoterma): es el lado diurno del planeta en una banda, no su temperatura, y va en el informe con esas palabras.',
+        'Cerca de 2094 K. Es una cota bajo suposiciones que declara la lectura (un cuerpo negro uniforme, sin luz reflejada, una sola capa isoterma): es el lado diurno del planeta en una banda, no su temperatura, y va en el informe con esas palabras. El registro de este número lleva al lado la suposición: toda la profundidad del eclipse es brillo propio del planeta. Si parte fuera luz estelar reflejada, el brillo propio, y con él la temperatura, sería menor.',
       feedback: {
         close:
           'Casi. Lee la fila de 3,2 a 4,0 micras con la luz reflejada en suponer ninguna.',
@@ -1547,66 +1232,88 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
   subtitle:
     'Lee los planetas por su masa y su radio, y luego la cuadrícula de tamaños y periodos de un sondeo frente a lo que el sondeo podía ver',
   objectives: [
-    'Leer la densidad media de un planeta por su lugar entre las líneas de densidad constante de un diagrama masa-radio, y decir qué dice y qué no dice una densidad baja',
-    'Decir que un sondeo ve más fácilmente los planetas grandes y cercanos, y leer la probabilidad de que recupere un planeta de un tamaño y periodo dados',
+    'Situar un planeta entre los tipos del Sistema Solar por su densidad media en un diagrama masa-radio, y decir qué dice y qué no dice una densidad media',
+    'Predecir qué casillas de la cuadrícula de tamaños y periodos de un sondeo cuenta de menos, y comparar luego el listado con la verdad',
     'Leer una tasa a partir de unos pocos planetas listados, y decir por qué un intervalo sin listados es un límite superior en un sitio y no está acotado en otro',
     'Decir que un diagrama de masa y radio no puede decir si un planeta conserva una atmósfera',
   ],
   steps: [
     {
       title: 'Un diagrama de planetas',
-      body: `Pon cada planeta en una gráfica de su <strong>masa</strong> contra su <strong>radio</strong>, ambos en unidades terrestres, y añade líneas de <strong>densidad media</strong> constante. Los planetas del Sistema Solar caen en grupos: la Tierra, Venus y Mercurio cerca de 5,5 gramos por centímetro cúbico, roca y metal; Júpiter y Saturno cerca de 1,3 y 0,7, sobre todo hidrógeno; Urano y Neptuno cerca de 1,3 a 1,6, en medio.
+      body: `¿Qué tipos de planetas existen, y cuánto de cualquier retrato de ellos es lo que un sondeo podía ver? Dos diagramas responden a mitades distintas. Este pone cada planeta en una gráfica de su <strong>masa</strong> contra su <strong>radio</strong>, ambos en unidades terrestres, y añade líneas de <strong>densidad media</strong> constante. Los planetas del Sistema Solar caen en grupos: la Tierra, Venus y Mercurio cerca de 5,5 gramos por centímetro cúbico, roca y metal; Júpiter y Saturno cerca de 1,3 y 0,7, sobre todo hidrógeno; Urano y Neptuno cerca de 1,3 a 1,6, en medio.
              \n\nEl panel muestra las líneas y el Sistema Solar, con la caja del Júpiter caliente sintético de la investigación <em>Un planeta, todos los métodos</em>, dibujada con su incertidumbre. Nada de esto dice de qué está hecho un planeta; dice qué densidad tiene, y varias mezclas pueden tener una misma densidad.`,
     },
     {
-      title: 'Qué dice la caja',
-      body: `La caja del Júpiter caliente está en unas 217 masas terrestres y 14,9 radios terrestres, con las líneas de 0,3, 1, 3, 5,51 y 12 gramos por centímetro cúbico alrededor.`,
-      prompt: '¿Qué afirmación apoya su lugar?',
+      title: 'Dónde está entre los planetas',
+      body: `Busca el punto del Júpiter caliente sintético y su caja entre los puntos verdes de los planetas del Sistema Solar, y lee su fila <em>Densidad</em> frente a las líneas. <em>¿De qué está hecho?</em> lee qué dice una densidad sobre la composición; aquí la pregunta es dónde pone a este planeta entre los planetas que conocemos.`,
+      prompt:
+        '¿Qué afirmación apoya su lugar entre los planetas del Sistema Solar?',
       options: [
-        'Su densidad es cerca de 0,37 g/cm³, muy por debajo de cualquier roca: la mayor parte de su volumen debe ser un gas ligero',
-        'Está hecho sobre todo de roca, porque es pesado',
+        'Su densidad media está por debajo de la de cualquier planeta del Sistema Solar, la de Saturno incluida: es un tipo de planeta que el Sistema Solar no tiene',
         'Es un gemelo de Júpiter, porque tiene casi la misma masa',
-        'Tiene una atmósfera fina, porque su densidad es baja',
+        'Está hecho sobre todo de roca, porque es pesado',
+        'Se parece a Saturno, porque tienen la misma densidad',
       ],
       hints: [
-        'Busca la línea de densidad constante más cercana y compárala con la línea de 5,51 de la Tierra.',
+        'Compáralo por densidad, no por masa: ¿qué línea tiene más cerca, y qué puntos del Sistema Solar quedan por encima y por debajo de esa línea?',
       ],
       because:
-        'Una densidad entre 0,3 y 0,4 g/cm³ está muy por debajo de la roca, así que gran parte del volumen es un gas de baja densidad. Un diagrama puede decir tanto; no puede decir cómo se mezclan el gas y un posible núcleo, y no dice nada del grosor de una atmósfera.',
+        'Su densidad media está cerca de la línea de 0,3, por debajo de la de Saturno, el planeta más ligero del Sistema Solar. Por masa se parece a Júpiter y por densidad a ninguno de nuestros planetas: un planeta tan grande y tan ligero es un tipo que el Sistema Solar no tiene. Una densidad dice a qué familia pertenece un planeta, no de qué está hecho.',
       misconceptions: [
+        {
+          say: 'Júpiter es más denso (1,33 g/cm³) y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
+        },
         {
           say: 'La masa sola no es densidad: este planeta es pesado y muy grande, y el gran volumen da la densidad baja.',
         },
         {
-          say: 'Júpiter es más denso (1,33 g/cm³) y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
+          say: 'Saturno es el planeta más ligero del Sistema Solar, pero el punto de este planeta queda por debajo, más cerca de la línea de 0,3 que Saturno.',
         },
       ],
     },
     {
       title: 'Lo que un sondeo podía ver',
-      body: `Un diagrama de los planetas que halló un sondeo es un diagrama de lo que el sondeo <em>podía</em> hallar. El panel muestra, para un sondeo sintético de 2000 estrellas, la probabilidad de que se recupere un planeta en tránsito de un tamaño y un periodo dados: la <strong>eficiencia</strong>. Combina la caída menos profunda de un planeta pequeño, los menos tránsitos de un periodo largo y la propia búsqueda del sondeo. Los planetas sintéticos salen de una verdad conocida, así que los pasos siguientes pueden decir cuánto se aleja el recuento del sondeo de ella.`,
+      body: `Un diagrama de los planetas que halló un sondeo es un diagrama de lo que el sondeo <em>halló</em>. El panel es la cuadrícula de un sondeo sintético de 2000 estrellas: para cada casilla de tamaño de planeta y periodo orbital lista cuántos planetas halló el sondeo y la tasa por estrella en que la completitud del sondeo convierte ese recuento. Los planetas sintéticos se sortearon de una verdad conocida, que el panel oculta hasta que activas <strong>Mostrar las tasas verdaderas</strong>.`,
     },
     {
-      title: 'Más grande es más fácil',
-      body: `Con periodos de 32 a 64 días, el panel da la eficiencia de los planetas de 0,5 a 1 radios terrestres y de los de 4 a 8 radios terrestres.`,
-      prompt: '¿Cómo se comparan?',
+      title: 'Dónde un sondeo cuenta de menos',
+      body: `Cuatro casillas de la cuadrícula, por radio del planeta y periodo orbital. La verdad sigue oculta. Piensa qué tiene que hacer un sondeo de tránsitos para hallar un planeta en cada uno.`,
+      prompt:
+        '¿En cuál de estas casillas se quedará el listado del sondeo más corto respecto de los planetas que hay?',
       options: [
-        'Los planetas grandes se recuperan unas cuatro veces más a menudo (81 por ciento frente a 20), así que un recuento de planetas grandes está más cerca de la verdad',
-        'Se recuperan por igual, porque el periodo es el mismo',
-        'Los planetas pequeños se recuperan más a menudo, porque hay más',
-        'Ninguno se recupera, porque 32 a 64 días es demasiado largo para un sondeo',
+        'Planetas de 4 a 8 radios terrestres con periodos de 2 a 4 días',
+        'Planetas de 4 a 8 radios terrestres con periodos de 32 a 64 días',
+        'Planetas de 0,5 a 1 radios terrestres con periodos de 32 a 64 días',
+        'Planetas de 0,5 a 1 radios terrestres con periodos de 128 a 256 días',
       ],
       hints: [
-        'Lee las dos barras del panel en el intervalo de periodos de 32 a 64 días.',
+        'Un sondeo tiene que ver la caída al menos unas cuantas veces, y la caída de un planeta pequeño es poco profunda.',
       ],
       because:
-        'La eficiencia entre 32 y 64 días es 81 por ciento para 4 a 8 radios terrestres y 20 por ciento para 0,5 a 1: la caída de un planeta pequeño es poco profunda, y el sondeo halla uno de cada cinco. La abundancia no cambia la probabilidad de recuperar un planeta dado; cambia cuántos hay que recuperar.',
+        'Planetas pequeños en periodos largos: sus caídas son poco profundas y ocurren con demasiada poca frecuencia para que el sondeo las vea a menudo. En cualquier casilla de ese tipo casi todos se pierden, así que un listado corto allí es una prueba débil de cuántos existen.',
+    },
+    {
+      title: 'El listado junto a la verdad',
+      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de período orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
+      prompt:
+        '¿Qué muestran las cuatro casillas sobre el listado de un sondeo?',
+      options: [
+        'El listado es una medida razonable de la verdad donde el sondeo buscó a fondo y una mala donde apenas podía ver: la casilla de planetas pequeños en los periodos más largos es la más lejana de la verdad',
+        'El listado coincide con la verdad en todas las casillas, porque un sondeo lista todos los planetas que hay',
+        'El listado está más lejos de la verdad para los planetas grandes, porque hay menos',
+        'La verdad es la misma en todas las casillas, así que las diferencias son ruido',
+      ],
+      hints: [
+        'Compara el recuento listado con la verdad en cada casilla y pregunta en cuál de las cuatro el listado es la fracción más pequeña de ella.',
+      ],
+      because:
+        'Donde el sondeo buscó a fondo, un listado vacío o corto es una afirmación justa de lo que hay (la casilla de planetas grandes y cercanos tiene pocos en la verdad). Donde apenas podía ver, el mismo listado corto está junto a una tasa verdadera grande: los planetas pequeños en los periodos más largos abundan y casi ninguno figura en el listado. Una tasa de una casilla débil necesita la completitud declarada, y la verdad, que un sondeo real nunca tiene, es lo que muestra cuánto se equivoca el listado en bruto.',
       misconceptions: [
         {
-          say: 'El periodo es el mismo, pero la caída no: la del planeta pequeño es mucho menos profunda y a menudo se pierde en el ruido.',
+          say: 'Un sondeo lista lo que pudo ver; con la verdad activada puedes comparar las dos cosas, y se separan en las casillas débiles.',
         },
         {
-          say: 'Cuántos planetas hay no es lo mismo que la probabilidad de hallar uno que está ahí; la eficiencia es lo segundo.',
+          say: 'Cuántos planetas hay no es lo mismo que la probabilidad de hallar uno que está ahí: los planetas grandes son fáciles de ver, así que el sondeo recupera casi todos.',
         },
       ],
     },
@@ -1621,7 +1328,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
     {
       title: '¿Podría tener una atmósfera?',
       body: `Una pregunta natural es si un planeta de una masa y un radio dados conserva un gas, y el diagrama no la responde. Una densidad baja dice que el planeta <em>tiene</em> una envoltura gruesa; si un mundo pequeño y caliente puede <em>retener</em> una es un equilibrio entre lo rápido que se mueve el gas a su temperatura y lo que tarda en escapar, y depende de la luz de la estrella a lo largo del tiempo, que ningún diagrama de masa y radio lleva.
-             \n\nEl cálculo del escape de un gas de un mundo quedó fuera de esta unidad, así que este es un paso de lectura y no una investigación. La afirmación honesta de este diagrama es la de la caja: una densidad media, con su incertidumbre, y nada sobre lo que un planeta conserva.`,
+             \n\nEsta investigación no tiene un instrumento para el escape de un gas de un mundo, así que este paso es lectura y no se mide nada. La afirmación honesta desde este diagrama es la de la caja: una densidad media, con su incertidumbre, y nada sobre lo que un planeta conserva.`,
     },
     {
       title: 'Tipos, y lo que oculta cada diagrama',
@@ -1646,20 +1353,6 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: un gigante gaseoso tiene cerca de una cuarta parte de la densidad de la Tierra, no diez veces ni una décima.',
         off: '5,51 × 317,8 / 10,96³.',
-      },
-    },
-    {
-      title: 'Cuánto más fácil',
-      body: `Entre 32 y 64 días la eficiencia es 81 por ciento para planetas de 4 a 8 radios terrestres y 20 por ciento para planetas de 0,5 a 1.`,
-      prompt: '¿Cuántas veces es más probable recuperar el planeta grande?',
-      hints: ['Divide la eficiencia mayor entre la menor.'],
-      worked:
-        '81 / 20 = 4,05, que es 4,0 con la precisión que da el panel. Para contar los planetas pequeños con honradez, cada uno listado tiene que representar unos cinco que había.',
-      feedback: {
-        close: 'Casi. Divide 81 entre 20.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la razón es unos pocos, no decenas.',
-        off: '81 / 20.',
       },
     },
     {
@@ -1879,139 +1572,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: son unas pocas magnitudes.',
         off: '−2,5 × log₁₀(0,0201).',
-      },
-    },
-  ],
-};
-
-export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
-  title: 'Planificar una campaña de tránsitos',
-  subtitle:
-    'Un planeta con una efeméride conocida, un observatorio, diez noches y el tiempo: qué tránsitos pueden captarse enteros y qué deja el cielo',
-  objectives: [
-    'Decir que una campaña de tránsitos necesita un tránsito entero y una línea base a cada lado dentro de la ventana de la noche, y hallar las noches que cumplen a partir de una efeméride',
-    'Decir que el tiempo se lleva noches al azar y que un plan declara un recuento esperado, no una promesa',
-    'Decir que una cadencia pensada para hallar un periodo no es una secuencia de tránsito',
-    'Decir que un objetivo que está arriba demasiado poco tiempo no puede planificarse, y qué hace una efeméride que envejece a la línea base',
-  ],
-  steps: [
-    {
-      title: 'Qué necesita una campaña',
-      body: `Un planeta de periodo conocido transita en momentos que puedes predecir, así que la pregunta no es <em>si</em> mirar sino <em>cuándo puede captarse entero</em>. Supón que un planeta transita cada <strong>2 días</strong>, que el primer tránsito está centrado <strong>1,0 hora después de la medianoche local</strong> de la primera noche, y que un tránsito dura <strong>2,8 horas</strong>. Para medir su profundidad quieres una hora de línea base a cada lado, así que <strong>4,8 horas</strong> seguidas de objetivo, cielo oscuro y buen tiempo.
-             \n\nEl panel es el planificador de ventanas de observación para un telescopio de Cerro Tololo y un objetivo austral. Cada noche muestra la ventana en que el objetivo está arriba y el cielo oscuro (de 4,2 horas antes de la medianoche local a 4,7 horas después, la primera noche: 8,8 horas), y qué noches se llevó el tiempo (un sorteo sintético, con una semilla). Las visitas que también planea son una cadencia para hallar un periodo; esta investigación usa solo las ventanas y el tiempo.`,
-    },
-    {
-      title: 'Qué noches',
-      body: `Un tránsito cada 2 días cae a la misma hora de la noche una noche <em>sí y otra no</em>, y las noches intermedias no tienen ninguno. De las 10 noches del panel, cuenta las noches en que un tránsito entero más su línea base cabe en la ventana, sin contar el tiempo.`,
-      fields: [{ label: 'Noches con un tránsito entero y línea base' }],
-    },
-    {
-      title: 'Lo que dejó el tiempo',
-      body: `El panel marca las noches que se llevó el tiempo. De las noches que hallaste, cuenta las que están despejadas.`,
-      fields: [{ label: 'De esas noches, despejadas' }],
-    },
-    {
-      title: 'Un objetivo del norte',
-      body: `Cambia el objetivo al <strong>del norte</strong> (el segundo). Desde el mismo telescopio su ventana de la primera noche es de solo 1,2 horas, de 4,3 horas antes de la medianoche local a 3,2 antes.`,
-      prompt: '¿Qué le hace eso a la campaña?',
-      options: [
-        'La termina: un tránsito con su línea base necesita 4,8 horas y el objetivo está arriba 1,2, así que no puede captarse ningún tránsito entero desde este observatorio',
-        'Reduce a la mitad el número de tránsitos, porque la ventana es más corta',
-        'Nada: un tránsito dura 2,8 horas, y la ventana solo necesita ser de esa duración',
-        'Ayuda: una ventana corta significa menos mal tiempo',
-      ],
-      hints: [
-        'Compara 4,8 horas de objetivo con la ventana que muestra el panel.',
-      ],
-      because:
-        'Una ventana más corta que el tránsito más la línea base no puede contener uno, por muchas noches que haya. Es lo primero que hay que comprobar en un plan, antes del tiempo o la cadencia: el objetivo tiene que estar arriba el tiempo suficiente. Otro observatorio, o una época del año en que el objetivo esté más alto, es el remedio.',
-      misconceptions: [
-        {
-          say: 'No es una fracción de los tránsitos: ninguna noche tiene una ventana suficiente, así que el recuento es cero.',
-        },
-        {
-          say: 'La línea base importa: sin tiempo a cada lado no puede medirse la profundidad frente a una estrella plana, así que la ventana necesita el tránsito y la línea base.',
-        },
-      ],
-    },
-    {
-      title: 'Las visitas no son un tránsito',
-      body: `El panel también planea tres visitas cortas por noche, separadas una hora y media: una cadencia pensada para hallar un periodo desconocido sin dejarse engañar por alias.`,
-      prompt: '¿Qué muestreo quiere en cambio un tránsito conocido?',
-      options: [
-        'Una secuencia continua desde una hora antes del ingreso previsto hasta una hora después del egreso, porque la forma de la caída es la medida',
-        'Las mismas tres visitas por noche, porque una cadencia que halla un periodo halla un tránsito',
-        'Una visita en el mínimo previsto del tránsito',
-        'Una visita cada noche durante las diez noches',
-      ],
-      hints: [
-        'Un tránsito es una forma en el tiempo. ¿Qué ve de ella una visita cada hora y media?',
-      ],
-      because:
-        'Un tránsito dura menos de tres horas, y tres visitas repartidas en cuatro horas y media lo muestrearían en tres puntos. La secuencia que mide una profundidad, una duración y un instante de mitad de tránsito es continua a lo largo del suceso con línea base a ambos lados. La cadencia del plan es para otra pregunta.',
-      misconceptions: [
-        {
-          say: 'Esa cadencia distingue un periodo de sus alias cuando el periodo se desconoce; con una efeméride conocida la pregunta es otra.',
-        },
-        {
-          say: 'Un solo punto no puede dar una profundidad frente a una línea base ni una duración, y un error en la efeméride lo pondría fuera de la caída.',
-        },
-      ],
-    },
-    {
-      title: 'La campaña en una línea',
-      body: `Una campaña de tránsitos es la intersección de tres cosas: la <strong>efeméride</strong> (cuándo están los tránsitos), la <strong>ventana</strong> (cuándo está el objetivo arriba en un cielo oscuro, el tiempo suficiente para el tránsito y su línea base) y el <strong>tiempo</strong> (que se lleva noches al azar). La respuesta es una lista de noches y un número esperado de tránsitos enteros, con las suposiciones del plan: la efeméride es exacta, la línea base es de una hora, el tiempo es la fracción declarada.
-             \n\nLos pasos más profundos ponen números a la parte de la noche que ocupa un tránsito, al recuento esperado y a lo que hace una efeméride que se equivoca poco a poco a la línea base.`,
-    },
-  ],
-};
-
-export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
-  steps: [
-    {
-      title: 'La parte de la noche',
-      body: `Un tránsito con su línea base ocupa 4,8 horas. La ventana de la primera noche es de 8,81 horas.`,
-      prompt: 'La parte de la ventana de la noche que usa un tránsito',
-      hints: ['Divide 4,8 entre 8,81 y exprésalo como porcentaje.'],
-      worked:
-        '4,8 / 8,81 = 0,545: más de la mitad de la ventana. Un tránsito centrado una hora fuera del medio de la noche aún cabe; uno que cae a más de unas 2 horas del medio de la ventana no.',
-      feedback: {
-        close: 'Casi. Divide 4,8 entre 8,81 y multiplica por 100.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es cerca de la mitad de la ventana.',
-        off: '4,8 / 8,81 × 100.',
-      },
-    },
-    {
-      title: 'El recuento esperado',
-      body: `Cumplen cinco noches, y cada noche está despejada con probabilidad 0,6 (el ajuste del panel).`,
-      prompt: 'El número esperado de tránsitos enteros captados',
-      hints: [
-        'Multiplica el número de noches por la probabilidad de que una noche esté despejada.',
-      ],
-      worked:
-        '5 × 0,6 = 3,0. El sorteo del panel dio 2, pero la esperanza es la afirmación del plan, y el recuento real puede ir de 0 a 5: con tiempo correlacionado una mala racha puede llevárselos todos.',
-      feedback: {
-        close: 'Casi. Multiplica 5 por 0,6.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: el recuento esperado está entre 0 y 5.',
-        off: '5 × 0,6.',
-      },
-    },
-    {
-      title: 'Una efeméride que envejece',
-      body: `El periodo se conoce solo con 0,001 días, y el último tránsito medido está 30 ciclos antes del que planeas. El error en el instante de mitad de tránsito crece con el número de ciclos.`,
-      prompt: 'La incertidumbre en el instante previsto de mitad de tránsito',
-      hints: [
-        'Multiplica la incertidumbre del periodo por el número de ciclos, y luego por 24 horas.',
-      ],
-      worked:
-        '30 × 0,001 d = 0,03 d = 0,72 h. La hora de línea base lo cubre, pero tras unos 60 ciclos la incertidumbre llega a 1,44 horas y hay que ensanchar la línea base o volver a medir la efeméride.',
-      feedback: {
-        close: 'Casi. 30 ciclos por 0,001 días, convertido a horas.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es una fracción de hora.',
-        off: '30 × 0,001 × 24.',
       },
     },
   ],
@@ -2251,8 +1811,8 @@ const CONTENT = {
   ),
   'planning-a-transit-campaign': GUIDE(
     'A campaign for a known ephemeris: the nights on which a whole transit and its baseline fit in the window, the weather, why a period-search cadence is not a transit sequence, and what an aging ephemeris does to the baseline',
-    'Students count the nights on which a transit (2-day period, 2.8 hours, an hour of baseline each side) fits the window of a southern target from Cerro Tololo (five of ten: nights 1, 3, 5, 7 and 9), count what the weather left (two), see that a northern target’s 1.2-hour window ends the plan, say what sampling a transit wants, and compute the share of the night (54 percent), the expected count (3.0) and the ephemeris error after 30 cycles (0.72 hours).',
-    'Majors observing-and-exoplanet unit (the quantitative depth adds the share and the expectation; the advanced depth the ephemeris error)',
+    'Students place a transit (2-day period, first transit 1.0 hour after midnight, 2.8 hours, an hour of baseline each side) on each night, list the nights that fit the window of a southern target from Cerro Tololo (five of ten: nights 1, 3, 5, 7 and 9; the panel shows the windows but does not mark transits), run the ten weather draws and tabulate how many of their nights are clear (counts from 2 to 5, mean 3.1), see that a northern target’s 1.2-hour window ends the plan, say what sampling a transit wants, and compute the share of the night (54 percent), the expected count (3.0, set beside their own mean) and the ephemeris error after 30 cycles (0.72 hours). The advanced depth raises the weather persistence to 0.9 and finds the counts spread from 0 to 5 with the mean still near 3. The stated time band grows from 8-12 to 10-14 minutes because of the ten-draw table.',
+    'Majors observing-and-exoplanet unit (the quantitative depth adds the share and the expectation; the advanced depth the clumped weather, why a plan states an expected count, and the ephemeris error)',
     'After Design the Schedule; at the close of the exoplanet sequence or in the observing unit.',
     [
       {
@@ -2305,7 +1865,7 @@ const CONTENT = {
       'When would you remeasure the ephemeris instead of widening the baseline?',
     ],
     [
-      'Change the period to 3.0 days and find the nights that qualify.',
+      'Take a planet with a period of 3.0 days, with the same first transit, and find the nights that qualify.',
       'Change the weather seed and compare the count with the expectation of 3.0.',
     ],
     [
@@ -2329,14 +1889,14 @@ const FLOW = {
       text: 'The density with its uncertainty: a value is not yet a record.',
     },
     {
-      from: 'the-star-share',
-      to: 'the-star-share',
-      text: 'How much of the uncertainty is the star’s.',
+      from: 'star-share-hunt',
+      to: 'record-density',
+      text: 'The student raises the star’s uncertainty until its share reaches half, then writes the density’s record from their own readings.',
     },
     {
       from: 'a-dip-is-a-candidate',
-      to: 'a-dip-is-a-candidate',
-      text: 'Survived is not validated.',
+      to: 'record-verdict',
+      text: 'Survived is not validated, and the student writes the candidate’s record.',
     },
     {
       from: 'the-record',
@@ -2347,13 +1907,13 @@ const FLOW = {
   'what-kinds-of-planets-exist': [
     {
       from: 'a-diagram-of-planets',
-      to: 'what-the-density-says',
-      text: 'Lines of constant density, and what a low density does and does not say.',
+      to: 'place-among-the-planets',
+      text: 'Lines of constant density, and where the hot Jupiter sits among the Solar System’s planets.',
     },
     {
       from: 'what-the-survey-sees',
-      to: 'larger-is-easier',
-      text: 'The survey’s efficiency: large and close-in planets are easiest.',
+      to: 'truth-beside-the-count',
+      text: 'The student predicts which bins a survey under-counts, then switches the truth on and compares.',
     },
     {
       from: 'a-rate-from-few',
@@ -2401,13 +1961,13 @@ const FLOW = {
   'planning-a-transit-campaign': [
     {
       from: 'what-a-campaign-needs',
-      to: 'which-nights',
-      text: 'The ephemeris, the window and the nights that qualify.',
+      to: 'mark-the-transit-nights',
+      text: 'The ephemeris, the window and the nights the student marks as qualifying.',
     },
     {
-      from: 'what-the-weather-left',
-      to: 'what-the-weather-left',
-      text: 'What the weather left of them.',
+      from: 'run-the-weather-draws',
+      to: 'run-the-weather-draws',
+      text: 'A table of the clear qualifying nights over ten weather draws, and its mean.',
     },
     {
       from: 'the-other-target',
@@ -2430,7 +1990,9 @@ const FLOW = {
 const EXPECTATIONS = {
   'one-planet-every-method': {
     'read-the-record':
-      'A density of 0.365 g/cm³ (within 0.01) and an uncertainty of 13.8 percent (within 0.6) at the panel’s opening values.',
+      'A density of 0.365 g/cm³ (within 0.01) and an uncertainty of 0.050 g/cm³ (within 0.003, 13.8 percent of the value) taken from the panel with the star’s uncertainties set to 5 and 3.5 percent.',
+    'star-share-hunt':
+      'A star uncertainty of 3.5 percent (within 0.2), where the star’s share of the density’s variance is 47 percent, the nearest of the panel’s steps to one half.',
   },
   'what-kinds-of-planets-exist': {
     'a-rate-from-few':
@@ -2441,10 +2003,10 @@ const EXPECTATIONS = {
       'A centroid offset of about 1.8 pixels (within 0.1) for candidate E.',
   },
   'planning-a-transit-campaign': {
-    'which-nights':
-      'Five nights (the first, third, fifth, seventh and ninth) on which a whole transit and its baseline fit the window.',
-    'what-the-weather-left':
-      'Two of those five nights clear (the first and the ninth) at the third weather seed.',
+    'mark-the-transit-nights':
+      'A typed list of five nights (the first, third, fifth, seventh and ninth) on which a whole transit and its baseline fit the window; a night with no transit, or a missing night, is refused in words.',
+    'run-the-weather-draws':
+      'Ten counts of the listed nights that are clear, for the weather draws 0 to 9: 3, 3, 2, 2, 4, 4, 2, 2, 4 and 5, with a mean of 3.1. A table that disagrees with the panel for a draw is refused and names the first such draw.',
   },
 };
 
@@ -2452,12 +2014,12 @@ const BANDS = {
   'one-planet-every-method': {
     core: 'short',
     quantitative: 'short',
-    advanced: 'medium',
+    advanced: 'short',
   },
   'what-kinds-of-planets-exist': {
     core: 'short',
     quantitative: 'short',
-    advanced: 'medium',
+    advanced: 'short',
   },
   'the-transit-that-was-a-star': {
     core: 'short',
@@ -2467,7 +2029,7 @@ const BANDS = {
   'planning-a-transit-campaign': {
     core: 'short',
     quantitative: 'short',
-    advanced: 'short',
+    advanced: 'medium',
   },
 };
 

@@ -234,7 +234,8 @@ describe('the digest the derived closure produces', () => {
     // 325: the direct-imaging lessons' guides (imaging-guides.js), moved out of imaging-sequence.js, which had reached its line ceiling.
     // 326: the observing closeout lessons' instructor content (observing-instructor.js), moved out of observing-sequence.js, which sits at its line ceiling.
     // 328 after the measurement lessons moved into measurement-claims.js and depth/measurement-claims.js (D-R4-403-05): two files, the three lessons and their deeper steps, so the two sequence files stay under their line ceilings; no step, id or text changed.
-    expect(current.length).toBeLessThan(329);
+    // 329: Planning a Transit Campaign's own file (campaign-sequence.js), split out of exoplanet-sequence.js to keep it inside its line ceiling (D-R4-397-03).
+    expect(current.length).toBeLessThan(330);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).

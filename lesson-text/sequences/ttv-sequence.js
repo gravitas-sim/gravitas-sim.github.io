@@ -1,10 +1,10 @@
 export const THE_CLOCK_THAT_DRIFTS_ES = {
   title: 'El reloj que se desajusta',
   subtitle:
-    'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y lee la onda lenta que escribe un segundo planeta',
+    'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y mira qué le hace un segundo planeta cerca de una resonancia',
   objectives: [
     'Medir el instante de un tránsito con su barra de error y decir cuándo la barra puede leerse como tal',
-    'Dibujar el diagrama O-C de un planeta y decir qué significan uno plano y una onda',
+    'Dibujar el diagrama O-C de un planeta y decir qué significan uno plano y uno cambiante',
     'Leer el superperiodo y la amplitud de una onda, y decir qué fija el periodo (el par) y por qué un registro puede ser demasiado corto para uno',
     'Decir qué da y qué no da una amplitud: una masa solo si se suponen órbitas circulares',
   ],
@@ -35,7 +35,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'El instante se fija por cómo cambia la luz en los bordes del descenso. ¿Qué hace el ruido en esos puntos con el lugar donde parece estar el borde?',
       ],
       because:
-        'La barra de error pasa de 0,52 a 2,1 minutos, cuatro veces mayor, porque el instante se lee de la pendiente en los dos bordes del descenso y un ruido cuatro veces mayor emborrona cuatro veces dónde está el borde. Y con este ruido el panel añade que la barra de error es tan larga como los dos minutos entre puntos, y en ese régimen la dispersión real es mayor de lo que la barra dice: es una cota inferior, no un intervalo.',
+        'La barra de error es unas cuatro veces mayor que con poco ruido, porque el instante se lee de la pendiente en los dos bordes del descenso y un ruido cuatro veces mayor emborrona cuatro veces dónde está el borde. Y con este ruido el panel añade que la barra de error es tan larga como los dos minutos entre puntos, y en ese régimen la dispersión real es mayor de lo que la barra dice: es una cota inferior, no un intervalo.',
       misconceptions: [
         {
           say: 'El planeta sí cruzó en el mismo instante verdadero. Lo que cambió es lo bien que la luz permite decir cuándo.',
@@ -47,8 +47,8 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
       body: 'Ahora el registro entero. Para cada tránsito el panel toma el instante medido y le resta el que daría un reloj perfectamente constante, la recta ajustada a todos. Lo que queda es <strong>O menos C</strong>, observado menos calculado, en minutos, con su barra de error. Este es un par de planetas muy distintos en periodo (diez y veintisiete días), con el interior medido en unos cien tránsitos. Los puntos se dispersan en torno a medio minuto, que es lo que dicen las barras de error, y el panel indica que no hay señal sobre el ruido: este planeta tiene un reloj constante.',
     },
     'a-wave': {
-      title: 'Un segundo planeta tira',
-      body: 'Ahora un par cercano a una resonancia: el planeta exterior tarda casi el doble que el interior, veinte días y medio frente a diez. Cada vez que pasan, el exterior tira un poco del interior hacia delante o hacia atrás en su órbita, y los tránsitos llegan un poco pronto o tarde. El par no está exactamente en dos a uno, así que la geometría del tirón va cambiando.',
+      title: 'Un segundo planeta',
+      body: 'Ahora un par cercano a una resonancia: un segundo planeta, más pesado que el primero, gira alrededor de la misma estrella en casi el doble de tiempo, veinte días y medio frente a diez. El par no está exactamente en dos a uno. El panel muestra el diagrama O-C del planeta interior.',
       prompt: 'El diagrama O-C del planeta interior…',
       options: [
         'se quedará plano: el reloj de un planeta no se entera de sus vecinos',
@@ -99,7 +99,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
   steps: {
     'the-beat': {
       title: 'El pulso de dos relojes',
-      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. El par vuelve a la misma disposición cada <strong>1 / |2 / P<sub>exterior</sub> &minus; 1 / P<sub>interior</sub>|</strong> días (la resonancia dos a uno tiene j = 2). Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
+      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. El par vuelve a la misma disposición cada <strong>1 / |j / P<sub>exterior</sub> &minus; (j &minus; 1) / P<sub>interior</sub>|</strong> días en un par cercano a la resonancia <em>j</em> a <em>j</em> &minus; 1. La resonancia dos a uno tiene j = 2. Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
       fields: [
         { label: 'Periodo interior' },
         { label: 'Periodo exterior' },
@@ -108,7 +108,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
     },
     'a-different-pair': {
       title: 'Otro par',
-      body: 'Cambia al par cercano a tres a dos (diez y quince días y medio), planeta interior. Para j = 3 la relación es 1 / |3 / P<sub>exterior</sub> &minus; 2 / P<sub>interior</sub>|. Lee el superperiodo que halla el ajuste y el que da la relación.',
+      body: 'Cambia al par cercano a tres a dos (diez y quince días y medio), planeta interior. Averigua qué j corresponde a tres a dos y lee los periodos en el panel. Lee el superperiodo que halla el ajuste y calcula el que da la relación.',
       fields: [
         { label: 'Superperiodo ajustado' },
         { label: 'Según los periodos' },
@@ -167,7 +167,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
     },
     'what-an-eccentricity-does': {
       title: 'Qué hace una excentricidad',
-      body: 'La masa anterior suponía órbitas circulares. La amplitud depende también de las excentricidades de los planetas, a través de una combinación que el panel llama |Z|, que la amplitud no puede dar. El control está en 0,010. Las dos curvas del panel muestran, para las <em>mismas masas</em>, la amplitud mayor y la menor que podría dar cualquier dirección de esa excentricidad; lee a qué distancia están del valor circular.',
+      body: 'La masa anterior suponía órbitas circulares. La amplitud depende también de las excentricidades de los planetas, a través de |Z|, un solo número que combina las pequeñas excentricidades de los dos planetas y que la amplitud no puede dar. El control está en 0,010. Las dos curvas del panel muestran, para las <em>mismas masas</em>, la amplitud mayor y la menor que podría dar cualquier dirección de esa excentricidad; lee a qué distancia están del valor circular.',
       prompt:
         '¿Qué le hace eso a una masa leída de la amplitud como si fuera circular?',
       options: [

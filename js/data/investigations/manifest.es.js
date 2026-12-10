@@ -1361,7 +1361,7 @@ export const MANIFEST = [
     id: 'the-clock-that-drifts',
     title: 'El reloj que se desajusta',
     subtitle:
-      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y lee la onda lenta que escribe un segundo planeta',
+      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y mira qué le hace un segundo planeta cerca de una resonancia',
     duration: '10-14 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-clock-that-drifts.webp',
@@ -1492,12 +1492,12 @@ export const MANIFEST = [
     title: 'Un planeta, todos los métodos',
     subtitle:
       'Sigue a un planeta por el tránsito, la curva de velocidades, el ajuste conjunto y la lista de comprobación, y anota cada registro con su incertidumbre',
-    duration: '10-14 min',
+    duration: '12-16 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/one-planet-every-method.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 8,
+    gradedCount: 6,
     objectiveCount: 4,
   },
   {
@@ -1509,8 +1509,8 @@ export const MANIFEST = [
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/what-kinds-of-planets-exist.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 3,
+    stepCount: 8,
+    gradedCount: 4,
     objectiveCount: 4,
   },
   {
@@ -1531,7 +1531,7 @@ export const MANIFEST = [
     title: 'Planificar una campaña de tránsitos',
     subtitle:
       'Un planeta con una efeméride conocida, un observatorio, diez noches y el tiempo: qué tránsitos pueden captarse enteros y qué deja el cielo',
-    duration: '8-12 min',
+    duration: '10-14 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
     depths: 3,

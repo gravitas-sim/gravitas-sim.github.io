@@ -16,12 +16,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'One of 2000 stars', teffK: 5800, lumSun: 1 }],
-};
-
 /** The efficiency panel: radius bin, period bin, view (0 by period, 1 the curve). */
 const EFF = (values = {}) => ({
   id: 'occurrence-efficiency',
@@ -58,6 +52,17 @@ export const HOW_MANY_EARTHS = {
   tags: ['exoplanets', 'observing'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
+  retired: {
+    'who-the-survey-sees': {
+      to: 'read-the-efficiency',
+      release: '3.1',
+      was: {
+        en: 'Set the radius bin to 0.5 to 1 and the period bin to 8 to 16, and read the efficiency row: what share of the planets that transit here the search recovers (100 percent; about a third, 36 percent; about one percent; half, 50 percent).',
+        es: 'Pon la casilla de radio en 0,5 a 1 y la casilla de período en 8 a 16, y lee la fila de la eficiencia: qué parte de los planetas que transitan aquí recupera la búsqueda (100 por ciento; cerca de un tercio, el 36 por ciento; cerca del uno por ciento; la mitad, el 50 por ciento).',
+      },
+    },
+  },
   objectives: [
     'Say why a count of the planets a survey found is not a rate, and what the survey could have found instead',
     'Read how much of the planets of a size and period a survey could see, and that it is geometry times the search',
@@ -67,7 +72,6 @@ export const HOW_MANY_EARTHS = {
   steps: [
     {
       sid: 'a-count-is-not-a-rate',
-      stage: STAGE,
       type: 'read',
       title: 'A count is not a rate',
       body: `A survey watched 2000 stars and listed some planets. How many planets does a star have? Not the number listed divided by
@@ -79,11 +83,11 @@ export const HOW_MANY_EARTHS = {
     },
     {
       sid: 'what-is-easy-prediction',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'who-the-survey-sees',
+      reveal: 'how-many-it-lists',
       title: 'Who the survey sees',
-      body: `Planets of 0.5 to 1 Earth radii, with orbital periods of 8 to 16 days. Only those that transit are in question.`,
+      body: `Planets of 0.5 to 1 Earth radii, with orbital periods of 8 to 16 days. Only those that transit are in question. The panel is
+             open at another bin; the next step has you set this one.`,
       prompt: 'What share of the planets that transit does the search recover?',
       options: [
         'Almost all of them: a transit is a transit',
@@ -93,48 +97,64 @@ export const HOW_MANY_EARTHS = {
       ],
       answer: 1,
       hints: [
-        'A planet of this size dims its star by well under a hundred parts per million, and the noise of one cadence is of order a hundred.',
+        'Think about what the search needs from a dip, and how many chances a star gives it at periods of 8 to 16 days.',
       ],
       because:
         'About a third: 36 percent. A planet this small is recovered when its many transits add up, and at this period a star holds many of them, so some are found and many are not.',
-      tool: EFF({ radius: 0, period: 3 }),
+      tool: EFF(),
     },
     {
-      sid: 'who-the-survey-sees',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Try it',
-      body: `Set the <strong>radius bin</strong> to 0.5 to 1 and the <strong>period bin</strong> to 8 to 16, and read the efficiency row.`,
-      prompt:
-        'What share of the planets that transit here does the search recover?',
-      options: [
-        '100 percent',
-        'About a third: 36 percent',
-        'About one percent',
-        'Half: 50 percent',
-      ],
-      answer: 1,
-      hints: [
-        'The row says how many percent of the planets that transit here are recovered.',
-      ],
-      because:
-        'The efficiency is 36 percent. Make the planet bigger and it climbs to 85 percent at 1 to 2 Earth radii and to nearly all of them above 2: the dip is deeper than the noise.',
-      misconceptions: [
+      sid: 'read-the-efficiency',
+      type: 'measure',
+      title: 'Read the efficiency',
+      body: `Set the <strong>radius bin</strong> to 0.5 to 1 and the <strong>period bin</strong> to 8 to 16, and take the share from the
+             efficiency row. Then make the planet bigger, one radius bin at a time, and watch the row. Your choice from the last step is set
+             beside this reading in the next one.`,
+      fields: [
         {
-          id: 'all',
-          option: 0,
-          say: 'A transit that is in the data is not always found: the dip of a planet this small is a fraction of the noise of one cadence, and the search needs the transits together.',
+          id: 'eff',
+          label:
+            'Share of the planets that transit that the search recovers, 0.5 to 1 Earth radii at 8 to 16 days',
+          unit: '%',
+          want: '36',
+          source: { tool: 'efficiency' },
         },
       ],
-      tool: EFF({ radius: 0, period: 3 }),
+      validate: v => {
+        if (!Number.isFinite(v.eff)) return null;
+        if (near(v.eff, 36, 1.5)) {
+          return {
+            level: 'ok',
+            message:
+              'The row says 36 percent for this bin: of the planets that transit here, about a third are recovered.',
+          };
+        }
+        if (v.eff >= 95) {
+          return {
+            level: 'error',
+            message:
+              'A transit that is in the data is not always found: the dip of a planet this small is a fraction of the noise of one cadence, and the search needs the transits together. Read the efficiency row for this bin.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Take the share from the efficiency row after setting the radius bin to 0.5 to 1 and the period bin to 8 to 16: it is the row that says how many percent of the planets that transit are recovered.',
+        };
+      },
+      tool: {
+        ...EFF({ radius: 0, period: 3 }),
+        start: { radius: 1, period: 3 },
+      },
     },
     {
       sid: 'how-many-it-lists',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'From listings to a rate',
+      evidence: [{ step: 'read-the-efficiency', field: 'eff' }],
+      compare:
+        'The share you read is the recovery part of the completeness below. A planet this small is found when its many transits add up, so some are found and many are not, and the share climbs as the planet grows: its dip then rises above the noise.',
       body: `The second panel has the listings of one searched population. Look at planets of 1 to 2 Earth radii with periods of 8 to 16
              days. The completeness row says how many planets the survey lists for every planet per star in this bin: transit
              probability times recovery, added up over the stars. The listings are divided by it, and by the share of listings that are
@@ -152,7 +172,6 @@ export const HOW_MANY_EARTHS = {
     },
     {
       sid: 'the-next-population',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Another population',
@@ -181,7 +200,6 @@ export const HOW_MANY_EARTHS = {
     },
     {
       sid: 'a-bin-it-cannot-see',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A bin it cannot see',
@@ -210,13 +228,15 @@ export const HOW_MANY_EARTHS = {
     },
     {
       sid: 'what-you-can-now-say',
-      stage: STAGE,
       type: 'read',
       title: 'What you can now say',
       body: `A rate is the listings divided by the completeness, with the reliability taken off: the planets per star that would give what the
              survey listed. The completeness is the chance of a transit times the chance the search recovers it, added over the stars, and
              it falls with period and with size. Another population moves a bin by about the square root of its listings. A bin the survey
-             could hardly see gives no rate, and a bin with no listing where it could have seen gives only a limit.`,
+             could hardly see gives no rate, and a bin with no listing where it could have seen gives only a limit.
+             \n\nTo ask which kinds of planet a survey misses, and to set its listing beside the true rates, go to
+             <em>What Kinds of Planets Exist?</em>. To see how the planets a survey finds sit together in their systems, go to
+             <em>Architectures</em>.`,
       tool: GRID(),
     },
   ],
@@ -380,7 +400,7 @@ export const HOW_MANY_EARTHS_ES = {
     },
     {
       title: 'A quién ve el sondeo',
-      body: `Planetas de 0,5 a 1 radio terrestre, con períodos orbitales de 8 a 16 días. Solo importan los que transitan.`,
+      body: `Planetas de 0,5 a 1 radio terrestre, con períodos orbitales de 8 a 16 días. Solo importan los que transitan. El panel está abierto en otra casilla; el paso siguiente te pide poner esta.`,
       prompt: '¿Qué parte de los planetas que transitan recupera la búsqueda?',
       options: [
         'Casi todos: un tránsito es un tránsito',
@@ -389,35 +409,25 @@ export const HOW_MANY_EARTHS_ES = {
         'Ninguno: planetas tan pequeños no se pueden recuperar',
       ],
       hints: [
-        'Un planeta de este tamaño atenúa su estrella en bastante menos de cien partes por millón, y el ruido de un cuadro es del orden de cien.',
+        'Piensa en qué necesita la búsqueda de una caída, y cuántas oportunidades le da una estrella con períodos de 8 a 16 días.',
       ],
       because:
         'Cerca de un tercio: el 36 por ciento. Un planeta tan pequeño se recupera cuando se suman sus muchos tránsitos, y a este período una estrella contiene muchos, así que algunos se encuentran y muchos no.',
     },
     {
-      title: 'Pruébalo',
-      body: `Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de período</strong> en 8 a 16, y lee la fila de la eficiencia.`,
-      prompt:
-        '¿Qué parte de los planetas que transitan aquí recupera la búsqueda?',
-      options: [
-        'El 100 por ciento',
-        'Cerca de un tercio: el 36 por ciento',
-        'Cerca del uno por ciento',
-        'La mitad: el 50 por ciento',
-      ],
-      hints: [
-        'La fila dice qué por ciento de los planetas que transitan aquí se recuperan.',
-      ],
-      because:
-        'La eficiencia es del 36 por ciento. Haz el planeta mayor y sube al 85 por ciento a 1 a 2 radios terrestres y a casi todos por encima de 2: la caída es más profunda que el ruido.',
-      misconceptions: [
+      title: 'Lee la eficiencia',
+      body: `Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de período</strong> en 8 a 16, y toma la parte de la fila de la eficiencia. Luego haz el planeta mayor, una casilla de radio cada vez, y mira la fila. Tu elección del paso anterior se pone junto a esta lectura en el siguiente.`,
+      fields: [
         {
-          say: 'Un tránsito que está en los datos no siempre se encuentra: la caída de un planeta tan pequeño es una fracción del ruido de un cuadro, y la búsqueda necesita los tránsitos juntos.',
+          label:
+            'Parte de los planetas que transitan que recupera la búsqueda, 0,5 a 1 radio terrestre con 8 a 16 días',
         },
       ],
     },
     {
       title: 'De los listados a una tasa',
+      compare:
+        'La parte que leíste es la parte de recuperación de la completitud de abajo. Un planeta tan pequeño se encuentra cuando se suman sus muchos tránsitos, así que algunos se encuentran y muchos no, y la parte sube al crecer el planeta: su caída pasa entonces por encima del ruido.',
       body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Los listados se dividen entre ella, y entre la parte de listados que no son planetas (la fiabilidad, declarada).`,
       prompt:
         'La casilla tiene 10 listados. ¿Cuántos planetas por estrella son?',
@@ -472,7 +482,8 @@ export const HOW_MANY_EARTHS_ES = {
     },
     {
       title: 'Lo que ya puedes decir',
-      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.`,
+      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
+             \n\nPara preguntar qué tipos de planeta se le escapan a un sondeo y poner su listado junto a las tasas verdaderas, ve a <em>¿Qué tipos de planetas existen?</em>. Para ver cómo se agrupan en sus sistemas los planetas que halla un sondeo, ve a <em>Arquitecturas</em>.`,
     },
   ],
 };
@@ -623,7 +634,7 @@ const CONTENT = {
       'Switch the reliability between none, stated and twice, and say which bins move most.',
     ],
     assessment:
-      'Core: the prediction and the three choices (36 percent of the smallest planets recovered; ten listings over a completeness of 82 are about 0.12 planets per star; another population moves the bin within its interval; a bin with a completeness of 1.3 gives no rate and no limit). Quantitative: the rate 0.116 within 0.006 and the upper end 0.166 within 0.012; the limit 0.031 within 0.003 and the completeness 96 within 3. Advanced: the reliability’s factor of 0.80 and that the total over bins cannot be stated.',
+      'Core: the prediction, the efficiency read from the panel (36 percent of the smallest planets recovered, within 1.5) and the three choices (ten listings over a completeness of 82 are about 0.12 planets per star; another population moves the bin within its interval; a bin with a completeness of 1.3 gives no rate and no limit). Quantitative: the rate 0.116 within 0.006 and the upper end 0.166 within 0.012; the limit 0.031 within 0.003 and the completeness 96 within 3. Advanced: the reliability’s factor of 0.80 and that the total over bins cannot be stated.',
     modelNotes:
       'js/kernels/occurrence/, js/occurrenceField.js, js/occurrenceWidgets.js, js/data/occurrenceSurvey.js, OCCURRENCE_RATES.md. The thresholds are tests/fixtures/occurrence/thresholds.json, committed before the code; the oracle is tools/occurrence-oracle/oracle.py (numpy, scipy, batman).',
   },
@@ -637,9 +648,9 @@ const FLOW = {
       text: 'A count of listings is not a rate, and the prediction of what share of the smallest transiting planets the search recovers.',
     },
     {
-      from: 'who-the-survey-sees',
+      from: 'read-the-efficiency',
       to: 'how-many-it-lists',
-      text: 'The search recovers 36 percent of the smallest, and from a completeness of 82 ten listings become about 0.12 planets per star.',
+      text: 'The student reads the share the search recovers (36 percent of the smallest) and meets the prediction beside it, and from a completeness of 82 ten listings become about 0.12 planets per star.',
     },
     {
       from: 'the-next-population',
@@ -656,8 +667,8 @@ const FLOW = {
 
 const EXPECTATIONS = {
   'how-many-earths': {
-    'who-the-survey-sees':
-      'At 0.5 to 1 Earth radii and 8 to 16 days the efficiency reads 36 percent; at 1 to 2 Earth radii it reads 85 percent.',
+    'read-the-efficiency':
+      'At 0.5 to 1 Earth radii and 8 to 16 days the efficiency reads 36 percent (within 1.5), taken from the efficiency row; at 1 to 2 Earth radii it reads 85 percent.',
     'how-many-it-lists':
       'The completeness row reads 81.8 planets listed for every planet per star, the listings 10, and the rate about 0.116 planets per star.',
     'a-bin-it-cannot-see':

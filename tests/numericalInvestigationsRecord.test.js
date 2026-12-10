@@ -58,7 +58,8 @@ describe('what was not built', () => {
     // 324 with the Gaia lessons' instructor file, see tests/instructorDigest.test.js.
     // 326 with the imaging guides and the observing instructor file, see tests/instructorDigest.test.js.
     // 328 with the measurement lessons' own two files, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(329);
+    // 329 with Planning a Transit Campaign's own file, see tests/instructorDigest.test.js.
+    expect(sourcePathsFor(REPO).length).toBeLessThan(330);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;

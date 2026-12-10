@@ -34,6 +34,7 @@ export const EN_JOINT = {
   'jointW.row.mass': 'Mass',
   'jointW.row.radius': 'Radius',
   'jointW.row.density': 'Density',
+  'jointW.row.densitySigma': 'Density, one-sigma uncertainty',
   'jointW.row.tension': 'Does the star fit the transit?',
   'jointW.row.rates': 'What leaving the star out costs',
   'jointW.row.class': 'What the density says',
@@ -48,6 +49,8 @@ export const EN_JOINT = {
     '{v} plus or minus {s} Jupiter radii. The data alone give plus or minus {a}, the star adds {b}; the star holds {p} percent of the variance.',
   'jointW.v.density':
     '{v} plus or minus {s} g/cm3, with the star’s mass and radius inside it. The data alone give plus or minus {a}, the star adds {b}; the star holds {p} percent of the variance.',
+  'jointW.v.densitySigma':
+    'Plus or minus {s} g/cm3, {p} percent of the density.',
   'jointW.v.tension':
     'The transit gives the star a density of {t} plus or minus {st} g/cm3; the stated mass and radius give {s} plus or minus {ss}. The difference is {z} sigma{flag}.',
   'jointW.v.tensionFlag':
@@ -55,7 +58,7 @@ export const EN_JOINT = {
   'jointW.v.rates':
     'On a seeded ensemble of {n} systems whose stars were drawn from their stated uncertainty, the one-sigma interval held the truth, with the star inside it and with the star taken as exact, {m} and {n2} percent of the time for the mass, {a} and {b} percent for the radius and {c} and {d} percent for the density. One sigma should hold it about 68 percent of the time; the star matters most for the mass.',
   'jointW.v.class':
-    '{c}: a convention on bulk density (below 1.8 g/cm3 volatile-rich, 1.8 to 3 rock and ice, above 3 rocky). It cannot tell hydrogen and helium from water ice, and a large planet’s density is lower than its material’s because of its own weight.',
+    '{c}: a convention on bulk density (below 1.8 g/cm3 volatile-rich, 1.8 to 3 rock and ice, above 3 rocky). It cannot tell hydrogen and helium from water ice.',
   'jointW.class.rocky': 'Rocky',
   'jointW.class.rock-ice': 'Rock and ice',
   'jointW.class.volatile-rich': 'Volatile-rich',
