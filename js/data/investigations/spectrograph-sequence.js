@@ -565,7 +565,7 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER = {
       decides:
         'How much resolving power to buy for a real close pair: enough to separate it, and no more than the light it costs.',
       title: 'A real pair: how much to buy',
-      body: `The line list this lesson draws its arc lamp from holds a real close pair, the
+      body: `The line list this investigation draws its arc lamp from holds a real close pair, the
              sodium D lines at <strong>588.995 nm</strong> and <strong>589.592 nm</strong>
              (in air). You want to see them as two. A line-spread function whose width, the
              wavelength over R, equals the separation just shows two peaks, and the
@@ -795,7 +795,7 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
     },
     {
       title: 'Un par real: cuánto comprar',
-      body: 'La lista de líneas de la que esta lección saca su lámpara de arco tiene un par cercano real, las líneas D del sodio en <strong>588,995 nm</strong> y <strong>589,592 nm</strong> (en aire). Quieres verlas como dos. Una función de dispersión cuyo ancho, la longitud de onda entre R, iguala a la separación apenas muestra dos picos, y la luz que pasa en el panel es lo que cuesta cada R. Fija el <em>Poder de resolución</em> del panel en cada una de las opciones y mira la luz. El panel está hecho a 500 nm y su seeing es de 1,0 segundo de arco, así que su cifra de luz es un modelo del costo, no el costo en el telescopio. La longitud de onda propia del par es la que fija el R que necesita.',
+      body: 'La lista de líneas de la que esta investigación saca su lámpara de arco tiene un par cercano real, las líneas D del sodio en <strong>588,995 nm</strong> y <strong>589,592 nm</strong> (en aire). Quieres verlas como dos. Una función de dispersión cuyo ancho, la longitud de onda entre R, iguala a la separación apenas muestra dos picos, y la luz que pasa en el panel es lo que cuesta cada R. Fija el <em>Poder de resolución</em> del panel en cada una de las opciones y mira la luz. El panel está hecho a 500 nm y su seeing es de 1,0 segundo de arco, así que su cifra de luz es un modelo del costo, no el costo en el telescopio. La longitud de onda propia del par es la que fija el R que necesita.',
       prompt: '¿Qué poder de resolución compras?',
       options: ['R = 500', 'R = 1000', 'R = 10000', 'R = 20000'],
       misconceptions: [

@@ -542,7 +542,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
         {
           id: 'never',
           option: 3,
-          say: 'One night can fix an extinction, with an uncertainty, when its standards cover a range of airmass. The clear night in this lesson does.',
+          say: 'One night can fix an extinction, with an uncertainty, when its standards cover a range of airmass. The clear night in this investigation does.',
         },
       ],
       hints: [
@@ -1078,7 +1078,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
           say: 'El número de patrones no es lo que fija la pendiente. Catorce patrones a una misma masa de aire dan casi tanta información sobre la pendiente como uno. Lo que importa es cuán separados están en masa de aire.',
         },
         {
-          say: 'Una sola noche puede fijar una extinción, con una incertidumbre, cuando sus patrones cubren un intervalo de masa de aire. La noche despejada de esta lección lo hace.',
+          say: 'Una sola noche puede fijar una extinción, con una incertidumbre, cuando sus patrones cubren un intervalo de masa de aire. La noche despejada de esta investigación lo hace.',
         },
       ],
       hints: [

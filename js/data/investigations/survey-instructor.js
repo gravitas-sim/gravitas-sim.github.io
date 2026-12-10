@@ -321,7 +321,7 @@ const BANDS = {
   'propose-an-observation': {
     core: 'short',
     quantitative: 'short',
-    advanced: 'medium',
+    advanced: 'short',
   },
 };
 

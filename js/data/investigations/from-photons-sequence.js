@@ -213,7 +213,7 @@ export const FROM_PHOTONS_TO_A_NUMBER = {
       tolerance: 0.0012,
       hints: ['The square root of the sum of the squares.'],
       worked:
-        '√(0.02195² + 0.008²) = √(0.000482 + 0.000064) = 0.0234 magnitude, from the planner’s predicted signal-to-noise of 49.45 unrounded: the night lesson’s report for the same star gives the same value. The report: V = 19.00 ± 0.02 (the second decimal is the last the uncertainty supports).',
+        '√(0.02195² + 0.008²) = √(0.000482 + 0.000064) = 0.0234 magnitude, from the planner’s predicted signal-to-noise of 49.45 unrounded: the night investigation’s report for the same star gives the same value. The report: V = 19.00 ± 0.02 (the second decimal is the last the uncertainty supports).',
       feedback: {
         close: 'Close. Square, add, root.',
         'wrong-order-of-magnitude': 'About two hundredths of a magnitude.',
