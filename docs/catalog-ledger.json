@@ -988,8 +988,8 @@
         "js/data/investigations/imaging-sequence.js"
       ],
       "instrument_files": ["js/directImagingWidgets.js"],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 3 },
+      "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 21 }],
       "courses": [],
@@ -998,22 +998,59 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts where the imaged planets sit before any diagram is on screen, then reads the median imaged planet from the panel and sees the prediction beside it. A paragraph could say the medians; it could not show a prediction made from memory of our own system meeting them.",
+        "Q2": "The prediction step carries no tool, so no imaged planets are on screen; the diagram opens on the step after it and says what the log scale does. Each step names its control (Plot, Instrument) and its line.",
+        "Q3": "The diagram, the lines of the panel and the prose use semi-major axis in AU, mass in Jupiter masses and angle in arcseconds, and the working angle is the example's.",
+        "Q4": "Which plot and which instrument to set, and which count to read against which working angle (a count taken with the wrong instrument or plot is told so); the median reading is a reading with its source recorded, not a decision. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative count-the-seen carries the working angle the student sets (49 of 88). median-orbit-and-mass is retired with no successor because it asked for the same two medians. Advanced keeps is-ours-unusual (the selection argument, the angle plot at ten parsecs, what a survey would report); Q5 is OPEN for count-the-seen (a count read from a printed line)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the first step carries no panel; the plot and the instrument open on other values than the steps that ask for them (why-so-wide, our-system-from-afar, count-the-seen). The median step is declared prepared: the medians do not depend on any control, and the step says so.",
+        "L3": "HOLDS: where-do-they-sit no longer says to look at the diagram, and nothing before it states where the imaged planets sit.",
+        "L4": "HOLDS: no hint prints 49, 170 or 12 (prompt 299's rule, not re-added); the median step's body gives no value.",
+        "L5": "HOLDS: the rows gain ids and the number text a reading takes (imagedAxis, imagedMass, window); no row names an answer. The panel's printed medians are on the screen from the diagram step on, which is why the prediction is asked before it."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the medians are taken from the panel with Take reading, not retyped; the step is declared prepared and says no control changes them.",
+        "T2: where-do-they-sit returns at why-so-wide beside the two readings.",
+        "T4: no honest second case: the lesson is itself a transfer of the imaging panel to a population; the Solar System at ten parsecs is the check of the selection.",
+        "T6: the canvas is quiet (K7): the staged Sun is removed from every step.",
+        "T7: the sample is named a selected sample; the source line says the references were not retrieved."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the prediction is made before the diagram is seen and the medians are read beside it (register D-R4-395-01, 04, 05). One step carries a new id and one is retired with no successor (release 3.1). Audit lead refuted: the lead said why-so-wide names the three planets inside the working angle in its explanation; on this tree its explanation names none (our-system-from-afar names Mercury, Venus and Earth after the count is asked), so nothing was changed there. The prediction step has no panel because the imaging-architectures panel has no control that hides the imaged group.",
+      "step_revisions": [
+        {
+          "sid": "where-do-they-sit",
+          "change": "MOVED to the start and given no tool (REORDER): the prediction is made with no imaged planets on screen; the body gives the Solar System's range from memory and says what the student will do. Its reveal is why-so-wide."
+        },
+        {
+          "sid": "read-the-median-planet",
+          "change": "REVISED (was the-median-planet): the two medians are taken from the panel with Take reading, declared prepared; the options naming 170 AU and 12 Jupiter masses are gone."
+        },
+        {
+          "sid": "median-orbit-and-mass",
+          "change": "RETIRED with no successor (deeper): it asked for the same two medians."
+        },
+        {
+          "sid": "why-so-wide",
+          "change": "REWORDED: the plot opens on orbit and mass and the step asks the student to set angle and mass; it carries the reveal of the opening prediction."
+        },
+        {
+          "sid": "our-system-from-afar",
+          "change": "REWORDED: the panel opens on the 6 m instrument and the step asks for the 2.4 m."
+        },
+        {
+          "sid": "count-the-seen",
+          "change": "REWORDED (deeper): the count is taken with Take reading and the settings it was taken at are checked; the panel opens on the 6 m instrument."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "e8bade3d8ae60fb53d04ddb8011ef1bc9ba546d02f3bbc9d1e6059809fb745b3"
     },
     {
       "id": "investigation:bending-light",
@@ -11404,8 +11441,8 @@
         "js/data/investigations/imaging-sequence.js"
       ],
       "instrument_files": ["js/directImagingWidgets.js"],
-      "depths": { "core": 6, "quantitative": 3, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "depths": { "core": 9, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 20 }],
       "courses": [],
@@ -11414,22 +11451,80 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student changes only the telescope and then only the wavelength, takes Earth's separation in λ/D and the inner working angle from the panel, and sees the angle and the contrast move in opposite directions when the wavelength changes. A paragraph could state the ratio of 2.5 and the trade; it could not let the student hold the other settings and find that the inner working angle did not move.",
+        "Q2": "Each step names its control and its row as the panel prints them (Instrument, Wavelength, Phase angle; Separation, Diffraction scale, Inner working angle, Contrast). The two predictions (Earth's angle, the ratio, the direction of the wavelength trade) are made with no panel on screen and return beside the readings.",
+        "Q3": "Scene, readout and prose name the same quantities in the same units: arcseconds, λ/D, the inner working angle in λ/D, the contrast as a ratio. The first screens say the four instruments are teaching examples and verdict-and-its-floor says the floors and working angles are chosen for the teaching panel, so the verdict follows from them.",
+        "Q4": "Which setting to change and which to hold: the telescope alone for the separation in λ/D, the wavelength alone for the trade, and in the phase sweep where along it to look. A reading taken with another instrument or setting is told so and not accepted. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative: the contrast is taken with its settings checked, and the phase trade is a sweep the student runs and describes; the young-giant separation is unchanged (PARTLY arithmetic on a reading). Advanced: own-heat keeps its rubric (the assumed temperature, what a blackbody leaves out). Each deeper step now names `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the panel opens on the 0.25 m telescope and at a phase angle of 45 degrees in the steps that ask the student to set the 2.4 m, 6 m or 90 degrees; the first three screens carry no panel. The infrared and verdict steps open on an instrument other than the one they ask for. young-giant-angle still opens on the settings it asks for (kept, as the prompt said).",
+        "L3": "HOLDS: the bodies before the wavelength prediction no longer state that the diffraction scale grows with the wavelength or that the thermal curve rises (checked by tests/imagingLessons.test.js); the ratio prediction is asked with no panel and without the ratio in its body.",
+        "L4": "HOLDS: the bodies of the-infrared, separation-by-telescope and verdict-and-its-floor no longer print 5.3, 2.1, 0.019 or 0.047 before the student reads them; the hints locate lines and do not give values.",
+        "L5": "HOLDS: the rows gain ids (separation, scale, iwa, contrast) and text for the number a reading takes; no row text names an answer. The verdict line still prints the panel's verdict on the Instrument the student chose."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: Earth's separation, the separation in λ/D and the inner working angle are taken from the panel with Take reading; the ratio is worked out by the page and the bodies no longer print the numbers.",
+        "T2: how-far-apart returns beside the reading at separation-by-telescope; predict-the-ratio returns beside the two readings at verdict-and-its-floor; predict-the-band is revealed at the-infrared.",
+        "T3: the telescope is changed alone, then the wavelength alone, and the step says which settings are held.",
+        "T4: no honest second case exists: the lesson is a worked comparison of one planet; the young-giant steps are the other planet at the deeper depth (Q5).",
+        "T6: the canvas is quiet (K7): the staged Sun is removed from every step.",
+        "T7: the floor is named as an assumption before the verdict, and what-it-would-take keeps the explanation that the 6 m verdict is true by construction."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student predicts, changes one setting at a time and reads the angle and the contrast change in opposite directions (register D-R4-395-01 to 03). Two steps carry new ids with the 3.0 text in `retired` (release 3.1). The duration band stays 6-10 min: three of the added steps are predictions or one reading (about two minutes together); the lesson now has nine core steps and the instructor guide says so. Recorded for the maintainer, not changed here: the lesson lists transit-photometry as a prerequisite and no step refers to it.",
+      "step_revisions": [
+        {
+          "sid": "separation-by-telescope",
+          "change": "REVISED (was the-angle): the student changes only the instrument, takes Earth's separation in λ/D and the inner working angle for the 2.4 m and the 6 m, and the page works out the ratio; the bodies no longer print 5.3 or 2.1."
+        },
+        {
+          "sid": "verdict-and-its-floor",
+          "change": "REVISED (was two-numbers): the floor and the working angles are named as chosen for the teaching panel before the verdict; the student reads the verdict for the 2.4 m beside their own two readings."
+        },
+        {
+          "sid": "read-the-separation",
+          "change": "INSERTED: Earth's separation is taken from the panel after the prediction, where the prediction returns."
+        },
+        {
+          "sid": "predict-the-ratio",
+          "change": "INSERTED: the change of the separation in λ/D with the telescope is predicted before it is read (no panel on screen)."
+        },
+        {
+          "sid": "predict-the-band",
+          "change": "INSERTED: the direction of the angle and of the contrast at 10 micrometres is predicted before it is read."
+        },
+        {
+          "sid": "two-problems",
+          "change": "REWORDED: no panel on the first screens (it showed the answer to the next prediction); the body says what the student will do."
+        },
+        {
+          "sid": "how-far-apart",
+          "change": "REWORDED: no panel while it is asked; it reveals at separation-by-telescope."
+        },
+        {
+          "sid": "the-infrared",
+          "change": "REWORDED: the body no longer says the thermal curve rises or that the diffraction scale grows with the wavelength; the panel opens on another instrument."
+        },
+        {
+          "sid": "what-it-would-take",
+          "change": "REWORDED: says the verdict follows from the floor and why the contrast, not the angle, is the 6 m obstacle."
+        },
+        {
+          "sid": "read-the-contrast",
+          "change": "REWORDED (deeper): the reflected contrast is taken from the panel with its settings checked; the panel opens on other settings."
+        },
+        {
+          "sid": "phase-trade",
+          "change": "REWORDED (deeper): the student sweeps the phase angle and says where to look; the body no longer states the phase function."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "65b2fbfd577ebbf6bf94160870b0f97dfb78e098021da9d0dbebf06ffa749d85"
     },
     {
       "id": "sequence:galaxies-and-the-universe",

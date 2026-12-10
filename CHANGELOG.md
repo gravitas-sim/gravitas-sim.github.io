@@ -2376,6 +2376,10 @@ listed here because this is the release that first carries it.
   <!--fact:investigationSteps-->1564<!--/fact--> steps; `npm run author:new`
   <!--fact:investigationSteps-->1564<!--/fact--> steps; `npm run author:new`
   <!--fact:investigationSteps-->1564<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
   scaffolds a lesson with its translation shadow and instructor stub;
   `?author=<lesson>&step=<n>` opens any step with diagnostics without touching
   a student's saved progress; and a browser walker exercises every step of

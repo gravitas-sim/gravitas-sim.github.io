@@ -20,7 +20,7 @@ import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js
 import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
-import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
+import { INSTRUCTOR as IMAGING } from './investigations/imaging-guides.js';
 import { INSTRUCTOR as JOINT } from './investigations/joint-sequence.js';
 import { INSTRUCTOR as OCCURRENCE } from './investigations/occurrence-sequence.js';
 import { INSTRUCTOR as GAIA } from './investigations/gaia-instructor.js';

@@ -232,6 +232,8 @@ const CONTRAST = {
         }),
       },
       {
+        id: 'separation',
+        text: fixed(v.separation.arcsec, 3),
         label: t('dirW.row.separation'),
         value: t('dirW.v.separation', {
           s: ang(v.separation.arcsec),
@@ -240,6 +242,8 @@ const CONTRAST = {
         emphasis: true,
       },
       {
+        id: 'scale',
+        text: fixed(v.separationOverScale, 1),
         label: t('dirW.row.scale'),
         value: t('dirW.v.scale', {
           x: ang(v.scale.lambdaOverDArcsec),
@@ -250,6 +254,8 @@ const CONTRAST = {
         emphasis: true,
       },
       {
+        id: 'iwa',
+        text: fixed(v.telescope.innerWorkingLambdaOverD, 0),
         label: t('dirW.row.iwa'),
         value: t('dirW.v.iwa', {
           n: fixed(v.telescope.innerWorkingLambdaOverD, 0),
@@ -257,6 +263,8 @@ const CONTRAST = {
         }),
       },
       {
+        id: 'contrast',
+        text: sci(c.reflected).match(/\d+(?:[.,]\d+)?/)?.[0],
         label: t('dirW.row.contrast'),
         value: t('dirW.v.contrast', {
           r: sci(c.reflected),
@@ -395,6 +403,8 @@ const ARCH = {
         }),
       },
       {
+        id: 'imagedAxis',
+        text: fixed(v.median.imagedAxisAu, 0),
         label: t('dirW.row.imaged'),
         value: t('dirW.v.imaged', {
           a: fixed(v.median.imagedAxisAu, 0),
@@ -406,6 +416,14 @@ const ARCH = {
         emphasis: true,
       },
       {
+        id: 'imagedMass',
+        text: fixed(v.median.imagedMassJup, 1),
+        label: t('dirW.row.imagedMass'),
+        value: t('dirW.v.imagedMass', {
+          m: fixed(v.median.imagedMassJup, 1),
+        }),
+      },
+      {
         label: t('dirW.row.solar'),
         value: t('dirW.v.solar', {
           d: fixed(v.distancePc, 0),
@@ -414,6 +432,8 @@ const ARCH = {
         }),
       },
       {
+        id: 'window',
+        text: String(c.imagedOutside),
         label: t('dirW.row.window'),
         value: t('dirW.v.window', {
           a: ang(v.innerWorkingArcsec),

@@ -52,7 +52,6 @@
       "a-lens-passing-by": 4,
       "a-night-at-the-telescope": 2,
       "a-variable-star-from-frames": 5,
-      "architectures": 3,
       "bending-light": 2,
       "coordinates-and-time": 3,
       "counts-to-magnitudes": 11,
@@ -110,8 +109,7 @@
       "why-rings": 3,
       "why-the-bright-ones-win": 4,
       "why-the-period-is-wrong": 9,
-      "why-two-lines-become-one": 7,
-      "why-we-cannot-see-earth": 4
+      "why-two-lines-become-one": 7
     },
     "leak/instrument-at-answer": {
       "a-night-at-the-telescope": 1,

@@ -3,9 +3,9 @@
  "static": {
   "en": {
    "units": [
-    ["steps.count-the-seen.fields.0.unit",""],
-    ["steps.median-orbit-and-mass.fields.0.unit","AU"],
-    ["steps.median-orbit-and-mass.fields.1.unit","M_Jup"]
+    ["steps.read-the-median-planet.fields.0.unit","AU"],
+    ["steps.read-the-median-planet.fields.1.unit","M_Jup"],
+    ["steps.count-the-seen.fields.0.unit",""]
    ],
    "numbered": []
   },
@@ -16,16 +16,25 @@
  },
  "numeric": {
   "answers": [],
-  "decimals": []
+  "decimals": [
+   [
+    "read-the-median-planet.axis",
+    0
+   ],
+   [
+    "read-the-median-planet.mass",
+    1
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
+   "read-the-median-planet": {
+    "validate": {"calls":232,"distinct":2,"digest":"408fa0fd45f8ce7e","samples":[null,{"level":"error","message":"Take the median semi-major axis and the median mass from the line on the imaged planets."}]}
+   },
    "count-the-seen": {
     "validate": {"calls":97,"distinct":2,"digest":"45fbab44837a1962","samples":[null,{"level":"error","message":"Choose the 0.25 m visible-light instrument and read the last line: 49 of the 88 imaged planets with a distance lie outside 1.36 arcseconds."}]}
-   },
-   "median-orbit-and-mass": {
-    "validate": {"calls":232,"distinct":2,"digest":"005b91fedcc0da54","samples":[null,{"level":"error","message":"Read the imaged-planets line: the median semi-major axis is about 170 AU and the median mass about 12 Jupiter masses."}]}
    }
   },
   "es": "same"
