@@ -31,6 +31,7 @@ export const EN_GALACTIC = {
     'Measured: Gaia DR3 astrometry and radial velocities (ESA/Gaia/DPAC)',
   'galW.sm.row.n': 'Stars used',
   'galW.sm.row.U': 'Sun’s U (toward the Galactic center)',
+  'galW.sm.row.errU': 'Uncertainty of U',
   'galW.sm.row.V': 'Sun’s V (direction of rotation)',
   'galW.sm.row.W': 'Sun’s W (toward the north Galactic pole)',
   'galW.sm.row.speed': 'Speed',
@@ -94,6 +95,7 @@ export const EN_GALACTIC = {
   'galW.rd.row.atSun': 'At 8.3 kpc',
   'galW.rd.value.atSun':
     'model {total} km/s: stars and gas {visible}, halo {halo}',
+  'galW.rd.row.share': 'Halo’s share of v² at 8.3 kpc',
   'galW.rd.row.how': 'The model',
   'galW.rd.value.how':
     'A bulge fixed at 1.5 × 10¹⁰ M☉, an exponential disk, and a halo of constant speed far out. Errors are floored at 3 km/s. The disk is bounded at 8 × 10¹⁰ M☉ in the fits, since a disk with no bound can fit the curve alone and explain nothing.',

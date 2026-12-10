@@ -12,11 +12,11 @@ export default {
   steps: [
     {
       title: 'Tres números, luego una velocidad',
-      body: 'Gaia mide a qué distancia está una estrella (su <strong>paralaje</strong>) y con qué rapidez cruza el cielo (su <strong>movimiento propio</strong>). Juntos dan la rapidez de la estrella a través de tu línea de visión. Su <strong>velocidad radial</strong>, del corrimiento Doppler que conociste en Líneas y movimiento, da la rapidez a lo largo de ella. Tres números hacen una velocidad en el espacio.\n\nEl instrumento de abajo guarda 1.570 estrellas de Gaia DR3 que tienen velocidad radial. Resuelve cada una en <strong>U</strong> (hacia el centro galáctico), <strong>V</strong> (el sentido en que gira la Galaxia) y <strong>W</strong> (hacia el polo norte galáctico). La imagen muestra las estrellas a menos de 100 parsecs; cada número está en la lista de debajo. Las dos estrellas de arriba son marcadores.',
+      body: '¿Hacia dónde se mueve el Sol, y respecto de qué? Gaia permite medirlo a partir de las propias estrellas.\n\nGaia mide a qué distancia está una estrella (su <strong>paralaje</strong>) y con qué rapidez cruza el cielo (su <strong>movimiento propio</strong>). Juntos dan la rapidez de la estrella a través de tu línea de visión. Su <strong>velocidad radial</strong>, del corrimiento Doppler que conociste en Líneas y movimiento, da la rapidez a lo largo de ella. Tres números hacen una velocidad en el espacio.\n\nEl instrumento de abajo guarda 1.570 estrellas de Gaia DR3 que tienen velocidad radial. Resuelve cada una en <strong>U</strong> (hacia el centro galáctico), <strong>V</strong> (el sentido en que gira la Galaxia) y <strong>W</strong> (hacia el polo norte galáctico). Se abre en un mapa del cielo, con cada estrella dentro del límite de distancia como un punto; cada número está en la lista de debajo.',
     },
     {
       title: 'Qué dice el promedio de los vecinos',
-      body: 'Supón que el Sol se mueve a través de un enjambre de estrellas cercanas que, en conjunto, no van a ninguna parte. Todavía no cambies el instrumento.',
+      body: 'Supón que el Sol se mueve a través de un enjambre de estrellas cercanas que, en conjunto, no van a ninguna parte. El mapa solo muestra dónde están las estrellas en el cielo; sus velocidades vienen en el paso siguiente. Todavía no cambies el instrumento.',
       prompt:
         'Visto desde el Sol, la velocidad media de las estrellas apuntará&hellip;',
       options: [
@@ -29,20 +29,61 @@ export default {
         'Piensa en caminar entre una multitud que está quieta: ¿hacia dónde parece que va la gente?',
       ],
       because:
-        'En sentido opuesto. Para un observador en movimiento una multitud quieta fluye al revés, así que el movimiento del Sol es menos la velocidad media de las estrellas. Así lo mide exactamente el paso siguiente.',
+        'En sentido opuesto. Para un observador en movimiento una multitud quieta fluye al revés, así que el movimiento del Sol es menos la velocidad media de las estrellas. Ese es el signo que tenían que llevar tus lecturas.',
     },
     {
-      title: 'Mide la velocidad del Sol',
-      body: 'Deja <strong>las estrellas a menos de 100 pc</strong> y mide respecto de <strong>la media de estas estrellas</strong>. En la lista, lee la <strong>U</strong>, la <strong>V</strong> y la <strong>W</strong> del Sol. La imagen muestra la velocidad de cada estrella vista desde el Sol, la cruz azul es su media y la flecha naranja, menos esa media, es el movimiento del Sol.',
+      title: 'El movimiento del Sol a partir de la media de las estrellas',
+      body: 'Deja las <strong>estrellas a menos de 100 pc</strong> y pon <strong>Medir la V del Sol respecto de</strong> en <strong>la media de estas estrellas</strong>. La imagen traza la velocidad de cada estrella vista desde el Sol, U en horizontal y V en vertical; la cruz azul es la media de esos puntos. Lee la U y la V de la cruz en los ejes, con la precisión que los ejes permitan. Luego toma de la lista la <strong>U</strong>, la <strong>V</strong> y la <strong>W</strong> del Sol con los botones de lectura, y comprueba el signo de cada una frente a la cruz.',
       fields: [
-        { label: 'U del Sol' },
-        { label: 'V del Sol' },
-        { label: 'W del Sol' },
+        {
+          label: 'U media de las estrellas (la cruz azul)',
+          misconceptions: [
+            {
+              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje vertical está la cruz azul.',
+            },
+          ],
+        },
+        {
+          label: 'V media de las estrellas (la cruz azul)',
+          misconceptions: [
+            {
+              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje horizontal está la cruz azul.',
+            },
+          ],
+        },
+        {
+          label: 'U del Sol',
+          misconceptions: [
+            {
+              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su U tiene el signo opuesto al de la U de la cruz.',
+            },
+          ],
+        },
+        {
+          label: 'V del Sol',
+          misconceptions: [
+            {
+              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su V tiene el signo opuesto al de la V de la cruz.',
+            },
+          ],
+        },
+        {
+          label: 'W del Sol',
+          misconceptions: [
+            {
+              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su W tiene el signo opuesto al de la W media de las estrellas.',
+            },
+          ],
+        },
+        {
+          label:
+            'La rapidez del Sol respecto de estas estrellas, calculada por la página',
+        },
       ],
     },
     {
       title: '¿Por qué V es la mayor?',
-      body: 'Respecto de estas estrellas el Sol se mueve unos 10 km/s en U, 9 en W y 22 en V. La Galaxia gira a más de 200 km/s en la dirección V, así que V es donde siempre cabía un número grande.',
+      body: 'Tus lecturas ponen la V del Sol bien por encima de su U y su W. La Galaxia gira a más de 200 km/s en la dirección V, así que V es donde siempre cabía un número grande.',
       prompt: '¿Cuál es la razón más probable de que V sea mayor que U o W?',
       options: [
         'Las estrellas como grupo se retrasan respecto de la rotación de la Galaxia, así que el Sol se adelanta a ellas',
@@ -52,7 +93,7 @@ export default {
       ],
       misconceptions: [
         {
-          say: 'El error de V no es mayor que el de los otros en la lista (1 a 2 km/s). Los 22 km/s son una propiedad real del movimiento de estas estrellas.',
+          say: 'La incertidumbre de V en la lista no es mayor que las de U y W. El tamaño de V es una propiedad real del movimiento de estas estrellas.',
         },
       ],
       hints: [
@@ -60,30 +101,81 @@ export default {
       ],
       because:
         'El grupo se retrasa. Las estrellas de órbitas más agitadas (mayor dispersión de rapideces) se alejan y se retrasan respecto de la órbita circular; esto se llama deriva asimétrica. Respecto de un grupo rezagado, el Sol, que va en una órbita casi circular, parece adelantarse.',
+      compare:
+        'La cruz y el movimiento del Sol quedan en lados opuestos del origen, así que cada lectura del Sol debería ser menos la lectura correspondiente de la cruz, dentro de lo que alcanzaste a leer en la gráfica.',
     },
     {
-      title: 'Usa más estrellas, de más lejos',
-      body: 'Sube el límite a <strong>1.000 pc</strong> (el segundo preajuste), de modo que la muestra pase de unas 490 estrellas a las 1.570. Lee la <strong>U</strong> del Sol y su incertidumbre.',
+      title: 'Dos muestras tuyas',
+      body: 'La incertidumbre de una media se reduce cuantas más estrellas entran en ella, pero las estrellas lejanas no son vecinas del Sol en el mismo sentido. Elige tú dos valores de <strong>Usar estrellas a menos de</strong>, uno que dé una muestra menor y otro una mayor, y deja <strong>la media de estas estrellas</strong> como sistema. En cada uno, toma con los botones de lectura la <strong>U</strong> del Sol, su <strong>incertidumbre</strong> y el <strong>número de estrellas</strong>, empezando por la muestra menor.',
       fields: [
-        { label: 'U del Sol dentro de 1.000 pc' },
-        { label: 'su incertidumbre' },
+        { label: 'Muestra menor: U del Sol' },
+        { label: 'Muestra menor: su incertidumbre' },
+        { label: 'Muestra menor: estrellas usadas' },
+        { label: 'Muestra mayor: U del Sol' },
+        { label: 'Muestra mayor: su incertidumbre' },
+        { label: 'Muestra mayor: estrellas usadas' },
+      ],
+    },
+    {
+      title: 'Qué muestra creer',
+      body: 'Tus dos muestras dan dos valores de la U del Sol, cada uno con una incertidumbre.',
+      prompt:
+        '¿En qué muestra confiarías para la U del Sol, y por qué cambió la incertidumbre entre ellas? Di qué no incluye la incertidumbre.',
+    },
+    {
+      title: '¿Qué sistema mueve más V?',
+      body: 'Las estrellas se retrasan respecto de la rotación de la Galaxia, así que su media no es el <strong>sistema local en reposo</strong> (LSR), el movimiento circular a la distancia del Sol. El instrumento tiene dos maneras de dar la V del Sol respecto del LSR. La <strong>corrección de Strömberg</strong> resta un retraso calculado a partir de la propia dispersión de las estrellas, que la lista muestra en la fila «Retraso de Strömberg». El otro valor viene de <strong>Schönrich et al. (2010)</strong>: se adopta a partir de otras estrellas, no se mide aquí. Todavía no cambies el sistema.',
+      prompt:
+        'Comparado con la media de estas estrellas, ¿cuál bajará más la V del Sol?',
+      options: [
+        'La corrección de Strömberg',
+        'El valor de Schönrich et al.',
+        'La bajarán en la misma cantidad',
+        'Ninguno: V no depende del sistema',
+      ],
+      hints: [
+        'El retraso de Strömberg está en la lista, con el límite que pusiste. Del otro valor, pregúntate qué te han dicho sobre su tamaño.',
+      ],
+      because:
+        'La de Strömberg. Resta todo el retraso de la lista. El valor adoptado resta menos, y el paso siguiente pone ambos valores de V en tus lecturas.',
+    },
+    {
+      title: 'La V del Sol en dos sistemas',
+      body: 'Pon <strong>Usar estrellas a menos de</strong> en <strong>100 pc</strong>. Pon <strong>Medir la V del Sol respecto de</strong> en <strong>el LSR por la corrección de Strömberg</strong> y toma V; luego en <strong>el LSR de Schönrich et al. 2010</strong> y toma V otra vez. El segundo no se mide aquí: el instrumento lo adopta.',
+      fields: [
+        {
+          label: 'V, corrección de Strömberg',
+          misconceptions: [
+            {
+              say: 'Esa es la V del Sol respecto de la media de las estrellas, antes de restar ningún retraso. Pon el sistema en la corrección de Strömberg y toma V otra vez.',
+            },
+          ],
+        },
+        {
+          label: 'V, Schönrich et al.',
+          misconceptions: [
+            {
+              say: 'Esa es la V del Sol respecto de la media de las estrellas. Pon el sistema en el LSR de Schönrich et al. y toma V otra vez.',
+            },
+            {
+              say: 'Ese es el valor de Strömberg. Cambia el sistema al LSR de Schönrich et al. y toma V otra vez.',
+            },
+          ],
+        },
+        {
+          label: 'La diferencia entre tus dos valores, calculada por la página',
+        },
       ],
     },
     {
       title: '¿Respecto de qué sistema en reposo?',
-      body: 'El movimiento del Sol respecto de <em>estas estrellas</em> no es todavía el movimiento del Sol respecto del movimiento circular de la Galaxia aquí, el <strong>sistema local en reposo</strong> (LSR). Las estrellas se retrasan respecto de él, en una cantidad que crece con lo agitadas que estén. La relación de Strömberg estima el retraso como σ<sub>U</sub>² ÷ 80&nbsp;km/s, a partir de la propia dispersión σ<sub>U</sub> de las estrellas; el instrumento la lista. Réstala y la V del Sol respecto del LSR es de unos <strong>4&nbsp;km/s</strong>.\n\nLa corrección es una afirmación sobre <em>esta muestra</em>: toma el retraso de lo agitadas que están estas estrellas, mediante una relación calibrada con otras estrellas. No mide directamente el LSR.\n\nSchönrich, Binney y Dehnen (2010) hicieron una determinación independiente del movimiento del Sol. Sostuvieron, con estrellas de distinta metalicidad, que el retraso depende de algo más que de la dispersión, y hallaron que la V del Sol es de <strong>12,24&nbsp;km/s</strong>. Los dos valores publicados difieren en unos 8&nbsp;km/s. Esta muestra no puede elegir entre ellos, y Gravitas tampoco: el tercer sistema del instrumento está rotulado como un supuesto, y así debe estarlo tu respuesta.',
-    },
-    {
-      title: 'Anota los dos',
-      body: 'A 100 pc, pon «Medir la V del Sol respecto de» en <strong>el LSR por la corrección de Strömberg</strong> y lee V. Luego ponlo en <strong>el LSR de Schönrich et al.</strong> y lee V otra vez. El segundo no se mide aquí: el instrumento lo adopta.',
-      fields: [
-        { label: 'V, corrección de Strömberg' },
-        { label: 'V, Schönrich et al.' },
-      ],
+      body: 'El movimiento del Sol respecto de <em>estas estrellas</em> no es todavía el movimiento del Sol respecto del movimiento circular de la Galaxia aquí, el <strong>sistema local en reposo</strong> (LSR). Las estrellas se retrasan respecto de él, en una cantidad que crece con lo agitadas que estén. La relación de Strömberg estima el retraso como σ<sub>U</sub>² ÷ 80&nbsp;km/s, a partir de la propia dispersión σ<sub>U</sub> de las estrellas; el instrumento la lista.\n\nLa corrección es una afirmación sobre <em>esta muestra</em>: toma el retraso de lo agitadas que están estas estrellas, mediante una relación calibrada con otras estrellas. No mide directamente el LSR.\n\nSchönrich, Binney y Dehnen (2010) hicieron una determinación independiente del movimiento del Sol. Sostuvieron, con estrellas de distinta metalicidad, que el retraso depende de algo más que de la dispersión. Tus dos lecturas difieren en más que la incertidumbre de cualquiera de ellas. Esta muestra no puede elegir entre los dos, y Gravitas tampoco: el tercer sistema del instrumento está rotulado como un supuesto, y así debe estarlo tu respuesta.',
+      compare:
+        'La diferencia entre tus dos valores no es una barra de error: es la diferencia entre dos supuestos sobre el sistema local en reposo.',
     },
     {
       title: '¿Hacia dónde va el Sol?',
-      body: 'Abre el mapa del cielo con el LSR de Strömberg y luego con el de Schönrich. La cruz marca el <strong>ápex</strong>: el punto del cielo hacia el que se mueve el Sol. El centro galáctico está en medio del mapa, en l = 0°. El ápex se mueve entre los dos sistemas.',
+      body: 'Abre el mapa del cielo con el LSR de Strömberg y luego con el de Schönrich, y compara los dos. La cruz marca el <strong>ápex</strong>: el punto del cielo hacia el que se mueve el Sol. El centro galáctico está en medio del mapa, en l = 0°.',
       prompt: '¿Qué es cierto del ápex en cualquiera de los dos sistemas?',
       options: [
         'Está bien a un lado del centro galáctico: el Sol no se mueve directo hacia su centro',
@@ -93,7 +185,7 @@ export default {
       ],
       misconceptions: [
         {
-          say: 'El ápex estaría en l = 0° solo si V fuera cero. No lo es: l es de unos 20° y 49° a 100 pc, entre el centro y el sentido de la rotación, 90°.',
+          say: 'El ápex estaría en l = 0° solo si V fuera cero. No lo es: lee la fila del ápex en cada sistema y compara su l con 0° (el centro) y 90° (el sentido de la rotación).',
         },
       ],
       hints: [
@@ -110,7 +202,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: 'El paralaje, el movimiento propio y la velocidad radial hacen una velocidad. El movimiento del Sol respecto de las estrellas cercanas es menos su velocidad media, con una incertidumbre que viene de su dispersión: unos 10, 22 y 9&nbsp;km/s en U, V y W. Las estrellas se retrasan respecto de la rotación de la Galaxia, así que ese no es el movimiento respecto del sistema local en reposo. Corregir el retraso necesita un modelo, y dos modelos publicados difieren en 8&nbsp;km/s en V: una elección que una medición aquí no puede hacer, y por tanto un supuesto que declarar.',
+      body: 'Preguntaste hacia dónde se mueve el Sol, y respecto de qué. El paralaje, el movimiento propio y la velocidad radial hacen una velocidad. El movimiento del Sol respecto de las estrellas cercanas es menos su velocidad media, con una incertidumbre que viene de su dispersión y que se reduce al usar más estrellas: unos 10, 22 y 9&nbsp;km/s en U, V y W. Las estrellas se retrasan respecto de la rotación de la Galaxia, así que ese no es el movimiento respecto del sistema local en reposo. Corregir el retraso necesita un modelo, y los dos que probaste difieren en V en más que sus incertidumbres: una elección que una medición aquí no puede hacer, y por tanto un supuesto que declarar. El disco que gira lleva los movimientos propios de las mismas estrellas más lejos, para medir cómo gira la Galaxia.',
     },
   ],
 };

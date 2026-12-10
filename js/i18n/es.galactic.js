@@ -30,6 +30,7 @@ export const ES_GALACTIC = {
     'Medido: astrometría y velocidades radiales de Gaia DR3 (ESA/Gaia/DPAC)',
   'galW.sm.row.n': 'Estrellas usadas',
   'galW.sm.row.U': 'U del Sol (hacia el centro galáctico)',
+  'galW.sm.row.errU': 'Incertidumbre de U',
   'galW.sm.row.V': 'V del Sol (sentido de la rotación)',
   'galW.sm.row.W': 'W del Sol (hacia el polo norte galáctico)',
   'galW.sm.row.speed': 'Rapidez',
@@ -94,6 +95,7 @@ export const ES_GALACTIC = {
   'galW.rd.row.atSun': 'A 8,3 kpc',
   'galW.rd.value.atSun':
     'modelo {total} km/s: estrellas y gas {visible}, halo {halo}',
+  'galW.rd.row.share': 'Parte del halo en v² a 8,3 kpc',
   'galW.rd.row.how': 'El modelo',
   'galW.rd.value.how':
     'Un bulbo fijo en 1,5 × 10¹⁰ M☉, un disco exponencial y un halo de rapidez constante lejos. Los errores se acotan abajo en 3 km/s. En los ajustes el disco está acotado en 8 × 10¹⁰ M☉, porque un disco sin cota puede ajustar la curva solo y no explicar nada.',
