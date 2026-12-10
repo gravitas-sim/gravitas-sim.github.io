@@ -709,11 +709,13 @@
       "source": [
         "js/data/investigations/a-night-at-the-telescope.js",
         "js/data/investigations/depth/a-night-at-the-telescope.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/a-night-at-the-telescope.js",
         "js/data/investigations/es/a-night-at-the-telescope.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": [
@@ -1629,11 +1631,13 @@
       "source": [
         "js/data/investigations/coordinates-and-time.js",
         "js/data/investigations/depth/coordinates-and-time.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/coordinates-and-time.js",
         "js/data/investigations/es/coordinates-and-time.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
@@ -2466,11 +2470,13 @@
       "source": [
         "js/data/investigations/depth/from-photons-to-a-number.js",
         "js/data/investigations/from-photons-to-a-number.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/from-photons-to-a-number.js",
         "js/data/investigations/es/from-photons-to-a-number.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/photcalWidgets.js"],
@@ -5713,7 +5719,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "13d8cb809419e78c0b75794b7555bb91b4cab28bbdb2cc59b871f335c1b5613d"
+      "hash": "373f86d5c6e32a675a6fbbdf2c0197057fabded555549814dd33c3db62fcb790"
     },
     {
       "id": "investigation:planet-or-not",
@@ -7901,12 +7907,14 @@
       "title": "The Sky Background",
       "source": [
         "js/data/investigations/depth/the-sky-background.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/the-sky-background.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/the-sky-background.js",
         "js/data/investigations/es/the-sky-background.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/skyWidgets.js"],
@@ -7992,7 +8000,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "8251c4646b22c52ba5ec7b88525650fbd6fe2366e6ee609574a8149efafe6f6d"
+      "hash": "eb68356d5124254e3d5ebb3ce18b5c2fdf2fc344440a8eaa7dc4c64db60eb21d"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -10506,12 +10514,14 @@
       "title": "Which Instrument for Which Question?",
       "source": [
         "js/data/investigations/depth/which-instrument-for-which-question.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/which-instrument-for-which-question.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/which-instrument-for-which-question.js",
         "js/data/investigations/es/which-instrument-for-which-question.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js"],
@@ -10588,7 +10598,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "71ef2d8ba7949a60b23c94018cdca661c63bc80bb0b72cc319e49e281210079f"
+      "hash": "914a3154c811d4573e67d386329da58bbf6b367c90ebf0dbf018054f25ffe2cb"
     },
     {
       "id": "investigation:which-kind-of-variable",

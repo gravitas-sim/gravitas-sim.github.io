@@ -254,7 +254,7 @@ export const PLAN_AN_EXPOSURE = {
       sid: 'predict-the-frame',
       type: 'predict',
       kind: 'estimate',
-      unit: 'signal-to-noise',
+      unit: '×',
       range: true,
       reveal: 'does-the-frame-agree',
       title: 'What the frame will measure',
@@ -278,14 +278,14 @@ export const PLAN_AN_EXPOSURE = {
         {
           id: 'predicted',
           label: 'Predicted signal-to-noise',
-          unit: 'signal-to-noise',
+          unit: '×',
           want: '19.8',
           source: { tool: 'frame' },
         },
         {
           id: 'measured',
           label: 'Measured signal-to-noise',
-          unit: 'signal-to-noise',
+          unit: '×',
           want: '19.6',
           source: { tool: 'measured' },
         },
@@ -551,15 +551,15 @@ export const PLAN_AN_EXPOSURE_ES = {
     {
       title: 'Lo que medirá la imagen',
       body: 'El plan para <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit viene con una imagen sintética de exactamente ese plan. La fotometría de abertura medirá la señal a ruido de esa imagen. El planificador no se muestra en este paso: estima primero.\n\nDa un intervalo en el que apostarías que cae el valor medido.',
-      unit: 'señal a ruido',
+      unit: '×',
       prompt: 'La señal a ruido medida en la imagen estará entre',
     },
     {
       title: 'Lee las dos señales a ruido de la imagen',
       body: 'Vuelve a <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit. La imagen junto a la lectura es una exposición sintética de exactamente ese plan. Sus dos filas dan qué predice el cálculo para la abertura de la propia imagen y qué <em>mide</em> en ella la fotometría de abertura. Pulsa <strong>Tomar la lectura</strong> junto a cada fila.',
       fields: [
-        { label: 'Señal a ruido predicha', unit: 'señal a ruido' },
-        { label: 'Señal a ruido medida', unit: 'señal a ruido' },
+        { label: 'Señal a ruido predicha', unit: '×' },
+        { label: 'Señal a ruido medida', unit: '×' },
       ],
     },
     {

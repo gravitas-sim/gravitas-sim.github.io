@@ -284,7 +284,7 @@ export const THE_SKY_BACKGROUND_ES = {
       body: 'Con <strong>Rubin, r</strong>, una magnitud de <strong>23</strong>, un objetivo de <strong>20</strong> y <strong>2</strong> exposiciones, el plan depende del círculo que mide la fotometría: uno ancho contiene más cielo, uno estrecho pierde parte de la estrella.\n\nPulsa <strong>Tomar la lectura</strong> junto a la exposición total con el radio de apertura con que se abre. Luego prueba otros valores de <strong>Radio de la apertura</strong>, que va de 0,5 a 2,5 veces el seeing en pasos de 0,25, y elige el radio que necesita la menor exposición. Escribe ese radio y toma la exposición con él.',
       fields: [
         { label: 'Exposición total con el radio de apertura inicial' },
-        { label: 'El radio que elegiste' },
+        { label: 'El radio que elegiste (veces el seeing)' },
         { label: 'Exposición total con ese radio' },
       ],
     },
