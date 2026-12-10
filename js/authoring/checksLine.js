@@ -12,12 +12,15 @@ const mount = line => {
   if (!link || !head || !sum) return;
   const sync = () => {
     const text = sum.textContent.trim();
-    link.textContent = text ? `${head.textContent.trim()}: ${text}` : head.textContent.trim();
+    link.textContent = text
+      ? `${head.textContent.trim()}: ${text}`
+      : head.textContent.trim();
     const bad = list && list.querySelector('[data-level="error"]');
     line.dataset.state = !text ? 'pending' : bad ? 'fail' : 'pass';
   };
   const opts = { childList: true, characterData: true, subtree: true };
-  for (const n of [head, sum, list]) if (n) new MutationObserver(sync).observe(n, opts);
+  for (const n of [head, sum, list])
+    if (n) new MutationObserver(sync).observe(n, opts);
   sync();
 };
 document.querySelectorAll('[data-checks-line]').forEach(mount);
