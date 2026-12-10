@@ -3,32 +3,40 @@
  "static": {
   "en": {
    "units": [
-    ["steps.read-the-hours.fields.0.unit","h"],
-    ["steps.the-field-ratio.unit",""]
+    ["steps.choose-a-goal.fields.0.unit","h"],
+    ["steps.choose-a-goal.fields.1.unit","h"]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.choose-a-goal.fields.0.label","Hours for the 1.0 m (first)"],
+    ["steps.choose-a-goal.fields.2.label","Rubin takes this many times as long as the 1.0 m"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.choose-a-goal.fields.0.label","Horas de la de 1,0 m (primera)"],
+    ["steps.choose-a-goal.fields.2.label","Rubin tarda este número de veces lo que la de 1,0 m"],
+    ["steps.the-closest-race.fields.0.label","El cociente más cercano a 1 que encontraste"]
+   ]
   }
  },
  "numeric": {
-  "answers": [
-   {
-    "sid": "the-field-ratio",
-    "answer": "49.2",
-    "tolerance": "1",
-    "unit": ""
-   }
-  ],
-  "decimals": []
+  "answers": [],
+  "decimals": [
+   [
+    "choose-a-goal.r",
+    4
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
-   "read-the-hours": {
-    "validate": {"calls":232,"distinct":2,"digest":"7a1f58a1ae47bdce","samples":[null,{"level":"error","message":"Read the first facility’s hours (about 3.8) and the ratio (about 0.0155) from the panel."}]}
+   "choose-a-goal": {
+    "validate": {"calls":242,"distinct":3,"digest":"ab78e01954b8d4ec","samples":[null,{"level":"error","message":"The ratio is not below 1: check that the first facility is the 1.0 m and the second is Rubin, take the hours from the First and Second rows, and try again."},{"level":"ok","message":"Both rows are taken, and a ratio below 1 means Rubin finishes first for your goal. Try a second goal that is very different, deeper or larger, and see how the factor moves."}]}
+   },
+   "the-closest-race": {
+    "validate": {"calls":97,"distinct":4,"digest":"cd12b49c243652a5","samples":[null,{"level":"error","message":"A ratio of 1 or more would say the 1.0 m finished first; check that the first facility is the 1.0 m and the second is Rubin."},{"level":"warn","message":"Rubin is still well ahead at this goal. Try the smallest goal the panel allows: where each facility needs only one visit in one pointing."},{"level":"ok","message":"Below 1: Rubin finishes first. In this panel no goal puts the 1.0 m first. The nearest race is where each facility needs one visit in one pointing, so the time is only a visit and its overhead: about 107 s for Rubin against 133 s for the 1.0 m at 100 s a visit, a ratio of 0.80. Any larger goal gives Rubin the further advantage of fewer visits and pointings."}]}
    }
   },
   "es": "same"

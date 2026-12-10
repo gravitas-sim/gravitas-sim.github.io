@@ -4,6 +4,7 @@
   "en": {
    "units": [
     ["steps.euclid-best.fields.0.unit","s"],
+    ["steps.flattened-class.fields.0.unit","s"],
     ["steps.steep-class.fields.0.unit","s"],
     ["steps.the-exponent.unit",""],
     ["steps.the-rule-undershoots.fields.0.unit","s"],
@@ -11,11 +12,19 @@
     ["steps.a-lower-threshold.fields.0.unit","mag"],
     ["steps.a-lower-threshold.fields.1.unit","%"]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.measure-the-exponent.fields.0.label","Sources found at 1000 s"],
+    ["steps.measure-the-exponent.fields.1.label","Sources found at 3162 s"],
+    ["steps.measure-the-exponent.fields.2.label","The power p between 1000 s and 3162 s"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.measure-the-exponent.fields.0.label","Fuentes encontradas con 1000 s"],
+    ["steps.measure-the-exponent.fields.1.label","Fuentes encontradas con 3162 s"],
+    ["steps.measure-the-exponent.fields.2.label","La potencia p entre 1000 s y 3162 s"]
+   ]
   }
  },
  "numeric": {
@@ -27,16 +36,27 @@
     "unit": ""
    }
   ],
-  "decimals": []
+  "decimals": [
+   [
+    "measure-the-exponent.p",
+    2
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
    "euclid-best": {
-    "validate": {"calls":97,"distinct":2,"digest":"f0c060656bc6004a","samples":[null,{"level":"error","message":"Read the Best exposure row with the Euclidean class: it is a few hundred seconds."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"62c99568baf17702","samples":[null,{"level":"error","message":"Take the Best exposure row with the Euclidean class selected: it is a few hundred seconds."}]}
+   },
+   "flattened-class": {
+    "validate": {"calls":97,"distinct":2,"digest":"22466a61608c5a34","samples":[null,{"level":"error","message":"Take the Best exposure row with the flattened class selected: it is about 84 s."}]}
    },
    "steep-class": {
     "validate": {"calls":97,"distinct":2,"digest":"29db4735fb511ae8","samples":[null,{"level":"error","message":"Select the steep class (slope 1.0): the best exposure is the longest the slider offers."}]}
+   },
+   "measure-the-exponent": {
+    "validate": {"calls":242,"distinct":2,"digest":"23378f2d377a399d","samples":[null,{"level":"error","message":"Select the steep class, set the exposure to 1000 s and take “Sources found”, then set it to 3162 s and take it again: the two numbers are about 5.7 million and 8.4 million."}]}
    },
    "the-rule-undershoots": {
     "validate": {"calls":232,"distinct":2,"digest":"79a75b4b49e28559","samples":[null,{"level":"error","message":"Select the flattened class and read the Best exposure row: about 84 s found against 33 s by the rule."}]}
