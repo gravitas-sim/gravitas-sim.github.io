@@ -84,6 +84,8 @@ export const EN_DIRECTIMAGING = {
   'dirW.row.imaged': 'The imaged planets',
   'dirW.v.imaged':
     'median semi-major axis {a} AU and median mass {m} Jupiter masses; {h} of {n} are heavier than Jupiter and {b} lie beyond Neptune’s orbit',
+  'dirW.row.imagedMass': 'Median mass of the imaged planets',
+  'dirW.v.imagedMass': '{m} Jupiter masses',
   'dirW.row.solar': 'The Solar System',
   'dirW.v.solar':
     'seen from {d} parsecs its planets lie between {lo} arcseconds (Mercury) and {hi} arcseconds (Neptune) of the Sun',

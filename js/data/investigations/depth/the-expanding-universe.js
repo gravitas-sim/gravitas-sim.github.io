@@ -1,9 +1,11 @@
 // =============================================================================
 // The Expanding Universe, deeper (Prompt 91)
 // -----------------------------------------------------------------------------
-// The same instrument. Quantitative: the Hubble time from a slope, and a velocity
-// from a distance. Advanced: a slope's error as a share of the slope, and how many
-// of those errors separate the near sample from the far one.
+// The same instrument. Quantitative: the Hubble time from a slope, what the slope's
+// error does to it, and a velocity at a distance neither sample reached. Advanced: a
+// slope's error as a share of the slope, how many of those errors separate the near
+// sample from the far one, and whether that number is credible when the samples
+// overlap.
 // Every expected value is recomputed in tests/cosmologyInvestigations.test.js.
 // =============================================================================
 
@@ -14,6 +16,8 @@ export default {
   steps: [
     {
       sid: 'the-hubble-time',
+      decides:
+        'what a slope that is too large does to the age it implies, before the next step asks what the slope’s error does to it',
       after: 'hubbles-slope',
       depth: 'quantitative',
       type: 'question',
@@ -36,30 +40,81 @@ export default {
       tool: HUBBLE({ sample: 0, zmax: 0.1 }),
     },
     {
-      sid: 'a-velocity-from-a-distance',
+      sid: 'the-age-and-its-error',
+      decides:
+        'whether the slope’s error carries over to the age as the same number or as the same fraction of the value',
+      after: 'the-hubble-time',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the slope’s error does to the age',
+      body: `Hubble’s slope is 424 ± 42 kilometers per second per megaparsec, and the time 1 ÷ H<sub>0</sub> from it is 2.31 billion years. The error of 42 is about a tenth of the slope.`,
+      prompt: 'What does the slope’s error do to that age?',
+      options: [
+        'It makes the age uncertain by about a tenth of itself, about 0.2 billion years: a slope uncertain by a tenth gives a time uncertain by a tenth, the other way',
+        'It makes the age uncertain by about 42 billion years, the size of the error in the slope',
+        'Nothing: the age uses only the slope’s value, and its error is a separate matter',
+        'It makes the age uncertain by about a hundredth of itself, because inverting a number makes its error smaller',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'error-in-wrong-units',
+          option: 1,
+          say: 'The 42 is in kilometers per second per megaparsec, not in years. Ask what fraction of the slope it is, and the age carries that same fraction.',
+        },
+        {
+          id: 'error-shrinks',
+          option: 3,
+          say: 'A fractional error is not changed by inverting a number: if the slope is uncertain by a tenth, so is its reciprocal.',
+        },
+      ],
+      hints: [
+        'Write the error as a fraction of the slope, then ask what the same fraction of 2.31 billion years is.',
+      ],
+      because:
+        'About a tenth of the age, 2.31 ± 0.23 billion years. A fractional error in a slope is the same fractional error in 1 ÷ H₀. Even so, it is the scale that matters more: the whole range of the slope’s error leaves an age younger than the Earth, so the error cannot rescue a slope that is six times too large.',
+      tool: HUBBLE({ sample: 0, zmax: 0.1 }),
+    },
+    {
+      sid: 'a-velocity-at-a-new-distance',
+      decides:
+        'which of two slopes to trust for a galaxy far beyond the distances either sample reached, and so which velocity to predict',
       after: 'a-modern-sample',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
-      title: 'A velocity from a distance',
-      body: `The line through the origin says v = H<sub>0</sub> d. Use the slope of the supernovae out to z = 0.1, 66.33, for a galaxy at a distance of 100 megaparsecs.`,
-      prompt: 'The velocity at 100 megaparsecs, in kilometers per second',
+      title: 'A velocity at a new distance',
+      body: `A galaxy lies 150 megaparsecs away, far beyond Hubble’s own nebulae, which stop at 2. The line through the origin says v = H<sub>0</sub> d, and you have two slopes for it: Hubble’s own, and the one from the supernovae out to z ≤ 0.10. Decide which you trust at 150 megaparsecs and work out the recession velocity it predicts. Then check your number against the plot: find 150 on the distance axis and see where the supernovae lie there.`,
+      prompt:
+        'The velocity you predict at 150 megaparsecs, in kilometers per second',
       unit: 'km/s',
-      answer: 6633,
-      tolerance: 70,
-      hints: ['66.33 × 100.'],
+      answer: 9950,
+      tolerance: 100,
+      misconceptions: [
+        {
+          id: 'hubbles-own-slope',
+          equals: 63600,
+          say: 'That is Hubble’s slope, 424, times 150. Look at the plot at 150 megaparsecs: the supernovae are nowhere near that velocity. His slope came from nebulae within 2 megaparsecs, with distances that were too small.',
+        },
+      ],
+      hints: [
+        'Compare each slope’s velocity at 150 megaparsecs with where the points lie on the plot there, then keep the slope whose line goes through them.',
+      ],
       worked:
-        '66.33 × 100 = 6,633 kilometers per second, a redshift of 6,633 ÷ 299,792 = 0.022. Each megaparsec adds 66 kilometers per second, so a galaxy ten times as far recedes ten times as fast, as long as the line holds.',
+        '66.33 × 150 = 9,950 kilometers per second, a redshift of 0.033. On the plot the supernovae near 150 megaparsecs lie close to 9,000 to 10,000 kilometers per second, on the line. Hubble’s slope would put the galaxy at 424 × 150 = 63,600, a redshift of 0.21, far off the points. A slope fitted to galaxies out to 2 megaparsecs, with distances that were too small, does not carry out to 150; a slope fitted to supernovae near the distance you want does.',
       feedback: {
-        close: 'Close. Multiply the slope by the distance.',
+        close: 'Close. Multiply the slope you trust by 150.',
         'wrong-order-of-magnitude':
-          'A power of ten out: 66 for each of 100 megaparsecs is thousands, not hundreds or tens of thousands.',
-        off: 'slope × distance.',
+          'A power of ten out: 66 for each of 150 megaparsecs is about ten thousand.',
+        off: 'slope × distance, with the slope you trust at 150 megaparsecs.',
       },
       tool: HUBBLE({ sample: 1, zmax: 0.1 }),
     },
     {
       sid: 'the-slopes-error',
+      decides:
+        'whether an error of a third of one percent is the whole uncertainty of the Hubble constant from these supernovae',
       after: 'a-modern-sample',
       depth: 'advanced',
       type: 'question',
@@ -83,7 +138,9 @@ export default {
     },
     {
       sid: 'how-many-errors-apart',
-      after: 'further-out',
+      decides:
+        'which two readings to compare and how to combine their errors before asking whether the difference is a fluctuation',
+      after: 'scan-the-range',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
@@ -105,6 +162,44 @@ export default {
           'A power of ten out: the difference is several times the error of each slope, not hundreds of times.',
         off: '(66.33 − 59.35) ÷ sqrt(0.245² + 0.196²).',
       },
+      tool: HUBBLE({ sample: 1, zmax: 0.5 }),
+    },
+    {
+      sid: 'are-the-samples-independent',
+      decides:
+        'whether the formula’s assumption of independent estimates holds for two samples that share their nearest supernovae, and what follows for the 22',
+      after: 'how-many-errors-apart',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'choice',
+      title: 'Is 22 a credible number',
+      body: `The formula for the number of standard deviations assumes the two slopes come from different supernovae. Every supernova out to z = 0.1 is also in the sample out to z = 0.5, and the 197 nearest make up a fifth of the 955.`,
+      prompt:
+        'Is 22 a credible number of standard deviations for the gap between the slopes?',
+      options: [
+        'Exactly 22: the formula holds for any two estimates',
+        'Not exactly: the samples share their nearest supernovae, so their errors are not independent and 22 is only an estimate of the size; but no reasonable allowance for the overlap brings a gap this many errors wide down to a fluctuation',
+        'No: because the samples overlap, the two slopes cannot differ at all',
+        'No: any number of standard deviations above 5 must be a mistake in the arithmetic',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'formula-always-holds',
+          option: 0,
+          say: 'The formula needs independent estimates, and these two share a fifth of their supernovae. The shared part is what the formula leaves out.',
+        },
+        {
+          id: 'overlap-means-equal',
+          option: 2,
+          say: 'Sharing some supernovae makes the two slopes related, not equal: the far sample also holds 758 supernovae the near one lacks, and those are what pull its slope down.',
+        },
+      ],
+      hints: [
+        'Ask whether the two slopes were found from different supernovae, then ask how much an allowance for the overlap could change a number as large as 22.',
+      ],
+      because:
+        'The number is only an estimate of the size, because the two samples are not independent. But the conclusion does not rest on its exact value: an allowance for the overlap changes it by a factor of order one, and a gap of tens of standard deviations is far from a fluctuation. The shape of the relation, not noise, is what moves the slope.',
       tool: HUBBLE({ sample: 1, zmax: 0.5 }),
     },
   ],

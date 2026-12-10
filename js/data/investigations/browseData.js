@@ -458,7 +458,7 @@ export const BROWSE_META = {
   },
   'the-sky-background': {
     tags: ['observing'],
-    numericCount: 4,
+    numericCount: 3,
   },
   'coordinates-and-time': {
     tags: ['observing'],

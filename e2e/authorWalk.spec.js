@@ -211,9 +211,13 @@ for (const inv of lessons) {
         // commits a number, and the page holds it until the step named in
         // `reveal` (see e2e/predictionLoops.spec.js for the other end).
         if (estimate) {
+          // A range estimate has two boxes, low then high; fill each one.
           const box = page.locator('#investigationBody [data-est]');
-          if (await box.count()) {
-            await box.fill('1.5');
+          const n = await box.count();
+          if (n) {
+            for (let k = 0; k < n; k++) {
+              await box.nth(k).fill(String(1.5 + k));
+            }
             await page.locator('#investigationBody [data-est-commit]').click();
             if (step.reveal) {
               const held = await page

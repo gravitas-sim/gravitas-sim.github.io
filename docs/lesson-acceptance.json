@@ -377,10 +377,7 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -701,27 +698,29 @@
       "leakFree": false
     },
     "the-expanding-universe": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-expanding-universe",
       "object": "panel:hubble-law",
       "control": "hubble-law/zmax",
-      "quantity": "the slope through the origin of velocity against distance for the supernovae, out to z = 0.1 against out to z = 0.5",
+      "quantity": "the slope through the origin of velocity against distance for the supernovae, at five ranges the student chooses between z = 0.05 and z = 0.5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-further-out", "a-modern-sample"],
+      "loop": ["predict-the-trend", "scan-the-range"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which five ranges of the supernova sample to take the slope at, spread between the lowest and the highest the control allows, and then which range to quote as the Hubble constant; a scan that stays in one corner of the control, or that repeats a range, cannot show the drift and is refused.",
       "leakFree": true
     },
     "standard-candles": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.standard-candles",
       "object": "panel:hubble-diagram",
       "control": "hubble-diagram/calib",
-      "quantity": "the Hubble constant implied by an error in the supernovae’s absolute magnitude",
+      "quantity": "the Hubble constant implied by four shifts of the supernovae’s absolute magnitude that the student chooses, beside the chi-square of the curve, which does not move",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-a-calibration-error", "a-calibration-error"],
+      "loop": ["predict-what-calibration-moves", "a-calibration-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which four shifts of the absolute magnitude to set, positive or negative and at least 0.2 magnitude apart, and whether the matter density and the curve’s Hubble constant stay where they are while only the shift changes; a scan at one shift, or one that moves another control, is refused.",
       "leakFree": true
     },
     "the-shape-of-expansion": {
@@ -1020,7 +1019,6 @@
       "decision": "Which diameter to count above, which world to ask the same question on, and where the verdict changes as the diameter rises (the deeper step finds the diameter at which Mars stops telling its two regions apart); a diameter below the completeness limit is refused, and a verdict of no significant difference is read as not enough craters, not as the same age.",
       "leakFree": true
     },
-
     "counts-to-magnitudes": {
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
@@ -1046,7 +1044,6 @@
       "decision": "Which region and which smallest diameter to fit from, how many craters each fit holds before predicting whose slope is better known, and, in the roll-off, how much of the count to leave out; the instrument's flag on the slope is read, not set.",
       "leakFree": true
     },
-
     "what-a-crater-diameter-is-worth": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-crater-diameter-is-worth",
@@ -1060,7 +1057,6 @@
       "decision": "How much uncertainty to put on where a rim is: the student sets it at three values, records which term is largest at each, and says which setting to defend; the largest term is the rim only while the setting is above the 1.6 percent of placing the circle, and the choice is a claim about how closely two people would place the same rim.",
       "leakFree": true
     },
-
     "the-turning-sun": {
       "centralExperimentId": "ce.the-turning-sun",
       "object": "panel:sun-rotation",
@@ -1206,36 +1202,39 @@
       "centralExperimentId": "ce.plan-an-exposure",
       "object": "panel:exposure-planner",
       "control": "exposure-planner/exposures",
+      "canvas": ["quiet"],
       "quantity": "the total exposure that reaches a signal-to-noise of 20 for a magnitude-24 star in the Rubin r band: 455 seconds in two exposures and 512 seconds in twenty, the read noise paid once per exposure",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-more-exposures", "twenty-exposures"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which way the frame's measured signal-to-noise will fall against the plan (an estimated range, held before the planner is shown), and whether the frame agrees with the plan given the scatter one draw of the noise has.",
+      "leakFree": true
     },
     "which-instrument-for-which-question": {
       "centralExperimentId": "ce.which-instrument-for-which-question",
       "object": "panel:exposure-planner",
       "control": "exposure-planner/setup",
+      "canvas": ["quiet"],
       "quantity": "the total exposure that reaches a signal-to-noise of 20 for a magnitude-22 star in one exposure: 12,071 seconds on the Las Cumbres 0.35 m telescope, 602 seconds on the 1.0 m and 15 seconds on Rubin, the same star at the same quality",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["a-question-first", "the-same-star-three-ways"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which instrument answers each of three questions (a faint star, a large field and a wavelength) and which property decides it: light, field or wavelength.",
       "leakFree": true
     },
     "the-sky-background": {
       "centralExperimentId": "ce.the-sky-background",
       "object": "panel:exposure-planner",
       "control": "exposure-planner/moon",
+      "canvas": ["quiet"],
       "quantity": "the total exposure for a magnitude-23 star at a signal-to-noise of 20 in two exposures on Rubin in r: 79.8 seconds under a dark sky and 443.2 with the sky 2 magnitudes brighter, 5.6 times longer for 6.3 times the sky light",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-moon", "two-magnitudes-brighter"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which aperture radius needs the least exposure within the control's range of 0.5 to 2.5 times the seeing, which of a faint and a bright star the Moon costs more (chosen before either is set), and which night gives a faint-source program its dark hours.",
       "leakFree": true
     },
     "coordinates-and-time": {
@@ -1471,30 +1470,39 @@
       "loop": ["which-test-catches", "deep-and-shallow"],
       "evidenceFrom": "model",
       "decision": "none",
-      "leakFree": true
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "how-far-and-how-sure": {
       "centralExperimentId": "ce.how-far-and-how-sure",
       "object": "panel:gaia-distance",
       "control": "gaia-distance/err",
+      "canvas": ["quiet"],
       "quantity": "the distance at the likelihood's maximum and its 68 percent interval for a parallax and an error the student sets, and what the corrected parallax over its error supports (a distance, a lower limit with no far end, or a likelihood and no distance)",
       "evidence": "none",
       "test": "e2e/gaiaLesson.spec.js",
       "loop": ["commit-to-a-distance", "read-the-distance"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which parallax to predict a peak for before reading it; at what error to stop reporting a distance (the student raises the error from a small one and records the largest error at which the panel still supports a point distance, so a threshold found at the wrong error is refused in words); and, at the deeper depths, which prior scale to set and when a zero point matters.",
+      "leakFree": true
     },
     "what-gaia-does-not-see": {
       "centralExperimentId": "ce.what-gaia-does-not-see",
       "object": "panel:gaia-sample",
       "control": "gaia-sample/mag",
+      "canvas": ["quiet"],
       "quantity": "the stars each cut removes from NGC 2420's 993 Gaia stars, alone and in order, the stars and members left, and the cluster's distance with its statistical interval (no systematic floor, not validated against a published catalogue)",
       "evidence": "none",
       "test": "e2e/gaiaLesson.spec.js",
-      "loop": ["commit-to-a-cut", "read-what-is-left"],
+      "loop": [
+        "commit-to-a-cut",
+        "read-what-is-left",
+        "will-the-distance-move",
+        "the-distance-before-and-after",
+        "the-distance-moves"
+      ],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How many stars a magnitude limit removes, predicted before it is set; which way a cut on parallax over error moves the cluster’s distance, predicted and then read twice with its interval, and whether the shift is larger than the interval (a shift judged without the intervals, or two equal readings, is refused in words).",
       "leakFree": false
     },
     "how-many-earths": {
@@ -1548,27 +1556,29 @@
       "leakFree": true
     },
     "why-we-cannot-see-earth": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-we-cannot-see-earth",
       "object": "panel:imaging-contrast",
       "control": "imaging-contrast/system",
-      "quantity": "the separation on the sky, the separation in diffraction scales and the contrast (reflected, thermal and total) of Earth, Jupiter, a young giant and a hot Jupiter at a stated distance, and whether an example instrument could see each: Earth at ten parsecs is 0.1 arcsecond and about 1.2e-10 of its star's light",
-      "evidence": "none",
+      "quantity": "Earth's separation on the sky and in diffraction scales for the 2.4 m and the 6 m instrument, changing only the telescope, the inner working angle for each, and how the angle and the contrast move together when only the wavelength changes: Earth at ten parsecs is 0.1 arcsecond, 2.1 and 5.3 diffraction scales, and about 1.2e-10 of its star's light",
+      "evidence": "notebook-fields",
       "test": "e2e/imagingLesson.spec.js",
-      "loop": ["how-far-apart", "the-angle"],
+      "loop": ["how-far-apart", "read-the-separation"],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which setting to change and which to hold: the telescope alone for the separation in diffraction scales (a reading taken with another instrument or wavelength is told so), the wavelength alone for the infrared trade, and, in the sweep of the phase angle, where along it to look; the deeper steps name the planet and instrument to read.",
       "leakFree": true
     },
     "architectures": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.architectures",
       "object": "panel:imaging-architectures",
       "control": "imaging-architectures/telescope",
-      "quantity": "how many of the imaged planets of the archive table, and how many of the Solar System's planets, lie outside an example instrument's inner working angle (separation only), and the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses)",
-      "evidence": "none",
+      "quantity": "the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses), taken from the panel beside the prediction made before any diagram was on screen, and how many of the imaged planets and of the Solar System's planets lie outside an example instrument's inner working angle (separation only)",
+      "evidence": "notebook-fields",
       "test": "e2e/imagingLesson.spec.js",
-      "loop": ["where-do-they-sit", "the-median-planet"],
+      "loop": ["where-do-they-sit", "read-the-median-planet"],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which instrument and which plot to set, and which count to read against which working angle (a reading taken with the wrong instrument or plot is told so); the median reading itself is a reading with its source recorded, not a decision; the deeper steps name the instrument for the count.",
       "leakFree": true
     },
     "one-planet-every-method": {
@@ -1605,7 +1615,8 @@
       "loop": ["odd-and-even", "the-whole-story"],
       "evidenceFrom": "model",
       "decision": "unreviewed",
-      "leakFree": true
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "planning-a-transit-campaign": {
       "centralExperimentId": "ce.planning-a-transit-campaign",

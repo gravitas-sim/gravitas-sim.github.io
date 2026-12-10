@@ -19,13 +19,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star to be observed', teffK: 5800, lumSun: 1 },
-  ],
-};
 /** The exposure planner with its controls set: Rubin in r, a 24th-magnitude star, a signal-to-noise of 20, two exposures. */
 const EXP = (values = {}) => ({
   id: 'exposure-planner',
@@ -58,6 +51,17 @@ export const PLAN_AN_EXPOSURE = {
   prerequisites: ['signal-noise-and-exposure'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'on-the-frame': {
+      to: 'read-the-frame',
+      release: '3.1',
+      was: {
+        en: 'Return to Rubin r, magnitude 24, 2 exposures, a target of 20 and a zenith airmass, and type the predicted and the measured signal-to-noise of the synthetic frame (about 19.8 and 19.6).',
+        es: 'Vuelve a Rubin r, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit, y escribe la señal a ruido predicha y la medida de la imagen sintética (cerca de 19,8 y 19,6).',
+      },
+    },
+  },
   objectives: [
     'Plan the exposure that reaches a target signal-to-noise for a star in a stated band, sky and seeing, and name the term of the noise budget that limits it',
     'Say what splitting an exposure into more frames, a higher airmass and a brighter sky cost, and why',
@@ -67,7 +71,6 @@ export const PLAN_AN_EXPOSURE = {
   steps: [
     {
       sid: 'what-a-plan-is',
-      stage: STAGE,
       type: 'read',
       title: 'A plan from the equation',
       body: `The <strong>exposure planner</strong> takes a facility from the instrument
@@ -86,13 +89,12 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'predict-the-limit',
-      stage: STAGE,
       type: 'predict',
       reveal: 'the-plan',
       title: 'What limits a faint star',
       body: `A star of magnitude 24 in the r band, seen from the ground with the
              seeing the library states, is faint but not hopeless for an 8 meter telescope.
-             Do not read the planner yet.`,
+             The planner is not shown on this step: decide first.`,
       prompt:
         'The largest term of the noise budget for this star will be&hellip;',
       options: [
@@ -103,15 +105,13 @@ export const PLAN_AN_EXPOSURE = {
       ],
       answer: 1,
       hints: [
-        'The star is thousands of times fainter than the sky in a seeing disc of this size.',
+        'Think about what is inside the circle the photometry measures: the star, and what else?',
       ],
       because:
         'The sky. In the aperture the sky puts out far more light than the star, so the noise is the sky’s shot noise, and the plan is sky-limited. Brighter stars are limited by themselves; the faintest, in short exposures, by the camera.',
-      tool: EXP(),
     },
     {
       sid: 'the-plan',
-      stage: STAGE,
       type: 'measure',
       title: 'The plan for a signal-to-noise of 20',
       body: `With Rubin in <strong>r</strong>, a magnitude of <strong>24</strong>, a
@@ -146,7 +146,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'predict-more-exposures',
-      stage: STAGE,
       type: 'predict',
       reveal: 'twenty-exposures',
       title: 'Splitting the exposure',
@@ -171,7 +170,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'twenty-exposures',
-      stage: STAGE,
       type: 'measure',
       title: 'Twenty exposures',
       body: `Set the exposures to <strong>20</strong> and read the <strong>total
@@ -200,7 +198,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'airmass-cost',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'What the air costs',
@@ -229,7 +226,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'the-moon',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'What the moon costs',
@@ -255,27 +251,43 @@ export const PLAN_AN_EXPOSURE = {
       tool: EXP({ setup: 1, mag: 22, exposures: 1 }),
     },
     {
-      sid: 'on-the-frame',
-      stage: STAGE,
+      sid: 'predict-the-frame',
+      type: 'predict',
+      kind: 'estimate',
+      unit: '×',
+      range: true,
+      reveal: 'does-the-frame-agree',
+      title: 'What the frame will measure',
+      body: `The plan for <strong>Rubin, r</strong>, magnitude 24, 2 exposures, a target of 20 and a zenith
+             airmass comes with a synthetic frame of exactly that plan. Aperture photometry will
+             measure the signal-to-noise on that frame. The planner is not shown on this step:
+             estimate first.
+             \n\nGive a range you would bet the measured value falls in.`,
+      prompt: 'The signal-to-noise measured on the frame will be between',
+    },
+    {
+      sid: 'read-the-frame',
       type: 'measure',
-      title: 'What the frame says back',
+      title: 'Read the frame’s two signal-to-noise values',
       body: `Return to <strong>Rubin, r</strong>, magnitude 24, 2 exposures, a target of 20 and a
              zenith airmass. The frame beside the readout is a synthetic exposure of exactly
-             that plan, and its two rows say what the calculation predicts for the frame’s own
-             aperture and what aperture photometry <em>measures</em> in it. Read both
-             signal-to-noise values.`,
+             that plan. Its two rows give what the calculation predicts for the frame’s own aperture
+             and what aperture photometry <em>measures</em> in it. Press <strong>Take
+             reading</strong> beside each row.`,
       fields: [
         {
           id: 'predicted',
           label: 'Predicted signal-to-noise',
-          unit: '',
+          unit: '×',
           want: '19.8',
+          source: { tool: 'frame' },
         },
         {
           id: 'measured',
           label: 'Measured signal-to-noise',
-          unit: '',
+          unit: '×',
           want: '19.6',
+          source: { tool: 'measured' },
         },
       ],
       validate: v => {
@@ -284,20 +296,65 @@ export const PLAN_AN_EXPOSURE = {
           return {
             level: 'ok',
             message:
-              'Predicted 19.8 and measured 19.6, against a target of 20: the frame is one draw of the noise, and a measurement of a signal-to-noise of 20 varies by about 1 in 20 from draw to draw, so agreement within a few tenths is what the equation promises, no more. It is not evidence that the equation covers what it leaves out.',
+              'Both rows are taken. The next step asks whether they agree.',
           };
         }
         return {
           level: 'error',
           message:
-            'Read the rows “Predicted for the frame’s own aperture” and “Measured on the frame”: about 19.8 and 19.6 for this plan.',
+            'Set Rubin r, magnitude 24, 2 exposures, a target of 20 and an airmass of 1, then take the rows “Predicted for the frame’s own aperture” and “Measured on the frame”.',
         };
       },
+      tool: { ...EXP(), start: { setup: 1, mag: 22, exposures: 1 } },
+    },
+    {
+      sid: 'does-the-frame-agree',
+      type: 'question',
+      kind: 'choice',
+      title: 'Does the frame agree with the plan?',
+      body: `The frame is one draw of the noise. The measured row says so: one draw varies by
+             about 1 part in the signal-to-noise, here roughly 5 percent. Set your range beside
+             the two values you took.`,
+      evidence: [
+        { step: 'read-the-frame', field: 'predicted' },
+        { step: 'read-the-frame', field: 'measured' },
+      ],
+      compare:
+        'Set your range beside the measured value: did it fall inside, and which way did the frame miss the prediction, if it did?',
+      prompt: 'What does the comparison of the two values show?',
+      options: [
+        'They agree: the difference is well inside the scatter one draw gives, so the frame is consistent with the plan, and one frame cannot do more than that',
+        'They disagree: the measured value is below the predicted one, so the plan is too optimistic',
+        'They disagree: the measured value is below the target of 20, so the exposure must be lengthened',
+        'They agree, so the calculation is right for everything it leaves out as well',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'direction',
+          option: 1,
+          say: 'Below is a direction, not a disagreement. A single draw falls on either side of the prediction by about 5 percent; a bias would show as the average of many draws sitting on one side.',
+        },
+        {
+          id: 'target',
+          option: 2,
+          say: 'The target is what the plan aims for, the prediction is what the frame’s aperture should give; the difference between measured and predicted is the one to judge, against the scatter.',
+        },
+        {
+          id: 'overreach',
+          option: 3,
+          say: 'The frame is made by the same model that made the plan, so agreement tests the arithmetic of the measurement, not flat-field error, crowding or the changing sky, which the frame does not have.',
+        },
+      ],
+      hints: [
+        'Compare the size of the gap between the two values with the scatter the measured row states.',
+      ],
+      because:
+        'Predicted 19.8 and measured 19.6: a gap of about 0.1, far inside the roughly 1 of scatter one draw has. Agreement within the scatter is what the equation promises, no more; a class that pooled many frames would see the scatter close in on the prediction. It is not evidence that the equation covers what it leaves out.',
       tool: EXP(),
     },
     {
       sid: 'cannot-be-reached',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A target the exposure limit forbids',
@@ -338,7 +395,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'what-the-plan-leaves-out',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What the calculation leaves out',
@@ -365,7 +421,7 @@ export const PLAN_AN_EXPOSURE = {
         },
       ],
       hints: [
-        'Look at the warning the panel gives for a high target signal-to-noise.',
+        'Find the panel’s “Warnings” row and read what it says for this target.',
       ],
       because:
         'The calculation leaves out flat-field and sky-subtraction error, so for bright stars it keeps promising more with time than a real measurement delivers. The panel warns above a signal-to-noise of 100 (a stated teaching value for flat fielding to about one percent). A prediction is not a guarantee.',
@@ -373,7 +429,6 @@ export const PLAN_AN_EXPOSURE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A star of magnitude 24 in the Rubin r band needed about 455 seconds in two
@@ -410,7 +465,7 @@ export const PLAN_AN_EXPOSURE_ES = {
     },
     {
       title: 'Qué limita una estrella débil',
-      body: 'Una estrella de magnitud 24 en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8 metros. Todavía no leas el planificador.',
+      body: 'Una estrella de magnitud 24 en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8 metros. El planificador no se muestra en este paso: decide primero.',
       prompt:
         'El mayor término del presupuesto de ruido para esta estrella será&hellip;',
       options: [
@@ -420,7 +475,7 @@ export const PLAN_AN_EXPOSURE_ES = {
         'El ruido de lectura de la cámara',
       ],
       hints: [
-        'La estrella es miles de veces más débil que el cielo en un disco de seeing de este tamaño.',
+        'Piensa en lo que hay dentro del círculo que mide la fotometría: la estrella, ¿y qué más?',
       ],
       because:
         'El cielo. En la abertura el cielo emite mucha más luz que la estrella, así que el ruido es el ruido de disparo del cielo, y el plan está limitado por el cielo. Las estrellas más brillantes están limitadas por sí mismas; las más débiles, en exposiciones cortas, por la cámara.',
@@ -494,12 +549,47 @@ export const PLAN_AN_EXPOSURE_ES = {
       },
     },
     {
-      title: 'Lo que responde la imagen',
-      body: 'Vuelve a <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit. La imagen junto a la lectura es una exposición sintética de exactamente ese plan, y sus dos filas dicen qué predice el cálculo para la abertura de la propia imagen y qué <em>mide</em> en ella la fotometría de abertura. Lee las dos señales a ruido.',
+      title: 'Lo que medirá la imagen',
+      body: 'El plan para <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit viene con una imagen sintética de exactamente ese plan. La fotometría de abertura medirá la señal a ruido de esa imagen. El planificador no se muestra en este paso: estima primero.\n\nDa un intervalo en el que apostarías que cae el valor medido.',
+      unit: '×',
+      prompt: 'La señal a ruido medida en la imagen estará entre',
+    },
+    {
+      title: 'Lee las dos señales a ruido de la imagen',
+      body: 'Vuelve a <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit. La imagen junto a la lectura es una exposición sintética de exactamente ese plan. Sus dos filas dan qué predice el cálculo para la abertura de la propia imagen y qué <em>mide</em> en ella la fotometría de abertura. Pulsa <strong>Tomar la lectura</strong> junto a cada fila.',
       fields: [
-        { label: 'Señal a ruido predicha' },
-        { label: 'Señal a ruido medida' },
+        { label: 'Señal a ruido predicha', unit: '×' },
+        { label: 'Señal a ruido medida', unit: '×' },
       ],
+    },
+    {
+      title: '¿Concuerda la imagen con el plan?',
+      body: 'La imagen es una realización del ruido. La fila de la medida lo dice: una realización varía cerca de 1 parte en la señal a ruido, aquí más o menos un 5 por ciento. Pon tu intervalo junto a los dos valores que tomaste.',
+      compare:
+        'Pon tu intervalo junto al valor medido: ¿cayó dentro?, y, si la imagen falló respecto de la predicción, ¿hacia qué lado?',
+      prompt: '¿Qué muestra la comparación de los dos valores?',
+      options: [
+        'Concuerdan: la diferencia queda muy dentro de la dispersión de una realización, así que la imagen es coherente con el plan, y una sola imagen no puede dar más',
+        'No concuerdan: el valor medido está por debajo del predicho, así que el plan es demasiado optimista',
+        'No concuerdan: el valor medido está por debajo del objetivo de 20, así que hay que alargar la exposición',
+        'Concuerdan, así que el cálculo es correcto también en todo lo que omite',
+      ],
+      misconceptions: [
+        {
+          say: 'Por debajo es una dirección, no un desacuerdo. Una sola realización cae a un lado u otro de la predicción en cerca de un 5 por ciento; un sesgo se vería como el promedio de muchas realizaciones puesto de un solo lado.',
+        },
+        {
+          say: 'El objetivo es a lo que apunta el plan; la predicción es lo que debe dar la abertura de la imagen. Hay que juzgar la diferencia entre lo medido y lo predicho, frente a la dispersión.',
+        },
+        {
+          say: 'La imagen la hace el mismo modelo que hizo el plan, así que el acuerdo prueba la aritmética de la medida, no el error de aplanado, el apiñamiento ni el cielo cambiante, que la imagen no tiene.',
+        },
+      ],
+      hints: [
+        'Compara el tamaño de la diferencia entre los dos valores con la dispersión que declara la fila de la medida.',
+      ],
+      because:
+        'Predicha 19,8 y medida 19,6: una diferencia de cerca de 0,1, muy dentro del 1 aproximado de dispersión de una realización. Estar de acuerdo dentro de la dispersión es lo que promete la ecuación, y nada más; una clase que reuniera muchas imágenes vería la dispersión cerrarse sobre la predicción. No es prueba de que la ecuación cubra lo que omite.',
     },
     {
       title: 'Un objetivo que el límite de exposición prohíbe',
@@ -547,7 +637,7 @@ export const PLAN_AN_EXPOSURE_ES = {
         },
       ],
       hints: [
-        'Mira el aviso que da el panel para una señal a ruido objetivo alta.',
+        'Busca la fila «Avisos» del panel y lee qué dice para este objetivo.',
       ],
       because:
         'El cálculo omite el error de aplanado y de resta del cielo, así que para estrellas brillantes sigue prometiendo más con el tiempo de lo que da una medida real. El panel avisa por encima de una señal a ruido de 100 (un valor didáctico declarado para un aplanado de cerca del uno por ciento). Una predicción no es una garantía.',
@@ -662,9 +752,9 @@ const FLOW = {
       text: 'The cost of the air (a factor of 2.8 at an airmass of 2) and of a sky 2 magnitudes brighter (a factor of 5 on a 1 m telescope).',
     },
     {
-      from: 'on-the-frame',
+      from: 'predict-the-frame',
       to: 'cannot-be-reached',
-      text: 'The frame against the prediction (19.8 and 19.6), and a target the four-hour limit refuses.',
+      text: 'An estimated range for the frame’s measured signal-to-noise, the two values taken from the frame (19.8 and 19.6), the judgment that they agree within one draw’s scatter, and a target the four-hour limit refuses.',
     },
     {
       from: 'what-the-plan-leaves-out',
@@ -680,8 +770,8 @@ const EXPECTATIONS = {
       'A total exposure of 455.3 s (within 8) and a 5σ limit of 25.51 (within 0.05) for Rubin r, magnitude 24, signal-to-noise 20, two exposures.',
     'twenty-exposures':
       'A total of 512 s (within 8) and a read-noise share of 12.5 percent (within 1.5) with twenty exposures.',
-    'on-the-frame':
-      'Predicted signal-to-noise 19.77 (within 0.3) and a measured value within 3 of 19.64: one draw of the noise.',
+    'read-the-frame':
+      'Predicted signal-to-noise 19.77 (within 0.3) and a measured value within 3 of 19.64: one draw of the noise, both taken from the panel rows.',
   },
 };
 

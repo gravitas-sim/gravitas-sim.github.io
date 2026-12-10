@@ -136,7 +136,7 @@ Read from the investigation sources (`js/data/investigations/`, the depth files)
 | --- | --- | --- |
 | Objective at survey depth, quantitative and inferential forms deeper | four objectives each; quantitative and advanced depth steps | eight and five objectives; both depths present |
 | A specific misconception | misconception feedback on one or two steps each | feedback on four steps (Missing Mass) and one (Einstein Rings) |
-| A prediction recorded before the answer is revealed | `predict-the-slope`, `predict-a-calibration-error`, `predict-matter-only`, `predict-the-clumping` and `predict-the-thinning` (each predict with a reveal) | `now-a-galaxy` (predict with reveal), `predict-the-ring` |
+| A prediction recorded before the answer is revealed | `predict-the-slope`, `predict-what-calibration-moves`, `predict-matter-only`, `predict-the-clumping` and `predict-the-thinning` (each predict with a reveal) | `now-a-galaxy` (predict with reveal), `predict-the-ring` |
 | The measurement and its uncertainty | measured fields are graded; the deeper steps treat the fit's error (`the-slopes-error`, `a-five-percent-gap`, `how-many-sigma-is-0-3`), **but Where Galaxies Live reports the variance-to-mean ratio with no interval** | measured fields graded; the halo fit's uncertainty at the quantitative depth |
 | A competing explanation, withheld transfer case or misspecified example | `does-it-need-the-origin`, `the-degeneracy`, `why-it-changes`, `why-it-thins` (structure against selection) | `which-arrangement-gives-a-flat`, `why-arcs` |
 | A brief reflection | partly: each ends on a read summary, `what-you-worked-out` | partly: the same |
