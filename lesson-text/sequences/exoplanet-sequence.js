@@ -360,7 +360,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_ES = {
     'a-dip-with-company': {
       title: 'Una caída con compañía',
       body: `Muchas estrellas de un sondeo tienen una vecina demasiado cerca para separarla, y una vecina puede ser una <strong>binaria eclipsante</strong>: dos estrellas que pasan una delante de la otra. Sus eclipses parecen un tránsito, solo que más o menos profundos, y la luz de la estrella objetivo los diluye. El panel tiene ocho candidatos <strong>sintéticos</strong>; esta investigación recorre cuatro cuya verdad es una mezcla.
-             \n\nEl candidato <strong>B</strong> es el primero. Sus caídas impares y pares (las de órbitas alternas) se dibujan por separado: las dos difieren por un margen amplio (0,93 por ciento y 0,44 por ciento).`,
+             \n\n<em>¿Planeta o no?</em> trabaja la lista de comprobación por sí misma, un candidato cada vez; empieza por ahí si las tres pruebas son nuevas. Esta lección añade lo que una vecina puede hacer a un tránsito: puede ser la caída, o puede diluir una real. El candidato <strong>B</strong> es el primero: sus caídas impares y pares (las de órbitas alternas) se dibujan por separado en el panel.`,
     },
     'odd-and-even': {
       title: 'Impares y pares',
@@ -388,7 +388,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_ES = {
     },
     'the-twin': {
       title: 'La gemela',
-      body: `El candidato <strong>D</strong> tiene caídas impares y pares iguales (0,715 y 0,713 por ciento), ningún segundo eclipse y <em>ninguna imagen</em>, así que no se hizo la prueba de la imagen diferencia. Pasa todas las pruebas que se le hicieron.`,
+      body: `El candidato <strong>D</strong> tiene <em>ninguna imagen</em>, así que no se hizo la prueba de la imagen diferencia. Mueve <strong>Candidato</strong> a D y lee las dos pruebas que se le hicieron.`,
       prompt: '¿Qué puede decirse de D?',
       options: [
         'Nada en los datos lo rechaza, y nada lo valida: dos estrellas iguales dan caídas iguales, y no se hizo la única prueba que podía ver a una vecina',
@@ -417,7 +417,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_ES = {
     },
     'too-close-to-see': {
       title: 'Demasiado cerca para verla',
-      body: `El candidato <strong>G</strong> también tiene imágenes y las mismas caídas iguales. La luz que cae está a solo 0,17 píxeles del objetivo, y el radio de exclusión de la prueba para este es 0,30. Supera las tres pruebas.`,
+      body: `El candidato <strong>G</strong> también tiene imágenes. Mueve <strong>Candidato</strong> a G y lee la tercera línea: dónde está la luz que cae y el radio de exclusión que declara la prueba para este candidato.`,
       prompt: '¿Qué significa que G supere la prueba del centroide?',
       options: [
         'Significa que la vecina, si la hay, está dentro del radio de exclusión de la prueba: la prueba no puede situar la caída fuera del objetivo, y una mezcla tan cercana la supera',
@@ -451,7 +451,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
   steps: {
     'the-two-depths': {
       title: 'Cuánto menos profunda',
-      body: `Las caídas impares del candidato B tienen un 0,927 por ciento de profundidad y las pares un 0,436 por ciento.`,
+      body: `Mueve <strong>Candidato</strong> a B y lee sus profundidades impar y par.`,
       prompt: 'La profundidad par como fracción de la impar',
       hints: ['Divide la profundidad par entre la impar.'],
       worked:
@@ -497,10 +497,11 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
     },
     'how-faint-is-harmless': {
       title: 'Cuán débil es inofensiva',
-      body: `La dilución cambia un radio en menos de un uno por ciento cuando la corrección es menor que 1,01, es decir, cuando la razón de flujos es menor que 0,0201.`,
+      body: `La dilución cambia un radio en menos de un uno por ciento cuando la corrección es menor que 1,01.`,
       prompt:
         'El contraste de la compañera con el que la corrección baja al 1 por ciento',
       hints: [
+        'La corrección es la raíz cuadrada de uno más la razón de flujos. ¿Qué razón de flujos da 1,01?',
         'El contraste en magnitudes es −2,5 veces el logaritmo decimal de la razón de flujos.',
       ],
       worked:

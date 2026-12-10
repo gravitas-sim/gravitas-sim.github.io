@@ -592,7 +592,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Un candidato limpio',
-      body: `Candidato A: los tránsitos impares y pares coinciden, no hay segundo eclipse, y la caída está en la posición del objetivo. Todas las pruebas dicen <strong>aprobada</strong>. El resumen del panel dice a qué equivale eso.`,
+      body: `El candidato A es el primero de los ocho candidatos sintéticos del panel. Lee sus tres veredictos y la línea de resumen del panel, y di a qué equivale eso.`,
       prompt: '¿A qué equivale?',
       options: [
         'Es un planeta: pasó todas las pruebas',
@@ -616,8 +616,8 @@ export const PLANET_OR_NOT_ES = {
       ],
     },
     {
-      title: 'Caídas profundas y someras',
-      body: `El candidato B alterna: sus caídas impares son profundas y las pares someras. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo período real es el doble del que muestra el candidato.`,
+      title: 'Qué prueba debería atrapar a B',
+      body: `El candidato B todavía no está abierto: el panel sigue mostrando A. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo período real es el doble del que muestra el candidato. Decide antes de abrirlo.`,
       prompt: '¿Qué prueba debería atraparlo?',
       options: [
         'Solo un telescopio mayor podría atraparlo',
@@ -632,8 +632,8 @@ export const PLANET_OR_NOT_ES = {
         'Las profundidades impares y pares. Una pareja de estrellas desiguales tiene un eclipse profundo y uno somero. Tomadas a la mitad de su período real, una de cada dos caídas es profunda y las demás someras, y los tránsitos de un planeta no alternan. La prueba compara las dos profundidades con sus incertidumbres.',
     },
     {
-      title: 'Rechazado dos veces',
-      body: `Lee la lista del candidato B. Las profundidades impares y pares difieren mucho más que su incertidumbre, y la segunda prueba no encuentra segundo eclipse media órbita después. Las imágenes dicen que la luz que baja está a 1,5 píxeles del objetivo.`,
+      title: 'Lee los veredictos de B',
+      body: `Mueve <strong>Candidato</strong> a B y lee sus tres veredictos y sus motivos.`,
       prompt: '¿Qué pruebas lo rechazan?',
       options: [
         'Solo las profundidades impares y pares',
@@ -654,7 +654,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Una binaria en el objetivo',
-      body: `Candidato C: las profundidades impares y pares coinciden, y las imágenes ponen la caída justo en el objetivo. Pero media órbita después de cada caída hay una segunda, más somera, con la mitad de profundidad que la primera.`,
+      body: `La curva de luz del candidato C muestra una segunda caída, más somera, media órbita después de cada caída. Mueve <strong>Candidato</strong> a C, lee sus tres veredictos y decide.`,
       prompt: '¿Qué es C?',
       options: [
         'Un planeta con una luna',
@@ -675,7 +675,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Uno limpio sin imágenes',
-      body: `El candidato D pasa las dos primeras pruebas, y no se tomaron imágenes, así que la tercera prueba no se hizo. El resumen dice <em>no rechazado</em>. Muestra qué lo hizo con <strong>Mostrar qué lo hizo</strong>.`,
+      body: `El candidato D no tiene imágenes: no se tomaron imágenes de la estrella y su vecina. Mueve <strong>Candidato</strong> a D, lee sus tres líneas y el resumen, y decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Qué significa aquí no rechazado?',
       options: [
         'Que D es un planeta, porque ninguna prueba suspendió',
@@ -696,7 +696,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'No concluyente es una respuesta',
-      body: `El candidato F es una caída débil en datos ruidosos, con imágenes débiles. Todas las pruebas dicen <strong>no concluyente</strong>, y dan un motivo: los datos son demasiado ruidosos para excluir lo que busca la prueba.`,
+      body: `El candidato F es una caída débil en datos ruidosos, con imágenes débiles. Mueve <strong>Candidato</strong> a F y lee cada veredicto y el motivo que da.`,
       prompt: '¿Qué deberías concluir sobre F?',
       options: [
         'Que es un planeta, porque ninguna prueba lo rechazó',
@@ -726,7 +726,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
   steps: [
     {
       title: 'Decide E',
-      body: `El candidato E es la misma mezcla de estrellas iguales que D, con imágenes. Lee la lista. Decídelo.`,
+      body: `El candidato E tiene imágenes. Mueve <strong>Candidato</strong> a E, lee la lista y decídelo.`,
       prompt: '¿Cuál es tu decisión sobre E?',
       options: [
         'Sin decidir: las dos primeras pruebas se aprueban y la tercera no basta',
@@ -747,7 +747,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
     },
     {
       title: 'Decide G',
-      body: `El candidato G pasa las tres pruebas, también las imágenes: la caída está a 0,17 píxeles del objetivo, dentro del radio de exclusión de 0,30 píxeles que declara el panel. Muestra qué lo hizo.`,
+      body: `El candidato G tiene imágenes. Mueve <strong>Candidato</strong> a G y lee la tercera línea: dónde está la luz que baja y el radio de exclusión que declara el panel. Decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Cuál es tu decisión sobre G?',
       options: [
         'Rechazado: 0,17 píxeles no es cero',
@@ -771,7 +771,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
     },
     {
       title: 'Decide H',
-      body: `El candidato H es un planeta cuyos tránsitos impares y pares sí difieren un 20 por ciento, en datos ruidosos. Las profundidades impares y pares dicen <strong>aprobada</strong>, el segundo eclipse dice <strong>no concluyente</strong> y las imágenes se aprueban.`,
+      body: `El candidato H es una caída en datos ruidosos, con imágenes. Mueve <strong>Candidato</strong> a H, lee las tres líneas, incluida cuán grande una diferencia podía haber visto cada prueba, y decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Cuál es tu decisión sobre H?',
       options: [
         'No rechazado: las profundidades impares y pares se aprueban',
