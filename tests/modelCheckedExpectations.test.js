@@ -50,7 +50,7 @@ describe('the digits a literal is written to', () => {
 });
 
 describe('the allowlist only shrinks', () => {
-  test('there are 61 numeric literals, and each is in exactly one table', () => {
+  test('there are 57 numeric literals, and each is in exactly one table', () => {
     // 52 after Plan an Exposure (Prompt 210): two literals, both model-checked.
     // 65 after the five observing closeout investigations (Prompt 216): 13 more, all model-checked.
     // 64 after Kepler's Laws was reworked: its period question is retired.
@@ -60,7 +60,8 @@ describe('the allowlist only shrinks', () => {
     // 63 with the slope-rate step of What If Gravity Were Not Inverse Square?, model-checked.
     // 61 with Phases and Eclipses and Wanderers on the Sky, whose eclipse-year, fastest-westward and synodic-period questions became measure steps.
     // 60 with The Sky Background, whose two magnitude-arithmetic steps became one hand step and whose redder-sky check is now a read of the panel.
-    expect(literals).toHaveLength(60);
+    // 57 with Coordinates and Time, A Night at the Telescope and From Photons to a Number, whose short-day, panel-gap and report steps became readings, measures or a held prediction.
+    expect(literals).toHaveLength(57);
     for (const l of literals) {
       const homes = [MODELS, SOURCED, UNCHECKED].filter(t => t[l.key]);
       expect({ key: l.key, homes: homes.length }).toEqual({
@@ -76,7 +77,7 @@ describe('the allowlist only shrinks', () => {
     expect(UNCHECKED_CEILING).toBe(34);
     expect(
       Object.keys(MODELS).length + Object.keys(SOURCED).length + UNCHECKED_COUNT
-    ).toBe(60);
+    ).toBe(57);
   });
 
   test('every entry names a real literal and gives a reason', () => {
@@ -251,13 +252,18 @@ describe('the instructor expectations record', () => {
     // 572: one more for the crater lessons, over v4's 571.
     // 573: the period of the student's own choosing in Leavitt's Law (a-period-of-your-own), over v4's 572; the other variable-star entries are renamed one for one.
     // 574: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 573 (574 in all).
+    // 571: The Shape of Expansion's scan, its compare step, the matter-only reading and the shifted scan replace three (one more), and Where Galaxies Live's distance step is one more, over 569.
     // 569: five fewer with Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell Temperature and Gravity retired into other lessons (their expectations leave with them; the new choice in Two Clusters, Two Ages holds none), over v4's 574.
     // 568: one fewer with The Sky Background's five retired steps (sky-in-the-aperture, sky-over-the-star, a-sky-limited-plan, the-moon-and-a-bright-star, a-redder-sky) replaced by four (sky-against-the-star, the-best-aperture, the-moon-on-two-stars, sky-in-g-and-i).
     // 570: the distance read before and after a cut in What Gaia does not see, over v4's 569.
     // 570: Why We Cannot See Earth From Here gains an expectation for its new reading step (read-the-separation), over 569 (its two revised steps keep one each).
     // 568: The Saturated Star's retyped-value steps (clipped-star, magnitude-error) give way to one decision step, refusal-exposure (Prompt 405), one fewer.
-    // 571: the image lessons gain an expectation for each of their two new measure steps (fewest-epochs, a-circle-tried), over v4's 569; the other revised steps keep one each.
-    expect(total).toBe(571);
+    // 569: two more with the survey lessons (flattened-class, what-the-plan-reaches), over 567.
+    // 572 with the expansion and composition revisions merged over the detector lessons.
+    // 570 with the three observing night-chain lessons’ retired and new steps, two fewer than 572.
+    // 572 on the lesson train: the four observing and survey revisions over the expansion and composition lessons, measured.
+    // 574: the image lessons gain an expectation for each of their two new measure steps (fewest-epochs, a-circle-tried), over v4's 572; the other revised steps keep one each.
+    expect(total).toBe(574);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

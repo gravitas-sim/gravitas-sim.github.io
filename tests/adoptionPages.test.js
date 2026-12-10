@@ -518,7 +518,7 @@ describe('the opening and the order of every generated page', () => {
     }
   });
 
-  test('Find puts the filters before the table; the alignment page lists its 26 chapters; the guide keeps its contents', () => {
+  test('Find puts the filters before the table; the alignment page lists its 25 chapters; the guide keeps its contents', () => {
     const page = name =>
       built.pages.find(p => p.file === `teaching/${name}/index.html`).html;
     const find = main(page('find'));
@@ -526,7 +526,8 @@ describe('the opening and the order of every generated page', () => {
     expect(at(find, 'id="filters-h"')).toBeLessThan(at(find, 'id="adTable"'));
     const align = main(page('alignment'));
     const ids = h2Ids(page('alignment'));
-    expect(ids).toHaveLength(26);
+    // 25: chapter 20 has no lesson since The Clock That Drifts moved to chapter 21 (D-R4-397-04).
+    expect(ids).toHaveLength(25);
     const nav = align.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/)[0];
     expect([...nav.matchAll(/href="#([^"]+)-h"/g)].map(x => x[1])).toEqual(ids);
     expect(at(align, 'class="ad-toc"')).toBeLessThan(

@@ -15,6 +15,7 @@
 // =============================================================================
 
 import { test, expect } from './fixtures.js';
+import { NEVER_PRECACHED } from '../tools/build-service-worker.mjs';
 
 test.describe('before the first press', () => {
   test('neither module is fetched and neither panel is in the page', async ({
@@ -195,8 +196,22 @@ test.describe('after the first visit, with no network', () => {
     page,
     context,
     app,
+    errors,
   }, testInfo) => {
     testInfo.setTimeout(180_000);
+    // A scenario thumbnail the install leaves out on purpose (NEVER_PRECACHED,
+    // D-R10-89) answers 504 offline and the gallery shows its titled fallback.
+    // Those responses, matched by URL, are expected; any other error still fails.
+    let expected504 = 0;
+    page.on('response', res => {
+      const path = new URL(res.url()).pathname.slice(1);
+      if (
+        res.status() === 504 &&
+        path.startsWith('images/scenarios/') &&
+        NEVER_PRECACHED.some(re => re.test(path))
+      )
+        expected504 += 1;
+    });
     await app.boot();
     // The whole precache is in, so the two files the press fetches are too.
     await expect
@@ -229,5 +244,11 @@ test.describe('after the first visit, with no network', () => {
     await page.keyboard.press('Escape');
     await page.locator('#loadScenarioBtn').click();
     await expect(page.locator('#scenarioListModal')).toBeVisible();
+    for (; expected504 > 0; expected504 -= 1) {
+      const i = errors.consoleErrors.findIndex(e =>
+        /^Failed to load resource: .*status of 504\b/.test(e)
+      );
+      if (i >= 0) errors.consoleErrors.splice(i, 1);
+    }
   });
 });

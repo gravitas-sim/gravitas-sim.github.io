@@ -570,7 +570,7 @@ export const NEVER_PRECACHED = [
   /^(js\/variablesIIWidgets\.js|js\/variablesIIField\.js|js\/i18n\/(en|es)\.variablesII\.js|js\/kernels\/variables\/(features|plz|plzCited)\.js)$/,
   // Prompt 231: the four exoplanet closeout investigations and their one closure file (D-R10-231-01).
   /^images\/investigations\/(one-planet-every-method|what-kinds-of-planets-exist|the-transit-that-was-a-star|planning-a-transit-campaign)\.webp$/,
-  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(one-planet-every-method|what-kinds-of-planets-exist|the-transit-that-was-a-star|planning-a-transit-campaign|exoplanet-sequence)\.js$/,
+  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(one-planet-every-method|what-kinds-of-planets-exist|the-transit-that-was-a-star|planning-a-transit-campaign|exoplanet-sequence|campaign-sequence)\.js$/,
   // Prompt 226: the timing panels, their field module, the engine's data pack, their words and the lesson's one new file (D-R10-226-05).
   // The kernel (js/kernels/ttv/) is lazy with the family and is not precached.
   /^images\/investigations\/the-clock-that-drifts\.webp$/,
@@ -595,6 +595,8 @@ export const NEVER_PRECACHED = [
   /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(how-far-and-how-sure|what-gaia-does-not-see|gaia-sequence|gaia-instructor)\.js$/,
   // The observing lessons' instructor content: only the instructor modules import it, so no student page can fetch it.
   /^js\/data\/investigations\/observing-instructor\.js$/,
+  // The survey lessons' instructor content: moved out of survey-sequence.js and imported only by the instructor modules.
+  /^js\/data\/investigations\/survey-instructor\.js$/,
   /^(js\/gaiaWidgets\.js|js\/gaiaField\.js|js\/i18n\/(en|es)\.gaia\.js)$/,
   // Prompt 236 Part A: the rotation-curve decomposition kernel and its synthetic curves. No shipped module imports them yet (the panel and the
   // lesson depth wait for Carl, D-R10-236-02), so no page can fetch one; they stay out of the install until the panel that imports them lands.
@@ -639,7 +641,7 @@ export const NEVER_PRECACHED = [
   // Prompt 215: the survey kernel, adapter, panels, plan step and the survey lessons' one new file (D-R10-215-06).
   /^js\/kernels\/survey\//,
   /^js\/instruments\/survey\.js$/,
-  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(deep-or-wide|two-telescopes-one-question|propose-an-observation|survey-sequence)\.js$/,
+  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(deep-or-wide|two-telescopes-one-question|propose-an-observation|survey-sequence|survey-propose)\.js$/,
   /^(js\/surveyDesignWidgets\.js|js\/surveyDesignField\.js|js\/surveyDesignPlan\.js|js\/i18n\/(en|es)\.surveyDesign\.js)$/,
   // Prompt 216: the five connecting observing investigations and their one closure file (D-R10-216-01).
   /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(which-instrument-for-which-question|the-sky-background|coordinates-and-time|a-night-at-the-telescope|from-photons-to-a-number|observing-sequence)\.js$/,

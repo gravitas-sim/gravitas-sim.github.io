@@ -392,6 +392,11 @@ const PHOTOMETRIC_CALIBRATION = {
         emphasis: true,
       },
       {
+        id: 'k',
+        text:
+          s.parameters.k.value === null
+            ? ''
+            : fixed(s.parameters.k.sigma ?? 0, 3),
         label: t('pcW.row.k'),
         value:
           `${pm(s.parameters.k, 3)} ${t('pcW.v.perAirmass')} ${st(s.parameters.k)}`.trim(),
@@ -429,6 +434,8 @@ const PHOTOMETRIC_CALIBRATION = {
     if (c?.ok) {
       const iv = c.intervals[1];
       rows.push({
+        id: 'target',
+        text: fixed(c.sigma, 3),
         label: t('pcW.row.target'),
         value: t('pcW.v.target', {
           m: fixed(m.target.m, 3),

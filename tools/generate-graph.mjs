@@ -84,6 +84,7 @@ export const GRAPH = Object.freeze([
     regions: [
       'js/data/investigations/binaries-sequence.js',
       'js/data/investigations/binary-masses-sequence.js',
+      'js/data/investigations/campaign-sequence.js',
       'js/data/investigations/cluster-sequence.js',
       'js/data/investigations/exoplanet-sequence.js',
       'js/data/investigations/exposure-sequence.js',

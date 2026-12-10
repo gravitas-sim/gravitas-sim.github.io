@@ -146,7 +146,14 @@ export const ES_SURVEYDESIGN = {
     'El plan es viable, pero lo que dices que alcanza no coincide con él: compara tu {what} con el panel.',
   'sdP.what.depth': 'profundidad',
   'sdP.what.n': 'densidad',
-  'sdP.tooManyNights': 'Este objetivo permite como máximo {n} noches.',
+  'sdP.tooManyNights':
+    'Este objetivo permite como máximo {n} noches, y el plan pide {m}. Acorta el plan para que quepa en las noches, o gasta menos.',
+  'sdP.notFeasibleHeld':
+    'No es viable para este objetivo: {why}. Cambia el plan y compruébalo otra vez.',
+  'sdP.lowThreshold':
+    'Un umbral de {s} sigma deja pasar tantos picos de ruido que solo cerca de un {r} por ciento de las detecciones serían reales, y el objetivo necesita {m}. Un umbral más alto baja a la vez la proporción de falsas y la profundidad.',
+  'sdP.okHeld':
+    'Viable: el plan cumple el objetivo en el modelo. El paso siguiente muestra lo que alcanza, junto a tus números.',
   'sdP.and': 'y',
   'sdP.ok':
     'Viable, y lo que dices coincide: {d} mag en {a} grados cuadrados, con unos {f} falsos positivos (fiabilidad {r} por ciento). Otros planes también pasarían: se comprueba la viabilidad y la coherencia, no una única respuesta.',

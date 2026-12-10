@@ -462,11 +462,11 @@ export const BROWSE_META = {
   },
   'coordinates-and-time': {
     tags: ['observing'],
-    numericCount: 2,
+    numericCount: 0,
   },
   'a-night-at-the-telescope': {
     tags: ['observing'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'from-photons-to-a-number': {
     tags: ['observing'],

@@ -3,20 +3,23 @@
  "static": {
   "en": {
    "units": [
-    ["steps.propose-a-plan.fields.1.unit","s"],
-    ["steps.propose-a-plan.fields.5.unit","mag"],
+    ["steps.write-your-plan.fields.1.unit","s"],
+    ["steps.predict-the-depth.unit","mag"],
+    ["steps.predict-the-density.unit","sources per square degree"],
+    ["steps.what-the-plan-reaches.fields.0.unit","mag"],
+    ["steps.what-the-plan-reaches.fields.1.unit","sources per square degree"],
     ["steps.a-second-plan.fields.1.unit","s"],
     ["steps.a-second-plan.fields.5.unit","mag"]
    ],
    "numbered": [
-    ["steps.propose-a-plan.fields.0.label","Facility, counted from 1: 1 LCO 0.35 m, 2 LCO 1.0 m, 3 Rubin 8.4 m"],
+    ["steps.write-your-plan.fields.0.label","Facility, counted from 1: 1 LCO 0.35 m, 2 LCO 1.0 m, 3 Rubin 8.4 m"],
     ["steps.a-second-plan.fields.0.label","Facility, counted from 1: 1 LCO 0.35 m, 2 LCO 1.0 m, 3 Rubin 8.4 m"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.propose-a-plan.fields.0.label","Instalación, contada desde 1: 1 LCO 0,35 m, 2 LCO 1,0 m, 3 Rubin 8,4 m"],
+    ["steps.write-your-plan.fields.0.label","Instalación, contada desde 1: 1 LCO 0,35 m, 2 LCO 1,0 m, 3 Rubin 8,4 m"],
     ["steps.a-second-plan.fields.0.label","Instalación, contada desde 1: 1 LCO 0,35 m, 2 LCO 1,0 m, 3 Rubin 8,4 m"]
    ]
   }
@@ -27,7 +30,11 @@
  },
  "precision": [],
  "steps": {
-  "en": {},
+  "en": {
+   "what-the-plan-reaches": {
+    "validate": {"calls":232,"distinct":2,"digest":"ace1672d8f55b0c5","samples":[null,{"level":"ok","message":"Both readings are taken. The depth is where half the sources are found, so a plan can find some sources fainter than it; the next two steps set them beside your ranges."}]}
+   }
+  },
   "es": "same"
  }
 }

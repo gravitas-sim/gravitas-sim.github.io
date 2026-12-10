@@ -16,6 +16,7 @@
    ],
    "numbered": [
     ["steps.the-aliases.fields.0.label","The alias near 4 days"],
+    ["steps.nights-light-and-times.fields.1.label","Strongest alias with a signal to noise of 10, percent of the true peak"],
     ["steps.phase-coverage.fields.0.label","Bins filled at 0.8 d"],
     ["steps.phase-coverage.fields.1.label","Largest empty arc at 0.8 d, in cycles"],
     ["steps.phase-coverage.fields.2.label","Bins filled at 1.0 d"],
@@ -26,6 +27,7 @@
    "units": [],
    "numbered": [
     ["steps.the-aliases.fields.0.label","El alias cerca de 4 días"],
+    ["steps.nights-light-and-times.fields.1.label","Alias más fuerte con una señal a ruido de 10, por ciento del pico verdadero"],
     ["steps.phase-coverage.fields.0.label","Casillas llenas con 0,8 d"],
     ["steps.phase-coverage.fields.1.label","Arco vacío más largo con 0,8 d, en ciclos"],
     ["steps.phase-coverage.fields.2.label","Casillas llenas con 1,0 d"],
@@ -52,8 +54,8 @@
    "the-aliases": {
     "validate": {"calls":232,"distinct":2,"digest":"2f237f480a755d52","samples":[null,{"level":"error","message":"Use the cadence “nightly, same time”, the true period 0.8 days, and read the alias row that is near 4 days: its period (4.04) and its chi-square preference (0)."}]}
    },
-   "break-the-tie": {
-    "validate": {"calls":232,"distinct":2,"digest":"fd42855981cdc068","samples":[null,{"level":"error","message":"Set the cadence to “three a night” (period 0.8 days, forty nights) and read the first alias row: about 67 percent and a preference near 490."}]}
+   "nights-light-and-times": {
+    "validate": {"calls":242,"distinct":2,"digest":"b7cebc5adf21c5cb","samples":[null,{"level":"error","message":"Keep the cadence “nightly, same time” and a period of 0.8 days for the first two readings: change only the nights, then only the signal to noise, and read the strongest alias row each time."}]}
    },
    "design-a-cadence": {
     "validate": {"calls":232,"distinct":2,"digest":"3f078da23174140d","samples":[null,{"level":"error","message":"Use the cadence “nightly, time varies”, 0.8 days, forty nights: about 77 percent and a preference near 116."}]}

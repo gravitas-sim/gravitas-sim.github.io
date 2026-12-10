@@ -52,8 +52,36 @@ describe('the numbers the steps quote', () => {
     expect(SURVEY.efficiency[3][0]).toBeCloseTo(0.36, 2);
     expect(SURVEY.efficiency[3][1]).toBeCloseTo(0.85, 2);
     expect(SURVEY.efficiency[3][2]).toBeGreaterThan(0.98);
-    const tool = step('who-the-survey-sees').tool.values;
+    const tool = step('read-the-efficiency').tool.values;
     expect([tool.radius, tool.period]).toEqual([0, 3]);
+    // The instrument does not open at the bin the step asks for, and the prediction before it shows another bin.
+    const start = step('read-the-efficiency').tool.start;
+    expect([start.radius, start.period]).toEqual([1, 3]);
+    expect(step('what-is-easy-prediction').tool.values.radius).toBe(1);
+  });
+
+  test('the efficiency is read from the panel: 36 percent passes, 100 is refused with the slip named, and the row carries the reading', () => {
+    ok('read-the-efficiency', { eff: 36 });
+    bad('read-the-efficiency', { eff: 100 });
+    expect(step('read-the-efficiency').validate({ eff: 100 }).message).toMatch(
+      /not always found/
+    );
+    bad('read-the-efficiency', { eff: 85 });
+    expect(step('read-the-efficiency').fields[0].source).toEqual({
+      tool: 'efficiency',
+    });
+    const rows = OCCURRENCE_WIDGETS.find(
+      w => w.id === 'occurrence-efficiency'
+    ).readout({ radius: 0, period: 3 });
+    expect(rows.find(r => r.id === 'efficiency').text).toBe('36');
+    // The prediction names the step that settles it, and that step names the reading.
+    expect(step('what-is-easy-prediction').reveal).toBe('how-many-it-lists');
+    expect(step('how-many-it-lists').evidence).toEqual([
+      { step: 'read-the-efficiency', field: 'eff' },
+    ]);
+    expect(LESSON.retired['who-the-survey-sees'].to).toBe(
+      'read-the-efficiency'
+    );
   });
 
   test('ten listings over a completeness of 82 are 0.116 planets per star, with the reliability of 0.95', () => {

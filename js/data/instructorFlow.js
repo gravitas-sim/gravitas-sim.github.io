@@ -8,7 +8,7 @@ import { INSTRUCTOR as ATMOSPHERE } from './investigations/depth/atmosphere-sequ
 import { INSTRUCTOR as PLANETS } from './investigations/planets-guides.js';
 import { INSTRUCTOR as EXPOSURE } from './investigations/exposure-sequence.js';
 import { INSTRUCTOR as STRATEGY } from './investigations/strategy-sequence.js';
-import { INSTRUCTOR as SURVEY } from './investigations/survey-sequence.js';
+import { INSTRUCTOR as SURVEY } from './investigations/survey-instructor.js';
 import { INSTRUCTOR as OBSERVING } from './investigations/observing-instructor.js';
 import { INSTRUCTOR as TELESCOPE } from './investigations/telescope-sequence.js';
 import { INSTRUCTOR as SPECTROGRAPH } from './investigations/spectrograph-sequence.js';
@@ -1787,13 +1787,13 @@ export default {
       },
       {
         from: 'predict-matter-only',
-        to: 'a-matter-only-universe',
-        text: 'Students predict a matter-only curve lies below the supernovae; chi-square 3303, 1615 above the best fit.',
+        to: 'matter-only-fit',
+        text: 'Students predict a matter-only curve lies below the supernovae; chi-square 3303 at Ωm = 1.',
       },
       {
-        from: 'the-best-fit',
-        to: 'the-best-fit',
-        text: 'Ωm = 0.361, interval 0.349 to 0.372.',
+        from: 'scan-for-the-best-fit',
+        to: 'compare-with-the-printed-fit',
+        text: 'Students find the best Ωm from five readings of their own, with a range from where their readings rise by 1, and compare it with the instrument’s 0.361 (0.349 to 0.372).',
       },
       {
         from: 'the-usual-value',
@@ -1801,9 +1801,9 @@ export default {
         text: '0.30 is 30.9 above (5.6 sigma); the interval leaves out the shared errors.',
       },
       {
-        from: 'predict-the-degeneracy',
-        to: 'the-degeneracy-check',
-        text: 'Moving the absolute magnitude by 0.15 mag leaves chi-square at 1687.9 and moves H0 to 65.33.',
+        from: 'predict-the-best-density-with-a-shift',
+        to: 'why-the-minimum-stays',
+        text: 'Students predict that a shift of the absolute magnitude leaves the best Ωm where it is, find the lowest chi-square at the same Ωm with the shift on, and say why: the fit’s free offset absorbs it.',
       },
       {
         from: 'what-you-worked-out',
@@ -1818,19 +1818,19 @@ export default {
         text: '363 galaxies out to 170 Mpc, 2,911 out to 500 Mpc.',
       },
       {
-        from: 'predict-the-clumping',
-        to: 'the-clumping',
-        text: 'Students predict clumping; the variance over mean is 9.79, where chance gives 1.',
+        from: 'the-clumping',
+        to: 'clumping-by-distance',
+        text: 'The variance over mean is 9.79, where chance gives 1; in the shells at 100 and 300 Mpc it is 5.0 and 4.6, close to each other.',
       },
       {
         from: 'predict-the-thinning',
-        to: 'the-thinning',
-        text: 'Students predict the far density is lower; 15,800 near and 4,860 far per million cubic Mpc.',
+        to: 'densities-and-counts',
+        text: 'Students predict the far density is lower; 15,800 near (92 galaxies) and 4,860 far (217) per million cubic Mpc, with scatters of 10 and 7 percent.',
       },
       {
-        from: 'why-it-thins',
-        to: 'why-it-thins',
-        text: 'The thinning is the flux limit, not a void.',
+        from: 'how-far-can-it-be-seen',
+        to: 'what-the-fall-allows',
+        text: 'Students work out how far a galaxy of a chosen brightness can be seen through the limit of 17.77, and say what the numbers support: the limit must thin the sample, and the strip cannot say how much of the fall is real structure.',
       },
       {
         from: 'what-you-worked-out',

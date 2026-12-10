@@ -28,7 +28,7 @@ import { INSTRUCTOR as VARIABLES_II } from './investigations/variables-ii-sequen
 import { INSTRUCTOR as STELLAR } from './investigations/stellar-sequence.js';
 import { INSTRUCTOR as EXOPLANET } from './investigations/exoplanet-sequence.js';
 import { INSTRUCTOR as TTV } from './investigations/ttv-sequence.js';
-import { INSTRUCTOR as SURVEY } from './investigations/survey-sequence.js';
+import { INSTRUCTOR as SURVEY } from './investigations/survey-instructor.js';
 import { INSTRUCTOR as OBSERVING } from './investigations/observing-instructor.js';
 import { INSTRUCTOR as TELESCOPE } from './investigations/telescope-sequence.js';
 import { INSTRUCTOR as SPECTROGRAPH } from './investigations/spectrograph-sequence.js';
@@ -6365,7 +6365,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'After Standard Candles, near the end of a cosmology unit. It supports OpenStax Astronomy 2e chapter 29 and is the most demanding of the four.',
     overview:
-      'Students see that a matter-only universe (Ωm = 1) fits 1,615 in chi-square worse than the best fit (3303 against 1688), fit Ωm = 0.361 (0.349 to 0.372) with the rest a cosmological constant, find that 0.30 is 30.9 above (5.6 sigma) and learn why the interval is too narrow (the published 0.352 ± 0.017 carries systematic errors), and see that moving the absolute magnitude by 0.15 mag changes H0 implied to 65.33 and leaves chi-square at 1687.9. The depths compute q0 = −0.459, the 63.9 percent dark-energy share, 5.56 sigma and the 1.48 ratio of intervals.',
+      'Students predict that a matter-only universe (Ωm = 1) lies below the supernovae and take its chi-square (3303, against 1688 at the best fit, 1615 worse), then find the best matter density themselves: five readings of the chi-square at five values of Ωm, with the instrument’s own fit (0.361, 0.349 to 0.372, the rest a cosmological constant) kept out of sight until they compare their best with it. They find that 0.30 is 30.9 above (5.6 sigma), learn why the interval is too narrow (the published 0.352 ± 0.017, DES Collaboration 2024, carries systematic errors), predict and then test that a shift of the absolute magnitude does not move the best Ωm, and say why (the fit’s free offset absorbs it). The depths compute q0 = −0.459, the 63.9 percent dark-energy share, 5.56 sigma, the 1.48 ratio of intervals and what it says about the errors left out.',
     priorKnowledge: [
       'Standard Candles',
       'Chi-square as a measure of fit',
@@ -6392,11 +6392,11 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Hubble-diagram instrument (cosmology family)',
-        text: 'The best-fit Ωm and 68 percent interval from the profile, chi-square at the curve you chose and above the best fit, the H0 range, and the implied H0.',
+        text: 'The best-fit Ωm and 68 percent interval from the profile (withheld while students scan), chi-square at the curve you chose and above the best fit, the H0 range, and the implied H0; each reading a student takes keeps the Ωm it was taken at.',
       },
       {
         name: 'Depth',
-        text: 'Quantitative: q0 and the dark-energy share. Advanced: the sigma count of 0.30 and the published interval against this one.',
+        text: 'Quantitative: q0 and the dark-energy share. Advanced: the sigma count of 0.30, the published interval against this one, and what the ratio says about the errors the instrument leaves out.',
       },
     ],
     misconceptions: [
@@ -6444,7 +6444,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'After The Expanding Universe, in the large-scale structure part of a galaxies unit. It supports OpenStax Astronomy 2e chapter 28 and previews the selection-effects investigations.',
     overview:
-      'Students place 2,911 galaxies of an SDSS strip (120° by 0.5°, r < 17.77) in a wedge: 363 out to z = 0.04 (170 Mpc), all out to z = 0.12 (500 Mpc). The variance over the mean of counts in 5° cells is 9.79 against 1 for a random scatter. The density falls from 15,800 to 4,860 galaxies per million cubic Mpc between 100 and 300 Mpc, and they decide that is the survey’s flux limit, not a void. The depths compute the density ratio 3.26, a shell volume 5,807 Mpc³, the luminosity factor 9 and 2.39 mag.',
+      'Students place 2,911 galaxies of an SDSS strip (120° by 0.5°, r < 17.77) in a wedge: 363 out to z = 0.04 (170 Mpc), all out to z = 0.12 (500 Mpc). The variance over the mean of counts in 5° cells is 9.79 against 1 for a random scatter. The density falls from 15,800 to 4,860 galaxies per million cubic Mpc between 100 and 300 Mpc, and they take both with the counts behind them (92 and 217 galaxies, so 10 and 7 percent scatter), work out how far a galaxy of a brightness they choose can be seen through the survey’s limit, and say what the strip’s numbers can and cannot separate: the limit must thin the sample, and the strip cannot say how much of the fall, if any, is real structure. The depths compute the density ratio 3.26, a shell volume 5,807 Mpc³, how the greatest distance changes with brightness, the luminosity factor 9 and 2.39 mag (the Euclidean figure), and what a luminosity function adds and the ratio’s limits.',
     priorKnowledge: [
       'The Expanding Universe',
       'Magnitudes and the inverse-square law',
@@ -6461,7 +6461,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'A flux limit thins a sample with distance',
-        body: 'Far away only the brightest galaxies make the cut, so a falling density is selection, not a void.',
+        body: 'Far away only the brightest galaxies make the cut, so a falling density has selection in it; how much of it is real structure is not in this strip.',
       },
     ],
     features: [
@@ -6471,11 +6471,11 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Redshift-wedge instrument (cosmology family)',
-        text: 'Galaxies shown, the farthest distance, the variance over mean averaged over shells, and the near and far shell densities.',
+        text: 'Galaxies shown, the farthest distance, the variance over mean averaged over shells, and the near and far shell densities with their counts and their own variance over mean (the readout’s own explanation is withheld until the last question).',
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the density ratio and a shell volume. Advanced: the luminosity factor of a flux cut from 100 to 300 Mpc, and the same in magnitudes.',
+        text: 'Quantitative: the density ratio, a shell volume and how the greatest distance changes with brightness. Advanced: the luminosity factor of a flux cut from 100 to 300 Mpc, the same in magnitudes (the Euclidean figure), what a luminosity function adds and the limits of the ratio.',
       },
     ],
     misconceptions: [
@@ -6487,7 +6487,7 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'The thinning shows we live in a void.',
         response:
-          'The flux limit of the survey explains it, with no new physics needed.',
+          'The flux limit alone makes a sample thin with distance, so the fall is no evidence for a void; this strip cannot say how much of the fall, if any, is real structure.',
       },
       {
         claim: 'A redshift is a pure distance.',
@@ -6501,10 +6501,10 @@ export const INSTRUCTOR_CONTENT = {
       },
     ],
     teachingNotes: [
-      'The strip is the SDSS Legacy main sample at declination 0 to 0.5 degrees (dataset sdss-dr18-redshift-slice); it is flux limited at r < 17.77, so its density falls with distance by selection (COSMOLOGY.md).',
+      'The strip is the SDSS Legacy main sample at declination 0 to 0.5 degrees (dataset sdss-dr18-redshift-slice); it is flux limited at r < 17.77, so its density must fall with distance in part by selection (COSMOLOGY.md).',
       'The distances are comoving distances in a flat universe with H0 = 70 and the Ωm set by the control; changing Ωm from 0.1 to 0.5 moves the farthest galaxy by under 4 percent.',
       'The variance over mean is averaged over shells of 25 Mpc from 100 Mpc, with 24 cells of 5° in right ascension; a shell with no galaxies does not count.',
-      'The correction for the flux limit is the subject of the selection-effects investigations; this investigation only shows the need.',
+      'The correction for the flux limit is the subject of the selection-effects investigations; this investigation only shows the need. The strip holds each galaxy’s position and redshift and no magnitude, so no step cuts the survey by brightness; the claim that would need it is deferred.',
     ],
     discussion: [
       'What would a map of a volume-limited sample look like?',

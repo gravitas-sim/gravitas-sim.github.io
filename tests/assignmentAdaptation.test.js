@@ -94,7 +94,8 @@ describe('the lessons as they stand', () => {
     expect(count(s => s.requires?.length)).toBeGreaterThan(50);
     expect(count(s => s.reveal)).toBeGreaterThan(100);
     expect(count(s => s.setup)).toBeGreaterThan(60);
-    expect(count(s => s.stage)).toBeGreaterThan(400);
+    // 311 after ten lessons moved to the quiet canvas (D-R4-408-05, D-R4-410-02); the floor is the measured count.
+    expect(count(s => s.stage)).toBeGreaterThanOrEqual(311);
   });
 
   test.each(lessons.map(l => [l.id, l]))(

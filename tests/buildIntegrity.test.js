@@ -314,11 +314,12 @@ describe('the service worker manifest is current', () => {
     // closeout lessons, split out of observing-sequence.js; it is not a lesson.
     // measurement-claims.js holds three lessons moved out of measurement-sequence.js,
     // which re-exports them; like the other sequence modules it is not one lesson.
-    // measurement-images.js likewise holds the image lessons moved out of
-    // measurement-sequence.js; it is a sequence module, not one lesson.
+    // from-photons-sequence.js holds From Photons to a Number, moved whole out of
+    // observing-sequence.js; it is a sequence module, not a lesson body of its own.
+    // measurement-images.js likewise holds the image lessons moved out of measurement-sequence.js.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims|measurement-images)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims|measurement-images|from-photons-sequence)\.js$/.test(
           p
         )
     );

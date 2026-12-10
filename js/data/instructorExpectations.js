@@ -9,7 +9,7 @@ import { INSTRUCTOR as ATMOSPHERE } from './investigations/depth/atmosphere-sequ
 import { INSTRUCTOR as PLANETS } from './investigations/planets-guides.js';
 import { INSTRUCTOR as EXPOSURE } from './investigations/exposure-sequence.js';
 import { INSTRUCTOR as STRATEGY } from './investigations/strategy-sequence.js';
-import { INSTRUCTOR as SURVEY } from './investigations/survey-sequence.js';
+import { INSTRUCTOR as SURVEY } from './investigations/survey-instructor.js';
 import { INSTRUCTOR as OBSERVING } from './investigations/observing-instructor.js';
 import { INSTRUCTOR as TELESCOPE } from './investigations/telescope-sequence.js';
 import { INSTRUCTOR as SPECTROGRAPH } from './investigations/spectrograph-sequence.js';
@@ -874,13 +874,14 @@ export default {
         'Four shifts the student chooses (not zero, at least 0.2 mag apart): implied H0 is 70 × 10^(−shift ÷ 5), for example 66.85 at 0.10 and 63.84 at 0.20; the chi-square of the curve is the same at every shift; about 4.5 percent per 0.1 mag (accepted 3.9 to 5).',
     },
     'the-shape-of-expansion': {
-      'a-matter-only-universe':
-        'Ωm = 1: chi-square 3303 (within 4) and 1615 above the best fit (within 4).',
-      'the-best-fit':
-        'Ωm 0.361 (within 0.003), interval 0.349 to 0.372 (each within 0.003).',
+      'matter-only-fit': 'Ωm = 1: chi-square 3303 (within 4), taken at Ωm = 1.',
+      'scan-for-the-best-fit':
+        'Five readings at five different Ωm spread over at least 0.15, the lowest not at either end (for example 1718.8 at 0.30, 1688.8 at 0.35, 1687.9 at 0.36, 1688.6 at 0.37, 1812.4 at 0.50), the student’s best between the readings either side of the lowest and a range that no reading contradicts (a reading inside it more than 1.5 above the lowest, or one outside it within 0.7 of the lowest, is refused). The best fit is 0.361, 0.349 to 0.372.',
+      'compare-with-the-printed-fit':
+        'The printed best fit 0.361 (within 0.003) taken, and the student’s own best: inside 0.349 to 0.372 passes, within 0.05 of 0.361 passes with a note on the scan’s step, farther is refused.',
       'the-usual-value': 'Ωm = 0.30: 30.9 above the best fit (within 0.4).',
-      'the-degeneracy-check':
-        'Ωm 0.36, 0.15 mag: chi-square 1687.9 (within 2) and implied H0 65.33 (within 0.2).',
+      'scan-at-a-shift':
+        'A shift at least 0.05 mag from zero, held for three readings at three values of Ωm (one at the best found, one below, one above): the chi-square is lowest at the middle one and equals the unshifted reading at each Ωm. A shift moved between readings, or a middle value that is not the lowest, is refused.',
     },
     'where-galaxies-live': {
       'the-near-sample':
@@ -888,8 +889,10 @@ export default {
       'the-whole-strip':
         'z ≤ 0.12: 2911 galaxies and a farthest of 499.7 Mpc (within 2).',
       'the-clumping': 'Variance over mean 9.79 (within 0.2).',
-      'the-thinning':
-        'Near shell 15,800 (within 120) and far shell 4,860 (within 40) per million cubic Mpc.',
+      'densities-and-counts':
+        'Near shell 15,800 per million cubic Mpc from 92 galaxies and far shell 4,860 from 217, at Ωm 0.3; the scatter of each density is 100 ÷ √N percent, 10.4 and 6.8 (within 6 percent of themselves); the square root of the count itself is refused with a note.',
+      'how-far-can-it-be-seen':
+        'The student chooses M and gives d = 10^((17.77 − M − 25) ÷ 5) Mpc (within 4 percent), for example 226 Mpc for M = −19; an M whose distance lies outside 125 to 300 Mpc is told so; a distance in parsecs and a sign error are named.',
     },
     'bending-light': {
       'the-suns-limb':

@@ -152,6 +152,14 @@ export const UNITS = Object.freeze({
   electron: { dim: 'count', factor: 1, symbol: 'e⁻' },
   // A survey field in square degrees (one arcsec^2 is the registry's 1).
   deg2: { dim: 'solid-angle', factor: 12960000, symbol: 'deg²' },
+  // A count per solid angle, as a survey's source density is written: its own
+  // dimension, with one per arcsec^2 as its 1, so a count per square degree is
+  // the inverse of deg2's factor.
+  'sources/deg2': {
+    dim: 'per-solid-angle',
+    factor: 1 / 12960000,
+    symbol: 'sources/deg²',
+  },
   pix: { dim: 'pixel', factor: 1, symbol: 'px', integer: true },
 
   // The simulation's own units, which are not physical ones: an energy or an
@@ -213,6 +221,8 @@ export const ALIASES = new Map(
     r_earth: 'Rearth',
     'earth radii': 'Rearth',
     'radios terrestres': 'Rearth',
+    'sources per square degree': 'sources/deg2',
+    'fuentes por grado cuadrado': 'sources/deg2',
     '×': 'multiple',
     '× lunar tide': 'multiple',
     '× moon’s': 'multiple',

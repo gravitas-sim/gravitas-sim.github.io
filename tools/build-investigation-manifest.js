@@ -132,9 +132,7 @@ const DISCOVERY_HEADER = `// ===================================================
 // this directory. Run \`npm run manifest\` after changing a lesson's audience,
 // mathematics or prerequisites.
 //
-// For the views that choose lessons for a course, not for the lesson browser:
-// browseData.js is read at start by every lesson and by the teaching page, and
-// this is read by neither, so it costs them nothing until something needs it.
+// For the views that choose lessons for a course. Nothing reads it at start.
 //
 //   audience       who it is written for. \`level\` stays the words a card prints.
 //   mathematics    what the student is asked to do: logarithms if they read or

@@ -220,6 +220,8 @@ const TRADE = {
         }),
       },
       {
+        id: 'found',
+        text: fixed(r.counts.detected, 0),
         label: t('sdW.t.row.found'),
         value: t('sdW.t.v.found', {
           n: big(r.counts.detected),
@@ -230,6 +232,8 @@ const TRADE = {
     );
     if (m.best)
       rows.push({
+        id: 'best',
+        text: fixed(m.best.exposure, 0),
         label: t('sdW.t.row.best'),
         value: Number.isFinite(m.optimum)
           ? t('sdW.t.v.best', {
@@ -349,6 +353,8 @@ const PLAN = {
     }
     rows.push(
       {
+        id: 'depth',
+        text: fixed(r.depth, 2),
         label: t('sdW.p.row.depth'),
         value: t('sdW.p.v.depth', {
           m: t('sdW.v.mag', { m: fixed(r.depth, 2) }),
@@ -381,6 +387,8 @@ const PLAN = {
           emphasis: true,
         },
         {
+          id: 'dens',
+          text: fixed(r.counts.perDeg2.detected, 0),
           label: t('sdW.p.row.dens'),
           value: t('sdW.p.v.dens', { n: big(r.counts.perDeg2.detected) }),
           emphasis: true,
@@ -506,14 +514,32 @@ const COMPARE = {
               .map(c => t(`sdW.reason.${c === 'saturates' ? 'saturates2' : c}`))
               .join('; '),
           });
+    const hours = r =>
+      r?.ok && Number.isFinite(r.seconds)
+        ? fixed(r.seconds / 3600, r.seconds < 36000 ? 3 : 1)
+        : '';
     const rows = [
       { label: t('sdW.row.model'), value: t('sdW.m.trade') },
-      { label: t('sdW.c.row.a'), value: line(a), emphasis: true },
-      { label: t('sdW.c.row.b'), value: line(b), emphasis: true },
+      {
+        id: 'a',
+        text: hours(a),
+        label: t('sdW.c.row.a'),
+        value: line(a),
+        emphasis: true,
+      },
+      {
+        id: 'b',
+        text: hours(b),
+        label: t('sdW.c.row.b'),
+        value: line(b),
+        emphasis: true,
+      },
     ];
     if (ok && Number.isFinite(m.result.timeRatio)) {
       rows.push(
         {
+          id: 'ratio',
+          text: fixed(m.result.timeRatio, m.result.timeRatio < 1 ? 4 : 2),
           label: t('sdW.c.row.ratio'),
           value: t('sdW.c.v.ratio', {
             r: fixed(m.result.timeRatio, m.result.timeRatio < 1 ? 3 : 2),

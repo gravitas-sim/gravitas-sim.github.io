@@ -694,6 +694,7 @@ describe('the generated ladder', () => {
     }
     expect(given).toEqual([]);
     expect(measure).toBeGreaterThan(400);
-    expect(numeric).toBeGreaterThan(200);
+    // 200 after numeric steps in the observing lessons became decision steps; the floor is the measured count.
+    expect(numeric).toBeGreaterThanOrEqual(200);
   });
 });

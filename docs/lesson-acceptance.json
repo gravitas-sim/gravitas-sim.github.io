@@ -726,27 +726,29 @@
       "leakFree": true
     },
     "the-shape-of-expansion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-shape-of-expansion",
       "object": "panel:hubble-diagram",
       "control": "hubble-diagram/om",
-      "quantity": "the chi-square of the flat Lambda-CDM curve above the best fit, for a matter density you set",
+      "quantity": "the chi-square of the flat Lambda-CDM curve for a matter density you set (Ωm = 1, then another value), and the best matter density found from five chi-square readings the student takes at values of their own",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-matter-only", "a-matter-only-universe"],
+      "loop": ["predict-matter-only", "matter-only-fit"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which five values of the matter density to take the chi-square at, and where to put the later ones; a scan whose lowest reading is at its edge (no minimum found), that stays in one corner of the control, or whose range contradicts its own readings is refused. The instrument's best fit is kept out of sight until the student compares it with their own.",
       "leakFree": true
     },
     "where-galaxies-live": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.where-galaxies-live",
       "object": "panel:redshift-wedge",
-      "control": "redshift-wedge/zmax",
-      "quantity": "the variance over mean of the galaxy counts in cells, and the galaxies shown, for the range you set",
+      "control": "redshift-wedge/om",
+      "quantity": "the galaxies per volume in the shell at 300 to 325 megaparsecs, with the count behind it, for the matter density used for the distances",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-clumping", "the-clumping"],
+      "loop": ["predict-the-thinning", "densities-and-counts"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which absolute magnitude of galaxy to ask about (one the survey sees in the shell at 100 to 125 megaparsecs and loses by 300 to 325), and which statement the two shells' densities, the scatter of their counts and that distance support: the limit must thin the sample, and the strip cannot say how much of the fall is real structure. The strip holds no magnitude, so the cut of the survey by brightness is not offered and the central claim is deferred.",
       "leakFree": true
     },
     "what-a-ccd-records": {
@@ -1023,15 +1025,16 @@
       "leakFree": true
     },
     "counts-to-magnitudes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
       "control": "photometric-calibration/noise",
       "quantity": "the extinction of the air the standards of a synthetic night give, in magnitudes per airmass: 0.213 at 5 mmag of noise per measurement and 0.211 at 1 mmag, the night made with 0.210",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["low-in-the-sky-predict", "bouguer"],
+      "loop": ["low-in-the-sky-estimate", "bouguer"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How many magnitudes the air costs the student will estimate before the plot is shown, which night of standards to use for the extinction, and how few standards to trust, judged against the uncertainty the tool reports.",
       "leakFree": true
     },
     "craters-by-size": {
@@ -1212,6 +1215,7 @@
       "loop": ["predict-more-exposures", "twenty-exposures"],
       "evidenceFrom": "model",
       "decision": "Which way the frame's measured signal-to-noise will fall against the plan (an estimated range, held before the planner is shown), and whether the frame agrees with the plan given the scatter one draw of the noise has.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "which-instrument-for-which-question": {
@@ -1225,6 +1229,7 @@
       "loop": ["a-question-first", "the-same-star-three-ways"],
       "evidenceFrom": "model",
       "decision": "Which instrument answers each of three questions (a faint star, a large field and a wavelength) and which property decides it: light, field or wavelength.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "the-sky-background": {
@@ -1238,6 +1243,7 @@
       "loop": ["predict-the-moon", "two-magnitudes-brighter"],
       "evidenceFrom": "model",
       "decision": "Which aperture radius needs the least exposure within the control's range of 0.5 to 2.5 times the seeing, which of a faint and a bright star the Moon costs more (chosen before either is set), and which night gives a faint-source program its dark hours.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "coordinates-and-time": {
@@ -1247,9 +1253,10 @@
       "quantity": "the minutes after noon at which Sirius crosses the meridian at latitude 40 degrees: 718.7 on the first night and 600.8 thirty nights later, 3.93 minutes earlier each night",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["earlier-each-night", "from-sidereal-time-to-crossing"],
+      "loop": ["earlier-each-night", "compute-the-crossing"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which star and which night to work the crossing for, and the crossing the student works out from the sidereal time and the right ascension before the panel’s own is read; in the deeper steps, how many years of precession put the catalog position off by half the frame.",
+      "canvas": ["quiet"],
       "leakFree": false
     },
     "a-night-at-the-telescope": {
@@ -1261,7 +1268,8 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-limit", "station-expose"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which Las Cumbres telescope, which target brightness and which signal-to-noise goal to plan, and whether a frame of that plan closes at the goal (a goal the exposure limit cannot reach, or a frame that does not agree, is refused with its reason).",
+      "canvas": ["quiet"],
       "leakFree": false
     },
     "from-photons-to-a-number": {
@@ -1273,10 +1281,12 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["a-number-from-photons", "halve-it"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "In the deeper step, how far to raise the signal-to-noise goal before the planner’s flat-field warning begins, and what the exposure costs there: when to stop.",
+      "canvas": ["quiet"],
+      "leakFree": true
     },
     "why-the-period-is-wrong": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-the-period-is-wrong",
       "object": "panel:strategy-window",
       "control": "strategy-window/cadence",
@@ -1285,43 +1295,50 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-period", "the-aliases"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which change to try on the plan: sixty nights and a bigger telescope leave the strongest alias as tall as the true peak, and only a change to the times (three visits a night) lowers it; in the deeper steps, which cadence to design and when to stop.",
+      "leakFree": true
     },
     "deep-or-wide": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.deep-or-wide",
       "object": "panel:survey-design-tradeoff",
       "control": "survey-design-tradeoff/cls",
       "quantity": "the exposure that finds the most sources in ten nights on a one-metre telescope: 335 seconds for a class with the Euclidean slope of 0.6 and 3162 seconds, the longest on the slider, for a class with a slope of 1.0",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-deep-or-wide", "euclid-best"],
+      "loop": ["predict-euclid-end", "euclid-best"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which class to set and where the best exposure sits for each: inside the slider for the flattened and Euclidean classes, at its end for the steep one, bracketing the change between slopes 0.6 and 1.0 (the 0.8 break is a calculation, not a reading); in the deeper steps, which two exposures to compare for the exponent.",
       "leakFree": true
     },
     "two-telescopes-one-question": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.two-telescopes-one-question",
       "object": "panel:survey-design-compare",
       "control": "survey-design-compare/goalDepth",
       "quantity": "the time the 8.4-metre telescope needs as a fraction of the time the one-metre telescope needs for the same depth over ten square degrees: 0.031 for a goal of 22 magnitude and 0.015 for 23",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-ratio", "read-the-hours"],
+      "loop": ["predict-who-finishes-first", "choose-a-goal"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which goal to choose, a depth and an area, and so how the ratio of the two facilities' times moves; in the deeper step, which goal and exposure bring the race closest to 1 (no goal favours the 1.0 m).",
       "leakFree": true
     },
     "propose-an-observation": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.propose-an-observation",
       "object": "panel:survey-design-plan",
       "control": "survey-design-plan/logExposure",
       "quantity": "the verdict of a plan on the goal of 22.5 magnitude over 100 square degrees in ten nights: feasible for the one-metre telescope at 63 seconds, not feasible at 4 seconds; many plans pass and the screen judges feasibility and the student's own stated numbers, never one plan",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["the-brief", "propose-a-plan", "justify-the-plan"],
+      "loop": [
+        "predict-the-depth",
+        "what-the-plan-reaches",
+        "how-close-was-the-depth"
+      ],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which facility, exposure, stack, nights and threshold to commit to, and what depth and density to expect before the panel shows them; in the deeper steps, which different facility to propose second and how much reliability to trade for depth.",
       "leakFree": true
     },
     "two-clusters-two-ages": {
@@ -1425,9 +1442,11 @@
       "loop": ["a-wave", "read-the-wave"],
       "evidenceFrom": "model",
       "decision": "unreviewed",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "what-a-telescope-resolves": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-telescope-resolves",
       "object": "panel:telescope",
       "control": "telescope/aperture",
@@ -1436,10 +1455,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["smallest-aperture-predict", "dips"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which aperture to predict from the pair alone, with the aperture control closed, then which aperture and exposure settings to read the dip and the listing exposure at, and, at the quantitative depth, whether the student’s own Rayleigh separation agrees with the panel’s computed row.",
       "leakFree": false
     },
     "why-two-lines-become-one": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-two-lines-become-one",
       "object": "panel:spectrograph-lines",
       "control": "spectrograph-lines/R",
@@ -1448,7 +1468,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["smallest-r-predict", "dip-by-r"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which resolving power to predict from the pair alone, with the control closed, then which resolving powers, samplings and separations to read, and, at the advanced depth, how much resolving power to buy for the sodium D pair against the light it costs.",
       "leakFree": true
     },
     "the-saturated-star": {
@@ -1514,11 +1534,16 @@
       "object": "panel:occurrence-efficiency",
       "control": "occurrence-efficiency/radius",
       "quantity": "the share of transiting planets the search recovers in a synthetic survey of 2000 stars, by planet radius and orbital period: a third of the smallest at 8 to 16 days, most of them above one Earth radius, and the rate a count of listings becomes when it is divided by that completeness",
-      "evidence": "none",
+      "evidence": "notebook-fields",
       "test": "e2e/occurrenceLesson.spec.js",
-      "loop": ["what-is-easy-prediction", "who-the-survey-sees"],
+      "loop": [
+        "what-is-easy-prediction",
+        "read-the-efficiency",
+        "how-many-it-lists"
+      ],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which radius and period bin to set before taking the share of transiting planets the search recovers, and what that share says about a count of listings: the student predicts the share first, takes it from the panel, and sets the two side by side.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "what-is-it-made-of": {
@@ -1528,10 +1553,11 @@
       "quantity": "the planet's radius, mass and bulk density from the stored joint fit of a synthetic hot Jupiter when the star's stated radius changes: radius and density move with the star, the mass does not, and the density's uncertainty carries the star's share",
       "evidence": "none",
       "test": "e2e/jointLesson.spec.js",
-      "loop": ["bigger-star-prediction", "a-bigger-star"],
+      "loop": ["bigger-star-prediction", "move-the-star"],
       "evidenceFrom": "model",
-      "decision": "none",
-      "leakFree": true
+      "decision": "How far to move the stated stellar radius, and which of the planet's numbers to take once it has moved; the density is read after the prediction of it is committed.",
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "the-metallicity-term": {
       "centralExperimentId": "ce.the-metallicity-term",
@@ -1594,20 +1620,22 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["what-needs-both", "read-the-record"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
+      "decision": "Where to stop raising the star's uncertainty (the setting at which its share of the density's variance comes closest to half), and what to write in each of the four parts of the density's record and the candidate's.",
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "what-kinds-of-planets-exist": {
       "centralExperimentId": "ce.what-kinds-of-planets-exist",
-      "object": "panel:occurrence-efficiency",
-      "control": "occurrence-efficiency/period",
-      "quantity": "the share of transiting planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars recovers, by orbital period: 20 percent at 32 to 64 days and 64 percent at 1 to 2 days, the rate a count of listings becomes being the count over that completeness",
-      "evidence": "notebook-fields",
+      "object": "panel:occurrence-grid",
+      "control": "occurrence-grid/period",
+      "canvas": ["quiet"],
+      "quantity": "the true rate of planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars lists almost none of, by orbital period, shown beside its listing once the truth is switched on: 0.25 planets per star at 32 to 64 days and 0.43 at 128 to 256 days",
+      "evidence": "none",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["what-the-survey-sees", "larger-is-easier"],
+      "loop": ["which-bins-are-missed", "truth-beside-the-count"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which of four bins of size and period the survey under-counts most, committed before the truth is switched on.",
+      "leakFree": true
     },
     "the-transit-that-was-a-star": {
       "centralExperimentId": "ce.the-transit-that-was-a-star",
@@ -1626,12 +1654,13 @@
       "centralExperimentId": "ce.planning-a-transit-campaign",
       "object": "panel:strategy-plan",
       "control": "strategy-plan/nights",
-      "quantity": "the nights of a synthetic weather draw that the planner marks observed out of the nights asked, for a southern target from Cerro Tololo: 2 of 5 and 4 of 10, the weather taking nights at random",
+      "quantity": "the nights the student lists as holding a whole transit and its baseline (five of ten, from the ephemeris), and the clear ones among them over ten synthetic weather draws, for a southern target from Cerro Tololo: counts from 2 to 5 with a mean of 3.1, the weather taking nights at random (the planner marks 4 of 10 nights observed and 2 of 5 at the draw it opens on)",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-nights", "what-the-weather-left"],
+      "loop": ["mark-the-transit-nights", "run-the-weather-draws"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which nights hold the whole transit and its baseline inside the window, which weather draws to read and which nights to count in each, and what a plan can state when the count moves from draw to draw.",
+      "canvas": ["quiet"],
       "leakFree": true
     }
   }

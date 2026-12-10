@@ -58,8 +58,11 @@ export const cosmologyReady = loadCosmologyData()
 
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 /** The number a reading is taken as: the printed figures with no grouping, so it reads back in either language. */
-const plain = (v, sig) =>
-  fixed(v, Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(v)))));
+const plain = (v, sig) => {
+  const d = sig - 1 - Math.floor(Math.log10(Math.abs(v)));
+  const scale = 10 ** d;
+  return fixed(Math.round(v * scale) / scale, Math.max(0, d));
+};
 const signed = v => (v < 0 ? `−${num(-v)}` : num(v));
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
 const loading = () => [
@@ -560,7 +563,9 @@ const DIAGRAM = {
     if (!f) return loading();
     const b = f.best;
     // A step that asks the student to find a number withholds the row that
-    // prints it (`withhold: ['perTenth']`), or the words that give it away.
+    // prints it (`withhold: ['perTenth']`, or `['bestOm', 'interval', 'chi2',
+    // 'delta']` for the scan of the matter density), or the words that give it
+    // away.
     const rows = [
       sourceRow('cosW.d.source'),
       {
@@ -570,11 +575,14 @@ const DIAGRAM = {
         text: String(b.n),
       },
       {
+        id: 'bestOm',
         label: t('cosW.d.row.om'),
         value: num(b.Om, 3),
+        text: plain(b.Om, 3),
         emphasis: true,
       },
       {
+        id: 'interval',
         label: t('cosW.d.row.interval'),
         value: `${num(b.omInterval[0], 3)} – ${num(b.omInterval[1], 3)}`,
         emphasis: true,
@@ -594,8 +602,10 @@ const DIAGRAM = {
         emphasis: true,
       },
       {
+        id: 'delta',
         label: t('cosW.d.row.delta'),
         value: num(f.dchi2, 4),
+        text: plain(f.dchi2, 4),
         emphasis: true,
       },
       {
@@ -768,17 +778,23 @@ const WEDGE = {
     },
   ],
   draw: drawWedge,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = wedgeView(v);
     if (!f) return loading();
+    // The ids and `text` are what a lesson's Take button reads; a step that
+    // holds a prediction or asks for an inference withholds the rows that
+    // would answer it (`withhold: ['how']`).
     const rows = [
       sourceRow('cosW.w.source'),
       {
+        id: 'shown',
         label: t('cosW.w.row.shown'),
         value: String(f.shown.length),
+        text: String(f.shown.length),
         emphasis: true,
       },
       {
+        id: 'rmax',
         label: t('cosW.w.row.rmax'),
         value: withUnit(num(f.rmax, 3), 'Mpc'),
         emphasis: true,
@@ -786,24 +802,47 @@ const WEDGE = {
     ];
     if (f.vmr !== null)
       rows.push({
+        id: 'vmr',
         label: t('cosW.w.row.vmr'),
         value: num(f.vmr, 3),
+        text: plain(f.vmr, 3),
         emphasis: true,
       });
-    if (f.near)
+    for (const [key, s] of [
+      ['near', f.near],
+      ['far', f.far],
+    ]) {
+      if (!s) continue;
       rows.push({
-        label: t('cosW.w.row.near'),
-        value: num(f.near.density, 3),
+        id: key,
+        label: t(`cosW.w.row.${key}`),
+        value: num(s.density, 3),
+        text: plain(s.density, 3),
         emphasis: true,
       });
-    if (f.far)
       rows.push({
-        label: t('cosW.w.row.far'),
-        value: num(f.far.density, 3),
-        emphasis: true,
+        id: `${key}N`,
+        label: t(`cosW.w.row.${key}N`),
+        value: String(s.total),
+        text: String(s.total),
       });
-    rows.push({ label: t('cosW.w.row.how'), value: t('cosW.w.value.how') });
-    return rows;
+      if (s.vmr !== null)
+        rows.push({
+          id: `${key}V`,
+          label: t(`cosW.w.row.${key}V`),
+          value: num(s.vmr, 3),
+          text: plain(s.vmr, 3),
+        });
+    }
+    rows.push({
+      id: 'how',
+      label: t('cosW.w.row.how'),
+      value: t('cosW.w.value.how'),
+    });
+    const hide = spec?.withhold;
+    return Array.isArray(hide) && hide.length
+      ? rows.filter(r => !hide.includes(r.id))
+      : rows;
   },
 };
 

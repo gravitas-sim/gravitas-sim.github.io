@@ -143,7 +143,9 @@ const stagesThrough = stage => {
 describe('staged lessons draw the stage they always drew', () => {
   test('every distinct stage of every lesson matches the recorded fixture', () => {
     const now = stagesThrough(real);
-    expect(Object.keys(now).length).toBeGreaterThan(50);
+    // 43 distinct stages after the detector, composition and observing revisions dropped the stages no step uses any more.
+    // 42 after the three image measurement lessons moved to the quiet canvas (D-R4-404-01, -04, -07): the one placeholder stage they shared is used by no step any more, so one distinct stage fewer.
+    expect(Object.keys(now).length).toBeGreaterThanOrEqual(42);
     expect(Object.values(now).every(s => s.count > 0)).toBe(true);
     const doc = { stages: now, where };
     if (process.env.RECORD_STAGE_FIXTURE) {

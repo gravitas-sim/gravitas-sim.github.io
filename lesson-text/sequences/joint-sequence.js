@@ -5,7 +5,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
   objectives: [
     'Decir por qué el radio, la masa y la densidad de un planeta dependen del radio y la masa de la estrella, y cómo',
     'Leer cuánto de cada incertidumbre es de la estrella y cuánto de los datos',
-    'Decir qué le pasa al radio y a la densidad de un planeta cuando se declara mal la estrella alrededor de la cual se mide',
+    'Mover el radio declarado de la estrella y decir qué le pasa al radio y a la densidad del planeta',
     'Decir qué puede decir una densidad media sobre la composición y qué no',
   ],
   steps: {
@@ -35,23 +35,14 @@ export const WHAT_IS_IT_MADE_OF_ES = {
       because:
         'El radio es el cociente de radios por el radio de la estrella, así que una estrella un 13 por ciento mayor da un planeta un 13 por ciento mayor. La masa no depende del radio de la estrella, así que se queda, en un volumen 1,13 al cubo o 1,44 veces mayor, y la densidad baja a 0,69 de la que era: casi un tercio menos.',
     },
-    'a-bigger-star': {
-      title: 'Pruébalo',
-      body: `Pon el <strong>radio estelar declarado</strong> en 1,30 radios solares y lee el radio y la densidad del planeta.`,
-      prompt: '¿Cuánto dice ahora el panel que es la densidad?',
-      options: [
-        'Unos 0,36 g/cm³, sin cambio',
-        'Unos 0,25 g/cm³: el radio creció a 1,50 radios de Júpiter y la densidad bajó casi un tercio',
-        'Unos 0,48 g/cm³, más alta, porque la estrella es mayor',
-        'Unos 0,12 g/cm³, un tercio de la que era',
-      ],
-      hints: ['Lee la fila de la densidad, y la del radio, encima.'],
-      because:
-        'La densidad baja de 0,36 a 0,25 g/cm³ y el radio sube de 1,33 a 1,50 radios de Júpiter. El planeta no cambió; cambió lo que se dijo de su estrella.',
-      misconceptions: [
-        {
-          say: 'El tránsito no cambió, ni las velocidades, pero sí aquello de lo que el cociente de radios es cociente. El radio del planeta es ese cociente por el radio de la estrella.',
-        },
+    'move-the-star': {
+      title: 'Mueve la estrella',
+      body: `El panel se abre con la estrella declarada en 1,15 radios solares. Mueve el <strong>radio estelar declarado</strong> a la estrella
+             mayor de tu predicción, 1,30 radios solares, y nada más. Luego toma del panel el <strong>radio</strong> y la <strong>densidad</strong>
+             del planeta. El tránsito y las velocidades no han cambiado.`,
+      fields: [
+        { label: 'El radio del planeta con la estrella que fijaste' },
+        { label: 'La densidad del planeta con la estrella que fijaste' },
       ],
     },
     'whose-uncertainty': {
@@ -61,7 +52,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
       prompt: '¿Qué parte de la incertidumbre de la masa es mayor?',
       options: [
         'La de los datos: las velocidades son el eslabón débil',
-        'La de la estrella: su masa, declarada al 5 por ciento, tiene cerca del 87 por ciento de la varianza',
+        'La de la estrella: su masa, declarada al 5 por ciento, tiene la mayor parte de la varianza',
         'Son casi iguales',
         'La estrella no añade nada a la masa: solo el radio necesita la estrella',
       ],
@@ -102,7 +93,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
         'La línea dice a qué clase pertenece una densidad por debajo de 1,8, y qué no distingue.',
       ],
       because:
-        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Un planeta grande es además más denso que el mismo material en uno pequeño, porque su propio peso lo comprime. Dice algo y no todo.',
+        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Dice algo y no todo.',
       misconceptions: [
         {
           say: 'El hidrógeno y el helio son una manera de ser así de ligero y el hielo de agua a menor presión es otra; una densidad sola no puede elegir. La clase es una convención sobre un número.',
@@ -132,14 +123,41 @@ export const WHAT_IS_IT_MADE_OF_DEEPER_ES = {
         { label: 'Parte de la varianza de la densidad que es de la estrella' },
       ],
     },
-    'a-star-that-does-not-fit': {
-      title: 'Una estrella que no encaja',
-      body: `El tránsito mide también la densidad de la estrella, a partir del período y el tamaño de la órbita. Pon el radio estelar declarado en
-             1,60 radios solares (con masa al 5 por ciento y radio al 3,5 por ciento). Lee a cuántas sigmas está la densidad de la estrella
-             declarada de la del tránsito, y la densidad del planeta alrededor de esa estrella.`,
+    'match-the-stars-density': {
+      title: 'Mueve la estrella hasta que encaje',
+      body: `El tránsito mide también la densidad de la estrella, a partir del período y el tamaño de la órbita. El panel viene preparado con la estrella
+             declarada en 1,60 radios solares, una estrella que no encaja. Mueve el <strong>radio estelar declarado</strong> hasta que la fila
+             <em>¿Encaja la estrella con el tránsito?</em> diga que la estrella declarada y el tránsito difieren en menos de 1 sigma, y deja los demás
+             controles. Escribe el radio en el que te quedaste y toma la <strong>densidad</strong> del planeta alrededor de esa estrella.`,
       fields: [
-        { label: 'Desacuerdo de la estrella declarada con el tránsito' },
-        { label: 'Densidad del planeta alrededor de esa estrella' },
+        { label: 'El radio estelar declarado en el que te quedaste' },
+        { label: 'La densidad del planeta alrededor de esa estrella' },
+      ],
+    },
+    'which-was-wrong': {
+      title: '¿Cuál estaba mal?',
+      body: `Con 1,60 radios solares la estrella declarada difería del tránsito en más de las 3 sigmas con las que el panel lo señala. La medida que el
+             tránsito hace de la densidad de la estrella supone una órbita circular, como el panel.`,
+      prompt:
+        '¿Qué dice una estrella declarada que discrepa del tránsito en más de 3 sigmas?',
+      options: [
+        'Que la estrella declarada y el tránsito no pueden estar ambos en lo cierto, y el radio declarado es el primero de quien dudar: es un dato de entrada, y la medida del tránsito sale de los datos (salvo que la órbita no sea circular)',
+        'Que el tránsito está mal, porque una estrella declarada viene de un catálogo',
+        'Nada: el radio de una estrella es un dato de entrada y no puede estar mal',
+        'Que el planeta está mal: su densidad tiene que ser la de la estrella declarada',
+      ],
+      hints: [
+        'Uno de los dos números sale de los datos del panel y el otro se escribió. ¿En qué supuesto se apoya también la comparación?',
+      ],
+      because:
+        'La estrella declarada y el tránsito discrepan, así que al menos uno falla. El tránsito mide la densidad de la estrella a partir del tamaño y el período de la órbita, con una incertidumbre, así que una estrella declarada muy lejos de ella es la primera sospechosa; una órbita excéntrica movería también el valor del tránsito, y el panel supone una circular. El planeta sigue a la estrella alrededor de la cual se mide.',
+      misconceptions: [
+        {
+          say: 'Un valor de catálogo también puede estar mal, y la densidad de la estrella que da un tránsito se mide con los datos que se tienen; ninguno está exento, pero el del tránsito tiene detrás la órbita del propio planeta.',
+        },
+        {
+          say: 'Un valor declarado es un dato de entrada, y por eso puede estar mal: la medida que el tránsito hace de la densidad de la estrella es una comprobación.',
+        },
       ],
     },
   },
