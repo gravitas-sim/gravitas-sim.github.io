@@ -148,9 +148,7 @@ export const WHAT_IS_A_MEASUREMENT = {
           say: 'Una mancha más ancha reparte la misma luz en más píxeles, así que no hay un pico más nítido al que apuntar. Las marcas caen más separadas, no más juntas.',
         },
       ],
-      hints: [
-        '¿Qué le hace una mancha más ancha al lugar donde cae una marca cuidadosa?',
-      ],
+      hints: ['¿Qué hace una mancha más ancha con cada marca?'],
       because:
         'Más o menos el doble. La dispersión de una marca sigue el ancho de la mancha, así que el doble de ancho da más o menos el doble de dispersión, y el mismo número de marcas da una media que se conoce la mitad de bien. El paso siguiente lo mide.',
     },
@@ -558,9 +556,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
           say: 'Una parábola tiene tres números ajustables y hay seis puntos, así que no puede pasar por todos ellos. Quedan algunas distancias, y el chi cuadrado reducido divide entre los tres grados de libertad que quedan.',
         },
       ],
-      hints: [
-        'Mira la forma de los puntos alrededor de la recta en el gráfico.',
-      ],
+      hints: ['Mira cómo se curvan los puntos respecto de la recta.'],
       because:
         'Mucho menor. Los puntos se curvan, y una curva puede seguirlos, así que las distancias bajan al tamaño de las barras de error o menos. El paso siguiente lo ajusta.',
     },
