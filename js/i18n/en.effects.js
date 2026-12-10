@@ -16,6 +16,10 @@ export const EN_EFFECTS = {
   'fxW.row.model': 'Model',
   'fxW.m':
     'A synthetic CCD frame with stated effects: a tanh roll-off above a knee at 0.8 of the full well, cosmic-ray tracks and charge bleeding along columns; a Gaussian profile integrated over square pixels',
+  'fxW.row.exposure': 'Exposure',
+  'fxW.v.exposure': '{s} seconds',
+  'fxW.row.dm': 'Magnitude error',
+  'fxW.v.dm': '{dm} magnitudes too faint if the clipped sum were cataloged',
   'fxW.row.sampling': 'Sampling',
   'fxW.v.sampling':
     'FWHM {w} pixels, {r} (about 2 are needed to sample a profile); the peak pixel holds {lo} to {hi} percent of a star’s light, by where the star sits in it; the flux inside an aperture 1.5 FWHM in radius varies by {s} percent (1 sigma) with that position',

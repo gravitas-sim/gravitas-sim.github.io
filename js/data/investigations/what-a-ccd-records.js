@@ -15,14 +15,6 @@
 // The numbers a student reads are checked by tests/calibrationLessons.test.js.
 // =============================================================================
 
-/** A placeholder star on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star on the frame', teffK: 5800, lumSun: 1 },
-  ],
-};
 const FRAMES = (values = {}) => ({
   id: 'ccd-frames',
   values: { draw: 1, exposure: 60, ...values },
@@ -31,6 +23,50 @@ const FRAMES = (values = {}) => ({
 const WHAT_A_CCD_RECORDS = {
   id: 'what-a-ccd-records',
   thumbnail: 'images/investigations/what-a-ccd-records.webp',
+  // Steps whose task changed (the task-change contract): the old id keeps its
+  // saved answers, shown as answered in an earlier version.
+  retired: {
+    'predict-the-flat': {
+      to: 'which-calibration-leaves-b-low',
+      release: '3.1',
+      was: {
+        en: 'Predict whether star B’s light grows or shrinks when the picture is divided by the flat.',
+        es: 'Predecir si la luz de la estrella B crece o disminuye al dividir la imagen por el campo plano.',
+      },
+    },
+    'what-the-flat-does': {
+      to: 'star-b-by-calibration',
+      release: '3.1',
+      was: {
+        en: 'Type star B’s net light from the raw picture and again after dividing by the flat.',
+        es: 'Escribir la luz neta de la estrella B en la imagen en bruto y otra vez tras dividir por el campo plano.',
+      },
+    },
+    'the-saturated-star': {
+      to: 'will-star-d-read-faint',
+      release: '3.1',
+      was: {
+        en: 'Say why star D’s measured light is 39 percent too low with a tiny error bar.',
+        es: 'Decir por qué la luz medida de la estrella D sale un 39 por ciento baja con una barra de error diminuta.',
+      },
+    },
+    'the-lost-share': {
+      to: null,
+      release: '3.1',
+      was: {
+        en: 'Work out the share of star D’s light that was never recorded from two printed numbers.',
+        es: 'Calcular la parte de la luz de la estrella D que no se registró a partir de dos números impresos.',
+      },
+    },
+    'the-bars-that-do-not-see': {
+      to: 'what-an-error-bar-cannot-see',
+      release: '3.1',
+      was: {
+        en: 'Divide star D’s shortfall by its error bar from printed numbers.',
+        es: 'Dividir el déficit de la estrella D entre su barra de error con números impresos.',
+      },
+    },
+  },
   title: 'What a CCD Records',
   subtitle:
     'Bias, dark and flat frames, and why a star’s light needs all three taken out before it is a measurement',
@@ -40,6 +76,8 @@ const WHAT_A_CCD_RECORDS = {
   textbook: { chapter: 6, section: null },
   courseLevel: 'majors',
   depths: ['core', 'quantitative', 'advanced'],
+  // The instrument is the scene; the stage of one Sun is removed.
+  canvas: 'quiet',
   mathematics: 'algebra',
   prerequisites: [],
   tags: ['observing'],
@@ -47,13 +85,12 @@ const WHAT_A_CCD_RECORDS = {
   objectives: [
     'Say what a bias, a dark and a flat frame measure, and read their numbers off a calibration set',
     'Show that dividing by a flat changes a star’s measured light, and by how much',
-    'Tell a cosmic ray from a star, and say what a saturated star has lost',
+    'Tell a cosmic ray from a star, and predict then check what a star that fills its pixels reads',
     'Say what a synthetic detector can and cannot teach about a real one',
   ],
   steps: [
     {
       sid: 'three-calibration-frames',
-      stage: STARS,
       type: 'read',
       title: 'What a camera adds to the light',
       body: `A CCD turns light into numbers, and leaves its own marks on them. Three
@@ -77,7 +114,6 @@ const WHAT_A_CCD_RECORDS = {
     },
     {
       sid: 'the-bias',
-      stage: STARS,
       type: 'measure',
       title: 'The bias',
       body: `Choose “A bias frame”. Read the <strong>master bias level</strong>,
@@ -113,7 +149,6 @@ const WHAT_A_CCD_RECORDS = {
     },
     {
       sid: 'why-the-bias-is-not-zero',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'An exposure of nothing, and 500 counts',
@@ -148,7 +183,6 @@ const WHAT_A_CCD_RECORDS = {
     },
     {
       sid: 'the-dark',
-      stage: STARS,
       type: 'measure',
       title: 'The dark',
       body: `Choose “A dark frame” (120 seconds, shutter closed). Read the
@@ -188,7 +222,6 @@ const WHAT_A_CCD_RECORDS = {
     },
     {
       sid: 'the-flat',
-      stage: STARS,
       type: 'measure',
       title: 'The flat',
       body: `Choose “A flat field”. It is a picture of an even light, so any
@@ -223,75 +256,101 @@ const WHAT_A_CCD_RECORDS = {
       tool: FRAMES({ view: 2 }),
     },
     {
-      sid: 'predict-the-flat',
-      stage: STARS,
+      sid: 'which-calibration-leaves-b-low',
       type: 'predict',
-      reveal: 'what-the-flat-does',
-      title: 'Divide by the flat',
-      body: `Star B sits near a corner of the frame, where the flat is dim. Do not
-             change the instrument yet.`,
+      reveal: 'divide-not-subtract',
+      title: 'Which calibration is enough?',
+      body: `A picture can be calibrated in three steps, each one on top of the
+             last: subtract the bias, subtract the dark as well, and divide by
+             the flat as well. Star B sits near a corner of the frame. The
+             instrument shows the flat for now; the stars come later.`,
       prompt:
-        'After the picture is divided by the flat, the light measured for star B will be&hellip;',
+        'At which of these calibrations does the light measured for star B first come within a percent or two of the truth?',
       options: [
-        'smaller than before',
-        'larger than before',
-        'the same, since a flat only changes the look of the picture',
-        'larger by exactly the corner’s share, 76 percent',
+        'After the bias is subtracted',
+        'After the dark is subtracted as well',
+        'Only after the picture is divided by the flat as well',
+        'At none of them: star B is not near its true light at any level',
       ],
-      answer: 1,
+      answer: 2,
       hints: [
-        'Where the optics dim the light, the raw picture holds less of the star than the star sent. Dividing puts the loss back.',
+        'Which of the three frames records how much light each pixel turns into counts, and which calibration uses it?',
       ],
       because:
-        'Larger. Star B’s light was dimmed by the corner’s low sensitivity, so the raw picture under-counts it; dividing by a flat that is below 1 there raises it. The next step reads the two numbers.',
-      tool: FRAMES({ view: 3 }),
+        'Only the division by the flat. Subtracting the bias and the dark takes away counts the camera added; it does not undo the corner’s lower sensitivity, which scales star B’s light. The next steps read star B at each level.',
+      tool: FRAMES({ view: 2 }),
     },
     {
-      sid: 'what-the-flat-does',
-      stage: STARS,
+      sid: 'star-b-by-calibration',
       type: 'measure',
       title: 'Star B, raw and calibrated',
-      body: `Choose “The raw picture of the stars” and read the <strong>net
-             light in the aperture of star B</strong>, in electrons. Then choose
-             “After dividing by the flat” and read it again. Both rows hold the
-             <strong>truth</strong>, the light the model gave the star.`,
+      body: `Set <strong>Frame shown</strong> to “The raw picture of the stars” and
+             take the <strong>net light in the aperture of star B</strong>, in
+             electrons. Then choose the level of calibration you judge a
+             measurement needs and take star B again. The choices are
+             “After subtracting the bias”, “After subtracting the dark”, “After
+             dividing by the flat” and “Cosmic rays masked”. Each row prints the
+             <strong>truth</strong>, the light the model gave the star, so you can
+             see what each choice costs.`,
       fields: [
         {
           id: 'raw',
           label: 'Star B, raw (electrons)',
           unit: 'count',
           want: '47300',
+          source: { tool: 'star-B' },
         },
         {
           id: 'cal',
-          label: 'Star B, calibrated (electrons)',
+          label: 'Star B, in the calibration you chose (electrons)',
           unit: 'count',
           want: '54080',
+          source: { tool: 'star-B' },
         },
       ],
       validate: v => {
         if (![v.raw, v.cal].every(Number.isFinite)) return null;
-        if (Math.abs(v.raw - 47300) <= 500 && Math.abs(v.cal - 54080) <= 900) {
+        if (Math.abs(v.raw - 47300) > 1000) {
+          return {
+            level: 'error',
+            message:
+              'Take the first reading with Frame shown set to “The raw picture of the stars”, before any calibration.',
+          };
+        }
+        if (Math.abs(v.cal - 54080) <= 900) {
           return {
             level: 'ok',
             message:
-              'About 47,300 electrons raw and 54,100 calibrated, against a truth of 54,000. The raw light was 12 percent low. Star A, in the middle, goes the other way: the middle of the frame is brighter than average, and its raw light is 12 percent high.',
+              'About 47,300 electrons raw and 54,100 calibrated, against a truth of 54,000. Subtracting the bias and the dark moved star B by only a percent or two; dividing by the flat raised it by about 14 percent. Raw, star B read about 12 percent low. Star A, in the middle, goes the other way: its raw light is about 12 percent high.',
+          };
+        }
+        if (v.cal > 45000 && v.cal < 48500) {
+          return {
+            level: 'error',
+            message:
+              'That calibration leaves star B about 12 percent low. Bias and dark are counts the camera added, and taking them off hardly moves a star near the corner; the dimming of the corner is a sensitivity, which a later level of calibration corrects. Choose another level and take star B again.',
           };
         }
         return {
           level: 'error',
           message:
-            'Read “Star B: net light in the aperture” with the raw picture and again after dividing by the flat, in electrons.',
+            'Take “Star B: net light in the aperture” in the raw picture and again at the calibration you chose, in electrons.',
         };
       },
-      tool: FRAMES({ view: 6 }),
+      // K2: it opens after the bias is subtracted, which is neither the raw reading nor the calibrated one asked for.
+      tool: { ...FRAMES({ view: 6 }), start: { view: 4 } },
     },
     {
       sid: 'divide-not-subtract',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Divide, not subtract',
+      evidence: [
+        { step: 'star-b-by-calibration', field: 'raw' },
+        { step: 'star-b-by-calibration', field: 'cal' },
+      ],
+      compare:
+        'Set your choice beside your two readings: with the bias and the dark off, star B still reads about 12 percent below its truth; the flat raises it by about 14 percent.',
       body: `The bias and the dark are subtracted. The flat is divided.`,
       prompt: 'Why is the flat divided into the picture instead of subtracted?',
       options: [
@@ -319,10 +378,32 @@ const WHAT_A_CCD_RECORDS = {
       tool: FRAMES({ view: 6 }),
     },
     {
+      sid: 'will-star-d-read-faint',
+      type: 'predict',
+      reveal: 'what-you-worked-out',
+      title: 'The brightest star',
+      body: `Star D is the brightest of the four, bright enough to fill the
+             pixels at its center. The picture is not shown yet; the table will
+             give each star’s light with an error bar, next to the truth.`,
+      prompt: 'In the calibrated table, the light of star D will be&hellip;',
+      options: [
+        'low, with a large error bar that warns of it',
+        'low, with a small error bar that does not know it is low',
+        'refused: a table never reports a star whose pixels are full',
+        'right: calibration repairs a pixel that is full',
+      ],
+      answer: 1,
+      hints: [
+        'What does an error bar count: the charge that was never recorded, or only the noise on the charge that was?',
+      ],
+      because:
+        'A full pixel stores no more than the full well, so the light beyond it is lost, and the error bar counts only photon and read noise. This table does not refuse the star; The Saturated Star shows a photometry tool that does, and what exposure keeps a bright star safe.',
+      tool: FRAMES({ view: 2 }),
+    },
+    {
       sid: 'cosmic-rays',
-      stage: STARS,
       type: 'measure',
-      title: 'Cosmic rays and the saturated star',
+      title: 'Cosmic rays and full pixels',
       body: `Choose “Cosmic rays masked”. The instrument flags pixels that stand far
              above their neighbors, which a star, smooth over several pixels, does
              not. Read the number of <strong>cosmic-ray pixels flagged</strong>
@@ -360,55 +441,20 @@ const WHAT_A_CCD_RECORDS = {
       tool: FRAMES({ view: 7 }),
     },
     {
-      sid: 'the-saturated-star',
-      stage: STARS,
-      type: 'question',
-      kind: 'choice',
-      title: 'The star that is too bright',
-      body: `Look at star D in the table. Its calibrated light is about 1.1 million
-             electrons, against a truth of 1.8 million, and its error bar is the
-             smallest of the four relative to its light.`,
-      prompt:
-        'Why is the measured light of star D 39 percent too low, with a tiny error bar?',
-      options: [
-        'The flat was wrong at the star’s place',
-        'The cosmic-ray mask removed part of the star',
-        'Its brightest pixels filled to the full well and stopped counting; the light they lost is gone, and the error bar knows only about noise',
-        'A brighter star has a larger aperture correction',
-      ],
-      answer: 2,
-      misconceptions: [
-        {
-          id: 'mask',
-          option: 1,
-          say: 'The mask flags single pixels that stand out sharply, and a star’s core does not. The 13 saturated pixels are the star’s own.',
-        },
-        {
-          id: 'aperture-correction',
-          option: 3,
-          say: 'An aperture correction is a small, known fraction. Here 39 percent is missing, from the pixels that were full.',
-        },
-      ],
-      hints: [
-        'How many electrons can one pixel hold, and what happens to a pixel that receives more?',
-      ],
-      because:
-        'A pixel holds at most the full well, 50,000 electrons here. Light beyond it is lost, not stored, so the measured light is a lower limit. The error bar counts photon and read noise only; it cannot know about charge that was never recorded. The cure is a shorter exposure, not a calibration.',
-      tool: FRAMES({ view: 6 }),
-    },
-    {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
+      evidence: [{ step: 'cosmic-rays', field: 'saturated' }],
+      compare:
+        'Set your prediction beside the table: star D reads about 1.1 million electrons, with an error bar of about a thousand, against a truth of 1.8 million, and nothing here refuses it. The Saturated Star takes up how a photometry tool refuses such a star and which exposure keeps it safe.',
       body: `A bias frame gives the offset (500 counts) and the read noise (8
              electrons); a dark gives the dark current (0.1 electron a second a
              pixel); a flat gives the sensitivity of every pixel, the corner
              receiving about 76 percent of the center’s light. The bias and the
              dark are subtracted, and the flat is divided last. Star B, near a
-             corner, read 12 percent low until the flat raised it by 14 percent; a cosmic ray
-             is flagged because it is sharp, and a saturated star cannot be
-             repaired.
+             corner, read about 12 percent low until the flat raised it by about 14 percent; a cosmic ray
+             is flagged because it is sharp, and a star that fills its pixels cannot
+             be repaired by any calibration (The Saturated Star takes that up).
              \n\nThe camera is <strong>synthetic</strong>: every number is from a
              stated model, with no blooming, no nonlinearity, one flat for every
              color and a perfectly round star. A real camera adds all of these,
