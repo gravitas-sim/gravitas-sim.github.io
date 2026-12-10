@@ -610,7 +610,6 @@ const STAR_FIT = {
     ];
     const r = f.res;
     if (f.waiting) {
-      // The rows a reading names are there while the Earth's positions load, holding no number.
       rows.push(
         { id: 'parallax', label: t('imgW.p.row.parallax'), value: '-' },
         { id: 'distance', label: t('imgW.p.row.distance'), value: '-' }
@@ -625,7 +624,6 @@ const STAR_FIT = {
         : 'imgW.p.no.other';
       rows.push(
         { label: t('imgW.refused'), value: r.code, emphasis: true },
-        // The row a reading names is there in a refusal too, holding no number.
         { id: 'parallax', label: t('imgW.p.row.parallax'), value: '-' },
         {
           label: t('imgW.p.row.no'),
@@ -902,7 +900,6 @@ const BINARY_FIT = {
         { label: t('imgW.refused'), value: r.code, emphasis: true },
         {
           id: 'why',
-          // The number a reading takes from a refusal for inconsistent residuals is its chi-square.
           ...(r.code === 'inconsistent' ? { text: fix(d.chi2, 0) } : {}),
           label: t('imgW.o.row.no'),
           value: t(key, {
@@ -919,7 +916,6 @@ const BINARY_FIT = {
           }),
         }
       );
-      // The rows a reading names are there in a refusal too, holding no number.
       rows.push(
         { id: 'period', label: t('imgW.o.row.period'), value: '-' },
         { id: 'periodErr', label: t('imgW.o.row.periodErr'), value: '-' }

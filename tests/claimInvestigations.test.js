@@ -516,17 +516,9 @@ describe('predictions carry authored feedback, and every computed sentence is tr
   );
   test('every validate message of the three lessons has a Spanish sentence', () => {
     const read = f => fs.readFileSync(path.join(root, f), 'utf8');
-    const main = read('js/data/investigations/measurement-sequence.js');
-    const depth = read('js/data/investigations/depth/measurement-sequence.js');
-    const cut = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b));
-    const parts = [
-      cut(main, 'export const WHAT_IS_A_MEASUREMENT = {', 'const SP ='),
-      cut(
-        depth,
-        'export const WHAT_IS_A_MEASUREMENT_DEEPER',
-        'export const HOW_FAR'
-      ),
-    ];
+    const main = read('js/data/investigations/measurement-claims.js');
+    const depth = read('js/data/investigations/depth/measurement-claims.js');
+    const parts = [main, depth];
     let count = 0;
     for (const part of parts) {
       const re = /message:\s*(?:\n\s*)?'((?:[^'\\]|\\.)*)'/g;
@@ -541,7 +533,7 @@ describe('predictions carry authored feedback, and every computed sentence is tr
   });
   test("the table of standard errors in the lesson files is the instrument's", () => {
     const src = fs.readFileSync(
-      path.join(root, 'js/data/investigations/measurement-sequence.js'),
+      path.join(root, 'js/data/investigations/measurement-claims.js'),
       'utf8'
     );
     const at = src.indexOf('const SE4 = [');

@@ -53,7 +53,8 @@ export default {
         { label: 'El periodo que elegiste' },
         { label: 'La magnitud de la recta con ese periodo' },
         {
-          label: 'A qué distancia de tu valor están las cefeidas dibujadas cerca',
+          label:
+            'A qué distancia de tu valor están las cefeidas dibujadas cerca',
         },
       ],
     },

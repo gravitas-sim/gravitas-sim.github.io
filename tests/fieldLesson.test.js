@@ -13,7 +13,11 @@ import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { withAllDepths } from '../js/investigations/depthAll.js';
 import { SEQUENCES } from '../js/data/investigations/sequences.js';
 import * as EN from '../js/data/investigations/measurement-sequence.js';
-import * as ES from '../js/data/investigations/es/measurement-sequence.js';
+import * as ES_SEQUENCE from '../js/data/investigations/es/measurement-sequence.js';
+import * as ES_IMAGES from '../js/data/investigations/es/measurement-images.js';
+
+// The Spanish of the three image lessons sits in its own file, beside the shared one.
+const ES = { ...ES_SEQUENCE, ...ES_IMAGES };
 import * as DEEP from '../js/data/investigations/depth/measurement-sequence.js';
 import * as DEEP_ES from '../js/data/investigations/depth/es/measurement-sequence.js';
 
