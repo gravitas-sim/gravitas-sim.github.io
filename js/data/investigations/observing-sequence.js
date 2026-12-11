@@ -1761,7 +1761,7 @@ export const A_NIGHT_AT_THE_TELESCOPE = {
             'Choose “Las Cumbres 1.0 m, V”, brightness 19, a target of 50, one exposure and an airmass of 1.1, then take “Total exposure” and “Noise budget: the target’s photons”.',
         };
       },
-      tool: NIGHT_EXP(),
+      tool: { ...NIGHT_EXP(), start: {} }, // opens on the planner's defaults
     },
     {
       sid: 'choose-and-expose',
