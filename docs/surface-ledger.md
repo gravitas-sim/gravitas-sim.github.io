@@ -41,9 +41,9 @@ Every published surface has one row in [`surface-ledger.json`](surface-ledger.js
 | Disposition    | Rows |
 | -------------- | ---: |
 | OPEN           |   35 |
-| REVISED        |   39 |
+| REVISED        |   42 |
 | REVIEWED CLEAR |   11 |
-| DEFERRED       |    7 |
+| DEFERRED       |    4 |
 | NOT A SURFACE  |    0 |
 
 ## page (31)
