@@ -14,6 +14,8 @@ import {
 } from '../js/i18n/computingMessagesEs.js';
 import { templateKey, translate } from '../js/i18n/messageSpeech.js';
 import { loadInvestigation } from '../js/data/investigations/loaders.js';
+import { withDepth } from '../js/investigations/depth.js';
+import { emptyProbeContext } from '../js/authoring/rules.js';
 import {
   MESSAGES,
   catalogueOf,
@@ -114,6 +116,47 @@ describe('the checks of every lesson answer in Spanish', () => {
       for (const u of unresolved)
         open.push(`${rel(f)}:${u.line}: ${u.why}: ${u.source}`);
     expect(open).toEqual([]);
+  });
+});
+
+describe('what the checks really return', () => {
+  /** Values to run a step's check over: nothing, nothing sensible, and the answer each field wants. */
+  const valuesOf = step => {
+    const fields = step.fields ?? [];
+    const want = Object.fromEntries(
+      fields.map(f => [
+        f.id,
+        Number(String(f.want ?? '').replace(/[^0-9eE+\-.]/g, '')),
+      ])
+    );
+    const all = n => Object.fromEntries(fields.map(f => [f.id, n]));
+    return [{}, all(NaN), all(0), all(1), all(0.5), all(42), all(1234.5), want];
+  };
+
+  test('every sentence a check of a finished lesson returns on those values has its Spanish', async () => {
+    await setLocale('es', { persist: false });
+    const missing = [];
+    for (const id of ids) {
+      if (PENDING.includes(id)) continue;
+      // The English checks say it in English; the Spanish lesson is asked for the rest.
+      const en = await withDepth(await loadInvestigation(id, 'en'), 'en');
+      const es = await withDepth(await loadInvestigation(id, 'es'), 'es');
+      for (const step of en.steps) {
+        if (!step.validate) continue;
+        for (const values of valuesOf(step)) {
+          let got;
+          try {
+            got = step.validate(values, emptyProbeContext(), undefined);
+          } catch {
+            continue;
+          }
+          const text = got?.message;
+          if (typeof text === 'string' && text && !covered(es, text))
+            missing.push(`${id}: ${step.sid}: ${text}`);
+        }
+      }
+    }
+    expect([...new Set(missing)]).toEqual([]);
   });
 });
 
