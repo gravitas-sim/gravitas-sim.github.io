@@ -178,7 +178,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3538.0,
+    limit: 3551.3,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -866,7 +866,8 @@ const BUDGETS = [
       '\n\nThe page and lesson wave (D-R4-T4-CI-03): raised from 3474.0 to 3484.6 KB, the production build of the second combined branch by CI (head 81c66a3f9): 3,568,230 bytes gzipped (3484.60 KB), rounded up to 0.1 KB, a grant of 10.6 KB with the cumulative cap raised from 1488.2 to 1498.8 KB. The growth is the content of two rewritten lessons (detectors I, galactic motion); the seven page changes add no deferred bytes. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
       '\n\nThe expansion and composition lessons (D-R4-T4-CI-05): raised from 3484.6 to 3502.5 KB, the production build of the third combined branch by CI (head 16fd90dce): 3,586,535 bytes gzipped (3502.47 KB), rounded up to 0.1 KB, a grant of 17.9 KB with the cumulative cap raised from 1498.8 to 1516.7 KB. The growth is the content of the two rewritten expansion lessons and the composition and census lessons. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
       '\n\nThe observing, strategy, resolution and calibration lessons (D-R4-T4-CI-09): raised from 3502.5 to 3519.7 KB, the production build of the fourth combined branch by CI (head 47e169710): 3,604,072 bytes gzipped (3519.60 KB), rounded up to 0.1 KB, a grant of 17.2 KB with the cumulative cap raised from 1516.7 to 1533.9 KB. The growth is the content of the rewritten observing, survey, resolution and photometric calibration lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
-      '\n\nThe lensing lessons (D-R4-T4-CI-15): raised from 3519.7 to 3538.0 KB, the production build of the fifth combined branch by CI (head fe4ef5d70): 3,622,900 bytes gzipped (3538.0 KB), rounded up to 0.1 KB, a grant of 18.3 KB with the cumulative cap raised from 1533.9 to 1552.2 KB. The growth is the content of the three rewritten gravitational lensing lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.',
+      '\n\nThe lensing lessons (D-R4-T4-CI-15): raised from 3519.7 to 3538.0 KB, the production build of the fifth combined branch by CI (head fe4ef5d70): 3,622,900 bytes gzipped (3538.0 KB), rounded up to 0.1 KB, a grant of 18.3 KB with the cumulative cap raised from 1533.9 to 1552.2 KB. The growth is the content of the three rewritten gravitational lensing lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
+      '\n\nThe detector, selection and image measurement lessons (D-R4-T4-CI-19): raised from 3538.0 to 3551.3 KB, the production build of the sixth combined branch by CI (head 9738927d7): 3,636,431 bytes gzipped (3551.20 KB), rounded up to 0.1 KB, a grant of 13.3 KB with the cumulative cap raised from 1552.2 to 1565.5 KB. The growth is the content of eight rewritten lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.',
   },
 ];
 
