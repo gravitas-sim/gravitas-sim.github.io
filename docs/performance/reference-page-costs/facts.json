@@ -459,8 +459,8 @@
     ]
   },
   "repair": {
-    "commit": "00f55656",
-    "treeClean": true,
+    "commit": "7689d6c1",
+    "treeClean": false,
     "node": "v22.23.5",
     "chromium": "158.0.8127.88",
     "rows": [
@@ -468,7 +468,7 @@
         "fact": "v1",
         "viewport": "1366x800",
         "locale": "en",
-        "height_vh": 60.8,
+        "height_vh": 60.7,
         "pointer_events": null,
         "keyboard_events": 17,
         "keyboard_route": [
@@ -479,7 +479,7 @@
         "fact": "v2",
         "viewport": "1366x800",
         "locale": "en",
-        "height_vh": 60.8,
+        "height_vh": 60.7,
         "pointer_events": 1,
         "keyboard_events": 14,
         "keyboard_route": [
@@ -490,7 +490,7 @@
         "fact": "v3",
         "viewport": "1366x800",
         "locale": "en",
-        "height_vh": 60.8,
+        "height_vh": 60.7,
         "pointer_events": 0,
         "keyboard_events": 0,
         "keyboard_route": []
@@ -576,7 +576,7 @@
         "fact": "v1",
         "viewport": "375x812",
         "locale": "en",
-        "height_vh": 99.5,
+        "height_vh": 99.4,
         "pointer_events": 2,
         "keyboard_events": 11,
         "keyboard_route": [
@@ -587,7 +587,7 @@
         "fact": "v2",
         "viewport": "375x812",
         "locale": "en",
-        "height_vh": 99.5,
+        "height_vh": 99.4,
         "pointer_events": 1,
         "keyboard_events": 8,
         "keyboard_route": [
@@ -598,7 +598,7 @@
         "fact": "v3",
         "viewport": "375x812",
         "locale": "en",
-        "height_vh": 99.5,
+        "height_vh": 99.4,
         "pointer_events": 0,
         "keyboard_events": 0,
         "keyboard_route": []
@@ -630,8 +630,8 @@
         "fact": "v1",
         "viewport": "375x812",
         "locale": "es",
-        "height_vh": 99.8,
-        "pointer_events": 3,
+        "height_vh": 99.7,
+        "pointer_events": 2,
         "keyboard_events": 11,
         "keyboard_route": [
           "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
@@ -641,7 +641,7 @@
         "fact": "v2",
         "viewport": "375x812",
         "locale": "es",
-        "height_vh": 99.8,
+        "height_vh": 99.7,
         "pointer_events": 1,
         "keyboard_events": 8,
         "keyboard_route": [
@@ -652,7 +652,7 @@
         "fact": "v3",
         "viewport": "375x812",
         "locale": "es",
-        "height_vh": 99.8,
+        "height_vh": 99.7,
         "pointer_events": 0,
         "keyboard_events": 0,
         "keyboard_route": []
