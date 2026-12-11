@@ -335,6 +335,7 @@ const W = {
   fOfflineOnly: ['Works offline', 'Funciona sin conexión'],
   fNoData: ['No measured data', 'Sin datos medidos'],
   fClear: ['Clear the filters', 'Quitar los filtros'],
+  fFilters: ['Filters', 'Filtros'],
   fCount: ['shown', 'mostradas'],
   fOf: ['of', 'de'],
   fEmpty: [
@@ -462,6 +463,7 @@ const pageHtml = ({
   body,
   script,
   root = 'main',
+  style = '',
   crumb = `<a href="/teaching/">${w('crumbTeach')}</a> / <a href="/teaching/find/">${w('crumbFind')}</a>`,
 }) => {
   const url = `${SITE}/${path.dirname(file)}/`;
@@ -500,7 +502,7 @@ const pageHtml = ({
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/page.css" />
-    ${STYLE}
+    ${STYLE}${style}
     <!-- shell:head -->
     <!-- /shell:head -->
   </head>
@@ -1287,6 +1289,10 @@ ${section('question', w('actQuestion'), `<p>${plain(question)}</p>`)}
 const opt = (value, { en, es }) =>
   `<option value="${html(value)}" data-en="${html(en)}" data-es="${html(es ?? en)}">${html(en)}</option>`;
 
+const FILTERS_STYLE = `      details.ad-filters > summary { min-height: 26px; padding: var(--space-2) 0; }
+      .ad-set { font-weight: var(--weight-normal); color: var(--text-secondary); }
+`;
+
 function findPage(S, rows) {
   const file = `${BASE}/find/index.html`;
   const subjects = S.library.subjects.filter(s =>
@@ -1313,7 +1319,9 @@ function findPage(S, rows) {
     const kept = options.filter(o => has.has(/value="([^"]*)"/.exec(o)[1]));
     return `<label>${label}<select class="ui-select" id="${id}" data-filter="${key}">${opt('', wt('fAny'))}${kept.join('')}</select></label>`;
   };
-  const filters = `<form class="ad-find" id="adFilters" role="search" aria-label="${html(W.filterTitle[0])}">
+  const filters = `<details class="ui-disclosure ad-filters" id="adFiltersBox">
+<summary>${w('fFilters')} <span class="ad-set" id="adSet"></span></summary>
+<form class="ad-find" id="adFilters" role="search" aria-label="${html(W.filterTitle[0])}">
 ${sel(
   'f-level',
   w('fLevel'),
@@ -1360,6 +1368,7 @@ ${sel('f-data', w('fData'), [opt('none', wt('fNoData')), ...DATA_KINDS.map(k => 
 ${sel('f-offline', w('fOffline'), [opt('yes', wt('fOfflineOnly'))])}
 <button type="button" class="ui-button is-quiet" id="adClear" hidden>${w('fClear')}</button>
 </form>
+</details>
 <p id="adCount" class="doc-note" role="status" aria-live="polite"></p>`;
   const tr = r => {
     const dur = r.duration
@@ -1394,6 +1403,8 @@ ${sel('f-offline', w('fOffline'), [opt('yes', wt('fOfflineOnly'))])}
     eyebrow: w('crumbTeach'),
     lede: plain(wt('findLede')),
     body,
+    // The filters' disclosure: the only rules a page of the family adds to the shared block.
+    style: `\n    <style>\n${FILTERS_STYLE}    </style>`,
     script: `    <script type="module">\n      import { mountShell } from '/js/shell.js';\n      import { mountFind } from '/js/teach/find.js';\n      // The page is written in both languages: show the one this browser chose.\n      try {\n        if ((localStorage.getItem('gravitas_locale') || '').startsWith('es'))\n          document.documentElement.lang = 'es';\n      } catch {\n        /* storage blocked: English */\n      }\n      const refresh = mountFind();\n      mountShell({ onLanguage: () => refresh?.() });\n    </script>\n`,
   }).replace(/<p class="ad-crumb">.*<\/p>\n/, '');
   return { file, html: finish(file, text) };
@@ -1507,9 +1518,6 @@ function guidePage(S) {
   ];
 
   const body = [
-    `<p id="toc-h"><strong>${T('On this page', 'En esta página')}</strong></p>\n<nav class="ad-toc" aria-labelledby="toc-h">${list(
-      toc.map(([id, en, es]) => `<a href="#${id}-h">${T(en, es)}</a>`)
-    )}</nav>`,
     section(
       'minimal',
       T(
@@ -1547,6 +1555,9 @@ function guidePage(S) {
           `Para una plataforma de cursos, Gravitas ${statusStatement('es')}. ${reportCaveat('es')}`
         )
     ),
+    `<p id="toc-h"><strong>${T('On this page', 'En esta página')}</strong></p>\n<nav class="ad-toc" aria-labelledby="toc-h">${list(
+      toc.map(([id, en, es]) => `<a href="#${id}-h">${T(en, es)}</a>`)
+    )}</nav>`,
     section(
       'what',
       T('What you are adopting', 'Qué va a adoptar'),
