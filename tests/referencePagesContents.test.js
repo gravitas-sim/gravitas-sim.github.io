@@ -153,8 +153,8 @@ describe('validation page', () => {
     expect(js).toMatch(/<details class="ui-disclosure">/);
     expect(js).not.toMatch(/<details class="ui-disclosure" open/);
     // It is written into the card (phone) and into the contents (wide), from one list.
-    expect(js).toMatch(/\$\('areas-card'\)/);
-    expect(js).toMatch(/\$\('areas-contents'\)/);
+    expect(js).toMatch(/'areas-card'/);
+    expect(js).toMatch(/'areas-contents'/);
     expect(js).toMatch(/const items = groups/);
   });
 

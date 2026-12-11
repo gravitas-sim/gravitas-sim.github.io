@@ -386,20 +386,18 @@ function paintAreaToc(checks) {
     )
     .join('');
   const head = both(`Areas (${groups.length})`, `Áreas (${groups.length})`);
-  const wide = $('areas-contents');
-  if (wide)
-    wide.innerHTML = `
-    <div class="doc-toc-wide val-areas-wide">
-      <h3>${head}</h3>
-      <ul>${items}</ul>
-    </div>`;
-  const narrow = $('areas-card');
-  if (narrow)
-    narrow.innerHTML = `
-      <details class="ui-disclosure">
-        <summary>${head}</summary>
-        <ul>${items}</ul>
-      </details>`;
+  const put = (id, html) => {
+    const el = $(id);
+    if (el) el.innerHTML = html;
+  };
+  put(
+    'areas-contents',
+    `<div class="doc-toc-wide val-areas-wide"><h3>${head}</h3><ul>${items}</ul></div>`
+  );
+  put(
+    'areas-card',
+    `<details class="ui-disclosure"><summary>${head}</summary><ul>${items}</ul></details>`
+  );
 }
 
 /**
