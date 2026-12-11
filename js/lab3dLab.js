@@ -1504,9 +1504,6 @@ async function init() {
   state.trailPoints = weak ? 400 : 2000;
   const asked = new URL(location.href).searchParams.get('system');
   if (asked && REFERENCES.some(r => r.id === asked)) state.choice = asked;
-  // A name the lab does not have is said, not passed over (see the open below).
-  const unknownAsked =
-    asked && state.choice !== asked ? asked.slice(0, 24) : null;
   retranslate();
   setupScene();
 
@@ -1638,9 +1635,9 @@ async function init() {
   if (guide) openGuides({ id: guide, path: params.get('path') });
   else if (saved) openSaved(saved);
   else if (/^#sys\d/.test(location.hash)) openLink(location.hash);
-  else if (unknownAsked && !embed)
+  else if (asked && asked !== state.choice && !embed)
     open(state.choice).then(() =>
-      notice(t('l3.status.noSystem', { name: unknownAsked }), true, 'error')
+      notice(t('l3.status.badLink', { why: asked.slice(0, 24) }), true, 'error')
     );
   else open(state.choice);
   embed?.kit.startBridge({
