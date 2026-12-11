@@ -4031,7 +4031,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "c4b04188dd884d897cf92f4a0dfa50640528784c606f958fe3a3241c9d477cf2"
+      "hash": "40c724e4c9407c674c4734299a396fe299d2798a3e1f76fac5488f18d6132129"
     },
     {
       "id": "investigation:how-old-is-this-white-dwarf",
@@ -7028,7 +7028,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "65942c9267be7928d9e20d3532c014757889bdd784fed512ea56f0856818488f",
+      "hash": "e93c55a38d8f2f45142ceb256e317f7366f9057c4460a7901183fd98bb50a098",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8685,7 +8685,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "66daba580b1dac497e9b20f74700af2ccc053ab4b4788b20fdda1d9a39ab7176"
+      "hash": "c4cd6cda0f7e90c86c1bd70ad2bfa0f755b12ef4984072e89dac421c89feae01"
     },
     {
       "id": "investigation:the-saturated-star",

@@ -6,7 +6,11 @@ import SUN_D from '../js/data/investigations/depth/the-suns-motion.js';
 import SUN_D_ES from '../js/data/investigations/depth/es/the-suns-motion.js';
 import DISK from '../js/data/investigations/the-rotating-disk.js';
 import DISK_ES from '../js/data/investigations/es/the-rotating-disk.js';
-import DISK_D from '../js/data/investigations/depth/the-rotating-disk.js';
+import DISK_D, {
+  ROTATION_DOTS,
+  READING_SLACK,
+  readingBand,
+} from '../js/data/investigations/depth/the-rotating-disk.js';
 import DISK_D_ES from '../js/data/investigations/depth/es/the-rotating-disk.js';
 import CL from '../js/data/investigations/cluster-membership.js';
 import CL_ES from '../js/data/investigations/es/cluster-membership.js';
@@ -380,6 +384,58 @@ describe('the rotating disk', () => {
       s.fields[1].misconceptions[0].when.setting.mdisk.min
     ).toBeGreaterThan(10.9);
   });
+  test('the radii and speeds the mass step reads are the plotted points', () => {
+    const m = step(DISK_D, 'mass-at-two-radii');
+    // The lesson's table of dots is the instrument's rotation curve.
+    expect(ROTATION_DOTS).toHaveLength(pts().length);
+    pts().forEach((q, i) => {
+      expect(ROTATION_DOTS[i][0]).toBeCloseTo(q.r, 2);
+      expect(ROTATION_DOTS[i][1]).toBeCloseTo(q.v, 1);
+    });
+    const outer = { r2: 16.05, v2: 320.7 };
+    const inner = { r1: 4.51, v1: 247.9 };
+    // Reading a dot is accepted at every plotted radius, as inner or as outer
+    // radius (with a partner far enough from it), and the same dot read
+    // wrongly by more than the slack is refused.
+    for (const [r, v] of ROTATION_DOTS) {
+      if (r < 10)
+        expect(m.validate({ r1: r, v1: v, ...outer }).level).toBe('ok');
+      if (r > 8)
+        expect(m.validate({ ...inner, r2: r, v2: v }).level).toBe('ok');
+      for (const d of [-READING_SLACK - 1, READING_SLACK + 1]) {
+        if (r < 10)
+          expect(m.validate({ r1: r, v1: v + d, ...outer }).level).toBe(
+            'error'
+          );
+        if (r > 8)
+          expect(m.validate({ ...inner, r2: r, v2: v + d }).level).toBe(
+            'error'
+          );
+      }
+    }
+    // The band is the slack at a dot and the gap between neighbours midway.
+    const [a, b] = [ROTATION_DOTS[12], ROTATION_DOTS[13]];
+    expect(readingBand(a[0])).toEqual([
+      a[1] - READING_SLACK,
+      a[1] + READING_SLACK,
+    ]);
+    const [lo, hi] = readingBand((a[0] + b[0]) / 2);
+    expect(lo).toBeCloseTo(a[1] - READING_SLACK, 6);
+    expect(hi).toBeCloseTo(b[1] + READING_SLACK, 6);
+    // A radius between two dots takes a speed between them.
+    expect(m.validate({ ...inner, r2: 15.3, v2: 290 }).level).toBe('ok');
+    expect(m.validate({ ...inner, r2: 15.3, v2: 200 }).level).toBe('error');
+    // The two speeds the page gave an 'ok' to before, swapped, gave masses
+    // in the wrong order; neither reading is the plotted one.
+    expect(m.validate({ r1: 4.51, v1: 340, r2: 14.59, v2: 180 }).level).toBe(
+      'error'
+    );
+    // The dots the page tells the student to read give the larger mass outside.
+    const m1 = m.fields.find(x => x.id === 'm1');
+    const m2 = m.fields.find(x => x.id === 'm2');
+    const ok = { r1: 4.51, v1: 247.9, r2: 14.59, v2: 251.4 };
+    expect(m2.compute(ok)).toBeGreaterThan(m1.compute(ok));
+  });
   test('the deeper steps: the mass at two radii and the halo share under two disks', () => {
     const m = step(DISK_D, 'mass-at-two-radii');
     const o = { r1: 4.5, v1: 248, r2: 14.6, v2: 251 };
@@ -387,6 +443,14 @@ describe('the rotating disk', () => {
     expect(m.validate({ ...o, r2: 22 }).message).toMatch(/inside them/);
     expect(m.validate({ ...o, r2: 5 }).message).toMatch(/half as far again/);
     expect(m.validate({ ...o, v2: 40 }).message).toMatch(/vertical axis/);
+    // A speed inside the 180 to 340 band that is not what the points show at
+    // that radius is refused, and the message sends the student back to the plot.
+    const swapped = m.validate({ r1: 4.51, v1: 340, r2: 14.59, v2: 180 });
+    expect(swapped.level).toBe('error');
+    expect(swapped.message).toMatch(/inner and outer speeds/);
+    expect(swapped.message).toMatch(/horizontal axis/);
+    expect(m.validate({ ...o, v1: 300 }).message).toMatch(/^Your inner speed/);
+    expect(m.validate({ ...o, v2: 200 }).message).toMatch(/^Your outer speed/);
     // M = v² r / G, in 10^10 solar masses: the page works it out.
     const m1 = m.fields.find(x => x.id === 'm1');
     expect(m1.compute(o)).toBeCloseTo((248 * 248 * 4.5) / 4.3e-6 / 1e10, 6);
