@@ -740,7 +740,7 @@ const CONTENT = {
       },
       {
         heading: 'A density is a hint, not a composition',
-        body: 'Below 1.8 g/cm³ is volatile-rich by convention; hydrogen and helium cannot be told from water ice by density, and a large planet is less dense than its material would be in a small one. No composition curve is drawn: none was supplied.',
+        body: 'Below 1.8 g/cm³ is volatile-rich by convention, and hydrogen and helium cannot be told from water ice by density. No composition curve is drawn: none was supplied.',
       },
     ],
     features: [
