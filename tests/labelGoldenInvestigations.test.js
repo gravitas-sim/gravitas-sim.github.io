@@ -225,7 +225,7 @@ describe('what the recording can tell apart', () => {
     for (const site of [
       'js/investigations/plotView.js:26:9',
       'js/investigations/plotView.js:426:14',
-      'js/investigations/stepView.js:958:13',
+      'js/investigations/stepView.js:961:13',
       'js/observatory/guides/core.js:361:27',
     ])
       expect(at(site).hyphen).toBe(true);
