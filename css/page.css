@@ -419,27 +419,13 @@
     columns: 2;
     column-gap: var(--space-6);
   }
-  .val-tasks li {
-    margin-bottom: var(--space-3);
-  }
   .val-find-narrow {
-    margin-top: var(--space-1);
+    display: none;
   }
-  .val-find-narrow details {
-    border-top: 0;
+  .val-find-narrow ul {
+    margin: 0;
     padding: 0;
-  }
-  /* The flex summary has lost its marker: a chevron, not read aloud. */
-  .val-find-narrow summary::before {
-    content: '\25B8' / '';
-    margin-right: var(--space-2);
-    color: var(--accent);
-  }
-  .val-find-narrow details[open] > summary::before {
-    content: '\25BE' / '';
-  }
-  .val-tasks .val-now {
-    margin-top: var(--space-4);
+    list-style: none;
   }
 
   .val-toc-n {
@@ -466,6 +452,9 @@
     }
     .val-find-wide {
       display: none;
+    }
+    .val-find-narrow {
+      display: block;
     }
     .doc-tasks {
       padding: var(--space-3) var(--space-4);
