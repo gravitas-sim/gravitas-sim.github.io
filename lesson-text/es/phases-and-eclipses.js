@@ -124,3 +124,13 @@ export default {
     },
   },
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/phases-and-eclipses.js'),
+        () => import('../messages/phases-and-eclipses.js'),
+      ]),
+    () => {}
+  );
