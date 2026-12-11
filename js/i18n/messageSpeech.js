@@ -27,14 +27,14 @@
 
 /** A number as a check writes it: a minus sign, thousands commas, a decimal point. */
 export const NUMBER =
-  /−?\d+(?:,\d{3})+(?:\.\d+)?(?:e[+−-]?\d+)?|−?\d+(?:\.\d+)?(?:e[+−-]?\d+)?/g;
+  /(?:(?<![\w.)\]])-|−)?\d+(?:,\d{3})+(?:\.\d+)?(?:e[+−-]?\d+)?|(?:(?<![\w.)\]])-|−)?\d+(?:\.\d+)?(?:e[+−-]?\d+)?/g;
 
 /**
  * A number a check took from the app's own formatter (js/format.js fixed()),
  * which has already written it in the reader's language: a decimal comma in
  * Spanish and no grouping. A plain digit string from the code is read too.
  */
-const LOCAL = /−?\d+(?:[.,]\d+)?/g;
+const LOCAL = /(?:(?<![\w.)\]])-|−)?\d+(?:[.,]\d+)?/g;
 
 /**
  * The key of a sentence, its numbers cut out (FNV-1a over the text).
