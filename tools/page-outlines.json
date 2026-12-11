@@ -406,6 +406,7 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
         "navigation:On this page",
         "region+",
         "contentinfo"
