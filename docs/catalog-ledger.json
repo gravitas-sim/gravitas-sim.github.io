@@ -5874,23 +5874,89 @@
         "failed_legs": [],
         "register": ["D-R10-231-02"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-396-04",
+          "owner": 396,
+          "note": "Step star-share-hunt: the task is to find the setting at which the star’s share of the density’s variance is nearest half, and the panel prints no density share (only the mass’s, which reaches half at 2 percent); a stop at 2 is told the star’s share is well under half. The keyed 3.5 percent needs the share worked out from the density’s uncertainty at each setting. A lesson and instrument edit (a Share row on the density, or a reworded task)."
+        },
+        {
+          "ref": "D-R4-396-04",
+          "owner": 396,
+          "note": "Step record-verdict: at the advanced depth the-eclipse is laid before it and its body says “the candidate of the last step”. Step the-depth (quantitative): its answer, 1.40 percent, is stated in two-methods-one-planet, laid directly before it."
+        },
+        {
+          "ref": "D-R4-396-05",
+          "owner": 396,
+          "note": "Spanish, step the-eclipse: the body breaks after “no se comparó ninguna tabla publicada).” into a fragment (“preparado con la luz reflejada en suponer ninguna.”) and its feedback quotes the panel’s option as “en suponer ninguna”; the step title Qué necesita los dos and its question agree badly (necesita … y …). A Spanish wording change, for a fluent reader to settle. The deeper steps the-depth and the-eclipse do not name the choice the student makes (depth/decision, held in tools/lesson-standard-ratchet.json)."
+        }
+      ],
+      "questions": {
+        "Q1": "At the core the student follows one synthetic hot Jupiter through its methods: reads what a transit gives (a radius ratio of 0.118, a depth of 1.40 percent, an orbit of 9.04 stellar radii, a period of 3.52 days) and what the velocity curve gives (85.6 m/s) and says that a density needs both; sets the star’s uncertainties from exact to 5 and 3.5 percent and takes the density (0.365 g/cm³) and its one-sigma uncertainty (0.050) from the joint-fit panel by reading capture; raises the star’s two uncertainties together to find the setting at which the star’s share of the density’s variance is closest to half (3.5 percent, 47 percent); writes the density’s record (value, uncertainty, method, assumption) from those readings; says whether a candidate that passes the three vetting tests is validated (no); writes the candidate’s record; and sets the two records beside the rows a report carries. The quantitative depth (1 step) squares the radius ratio (0.1184) to the depth (1.40 percent); the advanced depth (1 step) reads the brightness temperature of a synthetic planet in the 3.2 to 4.0 micron band (about 2094 K, with reflected light set to assume none) and notes what its record must carry.",
+        "Q2": "Each step names its panel and controls: the joint-fit panel’s two stellar uncertainties and correlation (opened with the star taken as exact so the student sets 5 and 3.5 percent), the vetting panel’s Candidate control, and at the advanced depth the atmosphere-eclipse panel’s Planet, My blackbody temperature and Reflected light. The canvas is quiet and stages nothing (D-R4-396-04). The two record steps are written answers marked against a rubric and need the readings of read-the-record and star-share-hunt (`requires`); the evidence box is not used on them because the tool allows it only on a prediction’s reveal step (D-R4-396-04). No prediction is held.",
+        "Q3": "Panel rows, field labels and prose use the same names and units (Density, Its one-sigma uncertainty, the stars’ uncertainties in percent; g/cm³ for density, Jupiter masses and radii) and the numbers the lesson states agree with the panels’ readout, run in node: mass 0.684 ± 0.024, radius 1.325 ± 0.064, density 0.365 ± 0.050, and with the data alone ± 0.037 at a star taken as exact; the density share of the variance by setting (0, 7, 23, 47, 64, 82, 91 percent at 0, 1, 2, 3.5, 5, 8, 12) from js/jointField.js, so 3.5 percent is the setting nearest half; the atmosphere-eclipse band C reading 2094 K (95 percent 2063 to 2125). tests/exoplanetCloseout.test.js and tests/jointLessons.test.js pass. The Spanish has the English steps one for one (8 core and 2 deeper; options, hints, misconceptions and fields equal in number) with one broken sentence (see open_items). No fluent Spanish reader has read it (NOT RUN).",
+        "Q4": "The student decides what a record carries. record-density and record-verdict each ask for four parts (value, uncertainty, method, assumption) from the student’s own readings and mark them against a rubric that credits what the panel supports and leaves out what it does not (a verdict of survived the tests and not validated, with no number the tests do not give); star-share-hunt asks the student to stop at a setting of the star’s uncertainty. Stated weakness: star-share-hunt has one accepted setting on a stepped ladder (3.5 ± 0.2) and tells the student which side a wrong stop is on, so it is a search and not a free choice; the readings are supplied by the panel; and the records are the only place the student chooses what to claim.",
+        "Q5": "The quantitative depth (1 step) turns the transit’s radius ratio into the depth (0.1184 squared, 1.40 percent: a planet a tenth of the star’s radius blocks a hundredth of its light). The advanced depth (1 step) reads a fourth method, an eclipse, as a brightness temperature (about 2094 K in the 3.2 to 4.0 micron band), says it is a bound under stated assumptions (a uniform blackbody, no reflected light, one isothermal layer) and that its record carries the assumption that all of the eclipse depth is the planet’s own glow; reflected light would make the temperature lower."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. The captured fields of read-the-record carry no `want`, and star-share-hunt has a validator and no cue.",
+        "L2": "HOLDS for the two record steps: read-the-record is judged neutral by the mechanical rule (the panel opens with the star taken as exact, 0.037 on the density row, not the 0.050 it asks for) and star-share-hunt opens at 0 for both uncertainties (unmapped, but the density row reads 0.037, not the answer). DOES NOT HOLD for the-eclipse: the atmosphere-eclipse panel opens at the step’s own values with the band C brightness temperature already reading 2094 K, the answer it asks for, so the step is a reading by design; and the-depth’s joint-fit panel carries no depth row, so its answer is not on screen. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "DOES NOT HOLD in two places. (1) star-share-hunt asks the student to “watch the share of the density’s variance that is the star’s”, but the joint-fit panel prints no such row: the only share it prints is the mass’s, which is 51 percent at 2 percent (the density’s is 23) and 76 percent at 3.5 (the density’s is 47). A student who steps the two uncertainties up and stops where the printed share reaches half stops at 2, and a stop at 2 is told by the check that the star’s share is “still well under half”, which contradicts the number on screen; the keyed 3.5 is reached only by working out the density’s share from its uncertainty at each setting (0.037, 0.038, 0.042, 0.051). (2) At the advanced depth the-eclipse is laid between a-dip-is-a-candidate and record-verdict, so the body of record-verdict (“The candidate of the last step passed odd and even dips, a second eclipse half an orbit later…”) points at the eclipse step, not the candidate. The two records are written before the closing read sets them beside the report’s rows. Read from the step definitions and from laying the three depths out in node.",
+        "L4": "DOES NOT HOLD at the quantitative depth: the-depth asks for the depth of the dip (1.40 percent) from the radius ratio, and the first step of the lesson, laid directly before it, states “a radius ratio of 0.118, a depth of 1.40 percent”. At the core the answers the student is asked for (the density 0.365 and its 0.050, the setting 3.5) are not printed in a body, option or hint before the step asks; the closing read prints them after the records are written (0.365 ± 0.050 and the mass and radius rows), which is where they belong, and the rubrics of the two written steps quote the readings for the marker (instructor-facing).",
+        "L5": "The instructor text (INSTRUCTOR in js/data/investigations/exoplanet-sequence.js, the module the student’s lesson loads) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The authored misconception texts show with wrong-answer feedback only: what-needs-both (period, ratio) and a-dip-is-a-candidate (enough, never); the two written steps carry rubrics and rubricCriteria for the instructor and no authored reading feedback."
+      },
+      "task_rule_items": [
+        "T1: the density and its uncertainty of read-the-record are taken by capture from the panel’s rows; star-share-hunt types the one setting the student stopped at; record-density and record-verdict are written, so no number is typed that is already on screen except the-depth’s squared ratio, which is a hand calculation.",
+        "T2: no prediction is held; the two written records are the commitments.",
+        "T3: the student varies one thing at a time: the star’s two uncertainties, from exact up (set to 5 and 3.5 percent, then stepped together), with the correlation, mass and radius held; the reading of the density’s uncertainty at each setting is the experiment.",
+        "T4: the transfer is the vetting record (a different synthetic system from the density’s) and, at the advanced depth, the fourth method (an eclipse) with the assumption its record must carry.",
+        "T5: authored feedback on what-needs-both (2) and a-dip-is-a-candidate (2); the two record steps carry rubrics, the measure steps the validators’ messages, which say which side of the target a wrong stop is on.",
+        "T6: the canvas is quiet (`canvas: quiet`) and the staged stars are gone from every step (D-R4-396-04)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "REDESIGN: the student writes the record each method owes (register D-R4-396-04 and -05; PR 936). the-star-share, what-the-star-costs and a-worse-star, which replayed What Is It Made Of? and opened at their answers, are retired with successor star-share-hunt; read-the-record is reworded in place so the panel opens with the star taken as exact; record-density and record-verdict are inserted as written records; the-record becomes the comparison with the student’s own two records; the stated time band goes from 10-14 to 12-16 minutes; the canvas is quiet. The three retirements are in the module’s `retired` map with the 3.1 wording in both languages. Defects found on the read are in L3 and L4 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "two-methods-one-planet",
+          "change": "REVISED: the staged star is removed and the step is on a quiet canvas; no wording changed (PR 936)."
+        },
+        {
+          "sid": "what-needs-both",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
+        },
+        {
+          "sid": "read-the-record",
+          "change": "REWORDED: the panel opens with the star’s uncertainties at 0 and the student sets 5 and 3.5 percent before taking the density and its uncertainty by reading capture (the new densitySigma row); same task, same answer (PR 936)."
+        },
+        {
+          "sid": "star-share-hunt",
+          "change": "REPLACES the-star-share, what-the-star-costs and a-worse-star: a measure step; the student raises the star’s two uncertainties together from 0 and enters the setting at which its share comes closest to half (3.5 percent), a setting above or below being told which side it is on. The three old ids are in the `retired` map with this successor, 3.1, in both languages (PR 936)."
+        },
+        {
+          "sid": "record-density",
+          "change": "INSERTED: a short answer with a rubric: the density’s value, uncertainty, method and assumption from the student’s own readings (PR 936)."
+        },
+        {
+          "sid": "a-dip-is-a-candidate",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
+        },
+        {
+          "sid": "record-verdict",
+          "change": "INSERTED: a short answer with a rubric: the candidate’s verdict (survived the three tests, not validated), method and assumption (PR 936)."
+        },
+        {
+          "sid": "the-record",
+          "change": "REWORDED: it is now the comparison with the student’s own two records and the rows a report carries (PR 936)."
+        },
+        {
+          "sid": "the-eclipse",
+          "change": "REWORDED: it stays a worked example and adds the assumption a record must carry (no reflected light); its worked answer is extended (PR 936)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 936,
+      "hash": "c6d35cc41256b245df62796a308c0837a74d1ac496e072f34b69a39b588f99b8"
     },
     {
       "id": "investigation:orbital-energy",
@@ -6379,23 +6445,97 @@
         "failed_legs": [],
         "register": ["D-R10-228-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-394-01",
+          "owner": 394,
+          "note": "Step read-the-power: asks the student to say whether a 20 percent difference was within reach and has no field for the statement; it opens on H with the 37 percent it asks for already on the odd-even line (the-exclusion-radius likewise opens on G with 0.17 and 0.30 printed). Both are typed readings of a printed line."
+        },
+        {
+          "ref": "D-R4-394-01",
+          "owner": 394,
+          "note": "Step which-test-catches: the body and the explanation of read-the-checklist let the prediction be answered by matching “unequal stars at twice the period” to the first test; inconclusive-is-an-answer is titled with its own answer. Wording changes, so a lesson edit."
+        },
+        {
+          "ref": "D-R4-394-01",
+          "owner": 394,
+          "note": "Step decide-e (feedback of the planet option): “A candidate is rejected, not rejected or undecided” is awkward in English and Spanish. The six deeper steps decide-e to decide-h, read-the-power, justify-the-set, the-exclusion-radius and what-a-pass-leaves do not name the choice the student makes (depth/decision, held in tools/lesson-standard-ratchet.json)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student reads the vetting panel’s three verdicts, each with the reason it gives, for the synthetic candidates a step names (the panel holds eight and the lesson visits all of them). At the core: A, which passes every test, and what that adds up to (not rejected, not validated); B, after predicting which test should catch it (made with the panel still on A), where the odd and even depths and the frames reject it and the second-eclipse test passes; C, rejected by a second eclipse too deep for a planet’s own light; D, which has no frames, so the third test was not run; F, a faint dip where every test says inconclusive. The quantitative depth (5 steps) has the student decide E, G and H from the third line and the “could have seen” figures, read the smallest odd-even difference H’s test could have seen (37 percent of the depth) and write a justified verdict for E, F, G and H; the advanced depth (2 steps) reads G’s offset and exclusion radius (0.17 and 0.30 pixels) and asks for two false positives a passed checklist misses and what validation needs. Every verdict, offset, radius and “could have seen” figure is a readout of the panel; the student computes nothing and types three numbers in all (37; 0.17 and 0.30), each read from a line the panel prints.",
+        "Q2": "Each step names the panel’s Candidate control and what to read. The panel is the vetting checklist (controls Candidate, Show the plots, Plot and Show what made it) and every step opens it with Show what made it off, at every depth. The held prediction is asked with the panel still on A (the body says so) and returns at deep-and-shallow, where the student opens B; the bodies of no-frames, decide-g and decide-h say to decide before turning on Show what made it, and no step requires it. The canvas is quiet and stages nothing (the two placeholder stars are gone from every step, D-R4-394-01), so the panel is the only instrument. At deep-and-shallow the verdict box sets the student’s choice beside the prediction’s explanation.",
+        "Q3": "Panel rows, field labels and prose use the same words (Candidate, Show what made it, pass, fail, inconclusive, not rejected, undecided), and the lesson never calls a candidate a planet: the panel says “not a planet on this evidence” and never “planet”. The numbers the lesson states agree with the panel’s readout, run in node at each step’s opening state: E’s dip at 1.81 pixels, 15.3 sigma (stated 1.8 and 15); G’s dip at 0.17 pixels, 2.0 sigma, with a source farther than 0.30 pixels seen, and the binary truly 0.15 pixels from the target (the panel’s “What made it” line with the control on); H’s odd-even test able to see 0.434 percent, 37 percent of the depth, against a true difference of 20 percent (same line). tests/vettingLessons.test.js passes. The Spanish has the English steps one for one (8 core and 7 deeper; options, hints, misconceptions and fields equal in number at every step, step ids and answers kept in the English file only). No fluent Spanish reader has read it (NOT RUN).",
+        "Q4": "The student decides what each candidate’s checklist supports, and the options include the overclaim (“a planet”, “not rejected, so valid”) and the underclaim (“rejected because a test did not run”, “nothing can be said”), each of which can be picked: at the core what A, C, D and F add up to; at the quantitative depth E, G and H and a written verdict for E, F, G and H with the evidence and the observation that would decide each (rubric-marked). Stated weakness: the panel prints an Overall line (Rejected, Not rejected, Undecided) for every candidate, so for A, B, C, E and F the decision restates a line already on screen; only D, G and H need a judgment beyond it (a test not run, a pass inside the exclusion radius, a pass that could not have seen the effect), and the written justification. The student never chooses what to measure or where to stop.",
+        "Q5": "The quantitative depth (5 steps) decides E (rejected by the frames: the dip is 1.8 pixels out, 15 sigma), G (not rejected and not validated: 0.17 pixels is inside the exclusion radius of 0.30, a pass that is a false positive) and H (undecided: the odd-even pass could only have seen 37 percent of the depth and the true difference is 20 percent), reads H’s 37 percent, and writes a justified verdict for E, F, G and H. The advanced depth (2 steps) reads G’s distance and exclusion radius (0.17 and 0.30 pixels) and, from the line What the thresholds do (seeded ensembles: how often the committed thresholds reject a real planet and a false positive passes), names two false positives these tests pass and what a validated planet needs (a measured mass, or a statistical argument over the false positives that remain) that a passed checklist does not."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. The three typed fields (read-the-power, the-exclusion-radius) have `want` and no hint.",
+        "L2": "HOLDS for the prediction and for the truth control: which-test-catches opens the panel on A (candidate 0), so B’s verdicts are not on screen when it is asked, and Show what made it is off at every step at every depth (the four steps that used to preset it, deep-and-shallow, no-frames, decide-g and decide-h, now open with it off, read from their tool values; tests/vettingLessons.test.js holds that the truth is behind a control and that no verdict says planet). The reading steps open on the candidate they name and print the verdicts the step asks the student to read, which is the task; for read-the-checklist the answer is the panel’s Overall line nearly verbatim (“Not rejected: every test that ran passed. That is not validation: the tests rule out some false positives and leave others”, option 2 of the question). DOES NOT HOLD for the two typed readings: read-the-power opens on H with the odd-even line already printing 0.434 percent, 37 percent of the depth, and the-exclusion-radius opens on G with 0.17 and 0.30 pixels printed on the third line. The mechanical rule leak/opens-at-answer judges neither (tools/neutral-start-map.json has no row for them, so they are unmapped and are not counted as fine). Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "HOLDS for the reveal: the held prediction’s explanation (the odd-even test catches B) is shown with the student’s choice at deep-and-shallow, whose question asks which tests reject B, and the explanation does not state that the frames also reject B or that the second-eclipse test passes; the reveal lands at the next step at every depth. Not clean: (1) which-test-catches says in its body that B’s light comes from a pair of unequal stars whose real period is twice the one shown, and the explanation of read-the-checklist (shown after a right answer) lists the false positives in the order of the three tests, so the prediction can be answered from the two steps before it by matching “unequal stars at twice the period” to the first test; (2) the title of inconclusive-is-an-answer states the answer to the question the step asks (what to conclude about F); (3) the held prediction has no authored misconception, so a wrong guess gets only the explanation. Read from the step definitions and from laying the three depths out in node (the deeper steps hang after inconclusive-is-an-answer and before what-the-checklist-says); not walked as a student.",
+        "L4": "HOLDS for the bodies: the candidate steps say which candidate to open and what to read and print no readout, count, pixel figure or verdict word (D-R4-394-01), decide-h no longer says H is a planet whose depths differ by 20 percent, and the numbers that appear are the alternatives of a choice or the explanation after it (E’s 1.8 pixels and 15 sigma, G’s 0.30 and 0.17, H’s 37 and 20 percent). Not clean: read-the-power asks the student to “say whether a 20 percent difference was within reach” and has no field for it (its one field is the 37; the next step asks for the statement), and the check’s error message states “about 37 percent”; the 20 percent is H’s true difference, which the explanation of decide-h has already given. A wrong answer at decide-e names “a planet” as an option the lesson never grades as right, and its feedback reads “A candidate is rejected, not rejected or undecided”, which is awkward in both languages.",
+        "L5": "The instructor text (INSTRUCTOR in js/data/investigations/vetting-sequence.js, the module the student’s lesson also exports from) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The authored misconception texts show with wrong-answer feedback only (js/investigations/stepView.js); the held prediction has none, and the two written steps carry rubrics and rubricCriteria for the instructor."
+      },
+      "task_rule_items": [
+        "T1: every number the student enters is read from a line the panel prints (the 37 of read-the-power; the 0.17 and 0.30 of the-exclusion-radius); the choice steps ask for none and the core has no typed field.",
+        "T2: one prediction is held: which-test-catches returns at deep-and-shallow with the student’s choice and its explanation; there is no `evidence` box or compare line (K3 in its plain form), and the layout keeps the reveal at the next step at every depth.",
+        "T3: the student varies nothing but which candidate to look at, and the lesson dictates that; Show what made it is the one control that could be varied and the lesson only says when not to use it.",
+        "T4: the transfer is the quantitative depth (E, G, H and the written verdict for E, F, G, H), which applies the checklist to candidates the core did not walk, and the advanced depth’s exclusion radius and limits.",
+        "T5: authored feedback on read-the-checklist (2), deep-and-shallow, a-dip-on-the-target, no-frames, inconclusive-is-an-answer, decide-e, decide-g (2) and decide-h; the held prediction and the two typed readings carry only the validators’ messages.",
+        "T6: the canvas is quiet (`canvas: quiet`) and the two placeholder stars are gone from every step (D-R4-394-01); the panel carries the whole experiment."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: words, scene and openings (register D-R4-394-01; PR 918). Nine steps are reworded so that the candidate bodies say which candidate to open and what to read and carry no readout, count, pixel figure or verdict word; the held prediction is asked with the panel still on A and the step that opens B is its reveal; the four steps that opened with Show what made it on open with it off; the canvas is quiet. No step id changed and no saved answer changes meaning, so the task is not claimed revised beyond the prediction’s new order, its panel state and the quiet scene: REVISED for those. NOT BUILT (D-R4-394-01): Show what made it is not withheld until a decision is recorded, and the decision-beside-the-truth comparison is not drawn for the candidate steps (both need a change to js/vettingWidgets.js). Defects found on the read are in L2 to L4 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-dip-is-a-candidate",
+          "change": "REVISED: the staged placeholder stars are removed and the step is on a quiet canvas; no wording changed (PR 918)."
+        },
+        {
+          "sid": "read-the-checklist",
+          "change": "REWORDED: the body says which candidate it is and what to read (its three verdicts and the summary line) and no longer lists the verdicts; the placeholder stars are removed (PR 918)."
+        },
+        {
+          "sid": "which-test-catches",
+          "change": "REWORDED: retitled Which test should catch B, the body no longer says B alternates or describes its depths, and the panel opens on A so B’s verdicts and plots are not on screen when the prediction is made (PR 918)."
+        },
+        {
+          "sid": "deep-and-shallow",
+          "change": "REWORDED: retitled Read the verdicts for B; it is the step that opens B and the reveal of the held prediction, and it opens with Show what made it off; the body no longer states the depths, the second-eclipse result or the pixel offset (PR 918)."
+        },
+        {
+          "sid": "a-dip-on-the-target",
+          "change": "REWORDED: the body describes the second dip and tells the student to open C and decide, without the depth ratio or the verdicts (PR 918)."
+        },
+        {
+          "sid": "no-frames",
+          "change": "REWORDED: the body no longer says the summary reads not rejected and tells the student to decide before turning on Show what made it, which now opens off (PR 918)."
+        },
+        {
+          "sid": "inconclusive-is-an-answer",
+          "change": "REWORDED: the body no longer says every test says inconclusive and gives the reason; the student reads each verdict and its reason (PR 918)."
+        },
+        {
+          "sid": "what-the-checklist-says",
+          "change": "REVISED: the staged placeholder stars are removed; no wording changed (PR 918)."
+        },
+        {
+          "sid": "decide-e",
+          "change": "REWORDED: the body no longer says E is the same equal-star blend as D; it says E has frames and tells the student to open E and decide (PR 918)."
+        },
+        {
+          "sid": "decide-g",
+          "change": "REWORDED: the body no longer gives the 0.17-pixel offset or the 0.30-pixel radius, and the panel opens with Show what made it off (PR 918)."
+        },
+        {
+          "sid": "decide-h",
+          "change": "REWORDED: the body no longer states that H is a planet whose odd and even depths differ by 20 percent or the three verdicts, and the panel opens with Show what made it off (PR 918)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 918,
+      "hash": "d99db802604230614d7177b845b64cee7e62b5a1cde91de23d60cb0bc7a4103e"
     },
     {
       "id": "investigation:planning-a-transit-campaign",
@@ -8504,6 +8644,11 @@
           "ref": "D-R4-386-01",
           "owner": 386,
           "note": "Step the-distance-twice: The computed verdict and refusal texts of this step have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        },
+        {
+          "ref": "D-R4-412-13",
+          "owner": 386,
+          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
         }
       ],
       "questions": {
@@ -8530,7 +8675,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN.",
+      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand, no file of the row has changed since, and the lesson was not read again here; REVISED would claim a changed task that D-R4-386-01 says is not changed.",
       "step_revisions": [
         {
           "sid": "a-term-for-the-gas",
@@ -9398,23 +9543,93 @@
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-394-02",
+          "owner": 394,
+          "note": "Maintainer’s question: build the controlled pair on blended-binary (a companion-presence setting plus a transit-photometry-style measuring step) or leave it to transit-photometry. Until then the audit’s redesign is the KEEP of D-R4-375-07 plus the REWORD recorded here."
+        },
+        {
+          "ref": "D-R4-394-02",
+          "owner": 394,
+          "note": "Step the-frames: still asks the student to retype the offset the panel prints (T1); it opens on E with 1.81 pixels on the third line. The acceptance entry for this lesson has not recorded what the student decides (acceptance/decision-unreviewed in node tools/lesson-standard.mjs --list), and the deeper steps the-two-depths, the-diluted-radius, the-share-of-the-light and how-faint-is-harmless do not name the choice the student makes (depth/decision)."
+        },
+        {
+          "ref": "D-R4-394-02",
+          "owner": 394,
+          "note": "Spanish, step the-twin: the body reads “El candidato D tiene ninguna imagen”, which is ungrammatical (the English says it has no frames); step the-whole-story ends “a lo que los pasos más profundos ponen números”, which reads awkwardly. A Spanish wording change, for a fluent reader to settle."
+        }
+      ],
+      "questions": {
+        "Q1": "The student works four of the vetting panel’s eight synthetic candidates, each a blend: reads B’s odd and even dips (two sizes that alternate) and says what the alternation says; reads D, which has no frames, and says what can be said of it (nothing rejects it and nothing validates it); reads E’s frames and types how far from the target the light that dips sits (1.8 pixels); reads G’s third line and says what passing the centroid test means inside the exclusion radius; then reads the closing step on the two things a neighbor does to a transit (be the dip, or dilute a real one), with the dilution panel showing a planet measured at 2 Earth radii beside a companion one magnitude fainter. The quantitative depth (2 steps) divides B’s even depth by its odd depth (0.436 over 0.927, 0.47) and works out the true radius behind a companion one magnitude fainter (2.0 R⊕ to 2.37); the advanced depth (2 steps) works out the companion’s share of the light at half a magnitude (about 39 percent) and the contrast at which the correction falls to 1 percent (4.24 magnitudes), each by hand and then checked against the dilution panel’s own rows.",
+        "Q2": "Each step names its panel and what to read: the vetting panel’s Candidate control (B, D, E, G) with Show what made it off at every step, and the dilution panel’s Companion contrast and Radius you measured. The canvas is quiet and stages nothing (the placeholder stage is gone from every step, D-R4-394-02). The three dilution calculations open the panel away from their answers through `tool.start` (contrast 3, 2.5 and 1 magnitude) while the step’s own values stay the check state. There is no held prediction.",
+        "Q3": "Panel rows, field labels and prose use the same words (Candidate, Show what made it, Companion contrast, Radius you measured), and the numbers the lesson states agree with the panels’ readouts, run in node at each step’s state: B’s odd and even depths 0.927 and 0.436 percent (ratio 0.47, 98 sigma apart in the odd-even line); D with no frames; E’s centroid 1.81 pixels (stated 1.8); G’s dip 0.17 pixels inside an exclusion radius of 0.30, with the binary truly 0.15 pixels out; the dilution rows at 1 magnitude (flux ratio 0.398, correction ×1.182, radius 2.36 R⊕ on the panel against 2.37 worked by hand and 2.4 in the closing read). The Spanish has the English steps one for one (6 core and 4 deeper; options, hints, misconceptions and fields equal in number); its text carries one ungrammatical sentence (see open_items). No fluent Spanish reader has read it (NOT RUN).",
+        "Q4": "Not applicable: every step dictates the candidate to open and what to read (B, D, E, G; the dilution values), and the choices are judgments about what a panel shows (what the alternation says, what can be said of D, what passing the centroid test means), each with a keyed answer; the overclaim (“it is a planet”) and the underclaim (“it cannot be anything”) are options but nothing lets the student choose what to measure, where to stop or which setting to use. The quantitative and advanced steps are hand calculations checked against the panel’s own row. No Q4 was written to earn the label.",
+        "Q5": "The quantitative depth (2 steps) takes B’s depth ratio (0.47, the ratio of the two stars’ surface brightnesses) and the radius corrected for a companion one magnitude fainter (square root of one plus the flux ratio 0.398, 1.18, so 2.0 R⊕ becomes 2.37). The advanced depth (2 steps) takes the share of the light that is the neighbor’s at 0.5 magnitude (0.631 over 1.631, 38.7 percent, a radius too small by 1.28) and the contrast at which dilution changes a radius by under a percent (flux ratio 0.0201, 4.24 magnitudes). All four are typed hand calculations; none is read from a panel row."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads.",
+        "L2": "HOLDS for the dilution steps: the-diluted-radius, the-share-of-the-light and how-faint-is-harmless open the panel at contrast 3, 2.5 and 1 magnitude (D-R4-394-02; at the three openings the panel’s rows read a true radius of 1.55 R⊕, a share of 9.1 percent and a correction of ×1.182), none of them the step’s answer; the vetting panel’s Show what made it is off throughout. DOES NOT HOLD for the reading steps: the-frames opens on E with the third line already printing “The dip is 1.81 pixels from the target” (the field asks for it), and odd-and-even and the-two-depths open on B with both depths printed, which is the reading the step asks for. The mechanical rule leak/opens-at-answer judges only the-frames and lists it as unmapped (tools/neutral-start-map.json has no row for it). Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "HOLDS: no step’s explanation or message states the answer of the step after it, and at the deeper depths the hand calculation comes before the closing read that states the same example (the-diluted-radius is laid before the-whole-story, which gives “a planet of 2 Earth radii with a companion one magnitude fainter is a planet of 2.4”; verified by laying the three depths out in node). Not clean: the body of odd-and-even states the principle the answer rests on (“A planet blocks the same fraction of the light at every transit”) beside a question that asks what the alternation says; the lesson has no held prediction, so the first sight of each candidate is a reading, not a test of an expectation. Read from the step definitions; not walked as a student.",
+        "L4": "HOLDS for the bodies: D-R4-394-02 removed the quoted depths, pixel offset, exclusion radius and flux ratio from a-dip-with-company, the-twin, too-close-to-see, the-two-depths and how-faint-is-harmless, and the student reads them from the panel. Not clean: the-frames still asks the student to retype the offset the panel prints (T1; recorded as a later REVISE in D-R4-394-02); the explanation of too-close-to-see gives 0.30 and 0.15 pixels, after the answer. The dilution hand calculations print their answers on the panel once the student sets the check state (radius 2.36 R⊕ at contrast 1), which is how the hand answer is checked.",
+        "L5": "The instructor text (INSTRUCTOR in js/data/investigations/exoplanet-sequence.js, the module the student’s lesson loads) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The authored misconception texts show with wrong-answer feedback only (odd-and-even 2, the-twin 2, too-close-to-see 2); the numeric steps carry feedback classes (close, wrong-order-of-magnitude, off) and a worked answer."
+      },
+      "task_rule_items": [
+        "T1: the-frames asks the student to type an offset the panel prints (1.8 pixels); every other typed number is a hand calculation (a ratio, a corrected radius, a share, a contrast) checked against the panel, not copied from it. The register leaves the-frames as a later REVISE.",
+        "T2: no prediction is held; the first sight of each candidate is a reading.",
+        "T3: the student varies nothing in the vetting steps (the candidate is dictated); at the deeper depths the dilution panel’s contrast and radius are set to the step’s values and the answer is calculated and then compared.",
+        "T4: the transfer is the dilution arc (the closing read and the three advanced and quantitative calculations), which carries the neighbor from being the dip to diluting a real one; the transit-photometry lesson teaches the same case with measuring steps (D-R4-394-02).",
+        "T5: authored feedback on odd-and-even (2), the-twin (2) and too-close-to-see (2); the-frames and the numeric steps carry only validator messages and feedback classes.",
+        "T6: the canvas is quiet (`canvas: quiet`); the placeholder stage is gone from every step (D-R4-394-02)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "REDESIGN audit, decided KEEP (D-R4-375-07, restated in D-R4-394-02; PR 918): no step is retired and no investigation id moves. REVISED for what was built: the placeholder stage is gone from every step (quiet canvas), the dilution steps open off their answers, the quoted depths, pixel offset, radius and flux ratio are out of the bodies, and a-dip-with-company points to Planet or Not? for the checklist itself. The task is not claimed revised. NOT BUILT (D-R4-394-02): the controlled pair of runs on blended-binary (companion absent and present, then the dilution tool), because the scenario has no companion setting to vary; whether to build it here or leave it to transit-photometry is the maintainer’s question and stays open. Defects found on the read are in L2 to L4 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-dip-with-company",
+          "change": "REWORDED: the placeholder stage is removed and B’s quoted depths (0.93 and 0.44 percent) are gone; it points to Planet or Not? for the checklist itself and says what this lesson adds, a neighbor that can be the dip or dilute a real one (PR 918)."
+        },
+        {
+          "sid": "odd-and-even",
+          "change": "REVISED: the placeholder stage is removed; no wording changed (PR 918)."
+        },
+        {
+          "sid": "the-twin",
+          "change": "REWORDED: the placeholder stage is removed and the body no longer quotes D’s depths (0.715 and 0.713 percent) or says every test it was given passes; it tells the student to open D and read the two tests (PR 918)."
+        },
+        {
+          "sid": "the-frames",
+          "change": "REVISED: the placeholder stage is removed; no wording changed (PR 918)."
+        },
+        {
+          "sid": "too-close-to-see",
+          "change": "REWORDED: the placeholder stage is removed and the body no longer gives the 0.17-pixel offset, the 0.30 radius or that G passes all three tests; it tells the student to open G and read the third line (PR 918)."
+        },
+        {
+          "sid": "the-whole-story",
+          "change": "REVISED: the placeholder stage is removed; no wording changed (PR 918)."
+        },
+        {
+          "sid": "the-two-depths",
+          "change": "REWORDED: the body no longer gives B’s two depths; it asks the student to open B and read them (PR 918)."
+        },
+        {
+          "sid": "the-diluted-radius",
+          "change": "REVISED: the dilution panel opens at contrast 3 (`tool.start`) and the step’s own values stay the check state; question and answer unchanged (PR 918)."
+        },
+        {
+          "sid": "the-share-of-the-light",
+          "change": "REVISED: the dilution panel opens at contrast 2.5 (`tool.start`); question and answer unchanged (PR 918)."
+        },
+        {
+          "sid": "how-faint-is-harmless",
+          "change": "REWORDED: the body no longer states the flux ratio 0.0201 (its first hint asks which flux ratio gives a correction of 1.01), and the panel opens at contrast 1 (PR 918)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 918,
+      "hash": "db6d78fd3b1c2c61e1f18ccff9d4daea0f807054d45497c977527b55c3274dd2"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -9607,7 +9822,13 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 348,
+          "note": "Editorial stays OPEN until a wording pass lands, then the hash is re-recorded; or the maintainer accepts the lesson as it is and says so in the register."
+        }
+      ],
       "questions": {
         "Q1": "The student finds, from stretches they take from the panel at four distances of their own (at least a factor of four apart, the slider position kept), that each halving of the distance multiplies the stretch by the same factor; estimates the stretch at a distance they did not use and then reads it; finds from three masses of their own that the stretch goes with the mass once; and finds by moving the slider where stretch equals grip for comet ice and for iron, with the panel's equal-at row and ruler tick withheld. The stretch, balance and Roche panels are closed-form calculations of the lesson's formula, not readings of the scene (D-R4-348-02); only the first panel and the black hole readout are computed from the bodies on the canvas.",
         "Q2": "Each measuring step names the panel and the control (Take reading beside the stretch, the distance slider, the mass slider, the Comet ice and Iron buttons, the highlight slider); the hunt says the panel does not print where the bars meet and that the ratio of stretch to grip is one at the crossing; the canvas is the Earth and Moon through take-the-center-away, quiet from what-the-far-side-arrow, and the black hole scene from the-extreme-case-running-live (tests/tidesLesson.test.js). Not walked as a student.",
@@ -9632,7 +9853,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "REVISED",
-      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN.",
+      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN. Editorial STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the English text was read again and three places still state, before the held Sun-against-Moon prediction, that distance matters more than mass (the explanation of now-change-the-companion, the explanation of what-the-mass-graph-says and the body of the-relationship-written-down); the other defects above were not read again. A ledger change cannot repair wording.",
       "step_revisions": [
         {
           "sid": "choose-four-distances",
@@ -9843,7 +10064,13 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 329,
+          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
+        }
+      ],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
@@ -9858,7 +10085,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "",
+      "reason": "STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 30 core and 6 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
       "step_revisions": [
         {
           "sid": "a-firefly-beside-a-lighthouse",
@@ -10662,7 +10889,13 @@
       "audit": "FOCUSED",
       "scene_class": "engine-integrated stage",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 332,
+          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
+        }
+      ],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
@@ -10677,7 +10910,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN.",
+      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
       "step_revisions": [
         {
           "sid": "you-cannot-put-a-star",
@@ -11575,23 +11808,90 @@
         ],
         "register": ["D-R10-227-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-396-02",
+          "owner": 396,
+          "note": "Step the-stars-share-of-density: the field for the star’s share of the density’s variance (82 percent) has no row on the joint-fit panel to be read from (the panel prints the mass’s share only), and the panel opens with both stellar uncertainties already at the 8 percent the body asks the student to set, so the density’s 0.088 is on screen. Fixing it needs a panel row or a reworded task: a lesson and instrument edit."
+        },
+        {
+          "ref": "D-R4-396-03",
+          "owner": 396,
+          "note": "Step what-the-density-says: the feedback for “nothing else is this light” says water ice is another way to be as light as this planet (0.365 g/cm³); ice is about 0.9 g/cm³ or denser, so it reads as wrong at this density (the class statement below 1.8 is general). A question of science for the maintainer, with D-R4-396-03’s open question."
+        },
+        {
+          "ref": "D-R4-396-02",
+          "owner": 396,
+          "note": "Step what-you-can-now-say: states that the star holds about half the radius’s and the density’s uncertainty, a share no panel prints at the stated star (52 and 46 percent in tests/jointLessons.test.js). The deeper step the-stars-share-of-density does not name the choice the student makes (depth/decision, held in tools/lesson-standard-ratchet.json)."
+        }
+      ],
+      "questions": {
+        "Q1": "At the core the student reads the joint-fit panel’s planet (a synthetic hot Jupiter fitted from four transits and thirty velocities, with the star’s stated mass and radius inside every uncertainty): predicts what a star 13 percent larger does to the planet’s radius and density; moves the stated stellar radius from 1.15 to 1.30 solar radii and takes the planet’s radius (about 1.50 Jupiter radii) and density (about 0.25 g/cm³) from the panel by reading capture; reads whose uncertainty the mass’s is (the data alone 0.009, the star 0.023, the star holds 87 percent of the variance); places the planet on the mass-radius diagram (density 0.365, nearest the 0.3 line, below Saturn’s) and says what a density below 1.8 g/cm³ can and cannot say. The quantitative depth (3 steps) sets both stellar uncertainties to 8 percent and reads the density’s uncertainty (0.088) and the star’s share of it (82 percent); moves the stated radius from a prepared 1.60 until the stated star agrees with the transit’s own to within 1 sigma (1.05 to 1.20 accepted) and takes the density there; and says which of the stated star and the transit to doubt when they disagree by more than 3 sigma.",
+        "Q2": "Each step names its panel and controls: the joint-fit panel’s Stated stellar radius (1.15, 1.30, 1.60), the two stellar uncertainties and the correlation, and the mass-radius panel’s lines of constant density. The joint-fit panel opens at the stated star (1.15), not at the case to be read, and the readings of move-the-star and match-the-stars-density are taken by capture from the Radius and Density rows, with the check reading the star each reading was taken at. The canvas is quiet and stages nothing (the staged stars are gone, D-R4-396-02). The held prediction returns at move-the-star beside the student’s own readings. match-the-stars-density is prepared at 1.60 and its body says the star is a prepared mis-statement.",
+        "Q3": "Panel rows, field labels and prose use the same names (Stated stellar radius, Radius, Density, Does the star fit the transit?) and the numbers the lesson states agree with the panel’s readout, run in node at each step’s state: mass 0.684 ± 0.024 Jupiter masses (the data 0.009, the star 0.023, 87 percent); radius 1.325 ± 0.064; density 0.365 ± 0.050; at 1.30 radius 1.50 and density 0.252; the transit’s star density 1.12 ± 0.23 against the stated 1.02 ± 0.09 (0.4 sigma); at 8 percent density ± 0.088 and the star’s share 82 percent (mass share 94); at 1.60 the stated star 3.2 sigma off and the density 0.135. tests/jointLessons.test.js (which recomputes them from js/jointField.js) passes. The Spanish has the English steps one for one (7 core and 3 deeper; options, hints, misconceptions and fields equal in number) and its check messages are in js/i18n/es.joint.js. No fluent Spanish reader has read it (NOT RUN).",
+        "Q4": "The student chooses where to stop. At the quantitative depth match-the-stars-density accepts any stated radius at which the star agrees with the transit’s own density within 1 sigma (1.05 to 1.20 solar radii at the stated mass), refuses a stop outside it in words, and takes the density at the radius entered; which-was-wrong asks which of the stated star and the transit to doubt when they disagree by more than 3 sigma, with the transit-is-wrong and a-stated-star-cannot-be-wrong options authored. The held prediction (a star 13 percent larger) is a commitment the panel then tests. Stated weakness: at the core depth the student chooses nothing the step does not dictate (move-the-star dictates 1.30 although its decides line says how far to move; whose-uncertainty and where-on-the-diagram are readings of a share and a density the panel prints), so the decision is at the quantitative depth, and the step gives the stopping rule (the row Does the star fit the transit? reads under 1 sigma).",
+        "Q5": "The quantitative depth (3 steps): the star’s share of the density’s uncertainty with both stellar uncertainties at 8 percent (± 0.088 g/cm³, 82 percent, against 0.037 from the data alone, which is what a fit that leaves the star out would report); the stated radius that makes the star agree with the transit (1.05 to 1.20) and the density at it (about 0.3 to 0.5 g/cm³, not the 0.135 of a star at 1.60); and which of the stated star and the transit to doubt when they disagree, with the circular-orbit assumption the comparison rests on named. There is no advanced depth."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. The two captured fields of move-the-star and the captured density of match-the-stars-density carry no `want`.",
+        "L2": "HOLDS for the move: the mechanical rule judges move-the-star neutral (the panel opens at the stated star of 1.15, with radius 1.325 and density 0.365, not the 1.50 and 0.252 the step asks for), match-the-stars-density opens at the prepared 1.60 and says so, and which-was-wrong opens at the same 1.60. DOES NOT HOLD: (1) the-stars-share-of-density has its panel’s values at 8 percent for both stellar uncertainties, the setting its body asks the student to make, so the density’s one-sigma row already prints 0.088, the answer to its first field (the mechanical rule leaves the step unmapped); (2) the reading steps print their answers by design: whose-uncertainty’s Mass row already says the star holds 87 percent of the variance, and where-on-the-diagram’s Density row prints 0.365 ± 0.050 beside the lines. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "HOLDS for the held prediction: its explanation (13 percent larger, the density 0.69 of what it was) is shown at move-the-star beside the student’s own readings, which is where the prediction meets the evidence, and its question and options no longer carry the readings 0.25 and 1.50 (D-R4-396-02). The distractor text of what-the-density-says is the open question below. Read from the step definitions and from laying the two depths out in node (the deeper steps hang after what-the-density-says and before the closing read); not walked as a student.",
+        "L4": "DOES NOT HOLD in two places. (1) The field of the-stars-share-of-density that asks for the share of the density’s variance that is the star’s (82 percent) has no panel row to be read from: the joint-fit panel prints only the mass’s share (94 percent at 8 percent) and the density’s total uncertainty, and the 82 appears only in the validators’ messages, the error message among them (“of which the star holds 82 percent”); the student can find it only by setting both stellar uncertainties to 0, reading 0.037 and working out one minus the square of the ratio. (2) The closing read says the star holds “about half the radius’s and the density’s” uncertainty, which no panel prints at the stated star (tests/jointLessons.test.js computes 52 and 46 percent). The numbers the student is asked for in the move-the-star, whose-uncertainty and where-on-the-diagram steps are not printed in a body, option or hint before the step asks for them.",
+        "L5": "The instructor text (INSTRUCTOR in js/data/investigations/joint-sequence.js, the module the student’s lesson loads) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The self-weight claim was dropped from the instructor text in a later fix. The authored misconception texts show with wrong-answer feedback only: whose-uncertainty (only-radius), what-the-density-says (hydrogen) and which-was-wrong (catalog, input). SCIENCE QUESTION, for the maintainer: what-the-density-says keys “volatile-rich, below 1.8 g/cm³; it cannot tell hydrogen and helium from water ice” as right and “a gas giant of hydrogen and helium: nothing else is this light” as wrong, and its feedback says water ice is another way to be this light. The class statement holds for the whole class below 1.8, but the planet is at 0.365 g/cm³, and water or ice is about 0.9 g/cm³ or denser before compression (a textbook figure, not checked against a source in this pull request), so the feedback reads as wrong for this planet. D-R4-396-03 already holds a related question for the maintainer."
+      },
+      "task_rule_items": [
+        "T1: the radius and density of move-the-star and match-the-stars-density are taken by capture from the panel’s rows, not typed; the stated radius of match-the-stars-density is the one typed number and it is the student’s own setting; the-stars-share-of-density types two readings, one of which (the share) has no row to be read from (L4).",
+        "T2: one prediction is held: bigger-star-prediction returns at move-the-star beside the student’s readings (no `evidence` box; the explanation shows in the verdict box).",
+        "T3: the student varies one thing at a time: the stated stellar radius (1.15 to 1.30; 1.60 down to the fit), then the two stellar uncertainties together; the lesson dictates the first and leaves the stop to the student in the second.",
+        "T4: the transfer is the quantitative depth: the star’s share of the density at a worse star (8 percent), and a star stated against the transit’s own measure.",
+        "T5: authored feedback on whose-uncertainty (only-radius), what-the-density-says (hydrogen) and which-was-wrong (catalog, input); the prediction and the measure steps carry only the validators’ messages.",
+        "T6: the canvas is quiet (`canvas: quiet`) and the staged stars are gone from every step (D-R4-396-02); the two panels carry the whole experiment."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student moves the star and the density moves (register D-R4-396-02 and -03; PR 936, with a later fix to the instructor text). a-bigger-star, a choice whose options printed the readings, is retired with successor move-the-star (a measure step by reading capture, the panel opening at the stated star); a-star-that-does-not-fit is retired with successor match-the-stars-density (the student moves the stated radius until the star agrees with the transit’s); which-was-wrong is inserted; the self-weight sentence is removed from the density’s explanation and from the panel’s line (D-R4-396-03); the canvas is quiet. Both retirements are in the module’s `retired` map with the 3.1 wording in both languages. Defects found on the read are in L2, L4 and L5 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-radius-and-a-mass",
+          "change": "REVISED: the staged placeholder star is removed and the step is on a quiet canvas; no wording changed (PR 936)."
+        },
+        {
+          "sid": "bigger-star-prediction",
+          "change": "REVISED: the staged star is removed and the reveal moves to move-the-star, which keeps the prediction and now sets it beside the student’s own readings (PR 936)."
+        },
+        {
+          "sid": "move-the-star",
+          "change": "REPLACES a-bigger-star: a measure step; the panel opens at the stated star of 1.15, the student sets it to 1.30 and takes the planet’s radius and density by reading capture (the density readout’s rows gained ids radius, density and densitySigma), and the check reads the star each reading was taken at. a-bigger-star is in the `retired` map with this successor, 3.1, in both languages (PR 936)."
+        },
+        {
+          "sid": "whose-uncertainty",
+          "change": "REWORDED: the option no longer prints the 87 percent; the staged star is removed (PR 936)."
+        },
+        {
+          "sid": "where-on-the-diagram",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
+        },
+        {
+          "sid": "what-the-density-says",
+          "change": "REWORDED: the sentence that a large planet is denser, or lower in density, because of its own weight is removed from the explanation in English and Spanish, and the same claim from the line the mass-radius panel printed (D-R4-396-03); the staged star is removed (PR 936)."
+        },
+        {
+          "sid": "what-you-can-now-say",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
+        },
+        { "sid": "the-stars-share-of-density", "change": "KEPT as it was." },
+        {
+          "sid": "match-the-stars-density",
+          "change": "REPLACES a-star-that-does-not-fit: the panel opens at 1.60 solar radii, a prepared mis-statement the body says so, and the student moves the stated radius until the star agrees with the transit’s within 1 sigma (1.05 to 1.20), enters it and takes the density there. a-star-that-does-not-fit is in the `retired` map with this successor (PR 936)."
+        },
+        {
+          "sid": "which-was-wrong",
+          "change": "INSERTED: a choice on which of the stated star and the transit to doubt when they disagree by more than 3 sigma, naming the circular-orbit assumption (PR 936)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 936,
+      "hash": "9b17ffd29aa52d58827284879e5368517e0e6bf6d049ba435316ffb3d9ae2ae7"
     },
     {
       "id": "investigation:what-kinds-of-planets-exist",
@@ -11624,23 +11924,93 @@
         "failed_legs": [],
         "register": ["D-R10-231-02"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-396-01",
+          "owner": 396,
+          "note": "Step truth-beside-the-count: the explanation of the held prediction, shown with the student’s choice at this reveal, restates the conclusion the step’s correct option states. Step jupiters-density (quantitative): its answer is stated as “near 1.3” in a-diagram-of-planets. Wording and layout, so a lesson edit."
+        },
+        {
+          "ref": "D-R4-396-01",
+          "owner": 396,
+          "note": "Step a-rate-from-few: opens on its bin with the listings and the rate printed and types two readings of the grid’s rows (which carry no ids, js/occurrenceWidgets.js belongs to a later prompt). The deeper steps jupiters-density, an-upper-limit and a-selection-in-each-diagram do not name the choice the student makes (depth/decision, held in tools/lesson-standard-ratchet.json)."
+        },
+        {
+          "ref": "D-R4-396-05",
+          "owner": 396,
+          "note": "Spanish: a bin is a “casilla” in some steps and an “intervalo” in others (which-bins-are-missed against a-rate-from-few and an-upper-limit), and the lesson spells “periodo” in prose and “período” in the panel’s control labels. A Spanish wording change, for a fluent reader to settle."
+        }
+      ],
+      "questions": {
+        "Q1": "At the core the student places the one inferred planet among the Solar System’s on the mass-radius diagram by bulk density (below Saturn’s, nearest the 0.3 line, a kind the Solar System lacks), then turns to a synthetic survey of 2000 stars on the occurrence grid with the true rates off: predicts which of four bins of planet size and orbital period the survey’s listing falls furthest short in (0.5 to 1 Earth radii at 128 to 256 days), switches the true rates on and compares listing and truth bin by bin, and reads how many planets a bin lists (3) and the rate per star its completeness turns that into (0.35); the closing reads say what a bulk density cannot say about an atmosphere and what each diagram hides. The quantitative depth (1 step) works out Jupiter’s density from its mass and radius (1.33 g/cm³); the advanced depth (2 steps) says why an empty bin is an upper limit in one place and unconstrained in another (completeness 242 against 1.3) and which diagram of the planets a survey listed would mislead if read as the planets that exist (both).",
+        "Q2": "Each step names its panel and controls: the mass-radius panel’s lines of constant density and the Solar System’s points; the occurrence grid’s Planet radius bin, Orbital period bin, Show the true rates, Seed, Interval and Reliability; and at the advanced depth the efficiency panel’s radius and period bins. The grid opens with the true rates off (the prediction’s step) and the step that compares turns them on. The canvas is quiet and stages nothing (D-R4-396-01). The held prediction returns at truth-beside-the-count, whose body tells the student which four bins to set. No survey-truth toggle was added to the mass-radius panel.",
+        "Q3": "Panel rows, field labels and prose use the same names (Planet radius bin, Orbital period bin, Show the true rates, Density) and the numbers the lesson states agree with the panels’ readout, run in node at each step’s state: the planet’s density 0.365 ± 0.050; the four bins (4 to 8 Earth radii at 2 to 4 days: 0 listings, completeness 242, truth 0.0051; at 32 to 64 days: 1 listing, truth 0.0156; 0.5 to 1 at 32 to 64 days: 3 listings, rate 0.347, truth 0.250; 0.5 to 1 at 128 to 256 days: 0 listings, completeness 1.3, truth 0.435), so the small, long-period bin is the one furthest from the truth; the upper limit 0.0124 and “not constrained”; the efficiency 8 percent at 128 to 256 days. tests/occurrenceLessons.test.js and tests/exoplanetCloseout.test.js pass. The Spanish has the English steps one for one (8 core and 3 deeper; options, hints, misconceptions and fields equal in number), with “casilla” and “intervalo” both used for a bin and “periodo” and “período” both used. No fluent Spanish reader has read it (NOT RUN).",
+        "Q4": "Not applicable: the steps dictate which planet to place, which four bins to compare and which bin to read, and the choices are the held prediction (which bin is missed) and judgments about what a diagram shows (where the planet sits, what the four bins show, why two empty bins differ, which diagram misleads), each with a keyed answer and the overclaim (“a survey lists every planet there is”) authored as an option; nothing lets the student choose what to measure, which setting to use or where to stop. place-among-the-planets carries a decides line naming a comparison by mass or by density, but its question fixes the comparison. No Q4 was written to earn the label.",
+        "Q5": "The quantitative depth (1 step) is Jupiter’s bulk density from its place on the diagram (5.51 × 317.8 / 10.96³, 1.33 g/cm³, a quarter of the Earth’s). The advanced depth (2 steps) takes two empty bins that say different things because of completeness (242 planets listed for every planet per star gives an upper limit near 0.012; 1.3 gives none), and the selection each diagram carries: the efficiency of 64 percent at 1 to 2 days falls to 8 percent at 128 to 256 days for the smallest planets, and the mass-radius diagram holds only planets with a mass measured as well."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. The two typed readings of a-rate-from-few have `want` and no hint.",
+        "L2": "HOLDS for the prediction: which-bins-are-missed opens the grid with the true rates off (the mechanical rule does not judge it, since it has no field) and the grid’s opening bin (1 to 2 Earth radii, 8 to 16 days) is none of the four. DOES NOT HOLD for the measure: a-rate-from-few opens the grid on the very bin it asks about (0.5 to 1 Earth radii, 32 to 64 days) with the listings (3) and the rate (0.347 planets per star) already printed, a reading by design (the mechanical rule leaves it unmapped because the grid’s rows carry no ids, D-R4-396-01); an-upper-limit opens on its bin with “fewer than 0.0124 planets per star” printed; jupiters-density opens the mass-radius panel with no Jupiter density row (the panel prints none), which is why the step is a hand calculation. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "DOES NOT HOLD for the reveal: the explanation of the held prediction (small planets on long periods: their dips are shallow and fall too seldom, so any bin of them is mostly missed) is shown with the student’s choice at truth-beside-the-count, whose correct option states the same conclusion (the bin of small planets on the longest periods is furthest from the truth). The mechanical rules do not check that a prediction’s explanation, shown at its reveal step, restates the answer of that step. Also: the keyed option is the first of four in place-among-the-planets, truth-beside-the-count, an-upper-limit and a-selection-in-each-diagram, and is the longest and most qualified in each. Read from the step definitions, the reveal’s rendering in js/investigations/stepView.js and the layout of the three depths; not walked as a student.",
+        "L4": "DOES NOT HOLD at the quantitative depth: jupiters-density asks for 1.33 g/cm³, and a-diagram-of-planets, the first step, states that Jupiter and Saturn are “near 1.3 and 0.7” (within the step’s tolerance of 0.03 of the key); the feedback of place-among-the-planets names 1.33 after a wrong pick. At the core the numbers the student reads (3 listings, 0.35, the four bins’ counts) are not printed in a body, option or hint before the steps ask. The body of an-upper-limit and of a-selection-in-each-diagram state the figures read from the panels (242 and 1.3, 64 and 8 percent); the question each asks is why they differ, not what they are.",
+        "L5": "The instructor text (INSTRUCTOR in js/data/investigations/exoplanet-sequence.js, the module the student’s lesson loads) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The authored misconception texts show with wrong-answer feedback only: place-among-the-planets (3), truth-beside-the-count (2), an-upper-limit (2) and a-selection-in-each-diagram (2); the held prediction has none. A later fix localised the grid’s range text and the Spanish singulars of its readouts."
+      },
+      "task_rule_items": [
+        "T1: a-rate-from-few types two numbers (3 listings and the rate) that the occurrence grid prints and whose rows carry no ids, so they are not captured (D-R4-396-01); jupiters-density types a hand calculation from two stated figures.",
+        "T2: one prediction is held: which-bins-are-missed returns at truth-beside-the-count, with the true rates switched on by the student; the reveal’s explanation restates the check’s answer (L3).",
+        "T3: the student varies the grid’s two bin controls and the true-rates switch, as dictated (four named bins), and holds the seed and reliability.",
+        "T4: the transfer is the advanced depth: an upper limit against an unconstrained bin, and the selection in each diagram (the efficiency and the measured-mass cut), which carry the survey’s completeness to what a rate and a bulk density each need.",
+        "T5: authored feedback on place-among-the-planets (3), truth-beside-the-count (2), an-upper-limit (2) and a-selection-in-each-diagram (2); the prediction and the measure step carry only the validators’ messages.",
+        "T6: the canvas is quiet (`canvas: quiet`) and the staged stars are gone from every step (D-R4-396-01); the two panels carry the whole experiment."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "REDESIGN, decided KEEP re-scoped around its title (D-R4-375-08; register D-R4-396-01 and -05; PR 936): the two existing views are used separately. On the mass-radius panel the student places the one inferred planet among the Solar System’s by bulk density (what-the-density-says is retired with successor place-among-the-planets); on the occurrence grid with the true rates off the student predicts which bins a survey under-counts (larger-is-easier is retired with successor which-bins-are-missed) and switches them on to compare (truth-beside-the-count, inserted); efficiency-ratio is retired with no successor (it divided two printed numbers). The three retirements are in the module’s `retired` map with the 3.1 wording in both languages. The sentence of what-an-atmosphere-needs that said the escape calculation was gated out now says the investigation has no instrument for it. Defects found on the read are in L3 and L4 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-diagram-of-planets",
+          "change": "REWORDED: the staged star is removed and the body is re-scoped around the planet’s place among the Solar System’s planets by bulk density, with the box of the synthetic hot Jupiter; the lesson is on a quiet canvas (PR 936)."
+        },
+        {
+          "sid": "place-among-the-planets",
+          "change": "REPLACES what-the-density-says: the student places the one inferred planet among the Solar System’s by bulk density; it points to What Is It Made Of? for what a density says and does not re-teach it. what-the-density-says is in the `retired` map with this successor, 3.1, in both languages (PR 936)."
+        },
+        {
+          "sid": "what-the-survey-sees",
+          "change": "REWORDED: a reading step again, with the true rates off; the staged star is removed (PR 936)."
+        },
+        {
+          "sid": "which-bins-are-missed",
+          "change": "REPLACES larger-is-easier: a held prediction on the occurrence grid with the true rates off, which of four bins the listing falls furthest short in. larger-is-easier is in the `retired` map with this successor (PR 936)."
+        },
+        {
+          "sid": "truth-beside-the-count",
+          "change": "INSERTED: the reveal of which-bins-are-missed; the student switches the true rates on and compares listing and truth in the four bins (PR 936)."
+        },
+        {
+          "sid": "a-rate-from-few",
+          "change": "REVISED: the staged star is removed; it keeps its two typed readings because the grid’s rows carry no ids (PR 936)."
+        },
+        {
+          "sid": "what-an-atmosphere-needs",
+          "change": "REWORDED: the sentence that said the escape calculation was gated out of this unit now says the investigation has no instrument for it; the staged star is removed (PR 936)."
+        },
+        {
+          "sid": "kinds-and-what-they-hide",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
+        },
+        {
+          "sid": "jupiters-density",
+          "change": "KEPT as it was, and anchored after place-among-the-planets since what-the-density-says is retired (PR 936)."
+        },
+        {
+          "sid": "efficiency-ratio",
+          "change": "RETIRED with no successor: it divided the two printed numbers 81 and 20. In the `retired` map, 3.1, in both languages (PR 936)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 936,
+      "hash": "5d15627cfd14558407802b1fb0c380a591f7d9ffc8298a75ee23da25c9da3116"
     },
     {
       "id": "investigation:when-a-star-explodes",
@@ -12165,6 +12535,11 @@
           "ref": "D-R4-386-01",
           "owner": 386,
           "note": "Step period-alone: The computed verdict and refusal texts of the four measure steps (period-alone, read-the-table, add-the-amplitude, the-shape) have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        },
+        {
+          "ref": "D-R4-412-13",
+          "owner": 386,
+          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
         }
       ],
       "questions": {
@@ -12191,7 +12566,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN.",
+      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand, no file of the row has changed since, and the lesson was not read again here; REVISED would claim a changed task that D-R4-386-01 says is not changed.",
       "step_revisions": [
         {
           "sid": "five-kinds-of-star",
