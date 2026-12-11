@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "the-ccd-equation",
+  "position": [
+   1,
+   10
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 1 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Counting what you did not want</h3><div class=\"inv-step-body\"><p>A star’s light arrives as photons, and photons arrive at random: a star that gives 10,000&nbsp;electrons gives 10,000&nbsp;± 100&nbsp;on another try, the square root. That is the star’s own <strong>photon noise</strong>. Around it the measurement adds the <strong>sky</strong>’s photons in the same pixels, the <strong>dark current</strong> and the <strong>read noise</strong> of every pixel. Noise from independent sources adds as squares, and the <strong>CCD equation</strong> says it for a round aperture:</p><p><em>noise²&nbsp;= S + n (B + D + R²)</em></p><p>with S the star’s electrons in the aperture, n the pixels in it, B and D the sky’s and the dark’s electrons per pixel and R the read noise in electrons. (A small factor, 1 + n over the pixels of the sky ring, pays for measuring the sky from a finite ring.) The <strong>signal-to-noise</strong> is S over the noise.</p><p>The instrument calculates it for a 0.4&nbsp;m telescope with a small CCD, one arcsecond pixels and a read noise of 8&nbsp;electrons. It is a <strong>calculation</strong>, not a picture: the star’s light comes from the radiation kernel’s V band. Brightness is in V magnitudes, where a larger number is fainter.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "what-limits-the-bright-star",
+  "position": [
+   3,
+   10
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 10 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">What limits the bright star</h3><div class=\"inv-step-body\"><p>Compare the four terms in the table: the star’s own electrons, the sky’s noise squared, the dark’s and the read noise’s.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">What limits the signal-to-noise of this star in this minute?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>The read noise: every pixel pays it</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>The sky, which is brighter than the star in each pixel</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>The star’s own photons: the largest of the four terms</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>The dark current</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "what-limits-the-bright-star",
+  "position": [
+   3,
+   10
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 10 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">What limits the bright star</h3><div class=\"inv-step-body\"><p>Compare the four terms in the table: the star’s own electrons, the sky’s noise squared, the dark’s and the read noise’s.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">What limits the signal-to-noise of this star in this minute?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>The read noise: every pixel pays it</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>The sky, which is brighter than the star in each pixel</span></button><button type=\"button\" class=\"inv-option is-chosen is-correct\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>The star’s own photons: the largest of the four terms</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>The dark current</span></button></div><p class=\"inv-because\">The star’s own photon noise, the square root of its electrons, is the largest term. A star in this regime is photon-limited: nothing about the camera or the sky would change the result much, only more light. A bright star is the case the textbook formula simplifies to.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   10,
+   10
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 10 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>The noise of a measurement is the square root of a sum of terms: the star’s own photons, the sky’s, the dark current’s and the read noise of every pixel. A V&nbsp;= 15&nbsp;star in a minute at a dark site reached a signal-to-noise of 152, limited by its own photons; four times the exposure gave about twice that. A faint star in a short exposure is limited by the read noise, and there four times the exposure gave three times the quality. A suburb costs about 40&nbsp;percent more time than a dark site for the same star, and a bright moon about three times.</p><p>The calculator is a <strong>calculation</strong> for a stated 0.4&nbsp;m telescope with 55&nbsp;percent of the light reaching the detector. It leaves out flat-field error, seeing that changes through the night, the sky’s gradient and the electronics’ own quantization, and the aperture is perfectly placed. A real exposure-time calculator adds a margin; this one shows where the time goes.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "the-ccd-equation",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 1 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Counting what you did not want</h3><div class=\"inv-step-body\"><p>A star’s light arrives as photons, and photons arrive at random: a star that gives 10,000&nbsp;electrons gives 10,000&nbsp;± 100&nbsp;on another try, the square root. That is the star’s own <strong>photon noise</strong>. Around it the measurement adds the <strong>sky</strong>’s photons in the same pixels, the <strong>dark current</strong> and the <strong>read noise</strong> of every pixel. Noise from independent sources adds as squares, and the <strong>CCD equation</strong> says it for a round aperture:</p><p><em>noise²&nbsp;= S + n (B + D + R²)</em></p><p>with S the star’s electrons in the aperture, n the pixels in it, B and D the sky’s and the dark’s electrons per pixel and R the read noise in electrons. (A small factor, 1 + n over the pixels of the sky ring, pays for measuring the sky from a finite ring.) The <strong>signal-to-noise</strong> is S over the noise.</p><p>The instrument calculates it for a 0.4&nbsp;m telescope with a small CCD, one arcsecond pixels and a read noise of 8&nbsp;electrons. It is a <strong>calculation</strong>, not a picture: the star’s light comes from the radiation kernel’s V band. Brightness is in V magnitudes, where a larger number is fainter.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "only-the-stars-photons",
+  "position": [
+   3,
+   13
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 13 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The ideal measurement</h3><div class=\"inv-step-body\"><p>If the star’s own photons were the only noise, the noise would be the square root of the star’s electrons. The star gave 33,631&nbsp;electrons in the aperture.</p></div><p class=\"inv-prompt\">The signal-to-noise with only the star’s own noise</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"signal-noise-and-exposure:only-the-stars-photons\" value=\"\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"signal-noise-and-exposure:only-the-stars-photons\">Check</button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "only-the-stars-photons",
+  "position": [
+   3,
+   13
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 13 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The ideal measurement</h3><div class=\"inv-step-body\"><p>If the star’s own photons were the only noise, the noise would be the square root of the star’s electrons. The star gave 33,631&nbsp;electrons in the aperture.</p></div><p class=\"inv-prompt\">The signal-to-noise with only the star’s own noise</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"signal-noise-and-exposure:only-the-stars-photons\" value=\"183\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"signal-noise-and-exposure:only-the-stars-photons\">Check</button></div><p class=\"inv-feedback is-right\">That matches. </p><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 13 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>The noise of a measurement is the square root of a sum of terms: the star’s own photons, the sky’s, the dark current’s and the read noise of every pixel. A V&nbsp;= 15&nbsp;star in a minute at a dark site reached a signal-to-noise of 152, limited by its own photons; four times the exposure gave about twice that. A faint star in a short exposure is limited by the read noise, and there four times the exposure gave three times the quality. A suburb costs about 40&nbsp;percent more time than a dark site for the same star, and a bright moon about three times.</p><p>The calculator is a <strong>calculation</strong> for a stated 0.4&nbsp;m telescope with 55&nbsp;percent of the light reaching the detector. It leaves out flat-field error, seeing that changes through the night, the sky’s gradient and the electronics’ own quantization, and the aperture is perfectly placed. A real exposure-time calculator adds a margin; this one shows where the time goes.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "the-ccd-equation",
+  "position": [
+   1,
+   19
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 1 of 19 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Counting what you did not want</h3><div class=\"inv-step-body\"><p>A star’s light arrives as photons, and photons arrive at random: a star that gives 10,000&nbsp;electrons gives 10,000&nbsp;± 100&nbsp;on another try, the square root. That is the star’s own <strong>photon noise</strong>. Around it the measurement adds the <strong>sky</strong>’s photons in the same pixels, the <strong>dark current</strong> and the <strong>read noise</strong> of every pixel. Noise from independent sources adds as squares, and the <strong>CCD equation</strong> says it for a round aperture:</p><p><em>noise²&nbsp;= S + n (B + D + R²)</em></p><p>with S the star’s electrons in the aperture, n the pixels in it, B and D the sky’s and the dark’s electrons per pixel and R the read noise in electrons. (A small factor, 1 + n over the pixels of the sky ring, pays for measuring the sky from a finite ring.) The <strong>signal-to-noise</strong> is S over the noise.</p><p>The instrument calculates it for a 0.4&nbsp;m telescope with a small CCD, one arcsecond pixels and a read noise of 8&nbsp;electrons. It is a <strong>calculation</strong>, not a picture: the star’s light comes from the radiation kernel’s V band. Brightness is in V magnitudes, where a larger number is fainter.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "only-the-stars-photons",
+  "position": [
+   3,
+   19
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 19 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The ideal measurement</h3><div class=\"inv-step-body\"><p>If the star’s own photons were the only noise, the noise would be the square root of the star’s electrons. The star gave 33,631&nbsp;electrons in the aperture.</p></div><p class=\"inv-prompt\">The signal-to-noise with only the star’s own noise</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"signal-noise-and-exposure:only-the-stars-photons\" value=\"\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"signal-noise-and-exposure:only-the-stars-photons\">Check</button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "only-the-stars-photons",
+  "position": [
+   3,
+   19
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 3 of 19 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The ideal measurement</h3><div class=\"inv-step-body\"><p>If the star’s own photons were the only noise, the noise would be the square root of the star’s electrons. The star gave 33,631&nbsp;electrons in the aperture.</p></div><p class=\"inv-prompt\">The signal-to-noise with only the star’s own noise</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"signal-noise-and-exposure:only-the-stars-photons\" value=\"183\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"signal-noise-and-exposure:only-the-stars-photons\">Check</button></div><p class=\"inv-feedback is-right\">That matches. </p><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   19,
+   19
+  ],
+  "title": "Signal, Noise and Exposure",
+  "subtitle": "How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality",
+  "body": "<p class=\"inv-step-count\">Step 19 of 19 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>The noise of a measurement is the square root of a sum of terms: the star’s own photons, the sky’s, the dark current’s and the read noise of every pixel. A V&nbsp;= 15&nbsp;star in a minute at a dark site reached a signal-to-noise of 152, limited by its own photons; four times the exposure gave about twice that. A faint star in a short exposure is limited by the read noise, and there four times the exposure gave three times the quality. A suburb costs about 40&nbsp;percent more time than a dark site for the same star, and a bright moon about three times.</p><p>The calculator is a <strong>calculation</strong> for a stated 0.4&nbsp;m telescope with 55&nbsp;percent of the light reaching the detector. It leaves out flat-field error, seeing that changes through the night, the sky’s gradient and the electronics’ own quantization, and the aperture is perfectly placed. A real exposure-time calculator adds a margin; this one shows where the time goes.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]
