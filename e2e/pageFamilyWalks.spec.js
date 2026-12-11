@@ -1283,7 +1283,7 @@ for (const vp of VIEWPORTS) {
               document
                 .getElementById(a)
                 .compareDocumentPosition(document.getElementById(b)) &
-              window.window.Node.DOCUMENT_POSITION_FOLLOWING
+              window.Node.DOCUMENT_POSITION_FOLLOWING
             );
           return {
             plotTop: Math.round(y('obsPlot')),
@@ -1488,6 +1488,38 @@ for (const vp of VIEWPORTS) {
           Math.round(e.getBoundingClientRect().top + window.scrollY)
         );
         note('count line at y', y, 'position');
+      });
+
+      test('the mission diagnostics page keeps its calculators first, and the reference cases run to a count above the table', async ({
+        page,
+      }) => {
+        await openReady(page, '/mission/', locale);
+        // The calculators are the page's task and stay before the reference
+        // cases: a verdict-first order was measured and declined.
+        const order = await page.evaluate(() => {
+          const go = document.getElementById('mn-check-go');
+          const first = document.getElementById('mn-transfer-go');
+          return !!(
+            first.compareDocumentPosition(go) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        });
+        expect(order).toBe(true);
+        await page.locator('#mn-check-go').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#mn-check-status')).toHaveText(
+          /^(Finished|Terminado): \d+ (measures|medidas), 0 (failed|fallidas)/,
+          { timeout: 120_000 }
+        );
+        const after = await page.evaluate(() => {
+          const status = document.getElementById('mn-check-status');
+          const table = document.querySelector('#mn-check-out table');
+          return !!(
+            status.compareDocumentPosition(table) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        });
+        expect(after).toBe(true);
       });
     });
 

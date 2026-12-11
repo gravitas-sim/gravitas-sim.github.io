@@ -437,19 +437,18 @@ in register row D-R4-412L-02. A name in a 3-D system address that the lab does
 not have (`?system=R9`) is said in the lab's notice, and a reference system
 opens (D-R4-412L-01).
 
-**The 3-D diagnostics page, composed for the verdict (D-R4-412K-01, -03, -04).**
+**The diagnostics pages and the verdict (D-R4-412K-01 to -04).**
 A page that is run and then read for a verdict puts the verdict first: a count
 line, then the checks, then what was measured; nothing else moves, and the run
 control, its Tab order and every table keep their places. `/lab3d/` is Run, then
 "Against the reference" (a line that says how many checks pass, then the table),
 then "Results" (what the run measured, warnings and events), then the plots and
-the speed table. The mission diagnostics page (`/mission/`) keeps its order, with
-the six calculators first and the reference cases after them: putting the cases
-first was measured and declined because it moves Compute the transfer, the page's
-task, about 1,850 px down at 1366 and 4,300 px at 375 (D-R4-412K-04). The "not
-for" alerts and the links between each page and its lab are unchanged. This
-replaces the paragraph above where it says the two pages keep the composition
-they had, for `/lab3d/` only.
+the speed table. `/mission/` keeps the composition it had: the six calculators are the page's
+task and stay first, and the reference cases follow them (the verdict-first
+order was measured, moved Compute the transfer about 1,850 px down at 1366, and
+was declined, D-R4-412K-04). The "not for" alerts and the links between
+each page and its lab are unchanged. This replaces the paragraph above where it
+says the two pages keep the composition they had.
 
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
