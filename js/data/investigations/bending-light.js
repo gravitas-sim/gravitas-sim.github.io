@@ -122,7 +122,7 @@ const BENDING_LIGHT = {
       type: 'predict',
       reveal: 'the-far-ray',
       title: 'A ray a hundred times farther out',
-      body: `The dot shows the ray that grazes the Sun. Imagine instead a ray that passes the Sun at 100 solar radii. The lines are hidden here so that you commit before you see them. Do not change the instrument yet.`,
+      body: `The dot shows the ray that grazes the Sun. Imagine instead a ray that passes the Sun at 100 solar radii. The lines and the controls are hidden here, so you commit before you can see the answer.`,
       prompt: 'The bending of the farther ray will be&hellip;',
       options: [
         'a hundred times smaller',
@@ -143,9 +143,14 @@ const BENDING_LIGHT = {
       ],
       because:
         'A hundred times smaller. The bending is inversely proportional to the closest approach, so 100 times the distance gives 1/100 of the angle. The next step measures it.',
+      // Held until the student commits: no control to set the ray at 100 radii and read it, no preset, no rule in the labels.
       tool: LB(
         { logM: 0, logB: 0 },
-        { withhold: ['curve', 'newton', 'valid'] }
+        {
+          ...OWN,
+          hide: ['logM', 'logB'],
+          withhold: ['curve', 'newton', 'valid', 'formula'],
+        }
       ),
     },
     {
@@ -199,7 +204,7 @@ const BENDING_LIGHT = {
       type: 'predict',
       reveal: 'what-the-bending-depends-on',
       title: 'A star ten times as massive',
-      body: `Now keep the ray at the Sun’s limb, one solar radius out, and swap the Sun for a star of <strong>ten</strong> solar masses. Do not change the instrument yet.`,
+      body: `Now keep the ray at the Sun’s limb, one solar radius out, and swap the Sun for a star of <strong>ten</strong> solar masses. The controls are hidden here, so you commit before you can set the mass and read the answer.`,
       prompt: 'The bending of the ray will be&hellip;',
       options: [
         'ten times larger',
@@ -225,7 +230,15 @@ const BENDING_LIGHT = {
       ],
       because:
         'Ten times larger: the bending is proportional to the mass. The next steps measure it and then put it beside what you found for the distance.',
-      tool: LB({ logM: 0, logB: 0 }, { withhold: ['newton', 'valid'] }),
+      // Held until the student commits: the mass and the ray are fixed at the Sun's limb, so 10 solar masses cannot be set and read, and no preset or rule in the labels gives the answer.
+      tool: LB(
+        { logM: 0, logB: 0 },
+        {
+          ...OWN,
+          hide: ['logM', 'logB'],
+          withhold: ['newton', 'valid', 'formula'],
+        }
+      ),
     },
     {
       sid: 'ten-times-the-mass',
@@ -283,7 +296,7 @@ const BENDING_LIGHT = {
       type: 'question',
       kind: 'choice',
       title: 'What the 1919 eclipse decided',
-      body: `For a ray that grazes the Sun, the instrument gives the bending you took at the start and, below it, the Newtonian half of that. Eddington’s expeditions photographed stars near the Sun during the eclipse of 29 May 1919 and measured 1.98 ± 0.12 and 1.61 ± 0.30 arcseconds at their two sites. Put those beside your own reading and its Newtonian half.`,
+      body: `For a ray that grazes the Sun, the instrument gives the bending you took at the start and, below it, the Newtonian half of that. Two expeditions photographed stars near the Sun during the eclipse of 29 May 1919, and Dyson, Eddington and Davidson (1920) reported 1.98 ± 0.12 arcseconds from the 4-inch telescope at Sobral and 1.61 ± 0.30 from Príncipe, where each ± is a probable error (a random error is as likely to be larger as smaller). Cloud spoiled the Príncipe plates, so that result counts for much less; a third series, from Sobral’s astrographic telescope, came out of focus, gave 0.93 and was given little weight. Put the two results beside your own reading and its Newtonian half.`,
       prompt: 'Which statement do the measurements support?',
       options: [
         'The bending is near the value you took, and the Newtonian half is ruled out',
@@ -296,7 +309,7 @@ const BENDING_LIGHT = {
         {
           id: 'newton',
           option: 1,
-          say: 'Both measurements are far from the Newtonian half: one is more than eight error bars above it and the other more than two. They sit around the value you took.',
+          say: 'Both results are far from the Newtonian half: the Sobral one is about nine probable errors above it and the Príncipe one about two and a half. They sit around the value you took.',
         },
         {
           id: 'nothing',
@@ -305,10 +318,10 @@ const BENDING_LIGHT = {
         },
       ],
       hints: [
-        'Compare each measurement with your reading and with its Newtonian half, in units of the measurement’s own error bar.',
+        'Compare each result with your reading and with its Newtonian half, in units of the result’s own probable error.',
       ],
       because:
-        'The measurements agree with general relativity, the full value, and exclude the Newtonian half (the 1.98 value by about nine error bars, the 1.61 value by about two and a half). The result made the news because it could have gone the other way.',
+        'The results that were kept favour general relativity, the full value, over the Newtonian half: the Sobral result by about nine probable errors, which carries most of the evidence, and the Príncipe result by about two and a half, which on its own would be less decisive. The result made the news because it could have gone the other way.',
       tool: LB(
         { logM: 0, logB: 0 },
         { rows: ['mass', 'impact', 'alpha', 'newton'] }

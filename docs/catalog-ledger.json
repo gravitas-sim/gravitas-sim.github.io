@@ -791,7 +791,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "62bbdecb482b45722d63a53918fd5a6b7d016b9fa3dcdf99a97546a8cf7b5021"
+      "hash": "a621ff166e96842dd29d03fef0f6ae9fbb6e86268130931d725680cee1a0b1cd"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -1302,7 +1302,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "acf728f6aca0c3d9eaf7a99cbdcdf1aa435574b63d08be457e651f7ef8ec82cd"
+      "hash": "6444ab455cd7a19ae8614b99c7e6dffd890cdbd7709b6b182ecafe1ac120a5ef"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -2481,7 +2481,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "12bb4e8e9b81167ea6d9903b12175de2a6fa8fa24142a5c2070458312334bc23"
+      "hash": "9efdbc43308efb987ffae080c2ecf198fc9e5c16cd82e1422a62921d42489ab1"
     },
     {
       "id": "investigation:exo-dilution",

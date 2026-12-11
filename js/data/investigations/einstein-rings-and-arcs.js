@@ -32,6 +32,70 @@ const ISSUES = {
     'One of your lenses has the right proportions but is too big. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
 };
 
+/** Why a set of readings cannot come from one lens: a sentence from a fixed list, so each can be translated. */
+const CHECKS = {
+  positive:
+    'An image cannot be at zero or a negative distance from the lens. Take the positions again from the instrument.',
+  magnification:
+    'A lens makes two images that are together at least as bright as the source alone, so a total magnification cannot be negative or below 1. Take it again from the instrument.',
+  mixed:
+    'The three readings of one lens must come from one setting of the instrument, and some of yours were taken at different settings. Take all three again without changing a control in between.',
+  mismatch:
+    'One of your lenses has a total magnification that does not match the positions of its two images: for a given kind of lens, where the two images are fixes how bright they are together. Take the three readings together, at one setting, without editing them.',
+  rounded:
+    'One of your lenses has a total magnification that does not match the positions of its two images, and some of its numbers look rounded to two figures. Use the three figures the instrument prints, or take the readings with “Take reading”.',
+};
+
+/** Half a unit in the last figure the instrument prints (three significant figures). */
+const ulp = x =>
+  x === 0 ? 0 : 0.5005 * 10 ** (Math.floor(Math.log10(Math.abs(x))) - 2);
+
+/** The total magnification of a point mass (0) or an isothermal sphere (1) with the source y Einstein radii off. */
+const TOTAL = [y => (y * y + 2) / (y * Math.sqrt(y * y + 4)), y => 2 / y];
+
+/**
+ * The source offsets (in Einstein radii) that put two images at these distances from a point mass
+ * or an isothermal sphere, once the readings are taken as rounded to what the instrument prints;
+ * null when that kind of lens cannot make the pair. Each kind has one offset for a given pair
+ * (the two images fix the Einstein radius and the offset together).
+ */
+function offsets(kind, outer, inner) {
+  const y = (a, b) => (kind ? (a - b) / (a + b) : (a - b) / Math.sqrt(a * b));
+  const lo = Math.max(y(outer - ulp(outer), inner + ulp(inner)), 1e-9);
+  const hi = Math.min(
+    y(outer + ulp(outer), inner - ulp(inner)),
+    kind ? 1 : Infinity
+  );
+  return lo <= hi ? [lo, hi] : null;
+}
+
+/**
+ * The kinds of lens (0 a point mass, 1 an isothermal sphere) one set of three readings can come
+ * from. The total magnification must be the one the lens model gives for the images' positions,
+ * within what the instrument prints; when the readings were taken from the instrument, the settings
+ * they were taken at (`state`) must also be that kind of lens at an offset that makes the positions.
+ */
+function kindsOf(outer, inner, total, state) {
+  return [0, 1].filter(kind => {
+    if (state && (state.kind >= 0.5 ? 1 : 0) !== kind) return false;
+    const range = offsets(kind, outer, inner);
+    if (!range) return false;
+    if (state) {
+      if (state.y < range[0] - 1e-9 || state.y > range[1] + 1e-9) return false;
+      return Math.abs(total - TOTAL[kind](state.y)) <= ulp(total);
+    }
+    return (
+      total + ulp(total) >= TOTAL[kind](range[1]) &&
+      total - ulp(total) <= TOTAL[kind](range[0])
+    );
+  });
+}
+
+/** Whether two instrument states are different lenses (the source radius does not matter here). */
+const differ = (a, b) =>
+  a.kind >= 0.5 !== b.kind >= 0.5 ||
+  ['logM', 'logD', 'y'].some(k => Math.abs(a[k] - b[k]) > 1e-6);
+
 /** What is wrong with one set of image readings, or '' when it reproduces the target. */
 function issueOf(outer, inner) {
   const near = (x, want) => Math.abs(x - want) <= want * TARGET.tolerance;
@@ -112,7 +176,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
         'Compare with angles you know: the Moon is about half a degree across, and a telescope on the ground picks out detail of about an arcsecond.',
       ],
       because:
-        'About a milliarcsecond. The Einstein radius of a star at kiloparsec distances is far smaller than any telescope can resolve, which is why stars make a microlensing event instead of a visible ring.',
+        'About a milliarcsecond. The Einstein radius of a star at kiloparsec distances is far smaller than conventional imaging, seeing-limited or with a single telescope, can resolve, which is why stars make a microlensing event instead of a visible ring; only interferometry has resolved it, splitting the two images of one event (the VLTI’s GRAVITY instrument measured an Einstein radius of 1.87 ± 0.03 milliarcseconds, Dong et al. 2019).',
       tool: LP(
         { kind: 0, logM: 0, logD: Math.log10(4), y: 1.5, size: 0.1 },
         { rows: ['mass', 'count', 'outer', 'inner'] }
@@ -149,7 +213,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
           return {
             level: 'ok',
             message:
-              'About a milliarcsecond: at 4 kiloparsecs that is only 4 astronomical units. No telescope resolves the ring, so a star acts as a lens only by changing brightness.',
+              'About a milliarcsecond: at 4 kiloparsecs that is only 4 astronomical units. Conventional imaging cannot resolve the ring, so a star usually acts as a lens by changing brightness.',
           };
         }
         return {
@@ -312,13 +376,43 @@ const EINSTEIN_RINGS_AND_ARCS = {
       validate: (v, _ctx, how) => {
         const all = ['a_out', 'a_in', 'a_mu', 'b_out', 'b_in', 'b_mu'];
         if (!all.every(k => Number.isFinite(v[k]))) return null;
-        const ka = how?.a_out?.s?.kind;
-        const kb = how?.b_out?.s?.kind;
-        if (ka !== undefined && kb !== undefined && ka === kb) {
+        const sets = ['a', 'b'].map(p => ({
+          out: v[`${p}_out`],
+          inn: v[`${p}_in`],
+          mu: v[`${p}_mu`],
+          // The instrument's settings behind each reading taken from it; a typed number has none.
+          states: ['out', 'in', 'mu'].flatMap(k => {
+            const s = how?.[`${p}_${k}`]?.s;
+            return s ? [s] : [];
+          }),
+        }));
+        if (sets.some(s => !(s.out > 0) || !(s.inn > 0)))
+          return { level: 'error', message: CHECKS.positive };
+        if (sets.some(s => s.mu + ulp(s.mu) < 1))
+          return { level: 'error', message: CHECKS.magnification };
+        if (sets.some(s => s.states.some(x => differ(x, s.states[0]))))
+          return { level: 'error', message: CHECKS.mixed };
+        const kinds = sets.map(s => kindsOf(s.out, s.inn, s.mu, s.states[0]));
+        const bad = kinds.findIndex(k => !k.length);
+        if (bad >= 0) {
+          // Typed numbers cut to two figures cannot be told from a wrong magnification: say what to do.
+          const s = sets[bad];
+          const two = x => {
+            const k = 10 ** (1 - Math.floor(Math.log10(Math.abs(x))));
+            return Math.round(x * k) / k === x;
+          };
+          const rounded = s.states.length < 3 && [s.out, s.inn, s.mu].some(two);
+          return {
+            level: 'error',
+            message: rounded ? CHECKS.rounded : CHECKS.mismatch,
+          };
+        }
+        const [ka, kb] = kinds;
+        if (ka.length === 1 && kb.length === 1 && ka[0] === kb[0]) {
           return {
             level: 'error',
             message:
-              ka >= 0.5
+              ka[0] === 1
                 ? 'Both sets were taken with an isothermal sphere. Take the second set with the other kind of lens, a point mass.'
                 : 'Both sets were taken with a point mass. Take the second set with the other kind of lens, an isothermal sphere.',
           };

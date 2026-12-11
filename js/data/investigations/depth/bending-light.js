@@ -200,7 +200,7 @@ export default {
       type: 'question',
       kind: 'numeric',
       title: 'Where the rays cross',
-      body: `Rays that graze the Sun are all turned toward it by the angle the instrument gives at its limb, so they cross the line through its center at a distance <em>d</em> = R ÷ α from the Sun, where R is the radius and α is in radians. A telescope placed there would see the whole ring of the Sun's limb light focused. The astronomical unit is 1.496 × 10<sup>8</sup> km.`,
+      body: `Light from a distant source behind the Sun is bent as it passes. Rays that graze the Sun are all turned toward it by the angle the instrument gives at its limb, so they cross the line from the source through the Sun’s center at a distance <em>d</em> = R ÷ α from the Sun, where R is the radius and α is in radians. A telescope placed there would receive that source’s light from all around the limb, brought together. The astronomical unit is 1.496 × 10<sup>8</sup> km.`,
       prompt: 'The distance at which rays from the limb cross',
       unit: 'au',
       answer: 548,
@@ -209,7 +209,7 @@ export default {
         'd = 695,700 km ÷ 8.49 × 10⁻⁶, then divide by the astronomical unit.',
       ],
       worked:
-        'd = 695,700 km ÷ 8.49 × 10⁻⁶ = 8.19 × 10¹⁰ km, which is 548 astronomical units: some thirteen times as far as Neptune. It is the nearest point of the Sun’s gravitational lens. A ray that passes farther out is bent less, so it crosses farther away: at two solar radii the bending is half and the crossing is four times as far, so the Sun’s lens is a line of foci and not a point.',
+        'd = 695,700 km ÷ 8.49 × 10⁻⁶ = 8.19 × 10¹⁰ km, which is 548 astronomical units: about eighteen times Neptune’s orbital distance (30 au). It is the nearest point of the Sun’s gravitational lens. A ray that passes farther out is bent less, so it crosses farther away: at two solar radii the bending is half and the crossing is four times as far, so the Sun’s lens is a line of foci and not a point.',
       feedback: {
         close: 'Close. Check that α is in radians when you divide R by it.',
         'wrong-order-of-magnitude':

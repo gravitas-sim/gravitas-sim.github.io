@@ -5153,7 +5153,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'After What Is a Gravitational Wave (or any first work on general relativity). The first of three lensing investigations; it needs only proportional reasoning. It supports OpenStax Astronomy 2e chapter 24.',
     overview:
-      'Students use a point-mass lens and a ray of light. A ray that grazes the Sun is turned by 1.75 arcseconds (4GM/(c²R), 1.7517 with the app’s constants), a ray 100 solar radii out by 0.0175, and the same ray past ten solar masses by 17.5. They compare the Newtonian half (0.88) with the 1.98 ± 0.12 and 1.61 ± 0.30 arcseconds Eddington’s 1919 expeditions measured, and find a black hole case (10^8 solar masses, ray at 2.4 Schwarzschild radii) where the formula gives 49 degrees and the model says it cannot be trusted.',
+      'Students use a point-mass lens and a ray of light. A ray that grazes the Sun is turned by 1.75 arcseconds (4GM/(c²R), 1.7517 with the app’s constants), a ray 100 solar radii out by 0.0175, and the same ray past ten solar masses by 17.5. They compare the Newtonian half (0.88) with the two 1919 results, 1.98 and 1.61 arcseconds with probable errors of 0.12 and 0.30 (the 4-inch telescope at Sobral and Príncipe; the Sobral result carries most of the evidence), and find a black hole case (10^8 solar masses, ray at 2.4 Schwarzschild radii) where the formula gives 49 degrees and the model says it cannot be trusted.',
     priorKnowledge: [
       'Proportional and inverse reasoning',
       'Angles in arcseconds',
@@ -5212,7 +5212,7 @@ export const INSTRUCTOR_CONTENT = {
     ],
     teachingNotes: [
       'The model is a thin point lens in the weak field (GRAVITATIONAL_LENSING.md). Say so if a student asks about a ray that dips close to a black hole.',
-      'The 1919 values are from Dyson, Eddington and Davidson (1920): 1.98 ± 0.12 at Sobral and 1.61 ± 0.30 at Principe. Later reductions of the plates are debated; the investigation states only the published numbers.',
+      'The 1919 values are from Dyson, Eddington and Davidson (1920), whose ± are probable errors: 1.98 ± 0.12 from the 4-inch telescope at Sobral, which they weight most, and 1.61 ± 0.30 from Príncipe, which they say has much less weight (cloud). A third series, the Sobral astrographic plates, came out of focus and gave 0.93 with little weight; the investigation says so. Later reductions of the plates are debated; the investigation states only the published numbers.',
       'The Sun’s bending uses the app’s constants, 1.7517 arcseconds; the rounded 1.75 is the textbook value.',
       'The instrument’s closest approach is a log slider in solar radii, so the Sun’s limb is the left-hand preset; remind students the Newtonian row is half of the other.',
     ],

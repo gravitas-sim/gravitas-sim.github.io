@@ -255,7 +255,7 @@ describe('every step names only rows and controls its instrument has', () => {
       );
       const ids = new Set(rows.map(r => r.id));
       for (const r of [...(st.tool.rows ?? []), ...(st.tool.withhold ?? [])]) {
-        if (r === 'curve') continue;
+        if (r === 'curve' || r === 'formula') continue;
         must(ids.has(r), `${st.sid}: no row ${r}`);
       }
       for (const f of st.fields ?? [])
@@ -474,6 +474,152 @@ describe('Einstein Rings and Arcs: the inversion', () => {
     expect(reading(other).out).toBeGreaterThan(1.44);
     expect(reading(other).out).toBeLessThan(1.76);
     expect(check(find, ...sets(other, sphere)).level).toBe('ok');
+  });
+  /** The same readings as printed: three significant figures, as a student writes them. */
+  const printed = v =>
+    Object.fromEntries(
+      Object.entries(v).map(([k, x]) => [k, Number(x.toPrecision(3))])
+    );
+  test('readings as the instrument prints them (three figures), taken or typed, are accepted', () => {
+    for (const [a, b] of [
+      [point, sphere],
+      [sphere, point],
+    ]) {
+      const [exact, how] = sets(a, b);
+      expect(check(find, printed(exact), how).level).toBe('ok');
+      // typed over, so no settings ride with the numbers: the numbers alone must still agree
+      expect(check(find, printed(exact), {}).level).toBe('ok');
+    }
+  });
+  // Settings across the control range (offset 0.05 to 3, mass 1 to 10^13, distance 1 kpc to 3 Gpc), so that the
+  // agreement of the three numbers does not rest on one lucky setting: small and large offsets, both kinds.
+  const POINTS = [
+    { kind: 0, logM: 0, logD: 0.5, y: 0.05 },
+    { kind: 0, logM: 6.5, logD: 3, y: 0.5 },
+    { kind: 0, logM: 11, logD: 6, y: 1.5 },
+    { kind: 0, logM: 13, logD: 6.5, y: 3 },
+  ].map(v => ({ size: 0.1, ...v }));
+  const SPHERES = [
+    { kind: 1, logM: 1, logD: 1, y: 0.05 },
+    { kind: 1, logM: 9, logD: 4.5, y: 0.3 },
+    { kind: 1, logM: 11.4, logD: 6, y: 0.6 },
+    { kind: 1, logM: 12, logD: 5.5, y: 0.95 },
+  ].map(v => ({ size: 0.1, ...v }));
+  /** The authored refusals that say the three numbers do not belong together. */
+  const INCONSISTENT =
+    /cannot be negative|zero or a negative|does not match the positions|must come from one setting/;
+  test('the agreement check passes three-figure readings of a lens at any offset in the range, taken or typed', () => {
+    for (const v of [...POINTS, ...SPHERES]) {
+      const r = reading(v);
+      const trio = x => ({
+        [`${x}_out`]: r.out,
+        [`${x}_in`]: r.inn,
+        [`${x}_mu`]: r.mu,
+      });
+      const exact = { ...trio('a'), ...trio('b') };
+      // an inner image so close to the lens that three figures cannot carry it is not asked for
+      for (const how of [
+        {},
+        Object.fromEntries(Object.keys(exact).map(k => [k, took(v)])),
+      ]) {
+        const said = check(find, printed(exact), how);
+        // the positions are not the lesson's, so the check may refuse for that, never for disagreement
+        expect(said.message).not.toMatch(INCONSISTENT);
+      }
+    }
+  });
+  test('the same settings are accepted at three figures and refused, with the rounding named, at two', () => {
+    const [ok, how] = sets(point, sphere);
+    const twoFigures = x => Number(x.toPrecision(2));
+    // positions of the lesson's target are exact at two figures; the magnifications are not
+    const typedTwo = {
+      ...ok,
+      a_mu: twoFigures(ok.a_mu),
+      b_mu: twoFigures(ok.b_mu),
+    };
+    const refused = check(find, typedTwo, {});
+    expect(refused.level).toBe('error');
+    expect(refused.message).toMatch(/rounded to two figures/);
+    expect(refused.message).toMatch(/three figures the instrument prints/);
+    expect(ES_LENSING[lessonKey(refused.message)]).toMatch(/dos cifras/);
+    expect(ES_LENSING[lessonKey(refused.message)]).toMatch(/tres cifras/);
+    // three figures pass; with the positions recorded and the magnifications typed over, two figures are refused too
+    expect(check(find, printed(ok), {}).level).toBe('ok');
+    const { a_mu, b_mu, ...positionsTaken } = how;
+    expect(check(find, printed(ok), positionsTaken).level).toBe('ok');
+    expect(check(find, typedTwo, positionsTaken).message).toMatch(
+      /rounded to two figures/
+    );
+    // a magnification that is simply wrong, at three figures, is not called rounding
+    const wrong = check(find, { ...ok, a_mu: 2.47 }, {});
+    expect(wrong.message).not.toMatch(/rounded/);
+    expect(wrong.message).toMatch(/does not match the positions/);
+  });
+  test('a negative, sub-unity or absurd total magnification is refused, however the readings were taken', () => {
+    const [good, how] = sets(point, sphere);
+    for (const mu of [-1, 0, 0.5]) {
+      const bad = check(find, { ...good, a_mu: mu }, how);
+      expect(bad.level).toBe('error');
+      expect(bad.message).toMatch(/cannot be negative or below 1/);
+    }
+    // the case a reviewer reproduced: finite, both images at the target, one negative and one absurd
+    const brief = check(
+      find,
+      { a_out: 1.6, a_in: 0.4, a_mu: -1, b_out: 1.6, b_in: 0.4, b_mu: 99 },
+      { a_out: { s: { kind: 0 } }, b_out: { s: { kind: 1 } } }
+    );
+    expect(brief.level).toBe('error');
+    expect(check(find, { ...good, b_mu: 99 }, how).message).toMatch(
+      /does not match the positions/
+    );
+    expect(check(find, { ...good, b_mu: 99 }, {}).message).toMatch(
+      /does not match the positions/
+    );
+    const flat = check(find, { ...good, b_in: -0.4 }, how);
+    expect(flat.level).toBe('error');
+    expect(flat.message).toMatch(/zero or a negative distance/);
+  });
+  test('a magnification that does not belong to the positions is refused, with and without the settings', () => {
+    const [good, how] = sets(point, sphere);
+    // the sphere's magnification (about 3.3) written beside the point mass's positions
+    const swapped = { ...good, a_mu: good.b_mu };
+    const withSettings = check(find, swapped, how);
+    expect(withSettings.level).toBe('error');
+    expect(withSettings.message).toMatch(
+      /does not match the positions of its two images/
+    );
+    // typed over, the same numbers describe two isothermal spheres, which the lesson refuses too
+    const typedOver = check(find, swapped, {});
+    expect(typedOver.level).toBe('error');
+    expect(typedOver.message).toMatch(
+      /Both sets were taken with an isothermal/
+    );
+    // a magnification a few percent off the model's is not within what the instrument prints
+    const off = check(find, { ...good, b_mu: good.b_mu * 1.03 }, how);
+    expect(off.level).toBe('error');
+    // positions from a different offset than the settings that are recorded beside them
+    const [, other] = sets({ ...point, y: 1.2, logM: 10.8 }, sphere);
+    const moved = check(find, good, {
+      ...how,
+      a_out: other.a_out,
+      a_in: other.a_in,
+      a_mu: other.a_mu,
+    });
+    expect(moved.level).toBe('error');
+  });
+  test('three readings taken at different settings are refused', () => {
+    const [good, how] = sets(point, sphere);
+    // the outer image from the point mass, the inner image and magnification from another point mass setting
+    const second = { ...point, logM: 11.1, logD: 5.9 };
+    const [, h2] = sets(second, sphere);
+    const mixed = check(find, good, { ...how, a_in: h2.a_in, a_mu: h2.a_mu });
+    expect(mixed.level).toBe('error');
+    expect(mixed.message).toMatch(/must come from one setting/);
+    // the second set's readings from two different kinds of lens
+    const crossed = check(find, good, { ...how, b_mu: how.a_mu });
+    expect(crossed.level).toBe('error');
+    // a reading whose settings are not recorded (typed over) beside recorded ones is judged by its numbers
+    expect(check(find, good, { ...how, a_in: undefined }).level).toBe('ok');
   });
   test('the same kind twice, or a pair off by more than a tenth, is refused with the authored message', () => {
     const twice = check(find, ...sets(point, { ...point, logM: 11.3 }));
@@ -732,5 +878,185 @@ describe('the checks speak both languages', () => {
       }
     }
     expect(counted).toBeGreaterThan(40);
+  });
+});
+
+// -----------------------------------------------------------------------------
+// What the lessons say about the world, and what a held prediction leaves on screen.
+// -----------------------------------------------------------------------------
+
+describe('Bending Light: where the rays cross is eighteen times Neptune, from a distant source', () => {
+  const worked = step('bending-light', 'where-the-rays-cross');
+  const au =
+    6.957e8 /
+    (bendingView({ logM: 0, logB: 0 }).arcsec * (Math.PI / 648000)) /
+    1.496e11;
+  test('548 au is about eighteen times Neptune’s orbital radius (30.07 au), not thirteen', () => {
+    near(au / 30.07, 18.2, 0.1);
+    expect(worked.worked).toMatch(
+      /about eighteen times Neptune’s orbital distance/
+    );
+    expect(worked.worked).not.toMatch(/thirteen/);
+    expect(
+      ES_BENDING_DEEP.steps.find(
+        (s, i) => i === BENDING_DEEP.steps.indexOf(worked)
+      ).worked
+    ).toMatch(/unas dieciocho veces/);
+    expect(JSON.stringify(ES_BENDING_DEEP)).not.toMatch(/trece/);
+    expect(worked.answer).toBe(548);
+    expect(worked.tolerance).toBe(6);
+  });
+  test('the rays come from a distant background source, and no ring of sunlight is described', () => {
+    expect(worked.body).toMatch(/distant source behind the Sun/);
+    expect(worked.body).not.toMatch(/ring of the Sun|limb light focused/);
+    expect(worked.worked).toMatch(/four times as far/);
+  });
+});
+
+describe('Bending Light: a held prediction leaves nothing on screen that answers it', () => {
+  const held = ['predict-the-far-ray', 'predict-ten-times-the-mass'].map(sid =>
+    step('bending-light', sid)
+  );
+  test.each([0, 1])(
+    'the controls and presets are put away on prediction %i',
+    i => {
+      const tool = held[i].tool;
+      expect(tool.presets).toBe(false);
+      expect(tool.hide).toEqual(expect.arrayContaining(['logM', 'logB']));
+      // nothing to set, so the opening state is the one the question names
+      expect(tool.values).toEqual({ logM: 0, logB: 0 });
+    }
+  );
+  test.each([0, 1])(
+    'the readout names no rule and no Newtonian value on prediction %i',
+    i => {
+      const spec = held[i].tool;
+      const rows = WIDGET['light-bending'].readout(
+        { logM: 0, logB: 0 },
+        null,
+        spec
+      );
+      const text = rows.map(r => `${r.label} ${r.value}`).join(' ');
+      expect(text).not.toMatch(/4GM/);
+      expect(text).not.toMatch(/Half of that|newtonian/i);
+      expect(rows.map(r => r.id)).not.toContain('newton');
+      // the Sun's own bending, the comparison the question is made from, is still there
+      expect(rows.find(r => r.id === 'alpha').value).toMatch(/1\.75/);
+      // and the same rows say the rule on the steps that follow
+      const after = WIDGET['light-bending'].readout(
+        { logM: 0, logB: 0 },
+        null,
+        {}
+      );
+      expect(after.map(r => r.label).join(' ')).toMatch(/4GM/);
+    }
+  );
+  test('the mass cannot be set to 10 and the target preset is gone on the ten-times prediction', () => {
+    const { tool } = held[1];
+    const controls = WIDGET['light-bending'].controls.filter(
+      c => !tool.hide.includes(c.id)
+    );
+    expect(controls).toHaveLength(0);
+    expect(tool.presets).toBe(false);
+    // the steps after it keep their controls and the answer is read there
+    const after = step('bending-light', 'ten-times-the-mass').tool;
+    expect(after.hide ?? []).toEqual([]);
+  });
+  test('the Spanish readout has the same bare rows', () => {
+    expect(ES_LENSING['lensW.b.row.alphaBare']).toBe('Desviación del rayo');
+    expect(ES_LENSING['lensW.b.value.howBare']).not.toMatch(/4GM/);
+    expect(EN_LENSING['lensW.b.value.howBare']).not.toMatch(/4GM/);
+  });
+});
+
+describe('Einstein Rings and Arcs: no telescope is not an absolute, and interferometry is named', () => {
+  const ring = step('einstein-rings-and-arcs', 'predict-the-ring');
+  test('the star ring is too small for conventional imaging, and the GRAVITY measurement is cited', () => {
+    expect(ring.options[ring.answer]).toBe('a milliarcsecond');
+    expect(ring.because).toMatch(
+      /conventional imaging, seeing-limited or with a single telescope/
+    );
+    expect(ring.because).toMatch(/interferometry/);
+    expect(ring.because).toMatch(
+      /1\.87 ± 0\.03 milliarcseconds, Dong et al\. 2019/
+    );
+    expect(ring.because).not.toMatch(/any telescope/);
+    const es =
+      ES_RINGS.steps[
+        lesson('einstein-rings-and-arcs').steps.indexOf(
+          lesson('einstein-rings-and-arcs').steps.find(
+            s => s.sid === 'predict-the-ring'
+          )
+        )
+      ];
+    expect(es.because).toMatch(/^Alrededor de un milisegundo de arco\./);
+    expect(es.because).toMatch(/1,87 ± 0,03 milisegundos de arco/);
+    expect(es.options[0]).toBe('un milisegundo de arco');
+  });
+  test('the star-ring reading is confirmed without an absolute claim, in both languages', () => {
+    const st = step('einstein-rings-and-arcs', 'a-star-ring');
+    const ok = st.validate({ theta: 1.01 });
+    expect(ok.message).toMatch(/Conventional imaging cannot resolve the ring/);
+    expect(ok.message).not.toMatch(/No telescope/);
+    expect(ES_LENSING[lessonKey(ok.message)]).toMatch(
+      /^Alrededor de un milisegundo de arco/
+    );
+  });
+  test('every sentence the inversion check can return has a Spanish line', () => {
+    const find = step('einstein-rings-and-arcs', 'find-the-lens');
+    const [good, how] = [
+      { a_out: 1.6, a_in: 0.4, a_mu: 1.13, b_out: 1.6, b_in: 0.4, b_mu: 3.33 },
+      {},
+    ];
+    const said = [
+      find.validate({ ...good, a_mu: -1 }, {}, how),
+      find.validate({ ...good, a_out: -1 }, {}, how),
+      find.validate({ ...good, a_mu: 1.4 }, {}, how),
+      find.validate(
+        good,
+        {},
+        {
+          a_in: { s: { kind: 0, logM: 11, logD: 6, y: 1.5 } },
+          a_mu: { s: { kind: 0, logM: 11.1, logD: 6, y: 1.5 } },
+        }
+      ),
+    ];
+    for (const r of said) {
+      expect(r.level).toBe('error');
+      expect(ES_LENSING[lessonKey(r.message)]).toBeTruthy();
+    }
+  });
+});
+
+describe('Bending Light: the 1919 results are named as the paper gives them', () => {
+  const st = step('bending-light', 'what-1919-showed');
+  test('probable errors, Sobral carrying the evidence, Príncipe weaker, the choice unchanged', () => {
+    expect(st.body).toMatch(/Dyson, Eddington and Davidson \(1920\)/);
+    expect(st.body).toMatch(
+      /1\.98 ± 0\.12 arcseconds from the 4-inch telescope at Sobral/
+    );
+    expect(st.body).toMatch(/1\.61 ± 0\.30 from Príncipe/);
+    expect(st.body).toMatch(/probable error/);
+    expect(st.body).toMatch(/counts for much less/);
+    expect(st.body).toMatch(/astrographic[^.]*0\.93/);
+    expect(st.because).toMatch(
+      /Sobral result[^.]*carries most of the evidence/
+    );
+    expect(st.because).not.toMatch(/error bars?/);
+    expect(st.options[st.answer]).toMatch(/Newtonian half is ruled out/);
+    expect(st.answer).toBe(0);
+    // the arithmetic in probable errors, with the instrument's Newtonian half
+    near((1.98 - 0.88) / 0.12, 9.2, 0.1);
+    near((1.61 - 0.88) / 0.3, 2.4, 0.1);
+    const es =
+      ES_BENDING.steps[
+        lesson('bending-light').steps.indexOf(
+          lesson('bending-light').steps.find(s => s.sid === 'what-1919-showed')
+        )
+      ];
+    expect(es.body).toMatch(/un error probable/);
+    expect(es.body).toMatch(/1,98 ± 0,12/);
+    expect(es.because).toMatch(/errores probables/);
+    expect(es.because).not.toMatch(/barras de error/);
   });
 });

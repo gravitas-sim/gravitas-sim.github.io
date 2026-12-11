@@ -25,12 +25,15 @@ export const ES_LENSING = {
     'Un modelo: una masa puntual y un rayo de luz, en campo débil',
   'lensW.b.value.how':
     'Lente delgada, campo débil, una masa puntual: la desviación es 4GM/(c²b), válida solo muy fuera del radio de Schwarzschild',
+  'lensW.b.value.howBare':
+    'Lente delgada, campo débil, una masa puntual: válida solo muy fuera del radio de Schwarzschild',
   'lensW.b.row.mass': 'Masa de la lente',
   'lensW.b.row.impact': 'Máximo acercamiento',
   'lensW.b.row.rs': 'Radio de Schwarzschild 2GM/c²',
   'lensW.b.row.ratio':
     'Máximo acercamiento dividido por el radio de Schwarzschild',
   'lensW.b.row.alpha': 'Desviación del rayo, 4GM/(c² b)',
+  'lensW.b.row.alphaBare': 'Desviación del rayo',
   'lensW.b.row.newton': 'La mitad: la desviación de una partícula newtoniana',
   'lensW.b.row.valid': '¿Es fiable aquí la fórmula de campo débil?',
   'lensW.b.value.valid': 'Sí: el rayo pasa a más de 10 radios de Schwarzschild',
@@ -151,8 +154,8 @@ export const ES_LENSING = {
     'Una de tus lentes tiene las proporciones correctas pero es demasiado pequeña. El tamaño del patrón lo fija el radio de Einstein, que depende de la masa y de la distancia.',
   'lessonFn.oneOfYourLensesHasThe159':
     'Una de tus lentes tiene las proporciones correctas pero es demasiado grande. El tamaño del patrón lo fija el radio de Einstein, que depende de la masa y de la distancia.',
-  'lessonFn.aboutAMilliarcsecondAt4Kiloparsecs161':
-    'Aproximadamente un milisegundo de arco: a 4 kiloparsecs son solo 4 unidades astronómicas. Ningún telescopio resuelve el anillo, así que una estrella actúa como lente solo cambiando el brillo.',
+  'lessonFn.aboutAMilliarcsecondAt4Kiloparsecs178':
+    'Alrededor de un milisegundo de arco: a 4 kiloparsecs son solo 4 unidades astronómicas. La imagen convencional no resuelve el anillo, así que una estrella suele actuar como lente cambiando el brillo.',
   'lessonFn.aRingOfTwoThirdsOf231':
     'Un anillo de dos tercios de segundo de arco, de 3 kiloparsecs de ancho en la lente, queda bien dentro de lo que resuelve el Telescopio Espacial Hubble. Una galaxia tiene mil millones de veces la masa de la estrella, y su anillo es seiscientas veces mayor en el cielo.',
   'lessonFn.about2510SolarMasses233':
@@ -163,6 +166,16 @@ export const ES_LENSING = {
     'Los dos conjuntos se tomaron con una masa puntual. Toma el segundo conjunto con el otro tipo de lente, una esfera isoterma.',
   'lessonFn.bothLensesReproduceTheTwoPositions142':
     'Las dos lentes reproducen las dos posiciones, dentro de una décima de cada una, con masas y desplazamientos de la fuente distintos: compara los demás números que tomaste.',
+  'lessonFn.anImageCannotBeAtZero110':
+    'Una imagen no puede estar a distancia cero ni negativa de la lente. Vuelve a tomar las posiciones del instrumento.',
+  'lessonFn.aLensMakesTwoImagesThat172':
+    'Una lente hace dos imágenes que juntas brillan al menos tanto como la fuente sola, así que la amplificación total no puede ser negativa ni menor que 1. Vuelve a tomarla del instrumento.',
+  'lessonFn.theThreeReadingsOfOneLens188':
+    'Las tres lecturas de una lente deben salir de un mismo ajuste del instrumento, y algunas de las tuyas se tomaron con ajustes distintos. Vuelve a tomar las tres sin cambiar ningún control entre una y otra.',
+  'lessonFn.oneOfYourLensesHasA256':
+    'Una de tus lentes tiene una amplificación total que no corresponde a las posiciones de sus dos imágenes: para un tipo de lente dado, dónde están las dos imágenes fija cuánto brillan juntas. Toma las tres lecturas juntas, con un solo ajuste, sin editarlas.',
+  'lessonFn.oneOfYourLensesHasA237':
+    'Una de tus lentes tiene una amplificación total que no corresponde a las posiciones de sus dos imágenes, y algunos de sus números parecen redondeados a dos cifras. Usa las tres cifras que imprime el instrumento, o toma las lecturas con “Tomar la lectura”.',
   'lessonFn.theSameRingADifferentGalaxy259':
     'El mismo anillo, otra galaxia, otras imágenes: 1,5 y 0,5 radios de Einstein, y una amplificación total de 4. Para esta lente el total es 2 ÷ desplazamiento. Qué lente sea cambia lo que significa una imagen dada, así que un anillo solo no dice cómo está repartida la masa.',
   'lessonFn.thisStepStartsFromTheMass99':
