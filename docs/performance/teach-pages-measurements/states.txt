@@ -1,0 +1,10 @@
+page:teaching#page
+page:teaching#quickstart
+page:evaluation#page
+page:evaluation#fidelity
+page:evaluation#concept
+page:evaluation#usability
+page:evaluation#export
+page:submissions#page
+page:submissions#files
+route:teaching-activity#format

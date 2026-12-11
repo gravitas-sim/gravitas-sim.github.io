@@ -1,0 +1,2762 @@
+[
+ {
+  "state": "page:teaching#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 4,
+   "primary_y_px": 498,
+   "scroll_viewports": 0,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 4,
+   "primary_y_px": 526,
+   "scroll_viewports": 0,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 4,
+   "primary_y_px": 498,
+   "scroll_viewports": 0,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 4,
+   "primary_y_px": 526,
+   "scroll_viewports": 0,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 10,
+   "primary_y_px": 445,
+   "scroll_viewports": 0,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 4,
+   "primary_y_px": 498,
+   "scroll_viewports": 0,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachMinimal a.is-primary",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 4,
+   "primary_y_px": 526,
+   "scroll_viewports": 0,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 50,
+   "primary_y_px": 6542,
+   "scroll_viewports": 8,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 50,
+   "primary_y_px": 6929,
+   "scroll_viewports": 8,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 44,
+   "primary_y_px": 13377,
+   "scroll_viewports": 16,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 44,
+   "primary_y_px": 14003,
+   "scroll_viewports": 17,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 44,
+   "primary_y_px": 2611,
+   "scroll_viewports": 3,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 44,
+   "primary_y_px": 2718,
+   "scroll_viewports": 3,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 38,
+   "primary_y_px": 5293,
+   "scroll_viewports": 6,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 38,
+   "primary_y_px": 5527,
+   "scroll_viewports": 6,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 44,
+   "primary_y_px": 2611,
+   "scroll_viewports": 3,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 44,
+   "primary_y_px": 2718,
+   "scroll_viewports": 3,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 38,
+   "primary_y_px": 5293,
+   "scroll_viewports": 6,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:teaching#quickstart",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#teachQuickstart a",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 38,
+   "primary_y_px": 5527,
+   "scroll_viewports": 6,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 15.2,
+   "keyboard_tabs": 12,
+   "primary_y_px": 1925,
+   "scroll_viewports": 2,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 15.5,
+   "keyboard_tabs": 12,
+   "primary_y_px": 1950,
+   "scroll_viewports": 2,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 24.8,
+   "keyboard_tabs": 12,
+   "primary_y_px": 3513,
+   "scroll_viewports": 4,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 27.4,
+   "keyboard_tabs": 12,
+   "primary_y_px": 3686,
+   "scroll_viewports": 4,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 25,
+   "primary_y_px": 2270,
+   "scroll_viewports": 2,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 25,
+   "primary_y_px": 2365,
+   "scroll_viewports": 2,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 25,
+   "primary_y_px": 4373,
+   "scroll_viewports": 5,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 25,
+   "primary_y_px": 4621,
+   "scroll_viewports": 5,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 25,
+   "primary_y_px": 2270,
+   "scroll_viewports": 2,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 25,
+   "primary_y_px": 2365,
+   "scroll_viewports": 2,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 25,
+   "primary_y_px": 4373,
+   "scroll_viewports": 5,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#setting-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 25,
+   "primary_y_px": 4621,
+   "scroll_viewports": 5,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 15.2,
+   "keyboard_tabs": 11,
+   "primary_y_px": 1811,
+   "scroll_viewports": 2,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 15.5,
+   "keyboard_tabs": 11,
+   "primary_y_px": 1836,
+   "scroll_viewports": 2,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 24.8,
+   "keyboard_tabs": 11,
+   "primary_y_px": 3376,
+   "scroll_viewports": 4,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 27.4,
+   "keyboard_tabs": 11,
+   "primary_y_px": 3550,
+   "scroll_viewports": 4,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 24,
+   "primary_y_px": 2155,
+   "scroll_viewports": 2,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 24,
+   "primary_y_px": 2251,
+   "scroll_viewports": 2,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 24,
+   "primary_y_px": 4236,
+   "scroll_viewports": 5,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 24,
+   "primary_y_px": 4484,
+   "scroll_viewports": 5,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 24,
+   "primary_y_px": 2155,
+   "scroll_viewports": 2,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 24,
+   "primary_y_px": 2251,
+   "scroll_viewports": 2,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 24,
+   "primary_y_px": 4236,
+   "scroll_viewports": 5,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#fidelity",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ek-investigations",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 24,
+   "primary_y_px": 4484,
+   "scroll_viewports": 5,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 15.2,
+   "keyboard_tabs": 17,
+   "primary_y_px": 3312,
+   "scroll_viewports": 4,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 15.5,
+   "keyboard_tabs": 17,
+   "primary_y_px": 3362,
+   "scroll_viewports": 4,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 24.8,
+   "keyboard_tabs": 17,
+   "primary_y_px": 5759,
+   "scroll_viewports": 7,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 27.4,
+   "keyboard_tabs": 17,
+   "primary_y_px": 6122,
+   "scroll_viewports": 7,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 30,
+   "primary_y_px": 3657,
+   "scroll_viewports": 4,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 30,
+   "primary_y_px": 3777,
+   "scroll_viewports": 4,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 30,
+   "primary_y_px": 6620,
+   "scroll_viewports": 8,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 30,
+   "primary_y_px": 7057,
+   "scroll_viewports": 8,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 30,
+   "primary_y_px": 3657,
+   "scroll_viewports": 4,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 30,
+   "primary_y_px": 3777,
+   "scroll_viewports": 4,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 30,
+   "primary_y_px": 6620,
+   "scroll_viewports": 8,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#concept",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#q01-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 30,
+   "primary_y_px": 7057,
+   "scroll_viewports": 8,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 15.2,
+   "keyboard_tabs": 45,
+   "primary_y_px": 9153,
+   "scroll_viewports": 11,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 15.5,
+   "keyboard_tabs": 45,
+   "primary_y_px": 9277,
+   "scroll_viewports": 11,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 24.8,
+   "keyboard_tabs": 45,
+   "primary_y_px": 15493,
+   "scroll_viewports": 19,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 27.4,
+   "keyboard_tabs": 45,
+   "primary_y_px": 17019,
+   "scroll_viewports": 20,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 58,
+   "primary_y_px": 9497,
+   "scroll_viewports": 11,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 58,
+   "primary_y_px": 9692,
+   "scroll_viewports": 12,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 58,
+   "primary_y_px": 16354,
+   "scroll_viewports": 20,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 58,
+   "primary_y_px": 17954,
+   "scroll_viewports": 22,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 58,
+   "primary_y_px": 9497,
+   "scroll_viewports": 11,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 58,
+   "primary_y_px": 9692,
+   "scroll_viewports": 12,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 58,
+   "primary_y_px": 16354,
+   "scroll_viewports": 20,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#usability",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#u1-0",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 58,
+   "primary_y_px": 17954,
+   "scroll_viewports": 22,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 15.2,
+   "keyboard_tabs": 54,
+   "primary_y_px": 10272,
+   "scroll_viewports": 12,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 15.5,
+   "keyboard_tabs": 54,
+   "primary_y_px": 10396,
+   "scroll_viewports": 16,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 24.8,
+   "keyboard_tabs": 54,
+   "primary_y_px": 17436,
+   "scroll_viewports": 21,
+   "words": 3713
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 27.4,
+   "keyboard_tabs": 54,
+   "primary_y_px": 19403,
+   "scroll_viewports": 23,
+   "words": 4131
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 67,
+   "primary_y_px": 10617,
+   "scroll_viewports": 13,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 67,
+   "primary_y_px": 10811,
+   "scroll_viewports": 13,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 67,
+   "primary_y_px": 18296,
+   "scroll_viewports": 22,
+   "words": 3790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 67,
+   "primary_y_px": 20338,
+   "scroll_viewports": 25,
+   "words": 4222
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 15.6,
+   "keyboard_tabs": 67,
+   "primary_y_px": 10617,
+   "scroll_viewports": 13,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 16,
+   "keyboard_tabs": 67,
+   "primary_y_px": 10811,
+   "scroll_viewports": 13,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 25.9,
+   "keyboard_tabs": 67,
+   "primary_y_px": 18296,
+   "scroll_viewports": 22,
+   "words": 3791
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:evaluation#export",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#ekVersion",
+  "figure": {
+   "height_viewports": 28.5,
+   "keyboard_tabs": 67,
+   "primary_y_px": 20338,
+   "scroll_viewports": 25,
+   "words": 4223
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1515,
+   "scroll_viewports": 1,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1561,
+   "scroll_viewports": 1,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2246,
+   "scroll_viewports": 2,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2449,
+   "scroll_viewports": 3,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1515,
+   "scroll_viewports": 1,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1561,
+   "scroll_viewports": 1,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2246,
+   "scroll_viewports": 2,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2449,
+   "scroll_viewports": 3,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1515,
+   "scroll_viewports": 1,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 15,
+   "primary_y_px": 1561,
+   "scroll_viewports": 1,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2246,
+   "scroll_viewports": 2,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#page",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#includeWritten",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 9,
+   "primary_y_px": 2449,
+   "scroll_viewports": 3,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 11,
+   "primary_y_px": 509,
+   "scroll_viewports": 0,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 11,
+   "primary_y_px": 534,
+   "scroll_viewports": 0,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 5,
+   "primary_y_px": 744,
+   "scroll_viewports": 0,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 5,
+   "primary_y_px": 794,
+   "scroll_viewports": 6,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 11,
+   "primary_y_px": 509,
+   "scroll_viewports": 0,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 11,
+   "primary_y_px": 534,
+   "scroll_viewports": 0,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 5,
+   "primary_y_px": 744,
+   "scroll_viewports": 0,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 5,
+   "primary_y_px": 794,
+   "scroll_viewports": 6,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.8,
+   "keyboard_tabs": 11,
+   "primary_y_px": 509,
+   "scroll_viewports": 0,
+   "words": 805
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 3.9,
+   "keyboard_tabs": 11,
+   "primary_y_px": 534,
+   "scroll_viewports": 0,
+   "words": 884
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.4,
+   "keyboard_tabs": 5,
+   "primary_y_px": 744,
+   "scroll_viewports": 0,
+   "words": 790
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "page:submissions#files",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": "#picker",
+  "figure": {
+   "height_viewports": 5.9,
+   "keyboard_tabs": 5,
+   "primary_y_px": 794,
+   "scroll_viewports": 6,
+   "words": 866
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 59,
+   "primary_y_px": 9322,
+   "scroll_viewports": 11,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "before",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 59,
+   "primary_y_px": 9898,
+   "scroll_viewports": 12,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 53,
+   "primary_y_px": 18755,
+   "scroll_viewports": 23,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "before",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 53,
+   "primary_y_px": 19685,
+   "scroll_viewports": 24,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 59,
+   "primary_y_px": 9322,
+   "scroll_viewports": 11,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "mid",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 59,
+   "primary_y_px": 9898,
+   "scroll_viewports": 12,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 53,
+   "primary_y_px": 18755,
+   "scroll_viewports": 23,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "mid",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 53,
+   "primary_y_px": 19685,
+   "scroll_viewports": 24,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 28.9,
+   "keyboard_tabs": 246,
+   "primary_y_px": 9322,
+   "scroll_viewports": 11,
+   "words": 7493
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "tip",
+  "viewport": "1366x800",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 30.6,
+   "keyboard_tabs": 246,
+   "primary_y_px": 9898,
+   "scroll_viewports": 12,
+   "words": 8072
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "en",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 52,
+   "keyboard_tabs": 240,
+   "primary_y_px": 18755,
+   "scroll_viewports": 23,
+   "words": 7478
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ },
+ {
+  "state": "route:teaching-activity#format",
+  "tree": "tip",
+  "viewport": "375x812",
+  "locale": "es",
+  "runs": 3,
+  "selector": ".teach-activity-format.is-selected .teach-activity-launch",
+  "figure": {
+   "height_viewports": 54.9,
+   "keyboard_tabs": 240,
+   "primary_y_px": 19685,
+   "scroll_viewports": 24,
+   "words": 8054
+  },
+  "spread": {
+   "height_viewports": 0,
+   "keyboard_tabs": 0,
+   "primary_y_px": 0,
+   "scroll_viewports": 0,
+   "words": 0
+  },
+  "error": null
+ }
+]
