@@ -1283,7 +1283,7 @@ for (const vp of VIEWPORTS) {
               document
                 .getElementById(a)
                 .compareDocumentPosition(document.getElementById(b)) &
-              window.window.Node.DOCUMENT_POSITION_FOLLOWING
+              window.Node.DOCUMENT_POSITION_FOLLOWING
             );
           return {
             plotTop: Math.round(y('obsPlot')),
@@ -1490,22 +1490,22 @@ for (const vp of VIEWPORTS) {
         note('count line at y', y, 'position');
       });
 
-      test('the mission diagnostics page opens on the reference cases: Run them, and the count of measures stands above the table', async ({
+      test('the mission diagnostics page keeps its calculators first, and the reference cases run to a count above the table', async ({
         page,
       }) => {
         await openReady(page, '/mission/', locale);
-        // The reference cases come before the six calculators in reading
-        // and in Tab order, and the Tab count to Run is recorded.
+        // The calculators are the page's task and stay before the reference
+        // cases: a verdict-first order was measured and declined.
         const order = await page.evaluate(() => {
           const go = document.getElementById('mn-check-go');
           const first = document.getElementById('mn-transfer-go');
           return !!(
-            go.compareDocumentPosition(first) &
+            first.compareDocumentPosition(go) &
             window.Node.DOCUMENT_POSITION_FOLLOWING
           );
         });
         expect(order).toBe(true);
-        note('to Run the reference cases', await tabTo(page, '#mn-check-go'));
+        await page.locator('#mn-check-go').focus();
         await page.keyboard.press('Enter');
         await expect(page.locator('#mn-check-status')).toHaveText(
           /^(Finished|Terminado): \d+ (measures|medidas), 0 (failed|fallidas)/,
@@ -1514,23 +1514,12 @@ for (const vp of VIEWPORTS) {
         const after = await page.evaluate(() => {
           const status = document.getElementById('mn-check-status');
           const table = document.querySelector('#mn-check-out table');
-          const calc = document.getElementById('mn-transfer-h');
-          const follows = (a, b) =>
-            !!(
-              a.compareDocumentPosition(b) &
-              window.Node.DOCUMENT_POSITION_FOLLOWING
-            );
-          return {
-            statusTable: follows(status, table),
-            tableCalculators: follows(table, calc),
-            tableTop: Math.round(
-              table.getBoundingClientRect().top + window.scrollY
-            ),
-          };
+          return !!(
+            status.compareDocumentPosition(table) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
+          );
         });
-        expect(after.statusTable).toBe(true);
-        expect(after.tableCalculators).toBe(true);
-        note('first check at y', after.tableTop, 'position');
+        expect(after).toBe(true);
       });
     });
 

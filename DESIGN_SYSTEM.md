@@ -437,15 +437,16 @@ in register row D-R4-412L-02. A name in a 3-D system address that the lab does
 not have (`?system=R9`) is said in the lab's notice, and a reference system
 opens (D-R4-412L-01).
 
-**The two diagnostics pages, composed for the verdict (D-R4-412K-01 to -03).**
+**The diagnostics pages and the verdict (D-R4-412K-01 to -04).**
 A page that is run and then read for a verdict puts the verdict first: a count
 line, then the checks, then what was measured; nothing else moves, and the run
 control, its Tab order and every table keep their places. `/lab3d/` is Run, then
 "Against the reference" (a line that says how many checks pass, then the table),
 then "Results" (what the run measured, warnings and events), then the plots and
-the speed table. `/mission/` opens on the reference cases, whose finished line is
-its count, and the six calculators follow; its named primary action is the
-button that runs the reference cases. The "not for" alerts and the links between
+the speed table. `/mission/` keeps the composition it had: the six calculators are the page's
+task and stay first, and the reference cases follow them (the verdict-first
+order was measured, moved Compute the transfer about 1,850 px down at 1366, and
+was declined, D-R4-412K-04). The "not for" alerts and the links between
 each page and its lab are unchanged. This replaces the paragraph above where it
 says the two pages keep the composition they had.
 
