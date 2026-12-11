@@ -557,11 +557,30 @@ for (const vp of VIEWPORTS) {
         const step = page.locator('#investigationAuthorStep');
         await expect(step).toHaveValue('3', { timeout: 60_000 });
         await expect(page.locator('#investigationAuthorBar')).toBeVisible();
-        // Where the step box is before anything is pressed: recorded, not
-        // asserted (the bar can be squeezed to its top padding in a short window).
+        await page.waitForFunction(
+          () => window.splashScreenEnded === true,
+          null,
+          {
+            timeout: 60_000,
+          }
+        );
+        // Whether the step box can be seen before anything is pressed: the
+        // element at its centre is the box itself. Recorded, not asserted (the
+        // bar can be squeezed to its top padding in a short window).
         note(
-          'the step box wholly in view before any key',
-          String(await wholly(page, '#investigationAuthorStep')),
+          'the step box seen before any key',
+          String(
+            await page.evaluate(() => {
+              const box = document.getElementById('investigationAuthorStep');
+              const r = box.getBoundingClientRect();
+              return (
+                document.elementFromPoint(
+                  r.left + r.width / 2,
+                  r.top + r.height / 2
+                ) === box
+              );
+            })
+          ),
           'first-screen'
         );
         note('to the step box', await tabTo(page, '#investigationAuthorStep'));
