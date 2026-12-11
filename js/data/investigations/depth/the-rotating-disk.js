@@ -10,6 +10,57 @@
 
 const RD = (values = {}) => ({ id: 'rotating-disk', values });
 
+// The plotted points the student reads from: radius (kpc), circular speed
+// (km/s). They are the instrument's rotation-curve set (js/galacticWidgets.js
+// `galacticData().rotation`, the milky-way-rotation-curve pack); a test in
+// tests/galacticInvestigations.test.js keeps this table equal to it.
+export const ROTATION_DOTS = [
+  [2.57, 219.6],
+  [3.59, 223.1],
+  [4.51, 247.9],
+  [5.53, 253.1],
+  [6.5, 271.0],
+  [7.56, 267.8],
+  [8.34, 270.5],
+  [9.45, 235.6],
+  [10.5, 249.7],
+  [11.44, 262.0],
+  [12.51, 284.3],
+  [13.53, 271.5],
+  [14.59, 251.4],
+  [16.05, 320.7],
+  [18.64, 286.5],
+];
+
+// How far a speed read off the plot may sit from the dots, in km/s. The
+// vertical axis runs 0 to 320 over 166 to 216 pixels, so a pixel is 1.5 to
+// 1.9 km/s and the ticks are 100 km/s apart; 15 km/s is about eight pixels on
+// the shortest plot (a few dot widths), enough to read a dot between ticks by
+// eye and less than the 18 km/s the inner dots differ from their neighbours.
+export const READING_SLACK = 15;
+
+/**
+ * The speeds a reading may take at one radius: the nearest dot, plus the
+ * reading slack, when the radius is on a dot; the whole gap between the two
+ * neighbouring dots (plus the slack) when it is halfway between them. The
+ * band grows linearly with the distance from the nearer dot, so a radius a
+ * little off a dot is judged almost as the dot is.
+ */
+export function readingBand(r) {
+  const dots = ROTATION_DOTS;
+  if (r <= dots[0][0])
+    return [dots[0][1] - READING_SLACK, dots[0][1] + READING_SLACK];
+  const last = dots[dots.length - 1];
+  if (r >= last[0]) return [last[1] - READING_SLACK, last[1] + READING_SLACK];
+  const i = dots.findIndex(d => d[0] > r);
+  const [ra, va] = dots[i - 1];
+  const [rb, vb] = dots[i];
+  const t = (r - ra) / (rb - ra);
+  const centre = va + (vb - va) * t;
+  const half = READING_SLACK + Math.abs(vb - va) * Math.min(t, 1 - t);
+  return [centre - half, centre + half];
+}
+
 export default {
   id: 'the-rotating-disk',
   steps: [
@@ -86,6 +137,23 @@ export default {
             level: 'error',
             message:
               'Read the speed off the vertical axis at your radius: the points sit between about 200 and 330 km/s.',
+          };
+        const off = (r, speed) => {
+          const [lo, hi] = readingBand(r);
+          return speed < lo || speed > hi;
+        };
+        const wrong = [
+          off(v.r1, v.v1) ? 'inner' : null,
+          off(v.r2, v.v2) ? 'outer' : null,
+        ].filter(Boolean);
+        if (wrong.length)
+          return {
+            level: 'error',
+            message: `Your ${wrong.join(' and ')} ${
+              wrong.length > 1 ? 'speeds do' : 'speed does'
+            } not match the points at ${
+              wrong.length > 1 ? 'those radii' : 'that radius'
+            }. Find your radius on the horizontal axis, go straight up to the points above it, and read the vertical axis there.`,
           };
         return {
           level: 'ok',
