@@ -1294,6 +1294,17 @@ offers anything else.
   set from `--pos`, so a filter never renumbers), and one line above the list
   says how many are finished and which is next.
 - Print: the controls and Continue are hidden; items are ruled lines, not boxes.
+- Measured, 2026-12-11 (register rows D-R4-412-60 to -62; the walks are
+  `e2e/pageFamilyWalks.spec.js`). On a course page the title, the progress line,
+  Continue and the first unit link are wholly in the first screen for all six
+  courses at 1366 x 800 and 375 x 812 in English and Spanish, and the walk
+  asserts it (the lowest first unit link ends at 360 px of 800 and 611 px of
+  812). The units list keeps its numbered column: each unit is one row at the
+  44 px a touch target needs, and a row of links or two columns would save at
+  most 0.26 screen heights at 1366 and 0.03 at 375 (D-R4-412-61). A sequence
+  view sits in the Library's frame: its title is in the first screen and its
+  first step starts at 687 px (1366) and 1,025 px (375), under the Find card;
+  where that card goes in a sequence view is not decided here (D-R4-412-62).
 
 ## Reference page, for finding
 
