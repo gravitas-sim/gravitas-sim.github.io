@@ -40,8 +40,8 @@ Every published surface has one row in [`surface-ledger.json`](surface-ledger.js
 
 | Disposition    | Rows |
 | -------------- | ---: |
-| OPEN           |   59 |
-| REVISED        |   29 |
+| OPEN           |   57 |
+| REVISED        |   31 |
 | REVIEWED CLEAR |    4 |
 | DEFERRED       |    0 |
 | NOT A SURFACE  |    0 |
@@ -141,8 +141,8 @@ Every published surface has one row in [`surface-ledger.json`](surface-ledger.js
 | `route:assign`                | `assign` via regular expression on the address: js/investigationsLoader.js, js/investigations.js, js/assignments/assignmentBuilder.js | instructor | —        |   371 | 492                | OPEN        | —        | —       | —    | sandbox.assign | —       | —    | —           |
 | `route:author`                | `author`, `step`, `view` via URLSearchParams: js/authoring/preview.js                                                                 | lesson     | —        |   492 | —                  | OPEN        | —        | —       | —    | lesson.author  | —       | —    | —           |
 | `route:quality`               | `quality` via URLSearchParams: js/quality.js                                                                                          | workspace  | —        |   497 | —                  | OPEN        | —        | —       | —    | —              | —       | —    | —           |
-| `route:observatory-guide`     | `guide`, `path` via URLSearchParams: js/observatoryPage.js, js/observatory/guidePanel.js                                              | lesson     | —        |   493 | 413, 414, 415, 416 | OPEN        | —        | —       | —    | —              | —       | —    | —           |
-| `route:observatory-open`      | `open`, `installed` via URLSearchParams: js/observatoryPage.js                                                                        | workspace  | —        |   493 | —                  | OPEN        | —        | —       | —    | —              | —       | —    | —           |
+| `route:observatory-guide`     | `guide`, `path` via URLSearchParams: js/observatoryPage.js, js/observatory/guidePanel.js                                              | lesson     | —        |   493 | 413, 414, 415, 416 | REVISED     | LANDED   | —       | —    | —              | —       | —    | —           |
+| `route:observatory-open`      | `open`, `installed` via URLSearchParams: js/observatoryPage.js                                                                        | workspace  | —        |   493 | —                  | REVISED     | LANDED   | —       | —    | —              | —       | —    | —           |
 | `route:lab3d-system`          | `system` via searchParams: js/lab3dLab.js, js/figureBuilder.js                                                                        | workspace  | —        |   494 | —                  | OPEN        | —        | —       | —    | —              | —       | —    | —           |
 | `route:lab3d-guide`           | `guide`, `open`, `path` via searchParams: js/lab3dLab.js, js/lab3d/view/guidePanel.js                                                 | lesson     | —        |   497 | 417, 418, 419, 494 | OPEN        | —        | —       | —    | —              | —       | —    | —           |
 | `route:mission-guide`         | `guide`, `path`, `open` via URLSearchParams: js/missionLabPage.js, js/mission/lab/address.js                                          | lesson     | —        |   497 | 420, 494           | OPEN        | —        | —       | —    | —              | —       | —    | —           |
