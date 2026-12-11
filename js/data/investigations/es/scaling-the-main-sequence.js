@@ -157,3 +157,13 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/scaling-the-main-sequence.js'),
+        () => import('../messages/scaling-the-main-sequence.js'),
+      ]),
+    () => {}
+  );
