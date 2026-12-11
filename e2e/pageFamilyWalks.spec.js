@@ -520,12 +520,14 @@ for (const vp of VIEWPORTS) {
         expect(await wholly(page, '#obsAxisX')).toBe(true);
         expect(await wholly(page, '#obsAxisY')).toBe(true);
         const order = await page.evaluate(() => {
-          const y = id => document.getElementById(id).getBoundingClientRect().top;
+          const y = id =>
+            document.getElementById(id).getBoundingClientRect().top;
           const follows = (a, b) =>
             !!(
-              document.getElementById(a).compareDocumentPosition(
-                document.getElementById(b)
-              ) & Node.DOCUMENT_POSITION_FOLLOWING
+              document
+                .getElementById(a)
+                .compareDocumentPosition(document.getElementById(b)) &
+              window.Node.DOCUMENT_POSITION_FOLLOWING
             );
           return {
             plotTop: Math.round(y('obsPlot')),
@@ -587,7 +589,8 @@ for (const vp of VIEWPORTS) {
         await expect(page.locator('#gdStart')).toBeVisible({ timeout: 30_000 });
         await page.evaluate(() => window.scrollTo(0, 0));
         const g = await page.evaluate(() => {
-          const top = id => Math.round(document.getElementById(id).getBoundingClientRect().top);
+          const top = id =>
+            Math.round(document.getElementById(id).getBoundingClientRect().top);
           return {
             vh: window.innerHeight,
             suite: top('gdSuite'),
