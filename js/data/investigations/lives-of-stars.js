@@ -520,7 +520,8 @@ const LIVES_OF_STARS = {
         if (v.rEnd <= v.rStart) {
           return {
             level: 'error',
-            message: 'The later one is larger. Check the order.',
+            message:
+              'The radius at the end should be the larger of the two. Check that each reading is in the right box.',
           };
         }
         return {

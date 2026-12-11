@@ -158,7 +158,7 @@ const WHY_RINGS = {
           return {
             level: 'ok',
             message:
-              '5,466 km and 10,585 km. Phobos at 9,376 km is between them: a fluid body there would be pulled apart, and a body with any strength need not be. Phobos survives, but only just outside the fluid limit’s reach, and its orbit is slowly shrinking.',
+              '5,466 km and 10,585 km. Phobos at 9,376 km is between them: a fluid body there would be pulled apart, and a body with any strength need not be. Phobos survives because it has strength of its own: it orbits closer to Mars than the fluid limit and farther out than the rigid limit. Its orbit is also slowly shrinking.',
           };
         }
         return {
