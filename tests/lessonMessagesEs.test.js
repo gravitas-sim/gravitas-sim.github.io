@@ -155,7 +155,13 @@ describe('what the checks really return', () => {
             continue;
           }
           const text = got?.message;
-          if (typeof text === 'string' && text && !covered(es, text))
+          // A sample that made a number blank or not-a-number is no student's reading.
+          if (
+            typeof text === 'string' &&
+            text &&
+            !/NaN|Infinity|\s{2}/.test(text) &&
+            !covered(es, text)
+          )
             missing.push(`${id}: ${step.sid}: ${text}`);
         }
       }

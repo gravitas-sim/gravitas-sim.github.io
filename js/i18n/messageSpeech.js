@@ -26,7 +26,15 @@
 // =============================================================================
 
 /** A number as a check writes it: a minus sign, thousands commas, a decimal point. */
-export const NUMBER = /−?\d+(?:,\d{3})+(?:\.\d+)?|−?\d+(?:\.\d+)?/g;
+export const NUMBER =
+  /−?\d+(?:,\d{3})+(?:\.\d+)?(?:e[+−-]?\d+)?|−?\d+(?:\.\d+)?(?:e[+−-]?\d+)?/g;
+
+/**
+ * A number a check took from the app's own formatter (js/format.js fixed()),
+ * which has already written it in the reader's language: a decimal comma in
+ * Spanish and no grouping. A plain digit string from the code is read too.
+ */
+const LOCAL = /−?\d+(?:[.,]\d+)?/g;
 
 /**
  * The key of a sentence, its numbers cut out (FNV-1a over the text).
@@ -65,6 +73,31 @@ export function translate(catalogue, text) {
 }
 
 /**
+ * A sentence in Spanish whose numbers the code wrote in the reader's language
+ * already (a catalogue that says `local`): they go back as they are, a decimal
+ * point from a plain number becoming the comma.
+ *
+ * @param {Object<string,string>} catalogue - Keys to Spanish templates
+ * @param {string} text - What a check returned
+ * @returns {string|undefined} The Spanish
+ */
+export function translateLocal(catalogue, text) {
+  const numbers = [];
+  const template =
+    catalogue[
+      templateKey(
+        text.replace(LOCAL, found => {
+          numbers.push(found);
+          return '#';
+        })
+      )
+    ];
+  return template?.replace(/\{(\d+)\}/g, (_, i) =>
+    (numbers[i] ?? '').replace('.', ',')
+  );
+}
+
+/**
  * The Spanish of a lesson's checks, from the catalogues its modules have.
  *
  * What it gives is the lesson's `messages` in the shape the loader reads
@@ -78,21 +111,17 @@ export function translate(catalogue, text) {
  * @returns {Promise<{speak: function(object): object}>}
  */
 export async function speech(loads) {
-  const merged = Object.assign(
-    {},
-    ...(await Promise.all(
-      loads.map(load =>
-        load().then(
-          m => m.default,
-          () => ({})
-        )
-      )
-    ))
+  const modules = await Promise.all(
+    loads.map(load => load().catch(() => ({ default: {} })))
   );
+  const plain = {};
+  const local = {};
+  for (const m of modules) Object.assign(m.local ? local : plain, m.default);
   const says = verdict => {
+    const text = verdict?.message;
     const es =
-      typeof verdict?.message === 'string' &&
-      translate(merged, verdict.message);
+      typeof text === 'string' &&
+      (translate(plain, text) ?? translateLocal(local, text));
     return es ? { ...verdict, message: es } : verdict;
   };
   return { speak: lesson => ({ ...lesson, says }) };
