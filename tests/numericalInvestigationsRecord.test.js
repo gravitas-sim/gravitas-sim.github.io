@@ -62,7 +62,8 @@ describe('what was not built', () => {
     // 331 with the survey lessons' instructor file and Propose an Observation's steps, see tests/instructorDigest.test.js.
     // 332 with From Photons to a Number's own English file, see tests/instructorDigest.test.js.
     // 335 with the image lessons' own three files, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(336);
+    // 336 with js/units/registry.js, imported by js/answerParse.js for unit spellings, see tests/instructorDigest.test.js.
+    expect(sourcePathsFor(REPO).length).toBeLessThan(337);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;
