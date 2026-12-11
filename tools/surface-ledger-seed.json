@@ -303,7 +303,7 @@
       },
       "purpose": "Evidence page for the mission core: transfer, meeting, Lambert solver, planets, window and flight checks.",
       "audience": "reviewer/physics checker",
-      "primary_action": "Compute the transfer (#mn-transfer-go)",
+      "primary_action": "Run the reference cases (#mn-check-go)",
       "job": "reference",
       "template": "ui-page",
       "owner": 494,
@@ -316,7 +316,7 @@
           "seeds": [],
           "ready": "main",
           "primary": {
-            "selector": "#mn-transfer-go"
+            "selector": "#mn-check-go"
           }
         }
       ]

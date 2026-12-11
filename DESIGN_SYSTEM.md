@@ -437,6 +437,18 @@ in register row D-R4-412L-02. A name in a 3-D system address that the lab does
 not have (`?system=R9`) is said in the lab's notice, and a reference system
 opens (D-R4-412L-01).
 
+**The two diagnostics pages, composed for the verdict (D-R4-412K-01 to -03).**
+A page that is run and then read for a verdict puts the verdict first: a count
+line, then the checks, then what was measured; nothing else moves, and the run
+control, its Tab order and every table keep their places. `/lab3d/` is Run, then
+"Against the reference" (a line that says how many checks pass, then the table),
+then "Results" (what the run measured, warnings and events), then the plots and
+the speed table. `/mission/` opens on the reference cases, whose finished line is
+its count, and the six calculators follow; its named primary action is the
+button that runs the reference cases. The "not for" alerts and the links between
+each page and its lab are unchanged. This replaces the paragraph above where it
+says the two pages keep the composition they had.
+
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
 clock, the seed and the pause. This table is the source: the names and hints in

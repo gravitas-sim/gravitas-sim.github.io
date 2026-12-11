@@ -1283,7 +1283,7 @@ for (const vp of VIEWPORTS) {
               document
                 .getElementById(a)
                 .compareDocumentPosition(document.getElementById(b)) &
-              window.Node.DOCUMENT_POSITION_FOLLOWING
+              window.window.Node.DOCUMENT_POSITION_FOLLOWING
             );
           return {
             plotTop: Math.round(y('obsPlot')),
@@ -1471,7 +1471,7 @@ for (const vp of VIEWPORTS) {
           const before = (a, b) =>
             !!(
               at(a).compareDocumentPosition(at(b)) &
-              Node.DOCUMENT_POSITION_FOLLOWING
+              window.Node.DOCUMENT_POSITION_FOLLOWING
             );
           return {
             runCount: before('lb-go', 'lb-count'),
@@ -1485,7 +1485,7 @@ for (const vp of VIEWPORTS) {
           checksResults: true,
         });
         const y = await count.evaluate(e =>
-          Math.round(e.getBoundingClientRect().top + scrollY)
+          Math.round(e.getBoundingClientRect().top + window.scrollY)
         );
         note('count line at y', y, 'position');
       });
@@ -1500,7 +1500,8 @@ for (const vp of VIEWPORTS) {
           const go = document.getElementById('mn-check-go');
           const first = document.getElementById('mn-transfer-go');
           return !!(
-            go.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING
+            go.compareDocumentPosition(first) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
           );
         });
         expect(order).toBe(true);
@@ -1515,11 +1516,16 @@ for (const vp of VIEWPORTS) {
           const table = document.querySelector('#mn-check-out table');
           const calc = document.getElementById('mn-transfer-h');
           const follows = (a, b) =>
-            !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+            !!(
+              a.compareDocumentPosition(b) &
+              window.Node.DOCUMENT_POSITION_FOLLOWING
+            );
           return {
             statusTable: follows(status, table),
             tableCalculators: follows(table, calc),
-            tableTop: Math.round(table.getBoundingClientRect().top + scrollY),
+            tableTop: Math.round(
+              table.getBoundingClientRect().top + window.scrollY
+            ),
           };
         });
         expect(after.statusTable).toBe(true);
