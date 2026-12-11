@@ -446,6 +446,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#teachMinimal a.is-primary" }
+        },
+        {
+          "id": "quickstart",
+          "path": "/teaching/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#teachQuickstart a" }
         }
       ]
     },
@@ -608,6 +615,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#includeWritten" }
+        },
+        {
+          "id": "files",
+          "path": "/instructors/submissions/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#picker" }
         }
       ]
     },
@@ -635,6 +649,34 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#setting-0" }
+        },
+        {
+          "id": "fidelity",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ek-investigations" }
+        },
+        {
+          "id": "concept",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#q01-0" }
+        },
+        {
+          "id": "usability",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#u1-0" }
+        },
+        {
+          "id": "export",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ekVersion" }
         }
       ]
     },
@@ -1411,7 +1453,17 @@
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "format",
+          "path": "/teaching/?activity=orbital-speed&format=lab",
+          "seeds": [],
+          "ready": ".teach-activity-format.is-selected",
+          "primary": {
+            "selector": ".teach-activity-format.is-selected .teach-activity-launch"
+          }
+        }
+      ]
     },
     {
       "id": "mode:home-introduction",
