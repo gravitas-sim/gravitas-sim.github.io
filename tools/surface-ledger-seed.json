@@ -445,6 +445,15 @@
           "primary": {
             "selector": "nav.ad-toc a[href]"
           }
+        },
+        {
+          "id": "first-step",
+          "path": "/teaching/adopt/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#minimal-h ~ ol a[href]"
+          }
         }
       ]
     },
@@ -825,7 +834,9 @@
           "path": "/teaching/investigation/a-binary-stars-orbit/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": {
+            "selector": "main a.ui-button.is-primary"
+          }
         }
       ]
     },
@@ -852,7 +863,9 @@
           "path": "/teaching/activity/orbital-speed/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": {
+            "selector": "main table a.ui-button"
+          }
         }
       ]
     },
@@ -2012,7 +2025,18 @@
       "template": null,
       "owner": 490,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "filtered",
+          "path": "/teaching/find/?level=intro&chapter=3",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#adTable tbody tr:not([hidden]) a[href]"
+          }
+        }
+      ]
     }
   ],
   "scan": {

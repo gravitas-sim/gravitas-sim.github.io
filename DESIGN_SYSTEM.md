@@ -545,6 +545,20 @@ two-column list. Matched captures of both are in `spike/teaching-contents/`
 341 px for the two columns at 1366 and the same at 375 px (398 against 407),
 so it takes less of the first screens.
 
+**Find and the adopter's guide keep their compositions; the alternatives are
+measured and not built** (register rows D-R4-412-70 and D-R4-412-71; figures and
+captures in `docs/performance/teaching-pages.md` and `spike/teaching-find-adopt/`).
+At 375 px neither shows its first real action on the first screen: the first
+found investigation is 1,064 px down Find (15 Tab presses) and the first step's
+link 1,280 px down the guide (15). Alternatives for Find: nine filters then the
+table (built), four filters with the rest behind a shut More filters (879 px),
+all nine behind one shut Filters disclosure (719 px, on the first screen). For
+the guide: the contents row then Start here (built), Start here then the
+contents row (818 px), the contents row as a shut disclosure (886 px; the
+contents row's own decision chose a wrapped row against a disclosure). A
+disclosure that holds the filters must open when the address carries a filter.
+Until one is chosen the rows stay deferred.
+
 **The frame of the Teach pages (Prompt 491).** One rule: a page read from top
 to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
 page falls under it:

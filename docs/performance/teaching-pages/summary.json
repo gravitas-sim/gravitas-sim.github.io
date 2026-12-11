@@ -1,0 +1,448 @@
+{
+ "measuredAt": {
+  "began": "2026-12-11T17:34:24.502Z",
+  "ended": "2026-12-11T17:42:39.953Z",
+  "node": "v22.23.5",
+  "chromium": "158.0.8127.88",
+  "commit": "d896a1494"
+ },
+ "conditions": {
+  "viewports": [
+   "1366x800",
+   "375x812"
+  ],
+  "locales": [
+   "en",
+   "es"
+  ],
+  "pages": 149,
+  "cells": 596,
+  "serviceWorkers": "blocked",
+  "server": "tools/static-server.mjs: no compression, no caching",
+  "keyboard": "Tab presses from the top of the page, at most 120"
+ },
+ "cells": {
+  "investigation 1366x800 en": {
+   "pages": 146,
+   "startWhollyInFirstScreen": 146,
+   "startBottomPx": [
+    327,
+    439,
+    580
+   ],
+   "startTabs": [
+    13,
+    13,
+    13
+   ],
+   "handoutPages": 120,
+   "handoutTopPx": [
+    1149,
+    1211,
+    1369
+   ],
+   "handoutTabs": [
+    27,
+    27,
+    27
+   ],
+   "heightViewports": [
+    1,
+    5.8,
+    8.7
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 146,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 120,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "activity 1366x800 en": {
+   "pages": 3,
+   "startWhollyInFirstScreen": 3,
+   "startBottomPx": [
+    546,
+    574,
+    574
+   ],
+   "startTabs": [
+    14,
+    14,
+    14
+   ],
+   "handoutPages": 0,
+   "handoutTopPx": null,
+   "handoutTabs": null,
+   "heightViewports": [
+    1.5,
+    1.5,
+    1.8
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 3,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "investigation 1366x800 es": {
+   "pages": 146,
+   "startWhollyInFirstScreen": 146,
+   "startBottomPx": [
+    327,
+    439,
+    580
+   ],
+   "startTabs": [
+    13,
+    13,
+    13
+   ],
+   "handoutPages": 120,
+   "handoutTopPx": [
+    1234,
+    1314,
+    1478
+   ],
+   "handoutTabs": [
+    27,
+    27,
+    27
+   ],
+   "heightViewports": [
+    1,
+    6,
+    8.9
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 146,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 120,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "activity 1366x800 es": {
+   "pages": 3,
+   "startWhollyInFirstScreen": 3,
+   "startBottomPx": [
+    574,
+    574,
+    574
+   ],
+   "startTabs": [
+    14,
+    14,
+    14
+   ],
+   "handoutPages": 0,
+   "handoutTopPx": null,
+   "handoutTabs": null,
+   "heightViewports": [
+    1.6,
+    1.6,
+    1.8
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 3,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "investigation 375x812 en": {
+   "pages": 146,
+   "startWhollyInFirstScreen": 141,
+   "startBottomPx": [
+    350,
+    578,
+    913
+   ],
+   "startTabs": [
+    7,
+    7,
+    7
+   ],
+   "handoutPages": 120,
+   "handoutTopPx": [
+    1886,
+    2053,
+    2390
+   ],
+   "handoutTabs": [
+    21,
+    21,
+    21
+   ],
+   "heightViewports": [
+    1.2,
+    8.8,
+    13.3
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 146,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "activity 375x812 en": {
+   "pages": 3,
+   "startWhollyInFirstScreen": 3,
+   "startBottomPx": [
+    633,
+    638,
+    666
+   ],
+   "startTabs": [
+    8,
+    8,
+    8
+   ],
+   "handoutPages": 0,
+   "handoutTopPx": null,
+   "handoutTabs": null,
+   "heightViewports": [
+    2.1,
+    2.1,
+    2.3
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 3,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "investigation 375x812 es": {
+   "pages": 146,
+   "startWhollyInFirstScreen": 135,
+   "startBottomPx": [
+    350,
+    606,
+    969
+   ],
+   "startTabs": [
+    7,
+    7,
+    7
+   ],
+   "handoutPages": 120,
+   "handoutTopPx": [
+    1981,
+    2157,
+    2516
+   ],
+   "handoutTabs": [
+    21,
+    21,
+    21
+   ],
+   "heightViewports": [
+    1.3,
+    9.4,
+    14.1
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 146,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  },
+  "activity 375x812 es": {
+   "pages": 3,
+   "startWhollyInFirstScreen": 3,
+   "startBottomPx": [
+    638,
+    638,
+    666
+   ],
+   "startTabs": [
+    8,
+    8,
+    8
+   ],
+   "handoutPages": 0,
+   "handoutTopPx": null,
+   "handoutTabs": null,
+   "heightViewports": [
+    2.2,
+    2.2,
+    2.4
+   ],
+   "sidewaysScroll": 0,
+   "contentsLinksAllReach": 3,
+   "duplicateIds": 0,
+   "notOneH1": 0,
+   "wrongLanguage": 0,
+   "pictureDrawn": 0,
+   "pictureDrawnNotLoaded": 0,
+   "withErrors": 0
+  }
+ },
+ "startNotWhollyInFirstScreen": [
+  {
+   "page": "investigation/missing-mass",
+   "viewport": "375x812",
+   "locale": "en",
+   "startTop": 780,
+   "startBottom": 824,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/reading-the-hr-diagram",
+   "viewport": "375x812",
+   "locale": "en",
+   "startTop": 803,
+   "startBottom": 847,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/spectra-tell-temperature-and-gravity",
+   "viewport": "375x812",
+   "locale": "en",
+   "startTop": 809,
+   "startBottom": 853,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/the-clock-that-drifts",
+   "viewport": "375x812",
+   "locale": "en",
+   "startTop": 808,
+   "startBottom": 852,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/weighing-the-stars-for-real",
+   "viewport": "375x812",
+   "locale": "en",
+   "startTop": 869,
+   "startBottom": 913,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/a-stars-life-in-numbers",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 825,
+   "startBottom": 869,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/how-far-and-how-sure",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 785,
+   "startBottom": 829,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/how-fast-does-the-star-spin",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 841,
+   "startBottom": 885,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/lines-and-motion",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 780,
+   "startBottom": 824,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/missing-mass",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 835,
+   "startBottom": 879,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/populations-i-and-ii",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 819,
+   "startBottom": 863,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/reading-the-hr-diagram",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 847,
+   "startBottom": 891,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/spectra-tell-temperature-and-gravity",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 825,
+   "startBottom": 869,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/the-clock-that-drifts",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 863,
+   "startBottom": 907,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/two-stars-eclipsing",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 897,
+   "startBottom": 941,
+   "viewportHeight": 812
+  },
+  {
+   "page": "investigation/weighing-the-stars-for-real",
+   "viewport": "375x812",
+   "locale": "es",
+   "startTop": 925,
+   "startBottom": 969,
+   "viewportHeight": 812
+  }
+ ],
+ "axe": {
+  "tags": [
+   "wcag2a",
+   "wcag2aa",
+   "wcag21a",
+   "wcag21aa",
+   "wcag22aa",
+   "best-practice"
+  ],
+  "cells": [
+   "1024x768 en midnight",
+   "1024x768 es midnight",
+   "1024x768 en daylight",
+   "375x812 en midnight"
+  ],
+  "pages": 149,
+  "runs": 596,
+  "withViolation": 0,
+  "withError": 0
+ }
+}
