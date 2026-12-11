@@ -710,6 +710,32 @@ function renderActivities() {
   }
 }
 
+/**
+ * Bring the reader to what the address named.
+ *
+ * The list of activities is far down this page, so a link that names a format,
+ * a format that is not there or an activity that is not there used to leave the
+ * reader at the top of a page that shows nothing of it. The address is read
+ * once, when the page opens: the line that says what was not found if there is
+ * one, else the format asked for, else the activity. The target takes focus, so
+ * the next Tab press is its Start and a screen reader is told where it is. An
+ * address with a fragment of its own is left to the browser.
+ */
+function landOnActivity() {
+  if (!activityRoute?.asked || location.hash) return;
+  const note = document.getElementById('activityFallback');
+  const target =
+    (note && !note.hidden && note) ||
+    document.querySelector('.teach-activity-format.is-selected') ||
+    [...document.querySelectorAll('.teach-activity')].find(
+      (_, i) => ACTIVITIES[i] === activityRoute.activity
+    );
+  if (!target) return;
+  target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+}
+
 function renderPatterns() {
   const grid = $('teachPatterns');
   if (!grid) return;
@@ -1061,6 +1087,7 @@ export async function initTeachingPage() {
   activityRoute = routeFor(location.search);
   await useLanguage(preferred());
   renderAll();
+  landOnActivity();
   mountShell({
     onLanguage: async id => {
       await useLanguage(id);
