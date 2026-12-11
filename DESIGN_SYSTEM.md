@@ -417,6 +417,15 @@ each other in a sentence that says what is on the other page, and the "not for"
 alerts keep their words. Register rows D-R4-494-01 to -03 hold the three places
 the 3-D controls were compared and the numbers.
 
+The two diagnostics pages (`/lab3d/`, `/mission/`) keep the composition they
+have: the run control, then the results. No direction is recorded for them
+(the reference-page direction above is for long pages that are read to find one
+thing; these are run, then read for a verdict), so recomposing them is not
+built; the three arrangements that were measured, and the one recommended, are
+in register row D-R4-412-111. A name in a 3-D system address that the lab does
+not have (`?system=R9`) is said in the lab's notice, and a reference system
+opens (D-R4-412-110).
+
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
 clock, the seed and the pause. This table is the source: the names and hints in
