@@ -138,9 +138,9 @@
       "redesign": "LANDED",
       "owner": 493,
       "supporting": [452],
-      "reason": "An opened observation lists its panels by job in one index (look, measure, compare, bring in more) with each panel's state: open, closed, or not available for this observation and why (D-R4-493-01; direction chosen, D-R4-DIRECTION-01). Page length for the TESS light curve, panels closed, local headless Chromium, viewport heights: 3.83 to 4.33 at 1366x800 and 5.20 to 6.08 at 375x812 in English; the first measuring control stays at y 1330 and 2084 (the index sits under the plot, not above it). Open item: that control is still about 1.7 and 2.6 screens down, below the launcher; moving the launcher is a script change in a module at its ceiling.",
+      "reason": "An opened observation lists its panels by job in one index (look, measure, compare, bring in more) with each panel's state: open, closed, or not available for this observation and why (D-R4-493-01; direction chosen, D-R4-DIRECTION-01). Composition repaired in D-R4-412O-01 to -09: the guided investigations (one closed line) come first, then an opened observation (title, axis choice, plot, selection; provenance and 'What you are seeing' under the plot), then the launcher that opened it, in markup order, so reading order and focus order agree. Cost, on the closed page: Open moves from y 441 to 487 at 1366x800 and from 577 and 602 to 634 and 659 at 375x812 (English and Spanish), still in the first screen, with the same Tab presses (12 and 6) and the same page length (1.4, 1.4, 1.9 and 2.0 viewport heights). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-01",
       "note": "",
       "measure": [
         {
@@ -1273,21 +1273,21 @@
       "primary_action": "Follow a guided measurement",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 493,
       "supporting": [413, 414, 415, 416],
-      "reason": "",
+      "reason": "With ?guide=<id> the guide's own controls come before the launcher: its Start button (#gdStart, now the row's primary action, ledger state ready on it) is at y 912 before and 420 after at 1366x800 (inside the first screen; one scroll before, none after, 20 Tab presses before and 14 after, English and Spanish), and at 375x812 at y 1625 and 1670 before and 836 and 881 after (English, Spanish) with 2 scrolls before and 1 after and 14 Tab presses before and 8 after: still below the first screen at the phone's width by 24 and 69 px, which is the stated remaining cost (the suite and investigation choices above it are in the first screen, walk: suite at y 587 and 632). Page length unchanged (2.3, 2.3, 3.9 and 4.0 viewport heights); Open moves below the guide on this route (y 1199 at 1366). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-02",
       "note": "",
       "measure": [
         {
           "id": "guide",
           "path": "/observatory/?guide=exo-star",
           "seeds": [],
-          "ready": "main",
-          "primary": null
+          "ready": "#gdStart",
+          "primary": { "selector": "#gdStart" }
         }
       ]
     },
@@ -1305,15 +1305,23 @@
       "primary_action": "Open the named observation (as pressing Open)",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 493,
       "supporting": [],
-      "reason": "",
+      "reason": "Opening a named observation (?open=<id>, or pressing Open) now shows the work first: focus is on the observation's title and the first measuring control, the axis choice (#obsAxisX), is one Tab press away and in the first screen (ledger state added: /observatory/?open=tess-light-curve, primary #obsAxisX), at y 1569 before and 464 after at 1366x800 (English and Spanish), and at y 2705 and 2754 before and 589 and 614 after at 375x812 (English, Spanish), scrolls to bring it into view 5 and 3 before, 0 after; page length 4.6, 4.6, 7.0 and 7.2 viewport heights before, 4.7, 4.7, 7.0 and 7.2 after; with every panel closed the control was at y 1330 and 2084 (tools/observatory-states.mjs) and the plot now starts at y 504 and 687 (712 in Spanish at 375). The tool's own Tab count for this state (51 and 45 before, 52 and 46 after) is not a count from the top of the page: the page moves focus to the observation's title when it opens, so the count starts there and wraps round the document; the keyboard figures are the walk's (e2e/pageFamilyWalks.spec.js): one Tab from the title to the axis choice, and 14 from the title to the Fit summary through the panel index (unchanged), 21 by Tab alone (20 before: the index gained one link). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-01",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "open",
+          "path": "/observatory/?open=tess-light-curve",
+          "seeds": [],
+          "ready": "#obsWork:not([hidden]) #obsAxisX",
+          "primary": { "selector": "#obsAxisX" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-system",
@@ -1755,9 +1763,9 @@
       "redesign": "LANDED",
       "owner": 493,
       "supporting": [],
-      "reason": "The 17 disclosure panels keep their ids, order and content; each is now one link and one key from the panel index (Tab presses from Open to the Fit panel: 37 before, 18 to its index entry plus Enter and Enter, D-R4-493-01).",
+      "reason": "The 17 disclosure panels keep their ids, order and content; each is now one link and one key from the panel index (Tab presses from Open to the Fit panel: 37 before D-R4-493-01, 14 to its index entry from the observation's title, then Enter and Enter; 21 by Tab alone, 20 before D-R4-412O-05 added the index's link to the launcher). Walk: e2e/pageFamilyWalks.spec.js, both widths, both languages.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-05",
       "note": "",
       "measure": []
     },

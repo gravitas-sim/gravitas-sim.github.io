@@ -72,7 +72,9 @@ test.describe('the four packs', () => {
       expect(seen, 'nothing is fetched with the page').toEqual([]);
       for (const p of PACKS) {
         await openFixture(page, p.fixture);
-        expect(seen.at(-1)).toBe(`/frames/${p.id}.json`);
+        // The request follows the click: wait for it, as the page is already
+        // showing the previous observation (and its credit) until it has.
+        await expect.poll(() => seen.at(-1)).toBe(`/frames/${p.id}.json`);
         // the rights decision, with the date its terms were read, is on the page
         await expect(page.locator('#obsSource')).toContainText(
           /read 2026-10-24/
