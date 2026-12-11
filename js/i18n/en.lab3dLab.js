@@ -199,6 +199,8 @@ export const EN_LAB3DLAB = {
   'l3.ev.open': 'Evidence and observing',
   'l3.status.badLink':
     'This link does not hold a system the lab can open ({why}). The lab opened a reference system instead.',
+  'l3.status.noSystem':
+    'The lab has no reference system named "{name}" (R1 to R8). It opened a reference system instead.',
   'l3.status.noSaved':
     'No saved system with that name is in this browser. Open one from My work.',
   'l3.tool.sky': 'On the sky, seen from here',
