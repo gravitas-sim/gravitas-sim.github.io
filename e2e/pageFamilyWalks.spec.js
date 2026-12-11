@@ -120,9 +120,10 @@ async function openReady(page, url, locale, extra) {
  *
  * @param {import('@playwright/test').Page} page - The page, at its top
  * @param {Array<[string, string]>} named - [name, selector] pairs
+ * @param {string} [label] - What the note is called
  * @returns {Promise<void>}
  */
-async function noteFirstScreen(page, named) {
+async function noteFirstScreen(page, named, label = 'first screen') {
   const found = await page.evaluate(entries => {
     window.scrollTo(0, 0);
     const vh = window.innerHeight;
@@ -136,7 +137,7 @@ async function noteFirstScreen(page, named) {
       return `${name} ${inside ? 'in' : 'below'} (${Math.round(r.top)} to ${Math.round(r.bottom)} px)`;
     });
   }, named);
-  note('first screen', found.join('; '), 'first-screen');
+  note(label, found.join('; '), 'first-screen');
 }
 
 /**
@@ -325,6 +326,32 @@ for (const vp of VIEWPORTS) {
         await expect(lesson.locator('#investigationPanel')).toBeVisible({
           timeout: 30_000,
         });
+      });
+
+      test('the first screen of each of the six built-in courses, recorded', async ({
+        page,
+      }) => {
+        const courses = LIBRARY.entries.filter(e => e.format === 'course');
+        expect(courses).toHaveLength(6);
+        await keepLocale(page, locale);
+        for (const course of courses) {
+          const id = course.id.split(':')[1];
+          await page.goto(`/course/?course=${id}`, {
+            waitUntil: 'domcontentloaded',
+          });
+          await expect(page.locator('#ch-course')).toBeVisible();
+          await expect(page.locator('#ch-continue')).toBeVisible();
+          await noteFirstScreen(
+            page,
+            [
+              ['title', '#ch-title'],
+              ['progress', '#ch-progress'],
+              ['Continue', '#ch-continue'],
+              ['first unit', '.ch-units a'],
+            ],
+            id
+          );
+        }
       });
 
       test('a student goes to the first unit of the course', async ({
