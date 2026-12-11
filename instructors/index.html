@@ -19,6 +19,28 @@
     <link rel="stylesheet" href="/css/styles.css" />
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/page.css" />
+    <style>
+      /* The unlocked view: the three links that open it, and the investigation
+         list drawn as compact rows. Here and not in css/page.css, which is
+         part of the simulation's own stylesheet and carries nothing this page
+         alone draws. */
+      .portal-contents p { margin: var(--space-4, 1rem) 0 var(--space-2, 0.5rem); }
+      .portal-contents ul { display: flex; flex-wrap: wrap; gap: var(--space-3, 0.75rem); list-style: none; padding: 0; margin: 0 0 var(--space-4, 1rem); }
+      .portal-contents a { display: inline-block; padding: var(--space-3, 0.75rem) var(--space-4, 1rem); border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface-2); font-weight: 600; }
+      #dashboard h2 { scroll-margin-top: var(--space-4, 1rem); }
+      .res-grid.is-compact { gap: var(--space-2, 0.5rem); }
+      .is-compact .res-card.is-investigation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--space-2, 0.5rem) var(--space-4, 1rem); padding: var(--space-3, 0.75rem) var(--space-4, 1rem); }
+      .is-compact .res-card .res-sub { margin: 0; }
+      .is-compact .res-card .res-meta { margin-top: var(--space-2, 0.5rem) !important; }
+      .is-compact .res-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .is-compact .res-actions > .ui-button { align-self: auto; flex: 0 1 auto; }
+      .is-compact .res-more { flex: 1 1 18rem; margin-top: 0; }
+      .is-compact .res-more[open] { flex-basis: 100%; }
+      .is-compact .res-card > .res-meta { grid-column: 1 / -1; margin-top: 0 !important; }
+      @media (max-width: 900px) {
+        .is-compact .res-card.is-investigation { grid-template-columns: minmax(0, 1fr); }
+      }
+    </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
 <script>
@@ -55,7 +77,6 @@ try {
 <!-- /shell:head -->
 <!-- preload:head -->
 <link rel="modulepreload" href="/js/data/investigations/campaign-sequence.js" />
-<link rel="modulepreload" href="/js/data/investigations/catalog.js" />
 <link rel="modulepreload" href="/js/data/investigations/depth/ios-fire.js" />
 <link rel="modulepreload" href="/js/data/investigations/depth/measurement-claims.js" />
 <link rel="modulepreload" href="/js/data/investigations/depth/measurement-images.js" />
@@ -65,9 +86,9 @@ try {
 <link rel="modulepreload" href="/js/data/investigations/es/flares.js" />
 <link rel="modulepreload" href="/js/data/investigations/es/how-fast-does-the-star-spin.js" />
 <link rel="modulepreload" href="/js/i18n/en.js" />
-<link rel="modulepreload" href="/js/lessonLocale.js" />
 <link rel="modulepreload" href="/js/data/investigations/binaries-sequence.js" />
 <link rel="modulepreload" href="/js/data/investigations/binary-masses-sequence.js" />
+<link rel="modulepreload" href="/js/data/investigations/catalog.js" />
 <link rel="modulepreload" href="/js/data/investigations/cluster-sequence.js" />
 <link rel="modulepreload" href="/js/data/investigations/depth/atmosphere-sequence.js" />
 <link rel="modulepreload" href="/js/data/investigations/depth/measurement-sequence.js" />
@@ -77,8 +98,6 @@ try {
 <link rel="modulepreload" href="/js/data/investigations/gaia-instructor.js" />
 <link rel="modulepreload" href="/js/data/investigations/imaging-guides.js" />
 <link rel="modulepreload" href="/js/data/investigations/joint-sequence.js" />
-<link rel="modulepreload" href="/js/data/investigations/loaders.js" />
-<link rel="modulepreload" href="/js/data/investigations/manifest.js" />
 <link rel="modulepreload" href="/js/data/investigations/observing-instructor.js" />
 <link rel="modulepreload" href="/js/data/investigations/occurrence-sequence.js" />
 <link rel="modulepreload" href="/js/data/investigations/photometric-calibration-sequence.js" />
@@ -96,12 +115,18 @@ try {
 <link rel="modulepreload" href="/js/data/investigations/vetting-sequence.js" />
 <link rel="modulepreload" href="/js/i18n/en.activities.js" />
 <link rel="modulepreload" href="/js/i18n/index.js" />
+<link rel="modulepreload" href="/js/lessonLocale.js" />
 <link rel="modulepreload" href="/js/activities/activityBridge.js" />
 <link rel="modulepreload" href="/js/data/activities.js" />
 <link rel="modulepreload" href="/js/data/activityTeaching.js" />
 <link rel="modulepreload" href="/js/data/instructorContent.js" />
-<link rel="modulepreload" href="/js/data/investigations/registry.js" />
+<link rel="modulepreload" href="/js/data/investigations/loaders.js" />
+<link rel="modulepreload" href="/js/data/investigations/manifest.js" />
+<link rel="modulepreload" href="/js/i18n/en.instructorPortal.js" />
 <link rel="modulepreload" href="/js/i18n/en.teaching.js" />
+<link rel="modulepreload" href="/js/data/investigations/registry.js" />
+<link rel="modulepreload" href="/js/instructorPortalText.js" />
+<link rel="modulepreload" href="/js/instructorPortalView.js" />
 <link rel="modulepreload" href="/js/names.js" />
 <!-- /preload:head -->
   </head>
@@ -256,6 +281,17 @@ try {
           <p class="portal-version" id="materialsVersion"></p>
         </div>
 
+        <!-- Three links to the three parts of the view, before the first of
+             them: the investigation list is far down, and the search is in it. -->
+        <nav class="portal-contents" aria-labelledby="portalContentsH">
+          <p id="portalContentsH"><strong><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></strong></p>
+          <ul>
+            <li><a href="#generalHeading"><span class="gs-en">General resources</span><span class="gs-es" lang="es">Recursos generales</span></a></li>
+            <li><a href="#activitiesHeading"><span class="gs-en">Classroom activities</span><span class="gs-es" lang="es">Actividades de aula</span></a></li>
+            <li><a href="#investigationsHeading"><span class="gs-en">Investigation materials, with search</span><span class="gs-es" lang="es">Materiales de las investigaciones, con búsqueda</span></a></li>
+          </ul>
+        </nav>
+
         <!-- Download progress, announced rather than only drawn. A download
              that takes four seconds to build a ZIP looks like a dead button to
              anyone not watching the cursor. -->
@@ -266,7 +302,7 @@ try {
           aria-live="polite"
         ></p>
 
-        <h2><span class="gs-en">General resources</span><span class="gs-es" lang="es">Recursos generales</span></h2>
+        <h2 id="generalHeading"><span class="gs-en">General resources</span><span class="gs-es" lang="es">Recursos generales</span></h2>
         <div class="res-grid" id="generalResources"></div>
 
         <h2 id="activitiesHeading">
@@ -295,7 +331,8 @@ try {
           <span class="gs-en">Each investigation has an instructor guide and a separate answer key.
           Answer keys are generated from the live investigation definitions and checked
           against the same rule the website uses to mark student work, so they
-          cannot disagree with what students see.</span><span class="gs-es" lang="es">Cada investigación tiene una guía para docentes y una clave de respuestas aparte. Las claves se generan a partir de las definiciones vivas de las investigaciones y se comprueban con la misma regla que usa el sitio para calificar el trabajo estudiantil, así que no pueden contradecir lo que ven los estudiantes.</span>
+          cannot disagree with what students see. Documents are in English unless
+          the name says Spanish or (es).</span><span class="gs-es" lang="es">Cada investigación tiene una guía para docentes y una clave de respuestas aparte. Las claves se generan a partir de las definiciones vivas de las investigaciones y se comprueban con la misma regla que usa el sitio para calificar el trabajo estudiantil, así que no pueden contradecir lo que ven los estudiantes. Los documentos están en inglés, salvo los que dicen español o llevan (es).</span>
         </p>
         <div class="res-search">
           <label class="res-search-label" for="resourceSearch"
@@ -305,7 +342,6 @@ try {
             type="search"
             id="resourceSearch"
             class="res-search-input"
-            placeholder="Title, topic or subject"
             autocomplete="off"
           />
         </div>
@@ -313,9 +349,8 @@ try {
           class="res-filters"
           id="resourceFilters"
           role="group"
-          aria-label="Filter investigations"
         ></div>
-        <div class="res-grid is-stacked" id="investigationResources"></div>
+        <div class="res-grid is-stacked is-compact" id="investigationResources"></div>
         <p id="noMatches" class="ui-state is-empty" hidden>
           <span class="gs-en">No investigations match that filter. Clear the search box or remove the filter to see every investigation.</span><span class="gs-es" lang="es">Ninguna investigación coincide con ese filtro. Borra la búsqueda o quita el filtro para ver todas las investigaciones.</span>
         </p>

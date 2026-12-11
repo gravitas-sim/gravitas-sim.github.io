@@ -4,13 +4,13 @@
 // it changes when they do and only when they do - which is what makes the old
 // cache safe to delete on activate and safe to keep otherwise.
 //
-// Split three ways, and the split is what install enforces. The 1050 core
+// Split three ways, and the split is what install enforces. The 1052 core
 // entries are the shell, the modules, the stylesheets and the self-hosted
 // fonts and libraries: if any one of them cannot be fetched the install fails
 // and this version never activates, because a half-cached build is the mixed
 // revision the whole arrangement exists to prevent. The 133 optional
 // entries are pictures and small pages; a missing one is reported and does not
-// cost the reader the version. The 233 idle entries are installed after
+// cost the reader the version. The 235 idle entries are installed after
 // activation, on idle, by a message from the page (D-PERF-02, change 2): the
 // instructor modules, three.js, the 3-D lab, the mission lab, the Sky Lab, the
 // Library and the data tables. A missing one costs that surface its offline
@@ -582,6 +582,7 @@ self.__GRAVITAS_PRECACHE_CORE = [
   './js/i18n/en.inference.js',
   './js/i18n/en.inspectorEdit.js',
   './js/i18n/en.inspectorOrbit.js',
+  './js/i18n/en.instructorPortal.js',
   './js/i18n/en.interaction.js',
   './js/i18n/en.interiors.js',
   './js/i18n/en.js',
@@ -645,6 +646,7 @@ self.__GRAVITAS_PRECACHE_CORE = [
   './js/i18n/es.inference.js',
   './js/i18n/es.inspectorEdit.js',
   './js/i18n/es.inspectorOrbit.js',
+  './js/i18n/es.instructorPortal.js',
   './js/i18n/es.interaction.js',
   './js/i18n/es.interiors.js',
   './js/i18n/es.js',
@@ -1312,6 +1314,8 @@ self.__GRAVITAS_PRECACHE_IDLE = [
   './js/instructorPlanText.js',
   './js/instructorPlanView.js',
   './js/instructorPortal.js',
+  './js/instructorPortalText.js',
+  './js/instructorPortalView.js',
   './js/instructorRubric.js',
   './js/instructorSource.js',
   './js/instructorSummary.js',
@@ -2190,6 +2194,7 @@ self.__GRAVITAS_PRECACHE = [
   './js/i18n/en.inference.js',
   './js/i18n/en.inspectorEdit.js',
   './js/i18n/en.inspectorOrbit.js',
+  './js/i18n/en.instructorPortal.js',
   './js/i18n/en.interaction.js',
   './js/i18n/en.interiors.js',
   './js/i18n/en.js',
@@ -2272,6 +2277,7 @@ self.__GRAVITAS_PRECACHE = [
   './js/i18n/es.inference.js',
   './js/i18n/es.inspectorEdit.js',
   './js/i18n/es.inspectorOrbit.js',
+  './js/i18n/es.instructorPortal.js',
   './js/i18n/es.interaction.js',
   './js/i18n/es.interiors.js',
   './js/i18n/es.js',
@@ -2366,6 +2372,8 @@ self.__GRAVITAS_PRECACHE = [
   './js/instructorPlanText.js',
   './js/instructorPlanView.js',
   './js/instructorPortal.js',
+  './js/instructorPortalText.js',
+  './js/instructorPortalView.js',
   './js/instructorRubric.js',
   './js/instructorSource.js',
   './js/instructorSummary.js',
