@@ -177,6 +177,7 @@ export function readModule(file) {
   });
 
   const unresolved = [];
+  const pinnedTexts = new Set();
   const fail = (node, why) => {
     throw Object.assign(new Error(why), { node });
   };
@@ -190,8 +191,8 @@ export function readModule(file) {
         return ['#'];
       case 'TemplateLiteral': {
         const pin = pins.find(p => text(n).includes(p.match));
-        if (pin)
-          return limit(
+        if (pin) {
+          const made = limit(
             pin.holes.map(h =>
               n.quasis.reduce(
                 (acc, q, i) =>
@@ -203,6 +204,9 @@ export function readModule(file) {
             ),
             n
           );
+          for (const m of made) pinnedTexts.add(m);
+          return made;
+        }
         let out = [''];
         n.quasis.forEach((q, i) => {
           out = out.map(s => s + q.value.cooked);
@@ -413,7 +417,12 @@ export function readModule(file) {
         for (const t of texts(n.value)) {
           const key = keyOf(t);
           if (!sentences.has(key))
-            sentences.set(key, { text: t, key, line: lineOf(n) });
+            sentences.set(key, {
+              text: t,
+              key,
+              line: lineOf(n),
+              pinned: pinnedTexts.has(t),
+            });
         }
       } catch (err) {
         unresolved.push({
