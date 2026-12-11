@@ -369,16 +369,15 @@ const both = (en, es) =>
   `<span class="gs-en">${en}</span><span class="gs-es" lang="es">${es}</span>`;
 
 /**
- * The list of areas in the contents: one link to each area table, with its
- * number of checks. At 768 px and above it is an open list in columns; below
- * that it is one closed disclosure, because it is navigation and every area
- * stays in the page.
+ * The list of areas: one link to each area table, with its number of checks.
+ * At 768 px and above it is an open list in columns in the contents. Below
+ * that it is one closed disclosure inside the second task of the opening card,
+ * so the reader's first stops on a phone are the run, the area list and the
+ * limits; it is navigation, and every area stays in the page.
  *
  * @param {Array} checks - Every check
  */
 function paintAreaToc(checks) {
-  const el = $('areas-contents');
-  if (!el) return;
   const groups = groupChecks(checks);
   const items = groups
     .map(
@@ -387,17 +386,20 @@ function paintAreaToc(checks) {
     )
     .join('');
   const head = both(`Areas (${groups.length})`, `Áreas (${groups.length})`);
-  el.innerHTML = `
+  const wide = $('areas-contents');
+  if (wide)
+    wide.innerHTML = `
     <div class="doc-toc-wide val-areas-wide">
       <h3>${head}</h3>
       <ul>${items}</ul>
-    </div>
-    <div class="doc-toc-narrow">
+    </div>`;
+  const narrow = $('areas-card');
+  if (narrow)
+    narrow.innerHTML = `
       <details class="ui-disclosure">
         <summary>${head}</summary>
         <ul>${items}</ul>
-      </details>
-    </div>`;
+      </details>`;
 }
 
 /**

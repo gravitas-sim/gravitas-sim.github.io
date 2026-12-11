@@ -93,14 +93,25 @@ describe('validation page', () => {
     for (const id of VALIDATION_IDS) expect(have.has(id)).toBe(true);
   });
 
-  test('opens with three tasks that reach the run, the areas and the limits', () => {
+  test('opens with three tasks: the run itself, the areas and the limits', () => {
     const tasks = doc.querySelector('.doc-tasks');
     expect(tasks).not.toBeNull();
+    const items = [...tasks.querySelectorAll(':scope > ul > li')];
+    expect(items).toHaveLength(3);
+    // The first task holds the control that does it, with its progress and result.
+    const run = items[0];
+    expect(run.id).toBe('run');
+    for (const id of ['valRunNote', 'valRunBtn', 'valRunBar', 'valRunResult'])
+      expect(run.querySelector(`#${id}`)).not.toBeNull();
+    expect(run.querySelector('button#valRunBtn')).not.toBeNull();
+    // The second and third are links, and every link lands on an element of the page.
     const hrefs = [...tasks.querySelectorAll('li .gs-en a')].map(a =>
       a.getAttribute('href')
     );
-    expect(hrefs).toEqual(['#run', '#areas-contents', '#limits']);
+    expect(hrefs).toEqual(['#areas-contents', '#limits']);
     for (const h of hrefs) expect(have.has(h.slice(1))).toBe(true);
+    // On a phone the second task is the area list itself, in the card.
+    expect(items[1].querySelector('#areas-card')).not.toBeNull();
     expect(have.has('valNow')).toBe(true);
   });
 
@@ -137,10 +148,19 @@ describe('validation page', () => {
     expect(main).not.toMatch(/\b517\b/);
   });
 
-  test('the area list is a closed disclosure at phone width', () => {
+  test('the area list is a closed disclosure at phone width, in the second task', () => {
     const js = read('js/validationPage.js');
     expect(js).toMatch(/<details class="ui-disclosure">/);
     expect(js).not.toMatch(/<details class="ui-disclosure" open/);
+    // It is written into the card (phone) and into the contents (wide), from one list.
+    expect(js).toMatch(/\$\('areas-card'\)/);
+    expect(js).toMatch(/\$\('areas-contents'\)/);
+    expect(js).toMatch(/const items = groups/);
+  });
+
+  test('the run control is not in a section of its own any more', () => {
+    expect(doc.querySelector('section.val-run')).toBeNull();
+    expect(doc.querySelector('.doc-tasks #valRunBtn')).not.toBeNull();
   });
 });
 
@@ -167,7 +187,7 @@ describe('glossary page', () => {
     }
   });
 
-  test('lists its five sections and every topic in the contents', () => {
+  test('lists its five sections in the contents and every topic in the first task', () => {
     const nav = doc.querySelector('nav#contents');
     const sections = [...nav.querySelectorAll('ol a')].map(a =>
       a.getAttribute('href')
@@ -179,12 +199,36 @@ describe('glossary page', () => {
       '#retired',
       '#stay',
     ]);
+    const first = doc.querySelector('.doc-tasks > ul > li');
+    const topics = first.querySelector('ul#terms-contents');
+    expect(topics).not.toBeNull();
+    expect(topics.querySelectorAll('a')).toHaveLength(TOPICS.length);
     for (const t of TOPICS)
-      expect(
-        nav.querySelectorAll(`a[href="#terms-${t.id}"]`).length
-      ).toBeGreaterThanOrEqual(1);
-    for (const a of nav.querySelectorAll('a[href^="#"]'))
+      expect(topics.querySelectorAll(`a[href="#terms-${t.id}"]`)).toHaveLength(
+        1
+      );
+    for (const a of doc.querySelectorAll(
+      '.doc-tasks a[href^="#"], nav#contents a[href^="#"]'
+    ))
       expect(have.has(a.getAttribute('href').slice(1))).toBe(true);
+  });
+
+  test('the three tasks are links, not text: none shows markup', () => {
+    const tasks = doc.querySelector('.doc-tasks');
+    expect(tasks.textContent).not.toMatch(/[<>]/);
+    const hrefs = [...tasks.querySelectorAll('li > .gs-en a')].map(a =>
+      a.getAttribute('href')
+    );
+    expect(hrefs).toEqual(['#retired', '#nouns']);
+    // The Spanish half carries the same links.
+    const es = [...tasks.querySelectorAll('li > .gs-es a')].map(a =>
+      a.getAttribute('href')
+    );
+    expect(es).toEqual(hrefs);
+    for (const li of tasks.querySelectorAll(':scope > ul > li')) {
+      expect(li.querySelector('.gs-en strong')).not.toBeNull();
+      expect(li.querySelector('.gs-es strong')).not.toBeNull();
+    }
   });
 
   test('the opening names what the page holds, with computed counts', () => {
@@ -199,11 +243,11 @@ describe('glossary page', () => {
     expect(text).toContain(`${STAY.length} words that stay`);
   });
 
-  test('the topic list is a closed disclosure at phone width', () => {
-    const d = doc.querySelector(
-      'nav#contents .doc-toc-narrow details.ui-disclosure'
-    );
-    expect(d).not.toBeNull();
-    expect(d.hasAttribute('open')).toBe(false);
+  test('the topics are open in the card at every width: seven short choices, not a long list', () => {
+    expect(doc.querySelector('nav#contents details')).toBeNull();
+    expect(doc.querySelector('.doc-tasks details')).toBeNull();
+    expect(
+      doc.querySelectorAll('.doc-tasks ul#terms-contents > li')
+    ).toHaveLength(TOPICS.length);
   });
 });
