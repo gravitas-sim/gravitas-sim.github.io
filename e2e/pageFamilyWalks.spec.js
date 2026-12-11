@@ -396,6 +396,118 @@ for (const vp of VIEWPORTS) {
         });
       });
 
+      test('an instructor opens a shared filtered view of the finder, changes it and clears it', async ({
+        page,
+      }) => {
+        const es = locale === 'es';
+        await openDoc(page, '/teaching/find/?level=intro&chapter=3', locale);
+        // The address set the two filters before anything was pressed.
+        await expect(page.locator('#f-level')).toHaveValue('intro');
+        await expect(page.locator('#f-chapter')).toHaveValue('3');
+        const rows = page.locator('#adTable tbody tr');
+        const total = await rows.count();
+        const shown = await page
+          .locator('#adTable tbody tr:not([hidden])')
+          .count();
+        expect(shown).toBeGreaterThan(0);
+        expect(shown).toBeLessThan(total);
+        await expect(page.locator('#adCount')).toHaveText(
+          `${shown} ${es ? 'de' : 'of'} ${total} ${es ? 'mostradas' : 'shown'}`
+        );
+        // Every row left holds both choices, and the filters stand before the table.
+        expect(
+          await rows.evaluateAll(all =>
+            all
+              .filter(r => !r.hidden)
+              .every(
+                r => r.dataset.level === 'intro' && r.dataset.chapter === '3'
+              )
+          )
+        ).toBe(true);
+        expect(
+          await page.evaluate(
+            () =>
+              document
+                .getElementById('adFilters')
+                .compareDocumentPosition(document.getElementById('adTable')) &
+              4 /* DOCUMENT_POSITION_FOLLOWING */
+          )
+        ).toBeTruthy();
+        note(
+          'to the first found investigation, filtered',
+          await tabTo(page, '#adTable tbody tr:not([hidden]) a[href]')
+        );
+        // A change by keyboard moves the address, and Clear takes it away.
+        await page.locator('#f-level').focus();
+        await page.keyboard.press('ArrowUp');
+        await expect(page.locator('#f-level')).toHaveValue('beginner');
+        expect(page.url()).toContain('level=beginner');
+        expect(page.url()).toContain('chapter=3');
+        note('from Level to Clear filters', await tabTo(page, '#adClear'));
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#adCount')).toHaveText(
+          `${total} ${es ? 'de' : 'of'} ${total} ${es ? 'mostradas' : 'shown'}`
+        );
+        expect(new URL(page.url()).search).toBe('');
+        await expect(page.locator('#f-level')).toBeFocused();
+      });
+
+      test("an instructor reads the adopter's guide: a section by its contents link, then the first step's link", async ({
+        page,
+      }) => {
+        await openDoc(page, '/teaching/adopt/', locale);
+        const reached = await findByKeyboard(page, '#semester-h');
+        note('to The first semester', JSON.stringify(reached), 'find');
+        await page.goto('/teaching/adopt/', { waitUntil: 'domcontentloaded' });
+        await expect(page.locator('h1:visible').first()).toBeVisible();
+        note(
+          "to the first step's link",
+          await tabTo(page, '#minimal-h ~ ol a[href^="/teaching/"]')
+        );
+        await page.keyboard.press('Enter');
+        await page.waitForURL(/\/teaching\/#minimal/);
+        await expect(page.locator('#teachMinimal')).toBeVisible();
+      });
+
+      test('an instructor opens an investigation page and an activity page and starts each', async ({
+        page,
+      }) => {
+        await openDoc(page, '/teaching/investigation/keplers-laws/', locale);
+        note('to Open it', await tabTo(page, 'main a.ui-button.is-primary'));
+        await page.goto('/teaching/investigation/keplers-laws/', {
+          waitUntil: 'domcontentloaded',
+        });
+        note(
+          'to Preview as a student',
+          await tabTo(page, 'main a[data-preview]')
+        );
+        await page.goto('/teaching/investigation/keplers-laws/', {
+          waitUntil: 'domcontentloaded',
+        });
+        const reached = await findByKeyboard(page, '#materials-h');
+        note('to Instructor materials', JSON.stringify(reached), 'find');
+        await page.goto('/teaching/investigation/keplers-laws/', {
+          waitUntil: 'domcontentloaded',
+        });
+        await tabTo(page, 'main a.ui-button.is-primary');
+        await page.keyboard.press('Enter');
+        await page.waitForURL(/investigation=keplers-laws/);
+        await expect(page.locator('#investigationPanel')).toBeVisible({
+          timeout: 30_000,
+        });
+
+        await openDoc(page, '/teaching/activity/orbital-speed/', locale);
+        note(
+          'to the first format (activity)',
+          await tabTo(page, 'main table a.ui-button')
+        );
+        await page.keyboard.press('Enter');
+        await page.waitForURL(/activity=orbital-speed/);
+        await expect(page.locator('#investigationPanel')).toBeVisible({
+          timeout: 30_000,
+        });
+      });
+
       test('an instructor uses the first built-in course as is', async ({
         page,
       }) => {
