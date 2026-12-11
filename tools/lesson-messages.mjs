@@ -91,6 +91,15 @@ export const PINNED = {
       ],
     },
   ],
+  'where-galaxies-live.js': [
+    {
+      match: 'bad[2]',
+      holes: [
+        [null, null, 'near'],
+        [null, null, 'far'],
+      ],
+    },
+  ],
   'lives-of-stars.js': [
     {
       match: "bad.join(' and ')",
@@ -128,7 +137,8 @@ export const cut = text => text.replace(NUMBER, '#');
 export const keyOf = text => templateKey(cut(text));
 
 /** What the numbers cut from a sentence say about its Spanish template. */
-export const numbersIn = text => (text.match(NUMBER) ?? []).length;
+export const numbersIn = text =>
+  (text.match(new RegExp(`#|${NUMBER.source}`, 'g')) ?? []).length;
 
 /**
  * Read one module: the sentences its checks can return.
@@ -415,6 +425,8 @@ export function readModule(file) {
       seenNodes.add(n);
       try {
         for (const t of texts(n.value)) {
+          // A check that says nothing (an empty string) has nothing to translate.
+          if (!t.trim()) continue;
           const key = keyOf(t);
           if (!sentences.has(key))
             sentences.set(key, {

@@ -72,12 +72,16 @@ function covered(es, text) {
   return lessonText(text) !== text;
 }
 
+beforeAll(async () => {
+  // The keyed catalogues that lessons register when their widgets load.
+  for (const part of [ES_REST, ES_LENSING, ES_JOINT, ES_CLAIMSENTENCES])
+    registerMessages('es', part, true);
+  await setLocale('es', { persist: false });
+});
+
 describe('the checks of every lesson answer in Spanish', () => {
   const opened = {};
   beforeAll(async () => {
-    for (const part of [ES_REST, ES_LENSING, ES_JOINT, ES_CLAIMSENTENCES])
-      registerMessages('es', part, true);
-    await setLocale('es', { persist: false });
     for (const id of ids) opened[id] = await loadInvestigation(id, 'es');
   });
 
@@ -234,7 +238,11 @@ describe('the catalogues of Spanish check messages', () => {
     const missing = [];
     for (const [f, catalogue] of catalogues)
       for (const s of sentencesOf.get(f).sentences)
-        if (!(s.key in catalogue))
+        if (
+          !(s.key in catalogue) &&
+          !computingMessage(s.text) &&
+          lessonText(s.text) === s.text
+        )
           missing.push(`${rel(f)}:${s.line}: ${s.text}`);
     expect(missing).toEqual([]);
   });
