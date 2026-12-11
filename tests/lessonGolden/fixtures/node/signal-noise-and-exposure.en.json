@@ -1,0 +1,1125 @@
+{
+ "id": "signal-noise-and-exposure",
+ "locale": "en",
+ "title": "Signal, Noise and Exposure",
+ "steps": 19,
+ "depths": [
+  [
+   "core",
+   10
+  ],
+  [
+   "quantitative",
+   13
+  ],
+  [
+   "advanced",
+   19
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "only-the-stars-photons",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 2,
+   "grades": [
+    [
+     "183",
+     true,
+     "correct",
+     183,
+     null,
+     false,
+     null
+    ],
+    [
+     "184",
+     true,
+     "correct",
+     184,
+     null,
+     false,
+     null
+    ],
+    [
+     "189",
+     false,
+     "incorrect",
+     189,
+     null,
+     false,
+     null
+    ],
+    [
+     "183",
+     true,
+     "correct",
+     183,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "what-limits-the-bright-star",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-four-times",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "the-read-noise-role-bright",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "the-read-noise-role-faint",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "why-more-than-double",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-moon-costs",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.1,
+   "grades": [
+    [
+     "3.05",
+     true,
+     "correct",
+     3.05,
+     null,
+     false,
+     null
+    ],
+    [
+     "3.1",
+     true,
+     "correct",
+     3.1,
+     null,
+     false,
+     null
+    ],
+    [
+     "3.35",
+     false,
+     "incorrect",
+     3.35,
+     null,
+     false,
+     null
+    ],
+    [
+     "3.05",
+     true,
+     "correct",
+     3.05,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "which-pairs-are-read-limited",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-sets-the-regime",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "gain-against-the-law",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "read-noise-crossover",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 1.5,
+   "grades": [
+    [
+     "42.4",
+     true,
+     "correct",
+     42.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "43.15",
+     true,
+     "correct",
+     43.15,
+     null,
+     false,
+     null
+    ],
+    [
+     "46.9",
+     false,
+     "incorrect",
+     46.9,
+     null,
+     false,
+     null
+    ],
+    [
+     "42.4 s",
+     true,
+     "correct",
+     42.4,
+     "s",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "signal-noise-and-exposure",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "signal-noise-and-exposure:only-the-stars-photons": "183",
+    "signal-noise-and-exposure:only-the-stars-photons:locale": "en",
+    "signal-noise-and-exposure:what-limits-the-bright-star": 2,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": "3.05",
+    "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": "42.4",
+    "signal-noise-and-exposure:read-noise-crossover:locale": "en"
+   },
+   "attempts": {
+    "signal-noise-and-exposure:only-the-stars-photons": 1,
+    "signal-noise-and-exposure:what-limits-the-bright-star": 1,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": 1,
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": 1
+   },
+   "visited": [
+    "the-ccd-equation",
+    "one-star-one-minute",
+    "only-the-stars-photons",
+    "what-limits-the-bright-star",
+    "predict-four-times",
+    "four-times-longer",
+    "the-read-noise-role-bright",
+    "a-faint-star",
+    "the-read-noise-role-faint",
+    "why-more-than-double",
+    "exposure-for-the-target",
+    "what-the-moon-costs",
+    "faintest-star",
+    "which-pairs-are-read-limited",
+    "test-the-pairs",
+    "what-sets-the-regime",
+    "gain-against-the-law",
+    "read-noise-crossover",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "signal-noise-and-exposure:only-the-stars-photons": "183",
+    "signal-noise-and-exposure:only-the-stars-photons:locale": "en",
+    "signal-noise-and-exposure:what-limits-the-bright-star": 2,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": "3.05",
+    "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": "42.4",
+    "signal-noise-and-exposure:read-noise-crossover:locale": "en"
+   },
+   "attempts": {
+    "signal-noise-and-exposure:only-the-stars-photons": 1,
+    "signal-noise-and-exposure:what-limits-the-bright-star": 1,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": 1,
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": 1
+   },
+   "visited": [
+    "a-faint-star",
+    "exposure-for-the-target",
+    "faintest-star",
+    "four-times-longer",
+    "gain-against-the-law",
+    "one-star-one-minute",
+    "only-the-stars-photons",
+    "predict-four-times",
+    "read-noise-crossover",
+    "test-the-pairs",
+    "the-ccd-equation",
+    "the-read-noise-role-bright",
+    "the-read-noise-role-faint",
+    "what-limits-the-bright-star",
+    "what-sets-the-regime",
+    "what-the-moon-costs",
+    "what-you-worked-out",
+    "which-pairs-are-read-limited",
+    "why-more-than-double"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "signal-noise-and-exposure",
+    "title": "Signal, Noise and Exposure",
+    "stepCount": 19
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "the-ccd-equation",
+     "one-star-one-minute",
+     "only-the-stars-photons",
+     "what-limits-the-bright-star",
+     "predict-four-times",
+     "four-times-longer",
+     "the-read-noise-role-bright",
+     "a-faint-star",
+     "the-read-noise-role-faint",
+     "why-more-than-double",
+     "exposure-for-the-target",
+     "what-the-moon-costs",
+     "faintest-star",
+     "which-pairs-are-read-limited",
+     "test-the-pairs",
+     "what-sets-the-regime",
+     "gain-against-the-law",
+     "read-noise-crossover",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "signal-noise-and-exposure:only-the-stars-photons": "183",
+     "signal-noise-and-exposure:only-the-stars-photons:locale": "en",
+     "signal-noise-and-exposure:what-limits-the-bright-star": 2,
+     "signal-noise-and-exposure:predict-four-times": 1,
+     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+     "signal-noise-and-exposure:why-more-than-double": 1,
+     "signal-noise-and-exposure:what-the-moon-costs": "3.05",
+     "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
+     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+     "signal-noise-and-exposure:what-sets-the-regime": 2,
+     "signal-noise-and-exposure:gain-against-the-law": 1,
+     "signal-noise-and-exposure:read-noise-crossover": "42.4",
+     "signal-noise-and-exposure:read-noise-crossover:locale": "en"
+    },
+    "attempts": {
+     "signal-noise-and-exposure:only-the-stars-photons": 1,
+     "signal-noise-and-exposure:what-limits-the-bright-star": 1,
+     "signal-noise-and-exposure:predict-four-times": 1,
+     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+     "signal-noise-and-exposure:why-more-than-double": 1,
+     "signal-noise-and-exposure:what-the-moon-costs": 1,
+     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+     "signal-noise-and-exposure:what-sets-the-regime": 1,
+     "signal-noise-and-exposure:gain-against-the-law": 1,
+     "signal-noise-and-exposure:read-noise-crossover": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "the-ccd-equation",
+     "fingerprint": "read|-|ccd-snr|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "one-star-one-minute",
+     "fingerprint": "measure|-|ccd-snr|-|signal+noise+snr|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 2,
+     "sid": "only-the-stars-photons",
+     "fingerprint": "question|numeric|ccd-snr|-|-|-|a=183;t=2",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "what-limits-the-bright-star",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 4,
+     "sid": "predict-four-times",
+     "fingerprint": "predict|-|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 5,
+     "sid": "four-times-longer",
+     "fingerprint": "measure|-|ccd-snr|-|snr+ratio|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 6,
+     "sid": "the-read-noise-role-bright",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 7,
+     "sid": "a-faint-star",
+     "fingerprint": "measure|-|ccd-snr|-|short+long|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "the-read-noise-role-faint",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 9,
+     "sid": "why-more-than-double",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 10,
+     "sid": "exposure-for-the-target",
+     "fingerprint": "measure|-|ccd-snr|-|suburb+moon|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 11,
+     "sid": "what-the-moon-costs",
+     "fingerprint": "question|numeric|ccd-snr|-|-|-|a=3.05;t=0.1",
+     "optionCount": null
+    },
+    {
+     "index": 12,
+     "sid": "faintest-star",
+     "fingerprint": "measure|-|ccd-snr|-|limit+gain|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 13,
+     "sid": "which-pairs-are-read-limited",
+     "fingerprint": "predict|-|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 14,
+     "sid": "test-the-pairs",
+     "fingerprint": "measure|-|ccd-snr|-|first+second+third|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 15,
+     "sid": "what-sets-the-regime",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 16,
+     "sid": "gain-against-the-law",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 17,
+     "sid": "read-noise-crossover",
+     "fingerprint": "question|numeric|ccd-snr|-|-|-|a=42.4;t=1.5;u=s",
+     "optionCount": null
+    },
+    {
+     "index": 18,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|ccd-snr|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "signal-noise-and-exposure:only-the-stars-photons": "183",
+    "signal-noise-and-exposure:only-the-stars-photons:locale": "en",
+    "signal-noise-and-exposure:what-limits-the-bright-star": 2,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": "3.05",
+    "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": "42.4",
+    "signal-noise-and-exposure:read-noise-crossover:locale": "en"
+   },
+   "attempts": {
+    "signal-noise-and-exposure:only-the-stars-photons": 1,
+    "signal-noise-and-exposure:what-limits-the-bright-star": 1,
+    "signal-noise-and-exposure:predict-four-times": 1,
+    "signal-noise-and-exposure:the-read-noise-role-bright": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
+    "signal-noise-and-exposure:why-more-than-double": 1,
+    "signal-noise-and-exposure:what-the-moon-costs": 1,
+    "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
+    "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:gain-against-the-law": 1,
+    "signal-noise-and-exposure:read-noise-crossover": 1
+   },
+   "visited": [
+    "a-faint-star",
+    "exposure-for-the-target",
+    "faintest-star",
+    "four-times-longer",
+    "gain-against-the-law",
+    "one-star-one-minute",
+    "only-the-stars-photons",
+    "predict-four-times",
+    "read-noise-crossover",
+    "test-the-pairs",
+    "the-ccd-equation",
+    "the-read-noise-role-bright",
+    "the-read-noise-role-faint",
+    "what-limits-the-bright-star",
+    "what-sets-the-regime",
+    "what-the-moon-costs",
+    "what-you-worked-out",
+    "which-pairs-are-read-limited",
+    "why-more-than-double"
+   ],
+   "stepIndex": 18,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-signal-noise-and-exposure",
+  "record": {
+   "ids": [
+    "golden-signal-noise-and-exposure"
+   ],
+   "rows": [
+    [
+     "golden-signal-noise-and-exposure",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "14b92e7e082d91a4aee2450f97d200181287e333afbc2c845dcbbadc82d60eef"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "only-the-stars-photons",
+     "value": "183",
+     "locale": "en"
+    },
+    {
+     "sid": "what-limits-the-bright-star",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "predict-four-times",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-bright",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-more-than-double",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-moon-costs",
+     "value": "3.05",
+     "locale": "en"
+    },
+    {
+     "sid": "which-pairs-are-read-limited",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-sets-the-regime",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "gain-against-the-law",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "read-noise-crossover",
+     "value": "42.4",
+     "locale": "en"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "only-the-stars-photons",
+     "value": "183",
+     "locale": "en"
+    },
+    {
+     "sid": "what-limits-the-bright-star",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "predict-four-times",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-bright",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-more-than-double",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-moon-costs",
+     "value": "3.05",
+     "locale": "en"
+    },
+    {
+     "sid": "which-pairs-are-read-limited",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-sets-the-regime",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "gain-against-the-law",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "read-noise-crossover",
+     "value": "42.4",
+     "locale": "en"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "14b92e7e082d91a4aee2450f97d200181287e333afbc2c845dcbbadc82d60eef",
+     "i": [
+      "golden-signal-noise-and-exposure"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-signal-noise-and-exposure",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "only-the-stars-photons",
+     "value": "183",
+     "locale": "en"
+    },
+    {
+     "sid": "what-limits-the-bright-star",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "predict-four-times",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-bright",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-more-than-double",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-moon-costs",
+     "value": "3.05",
+     "locale": "en"
+    },
+    {
+     "sid": "which-pairs-are-read-limited",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-sets-the-regime",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "gain-against-the-law",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "read-noise-crossover",
+     "value": "42.4",
+     "locale": "en"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "only-the-stars-photons",
+     "value": "183",
+     "locale": "en"
+    },
+    {
+     "sid": "what-limits-the-bright-star",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "predict-four-times",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-bright",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-more-than-double",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-moon-costs",
+     "value": "3.05",
+     "locale": "en"
+    },
+    {
+     "sid": "which-pairs-are-read-limited",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "what-sets-the-regime",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "gain-against-the-law",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "read-noise-crossover",
+     "value": "42.4",
+     "locale": "en"
+    }
+   ]
+  }
+ }
+}
