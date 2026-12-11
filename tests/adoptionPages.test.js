@@ -605,7 +605,9 @@ describe('the opening and the order of every generated page', () => {
     // The guide opens with its first action, then the contents row (the order
     // of the Teach page), the row kept as a wrapped row of links.
     const guide = main(page('adopt'));
-    expect(at(guide, 'id="minimal-h"')).toBeLessThan(at(guide, 'class="ad-toc"'));
+    expect(at(guide, 'id="minimal-h"')).toBeLessThan(
+      at(guide, 'class="ad-toc"')
+    );
     expect(at(guide, 'class="ad-toc"')).toBeLessThan(at(guide, 'id="what-h"'));
     expect(guide).not.toMatch(/<details/);
     const links = guide.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/)[0];

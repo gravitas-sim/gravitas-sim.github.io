@@ -1,6 +1,8 @@
 # The generated teaching pages: a browser sweep, and Find and the adopter's guide
 
 > **Status: measured on 2026-12-11, on the tip of `v4` (`d896a1494`).** `tests/adoptionPages.test.js` reads the 152 generated files as text. This page records what a browser meets on them: every one of the 146 investigation pages and 3 activity pages opened at both widths in both languages (596 cells), axe over the same 149 pages, and the measured first screens of the two pages whose composition is open, Find (`/teaching/find/`) and the adopter's guide (`/teaching/adopt/`). It changes no generated page, no threshold, ceiling, floor or tolerance.
+>
+> **Update, same day: Find and the guide are now built as D-R4-412T-01 to -09 record** (a native `details` for the filters, shut below 768 px; Start here before the contents row). The tables below are the figures before that change; the figures after are in the last section, 'After the change'.
 
 ## Conditions
 
@@ -66,3 +68,40 @@ Neither choice is built. The recorded direction for the family keeps both compos
 ## What was not run
 
 A phone, a screen reader, a fluent reader of Spanish, observed students or instructors; Firefox and WebKit; a Mac or a GPU; 200 percent zoom and text spacing on these pages; forced colours on the 149 pages (the outline sweep covers one page of each family); the production build. The Spanish text is the catalog's and was read only as far as language and structure go.
+
+## After the change: the filters' disclosure and the guide's order
+
+The maintainer chose (decided by recommendation, 2026-12-11) Find's alternative C at 375 only, a native `details` that `js/teach/find.js` leaves shut below 768 px, opens from 768 px up and opens whenever the address carries a filter, with a summary that says how many filters are set; and the guide's alternative B, Start here first and the contents row after it, kept as a wrapped row of links; and to leave the long ledes as they are. Both pages are generated, so the change is in `tools/build-adoption-pages.mjs` (the disclosure's markup and its two style rules, which only Find carries, and the order of the guide's body) and `js/teach/find.js` (the open state and the summary's count); the 152 files were regenerated and no generated file was edited by hand.
+
+**Conditions.** As above (Chromium 158.0.8127.88 on a 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, service workers blocked, the static server, 1366 by 800 and 375 by 812, English and Spanish), on the branch's first commit (`10a62dc3e`, tree clean of anything but the files this section adds). `node tools/surface-measure.mjs --only 'page:teaching-find#' --print` and `--only 'page:teaching-adopt#' --print`, one run each, before and after on the same container: `surface-measure-after.json` holds the after rows, `surface-measure.json` the before (the before was measured again today on `origin/v4` and matched it to the pixel).
+
+| Page, state | 1366 en | 1366 es | 375 en | 375 es |
+| --- | --- | --- | --- | --- |
+| Find: first found investigation, y px (Tab presses), before | 691 (21) | 691 (21) | 1,064 (15) | 1,097 (15) |
+| Find: first found investigation, after | 745 (22) | 745 (22) | **696 (7)** | **729 (7)** |
+| Find: page length (viewport heights), before / after | 9.6 / 9.7 | 9.6 / 9.7 | 10.6 / 10.1 | 11.3 / 10.8 |
+| Find, filtered address: Tab presses to the first found investigation, before / after | 22 / 23 | 22 / 23 | 16 / 17 | 16 / 17 |
+| Find, filtered address: Tab presses from Level to Clear, before / after | 9 / 9 | 9 / 9 | 9 / 9 | 9 / 9 |
+| Guide: first link of the first step, y px (Tab presses), before | 724 (21) | 724 (21) | 1,280 (15) | 1,333 (15) |
+| Guide: first link of the first step, after | **545 (12)** | **545 (12)** | **818 (6)** | **871 (6)** |
+| Guide: first contents link, y px (Tab presses), before | 411 (12) | 411 (12) | 451 (6) | 479 (6) |
+| Guide: first contents link, after | 978 (14) | 1,028 (14) | 1,772 (8) | 1,949 (8) |
+| Guide: Tab presses to a section by its contents link (The first semester), before / after | 15 / 17 | 15 / 17 | 9 / 11 | 9 / 11 |
+| Guide: page length, before / after | 6.1 / 6.1 | 6.6 / 6.6 | 12.9 / 12.9 | 14.2 / 14.2 |
+
+What the figures say, and what they cost:
+
+- **Find at 375: the first found investigation is on the first screen** (696 px and 729 px of 812), seven Tab presses where there were fifteen; the first screen holds the title, the lede, the section heading, the shut Filters line ("none set"), the count and the first rows. At 1366 the filters are open as before, and the summary line is one more Tab stop and 54 px: the first found investigation is at 745 px with 22 presses (it was 691 with 21), still on the first screen. A reader who wants a filter at 375 presses the summary once (Enter or Space) and finds all nine filters as they were; a shared address that carries a filter opens it.
+- **The guide at 375: the first step's link is at 818 px (English) and 871 px (Spanish), 6 Tab presses**, 462 and 462 px higher than before but, honestly, still below the first screen of 812 px (6 px below in English). Start here's heading and the opening of its first step are on the first screen. At 1366 the first step's link is on the first screen at 545 px (it was at 724).
+- **The cost the register recorded for B**: a reader who wants another section goes past the first section to the contents row, two Tab presses more at both widths (the two links of the first section stand before the row); the row's first link is at 978 px at 1366 (it was 411) and below the first screen at 375. The row is unchanged: a wrapped row of links, no disclosure.
+- **The 26 px link rule, every padding and every heading are unchanged**; the disclosure's summary is 41 to 42 px tall and `details.ad-filters > summary` sets a 26 px minimum.
+
+**The sweep and axe over the 149 pages, run again.** `sweep.mjs` (596 cells, 8 minutes, `began` 21:10 and `ended` 21:18 UTC) gives the same figure in every field of every cell as `sweep.json` (the two files differ only in their `measuredAt`): Start is wholly on the first screen on 146 of 146 pages at 1366 and on 141 and 135 of 146 at 375 (the 16 cells of D-R4-412-72, whose ledes are left as they are), the hand-out link is at the same px with 27 Tab presses at 1366 and 21 at 375 on the 120 pages that carry one, no page scrolls sideways, no script or console error, every contents link reaches a drawn heading. `axe-sweep.mjs` (596 runs, no rule off) reports 0 violations, byte for byte the same as `axe.json`. The generator changed only the two pages that are not in the sweep, so no investigation or activity page changed by a byte. **Find and the guide**, which the sweep leaves out, are run by `find-adopt-axe.mjs` (`find-adopt-axe.json`): 32 runs (Find shut, Find opened or shut by its summary, Find opened by the address, the guide; 1366, 1024 and 375 in English and Spanish on Midnight, and 1024 and 375 in English on Daylight), 0 violations, no sideways scroll, the disclosure shut at 375 and open from 768 px up in every run that did not open it by its summary, open when the address carries a filter, its summary 41 to 42 px tall.
+
+**The walks** (`e2e/pageFamilyWalks.spec.js`, `walks-after.json`): the 20 teaching walks (five at each of the two widths in each language) pass, none loosened and none changed. The hand-out walk (find a page, open it, reach its hand-out) takes 22 and 27 Tab presses at 1366 and 7 and 21 at 375 (it was 21 and 27, and 15 and 21): the hand-out link itself is at the same place on the investigation page. The filtered view walk and the guide walk pass as they stood, and their figures are in the table above.
+
+**Text.** A text diff of the main region of all 152 generated pages before and after, by block: the guide's 82 blocks are the same 82, in a different order; Find gains one block, "Filters" and "Filtros" (the summary's label); the 150 other pages are the same. No sentence is lost. The summary's count ("none set", "2 set", "ninguno activo", "2 activos") is written by the script at the time and is new text.
+
+**Size** (`node tools/build-service-worker.mjs && node build.js`, then each tool, on this branch and on `origin/v4` in a second checkout on the same container): `npm run budget:routes` teach-find in the published sources 14.2 KB (its ceiling) to 15 KB, in the build 2.8 KB to 3.1 KB (its ceiling is 2.9 KB), every other route's line unchanged (58 of the 60 lines identical), two problems reported, both against the ceilings of that one route; `node tools/bundle-budget.mjs` initial download unchanged at 788.6 KB of 801.1, the whole-site gzip total 3,764,323 to 3,764,422 bytes (+99 B) against a limit of 3,676.1 KB it already stood at, reported OVER by 0.1 KB; `node tools/data-budget.mjs --check` first-visit precache gzip 5,891,158 to 5,891,494 bytes (+336 B) against a limit of 5,891,158, reported over (the mode is `exact`, so it reports and does not fail). No ceiling was changed.
+
+**What was not run.** A phone, a screen reader, a fluent reader of Spanish (the four words of the summary's count and the label "Filtros" are new Spanish text, written here and not read by one), observed students or instructors, Firefox and WebKit, a Mac or a GPU, 200 percent zoom and text spacing, forced colours, the production build in a browser.

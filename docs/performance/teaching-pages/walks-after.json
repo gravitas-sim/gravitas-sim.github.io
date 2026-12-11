@@ -1,0 +1,186 @@
+[
+ {
+  "suite": "teaching by keyboard at 1366x800 in en",
+  "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation: 22",
+   "tabs|to the hand-out (make an activity): 27"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in en",
+  "test": "an instructor opens a shared filtered view of the finder, changes it and clears it",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation, filtered: 23",
+   "tabs|from Level to Clear filters: 9"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in en",
+  "test": "an instructor reads the adopter's guide: a section by its contents link, then the first step's link",
+  "status": "passed",
+  "notes": [
+   "find|to The first semester: {\"tabs\":17,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first step's link: 12"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in en",
+  "test": "an instructor opens an investigation page and an activity page and starts each",
+  "status": "passed",
+  "notes": [
+   "tabs|to Open it: 13",
+   "tabs|to Preview as a student: 14",
+   "find|to Instructor materials: {\"tabs\":16,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first format (activity): 14"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in en",
+  "test": "an instructor uses the first built-in course as is",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first course: 10"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in es",
+  "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation: 22",
+   "tabs|to the hand-out (make an activity): 27"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in es",
+  "test": "an instructor opens a shared filtered view of the finder, changes it and clears it",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation, filtered: 23",
+   "tabs|from Level to Clear filters: 9"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in es",
+  "test": "an instructor reads the adopter's guide: a section by its contents link, then the first step's link",
+  "status": "passed",
+  "notes": [
+   "find|to The first semester: {\"tabs\":17,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first step's link: 12"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in es",
+  "test": "an instructor opens an investigation page and an activity page and starts each",
+  "status": "passed",
+  "notes": [
+   "tabs|to Open it: 13",
+   "tabs|to Preview as a student: 14",
+   "find|to Instructor materials: {\"tabs\":16,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first format (activity): 14"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 1366x800 in es",
+  "test": "an instructor uses the first built-in course as is",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first course: 10"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in en",
+  "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation: 7",
+   "tabs|to the hand-out (make an activity): 21"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in en",
+  "test": "an instructor opens a shared filtered view of the finder, changes it and clears it",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation, filtered: 17",
+   "tabs|from Level to Clear filters: 9"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in en",
+  "test": "an instructor reads the adopter's guide: a section by its contents link, then the first step's link",
+  "status": "passed",
+  "notes": [
+   "find|to The first semester: {\"tabs\":11,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first step's link: 6"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in en",
+  "test": "an instructor opens an investigation page and an activity page and starts each",
+  "status": "passed",
+  "notes": [
+   "tabs|to Open it: 7",
+   "tabs|to Preview as a student: 8",
+   "find|to Instructor materials: {\"tabs\":10,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first format (activity): 8"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in en",
+  "test": "an instructor uses the first built-in course as is",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first course: 4"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in es",
+  "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation: 7",
+   "tabs|to the hand-out (make an activity): 21"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in es",
+  "test": "an instructor opens a shared filtered view of the finder, changes it and clears it",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first found investigation, filtered: 17",
+   "tabs|from Level to Clear filters: 9"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in es",
+  "test": "an instructor reads the adopter's guide: a section by its contents link, then the first step's link",
+  "status": "passed",
+  "notes": [
+   "find|to The first semester: {\"tabs\":11,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first step's link: 6"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in es",
+  "test": "an instructor opens an investigation page and an activity page and starts each",
+  "status": "passed",
+  "notes": [
+   "tabs|to Open it: 7",
+   "tabs|to Preview as a student: 8",
+   "find|to Instructor materials: {\"tabs\":10,\"enters\":1,\"pageDowns\":0}",
+   "tabs|to the first format (activity): 8"
+  ]
+ },
+ {
+  "suite": "teaching by keyboard at 375x812 in es",
+  "test": "an instructor uses the first built-in course as is",
+  "status": "passed",
+  "notes": [
+   "tabs|to the first course: 4"
+  ]
+ }
+]
