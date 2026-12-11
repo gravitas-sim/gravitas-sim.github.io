@@ -63,11 +63,11 @@ function rows() {
 const all = rows();
 
 describe('the decision register', () => {
-  test('has rows, each with its eight columns and an id of the form D-NAME-NN', () => {
+  test('has rows, each with its eight columns and an id of the form D-NAME-NN or D-NAME-NNN', () => {
     expect(all.length).toBeGreaterThan(30);
     for (const r of all) {
       expect([r.id, r.cells]).toEqual([r.id, 8]);
-      expect(r.id).toMatch(/^D-[A-Z0-9]+(-[A-Z0-9]+)*-\d{2}$/);
+      expect(r.id).toMatch(/^D-[A-Z0-9]+(-[A-Z0-9]+)*-\d{2,3}$/);
       for (const k of ['title', 'source', 'verdict', 'where', 'reverse'])
         expect([r.id, k, r[k].length > 0]).toEqual([r.id, k, true]);
     }
