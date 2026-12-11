@@ -43,15 +43,15 @@ export const HOW_MANY_EARTHS_ES = {
       title: 'De los listados a una tasa',
       compare:
         'La parte que leíste es la parte de recuperación de la completitud de abajo. Un planeta tan pequeño se encuentra cuando se suman sus muchos tránsitos, así que algunos se encuentran y muchos no, y la parte sube al crecer el planeta: su caída pasa entonces por encima del ruido.',
-      body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Los listados se dividen entre ella, y entre la parte de listados que no son planetas (la fiabilidad, declarada).`,
+      body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Para convertir listados en una tasa, multiplica primero los listados por la parte de ellos que son planetas reales (la fiabilidad, declarada en el panel) y divide después entre la completitud.`,
       prompt:
         'La casilla tiene 10 listados. ¿Cuántos planetas por estrella son?',
       options: ['10', 'Cerca de 0,12', 'Cerca de 0,012', 'Cerca de 8'],
       hints: [
-        'Divide los listados entre la completitud y quita después la fiabilidad.',
+        'Multiplica los listados por la fiabilidad, la parte de ellos que son planetas reales, y divide después entre la completitud.',
       ],
       because:
-        'El sondeo lista 82 planetas por cada planeta por estrella aquí. Diez listados son por tanto unos 0,12 planetas por estrella (10 entre 82 es 0,122, y una fiabilidad de 0,95 lo deja en 0,116). Los listados decían 10; la tasa dice qué significa eso por estrella.',
+        'El sondeo lista 82 planetas por cada planeta por estrella aquí. Diez listados son por tanto unos 0,12 planetas por estrella (10 listados por una fiabilidad de 0,95 son 9,5 planetas reales, y 9,5 entre 81,8 es 0,116). Los listados decían 10; la tasa dice qué significa eso por estrella.',
     },
     'the-next-population': {
       title: 'Otra población',
@@ -97,7 +97,7 @@ export const HOW_MANY_EARTHS_ES = {
     },
     'what-you-can-now-say': {
       title: 'Lo que ya puedes decir',
-      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
+      body: `Una tasa es los listados por la fiabilidad (la parte de ellos que son planetas reales), divididos entre la completitud: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
              \n\nPara preguntar qué tipos de planeta se le escapan a un sondeo y poner su listado junto a las tasas verdaderas, ve a <em>¿Qué tipos de planetas existen?</em>. Para ver cómo se agrupan en sus sistemas los planetas que halla un sondeo, ve a <em>Arquitecturas</em>.`,
     },
   },
