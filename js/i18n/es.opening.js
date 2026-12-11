@@ -234,6 +234,8 @@ export const ES_OPENING = {
   'inv.report.download': 'Descargar informe de laboratorio (PDF)',
   'inv.report.downloadHtml': 'Descargar informe de laboratorio (página web)',
   'inv.finish.title': 'Terminado',
+  'inv.close.label': 'Cerrar la investigación',
+  'inv.close.hint': 'Cierra esta investigación. Tu progreso se guarda.',
   'inv.finish.close': 'Cerrar sin descargar',
   'inv.finish.summary':
     'Has abierto <strong>{visited} de {steps}</strong> pasos y has respondido <strong>{answered} de {graded}</strong> preguntas.',

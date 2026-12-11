@@ -238,6 +238,8 @@ export const EN_OPENING = {
   'inv.report.download': 'Download lab report (PDF)',
   'inv.report.downloadHtml': 'Download lab report (web page)',
   'inv.finish.title': 'Finished',
+  'inv.close.label': 'Close investigation',
+  'inv.close.hint': 'Close this investigation. Your progress is saved.',
   'inv.finish.close': 'Close without downloading',
   'inv.finish.summary':
     'You have opened <strong>{visited} of {steps}</strong> steps and answered <strong>{answered} of {graded}</strong> questions.',
