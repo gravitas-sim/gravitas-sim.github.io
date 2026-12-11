@@ -1,6 +1,6 @@
 # Reference pages: what the first build cost at phone width, and what the repair measured
 
-> **Status: measured on 2026-12-11. The tip is `v4` at `d896a149`; the repair is this branch (`1ecca0b` and `00f5565`).** This page records the keyboard cost and the length of the validation page and the glossary before the reference-page redesign (`98bbc6de`, the commit before the redesign), on the tip, and with the repair, each measured the same way on one machine; the alternatives that were measured and not built; what the walks and the measurement tool found about themselves; and what was not run. It moves no threshold, tolerance, count, ceiling or floor, and changes no check and no statement of what the validation page does not establish.
+> **Status: measured on 2026-12-11. The tip is `v4` at `d896a149`; the repair is this branch (`58181ac` and `99fcee8`).** This page records the keyboard cost and the length of the validation page and the glossary before the reference-page redesign (`98bbc6de`, the commit before the redesign), on the tip, and with the repair, each measured the same way on one machine; the alternatives that were measured and not built; what the walks and the measurement tool found about themselves; and what was not run. It moves no threshold, tolerance, count, ceiling or floor, and changes no check and no statement of what the validation page does not establish.
 
 ## What was asked
 
