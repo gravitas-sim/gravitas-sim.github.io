@@ -3812,6 +3812,13 @@ test.describe('the central experiment of each investigation', () => {
       id: 'a-night-at-the-telescope',
       title:
         'a-night-at-the-telescope: the 1.0 m telescope needs 59 s for a magnitude-19 star at a signal-to-noise of 50 and 779 s for magnitude 21 @accepts:ce.a-night-at-the-telescope',
+      // The step opens the planner on its defaults: the prepared plan is set here.
+      preset: [
+        ['setup', 1],
+        ['target', 50],
+        ['exposures', 1],
+        ['airmass', 1.1],
+      ],
       row: /^Total exposure$/i,
       values: [
         [19, 59.3, 1.5],
