@@ -42,16 +42,16 @@ export const EN_INSTRUCTORPORTAL = {
     'Every investigation side by side: topic, timing, difficulty, where it fits in a course, prerequisites and objectives.',
   'ipo.gen.exoplanet.name': 'Exoplanet Observatory Instructor Guide',
   'ipo.gen.exoplanet.text':
-    'The five guided investigations with real TESS light curves in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
+    'The guided investigations with real TESS light curves in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
   'ipo.gen.exoplanetKey.name': 'Exoplanet Observatory Answer Key',
   'ipo.gen.exoplanetKey.text':
-    'Every step of the five investigations, answered from a reference run on the same data.',
+    'Every step of the investigations, answered from a reference run on the same data.',
   'ipo.gen.populations.name': 'Stars and Their Populations Instructor Guide',
   'ipo.gen.populations.text':
-    'The five guided investigations with real SDSS, SEGUE and TESS data and MIST models in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
+    'The guided investigations with real SDSS, SEGUE and TESS data and MIST models in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
   'ipo.gen.populationsKey.name': 'Stars and Their Populations Answer Key',
   'ipo.gen.populationsKey.text':
-    'Every step of the five investigations, answered from a reference run on the same data.',
+    'Every step of the investigations, answered from a reference run on the same data.',
   'ipo.teaching.name': 'Teaching with Gravitas',
   'ipo.teaching.text':
     'The instructional cycle, six demonstrations you can run in the page, and five course-use patterns. Public and translated: this is the page to send a colleague, a department or a curriculum committee.',
