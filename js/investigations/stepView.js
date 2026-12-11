@@ -778,7 +778,7 @@ export function bindStepInputs(h) {
   };
   els.body.querySelectorAll('[data-option]').forEach(btn => {
     btn.addEventListener('click', () =>
-      engine.whenReady(['answer'], () => choose(btn))
+      engine.whenReady(['answer'], () => choose(btn), btn)
     );
   });
 
@@ -913,7 +913,7 @@ export function bindStepInputs(h) {
       // appears is one a screen reader never hears.
       announce(els.body.querySelector('.inv-feedback')?.textContent ?? '');
     };
-    const press = () => engine.whenReady(['answer'], submit);
+    const press = () => engine.whenReady(['answer'], submit, numeric);
     checkBtn.addEventListener('click', press);
     numeric.oninput = () => {
       typed[id] = numeric.value;

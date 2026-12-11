@@ -1,7 +1,7 @@
 // =============================================================================
 // The lesson engine's answer modules, fetched at first use
 // -----------------------------------------------------------------------------
-// Five groups of modules the engine (js/investigations.js, stepView.js and the
+// Four groups of modules the engine (js/investigations.js, stepView.js and the
 // widget registry) used to import statically, none of which runs before a
 // student's first answer:
 //
@@ -88,20 +88,24 @@ export const afterAnswer = load => ready(['answer']).then(load);
 /**
  * Do `run` once the parts are in: at once if they are, else after the fetch,
  * with the normal failure toast and a retry that repeats the press. A press
- * made while one is on its way is the same press, and is not taken twice.
+ * made while one is on its way is the same press, and is not taken twice; one
+ * whose control has left the page by then (the reader moved on) is not taken
+ * at all, because it would be recorded against a step no longer on screen.
  * @param {string[]} names
  * @param {Function} run
+ * @param {Element} [control] - What was pressed
  */
 let waiting = false;
-export function whenReady(names, run) {
-  if (have(...names)) return run();
+export function whenReady(names, run, control) {
+  const go = () => (control?.isConnected === false ? undefined : run());
+  if (have(...names)) return go();
   if (waiting) return undefined;
   waiting = true;
   return ready(names).then(
-    () => ((waiting = false), run()),
+    () => ((waiting = false), go()),
     err => {
       waiting = false;
-      loadFailed(() => whenReady(names, run), err);
+      loadFailed(() => whenReady(names, run, control), err);
     }
   );
 }

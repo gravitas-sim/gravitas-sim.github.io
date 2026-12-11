@@ -115,6 +115,18 @@ describe('a press before the part is in', () => {
     expect(run).toHaveBeenCalledTimes(2); // no await: the part is in
   });
 
+  test('a press whose control has left the page is not taken', async () => {
+    await parts.ready(['hole']);
+    const run = jest.fn();
+    const gone = document.body.appendChild(document.createElement('button'));
+    gone.remove();
+    parts.whenReady(['hole'], run, gone);
+    expect(run).not.toHaveBeenCalled();
+    const here = document.body.appendChild(document.createElement('button'));
+    parts.whenReady(['hole'], run, here);
+    expect(run).toHaveBeenCalledTimes(1);
+  });
+
   test('a packaged lesson fetches its resolver before the lesson, any other does not', async () => {
     const load = jest.fn(async id => ({ id }));
     await parts.fetchLesson('keplers-laws', load);
