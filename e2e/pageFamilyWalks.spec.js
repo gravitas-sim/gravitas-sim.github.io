@@ -1449,6 +1449,83 @@ for (const vp of VIEWPORTS) {
         expect(seen.some(s => !/^(Done|Hecho)/.test(s))).toBe(true);
         await expect(page.locator('#ml-results tr').first()).toBeVisible();
       });
+
+      test('Run on the 3-D diagnostics page puts the count of checks above the checks, and the checks above what was measured', async ({
+        page,
+      }) => {
+        await openReady(page, '/lab3d/', locale);
+        note('to Run', await tabTo(page, '#lb-go'));
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#lb-status')).toHaveText(
+          /^(Finished|Terminado)/,
+          { timeout: 60_000 }
+        );
+        const count = page.locator('#lb-count');
+        await expect(count).toHaveText(
+          /^(Checks passed: (\d+) of \2\.|Comprobaciones que pasan: (\d+) de \3\.)$/
+        );
+        // The order the reader meets them in: the count, the checks, what
+        // was measured; and Run is still before all three.
+        const order = await page.evaluate(() => {
+          const at = id => document.getElementById(id);
+          const before = (a, b) =>
+            !!(
+              at(a).compareDocumentPosition(at(b)) &
+              Node.DOCUMENT_POSITION_FOLLOWING
+            );
+          return {
+            runCount: before('lb-go', 'lb-count'),
+            countChecks: before('lb-count', 'lb-checks'),
+            checksResults: before('lb-checks', 'lb-results'),
+          };
+        });
+        expect(order).toEqual({
+          runCount: true,
+          countChecks: true,
+          checksResults: true,
+        });
+        const y = await count.evaluate(e =>
+          Math.round(e.getBoundingClientRect().top + scrollY)
+        );
+        note('count line at y', y, 'position');
+      });
+
+      test('the mission diagnostics page opens on the reference cases: Run them, and the count of measures stands above the table', async ({
+        page,
+      }) => {
+        await openReady(page, '/mission/', locale);
+        // The reference cases come before the six calculators in reading
+        // and in Tab order, and the Tab count to Run is recorded.
+        const order = await page.evaluate(() => {
+          const go = document.getElementById('mn-check-go');
+          const first = document.getElementById('mn-transfer-go');
+          return !!(
+            go.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        });
+        expect(order).toBe(true);
+        note('to Run the reference cases', await tabTo(page, '#mn-check-go'));
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#mn-check-status')).toHaveText(
+          /^(Finished|Terminado): \d+ (measures|medidas), 0 (failed|fallidas)/,
+          { timeout: 120_000 }
+        );
+        const after = await page.evaluate(() => {
+          const status = document.getElementById('mn-check-status');
+          const table = document.querySelector('#mn-check-out table');
+          const calc = document.getElementById('mn-transfer-h');
+          const follows = (a, b) =>
+            !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+          return {
+            statusTable: follows(status, table),
+            tableCalculators: follows(table, calc),
+            tableTop: Math.round(table.getBoundingClientRect().top + scrollY),
+          };
+        });
+        expect(after.statusTable).toBe(true);
+        expect(after.tableCalculators).toBe(true);
+        note('first check at y', after.tableTop, 'position');
+      });
     });
 
     // ---- the reference pages ------------------------------------------------

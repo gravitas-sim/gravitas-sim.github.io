@@ -254,6 +254,15 @@ function render() {
       ]
     )
   );
+  // The verdict in a line, above the table it counts: the checks that carry a
+  // tolerance (the diagnostic rows are not counted either way).
+  const counted = (checks || []).filter(c => !c.diagnostic);
+  $('lb-count').textContent = checks
+    ? t('lab3d.checks.count', {
+        pass: counted.filter(c => c.ok).length,
+        n: counted.length,
+      })
+    : '';
   $('lb-checks').replaceChildren(
     checks
       ? table(
