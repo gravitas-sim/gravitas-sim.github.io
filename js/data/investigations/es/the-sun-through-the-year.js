@@ -124,3 +124,13 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/the-sun-through-the-year.js'),
+        () => import('../messages/the-sun-through-the-year.js'),
+      ]),
+    () => {}
+  );

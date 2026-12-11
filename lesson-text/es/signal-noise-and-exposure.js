@@ -129,3 +129,13 @@ export default {
     },
   },
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/signal-noise-and-exposure.js'),
+        () => import('../messages/signal-noise-and-exposure.js'),
+      ]),
+    () => {}
+  );

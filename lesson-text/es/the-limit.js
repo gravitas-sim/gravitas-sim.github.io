@@ -103,3 +103,13 @@ export default {
     },
   },
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/the-limit.js'),
+        () => import('../messages/the-limit.js'),
+      ]),
+    () => {}
+  );

@@ -209,3 +209,13 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/the-rotating-disk.js'),
+        () => import('../messages/the-rotating-disk.js'),
+      ]),
+    () => {}
+  );

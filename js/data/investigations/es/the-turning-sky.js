@@ -148,3 +148,13 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/the-turning-sky.js'),
+        () => import('../messages/the-turning-sky.js'),
+      ]),
+    () => {}
+  );

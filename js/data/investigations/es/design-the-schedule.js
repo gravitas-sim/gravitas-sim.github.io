@@ -168,3 +168,13 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/design-the-schedule.js'),
+        () => import('../messages/strategy-sequence.js'),
+      ]),
+    () => {}
+  );

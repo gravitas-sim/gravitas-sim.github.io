@@ -545,5 +545,20 @@ export default {
   ],
 };
 
+// The computing catalogue translates the sentences with the student's numbers in them;
+// the catalogues of this lesson's modules translate the rest.
 export const messages = () =>
-  import('../../../i18n/computingMessagesEs.js').catch(() => {});
+  Promise.all([
+    import('../../../i18n/computingMessagesEs.js'),
+    import('../../../i18n/messageSpeech.js').then(m =>
+      m.speech([
+        () => import('../messages/depth/goldilocks-question.js'),
+        () => import('../messages/goldilocks-question.js'),
+      ])
+    ),
+  ]).then(
+    ([computing, checks]) => ({
+      speak: lesson => checks.speak(computing.speak(lesson)),
+    }),
+    () => {}
+  );

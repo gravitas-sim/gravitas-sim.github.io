@@ -752,7 +752,7 @@ function recomputeFields(step, id) {
 }
 
 /**
- * Run a step's sanity check over what has been entered.
+ * Run a step's sanity check over what has been entered, in the lesson's language: a Spanish lesson carries `says` (js/i18n/messageSpeech.js), an English one answers as it always did.
  * @param {Object} step - Step definition
  * @param {string} id - Step response-key prefix
  * @returns {{level:string, message:string}|null} Feedback, or null
@@ -764,7 +764,7 @@ function validateStep(step, id) {
     return planModule?.planVerdict(step, fieldValues(step, id)) ?? null;
   if (!step.validate) return null;
   try {
-    return (
+    return (active.says ?? (v => v))(
       step.validate(
         fieldValues(step, id),
         probeContext(),
