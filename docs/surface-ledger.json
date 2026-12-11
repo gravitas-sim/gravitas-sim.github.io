@@ -1804,9 +1804,9 @@
       "redesign": "FOUNDATIONS ONLY",
       "owner": 491,
       "supporting": [],
-      "reason": "Judged from js/instructorPortal.js alone: the unlocked view was not opened, measured or walked (no passphrase, no gated document). The code draws nine general cards, three activity cards with six formats and then one card for every one of 120 investigations, none paged, behind at least 18 stops before the investigation search, and builds every one of its strings in English in a page whose static text is in both languages. Its composition is a choice DESIGN_SYSTEM.md does not record for this view, and a redesign cannot be walked without the passphrase, so the foundations (frame, public part, bilingual static text) stand and the redesign is deferred; the alternatives and the recommendation are in D-R4-412-82 and docs/performance/teach-pages-measurements.md.",
+      "reason": "The composition recorded in D-R4-412M-07 is built and its figures are NOT measured on the unlocked view: the code-built strings of js/instructorPortal.js are in the two catalogues (js/i18n/en.instructorPortal.js, es.instructorPortal.js) and the drawing is in js/instructorPortalView.js; the contents row of three links stands first (general resources, classroom activities, investigation materials, with search), then the investigations as compact rows. The row stays DEFERRED until the owner who holds the passphrase has measured and walked the real unlocked view (first screen at 1366 and 375, Tab presses to the first document and to the search, page length, one investigation by filter, both languages): that measurement and walk are NOT RUN here (no passphrase, no gated document). What was checked without it: unit tests of the catalogues and the view on a synthetic manifest, lint, the catalogue and freshness checks, and an indicative layout check on a synthetic bundle made for the purpose (placeholder entries; not the measurement). js/instructorPortal.js is not in the instructor bundle's source closure (tools/source-closure.mjs from tools/build-instructor-materials.js), so no rebuild of the bundle follows from this change.",
       "sitemap_reason": "",
-      "decision": "D-R4-412-82",
+      "decision": "D-R4-412M-07",
       "note": "",
       "measure": []
     },

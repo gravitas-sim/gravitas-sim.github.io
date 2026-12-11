@@ -642,6 +642,20 @@ it cannot be walked without the passphrase, so the frame and the public part
 stand and the redesign waits for a decision (D-R4-412-82: a contents row of
 three links is recommended, then compact rows).
 
+**The instructor materials once unlocked are built to that recommendation, and
+the row stays deferred until the passphrase holder has measured it
+(D-R4-412M-07).** The view opens with a contents row of three links after the
+lede (general resources, classroom activities, investigation materials with
+search), as the evidence kit and the generated pages do; then the three parts in
+their order. The investigations are compact rows: title and subtitle with the
+facts on the left; the guide, the key and the Spanish notes, the two links and
+the disclosure of further documents on the right. A document button draws the
+kind of document and keeps its full name for a screen reader. Every word the
+script draws is in `js/i18n/en.instructorPortal.js` and `es.instructorPortal.js`;
+what the bundle and the data carry stays English and is marked `lang="en"` in
+the Spanish page. Measured on a synthetic bundle only; the measurement and the
+walk of the real unlocked view are not run (D-R4-412M-08).
+
 ### Entry page for starting (Home)
 
 Home is the pilot of this family (Prompt 487; `js/welcome.js` and its sections,
