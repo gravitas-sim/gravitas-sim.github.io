@@ -592,6 +592,26 @@ contents row's own decision chose a wrapped row against a disclosure). A
 disclosure that holds the filters must open when the address carries a filter.
 Until one is chosen the rows stay deferred.
 
+**Find and the adopter's guide, as chosen** (register rows D-R4-412T-01 to -09;
+maintainer decision of 2026-12-11, decided by recommendation; this paragraph
+follows the one above and settles what it left open). *Find:* the nine filters
+stand in one native `details` (`details.ui-disclosure.ad-filters`, its summary
+"Filters" followed by how many are set) before the table. `js/teach/find.js`
+leaves it shut below 768 px and opens it from 768 px up, so the finder is as it
+was on a wide screen and a phone's first screen holds the first found
+investigation (696 px, seven Tab presses, against 1,064 px and fifteen). It also
+opens at any width when the address carries a filter, because a shared view
+(`route:teaching-find-filters`) depends on the filter being visible. The
+summary keeps a 26 px minimum height, the filters keep their order, and the
+count line and the table stand after the disclosure. *The guide:* Start here
+comes first and the contents row follows it, the order the Teach page already
+uses (the first action, then the contents); the row stays a wrapped row of
+links, not a disclosure (the contents-row decision of D-R4-490-01 stands). The
+first step's link is at 545 px at 1366 and 818 px at 375, which is 6 px below a
+phone's first screen. Long ledes (D-R4-412-72, 16 of 584 investigation cells at
+375) are left as they are; shortening the summaries is editorial work in the
+Library data and is not done here.
+
 **The frame of the Teach pages (Prompt 491).** One rule: a page read from top
 to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
 page falls under it:

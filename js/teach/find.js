@@ -7,6 +7,12 @@
 // rows a reader's choices rule out. Without it the whole table is simply
 // shown, so the page works with no script. The choices are kept in the address
 // (?level=intro&chapter=3) so a link can open the table already narrowed.
+//
+// The filters stand in a native <details> (#adFiltersBox). It is written shut:
+// on a phone the table is then on the first screen. From 768 px up it is
+// opened, as it was before it was a disclosure, and it is opened at any width
+// when the address carries a filter, so a shared view shows what it is
+// filtered by. Its summary says how many filters are set.
 // =============================================================================
 
 /** Does a row's attribute hold the chosen value (a space-separated list)? */
@@ -27,6 +33,12 @@ export function mountFind(root = document) {
     const v = params.get(s.dataset.filter);
     if (v && [...s.options].some(o => o.value === v)) s.value = v;
   }
+  const box = root.getElementById('adFiltersBox');
+  const set = root.getElementById('adSet');
+  if (box) {
+    const wide = globalThis.matchMedia?.('(min-width: 768px)').matches;
+    box.open = Boolean(wide) || selects.some(s => s.value);
+  }
   const count = root.getElementById('adCount');
   const empty = root.getElementById('adEmpty');
   const clear = root.getElementById('adClear');
@@ -46,6 +58,12 @@ export function mountFind(root = document) {
       if (ok) shown++;
     }
     const es = root.documentElement.lang === 'es';
+    if (set)
+      set.textContent = chosen.length
+        ? `(${chosen.length} ${es ? (chosen.length === 1 ? 'activo' : 'activos') : 'set'})`
+        : es
+          ? '(ninguno activo)'
+          : '(none set)';
     count.textContent = `${shown} ${es ? 'de' : 'of'} ${rows.length} ${es ? 'mostradas' : 'shown'}`;
     empty.hidden = shown > 0;
     clear.hidden = !chosen.length;

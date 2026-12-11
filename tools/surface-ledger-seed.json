@@ -439,7 +439,7 @@
       },
       "purpose": "The adopter guide: what Gravitas is, what a course needs from it and how to start.",
       "audience": "instructor",
-      "primary_action": "Follow the first section link",
+      "primary_action": "Follow the first step's link",
       "job": "instructor",
       "template": "doc-main is-wide",
       "owner": 490,
