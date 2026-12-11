@@ -58,7 +58,8 @@ export default {
   l906x9:
     'De {0} a {1} mil millones de años la luminosidad cambió en un factor de {2}, el radio en {3}, y la temperatura superficial bajó un {4} por ciento. En el diagrama H-R eso se mueve hacia abajo y a la derecha. Que esos dos momentos muestren el cambio que querías afirmar es la decisión: un par más cercano dentro de una misma etapa muestra menos, y un par en etapas distintas muestra los cambios de los que tratan los pasos siguientes.',
   '18c82gq': 'Los dos radios, de la lista.',
-  '1qexr2s': 'El radio posterior debería ser mayor. Comprueba el orden.',
+  '1syj38o':
+    'El radio al final debería ser el mayor de los dos. Comprueba que cada lectura esté en la casilla correcta.',
   '1d9q4bp':
     'De unos {0} a {1} radios solares. Quédate con ese número: dentro de tres pasos la misma estrella es ciento setenta veces el tamaño del Sol, y el contraste entre esos dos cambios es el sentido de esta parte de la investigación.',
   '49w6u7':

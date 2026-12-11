@@ -178,7 +178,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3676.0,
+    limit: 3676.1,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -869,7 +869,8 @@ const BUDGETS = [
       '\n\nThe lensing lessons (D-R4-T4-CI-15): raised from 3519.7 to 3538.0 KB, the production build of the fifth combined branch by CI (head fe4ef5d70): 3,622,900 bytes gzipped (3538.0 KB), rounded up to 0.1 KB, a grant of 18.3 KB with the cumulative cap raised from 1533.9 to 1552.2 KB. The growth is the content of the three rewritten gravitational lensing lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
       '\n\nThe detector, selection and image measurement lessons (D-R4-T4-CI-19): raised from 3538.0 to 3551.3 KB, the production build of the sixth combined branch by CI (head 9738927d7): 3,636,431 bytes gzipped (3551.20 KB), rounded up to 0.1 KB, a grant of 13.3 KB with the cumulative cap raised from 1552.2 to 1565.5 KB. The growth is the content of eight rewritten lessons and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
       '\n\nThe audit fixes (D-R4-T4-CI-22): raised from 3551.3 to 3554.3 KB, the production build of the audit fix train by CI (head 38e85b676): 3,639,559 bytes gzipped (3554.26 KB), rounded up to 0.1 KB, a grant of 3.0 KB with the cumulative cap raised from 1565.5 to 1568.5 KB. The growth is the lesson checks, the unit spellings and the Spanish text of the four fix branches. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
-      "\n\nThe Spanish of the lessons' check messages (D-R4-T4-CI-26): raised from 3554.3 to 3676.0 KB, the production build of the Spanish feedback branch by CI (head a9a0a2320, the same code as the queue's head): 3,764,183 bytes gzipped (3675.96 KB), rounded up to 0.1 KB, a grant of 121.7 KB with the cumulative cap raised from 1568.5 to 1690.2 KB. It is a one-time exception far above the 20 KB per-release cap, for the maintainer to confirm: it is 1,342 newly translated sentences in 105 per-lesson catalogues that a Spanish lesson fetches lazily (median 1.4 KB gzipped) and that the offline precache holds. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10 for the exact figure.",
+      "\n\nThe Spanish of the lessons' check messages (D-R4-T4-CI-26): raised from 3554.3 to 3676.0 KB, the production build of the Spanish feedback branch by CI (head a9a0a2320, the same code as the queue's head): 3,764,183 bytes gzipped (3675.96 KB), rounded up to 0.1 KB, a grant of 121.7 KB with the cumulative cap raised from 1568.5 to 1690.2 KB. It is a one-time exception far above the 20 KB per-release cap, for the maintainer to confirm: it is 1,342 newly translated sentences in 105 per-lesson catalogues that a Spanish lesson fetches lazily (median 1.4 KB gzipped) and that the offline precache holds. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10 for the exact figure." +
+      '\n\nThe two corrected check messages (D-R4-T4-CI-28): raised from 3676.0 to 3676.1 KB, the production build of the corrected messages branch by CI (head 2f7198619): 3,764,266 bytes gzipped (3676.04 KB), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised from 1690.2 to 1690.3 KB. The growth is the two corrected messages in English and Spanish. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.',
   },
 ];
 

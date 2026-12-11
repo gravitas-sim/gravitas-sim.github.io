@@ -6,8 +6,8 @@ export default {
     'El límite rígido es de {0} radios de Júpiter y el fluido de {1}. El punto más cercano del cometa estuvo a {2} radios de Júpiter del centro de Júpiter. Ponlo junto a los dos límites.',
   '1uqu16n':
     'Elige el par «SL{0}, Júpiter» y lee «Límite rígido» y «Límite fluido» en radios del planeta (R).',
-  kmmhxy:
-    '{0} km y {1} km. Fobos, a {2} km, está entre ellos: un cuerpo fluido ahí se desharía, y uno con algo de resistencia no tiene por qué. Fobos sobrevive, pero por poco, justo fuera del alcance del límite fluido, y su órbita se está encogiendo poco a poco.',
+  e1jpo2:
+    '{0} km y {1} km. Fobos, a {2} km, está entre ellos: un cuerpo fluido ahí se desharía, y uno con algo de resistencia no tiene por qué. Fobos sobrevive porque tiene resistencia propia: orbita más cerca de Marte que el límite fluido y más lejos que el límite rígido. Además, su órbita se está encogiendo poco a poco.',
   m7eo88:
     'Elige el par «Fobos, Marte» con la distancia en «la real» y lee «Límite rígido» y «Límite fluido» en kilómetros.',
   s9tsa9:
