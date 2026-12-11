@@ -1085,13 +1085,13 @@
       "primary_action": "Follow an ordered path of investigations",
       "job": "catalogue",
       "template": null,
-      "disposition": "DEFERRED",
-      "redesign": "FOUNDATIONS ONLY",
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 489,
       "supporting": [426],
-      "reason": "Landed: each card of a sequence carries its place in the whole sequence and one line says how many are finished and which comes next (D-R4-489-01). Measured 2026-12-11, three passes identical (conditions in D-R4-412-60), /library/?sequence=the-sky&group=sequence, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 3.3, 3.4, 5.6, 5.6; the first step link, the row's primary action and a whole card, at 687, 687, 1025 and 1025 px, 485 and 431 px high, 20 and 14 Tab presses; the group title at 552 and 764 px and the progress line at 652 and 990 px (below the first screen at 375). Walk: a sequence opens from the start view and its first step opens, 4 of 4 pass. Not landed: the path does not begin the page, because the Library's Find card (197 px at 1366, 386 at 375) stands above it, and no direction is recorded for where that card goes in a sequence view. The measured alternatives and the recommendation (the Find card collapsed behind its own heading while a sequence is open) are in D-R4-412-62; the Library frame's composition is the coordinator's to decide.",
+      "reason": "The Find card folds behind its own heading while a page that arrived on a sequence (?sequence=) is open: one closed button, one Tab stop, so the path's title, its progress line and its first card begin the page, and the search, the filters and Browse everything open from it and stay open while the sequence is (D-R4-412S-01, built as the alternative D-R4-412-62 recommended; D-R4-489-01 had landed the numbering and the line). Measured 2026-12-11, three passes identical on both sides (conditions in D-R4-412-60), /library/?sequence=the-sky&group=sequence, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 3.3, 3.4, 5.6, 5.6 before and 3.1, 3.2, 5.2, 5.2 after; the first step link, the row's primary action, at 687, 687, 1025 and 1025 px before and 552, 552, 701 and 701 px after, Tab presses 20, 20, 14, 14 before and 13, 13, 7, 7 after; the sequence title at 552 and 804 px before and 417 and 479 after, the progress line at 652 and 990 before and 517 and 665 after, so the title and the line are wholly inside the first screen at both widths in both languages (the line was below it at 375) and the first step starts inside it (248 of 485 px visible at 1366, 111 of 431 at 375). Not met: the first step is a whole card, 485 and 431 px high, and ends at 1,038 and 1,132 px, so it is not wholly inside the first screen at either width (no alternative recorded in D-R4-412-62 puts it there at 375); a scroll of 238 and 320 px brings it wholly on screen. Walks: a sequence opens from the start view and its first step opens, with the title and line asserted wholly inside the first screen, the first step asserted to start inside it and the Find button reached in 10 and 4 Tab presses, 4 of 4 pass; six new browser tests of the fold, 6 of 6 pass. axe: 32 of 32 cells (folded and open, 1366 and 375, English and Spanish, four themes), no violation. The Find card on the start, browse, topic and item views is unchanged.",
       "sitemap_reason": "",
-      "decision": "D-R4-412-62",
+      "decision": "D-R4-412S-01",
       "note": "",
       "measure": [
         {

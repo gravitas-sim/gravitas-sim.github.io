@@ -41,9 +41,9 @@ Every published surface has one row in [`surface-ledger.json`](surface-ledger.js
 | Disposition    | Rows |
 | -------------- | ---: |
 | OPEN           |   35 |
-| REVISED        |   38 |
+| REVISED        |   39 |
 | REVIEWED CLEAR |   11 |
-| DEFERRED       |    8 |
+| DEFERRED       |    7 |
 | NOT A SURFACE  |    0 |
 
 ## page (31)
@@ -134,7 +134,7 @@ Every published surface has one row in [`surface-ledger.json`](surface-ledger.js
 | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | -------- | ----: | ------------------ | -------------- | ---------------- | ------- | ---- | -------------- | ------- | ---- | ----------- |
 | `route:library-browse`        | `browse`, `group`, `path` via URLSearchParams: js/libraryPage.js                                                                      | catalogue  | —        |   488 | —                  | REVISED        | LANDED           | —       | —    | —              | —       | —    | —           |
 | `route:library-topic`         | `topic` via URLSearchParams: js/libraryPage.js                                                                                        | catalogue  | —        |   488 | —                  | REVISED        | LANDED           | —       | —    | —              | —       | —    | —           |
-| `route:library-sequence`      | `sequence` via URLSearchParams: js/libraryPage.js                                                                                     | catalogue  | —        |   489 | 426                | DEFERRED       | FOUNDATIONS ONLY | —       | —    | —              | —       | —    | —           |
+| `route:library-sequence`      | `sequence` via URLSearchParams: js/libraryPage.js                                                                                     | catalogue  | —        |   489 | 426                | REVISED        | LANDED           | —       | —    | —              | —       | —    | —           |
 | `route:library-item`          | `item` via URLSearchParams: js/libraryPage.js                                                                                         | catalogue  | —        |   488 | 455                | REVISED        | LANDED           | —       | —    | —              | —       | —    | —           |
 | `route:investigation`         | `investigation` via hash: js/investigations.js                                                                                        | lesson     | —        |   497 | 334, 335, 456      | OPEN           | —                | —       | —    | —              | —       | —    | —           |
 | `route:activity`              | `activity`, `format` via URLSearchParams: js/activities/activities.js                                                                 | lesson     | —        |   497 | 421                | OPEN           | —                | —       | —    | —              | —       | —    | —           |
