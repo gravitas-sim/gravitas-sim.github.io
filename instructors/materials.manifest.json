@@ -23,8 +23,8 @@
       "notes": 120
     }
   },
-  "sourceFiles": 336,
-  "sourceDigest": "42066198306b49f180ee4c77d8e9f50aa635108bcaac5e73bae24f6f61ede6d7",
+  "sourceFiles": 335,
+  "sourceDigest": "df9d826a8f26694c4ebf4bf718110f7175d6cc27b762717c2effe1cb3c13896d",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -33,7 +33,7 @@
     "js/answerFeedback.js": "58d9af7f55c57d0b19c7fba6b9d44266899d6998b3caf9d6f7eb6bfeb8724370",
     "js/answerKey.js": "7fb8befbfd74a856eafcab4c85e32f2f17a337492e716f1aa0b8b04ce6f508c1",
     "js/answerKeyDocument.js": "c2a81d4e6a8e69da7188ffd2234ce39d080134102fd6979b60c7adc498715542",
-    "js/answerParse.js": "0e59d73804edf9e6473c85fb03165c4b8bb85772a3030599049617256ea72509",
+    "js/answerParse.js": "038f938be1cfc241d22eba6447d0357c5c334bd171c35491c075d7d5468aa80a",
     "js/assignments/assessed.js": "e84f162164efd0182bd615801c16ecdf34cb0cc54462e94d935bfcedde0bdfd2",
     "js/assignments/assignment.js": "2da22cba1c7d35861e8366c3adea21782d6c77200a36863e1c186859d252c857",
     "js/authoring/instructorSchema.js": "e53fac3d680fd804ee5341004c86652bceb01c30015bb50c347a6356b6d9e002",
@@ -358,7 +358,6 @@
     "js/populationsGuideDocs.js": "0b22cd19ccaec3f16e16165a192b41d19fb6c78484623c5255966cc66c84906c",
     "js/rng.js": "b15107923f38764661c209e933c2a11e26b505af127baa0b51e973487066aa21",
     "js/rubric.js": "7a01bf33f3d2789d1f6ec7759913e0a108bf9424f20671a35250bd6679e440f2",
-    "js/units/registry.js": "2fdb94bef1b08832d7dc95d06375a585b066ac3f62376807e6ca8f1b25793090",
     "tools/build-instructor-materials.js": "43d77d03e15616b4e445336ff9aa4317662867068801b0698d08b791bfcbf35c",
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
