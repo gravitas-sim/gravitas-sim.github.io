@@ -13,6 +13,7 @@
 //
 //   node tools/lesson-messages.mjs            the sentences of every module
 //   node tools/lesson-messages.mjs <module>   one module, with its keys
+//   node tools/lesson-messages.mjs <module> --es   each sentence beside its Spanish
 //
 // What it reads: every `message:` of a validate() function, and of the local
 // functions a validate() calls. A message is a string, a template literal, a
@@ -532,7 +533,8 @@ export const catalogueOf = file =>
   path.join(MESSAGES, path.relative(INV, file));
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const only = process.argv[2];
+  const only = process.argv.slice(2).find(a => !a.startsWith('--'));
+  const withSpanish = process.argv.includes('--es');
   let n = 0;
   let u = 0;
   for (const file of modulesWithChecks()) {
@@ -545,7 +547,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       `${rel}: ${sentences.length} sentences, ${unresolved.length} unresolved`
     );
     if (only) {
-      for (const s of sentences) console.log(`  ${s.key}  ${s.text}`);
+      const catalogue = withSpanish
+        ? ((await import(catalogueOf(file)).catch(() => ({}))).default ?? {})
+        : {};
+      for (const s of sentences) {
+        console.log(`  ${s.key}  ${s.text}`);
+        if (withSpanish)
+          console.log(`        ${catalogue[s.key] ?? '(none here)'}`);
+      }
       for (const x of unresolved)
         console.log(`  ? line ${x.line}: ${x.why}: ${x.source}`);
     }

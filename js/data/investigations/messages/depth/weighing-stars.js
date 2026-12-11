@@ -1,8 +1,7 @@
 // Spanish for what the checks of js/data/investigations/depth/weighing-stars.js say (js/i18n/messageSpeech.js).
-// Each entry: the sentence it translates (its numbers as #), then its key and its Spanish; {0}, {1}, ...
-// are the numbers of the English from the left, written the Spanish way.
+// Keyed by the sentence with its numbers cut out; {0}, {1}, ... are its numbers from the left,
+// written the Spanish way. `node tools/lesson-messages.mjs <module> --es` lists each with its English.
 export default {
-  // The pair weighs # ± # solar masses. Quote both numbers.
   greyl8: 'El par pesa {0} ± {1} masas solares. Cita los dos números.',
 };
 
