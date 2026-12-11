@@ -567,19 +567,46 @@ register row D-R4-491-01).
 **`/evaluation/` opens with its tasks.** After the lede and the "not yet used
 in a class" note come three links for where to start (before you collect, give an
 instrument, export and analyse) and a contents list of all ten sections, in
-columns that fall to one on a phone. Tab presses and Enter from the top of the
-page to the first control of a section, before and after (identical at both
-widths and both languages): ethics 11 to 10, the concept assessment 17 to 11,
-the usability questionnaire 45 to 19, the export 54 to 12. The page is 0.5
-viewport heights longer. Two compositions of the contents are captured in
-`spike/evaluation-contents/` (1366 and 375, two themes, both languages): A a
-wrapped row, B columns (built; 221 px against 228 px at 1366, 570 px both at
-375).
+columns that fall to one on a phone. By a task link or the contents, Enter and
+one Tab press, the first control of a section is 10 Tab presses away for the
+first form (the ethics note has none), 11 for the concept assessment, 19 for the
+usability questionnaire and 12 for the export (a walk, identical at both widths
+and both languages); by Tab alone, with the 13 links in front, the same controls
+go from 11 to 24, 17 to 30, 45 to 58 and 54 to 67, and the control the ledger
+row names (`#setting-0`) from 12 to 25. The page is 0.4 to 0.5 viewport heights
+longer at 1366 and 1.1 at 375. All figures are the page-measurement tool's, on
+the tree before and the tip (`docs/performance/teach-pages-measurements.md`;
+D-R4-412-80 replaces the figures counted by hand in D-R4-491-02, and D-R4-412-83
+records the cost to the reader who goes down by Tab). Two compositions of the
+contents are captured in `spike/evaluation-contents/` (1366 and 375, two themes,
+both languages): A a wrapped row, B columns (built; 221 px against 228 px at
+1366, 570 px both at 375).
+
 
 **`/teaching/` reads in the order of the work.** "Quick start" is step 1 and
 "Why and how it works" step 2, because the first control of the quick start is
-6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375) and its heading is
-about 4,000 px nearer the top. The contents list is written in the same order.
+6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375, both languages, the
+tool's figures; the control is 6,542 to 2,611 px down at 1366 and 13,377 to
+5,293 px at 375 in English). The contents list is written in the same order.
+
+**An address that names an activity lands on it (`/teaching/?activity=`).** The
+list of classroom activities is far down the Teach page, so the page reads the
+address once when it opens and brings into view, and gives focus to, the line
+that says what was not found, else the format asked for, else the activity; an
+address with a fragment of its own is left to the browser. The next Tab press is
+the target's Start, and the target keeps a scroll margin of `--space-4`. Before,
+the format was 9,322 px down at 1366 and 18,755 px at 375 (59 and 53 Tab
+presses) with nothing at the top to show the address was read; now the card or
+the line is in the first screen and one Tab press reaches Start (walks, both
+widths, both languages; D-R4-412-81).
+
+**The instructor materials once unlocked are deferred.** The view is built by
+`js/instructorPortal.js`: nine general cards, three activity cards and then a
+card for each of 120 investigations behind at least 18 stops before the search,
+with its own strings in English only. Its composition is not recorded here and
+it cannot be walked without the passphrase, so the frame and the public part
+stand and the redesign waits for a decision (D-R4-412-82: a contents row of
+three links is recommended, then compact rows).
 
 ### Entry page for starting (Home)
 
