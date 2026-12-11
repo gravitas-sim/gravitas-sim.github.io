@@ -25,7 +25,7 @@ export default {
         'No habrá sesgo en ninguna capa',
       ],
       hints: [
-        'El límite es el mismo en todas partes. ¿Qué hace eso con qué estrellas son bastante brillantes a una gran distancia?',
+        'El límite es el mismo en cada capa. Piensa a qué distancia están las estrellas de cada capa y qué hace eso con lo brillantes que parecen.',
       ],
       because:
         'Mayor. El límite es una magnitud aparente, pero una estrella lejana necesita más brillo intrínseco para alcanzarlo. Así, cuanto más lejos la capa, más solo se cuentan las más brillantes de sus estrellas y mayor es el sesgo.',
@@ -56,24 +56,37 @@ export default {
       because:
         'Solo las brillantes. El brillo que necesita una estrella sube cinco magnitudes por cada factor de diez en distancia, así que el corte sube por la función de luminosidad y las estrellas contadas pasan a ser una muestra más brillante de la población.',
     },
-    'standard-candles': {
+    'bias-at-two-limits': {
       title: 'Candelas estándar con dispersión',
-      body: 'El caso de los libros: estrellas casi del mismo brillo, con una dispersión de 0,7 magnitudes. Pon las estrellas en <strong>candelas estándar</strong> (límite 16). Lee el sesgo <em>en el límite</em>, entre las estrellas de la última media magnitud antes de él, y la <strong>forma cerrada de Malmquist</strong>, −1,382&nbsp;σ², con σ = 0,7. Escribe ambos con el signo que muestra el instrumento.',
-      fields: [{ label: 'Sesgo en el límite' }, { label: 'Forma cerrada' }],
+      body: 'El caso de los libros: estrellas casi del mismo brillo, con una dispersión de 0,7 magnitudes (el instrumento la mantiene fija). Pon las estrellas en <strong>candelas estándar</strong>. La fila «En el límite» da el sesgo entre las estrellas de la última media magnitud antes del límite. Tómalo con un límite de 15 a 17, cambia el límite a otro distinto de ese intervalo y tómalo otra vez. El sesgo en el límite de un sondeo y de otro son dos lecturas de lo mismo: tú decides si coinciden.',
+      fields: [
+        { label: 'Sesgo en el límite, primer límite' },
+        { label: 'Sesgo en el límite, segundo límite' },
+      ],
     },
     'double-the-scatter': {
       title: 'Duplica la dispersión',
-      body: 'La forma cerrada es −1,382&nbsp;σ². Supón que las estrellas no se dispersaran 0,7 magnitudes sino 1,4: el doble.',
-      prompt: 'El sesgo pasa a ser&hellip;',
+      body: 'El instrumento mantiene la dispersión en 0,7 magnitudes, así que esta es una pregunta sobre un sondeo que no puede hacer. Supón que las estrellas no se dispersaran 0,7 magnitudes sino 1,4: el doble.',
+      prompt: 'El sesgo en el límite pasa a ser&hellip;',
       options: [
         'cuatro veces mayor, porque va como el cuadrado de la dispersión',
         'el doble',
         'igual: el sesgo no depende de la dispersión',
         'unas 1,4 veces mayor',
       ],
-      hints: ['Eleva al cuadrado ambas dispersiones y compara.'],
+      misconceptions: [
+        {
+          say: 'El doble de dispersión hace más que duplicar el sesgo: más estrellas cruzan el límite, y cada una lo cruza más lejos. Piensa de qué está hecho el sesgo antes de decidir cómo escala.',
+        },
+        {
+          say: 'El sesgo existe porque las estrellas se dispersan en brillo: sin dispersión todas tendrían el mismo brillo y el corte no elegiría ninguna. Una dispersión mayor da al límite más que elegir.',
+        },
+      ],
+      hints: [
+        'Pregúntate si duplicar la dispersión duplica el efecto o lo compone: cuántas estrellas cruzan el límite, y cuánto lo cruzan.',
+      ],
       because:
-        'Cuatro veces: σ pasa de 0,7 a 1,4 y σ² de 0,49 a 1,96. Una población con una función de luminosidad ancha, como las estrellas reales, tiene un sesgo grande; una candela estándar limpia casi no tiene, y por eso se aprecian tanto.',
+        'Cuatro veces: la forma cerrada de este sesgo es proporcional a σ², y σ pasa de 0,7 a 1,4 y σ² de 0,49 a 1,96. El coeficiente es −1,382, así que el sesgo pasa de unos −0,68 a −2,71 magnitudes. Una población con una función de luminosidad ancha, como las estrellas reales, tiene un sesgo grande; una candela estándar limpia casi no tiene, y por eso se aprecian tanto.',
     },
     'a-second-bias': {
       title: 'Un segundo sesgo: fiarse de las buenas paralajes',
@@ -105,7 +118,7 @@ export default {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'Un límite de magnitud admite solo las estrellas intrínsecamente brillantes desde lejos, así que las contadas son más brillantes que las que hay: aquí en media magnitud cerca y tres y media lejos. Para candelas estándar el sesgo en el límite es −1,382&nbsp;σ², y el valor medido coincide. Seleccionar por una paralaje bien medida añade el error contrario a una luminosidad: hace que las estrellas parezcan más cercanas y más débiles. Ambos sesgos vienen de cómo se seleccionaron las estrellas, no de cómo se midieron. La investigación siguiente corrige uno de ellos.',
+      body: 'Un límite de magnitud admite solo las estrellas intrínsecamente brillantes desde lejos, así que las contadas son más brillantes que las que hay: aquí en media magnitud cerca y tres y media lejos. Para candelas estándar el sesgo en el límite es de unos dos tercios de magnitud con cualquier límite dentro del cono, y crece como el cuadrado de la dispersión de las estrellas. Seleccionar por una paralaje bien medida añade el error contrario a una luminosidad: hace que las estrellas parezcan más cercanas y más débiles. Ambos sesgos vienen de cómo se seleccionaron las estrellas, no de cómo se midieron. La investigación siguiente corrige uno de ellos.',
     },
   },
 };

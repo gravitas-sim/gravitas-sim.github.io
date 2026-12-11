@@ -400,8 +400,16 @@ const COUNTS = {
         label: t('svyW.c.row.dwarf'),
         value: withUnit(num(f.dwarfPc, 3), 'pc'),
       },
-      { label: t('svyW.c.row.meanAll'), value: num(f.meanAll, 3) },
-      { label: t('svyW.c.row.meanCounted'), value: num(f.meanCounted, 3) },
+      {
+        id: 'meanAll',
+        label: t('svyW.c.row.meanAll'),
+        value: num(f.meanAll, 3),
+      },
+      {
+        id: 'meanCounted',
+        label: t('svyW.c.row.meanCounted'),
+        value: num(f.meanCounted, 3),
+      },
       howRow(),
     ];
   },
@@ -531,6 +539,7 @@ const BIAS = {
       });
     rows.push(
       {
+        id: 'atLimit',
         label: t('svyW.b.row.limit'),
         value:
           f.formula === null

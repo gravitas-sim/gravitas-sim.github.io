@@ -289,7 +289,7 @@ export const LESSON_BANDS = Object.freeze({
   },
   'why-the-bright-ones-win': {
     core: 'medium',
-    quantitative: 'long',
+    quantitative: 'medium',
     advanced: 'long',
   },
   'the-completeness-curve': {

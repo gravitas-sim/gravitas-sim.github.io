@@ -132,6 +132,7 @@ export const TEACH_LEDGER = {
   'the-beat-of-a-star': { decision: true },
   'the-clock-that-drifts': { decision: true },
   'the-expanding-universe': { decision: true },
+  'the-completeness-curve': { decision: true },
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
   'the-limit': { decision: true },
@@ -182,6 +183,8 @@ export const TEACH_LEDGER = {
   'which-surface-is-older': { decision: true },
   'why-the-period-is-wrong': { decision: true },
   'why-two-lines-become-one': { decision: true },
+  'who-gets-counted': { decision: true },
+  'why-the-bright-ones-win': { decision: true },
   'why-venus-is-hot': { decision: true },
   'why-we-cannot-see-earth': { decision: true },
 };

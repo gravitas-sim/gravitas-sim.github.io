@@ -7935,22 +7935,48 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student sees a raw count lose the faint stars and a weighted count put them back, on a survey whose true luminosity function is known: measured on the survey instrument, which a paragraph could not show. The real NGC 2420 counts stay a reading (real-completeness).",
+        "Q2": "UNCHANGED: each preset step names the preset and the rows; the held prediction opens the lesson.",
+        "Q3": "UNCHANGED: instrument, plot and prose name the same bins and presets in both languages.",
+        "Q4": "The student chooses what to judge a corrected value against (its own error) and when a correction cannot help; three authored misconceptions name the plausible wrong turns (completeness is one number, a corrected count is exact, a bigger sample removes the bias).",
+        "Q5": "Quantitative keeps the weighted correction as a check on the reading; advanced keeps the Euclidean slope, the real run-out and the bootstrap, now worded as a stated result of the lab since this lesson has no control for it."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language.",
+        "L2": "UNCHANGED: no panel state was edited.",
+        "L3": "HOLDS: predict-the-raw-count's hint no longer says how far a red dwarf can be seen; the option that gives the reasoning is one of four.",
+        "L4": "HOLDS: no hint hands over a value.",
+        "L5": "UNCHANGED: no accessible description or instructor-facing string gains a held answer."
+      },
+      "task_rule_items": [
+        "DEPARTURE, CONTROL RANGE: the real-completeness fit by eye was not built. The instrument's completeness controls are m50 (13 to 21) and width (0.1 to 1.5); the real NGC 2420 counts fade between r = 21 and 22 (519 then 153 then 11), above the range the m50 control reaches, and the instrument corrects its own synthetic stars against a known truth, with no input for a catalog of real counts. The step stays a reading, labelled so (register D-R4-411-04).",
+        "T5: authored misconceptions on predict-the-raw-count, is-it-one and what-the-bootstrap-says; those on a held prediction show once it is settled."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "FOCUSED: leak and feedback work only. The red-dwarf hint is removed, three misconceptions are authored and the bootstrap is worded as a stated result; no id, answer or tolerance changed. The canvas is quiet.",
+      "step_revisions": [
+        {
+          "sid": "predict-the-raw-count",
+          "change": "REWORDED: the hint no longer says how far a red dwarf can be seen; a misconception added (completeness is one number)."
+        },
+        {
+          "sid": "is-it-one",
+          "change": "REWORDED: a misconception added (a corrected count is exact)."
+        },
+        {
+          "sid": "what-the-bootstrap-says",
+          "change": "REWORDED: says the lesson has no control for the bootstrap and the interval is a stated result; a misconception added (a bigger sample removes the bias)."
+        },
+        {
+          "sid": "real-completeness",
+          "change": "KEPT as a reading: the controls cannot reach the real counts (see the control-range item)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "cad628c4b6caaa444a1a198e3b36882f396f3b489131ff1e7af71d5a8c7be168"
     },
     {
       "id": "investigation:the-expanding-universe",
@@ -12188,8 +12214,8 @@
         "js/data/investigations/es/who-gets-counted.js"
       ],
       "instrument_files": ["js/occurrenceWidgets.js", "js/surveyWidgets.js"],
-      "depths": { "core": 10, "quantitative": 2, "advanced": 4 },
-      "spanish_steps": { "core": 10, "deeper": 6 },
+      "depths": { "core": 13, "quantitative": 1, "advanced": 4 },
+      "spanish_steps": { "core": 13, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-measuring", "position": 29 }],
       "courses": [
@@ -12213,22 +12239,74 @@
         "register": ["D-R10-229-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds how far a star of a given brightness can be counted from their own arithmetic, and what the stars a survey counts average at two limits against the stars there are: set on the survey instrument and read from it, which a paragraph could not show.",
+        "Q2": "The step names the limit to set, the relation to use and what to enter before the reach rows are read; the two predictions name the limit, the Sun and a red dwarf as anchors and stay unmarked until the readings; each reading names the row it is taken from and the limit it was taken at.",
+        "Q3": "Instrument, plot, rows and prose name the same stars, limits, parsecs and absolute magnitudes in both languages; the real Gaia means appear once, in the advanced step real-drift, labelled real.",
+        "Q4": "The student chooses the limit (14 to 18) and does the arithmetic of each distance (a distance far too large, a swapped pair and a limit out of range are each refused in words), predicts two means before reading them, and decides at which limit each reading is taken (a reading at another limit is flagged).",
+        "Q5": "Quantitative keeps one derivation, the volume factor, now built from the student's own two reaches; advanced keeps the real drift, the real-sample limit and the planet analogue, whose occurrence grid now has two sentences of setup."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (the expected value is the field's `want`, which no page reads); the reach step takes its numbers from the student.",
+        "L2": "HOLDS: reach-of-your-limit opens at limit 14 and asks for a limit and two distances the page does not print; read-the-two-means opens at 14 and needs two other readings (neutral start checked by the author rules).",
+        "L3": "HOLDS: the two mean predictions come before any mean is read; no earlier body states which way a limit moves the average (the prediction step gives the Sun's and a red dwarf's absolute magnitude as anchors only).",
+        "L4": "HOLDS: what-the-deep-survey-misses's hint no longer quotes a row label or value; the reach step's first rung is the formula locator, not a value.",
+        "L5": "UNCHANGED: no accessible description or instructor-facing string gains a held answer (instructor expectations list the expected values, as before)."
+      },
+      "task_rule_items": [
+        "T1: how-far-can-it-see (typed a printed reach), limit-distance-by-hand (typed a number the page also lists) and the-average-star (typed printed means) are retired into reach-of-your-limit and read-the-two-means; the reach is derived by the student and the means are taken from the instrument with provenance.",
+        "T2: predict-the-shallow-mean and predict-the-deep-mean are held estimates; the-two-means-compared sets each beside the reading taken (K3 form A).",
+        "T5: reach-of-your-limit has authored messages for the unit-free wrong turns (no division by 5, a swapped pair, a limit out of range).",
+        "LEAD NOT CONFIRMED: \"the placeholder is 711\" - the placeholder of a measure field is the unit only; 711 was the field's `want` (the answer key), which no page reads. The step was revised for T1, not for this."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the lesson moves from reading printed reaches and means to deriving the reach and predicting the means before reading them; the canvas is quiet (the two placeholder stars drew nothing the task uses). Register D-R4-411-01 and D-R4-411-02.",
+      "step_revisions": [
+        {
+          "sid": "reach-of-your-limit",
+          "change": "REVISED, new id: replaces how-far-can-it-see and limit-distance-by-hand (both retired with this successor); the student sets a limit from 14 to 18 and derives the reach of a Sun-like star and a red dwarf before reading the reach rows."
+        },
+        {
+          "sid": "volume-from-two-limits",
+          "change": "REVISED, new id: replaces volume-per-magnitude; the factor comes from the student's own two reaches, one magnitude apart, not from a given 1.585."
+        },
+        {
+          "sid": "read-the-two-means",
+          "change": "REVISED, new id: replaces the-average-star; the counted-star mean at limits 14 and 18 and the mean of every star are taken from the instrument rows (K1), with the limit each was taken at."
+        },
+        {
+          "sid": "predict-the-shallow-mean",
+          "change": "INSERTED: a held estimate of the counted-star mean at limit 14."
+        },
+        {
+          "sid": "predict-the-deep-mean",
+          "change": "INSERTED: a held estimate of the counted-star mean at limit 18."
+        },
+        {
+          "sid": "the-two-means-compared",
+          "change": "INSERTED: the reveal, the two estimates beside the two readings (K3)."
+        },
+        {
+          "sid": "what-the-deep-survey-misses",
+          "change": "REWORDED: the hint points at the part of the list about missed stars, not at a row label."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: the recap no longer says the next lesson measures a bias this lesson already measured."
+        },
+        {
+          "sid": "the-same-question-for-planets",
+          "change": "REWORDED: two sentences say what the occurrence panel holds and what a bin is."
+        },
+        {
+          "sid": "real-drift",
+          "change": "KEPT: the one place the real Gaia means (8.80 and 4.23) appear, labelled real."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "89de25b904aef23993aa4b23a4fb95617bb5f3d904cb76499059732a8b9a8d7c"
     },
     {
       "id": "investigation:why-rings",
@@ -12374,8 +12452,8 @@
         "js/data/investigations/es/why-the-bright-ones-win.js"
       ],
       "instrument_files": ["js/surveyWidgets.js"],
-      "depths": { "core": 10, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 10, "deeper": 4 },
+      "depths": { "core": 10, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 10, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-measuring", "position": 30 }],
       "courses": [
@@ -12387,22 +12465,58 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student reads the Malmquist bias of standard candles at two different limits and finds that it does not depend on where the limit is, within the cone: measured on the survey instrument, which a paragraph could not show.",
+        "Q2": "The step names the two rows, the range of limits that works and why a deeper one does not; the bias is read from the row with the limit it was taken at.",
+        "Q3": "Instrument rows, plot and prose name the same shells, limits and the fixed 0.7 magnitude scatter; the real-sample step refers to the Gaia means by name, not by value.",
+        "Q4": "The student decides which two limits to read (15 to 17; two readings at one limit are flagged and a limit past 17, where the cone runs out, is refused in words) and whether they agree, and predicts what doubling the scatter does before any closed form is shown.",
+        "Q5": "Quantitative is the check of the student's readings against the closed form, with the doubled scatter folded into the worked answer; advanced converts a magnitude error to a percent and tests the real-sample drift as inference, not as a gradient."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language.",
+        "L2": "HOLDS: bias-at-two-limits opens at the stellar population (the \"At the limit\" row reads none), so no reading is on screen when the step opens (tool.start).",
+        "L3": "HOLDS: the closed form is in no core body before double-the-scatter, and quantitative formula-by-hand now comes after it; the options of double-the-scatter still name the square, as one of four distractors.",
+        "L4": "PARTLY HOLDS: predict-the-shells's hint no longer says what the limit does to which stars are bright enough. OPEN, INSTRUMENT LIMIT: the instrument prints \"Malmquist's closed form\" and the bias at the limit in adjacent rows at standard candles; hiding the closed form row needs an instrument change, which this change does not make.",
+        "L5": "UNCHANGED: no accessible description or instructor-facing string gains a held answer."
+      },
+      "task_rule_items": [
+        "DEPARTURE, CONTROL RANGE: the instrument has no scatter control (the standard-candle scatter is fixed at 0.7 magnitude), so the student cannot read the bias at 0.7 and then 1.4. The two settings the student does choose are two limits, and doubling the scatter is a prediction about a survey the instrument cannot run; no control was added.",
+        "T2: double-the-scatter keeps the existing choice verdict (K3 fallback): nothing here measures after the prediction, so there is no reading to set beside it.",
+        "T5: authored misconceptions on double-the-scatter (twice as large; no dependence) and on the bias-at-the-limit readings (a limit past the cone)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the closed form is withheld from core bodies, the single bias-at-the-limit reading plus a retyped formula becomes two readings at two limits, and the doubling is predicted before the formula; the canvas is quiet. The scatter-control request of the brief could not be met without a new control (register D-R4-411-03).",
+      "step_revisions": [
+        {
+          "sid": "bias-at-two-limits",
+          "change": "REVISED, new id: replaces standard-candles; two readings of the bias at the limit at two limits (K1), no typed closed form."
+        },
+        {
+          "sid": "double-the-scatter",
+          "change": "REWORDED: the body no longer gives the formula; two misconceptions added."
+        },
+        {
+          "sid": "formula-by-hand",
+          "change": "REWORDED and MOVED after double-the-scatter: checks the student's readings against the closed form; absorbs formula-doubled in its worked answer."
+        },
+        { "sid": "formula-doubled", "change": "RETIRED into formula-by-hand." },
+        {
+          "sid": "predict-the-shells",
+          "change": "REWORDED: the hint no longer says what the limit does to which stars are bright enough."
+        },
+        {
+          "sid": "real-sample-malmquist",
+          "change": "REWORDED: refers to the Gaia means by name, not by value."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: the recap states the finding the student measured, not the formula."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "303dd0e73927bf0b2e3f8dde1e522196a91e9460e12137ccf0e32b2ccb0ff5b2"
     },
     {
       "id": "investigation:why-the-period-is-wrong",

@@ -63,13 +63,18 @@ export default {
     },
     'what-the-bootstrap-says': {
       title: 'Qué puede decir un bootstrap',
-      body: 'El bootstrap del laboratorio de análisis remuestrea con reemplazo las estrellas contadas y recalcula cada vez la función de luminosidad corregida, dando un intervalo para cada intervalo. Para el intervalo más débil el intervalo es ancho; para los intermedios es estrecho.',
+      body: 'El bootstrap del laboratorio de análisis remuestrea con reemplazo las estrellas contadas y recalcula cada vez la función de luminosidad corregida, dando un intervalo para cada intervalo. Esta investigación no tiene un control para ello, así que lo que sigue es un resultado enunciado del laboratorio, no algo que puedas ejecutar aquí: para el intervalo más débil el intervalo es ancho, y para los intermedios es estrecho.',
       prompt: '¿Qué mide el intervalo del bootstrap?',
       options: [
         'Cuánto cambiaría el valor corregido con otra extracción de estrellas del mismo sondeo; no incluye el sesgo de la selección ni el de las magnitudes',
         'Cuán lejos está el valor corregido de la verdad',
         'El tamaño del sesgo de Malmquist',
         'Si la curva de completitud es correcta',
+      ],
+      misconceptions: [
+        {
+          say: 'Más estrellas estrecharían el intervalo, pero no quitarían un sesgo: el intervalo solo varía qué estrellas se extrajeron, y una selección o un error de magnitud sigue igual por muchas que se extraigan.',
+        },
       ],
       hints: ['¿Qué varía y qué mantiene fijo?'],
       because:
