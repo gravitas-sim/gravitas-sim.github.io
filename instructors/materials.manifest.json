@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 335,
-  "sourceDigest": "65de1bbd10208acebcb7866a1d54b45a24763643f2334833d9abe2568e3acfad",
+  "sourceDigest": "028f4e146d5ad21ecc2f4b379f1158661aacbf1b308522350f6c16faddcac1d4",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -243,7 +243,7 @@
     "js/data/investigations/leavitts-law.js": "3d76bc9013d1efd087560f9e24de237f64858df9f8fd77cd81c4bbdb323a59a9",
     "js/data/investigations/lines-and-motion.js": "5afb86ec941a116b3d1fa729e296af0dbb4468b0d88656ce2233c1c81220115d",
     "js/data/investigations/listening-to-spacetime.js": "76a1b93aa70040f56c8116b49c13f0474560add98f80cd760a047e2c5c22e65e",
-    "js/data/investigations/lives-of-stars.js": "f674bc9ec3edbd7b3d947994504b3b9b43c5bda27ed3d1b8f15c914a88e62fcd",
+    "js/data/investigations/lives-of-stars.js": "1bb5f11f65e48ef67a673b3b282dfce14ed3e14941259c8afa12be0a19450ad5",
     "js/data/investigations/measurement-claims.js": "9cf5b7d63f960fcf5d17fe7441b4280a1cd404ccdaa36a1fd9da6a8f7c81d02f",
     "js/data/investigations/measurement-images.js": "caccd1826a4f82660b80743a18b4e7f10d9cb9f2c0eac43826dd332076dc041e",
     "js/data/investigations/measurement-sequence.js": "59f500a598ed07c7bb2692524ae5ce189c85dcd185765208f75de1ee61a5ba20",
@@ -306,7 +306,7 @@
     "js/data/investigations/where-galaxies-live.js": "48157b8c1e9b339a36eca91dbb55cb8847a0ed4cc17511e5d368c315662f2077",
     "js/data/investigations/which-kind-of-variable.js": "7f681e82675a9ea3d310603c7c447740407fbd3a5625f56abc4c9fdafe040b58",
     "js/data/investigations/who-gets-counted.js": "b4d7af87b3db3ead7e41fda94ed44a53db1bdcde28d00108df0522dd1b4b6fb1",
-    "js/data/investigations/why-rings.js": "872b6343d8e165bf1a848c1c7bdaf43a1d5e973abba92a6c31182a401021e3a3",
+    "js/data/investigations/why-rings.js": "9b15f3e519f1b6b56659449ab050951a39bd6e6252cc6efc985839348b17c18d",
     "js/data/investigations/why-the-bright-ones-win.js": "0f04940fd62ddde0be6b4ab7bb19d81f6244f3191727d34861e54f57551f48f1",
     "js/data/investigations/why-venus-is-hot.js": "354f3865ec71d730de5539916b6e0ccaa6410ae21e6e9f3813f37954969d17b0",
     "js/data/lab3dAnswerKey.js": "7cf563859b4d2a60d041990f2669017e7db8ae537d83dd62d9aaa9931c57735c",
