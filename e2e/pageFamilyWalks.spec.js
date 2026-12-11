@@ -19,6 +19,8 @@
 //                  studio, the investigation composer, the course-package
 //                  builder) takes the reader to the checks
 //   observatory    Open, then the panel index, to the fit summary
+//                  and the composition of an opened observation: its first
+//                  measuring control in the first screen, in focus order
 //   labs           Play in the 3-D lab; Compute in the mission lab
 //   reference      the find tasks of the validation and glossary pages: an
 //                  area, the limits, the control that reruns every check, one
@@ -497,6 +499,113 @@ for (const vp of VIEWPORTS) {
         );
         await page.keyboard.press('Enter');
         await expect(page.locator('#obsFitPanel')).toHaveAttribute('open', '');
+      });
+
+      // The composition (Observatory, workspace for doing): once an
+      // observation is open the work comes first, so its axis choice and the
+      // plot are in the first screen, and the launcher that opened it is one
+      // step away, below, in the same order for the eye and for focus.
+      test('an opened observation shows its first measuring control in the first screen, in focus order', async ({
+        page,
+      }) => {
+        await openObservation(page);
+        await page.evaluate(() => window.scrollTo(0, 0));
+        // Focus moved to the observation's title, and one Tab reaches the
+        // first measuring control.
+        await expect(page.locator('#obsTitle')).toBeFocused();
+        note(
+          'from the observation title to the first axis choice',
+          await tabTo(page, '#obsAxisX')
+        );
+        expect(await wholly(page, '#obsAxisX')).toBe(true);
+        expect(await wholly(page, '#obsAxisY')).toBe(true);
+        const order = await page.evaluate(() => {
+          const y = id => document.getElementById(id).getBoundingClientRect().top;
+          const follows = (a, b) =>
+            !!(
+              document.getElementById(a).compareDocumentPosition(
+                document.getElementById(b)
+              ) & Node.DOCUMENT_POSITION_FOLLOWING
+            );
+          return {
+            plotTop: Math.round(y('obsPlot')),
+            vh: window.innerHeight,
+            // The work, then the guide's place above it, then the launcher.
+            guideThenWork: follows('obsGuidePanel', 'obsWork'),
+            workThenOpen: follows('obsWork', 'obsOpen'),
+            sameForEye: y('obsWork') < y('obsOpen'),
+          };
+        });
+        note(
+          'first screen',
+          `plot top ${order.plotTop} of ${order.vh} px`,
+          'first-screen'
+        );
+        expect(order.plotTop).toBeLessThan(order.vh);
+        expect(order.guideThenWork).toBe(true);
+        expect(order.workThenOpen).toBe(true);
+        expect(order.sameForEye).toBe(true);
+        // What moved below the plot is still on the page, as it was.
+        await expect(page.locator('#obsSource')).toContainText(
+          /Credit|Crédito/
+        );
+        await expect(page.locator('#obsSeeingPanel')).toHaveAttribute(
+          'open',
+          ''
+        );
+      });
+
+      test('the panel index leads back to opening another observation', async ({
+        page,
+      }) => {
+        await openObservation(page);
+        note(
+          'from Open to the index entry that opens another observation',
+          await tabTo(page, '#obsIndex a[href="#obsOpenTitle"]')
+        );
+        await page.keyboard.press('Enter');
+        await settled(page);
+        // The next Tab goes into the launcher, the select first.
+        await page.keyboard.press('Tab');
+        await expect(page.locator('#obsFixture')).toBeFocused();
+        expect(await wholly(page, '#obsFixture')).toBe(true);
+      });
+
+      test('the closed page keeps Open in the first screen', async ({
+        page,
+      }) => {
+        await openReady(page, '/observatory/', locale);
+        await expect(page.locator('#obsWork')).toBeHidden();
+        expect(await wholly(page, '#obsOpen')).toBe(true);
+        note('to Open', await tabTo(page, '#obsOpen'));
+      });
+
+      test('the guided route puts the guide above Open, its first control in the first screen', async ({
+        page,
+      }) => {
+        await openReady(page, '/observatory/?guide=exo-star', locale);
+        await expect(page.locator('#gdStart')).toBeVisible({ timeout: 30_000 });
+        await page.evaluate(() => window.scrollTo(0, 0));
+        const g = await page.evaluate(() => {
+          const top = id => Math.round(document.getElementById(id).getBoundingClientRect().top);
+          return {
+            vh: window.innerHeight,
+            suite: top('gdSuite'),
+            start: top('gdStart'),
+            open: top('obsOpen'),
+          };
+        });
+        note(
+          'first screen',
+          `suite ${g.suite}, Start ${g.start}, Open ${g.open} of ${g.vh} px`,
+          'first-screen'
+        );
+        // The guide's first choice is in the first screen, above the launcher
+        // that opens one observation (Start's own place at the phone's width
+        // is recorded, not asserted).
+        expect(await wholly(page, '#gdSuite')).toBe(true);
+        expect(g.start).toBeLessThan(g.open);
+        note('to the guide Start', await tabTo(page, '#gdStart'));
       });
     });
 

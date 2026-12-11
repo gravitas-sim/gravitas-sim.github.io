@@ -1082,8 +1082,8 @@
           "id": "guide",
           "path": "/observatory/?guide=exo-star",
           "seeds": [],
-          "ready": "main",
-          "primary": null
+          "ready": "#gdStart",
+          "primary": { "selector": "#gdStart" }
         }
       ]
     },
@@ -1103,7 +1103,16 @@
       "template": null,
       "owner": 493,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "open",
+          "path": "/observatory/?open=tess-light-curve",
+          "seeds": [],
+          "ready": "#obsWork:not([hidden]) #obsAxisX",
+          "primary": { "selector": "#obsAxisX" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-system",

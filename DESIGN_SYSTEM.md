@@ -1212,6 +1212,51 @@ follows it: grounds and edges go red, text goes warm. The plots keep the
 object hues, as the simulation's canvas does. A proposal to give the plots
 their own red set is in the token proposals below.
 
+## The Observatory's workspace and panel index
+
+The Observatory (`/observatory/`) applies the workspace hierarchy above
+(Prompt 493; direction chosen under register row D-R4-DIRECTION-01). It adds
+no component: the cards, disclosures, grids and the navigation list already in
+the page. Register rows D-R4-493-01 to -03 hold the panel index's decision and
+D-R4-412-100 to -109 the first-screen composition below.
+
+**Tiers.** *At hand*, in the first screen of an opened observation: its title,
+the axis choice (`#obsAxisX`, `#obsAxisY`) and the plot or image, with the
+selection, mask, note, undo and redo beside the plot. *One step away*: the panel
+index, then each panel it lists, one disclosure each, closed until opened;
+provenance (what it is, credit, license, citations) and "What you are seeing"
+directly under the plot, open. *Advanced*: the guided investigations, the Gaia
+epochs at CDS, frames to a light curve, import, and the launcher that opens
+another observation.
+
+**Order, which is the focus order.** The page is one column and its order is
+its markup order, with no visual reordering: the title and the introduction;
+the guided investigations (one closed line; open, they come before the
+launcher); the opened observation, when there is one (title, axes, plot,
+selection, then provenance and "What you are seeing", the panel index, the
+panels, the table, the saves); then the launcher (open an observation, import a
+file, the catalog link, the two lines that open the Gaia and frame panels) and
+the import forms. Closed, the page is the introduction, the guide's line and
+the launcher, as before, with Open in the first screen. Once an observation is
+open, focus is on its title, and one Tab reaches the axis choice. The panel
+index ends with one link to the launcher ("Open an observation"), so no panel
+or launcher is more than one link from the index.
+
+**The panel index.** One labelled navigation (`#obsIndex`) under the
+plot, above the panels: the panels by job, in four groups (look, measure,
+compare, bring in more), each entry a link to the panel's summary and a word
+for its state, read from the panel itself (open, closed, or not available for
+this observation, with the reason in words). It is shown for every kind of
+observation, so a panel that does not apply is listed, not missing. It names no
+limit and opens nothing; the link only moves focus to the summary, and the
+reader opens the panel. The index is not a menu and holds no control of its own.
+
+**Rules.** A first-screen claim names its widths, language and theme, and is
+re-measured with `node tools/surface-measure.mjs --only observatory` (the
+rows' figures are viewport heights and pixels, never a feeling). A panel's id,
+position among the panels, content and limits do not move to meet a figure; a
+new control goes in a tier before it goes in a place.
+
 ## Touch measurement
 
 How any instrument that reads a value off a picture is operated by a finger,
