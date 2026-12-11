@@ -452,7 +452,20 @@ for (const vp of VIEWPORTS) {
           return (pack?.units?.[0]?.items ?? []).map(i => i.lesson);
         });
         expect(items).toEqual(['keplers-laws']);
-        note('to the syllabus link', await tabTo(page, '#cb-syllabus'));
+        // A draft that holds one investigation and nothing else has two things
+        // to write (its title and objective), so once the page's first check
+        // has finished the syllabus link is off, with the reason in the checks.
+        // Before that check finishes it is still on, which is why a Tab walk to
+        // it passed or failed by timing; the walk waits for the check and goes
+        // to what the reader can reach, the checks line that says why.
+        const summary = page.locator('#cb-checks-summary');
+        await expect(summary).not.toHaveText(/^(Checking|Comprobando)/);
+        await expect(summary).not.toHaveText('');
+        await expect(page.locator('#cb-syllabus')).toBeDisabled();
+        note(
+          'to the checks line',
+          await tabTo(page, '[data-checks-line="cb"] a')
+        );
       });
 
       test('a link that names no investigation adds nothing', async ({
