@@ -176,7 +176,9 @@ test.describe('the application survives the network going away', () => {
     errors,
   }, testInfo) => {
     testInfo.setTimeout(180_000);
-    const id = 'a-binary-stars-orbit';
+    // comets-and-the-sun: outside the precache and still builds a scene (the
+    // Solar System); a-binary-stars-orbit opens on the quiet canvas now (D-R4-404-01).
+    const id = 'comets-and-the-sun';
     const file = `/js/data/investigations/${id}.js`;
     await app.boot();
     await waitForPrecache(page);

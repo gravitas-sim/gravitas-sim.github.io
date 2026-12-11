@@ -369,8 +369,10 @@ export const NEVER_PRECACHED = [
   // approval does not cover, and the idle tier has no room either. So none of
   // the files is installed: the service worker keeps each after its first online
   // use, and until then the three investigations and the pages that import every
-  // lesson (the instructors' portal) need the network. D-R10-67.
-  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(measurement-sequence|what-is-a-measurement|what-does-plus-minus-claim|when-the-method-must-refuse)\.js$/,
+  // lesson (the instructors' portal) need the network. D-R10-67. The image lessons'
+  // own files (measurement-images.js, moved out of the shared file, D-R4-404-10) stay
+  // out of the tiers as the shared file's lessons always were.
+  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(measurement-sequence|measurement-images|what-is-a-measurement|what-does-plus-minus-claim|when-the-method-must-refuse)\.js$/,
   /^(js\/claimWidgets\.js|js\/i18n\/(en|es)\.claim\.js)$/,
   // The image investigations (Prompt 191, IMAGE_INVESTIGATIONS.md): three
   // lessons (shared files and per-lesson paths already above and below), the

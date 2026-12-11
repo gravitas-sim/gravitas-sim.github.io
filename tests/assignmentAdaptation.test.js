@@ -96,7 +96,9 @@ describe('the lessons as they stand', () => {
     expect(count(s => s.setup)).toBeGreaterThan(60);
     // 311 after ten lessons moved to the quiet canvas (D-R4-408-05, D-R4-410-02); the floor is the measured count.
     // 284 after the three lensing lessons moved to the quiet canvas (D-R4-400-01, D-R4-T4-CI-17).
-    expect(count(s => s.stage)).toBeGreaterThanOrEqual(284);
+    // 236 after the two detector and three selection lessons moved to the quiet canvas (D-R4-406-01, D-R4-411-01, D-R4-T4-CI-18).
+    // 207 with the three image measurement lessons on the quiet canvas too (D-R4-404-01, -04, -07, D-R4-T4-CI-18).
+    expect(count(s => s.stage)).toBeGreaterThanOrEqual(207);
   });
 
   test.each(lessons.map(l => [l.id, l]))(

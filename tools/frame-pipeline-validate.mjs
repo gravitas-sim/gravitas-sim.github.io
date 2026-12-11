@@ -1053,13 +1053,35 @@ async function legF1() {
 // ---- f1: the lesson's step asks for the number the pipeline gives ------------------------------------
 
 async function legF1Step() {
-  const step = VAR_DEEP.steps.find(x => x.sid === 'the-whole-pipeline');
+  const step = VAR_DEEP.steps.find(x => x.sid === 'choose-the-comparison-star');
   const r = must(await run(demoSequence('1'), sceneParams()));
   const hours = r.fit.period * 24;
-  add('f1.stepAnswer', hours, Math.abs(hours - step.answer) <= step.tolerance, {
-    bound: `${step.answer} within ${step.tolerance}`,
-    note: 'seed 1, the panel’s defaults',
+  add('f1.stepAnswer', hours, Math.abs(hours - 2.88) <= 0.1, {
+    bound: '2.88 within 0.1',
+    note: `seed 1, the panel's defaults; the period the explanation of ${step.sid} names`,
   });
+  // The step's claim: a comparison star that varies, used alone, spoils the fit and is warned of.
+  const seq = demoSequence('1', {
+    variables: [{ id: 'C2', period: 0.2, amplitude: 0.06, phase: 'seed' }],
+  });
+  const first = must(await run(seq, sceneParams()));
+  const c2 = first.comparison.flagged[0];
+  const alone = must(
+    await run(seq, sceneParams({ comparison: { ids: [c2] } }))
+  );
+  const warned = alone.nodes
+    .find(n => n.id === 'frames-comparison')
+    .warnings.some(x => x.code === 'unstableUsed');
+  add(
+    'f1.unsteadyAlone',
+    alone.fit.chi2red / first.fit.chi2red,
+    alone.fit.chi2red > 5 * first.fit.chi2red && warned,
+    {
+      bound:
+        'reduced chi-square above five times the steady choice, with the pipeline warning',
+      note: `seed 1, C2 varying, C2 alone as the comparison star`,
+    }
+  );
 }
 
 // ---- the run ---------------------------------------------------------------------------------------------------------------------

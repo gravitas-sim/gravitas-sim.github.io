@@ -573,8 +573,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/a-variable-star-from-frames.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -676,8 +676,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/who-gets-counted.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 13,
+    gradedCount: 10,
     objectiveCount: 5,
   },
   {
@@ -837,8 +837,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/a-binary-stars-orbit.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {
@@ -889,8 +889,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/what-is-in-this-field.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 12,
+    gradedCount: 10,
     objectiveCount: 4,
   },
   {

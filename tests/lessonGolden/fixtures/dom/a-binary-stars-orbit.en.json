@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   10
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 1 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">A companion, twelve dates</h3><div class=\"inv-step-body\"><p>A binary star is two stars that go round each other. Here the position of the fainter one, relative to the brighter, has been measured at twelve dates over sixteen years, each with an error of 15&nbsp;milliarcseconds. The data are <strong>synthetic</strong>: a binary with elements we chose, seen at an angle, with random errors. The truth is withheld until the end.</p><p>The path on the sky is the orbit as seen at an angle. Its size in arcseconds, a, and its period, P, are what the positions fix. Kepler’s third law then gives the mass of the pair, M&nbsp;= a³/P²&nbsp;in solar masses when a is in astronomical units and P in years, and a in astronomical units needs the distance: a parallax of p arcseconds makes a (au)&nbsp;= a (arcsec)/p. Positions alone fix only the <em>sum</em> of the two masses.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   10
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 10 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   10
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 10 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “What the refusal says about the orbit”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   10,
+   10
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 10 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Twelve positions over sixteen years fixed an orbit: a period of 14.13&nbsp;± 0.06&nbsp;years, a semi-major axis of 0.908&nbsp;arcseconds and an eccentricity of 0.44. A circle was refused outright, and below eight epochs the tool gave nothing. With a parallax of 100&nbsp;mas the orbit is 9.08&nbsp;au across and the pair weighs about 3.8&nbsp;solar masses, between 3.3&nbsp;and 4.2&nbsp;at 68&nbsp;percent. Positions fix only the sum, and the sum is the cube of the distance: the parallax is the weakest link. The data were synthetic, made with a period of 14.2&nbsp;years, an eccentricity of 0.45, a semi-major axis of 0.9&nbsp;arcseconds and a parallax of 100&nbsp;mas, and the fit holds them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   12
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 1 of 12 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">A companion, twelve dates</h3><div class=\"inv-step-body\"><p>A binary star is two stars that go round each other. Here the position of the fainter one, relative to the brighter, has been measured at twelve dates over sixteen years, each with an error of 15&nbsp;milliarcseconds. The data are <strong>synthetic</strong>: a binary with elements we chose, seen at an angle, with random errors. The truth is withheld until the end.</p><p>The path on the sky is the orbit as seen at an angle. Its size in arcseconds, a, and its period, P, are what the positions fix. Kepler’s third law then gives the mass of the pair, M&nbsp;= a³/P²&nbsp;in solar masses when a is in astronomical units and P in years, and a in astronomical units needs the distance: a parallax of p arcseconds makes a (au)&nbsp;= a (arcsec)/p. Positions alone fix only the <em>sum</em> of the two masses.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   12
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 12 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   12
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 12 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “What the refusal says about the orbit”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   12,
+   12
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 12 of 12 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Twelve positions over sixteen years fixed an orbit: a period of 14.13&nbsp;± 0.06&nbsp;years, a semi-major axis of 0.908&nbsp;arcseconds and an eccentricity of 0.44. A circle was refused outright, and below eight epochs the tool gave nothing. With a parallax of 100&nbsp;mas the orbit is 9.08&nbsp;au across and the pair weighs about 3.8&nbsp;solar masses, between 3.3&nbsp;and 4.2&nbsp;at 68&nbsp;percent. Positions fix only the sum, and the sum is the cube of the distance: the parallax is the weakest link. The data were synthetic, made with a period of 14.2&nbsp;years, an eccentricity of 0.45, a semi-major axis of 0.9&nbsp;arcseconds and a parallax of 100&nbsp;mas, and the fit holds them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   15
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 1 of 15 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">A companion, twelve dates</h3><div class=\"inv-step-body\"><p>A binary star is two stars that go round each other. Here the position of the fainter one, relative to the brighter, has been measured at twelve dates over sixteen years, each with an error of 15&nbsp;milliarcseconds. The data are <strong>synthetic</strong>: a binary with elements we chose, seen at an angle, with random errors. The truth is withheld until the end.</p><p>The path on the sky is the orbit as seen at an angle. Its size in arcseconds, a, and its period, P, are what the positions fix. Kepler’s third law then gives the mass of the pair, M&nbsp;= a³/P²&nbsp;in solar masses when a is in astronomical units and P in years, and a in astronomical units needs the distance: a parallax of p arcseconds makes a (au)&nbsp;= a (arcsec)/p. Positions alone fix only the <em>sum</em> of the two masses.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   15
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 15 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   15
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 2 of 15 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Will a circular orbit fit?</h3><div class=\"inv-step-body\"><p>A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about to fit the twelve positions with a circular orbit, at whatever angle suits it best, and the fit will report a chi-square: how many times its own error bars the positions miss the model by, squared and added.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The circular orbit will…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fit badly only because twelve positions are too few for any model</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>fit better than any other model, with a chi-square well below its degrees of freedom</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “What the refusal says about the orbit”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   15,
+   15
+  ],
+  "title": "A Binary Star’s Orbit",
+  "subtitle": "Positions over sixteen years, the orbit they fix, and the mass of the pair",
+  "body": "<p class=\"inv-step-count\">Step 15 of 15 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Twelve positions over sixteen years fixed an orbit: a period of 14.13&nbsp;± 0.06&nbsp;years, a semi-major axis of 0.908&nbsp;arcseconds and an eccentricity of 0.44. A circle was refused outright, and below eight epochs the tool gave nothing. With a parallax of 100&nbsp;mas the orbit is 9.08&nbsp;au across and the pair weighs about 3.8&nbsp;solar masses, between 3.3&nbsp;and 4.2&nbsp;at 68&nbsp;percent. Positions fix only the sum, and the sum is the cube of the distance: the parallax is the weakest link. The data were synthetic, made with a period of 14.2&nbsp;years, an eccentricity of 0.45, a semi-major axis of 0.9&nbsp;arcseconds and a parallax of 100&nbsp;mas, and the fit holds them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]

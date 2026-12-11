@@ -91,16 +91,16 @@ export default {
         'At limit 14: 167 stars counted (within 8) and 6.3 percent (within 0.5).',
       'count-a-deep-survey':
         'At limit 18: 1,289 counted (within 40) and 48.7 percent (within 1.5).',
-      'how-far-can-it-see':
-        'At limit 14: a Sun-like star to 711 pc (within 25) and a red dwarf to 63 pc (within 3).',
-      'the-average-star':
-        'At limit 14: mean absolute magnitude 8.32 for every star (within 0.15) and 3.79 for the counted (within 0.2).',
+      'reach-of-your-limit':
+        'A limit from 14 to 18 that the student sets, and the student’s own distances for a Sun-like star (M = 4.74) and a red dwarf (M = 10), each within 4 percent of 10 pc × 10^((limit − M) ÷ 5): at limit 14, 711 pc and 63 pc. A distance far too large means 10 was raised to m − M without dividing by 5.',
+      'read-the-two-means':
+        'Mean absolute magnitude of the counted stars 3.79 at limit 14 and 6.99 at limit 18 (each within 0.2), and 8.32 for every star (within 0.15), taken from the instrument; a reading taken at another limit than the one named is flagged.',
     },
     'why-the-bright-ones-win': {
       'measure-the-shells':
         'Limit 16, population: 0.50 mag in the 0-250 pc shell (within 0.15) and 3.56 in the 750-1,000 pc shell (within 0.25).',
-      'standard-candles':
-        'Standard candles at limit 16: the bias at the limit -0.645 (within 0.12) and the closed form -0.677 (within 0.02), entered with the sign shown.',
+      'bias-at-two-limits':
+        'Standard candles, the bias at the limit read at two different limits from 15 to 17 (both within 0.2 of -0.645; -0.67 at 15 and -0.56 at 17), entered with the sign shown. A reading from a limit past 17, where the cone runs out of stars, is refused in words.',
       'a-second-bias':
         'Limit 18, cut 3 sigma: parallaxes 18.1 percent too large (within 1.5) and absolute magnitudes 0.25 mag too faint (within 0.04).',
     },

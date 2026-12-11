@@ -40,53 +40,68 @@ export default {
       tool: SNR(),
     },
     {
-      sid: 'the-read-noise-share-bright',
+      sid: 'the-read-noise-role-bright',
       after: 'four-times-longer',
       depth: 'quantitative',
       type: 'question',
-      kind: 'numeric',
-      title: 'The read noise’s share, a bright star',
-      body: `At 60 seconds the total noise is 220.6 electrons, so the noise squared is the sum of the four terms, about 48,660. The read noise squared is 6,223.`,
-      prompt: 'The read noise’s share of the noise squared, in percent',
-      unit: '%',
-      answer: 12.8,
-      tolerance: 0.5,
-      hints: [
-        'The read noise squared over the total noise squared, times 100.',
+      kind: 'choice',
+      title: 'The read noise, a bright star',
+      body: `At V = 15 and 60 seconds, put the read noise’s term beside the other three in the table. The read noise is paid once in every pixel of the aperture, however long the exposure.`,
+      prompt: 'What part does the read noise play in this measurement?',
+      options: [
+        'It is the largest term: reading the pixels limits the measurement',
+        'It is a small part of the noise squared: the star’s own photons are most of it',
+        'It is the whole of the noise: the star’s photons add none',
+        'It is nothing: a CCD reads without noise',
       ],
-      worked:
-        '6,223 ÷ 220.6² = 6,223 ÷ 48,664 = 0.128, or 12.8 percent. At 240 seconds the same 6,223 is 3.5 percent of a larger total, which is why the signal-to-noise came out slightly above twice, not exactly twice.',
-      feedback: {
-        close:
-          'Close. Divide the read noise squared by the square of the total noise.',
-        'wrong-order-of-magnitude':
-          'A share between zero and a hundred percent: one term of four.',
-        off: '100 × read² ÷ noise².',
-      },
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'read-first',
+          option: 0,
+          say: 'Compare its square with the star’s own term in the table: the star’s is the larger. The read noise limits a measurement only when the star and the sky give few electrons.',
+        },
+        {
+          id: 'no-read-noise',
+          option: 3,
+          say: 'The table has a term for it: 8 electrons in every pixel of the aperture, each time it is read.',
+        },
+      ],
+      hints: [
+        'Compare the read noise squared with the star’s electrons, the first term of the noise squared.',
+      ],
+      because:
+        'The read noise is a small share of the noise squared here, so the signal-to-noise came out a little below the star’s own photon limit, and four times the exposure gave slightly more than twice the quality, not exactly twice: the read noise, paid once, matters a little less in a longer frame.',
       tool: SNR(),
     },
     {
-      sid: 'the-read-noise-share-faint',
+      sid: 'the-read-noise-role-faint',
       after: 'a-faint-star',
       depth: 'quantitative',
       type: 'question',
-      kind: 'numeric',
-      title: 'The read noise’s share, a faint star',
-      body: `At V = 19 and 10 seconds the total noise is 51.07 electrons, and the read noise squared is 2,001.`,
-      prompt: 'The read noise’s share of the noise squared, in percent',
-      unit: '%',
-      answer: 77,
-      tolerance: 2,
-      hints: ['Read noise squared over total noise squared, times 100.'],
-      worked:
-        '2,001 ÷ 51.07² = 2,001 ÷ 2,608 = 0.767, or 77 percent: three quarters of the noise comes from reading the pixels, so a faint star in a short exposure is limited by the camera and not by the sky or the star.',
-      feedback: {
-        close:
-          'Close. Divide the read noise squared by the square of the total noise.',
-        'wrong-order-of-magnitude':
-          'A share between zero and a hundred percent.',
-        off: '100 × read² ÷ noise².',
-      },
+      kind: 'choice',
+      title: 'The read noise, a faint star',
+      body: `At V = 19 and 10 seconds, put the read noise’s term beside the other three in the table.`,
+      prompt: 'What does the read noise do to this measurement?',
+      options: [
+        'It is a small part of the noise: the star’s photons dominate, as for the bright star',
+        'It is the largest term: the camera, not the sky or the star, sets the signal-to-noise',
+        'It is the same share as for the bright star, because the camera is the same',
+        'It cancels in the ratio of signal to noise',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'same-as-bright',
+          option: 2,
+          say: 'The camera is the same, but the read noise is a share of a total, and the total is much smaller for a faint star in a short exposure. Compare the terms in the table.',
+        },
+      ],
+      hints: [
+        'The star gives only a few electrons a second here. Which term is largest in the table?',
+      ],
+      because:
+        'The read noise is paid per pixel and per frame, whatever the star gives, so for a faint star in a short exposure it is the largest term. A faint star in a short exposure is limited by the camera, not by the sky or the star.',
       tool: SNR({ mag: 19, exposure: 10, radius: 3 }),
     },
     {
@@ -116,120 +131,172 @@ export default {
       tool: SNR({ sky: 0 }),
     },
     {
-      sid: 'the-square-root-promise',
+      sid: 'which-pairs-are-read-limited',
       after: 'faintest-star',
       depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'What the square-root law promises',
-      body: `If the star’s own photons were the only noise, four times the exposure would give twice the signal-to-noise, and the faintest star reached would be fainter by the magnitude difference of a factor of two in brightness, 2.5 times the base-ten logarithm of 2.`,
-      prompt:
-        'The gain in limiting magnitude for four times the exposure under that law',
-      unit: 'mag',
-      answer: 0.75,
-      tolerance: 0.02,
-      hints: ['2.5 × log10(2).'],
-      worked:
-        '2.5 × log10(2) = 0.753 magnitude. The instrument gave 0.96, more than the law: the faint limit is partly set by the read noise, which a longer frame pays only once, so for the faintest stars four times the time is worth more than the square-root law says.',
-      feedback: {
-        close: 'Close. Multiply the base-ten logarithm of 2 by 2.5.',
-        'wrong-order-of-magnitude':
-          'Less than a magnitude: a factor of two in brightness is three quarters of one.',
-        off: '2.5 × log10(2).',
+      type: 'predict',
+      reveal: 'what-sets-the-regime',
+      title: 'Which of these is read-limited',
+      body: `Take a 3 pixel aperture at a dark site and four pairs of a star’s magnitude and an exposure: V = 15 for 60 s, V = 17 for 10 s, V = 19 for 10 s and V = 19 for 300 s. A measurement is read-limited when the read noise squared is the largest of the four terms. Do not set any of these in the instrument yet.`,
+      prompt: 'Which of the four pairs are read-limited?',
+      options: [
+        'The two faintest stars: V = 19 for 10 s and V = 19 for 300 s',
+        'The two 10 s exposures: V = 17 and V = 19',
+        'Only V = 19 for 10 s, the faintest star in the shortest exposure',
+        'The two brightest stars: V = 15 for 60 s and V = 17 for 10 s',
+      ],
+      answer: 1,
+      hints: [
+        'Ask of each pair whether the star and the sky give many electrons in that exposure, or few.',
+      ],
+      because:
+        'The two 10 s exposures. In ten seconds a star and the dark sky give so few electrons that the fixed read noise of every pixel is the largest term, however faint the star. In 300 s the faintest star has collected enough sky that the sky is the largest term, and the brightest in a minute is limited by its own photons. Faint alone is not read-limited, and short alone is not: it takes few electrons, and so both.',
+      tool: SNR({ mag: 13, exposure: 30, radius: 3 }),
+    },
+    {
+      sid: 'test-the-pairs',
+      after: 'which-pairs-are-read-limited',
+      depth: 'advanced',
+      type: 'measure',
+      title: 'Test three pairs',
+      body: `Choose <strong>three</strong> of the pairs, or any other magnitude and exposure you want to test, keeping a 3 pixel aperture at a dark site. For each, set it in the instrument and take the <strong>read noise’s share of the noise squared</strong>. Choose pairs that can show where the answer changes.`,
+      fields: [
+        {
+          id: 'first',
+          label: 'Read noise’s share, first pair',
+          unit: '%',
+          want: '77',
+          source: { tool: 'read-share' },
+        },
+        {
+          id: 'second',
+          label: 'Read noise’s share, second pair',
+          unit: '%',
+          want: '10',
+          source: { tool: 'read-share' },
+        },
+        {
+          id: 'third',
+          label: 'Read noise’s share, third pair',
+          unit: '%',
+          want: '45',
+          source: { tool: 'read-share' },
+        },
+      ],
+      validate: v => {
+        const shares = [v.first, v.second, v.third];
+        if (!shares.every(Number.isFinite)) return null;
+        if (new Set(shares).size < 3) {
+          return {
+            level: 'error',
+            message:
+              'Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again.',
+          };
+        }
+        const read = shares.filter(x => x >= 45).length;
+        const other = shares.filter(x => x <= 30).length;
+        if (read && other) {
+          return {
+            level: 'ok',
+            message:
+              'Your pairs reach both sides: where the read noise is a large share of the noise squared (45 percent or more) the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs.',
+          };
+        }
+        if (!read) {
+          return {
+            level: 'error',
+            message:
+              'None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'All of your pairs are read-limited, so none shows where it stops. Take one with more electrons: a brighter star or a longer exposure. You can try again.',
+        };
       },
+      tool: SNR({ mag: 13, exposure: 30, radius: 3 }),
+    },
+    {
+      sid: 'what-sets-the-regime',
+      after: 'test-the-pairs',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'choice',
+      title: 'What decided it',
+      evidence: [
+        { step: 'test-the-pairs', field: 'first' },
+        { step: 'test-the-pairs', field: 'second' },
+        { step: 'test-the-pairs', field: 'third' },
+      ],
+      compare:
+        'Set your prediction beside your three shares. The read noise is the largest term where the star and the sky give few electrons, a faint star in a short exposure, and a small share where either gives many.',
+      body: `You have measured the read noise’s share at three pairs.`,
+      prompt: 'What decided whether a pair was read-limited?',
+      options: [
+        'The star’s magnitude alone: faint stars are always read-limited',
+        'The exposure alone: short exposures are always read-limited',
+        'Whether the star and the sky give few enough electrons in the aperture that the read noise, paid in every pixel, is the largest term',
+        'Nothing: the read noise is the same share of every measurement',
+      ],
+      answer: 2,
+      misconceptions: [
+        {
+          id: 'faint-alone',
+          option: 0,
+          say: 'A V = 19 star is faint in both exposures, yet a long one is sky-limited. Compare your pairs: the star’s magnitude is only one of the two things that set the electrons.',
+        },
+        {
+          id: 'short-alone',
+          option: 1,
+          say: 'A bright star gives many electrons even in a short exposure. Compare your pairs: the exposure is only one of the two things that set the electrons.',
+        },
+      ],
+      hints: [
+        'Look at which of your pairs had a large share and which had a small one, and what the two groups differ in.',
+      ],
+      because:
+        'The read noise squared is a fixed price for every pixel of every frame; the star’s and the sky’s noise squared grow with their electrons. Where those are few, the read noise is largest: the camera limits the measurement, and more time buys more than the square-root law. Where the sky or the star gives many, that term is the largest: the measurement is sky-limited or photon-limited, the regime of the square-root law, where a longer exposure buys only the square root of the time.',
+      tool: SNR({ mag: 13, exposure: 30, radius: 3 }),
+    },
+    {
+      sid: 'gain-against-the-law',
+      after: 'what-sets-the-regime',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'choice',
+      title: 'The instrument against the square-root law',
+      body: `In the faintest-star step, four times the exposure reached about 0.96 magnitude fainter. A pure square-root law, with the star’s own photons as the only noise, promises 0.75 magnitude, 2.5 times the base-ten logarithm of 2.`,
+      prompt: 'Why did the instrument gain more than the law promises?',
+      options: [
+        'The instrument’s star got brighter with the exposure',
+        'At the faint limit the read noise is a large share, and it is paid once: a longer frame gains faster than the square-root law, which holds where a term that grows with time is the largest',
+        'The square-root law is wrong for every star',
+        'The instrument rounds the magnitude up',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'brighter',
+          option: 0,
+          say: 'The star’s rate is the same in both exposures; only the time changes.',
+        },
+      ],
+      hints: [
+        'Which of the four terms does not grow with the exposure, and does it matter at the faint limit?',
+      ],
+      because:
+        'The faintest star at a signal-to-noise of 5 is partly read-limited, so its noise grows more slowly than the square root of the time and the gain exceeds 0.75. The square-root law is the law of the sky-limited and photon-limited regime; a read-limited exposure gains more.',
       tool: SNR(),
-    },
-    // ---- Prompt 210: the noise budget under three conditions, and the read-noise regime ----
-    {
-      sid: 'budget-bright-dark',
-      after: 'the-square-root-promise',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The budget, a bright star at a dark site',
-      body: `Set V = 15, 60 seconds, a 5 pixel radius and a dark site. The table gives the
-             four terms of the noise squared and the total noise.`,
-      prompt: 'The largest term’s share of the noise squared, in percent',
-      unit: '%',
-      answer: 69,
-      tolerance: 1.5,
-      hints: [
-        'Divide the largest of the four terms by the square of the total noise.',
-      ],
-      worked:
-        'The star’s own photons are 69 percent of the noise squared (the sky 17, the read noise 13, the dark current 1). A star this bright is limited by its own light: only more light helps.',
-      feedback: {
-        close:
-          'Close. Divide the largest term by the square of the total noise.',
-        'wrong-order-of-magnitude':
-          'A share between zero and a hundred percent.',
-        off: 'The largest term of the four, as a percent of the noise squared.',
-      },
-      tool: SNR(),
-    },
-    {
-      sid: 'budget-faint-short',
-      after: 'budget-bright-dark',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The budget, a faint star in a short exposure',
-      body: `Set V = 19, 10 seconds, a 3 pixel radius and a dark site.`,
-      prompt: 'The largest term’s share of the noise squared, in percent',
-      unit: '%',
-      answer: 77,
-      tolerance: 1.5,
-      hints: [
-        'The star gives only a few electrons a second here; the camera charges its read noise to every pixel of the aperture.',
-      ],
-      worked:
-        'The read noise is 77 percent of the noise squared. A faint star in a short exposure is limited by the camera, not by the sky or the star: reading the pixels costs the same however long the exposure was.',
-      feedback: {
-        close:
-          'Close. Divide the largest term by the square of the total noise.',
-        'wrong-order-of-magnitude':
-          'A share between zero and a hundred percent.',
-        off: 'The largest term of the four, as a percent of the noise squared.',
-      },
-      tool: SNR({ mag: 19, exposure: 10, radius: 3, sky: 0 }),
-    },
-    {
-      sid: 'budget-faint-moon',
-      after: 'budget-faint-short',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The budget, the same star under a bright moon',
-      body: `Keep V = 19 and the 3 pixel radius, lengthen the exposure to 300 seconds and
-             choose the bright moon.`,
-      prompt: 'The largest term’s share of the noise squared, in percent',
-      unit: '%',
-      answer: 97,
-      tolerance: 1.5,
-      hints: [
-        'Under a bright moon every pixel of the aperture collects the moon’s sky for the whole exposure.',
-      ],
-      worked:
-        'The sky is 97 percent of the noise squared. The moon’s extra light adds noise in every pixel, and at 300 seconds the read noise has become a rounding error: the star is sky-limited, the regime where the square-root law holds and a longer exposure buys only the square root of the time.',
-      feedback: {
-        close:
-          'Close. Divide the largest term by the square of the total noise.',
-        'wrong-order-of-magnitude':
-          'A share between zero and a hundred percent.',
-        off: 'The largest term of the four, as a percent of the noise squared.',
-      },
-      tool: SNR({ mag: 19, exposure: 300, radius: 3, sky: 2 }),
     },
     {
       sid: 'read-noise-crossover',
-      after: 'budget-faint-moon',
+      after: 'gain-against-the-law',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'Where the sky takes over from the camera',
-      body: `The read noise squared is paid once per exposure, the sky’s and the dark
-             current’s noise squared grow with the exposure. For a dark site the sky gives
-             1.41 electrons a second in each pixel and the dark current 0.10; the read noise is 8 electrons.`,
+      body: `Your pairs showed that the read noise stops being the largest term as the exposure grows. The read noise squared is paid once per exposure, the sky’s and the dark current’s noise squared grow with the exposure. For a dark site the sky gives 1.41 electrons a second in each pixel and the dark current 0.10; the read noise is 8 electrons. This is a check on the crossover your pairs bracketed, for a star faint enough that its own electrons are few.`,
       prompt:
         'The exposure at which the sky’s and the dark’s noise squared in a pixel equal the read noise squared, in seconds',
       unit: 's',

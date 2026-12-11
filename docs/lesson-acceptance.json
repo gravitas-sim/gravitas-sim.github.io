@@ -540,36 +540,39 @@
       "centralExperimentId": "ce.who-gets-counted",
       "object": "panel:survey-counts",
       "control": "survey-counts/limit",
-      "quantity": "the number of stars a survey counts, and the share of the population, at a magnitude limit",
+      "canvas": ["quiet"],
+      "quantity": "the number of stars a survey counts, and the share of the population, at a magnitude limit; the distance a star of a given brightness can be counted to, derived by the student; and the mean absolute magnitude of the counted stars at two limits",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-what-is-missed", "count-a-shallow-survey"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which limit to set from 14 to 18 and the distance each star can be seen to by the student's own arithmetic (a distance far too large, a swapped pair, or a limit outside the range is refused in words), checked against the reach rows only afterwards; what the counted stars average at two limits, predicted before it is read; and at which limit each mean is read (a reading taken at another limit is flagged).",
       "leakFree": true
     },
     "why-the-bright-ones-win": {
       "centralExperimentId": "ce.why-the-bright-ones-win",
       "object": "panel:malmquist",
       "control": "malmquist/limit",
+      "canvas": ["quiet"],
       "quantity": "the Malmquist bias: how much brighter the counted stars are than the stars there are, in shells of distance",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-shells", "measure-the-shells"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two different limits to read the bias at, from 15 to 17 (two readings at one limit are flagged, and a reading from a limit past 17, where the cone runs out, is refused in words), whether the two agree, and what doubling the scatter does, answered before the closed form is shown.",
       "leakFree": true
     },
     "the-completeness-curve": {
       "centralExperimentId": "ce.the-completeness-curve",
       "object": "panel:completeness-lf",
       "control": "completeness-lf/m50",
+      "canvas": ["quiet"],
       "quantity": "the share of the true luminosity function a raw count recovers, and the corrected value",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-raw-count", "raw-against-truth"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which preset to judge a raw count and a corrected value at; whether a corrected value of 0.97 with its error is consistent with 1; and whether a bin of three stars can constrain anything. Completeness is one curve of three presets here, not a fit the student sets: the instrument's 50 percent point reaches only r = 21 and the real NGC 2420 counts fade beyond it, so the real counts stay a reading.",
       "leakFree": true
     },
     "bending-light": {
@@ -771,6 +774,7 @@
       "centralExperimentId": "ce.signal-noise-and-exposure",
       "object": "panel:ccd-snr",
       "control": "ccd-snr/exposure",
+      "canvas": ["quiet"],
       "quantity": "the signal-to-noise of a V = 15 star for the exposure you set",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -783,6 +787,7 @@
       "centralExperimentId": "ce.a-variable-star-from-frames",
       "object": "panel:diff-photometry",
       "control": "diff-photometry/reduction",
+      "canvas": ["quiet"],
       "quantity": "the scatter of the check star and the mean of the variable against the comparison, for the calibration applied",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -924,6 +929,7 @@
       "leakFree": true
     },
     "how-far-is-that-star": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-far-is-that-star",
       "object": "panel:star-parallax",
       "control": "star-parallax/fit",
@@ -932,19 +938,20 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-a-straight-line", "a-straight-line-fails"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "What to fit (a two-epoch shift, a straight line or a parallax with motion) and how many epochs to give it: the student raises the count from a refusal to the fewest that give a parallax, and reads the shift, the chi-square and the parallax from the panel after the instrument opens away from each.",
+      "leakFree": true
     },
     "a-binary-stars-orbit": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.a-binary-stars-orbit",
       "object": "panel:binary-orbit",
       "control": "binary-orbit/plx",
       "quantity": "the mass sum of a visual binary from its fitted orbit, which goes as the cube of the distance and so as the inverse cube of the parallax",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-shape", "the-mass-sum"],
+      "loop": ["predict-the-circle", "the-mass-of-the-pair"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which orbit model to fit (a circle, predicted before it is refused, or an ellipse) and how many epochs to give it (8, 10 or 12, with the refusal below eight found by the student), which count to trust for the period and why, and the parallax the mass sum is taken at.",
       "leakFree": true
     },
     "weighing-jupiter": {
@@ -1154,6 +1161,7 @@
       "leakFree": true
     },
     "what-is-in-this-field": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-is-in-this-field",
       "object": "panel:field-sources",
       "control": "field-sources/sigma",
@@ -1162,7 +1170,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-list", "how-many-sources"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which threshold to search at (4 or 2.5 sigma), how many of the sources added at 2.5 sigma are only noise (estimated first, then counted with the truth switched on), and which width the added stars need, with the curve read at the threshold and width the student sets.",
       "leakFree": true
     },
     "why-rings": {

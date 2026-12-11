@@ -9,19 +9,16 @@
     ["steps.only-the-stars-photons.unit",""],
     ["steps.four-times-longer.fields.0.unit",""],
     ["steps.four-times-longer.fields.1.unit",""],
-    ["steps.the-read-noise-share-bright.unit","%"],
     ["steps.a-faint-star.fields.0.unit",""],
     ["steps.a-faint-star.fields.1.unit",""],
-    ["steps.the-read-noise-share-faint.unit","%"],
     ["steps.exposure-for-the-target.fields.0.unit","s"],
     ["steps.exposure-for-the-target.fields.1.unit","s"],
     ["steps.what-the-moon-costs.unit",""],
     ["steps.faintest-star.fields.0.unit","mag"],
     ["steps.faintest-star.fields.1.unit","mag"],
-    ["steps.the-square-root-promise.unit","mag"],
-    ["steps.budget-bright-dark.unit","%"],
-    ["steps.budget-faint-short.unit","%"],
-    ["steps.budget-faint-moon.unit","%"],
+    ["steps.test-the-pairs.fields.0.unit","%"],
+    ["steps.test-the-pairs.fields.1.unit","%"],
+    ["steps.test-the-pairs.fields.2.unit","%"],
     ["steps.read-noise-crossover.unit","s"]
    ],
    "numbered": [
@@ -52,46 +49,10 @@
     "unit": ""
    },
    {
-    "sid": "the-read-noise-share-bright",
-    "answer": "12.8",
-    "tolerance": "0.5",
-    "unit": "%"
-   },
-   {
-    "sid": "the-read-noise-share-faint",
-    "answer": "77",
-    "tolerance": "2",
-    "unit": "%"
-   },
-   {
     "sid": "what-the-moon-costs",
     "answer": "3.05",
     "tolerance": "0.1",
     "unit": ""
-   },
-   {
-    "sid": "the-square-root-promise",
-    "answer": "0.75",
-    "tolerance": "0.02",
-    "unit": "mag"
-   },
-   {
-    "sid": "budget-bright-dark",
-    "answer": "69",
-    "tolerance": "1.5",
-    "unit": "%"
-   },
-   {
-    "sid": "budget-faint-short",
-    "answer": "77",
-    "tolerance": "1.5",
-    "unit": "%"
-   },
-   {
-    "sid": "budget-faint-moon",
-    "answer": "97",
-    "tolerance": "1.5",
-    "unit": "%"
    },
    {
     "sid": "read-noise-crossover",
@@ -119,6 +80,9 @@
    },
    "faintest-star": {
     "validate": {"calls":232,"distinct":2,"digest":"348a717ee058e427","samples":[null,{"level":"error","message":"Set “a dark site”, a 5 pixel radius, and read “Faintest star at signal-to-noise 5” for 60 seconds and for 240 seconds; subtract."}]}
+   },
+   "test-the-pairs": {
+    "validate": {"calls":242,"distinct":4,"digest":"bb80a67d98cb9ff4","samples":[null,{"level":"error","message":"Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again."},{"level":"error","message":"None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again."},{"level":"ok","message":"Your pairs reach both sides: where the read noise is a large share of the noise squared (45 percent or more) the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs."}]}
    }
   },
   "es": "same"

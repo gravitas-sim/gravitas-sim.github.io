@@ -14,13 +14,13 @@
     "binary-star-planets",
     "black-holes",
     "tides",
+    "a-binary-stars-orbit",
     "color-and-temperature",
     "extending-an-experiment",
-    "phases-and-eclipses",
     "power-law-gravity",
     "propose-an-observation",
     "retrograde-motion",
-    "the-first-rung",
+    "signal-noise-and-exposure",
     "why-venus-is-hot"
   ],
   "lessonGain": {
@@ -233,14 +233,14 @@
       "key:explore.canvas",
       "key:read.allowInspector"
     ],
+    "a-binary-stars-orbit": [
+      "key:measure.hints"
+    ],
     "color-and-temperature": [
       "key:measure.picture"
     ],
     "extending-an-experiment": [
       "key:measure.compute"
-    ],
-    "phases-and-eclipses": [
-      "key:measure.hints"
     ],
     "power-law-gravity": [
       "key:question.explain"
@@ -251,7 +251,7 @@
     "retrograde-motion": [
       "lock:{\"placement\":true,\"inspector\":false}"
     ],
-    "the-first-rung": [
+    "signal-noise-and-exposure": [
       "depth-step:advanced/predict"
     ],
     "why-venus-is-hot": [
@@ -327,16 +327,16 @@
   ],
   "totals": {
     "investigations": 120,
-    "steps": 2069,
+    "steps": 2074,
     "activityCuts": 6,
     "lessonTokens": 189,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 382,
-      "predict": 248,
-      "measure": 563,
+      "read": 383,
+      "predict": 253,
+      "measure": 566,
       "ellipse": 1,
-      "question": 732,
+      "question": 728,
       "explore": 142,
       "wedges": 1
     }

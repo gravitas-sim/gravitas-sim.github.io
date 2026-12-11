@@ -316,9 +316,10 @@ describe('the service worker manifest is current', () => {
     // which re-exports them; like the other sequence modules it is not one lesson.
     // from-photons-sequence.js holds From Photons to a Number, moved whole out of
     // observing-sequence.js; it is a sequence module, not a lesson body of its own.
+    // measurement-images.js likewise holds the image lessons moved out of measurement-sequence.js.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims|from-photons-sequence)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims|measurement-images|from-photons-sequence)\.js$/.test(
           p
         )
     );
@@ -346,7 +347,7 @@ describe('the service worker manifest is current', () => {
     expect(manifest).toContain('__GRAVITAS_LOCALE_WARM');
     expect(
       (manifest.match(/investigations\/es\/[a-z0-9-]+\.js/g) || []).length
-    ).toBe(MANIFEST.length + 3); // plus the three shared Spanish files (D-R10-67, D-R10-74, D-R10-81)
+    ).toBe(MANIFEST.length + 4); // plus the four shared Spanish files (D-R10-67, D-R10-74, D-R10-81, es/measurement-images.js)
   });
 
   test('it leaves out the downloads and the document pages', async () => {

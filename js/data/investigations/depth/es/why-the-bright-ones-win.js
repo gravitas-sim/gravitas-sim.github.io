@@ -2,29 +2,17 @@
 export default {
   steps: [
     {
-      title: 'La forma cerrada a mano',
-      body: 'Para estrellas de igual densidad numérica, cortadas en una magnitud aparente fija, la magnitud absoluta media de una función de luminosidad gaussiana se desplaza −(3 ln 10 ÷ 5) σ² = −1,3816 σ². Las candelas estándar tienen σ = 0,7&nbsp;magnitudes.',
+      title: 'Comprueba las lecturas con la forma cerrada',
+      body: 'Para estrellas de igual densidad numérica, cortadas en una magnitud aparente fija, la magnitud absoluta media de una función de luminosidad gaussiana se desplaza −(3 ln 10 ÷ 5) σ² = −1,3816 σ². Las candelas estándar tienen σ = 0,7&nbsp;magnitudes. Calcula el tamaño del desplazamiento y compáralo con las dos lecturas que tomaste.',
       prompt: 'El tamaño del desplazamiento',
       hints: [
         'Eleva primero 0,7 al cuadrado: 0,49. Luego multiplica por 1,3816.',
       ],
       worked:
-        '0,7² = 0,49 y 1,3816 × 0,49 = 0,677 magnitudes, más brillante que la media de la población. El instrumento lo indica como la forma cerrada, y las estrellas que cuenta coinciden dentro de su dispersión.',
+        '0,7² = 0,49 y 1,3816 × 0,49 = 0,677 magnitudes, más brillante que la media de la población. Tus lecturas coinciden con él dentro de su dispersión. Con σ = 1,4 la misma forma da 1,3816 × 1,96 = 2,708 magnitudes: cuatro veces el desplazamiento, un factor de doce en luminosidad. La función de luminosidad real de las estrellas es mucho más ancha que 1,4 magnitudes, y por eso un catálogo de estrellas limitado por magnitud es tan distinto de las estrellas que hay.',
       feedback: {
         close: 'Casi. Eleva σ al cuadrado antes de multiplicar por 1,3816.',
         off: 'Desplazamiento = 1,3816 × σ², con σ = 0,7.',
-      },
-    },
-    {
-      title: 'Una dispersión mayor',
-      body: 'Ahora la dispersión es el doble, σ = 1,4&nbsp;magnitudes.',
-      prompt: 'El tamaño del desplazamiento',
-      hints: ['1,4² = 1,96.'],
-      worked:
-        '1,3816 × 1,96 = 2,708 magnitudes: cuatro veces el desplazamiento, un factor de doce en luminosidad. La función de luminosidad real de las estrellas es mucho más ancha que 1,4 magnitudes, y por eso un catálogo de estrellas limitado por magnitud es tan distinto de las estrellas que hay.',
-      feedback: {
-        close: 'Casi. σ² para σ = 1,4 es 1,96.',
-        off: 'Desplazamiento = 1,3816 × 1,96.',
       },
     },
     {
@@ -43,7 +31,7 @@ export default {
     },
     {
       title: 'Un catálogo real también lo hace',
-      body: 'En el paquete del entorno solar (estrellas reales de Gaia), la magnitud absoluta media baja de 8,80 a menos de 100&nbsp;pc a 6,68 entre 100 y 250, 5,35 entre 250 y 500 y 4,23 entre 500 y 1.000&nbsp;pc. Esa muestra se seleccionó por una velocidad radial, que Gaia mide solo para estrellas más brillantes que la magnitud 14 o 15.',
+      body: 'El paquete del entorno solar (estrellas reales de Gaia) da la magnitud absoluta media en cuatro capas de distancia, desde menos de 100&nbsp;pc hasta 500–1.000&nbsp;pc: las medias cercana y lejana son las de la deriva real de Quién entra en la cuenta, y las dos capas intermedias continúan la misma caída. Esa muestra se seleccionó por una velocidad radial, que Gaia mide solo para estrellas más brillantes que la magnitud 14 o 15.',
       prompt:
         '¿Esa deriva es prueba de que las estrellas son más brillantes lejos del Sol?',
       options: [

@@ -236,27 +236,25 @@ describe('Signal, Noise and Exposure', () => {
       deep(SNR_DEEP, 'only-the-stars-photons').answer,
       2
     );
-    near(
-      100 * (a.terms.read / a.terms.variance),
-      deep(SNR_DEEP, 'the-read-noise-share-bright').answer,
-      0.5
-    );
+    // The two read-noise steps are now choices about the regime: the share they point at is recomputed.
+    expect(
+      deep(SNR_DEEP, 'the-read-noise-role-bright').options[
+        deep(SNR_DEEP, 'the-read-noise-role-bright').answer
+      ]
+    ).toMatch(/small part/);
+    expect(100 * (a.terms.read / a.terms.variance)).toBeLessThan(20);
     const f = snrView({ ...base, mag: 19, exposure: 10, radius: 3 });
-    near(
-      100 * (f.terms.read / f.terms.variance),
-      deep(SNR_DEEP, 'the-read-noise-share-faint').answer,
-      2
-    );
+    expect(f.dominant).toBe('read');
+    expect(100 * (f.terms.read / f.terms.variance)).toBeGreaterThan(70);
     near(
       snrView({ ...base, sky: 2 }).needed / a.needed,
       deep(SNR_DEEP, 'what-the-moon-costs').answer,
       0.1
     );
-    near(
-      2.5 * Math.log10(2),
-      deep(SNR_DEEP, 'the-square-root-promise').answer,
-      0.02
-    );
+    // The instrument's gain for four times the exposure beats the square-root law's 0.75 magnitude.
+    const gain =
+      snrView({ ...base, exposure: 240 }).limit - snrView(base).limit;
+    expect(gain).toBeGreaterThan(2.5 * Math.log10(2));
   });
 });
 
@@ -348,7 +346,7 @@ describe('the two languages agree', () => {
       });
       expect(ESD[i].steps).toHaveLength(EN_DEEP[i].steps.length);
       ESD[i].steps.forEach(s =>
-        expect((s.worked ?? s.because)?.length).toBeGreaterThan(0)
+        expect((s.worked ?? s.because ?? s.fields)?.length).toBeGreaterThan(0)
       );
     }
   );

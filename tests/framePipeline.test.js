@@ -739,14 +739,16 @@ const PRE_185_DEPTH = [
 describe('A Variable Star From Frames at its upper depth', () => {
   test('every step that existed before this prompt grades exactly as it did', () => {
     expect(
-      CORE.steps.map(s => [
-        s.sid,
-        s.type,
-        s.kind,
-        s.answer ?? null,
-        s.tolerance ?? null,
-        JSON.stringify(s.tool),
-      ])
+      CORE.steps
+        .filter(s => s.sid !== 'predict-the-amplitude')
+        .map(s => [
+          s.sid,
+          s.type,
+          s.kind,
+          s.answer ?? null,
+          s.tolerance ?? null,
+          JSON.stringify(s.tool),
+        ])
     ).toEqual(PRE_185_CORE);
     expect(
       DEEP.steps
@@ -764,19 +766,20 @@ describe('A Variable Star From Frames at its upper depth', () => {
   test('the new step is at the advanced depth, after the existing ones, and restates no core step', () => {
     expect(DEEP.steps).toHaveLength(5);
     const s = DEEP.steps[4];
-    expect(s.sid).toBe('the-whole-pipeline');
+    expect(s.sid).toBe('choose-the-comparison-star');
     expect(s.depth).toBe('advanced');
     expect(s.restates).toBeUndefined();
     expect(s.tool.id).toBe('diff-photometry');
   });
-  test('its answer is the pipeline’s period for seed 1 in hours (recomputed by the validation tool, row f1.stepAnswer)', () => {
+  test('it is a choice about the comparison star, not a retyped period (the validation tool recomputes its claims, rows f1.stepAnswer and f1.unsteadyAlone)', () => {
     const s = DEEP.steps[4];
-    // 24 hours a day times the committed period: the data's own period is the answer's anchor
-    expect(Math.abs(s.answer - DEMO.period * 24)).toBeLessThan(s.tolerance);
+    expect(s.kind).toBe('choice');
+    expect(s.answer).toBe(1);
+    expect(s.because).toMatch(/2\.88 hours/);
   });
   test('its feedback does not give the answer away', () => {
     const s = DEEP.steps[4];
-    for (const msg of Object.values(s.feedback))
-      expect(msg).not.toMatch(/(^|[^0-9.])2\.88([^0-9]|$)/);
+    for (const m of s.misconceptions)
+      expect(m.say).not.toMatch(/(^|[^0-9.])2\.88([^0-9]|$)/);
   });
 });

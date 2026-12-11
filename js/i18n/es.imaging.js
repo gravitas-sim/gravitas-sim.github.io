@@ -116,6 +116,7 @@ export const ES_IMAGING = {
   'imgW.o.row.n': 'Épocas usadas',
   'imgW.o.row.span': 'Años cubiertos',
   'imgW.o.row.period': 'Período',
+  'imgW.o.row.periodErr': 'Incertidumbre del período',
   'imgW.o.row.a': 'Semieje mayor',
   'imgW.o.row.e': 'Excentricidad',
   'imgW.o.row.i': 'Inclinación',
@@ -180,6 +181,7 @@ export const ES_IMAGING = {
   'imgW.f.row.placed': 'Estrellas que se colocaron',
   'imgW.f.row.found': 'De ellas, listadas como fuente',
   'imgW.f.row.missed': 'De ellas, no listadas',
+  'imgW.f.value.truthHidden': 'Oculto hasta que se active la verdad',
   'imgW.f.row.false': 'Fuentes que no son una estrella colocada',
   'imgW.f.value.how':
     'La lista es de lo que sobresale del ruido con este umbral, no de lo que hay. El ancho es una gaussiana circular ajustada a las seis o así estrellas limpias más brillantes: es el ancho de este cuadro solamente, y no ve un perfil que el modelo no pueda dibujar',

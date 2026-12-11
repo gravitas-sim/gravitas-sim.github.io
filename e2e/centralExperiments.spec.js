@@ -3470,6 +3470,9 @@ test.describe('the central experiment of each investigation', () => {
       title:
         'how-far-is-that-star: a straight line leaves an enormous chi-square that the parallax removes @accepts:ce.how-far-is-that-star',
       row: /^Chi-square of the fit$/i,
+      // The step opens at 6 epochs, away from the reading (D-R4-404-01); the
+      // chi-square it asks for is at 14.
+      preset: [['n', 14]],
       values: [
         [1, 1575.9, 1],
         [2, 13.2, 0.3],

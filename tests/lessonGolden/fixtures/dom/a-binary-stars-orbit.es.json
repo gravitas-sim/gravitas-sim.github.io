@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   10
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una compañera, doce fechas</h3><div class=\"inv-step-body\"><p>Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15&nbsp;milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.</p><p>La trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su período, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M&nbsp;= a³/P²&nbsp;en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua)&nbsp;= a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   10
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   10
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Lo que dice el rechazo sobre la órbita», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   10,
+   10
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 10 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13&nbsp;± 0,06&nbsp;años, un semieje mayor de 0,908&nbsp;segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100&nbsp;mas la órbita mide 9,08&nbsp;ua de ancho y el par pesa unas 3,8&nbsp;masas solares, entre 3,3&nbsp;y 4,2&nbsp;al 68&nbsp;por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2&nbsp;años, una excentricidad de 0,45, un semieje mayor de 0,9&nbsp;segundos de arco y un paralaje de 100&nbsp;mas, y el ajuste los contiene.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   12
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 12 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una compañera, doce fechas</h3><div class=\"inv-step-body\"><p>Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15&nbsp;milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.</p><p>La trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su período, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M&nbsp;= a³/P²&nbsp;en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua)&nbsp;= a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   12
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 12 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   12
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 12 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Lo que dice el rechazo sobre la órbita», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   12,
+   12
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 12 de 12 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13&nbsp;± 0,06&nbsp;años, un semieje mayor de 0,908&nbsp;segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100&nbsp;mas la órbita mide 9,08&nbsp;ua de ancho y el par pesa unas 3,8&nbsp;masas solares, entre 3,3&nbsp;y 4,2&nbsp;al 68&nbsp;por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2&nbsp;años, una excentricidad de 0,45, un semieje mayor de 0,9&nbsp;segundos de arco y un paralaje de 100&nbsp;mas, y el ajuste los contiene.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "twelve-positions",
+  "position": [
+   1,
+   15
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 15 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una compañera, doce fechas</h3><div class=\"inv-step-body\"><p>Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15&nbsp;milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.</p><p>La trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su período, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M&nbsp;= a³/P²&nbsp;en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua)&nbsp;= a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   15
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 15 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "predict-the-circle",
+  "position": [
+   2,
+   15
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 15 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Ajustará una órbita circular?</h3><div class=\"inv-step-body\"><p>Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita circular…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Lo que dice el rechazo sobre la órbita», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   15,
+   15
+  ],
+  "title": "La órbita de una estrella binaria",
+  "subtitle": "Posiciones durante dieciséis años, la órbita que fijan y la masa del par",
+  "body": "<p class=\"inv-step-count\">Paso 15 de 15 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13&nbsp;± 0,06&nbsp;años, un semieje mayor de 0,908&nbsp;segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100&nbsp;mas la órbita mide 9,08&nbsp;ua de ancho y el par pesa unas 3,8&nbsp;masas solares, entre 3,3&nbsp;y 4,2&nbsp;al 68&nbsp;por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2&nbsp;años, una excentricidad de 0,45, un semieje mayor de 0,9&nbsp;segundos de arco y un paralaje de 100&nbsp;mas, y el ajuste los contiene.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ }
+]
