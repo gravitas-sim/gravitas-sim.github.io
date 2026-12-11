@@ -475,9 +475,7 @@
   .teach-activity-fallback {
     border-left: 3px solid var(--warning);
   }
-  /* Where an address that names an activity lands (js/teachingPage.js,
-     landOnActivity): a little of the page above stays in view, so the focus
-     ring is not cut by the window's edge. */
+  /* Where landOnActivity (js/teachingPage.js) puts the reader. */
   .teach-activity,
   .teach-activity-format,
   .teach-activity-fallback {
