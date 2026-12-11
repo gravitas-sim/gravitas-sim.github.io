@@ -37,6 +37,14 @@ const quiet = page =>
     localStorage.setItem('gravitas_welcome_seen_v1', '1');
   });
 
+/** Open the Find page's Filters fold when it is shut (it is below 768 px), as a reader would. */
+const openFilters = async page => {
+  const fold = page.locator('#adFiltersBox');
+  if (!(await fold.evaluate(el => el.open)))
+    await fold.locator('> summary').click();
+  await expect(page.locator('#f-chapter')).toBeVisible();
+};
+
 test.describe('the instructor path', () => {
   test('Teach, the index, a page, a clean preview, and back', async ({
     page,
@@ -62,6 +70,8 @@ test.describe('the instructor path', () => {
     await expect(page).toHaveURL(/\/teaching\/find\/$/);
 
     // Narrow to the investigation this walk is about, by what an instructor knows.
+    // Below 768 px the filters are folded in a Filters line; a reader opens it first.
+    await openFilters(page);
     await page.locator('#f-chapter').selectOption('3');
     await page.locator('#f-level').selectOption('intro');
     await expect(page).toHaveURL(/chapter=3/);
@@ -128,6 +138,8 @@ test.describe('the instructor path', () => {
     await expect(page.locator('#adCount')).toHaveText(
       `${shown} of ${total} shown`
     );
+    // The address carries filters, so the fold is open at any width.
+    await expect(page.locator('#adFiltersBox')).toHaveJSProperty('open', true);
     await page.locator('#f-level').selectOption('beginner');
     await expect(page.locator('#adEmpty')).toBeVisible();
     await page.locator('#adClear').click();
