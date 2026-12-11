@@ -422,9 +422,9 @@ have: the run control, then the results. No direction is recorded for them
 (the reference-page direction above is for long pages that are read to find one
 thing; these are run, then read for a verdict), so recomposing them is not
 built; the three arrangements that were measured, and the one recommended, are
-in register row D-R4-412-111. A name in a 3-D system address that the lab does
+in register row D-R4-412L-02. A name in a 3-D system address that the lab does
 not have (`?system=R9`) is said in the lab's notice, and a reference system
-opens (D-R4-412-110).
+opens (D-R4-412L-01).
 
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
