@@ -930,7 +930,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "0e8e655f26878d2c7ed45216a2b2e28d20b517dafa9d6cf378976fc5a26c8881"
+      "hash": "f265640b97770cf10919defb4b28cfc8e511ce29e326213bd87dc3462d702634"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -2014,7 +2014,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "757bf6ed892183aa29870c893a3b0c708f0bb7d942804e1a63df0c2ba9afd0e7"
+      "hash": "559929d741333bd64a7137772c8c190e82eecf0fd7bfec5a4486ae126793eedf"
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -3028,7 +3028,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c8ab67f756a0d0e67916c131f2fb0c2071077b0fbde66b229637ed88a24a6557"
+      "hash": "f62fce56f2a2c741ae24dcafad7f7e46f807b27be0118e22a2781a0e9d4997ca"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -9081,7 +9081,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a94a6a271cb2528b9ec9459be026d2165756f773b5477c2800a5e77e596a2b31"
+      "hash": "0ce90da8d49a1bb6f3c1020a84c3b86e1fd7f1ef3ca1befeafb127cb694614a0"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -12108,7 +12108,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "77a81f4400d7eed089c778f44c12fd908a68012dfe3b070685f55af1c6f9187e"
+      "hash": "e21c2b53d6b0a4eba838a431411b1be6d91f7991ef3d90e237ae721f4376d7f1"
     },
     {
       "id": "investigation:which-kind-of-variable",
