@@ -463,3 +463,13 @@ export default {
     },
   },
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m =>
+      m.speech([
+        () => import('../messages/depth/weighing-stars.js'),
+        () => import('../messages/weighing-stars.js'),
+      ]),
+    () => {}
+  );
