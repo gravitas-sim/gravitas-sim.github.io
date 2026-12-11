@@ -1439,22 +1439,22 @@ export default {
       {
         from: 'a-mass-turns-light',
         to: 'the-suns-limb',
-        text: 'A mass turns light by 4GM/(c²b); the Sun’s limb bends it 1.75 arcseconds.',
+        text: 'A mass turns light; the Sun’s limb gives the case the others compare against.',
       },
       {
         from: 'predict-the-far-ray',
         to: 'the-far-ray',
-        text: 'A ray a hundred times farther out: predicted, then measured at a hundredth the angle.',
+        text: 'A ray a hundred times farther out: predicted with the curve hidden, then measured at a hundredth the angle.',
       },
       {
-        from: 'ten-times-the-mass',
+        from: 'predict-ten-times-the-mass',
         to: 'what-1919-showed',
-        text: 'Ten times the mass, ten times the bending, and what the 1919 eclipse decided between 1.75 and 0.88.',
+        text: 'A star ten times as massive: predicted and measured, put beside the distance as one rule, 4GM ÷ (c²b); then what the 1919 eclipse decided.',
       },
       {
         from: 'where-the-formula-fails',
-        to: 'where-the-formula-fails',
-        text: 'A black hole case where the weak-field formula cannot be trusted.',
+        to: 'trust-the-formula',
+        text: 'A black hole case: the ratio is recorded, and the student decides whether the formula can be trusted there.',
       },
       {
         from: 'what-you-worked-out',
@@ -1466,7 +1466,7 @@ export default {
       {
         from: 'a-lens-makes-a-ring',
         to: 'predict-the-ring',
-        text: 'A lens makes a ring; students predict the size of a star’s.',
+        text: 'A lens makes a ring; students predict the size of a star’s with no ring on screen.',
       },
       {
         from: 'a-star-ring',
@@ -1479,14 +1479,14 @@ export default {
         text: 'A one-arcsecond ring at a gigaparsec holds 2.5 × 10^11 solar masses.',
       },
       {
-        from: 'move-the-source',
-        to: 'an-isothermal-galaxy',
-        text: 'Two images for a point mass (total 2.18) and for an isothermal galaxy (total 4).',
+        from: 'find-the-lens',
+        to: 'tell-the-lenses-apart',
+        text: 'Two images at given positions are reproduced by a point mass and by an isothermal sphere; the brightness of the images tells them apart.',
       },
       {
-        from: 'why-arcs',
+        from: 'an-isothermal-galaxy',
         to: 'why-arcs',
-        text: 'Why most lensed galaxies are arcs and not rings.',
+        text: 'A galaxy is not a point: total magnification 4 at offset 0.5, and why most lensed galaxies are arcs and not rings.',
       },
       {
         from: 'what-you-worked-out',
@@ -1498,7 +1498,7 @@ export default {
       {
         from: 'a-star-brightens',
         to: 'predict-the-peak',
-        text: 'A passing lens brightens a star; students predict the peak.',
+        text: 'A passing lens brightens a star; students predict the peak from a curve on screen.',
       },
       {
         from: 'the-peak',
@@ -1506,14 +1506,14 @@ export default {
         text: 'The peak (10.04), the crossing time (16.6 days) and what twice the speed does.',
       },
       {
-        from: 'one-curve-three-lenses',
+        from: 'three-lenses-one-curve',
         to: 'can-the-curve-weigh-the-lens',
-        text: 'Three lenses, one curve: the light curve fixes the crossing time only.',
+        text: 'Students find three lenses of different mass that reproduce one synthetic curve: the light curve fixes the crossing time only.',
       },
       {
         from: 'blended-light',
-        to: 'a-star-with-a-size',
-        text: 'Blended light lowers the peak to 5.5; a finite star caps it at 20.',
+        to: 'when-the-star-has-a-size',
+        text: 'Blended light lowers the peak to 5.5; the student decides at what radius a star stops looking like a point.',
       },
       {
         from: 'what-you-worked-out',

@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1593 steps: 764 steps
+Across 120 investigations and 1597 steps: 737 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1021 show a prescribed model result, 149 draw
-on a stored dataset, 898 put a self-contained panel beside the text,
+running integration, 1025 show a prescribed model result, 149 draw
+on a stored dataset, 902 put a self-contained panel beside the text,
 420 keep something, and 125 are prose.
-Of 234 prediction loops, 233 are returned to,
-229 produce a measurement before they are answered, and
+Of 235 prediction loops, 234 are returned to,
+230 produce a measurement before they are answered, and
 4 end in an explanation in the reader's own words.
-228 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 786; 774 state none.
+229 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 817; 747 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -735,43 +735,46 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 786;
 
 ## Bending Light (`bending-light`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** lens, source.
+- **Objects the steps declare:** none.
 - **Instruments:** light-bending.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-far-ray → the-far-ray, ten-times-the-mass, what-1919-showed, where-the-formula-fails, what-you-worked-out → the-far-ray.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-far-ray → the-far-ray → the-far-ray; predict-ten-times-the-mass → ten-times-the-mass, what-the-bending-depends-on, what-1919-showed, where-the-formula-fails, trust-the-formula, what-you-worked-out → what-the-bending-depends-on.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:light-bending`, control light-bending/logB, measures the bending of a ray of light, in arcseconds, as the closest approach changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:light-bending`, control light-bending/logM, measures the bending of a ray at the Sun's limb, in arcseconds, as the mass of the lens changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Einstein Rings and Arcs (`einstein-rings-and-arcs`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** lens, source.
+- **Objects the steps declare:** none.
 - **Instruments:** lens-plane.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-ring → a-star-ring, a-galaxy-ring, weigh-the-lens, move-the-source, an-isothermal-galaxy, why-arcs, what-you-worked-out → a-star-ring.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-ring → a-star-ring, a-galaxy-ring, weigh-the-lens, find-the-lens, tell-the-lenses-apart, an-isothermal-galaxy, why-arcs, what-you-worked-out → a-star-ring.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:lens-plane`, control lens-plane/logM, measures the Einstein radius of a lens, in milliarcseconds, as the mass inside it changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:lens-plane`, control lens-plane/logM, measures the position of the outer image of a lens, in arcseconds from the lens, as the mass inside it changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## A Lens Passing By (`a-lens-passing-by`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** lens, source.
+- **Objects the steps declare:** none.
 - **Instruments:** lens-passing.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-peak → the-peak, how-long, a-faster-lens, one-curve-three-lenses, can-the-curve-weigh-the-lens, blended-light, a-star-with-a-size, what-you-worked-out → the-peak.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-peak → the-peak, how-long, a-faster-lens, three-lenses-one-curve, can-the-curve-weigh-the-lens, blended-light, when-the-star-has-a-size, what-you-worked-out → the-peak.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:lens-passing`, control lens-passing/u0, measures the peak brightening of a star as a lens passes, as the closest approach changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

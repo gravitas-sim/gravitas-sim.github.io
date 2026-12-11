@@ -144,7 +144,8 @@ describe('staged lessons draw the stage they always drew', () => {
   test('every distinct stage of every lesson matches the recorded fixture', () => {
     const now = stagesThrough(real);
     // 43 distinct stages after the detector, composition and observing revisions dropped the stages no step uses any more.
-    expect(Object.keys(now).length).toBeGreaterThanOrEqual(43);
+    // 40 after the three lensing lessons moved to the quiet canvas and dropped their lens scenes (D-R4-T4-CI-14).
+    expect(Object.keys(now).length).toBeGreaterThanOrEqual(40);
     expect(Object.values(now).every(s => s.count > 0)).toBe(true);
     const doc = { stages: now, where };
     if (process.env.RECORD_STAGE_FIXTURE) {

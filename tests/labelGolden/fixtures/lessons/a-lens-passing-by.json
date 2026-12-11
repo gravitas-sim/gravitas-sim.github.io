@@ -6,55 +6,39 @@
     ["steps.the-peak.fields.0.unit",""],
     ["steps.how-long.fields.0.unit","d"],
     ["steps.how-long.fields.1.unit","d"],
-    ["steps.the-crossing-time-by-hand.unit","d"],
-    ["steps.the-peak-by-hand.unit",""],
     ["steps.a-faster-lens.fields.0.unit","d"],
-    ["steps.one-curve-three-lenses.fields.0.unit","solar masses"],
-    ["steps.one-curve-three-lenses.fields.1.unit","solar masses"],
+    ["steps.two-masses-one-crossing-time.fields.0.unit","d"],
+    ["steps.two-masses-one-crossing-time.fields.1.unit","d"],
+    ["steps.two-masses-one-crossing-time.fields.2.unit",""],
+    ["steps.the-peak-by-hand.unit",""],
+    ["steps.three-lenses-one-curve.fields.0.unit",""],
+    ["steps.three-lenses-one-curve.fields.1.unit",""],
+    ["steps.three-lenses-one-curve.fields.2.unit",""],
     ["steps.blended-light.fields.0.unit",""],
-    ["steps.fit-the-event-blend-free.unit","d"],
-    ["steps.the-wrong-blend.unit",""],
-    ["steps.a-star-with-a-size.fields.0.unit",""]
+    ["steps.when-the-star-has-a-size.fields.0.unit",""],
+    ["steps.when-the-star-has-a-size.fields.1.unit",""],
+    ["steps.read-both-fits.fields.0.unit","d"],
+    ["steps.read-both-fits.fields.1.unit",""],
+    ["steps.read-both-fits.fields.2.unit","d"],
+    ["steps.read-both-fits.fields.3.unit",""]
    ],
    "numbered": [
-    ["steps.how-long.fields.1.label","Brighter than 1.34"],
-    ["steps.one-curve-three-lenses.fields.0.label","At 2 kpc and 100 km/s"],
-    ["steps.one-curve-three-lenses.fields.1.label","At 6 kpc and 300 km/s"]
+    ["steps.how-long.fields.1.label","Brighter than 1.34"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.how-long.fields.1.label","Más brillante que 1,34"],
-    ["steps.one-curve-three-lenses.fields.0.label","A 2 kpc y 100 km/s"],
-    ["steps.one-curve-three-lenses.fields.1.label","A 6 kpc y 300 km/s"]
+    ["steps.how-long.fields.1.label","Más brillante que 1,34"]
    ]
   }
  },
  "numeric": {
   "answers": [
    {
-    "sid": "the-crossing-time-by-hand",
-    "answer": "16.6",
-    "tolerance": "0.4",
-    "unit": "d"
-   },
-   {
     "sid": "the-peak-by-hand",
     "answer": "2.18",
     "tolerance": "0.03",
-    "unit": ""
-   },
-   {
-    "sid": "fit-the-event-blend-free",
-    "answer": "25.2",
-    "tolerance": "1.3",
-    "unit": "d"
-   },
-   {
-    "sid": "the-wrong-blend",
-    "answer": "2.13",
-    "tolerance": "0.1",
     "unit": ""
    }
   ],
@@ -64,22 +48,28 @@
  "steps": {
   "en": {
    "the-peak": {
-    "validate": {"calls":97,"distinct":2,"digest":"30a962a006090569","samples":[null,{"level":"error","message":"Load “A typical bulge event” and read “Peak flux over baseline”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "how-long": {
-    "validate": {"calls":232,"distinct":2,"digest":"f7e1faab17ff5ad5","samples":[null,{"level":"error","message":"Use the typical event (0.3 solar masses, 6 kpc, 200 km/s, closest approach 0.1), then read “Crossing time tE” and “Time brighter than 1.34 times baseline”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "a-faster-lens": {
-    "validate": {"calls":97,"distinct":2,"digest":"00ce35eecd1fd158","samples":[null,{"level":"error","message":"Set “Sideways speed of the lens” to 400 km/s with the other values unchanged, then read “Crossing time tE”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
-   "one-curve-three-lenses": {
-    "validate": {"calls":232,"distinct":2,"digest":"be374d0279a185cb","samples":[null,{"level":"error","message":"Use the typical event and read the rows “Mass for this tE at 2 kpc and 100 km/s” and “Mass for this tE at 6 kpc and 300 km/s”."}]}
+   "two-masses-one-crossing-time": {
+    "validate": {"calls":242,"distinct":3,"digest":"5636ccfc1852c028","samples":[null,{"level":"error","message":"Work out n from your readings: n = log(tb ÷ ta) ÷ log(mass b ÷ mass a). Take both logarithms in the same base."},{"level":"ok","message":"A power of one half: four times the mass doubles the crossing time, because the Einstein radius grows as the square root of the mass."}]}
+   },
+   "three-lenses-one-curve": {
+    "validate": {"calls":242,"distinct":3,"digest":"5f617df3fd5f1933","samples":[null,{"level":"warn","message":"Use “Take reading” for each score, so the lens that made it is recorded. Typed scores cannot show that the three lenses differ."},{"level":"error","message":"At least one of these scores is above 1.3, so that curve does not yet match the dots. The width of the curve is set by the crossing time, which depends on mass, distance and speed together; its height by the closest approach and the share of the light."}]}
    },
    "blended-light": {
-    "validate": {"calls":97,"distinct":2,"digest":"e27517767d66ec4e","samples":[null,{"level":"error","message":"Set “Share of the light that is the source’s” to 0.5 with the typical event, then read “Peak flux over baseline”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
-   "a-star-with-a-size": {
-    "validate": {"calls":97,"distinct":2,"digest":"9bde18d1936001b6","samples":[null,{"level":"error","message":"Set the closest approach to 0.01 and the source radius to 0.1, then read “Peak flux over baseline”."}]}
+   "when-the-star-has-a-size": {
+    "validate": {"calls":232,"distinct":3,"digest":"6e7a55689f4b8836","samples":[null,{"level":"error","message":"By this radius the peak is far from the point-source 20.0: the curve changed well before here. Go back to a smaller radius and find where it first changes."},{"level":"ok","message":"The star’s disk averages regions of very different magnification, so the peak moves once its radius is a fair fraction of the closest approach, here 0.05. For a pass much closer than the star’s radius the peak measures the star’s size, about 2 ÷ ρ: at 0.01 a point would be a hundred times brighter, and a star of radius 0.1 gives about 20."}]}
+   },
+   "read-both-fits": {
+    "validate": {"calls":242,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    }
   },
   "es": "same"
