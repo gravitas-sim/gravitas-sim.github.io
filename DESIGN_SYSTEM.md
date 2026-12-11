@@ -1218,7 +1218,7 @@ The Observatory (`/observatory/`) applies the workspace hierarchy above
 (Prompt 493; direction chosen under register row D-R4-DIRECTION-01). It adds
 no component: the cards, disclosures, grids and the navigation list already in
 the page. Register rows D-R4-493-01 to -03 hold the panel index's decision and
-D-R4-412-100 to -109 the first-screen composition below.
+D-R4-412O-01 to -09 the first-screen composition below.
 
 **Tiers.** *At hand*, in the first screen of an opened observation: its title,
 the axis choice (`#obsAxisX`, `#obsAxisY`) and the plot or image, with the
