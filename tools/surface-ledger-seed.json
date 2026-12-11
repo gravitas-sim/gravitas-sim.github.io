@@ -665,6 +665,15 @@
           "primary": {
             "selector": "#st-body-add"
           }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
+          }
         }
       ]
     },
@@ -691,6 +700,15 @@
           "primary": {
             "selector": "#cp-new"
           }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/lesson/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
+          }
         }
       ]
     },
@@ -716,6 +734,15 @@
           "ready": "main",
           "primary": {
             "selector": "#cb-example"
+          }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/course/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
           }
         }
       ]

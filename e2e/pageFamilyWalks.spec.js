@@ -39,6 +39,7 @@
 // =============================================================================
 
 import { readFileSync } from 'node:fs';
+import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures.js';
 
 const LIBRARY = JSON.parse(readFileSync('library/library.json', 'utf8'));
@@ -47,6 +48,7 @@ const VIEWPORTS = [
   { id: '375x812', width: 375, height: 812 },
 ];
 const LOCALES = ['en', 'es'];
+const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
 /** The most Tab presses a walk looks through for one control. */
 const BOUND = 250;
 /** The most PageDown presses a find task makes. */
@@ -794,17 +796,60 @@ for (const vp of VIEWPORTS) {
         test(`on ${b.name} the checks line takes the reader to the checks`, async ({
           page,
         }) => {
+          // Every state the line takes, with the summary it copied, from the
+          // first paint: the line may not say pass or fail while the page says
+          // it is still checking.
+          await page.addInitScript(prefix => {
+            window.__checksLineSeen = [];
+            const watch = () => {
+              const el = document.querySelector(
+                `[data-checks-line="${prefix}"]`
+              );
+              if (!el) return window.requestAnimationFrame(watch);
+              const record = () =>
+                window.__checksLineSeen.push([
+                  el.dataset.state,
+                  document
+                    .getElementById(`${prefix}-checks-summary`)
+                    .textContent.trim(),
+                ]);
+              record();
+              new window.MutationObserver(record).observe(el, {
+                attributes: true,
+                childList: true,
+                subtree: true,
+                characterData: true,
+              });
+            };
+            watch();
+          }, b.prefix);
           await openDoc(page, b.url, locale);
           const line = page.locator(`[data-checks-line="${b.prefix}"]`);
           await expect(line).toBeVisible();
-          await expect(line).not.toHaveAttribute('data-state', 'pending');
           // The line copies the page's own summary, which first says it is
           // checking: record that, then wait for the checks to finish.
           const first = `${await line.getAttribute('data-state')}, "${(await line.innerText()).trim()}"`;
           const summary = page.locator(`#${b.prefix}-checks-summary`);
           await expect(summary).not.toHaveText(/^(Checking|Comprobando)/);
           await expect(summary).not.toHaveText('');
+          await expect(line).not.toHaveAttribute('data-state', 'pending');
+          const seen = await page.evaluate(() => window.__checksLineSeen);
+          for (const [state, text] of seen) {
+            if (/^(Checking|Comprobando)/.test(text) || text === '')
+              expect(
+                state,
+                `the line said ${state} while the summary read "${text}"`
+              ).toBe('pending');
+          }
+          expect(['pass', 'fail']).toContain(
+            await line.getAttribute('data-state')
+          );
           note('the line on first sight', first, 'checks');
+          note(
+            'the states the line took',
+            [...new Set(seen.map(([state]) => state))].join(', '),
+            'checks'
+          );
           note(
             'the line once the checks are done',
             `${await line.getAttribute('data-state')}, "${(await line.innerText()).trim()}"`,
@@ -821,6 +866,340 @@ for (const vp of VIEWPORTS) {
         });
       }
     });
+
+    // ---- authoring: the rest of the family ----------------------------------
+    test.describe(`the other authoring pages by keyboard ${where}`, () => {
+      test.use({ viewport: { width: vp.width, height: vp.height } });
+
+      test('the figure builder: Tab reaches the play controls choice and Space changes the figure it describes', async ({
+        page,
+      }) => {
+        await openDoc(page, '/figure/', locale);
+        await expect(page.locator('#fbMarkup')).not.toHaveValue('', {
+          timeout: 30_000,
+        });
+        const before = await page.locator('#fbMarkup').inputValue();
+        note('to the play controls choice', await tabTo(page, '#fbControls'));
+        await expect(page.locator('#fbControls')).toBeChecked();
+        await page.keyboard.press('Space');
+        await expect(page.locator('#fbControls')).not.toBeChecked();
+        await expect(page.locator('#fbMarkup')).not.toHaveValue(before);
+        expect(await page.locator('#fbMarkup').inputValue()).toContain(
+          'controls=none'
+        );
+      });
+
+      test('the packs page: Tab reaches the link box and Open and check it, and Enter says what the link was', async ({
+        page,
+      }) => {
+        await openDoc(page, '/studio/course/packs/', locale);
+        await expect(page.locator('body')).toHaveAttribute(
+          'data-ready',
+          'true',
+          { timeout: 30_000 }
+        );
+        note('to the link box', await tabTo(page, '#pkLink'));
+        await page.keyboard.type('#i1rAAAA');
+        note(
+          'from the link box to Open and check it',
+          await tabTo(page, '#pkMake')
+        );
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#pkStatus')).not.toBeEmpty({
+          timeout: 30_000,
+        });
+        await expect(page.locator('#pkMade')).toBeHidden();
+      });
+
+      test('the author preview: Tab reaches the step box, a number and Next move the lesson', async ({
+        page,
+      }) => {
+        await keepLocale(page, locale);
+        await page.goto('/?author=tides&step=3', {
+          waitUntil: 'domcontentloaded',
+        });
+        const step = page.locator('#investigationAuthorStep');
+        await expect(step).toHaveValue('3', { timeout: 60_000 });
+        await expect(page.locator('#investigationAuthorBar')).toBeVisible();
+        await page.waitForFunction(
+          () => window.splashScreenEnded === true,
+          null,
+          {
+            timeout: 60_000,
+          }
+        );
+        // Whether the step box can be seen before anything is pressed: the
+        // element at its centre is the box itself. Recorded, not asserted (the
+        // bar can be squeezed to its top padding in a short window).
+        note(
+          'the step box seen before any key',
+          String(
+            await page.evaluate(() => {
+              const box = document.getElementById('investigationAuthorStep');
+              const r = box.getBoundingClientRect();
+              return (
+                document.elementFromPoint(
+                  r.left + r.width / 2,
+                  r.top + r.height / 2
+                ) === box
+              );
+            })
+          ),
+          'first-screen'
+        );
+        note('to the step box', await tabTo(page, '#investigationAuthorStep'));
+        await page.keyboard.press('Control+A');
+        await page.keyboard.type('5');
+        await page.keyboard.press('Enter');
+        await expect(step).toHaveValue('5');
+        const facts = await page
+          .locator('#investigationAuthorDiag')
+          .innerText();
+        note(
+          'from the step box to Next',
+          await tabTo(page, '#investigationAuthorNext')
+        );
+        await page.keyboard.press('Enter');
+        await expect(step).toHaveValue('6');
+        expect(
+          await page.locator('#investigationAuthorDiag').innerText()
+        ).not.toBe(facts);
+        const cell = await page.evaluate(() => {
+          const r = document
+            .getElementById('investigationAuthorBar')
+            .getBoundingClientRect();
+          return `${Math.round(r.top)} to ${Math.round(r.bottom)} px of ${window.innerHeight}`;
+        });
+        note('the bar in the window', cell, 'first-screen');
+      });
+
+      for (const b of [
+        {
+          name: 'the scenario studio',
+          url: '/studio/',
+          prefix: 'st',
+          start: async page => {
+            await page.locator('#st-from').selectOption('star-cluster');
+            await page.locator('#st-from-go').click();
+            await page.locator('#st-seed').fill('5');
+            await page.keyboard.press('Tab');
+          },
+          theirs: d => ({ ...d, seed: 6 }),
+        },
+        {
+          name: 'the investigation composer',
+          url: '/studio/lesson/',
+          prefix: 'cp',
+          start: async page => {
+            await page.locator('#cp-seed').fill('7');
+            await page.keyboard.press('Tab');
+          },
+          theirs: d => ({ ...d, seed: 8 }),
+        },
+        {
+          name: 'the course-package builder',
+          url: '/studio/course/',
+          prefix: 'cb',
+          start: async page => {
+            await page.locator('#cb-version').fill('1.0.1');
+            await page.keyboard.press('Tab');
+          },
+          theirs: d => ({ ...d, version: '1.0.2' }),
+        },
+      ]) {
+        const raw = page =>
+          page
+            .locator('#st-raw-text')
+            .inputValue()
+            .then(text => JSON.parse(text));
+        const offer = async page => {
+          const mine = await raw(page);
+          await page.locator(`#${b.prefix}-file`).setInputFiles({
+            name: 'theirs.json',
+            mimeType: 'application/json',
+            buffer: Buffer.from(JSON.stringify(b.theirs(mine), null, 2)),
+          });
+          return mine;
+        };
+
+        test(`on ${b.name} a saved draft opens from ?open=, and a name it does not have opens the last one`, async ({
+          page,
+        }) => {
+          // A phone reads a draft and does not edit one: make the draft in a
+          // window wide enough to edit in, then open it at the walk's width.
+          await page.setViewportSize({ width: 1366, height: 800 });
+          await openDoc(page, b.url, locale);
+          await expect(page.locator('body')).toHaveAttribute(
+            'data-ready',
+            'true',
+            { timeout: 30_000 }
+          );
+          await b.start(page);
+          const mine = await raw(page);
+          await page.setViewportSize({ width: vp.width, height: vp.height });
+          await page.goto(`${b.url}?open=${encodeURIComponent(mine.id)}`, {
+            waitUntil: 'domcontentloaded',
+          });
+          await expect(page.locator('body')).toHaveAttribute(
+            'data-ready',
+            'true',
+            { timeout: 30_000 }
+          );
+          expect((await raw(page)).id).toBe(mine.id);
+          await page.goto(`${b.url}?open=no-such-draft`, {
+            waitUntil: 'domcontentloaded',
+          });
+          await expect(page.locator('body')).toHaveAttribute(
+            'data-ready',
+            'true',
+            { timeout: 30_000 }
+          );
+          expect((await raw(page)).id).toBe(mine.id);
+        });
+
+        // A phone is read-only: no file is offered, so no conflict can arise.
+        if (vp.width >= 768)
+          test(`on ${b.name} the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter`, async ({
+            page,
+          }) => {
+            await openDoc(page, b.url, locale);
+            await expect(page.locator('body')).toHaveAttribute(
+              'data-ready',
+              'true',
+              { timeout: 30_000 }
+            );
+            await b.start(page);
+            const mine = await offer(page);
+            const dialog = page.locator(`#${b.prefix}-conflict`);
+            await expect(dialog).toBeVisible();
+            // The choice that loses nothing is the one a stray Enter makes.
+            await expect(
+              page.locator(`#${b.prefix}-conflict-cancel`)
+            ).toBeFocused();
+            // The dialog, open, has no violation axe can find.
+            const scan = await new AxeBuilder({ page })
+              .withTags(AXE_TAGS)
+              .analyze();
+            expect(scan.violations.map(v => `${v.id}: ${v.help}`)).toEqual([]);
+            // Tab goes through the three choices and on, and never to a control
+            // of the page behind the dialog.
+            const behind = () =>
+              page.evaluate(() => {
+                const el = document.activeElement;
+                return Boolean(
+                  el && el !== document.body && !el.closest('dialog')
+                );
+              });
+            for (let n = 0; n < 5; n++) {
+              await page.keyboard.press('Tab');
+              expect(await behind()).toBe(false);
+            }
+            await page.keyboard.press('Escape');
+            await expect(dialog).toBeHidden();
+            expect(await raw(page)).toEqual(mine);
+            // Again, and Shift+Tab from Cancel to Keep both, then Enter.
+            await offer(page);
+            await expect(dialog).toBeVisible();
+            await expect(
+              page.locator(`#${b.prefix}-conflict-cancel`)
+            ).toBeFocused();
+            await page.keyboard.press('Shift+Tab');
+            await expect(
+              page.locator(`#${b.prefix}-conflict-both`)
+            ).toBeFocused();
+            await page.keyboard.press('Enter');
+            await expect(dialog).toBeHidden();
+            expect((await raw(page)).id).toBe(`${mine.id}-2`);
+          });
+      }
+    });
+
+    // ---- authoring: 200 percent zoom and text spacing -----------------------
+    // 200 percent zoom of a 1366 by 800 window is a window of 683 by 400 CSS
+    // pixels. Text spacing is the four properties of WCAG 1.4.12 set at once.
+    for (const cond of [
+      {
+        id: '200 percent zoom of 1366 by 800 (683 by 400)',
+        width: 683,
+        height: 400,
+        spacing: false,
+      },
+      {
+        id: 'text spacing at 1366 by 800',
+        width: 1366,
+        height: 800,
+        spacing: true,
+      },
+      {
+        id: 'text spacing at 375 by 812',
+        width: 375,
+        height: 812,
+        spacing: true,
+      },
+    ]) {
+      // The zoom window is not one of the two widths: run it once per language.
+      if (!cond.spacing && vp.id !== '1366x800') continue;
+      if (cond.spacing && cond.width !== vp.width) continue;
+      test.describe(`the authoring checks line at ${cond.id} in ${locale}`, () => {
+        test.use({ viewport: { width: cond.width, height: cond.height } });
+
+        for (const b of [
+          { name: 'the scenario studio', url: '/studio/', prefix: 'st' },
+          {
+            name: 'the investigation composer',
+            url: '/studio/lesson/',
+            prefix: 'cp',
+          },
+          {
+            name: 'the course-package builder',
+            url: '/studio/course/',
+            prefix: 'cb',
+          },
+        ]) {
+          test(`on ${b.name} the line is read in full and takes the reader to the checks`, async ({
+            page,
+          }) => {
+            await openDoc(page, b.url, locale);
+            if (cond.spacing)
+              await page.addStyleTag({
+                content:
+                  '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-block-end: 2em !important; }',
+              });
+            const line = page.locator(`[data-checks-line="${b.prefix}"]`);
+            const summary = page.locator(`#${b.prefix}-checks-summary`);
+            await expect(summary).not.toHaveText(/^(Checking|Comprobando)/);
+            await expect(summary).not.toHaveText('');
+            await expect(line).not.toHaveAttribute('data-state', 'pending');
+            const fit = await page.evaluate(prefix => {
+              const el = document.querySelector(
+                `[data-checks-line="${prefix}"]`
+              );
+              const root = document.documentElement;
+              return {
+                sideways: root.scrollWidth > root.clientWidth + 1,
+                clipped: el.scrollWidth > el.clientWidth + 1,
+                height: Math.round(el.getBoundingClientRect().height),
+              };
+            }, b.prefix);
+            expect(fit.sideways, 'the page scrolls sideways').toBe(false);
+            expect(fit.clipped, 'the line is clipped').toBe(false);
+            note('the line', `${fit.height} px high`, 'checks');
+            note(
+              'to the checks line',
+              await tabTo(page, `[data-checks-line="${b.prefix}"] a`)
+            );
+            // Focus brings the link into the window; nothing sits over it.
+            expect(
+              await wholly(page, `[data-checks-line="${b.prefix}"] a`)
+            ).toBe(true);
+            await page.keyboard.press('Enter');
+            await expect(page).toHaveURL(new RegExp(`#${b.prefix}-checks-h$`));
+            await settled(page);
+            expect(await wholly(page, `#${b.prefix}-checks-h`)).toBe(true);
+          });
+        }
+      });
+    }
 
     // ---- the Observatory ----------------------------------------------------
     test.describe(`the Observatory by keyboard ${where}`, () => {

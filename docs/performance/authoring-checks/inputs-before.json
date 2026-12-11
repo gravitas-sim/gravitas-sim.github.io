@@ -1,0 +1,1229 @@
+{
+ "root": "/tmp/claude-0/s/589195665724/scratchpad/before",
+ "rows": [
+  {
+   "builder": "studio",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 543,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 87
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 876,
+     "aside_y": 349,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 91
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 1286,
+     "aside_y": 760,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 501,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 648,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 927,
+     "aside_y": 443,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 1045,
+     "aside_y": 561,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 67
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 1582,
+     "aside_y": 1098,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 70
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -484,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 1899,
+     "aside_y": 1415,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 2390,
+     "aside_y": 1906,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 74
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 2578,
+     "aside_y": 2094,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 474,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 621,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 873,
+     "aside_y": 416,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 1103,
+     "aside_y": 646,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 1221,
+     "aside_y": 764,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 2774,
+     "aside_y": 2318,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 70
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 4207,
+     "aside_y": 3750,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 124
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 4904,
+     "aside_y": 4448,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "studio",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 585,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 87
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 938,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 91
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 1348,
+     "aside_y": 780,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 568,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 715,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 994,
+     "aside_y": 443,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 1112,
+     "aside_y": 561,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 67
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 1649,
+     "aside_y": 1098,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 70
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -551,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 1966,
+     "aside_y": 1415,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 2457,
+     "aside_y": 1906,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 74
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 2645,
+     "aside_y": 2094,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 474,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 621,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 873,
+     "aside_y": 416,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 1103,
+     "aside_y": 646,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 1221,
+     "aside_y": 764,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 2849,
+     "aside_y": 2392,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 70
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 4425,
+     "aside_y": 3968,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 124
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 5123,
+     "aside_y": 4666,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "studio",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 3634,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 87
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 3868,
+     "aside_y": 250,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 91
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 4542,
+     "aside_y": 925,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 3381,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 3528,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 3758,
+     "aside_y": 394,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 3876,
+     "aside_y": 512,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 67
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 4615,
+     "aside_y": 1250,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 70
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -3364,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 4870,
+     "aside_y": 1505,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 5232,
+     "aside_y": 1868,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 74
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 5400,
+     "aside_y": 2036,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 4094,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 4240,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 4453,
+     "aside_y": 376,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 4658,
+     "aside_y": 581,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 4776,
+     "aside_y": 699,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 5739,
+     "aside_y": 1662,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": 70
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 6863,
+     "aside_y": 2786,
+     "at_rest": false,
+     "page_downs": 8,
+     "tabs": 124
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 8010,
+     "aside_y": 3933,
+     "at_rest": false,
+     "page_downs": 10,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "studio",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 3825,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 87
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 4058,
+     "aside_y": 250,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 91
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 4733,
+     "aside_y": 925,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 3468,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 3615,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 3845,
+     "aside_y": 394,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 3963,
+     "aside_y": 512,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 67
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 4702,
+     "aside_y": 1250,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 70
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -3451,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 4957,
+     "aside_y": 1505,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 5319,
+     "aside_y": 1868,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 74
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 5487,
+     "aside_y": 2036,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 4094,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 4240,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 4453,
+     "aside_y": 376,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 4658,
+     "aside_y": 581,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 4776,
+     "aside_y": 699,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 5788,
+     "aside_y": 1712,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": 70
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 6912,
+     "aside_y": 2836,
+     "at_rest": false,
+     "page_downs": 8,
+     "tabs": 124
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 8059,
+     "aside_y": 3983,
+     "at_rest": false,
+     "page_downs": 10,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "studio",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 956,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 13
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 1308,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 17
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 1674,
+     "aside_y": 735,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 1057,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 1204,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 1483,
+     "aside_y": 443,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 1601,
+     "aside_y": 561,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": 15
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 2103,
+     "aside_y": 1063,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": 18
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -1040,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 2446,
+     "aside_y": 1407,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 3024,
+     "aside_y": 1984,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 22
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 3222,
+     "aside_y": 2182,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 891,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 1037,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 1300,
+     "aside_y": 426,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 1530,
+     "aside_y": 656,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 1648,
+     "aside_y": 774,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 3474,
+     "aside_y": 2600,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 9
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 5079,
+     "aside_y": 4206,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": 63
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 5689,
+     "aside_y": 4816,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "studio",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 1080,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 13
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 1432,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 17
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 1798,
+     "aside_y": 735,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "composer",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 1107,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 1253,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 1558,
+     "aside_y": 468,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 1676,
+     "aside_y": 586,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": 15
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 2178,
+     "aside_y": 1088,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": 18
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -1090,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 2573,
+     "aside_y": 1483,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 3172,
+     "aside_y": 2083,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 22
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 3390,
+     "aside_y": 2301,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    }
+   ],
+   "line": null
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 992,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 1139,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 1402,
+     "aside_y": 426,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 1656,
+     "aside_y": 681,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 1774,
+     "aside_y": 799,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 3699,
+     "aside_y": 2724,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 9
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 5375,
+     "aside_y": 4400,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": 63
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 5986,
+     "aside_y": 5011,
+     "at_rest": false,
+     "page_downs": 8,
+     "tabs": null
+    }
+   ],
+   "line": null
+  }
+ ]
+}

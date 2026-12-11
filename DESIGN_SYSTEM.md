@@ -384,6 +384,17 @@ Measured widths: the three builders 76rem (a 1216 px column at 1366), the
 packs page 64rem (1024 px), the figure builder 72rem (1152 px); the heading is
 32 px on all five. Recorded, none changed.
 
+The line sits directly under the title, so it is on the first screen of a phone
+in both languages (it was below it in Spanish when it followed the intro and the
+read-only note). Its state is pass, fail or pending, and it is pending while the
+page says it is checking. The docked strip, the alternative the line's row
+names, was captured and measured beside it and is not adopted: it covers a
+focused control on 8 to 17 Tab stops of a page at 1366 unless scroll padding is
+added. Measured on 2026-12-11 (D-R4-412-90 to -93, `docs/performance/authoring-checks.md`):
+the line adds 22 px and one Tab press; the order of the asides takes fewer
+presses to reach Preview and Changes and more to reach the panels that moved
+down, and D-R4-492-02's reversal condition is for the maintainer.
+
 **The other panels (Prompt 483).** The same three tiers hold for every panel
 and state the sandbox opens, at 1366x800 and 375x812; `docs/workspace-states.md`
 has the placement table (control, tier, where, why) and the measurements.
