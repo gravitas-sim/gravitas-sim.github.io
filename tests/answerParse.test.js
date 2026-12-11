@@ -11,6 +11,7 @@ import {
   recordAnswer,
   typedNumber,
 } from '../js/answerParse.js';
+import { unitIdOf } from '../js/units/registry.js';
 import {
   AU_METERS,
   EARTH_MASS_KG,
@@ -302,6 +303,79 @@ describe('a unit spelled differently is not a conversion', () => {
 
   test('a decimal comma and a density unit together', () => {
     expect(parseAnswer('0,33 g/cm³', step, 'es').value).toBe(0.33);
+  });
+});
+
+describe('a step that names a unit and declares no dimension', () => {
+  const density = { id: 'n', unit: 'sources per square degree' };
+  const extinction = { id: 'k', unit: 'mag/airmass' };
+
+  test('the registry spellings of the field unit are read, in either language', () => {
+    for (const typed of [
+      '314',
+      '314 sources per square degree',
+      '314 sources/deg2',
+      '314 fuentes por grado cuadrado',
+      '314 Sources Per Square Degree',
+    ]) {
+      const out = parseAnswer(typed, density);
+      expect(out).toMatchObject({ ok: true, value: 314, converted: false });
+    }
+    expect(
+      parseAnswer('314,5 fuentes por grado cuadrado', density, 'es')
+    ).toMatchObject({
+      ok: true,
+      value: 314.5,
+    });
+  });
+
+  test('the spellings of mag/airmass are read, though the registry does not hold it', () => {
+    for (const typed of [
+      '0.21',
+      '0.21 mag/airmass',
+      '0.21 mag per airmass',
+      '0.21 magnitudes per airmass',
+      '0.21 mag por masa de aire',
+      '0.21 magnitudes por masa de aire',
+    ]) {
+      expect(parseAnswer(typed, extinction)).toMatchObject({
+        ok: true,
+        value: 0.21,
+        converted: false,
+      });
+    }
+    expect(unitIdOf('mag/airmass')).toBeUndefined();
+    expect(unitIdOf('airmass')).toBeUndefined();
+  });
+
+  test('the unit of another field is still refused', () => {
+    for (const typed of [
+      '314 mag per airmass',
+      '314 mag/airmass',
+      '314 mag por masa de aire',
+      '314 sources per square arcminute',
+      '314 km',
+    ]) {
+      const out = parseAnswer(typed, density);
+      expect(out.ok).toBe(false);
+      expect([
+        PARSE_FAILURE.TRAILING_TEXT,
+        PARSE_FAILURE.UNIT_NOT_ALLOWED,
+      ]).toContain(out.reason);
+    }
+    for (const typed of [
+      '0.21 sources/deg2',
+      '0.21 sources per square degree',
+      '0.21 km',
+      '0.21 mag per second',
+    ]) {
+      expect(parseAnswer(typed, extinction).ok).toBe(false);
+    }
+  });
+
+  test('a step with no unit still takes a bare number and nothing else', () => {
+    expect(parseAnswer('5', {}).ok).toBe(true);
+    expect(parseAnswer('5 mag per airmass', {}).ok).toBe(false);
   });
 });
 
