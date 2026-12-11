@@ -1,0 +1,3134 @@
+[
+  {
+    "prompt": 493,
+    "row": "page:observatory",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.4,
+      "tabs": 12,
+      "py": 439,
+      "sv": 0,
+      "words": 376,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.4,
+      "keyboard_tabs": 12,
+      "primary_y_px": 441,
+      "scroll_viewports": 0,
+      "words": 376
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "page:observatory",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.4,
+      "tabs": 12,
+      "py": 439,
+      "sv": 0,
+      "words": 414,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.4,
+      "keyboard_tabs": 12,
+      "primary_y_px": 441,
+      "scroll_viewports": 0,
+      "words": 414
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "page:observatory",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.9,
+      "tabs": 6,
+      "py": 577,
+      "sv": 0,
+      "words": 361,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.9,
+      "keyboard_tabs": 6,
+      "primary_y_px": 577,
+      "scroll_viewports": 0,
+      "words": 361
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "page:observatory",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2,
+      "tabs": 6,
+      "py": 602,
+      "sv": 0,
+      "words": 396,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2,
+      "keyboard_tabs": 6,
+      "primary_y_px": 602,
+      "scroll_viewports": 0,
+      "words": 396
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:experiments",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.1,
+      "tabs": 22,
+      "py": 1022,
+      "sv": 1,
+      "words": 346,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.9,
+      "keyboard_tabs": 22,
+      "primary_y_px": 836,
+      "scroll_viewports": 1,
+      "words": 345
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:experiments",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.1,
+      "tabs": 22,
+      "py": 1042,
+      "sv": 1,
+      "words": 384,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.9,
+      "keyboard_tabs": 22,
+      "primary_y_px": 861,
+      "scroll_viewports": 1,
+      "words": 384
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:experiments",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3.4,
+      "tabs": 16,
+      "py": 1930,
+      "sv": 2,
+      "words": 331,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.4,
+      "keyboard_tabs": 16,
+      "primary_y_px": 1930,
+      "scroll_viewports": 2,
+      "words": 330
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:experiments",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 3.6,
+      "tabs": 16,
+      "py": 2045,
+      "sv": 2,
+      "words": 366,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.6,
+      "keyboard_tabs": 16,
+      "primary_y_px": 2070,
+      "scroll_viewports": 2,
+      "words": 366
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:figure-builder",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.5,
+      "tabs": 19,
+      "py": 1137,
+      "sv": 1,
+      "words": 575,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.6,
+      "keyboard_tabs": 19,
+      "primary_y_px": 1147,
+      "scroll_viewports": 1,
+      "words": 575
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:figure-builder",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.6,
+      "tabs": 19,
+      "py": 1137,
+      "sv": 1,
+      "words": 655,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.6,
+      "keyboard_tabs": 19,
+      "primary_y_px": 1147,
+      "scroll_viewports": 1,
+      "words": 655
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:figure-builder",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3.9,
+      "tabs": 13,
+      "py": 1353,
+      "sv": 1,
+      "words": 560,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.9,
+      "keyboard_tabs": 13,
+      "primary_y_px": 1353,
+      "scroll_viewports": 1,
+      "words": 560
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:figure-builder",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4,
+      "tabs": 13,
+      "py": 1425,
+      "sv": 1,
+      "words": 637,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4,
+      "keyboard_tabs": 13,
+      "primary_y_px": 1425,
+      "scroll_viewports": 1,
+      "words": 637
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:lab3d",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.9,
+      "tabs": 25,
+      "py": 558,
+      "sv": 0,
+      "words": 610,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.9,
+      "keyboard_tabs": 9,
+      "primary_y_px": 202,
+      "scroll_viewports": 0,
+      "words": 636
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:lab3d",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.9,
+      "tabs": 25,
+      "py": 558,
+      "sv": 0,
+      "words": 691,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3,
+      "keyboard_tabs": 9,
+      "primary_y_px": 202,
+      "scroll_viewports": 0,
+      "words": 724
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:lab3d",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.4,
+      "tabs": 25,
+      "py": 1540,
+      "sv": 1,
+      "words": 606,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.4,
+      "keyboard_tabs": 9,
+      "primary_y_px": 322,
+      "scroll_viewports": 0,
+      "words": 636
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:lab3d",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4.5,
+      "tabs": 25,
+      "py": 1580,
+      "sv": 1,
+      "words": 691,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.6,
+      "keyboard_tabs": 9,
+      "primary_y_px": 322,
+      "scroll_viewports": 0,
+      "words": 724
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:kernel-diagnostics",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.4,
+      "tabs": 15,
+      "py": 462,
+      "sv": 0,
+      "words": 230,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.4,
+      "keyboard_tabs": 16,
+      "primary_y_px": 487,
+      "scroll_viewports": 0,
+      "words": 244
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:kernel-diagnostics",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.4,
+      "tabs": 15,
+      "py": 462,
+      "sv": 0,
+      "words": 244,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.5,
+      "keyboard_tabs": 16,
+      "primary_y_px": 487,
+      "scroll_viewports": 0,
+      "words": 258
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:kernel-diagnostics",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2,
+      "tabs": 15,
+      "py": 874,
+      "sv": 1,
+      "words": 230,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.1,
+      "keyboard_tabs": 16,
+      "primary_y_px": 924,
+      "scroll_viewports": 1,
+      "words": 244
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:kernel-diagnostics",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.1,
+      "tabs": 15,
+      "py": 924,
+      "sv": 1,
+      "words": 244,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.2,
+      "keyboard_tabs": 16,
+      "primary_y_px": 973,
+      "scroll_viewports": 1,
+      "words": 258
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-lab",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 9.1,
+      "tabs": 29,
+      "py": 1616,
+      "sv": 2,
+      "words": 1155,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.1,
+      "keyboard_tabs": 9,
+      "primary_y_px": 202,
+      "scroll_viewports": 0,
+      "words": 1173
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-lab",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 9.5,
+      "tabs": 29,
+      "py": 1690,
+      "sv": 2,
+      "words": 1332,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.5,
+      "keyboard_tabs": 9,
+      "primary_y_px": 202,
+      "scroll_viewports": 0,
+      "words": 1353
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-lab",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 12.3,
+      "tabs": 29,
+      "py": 2623,
+      "sv": 3,
+      "words": 1155,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 12.5,
+      "keyboard_tabs": 9,
+      "primary_y_px": 371,
+      "scroll_viewports": 0,
+      "words": 1173
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-lab",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 12.9,
+      "tabs": 29,
+      "py": 2747,
+      "sv": 3,
+      "words": 1332,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 13.4,
+      "keyboard_tabs": 9,
+      "primary_y_px": 421,
+      "scroll_viewports": 0,
+      "words": 1353
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-diagnostics",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.1,
+      "tabs": 18,
+      "py": 685,
+      "sv": 0,
+      "words": 719,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.2,
+      "keyboard_tabs": 19,
+      "primary_y_px": 726,
+      "scroll_viewports": 0,
+      "words": 731
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-diagnostics",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4.2,
+      "tabs": 18,
+      "py": 710,
+      "sv": 0,
+      "words": 841,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.3,
+      "keyboard_tabs": 19,
+      "primary_y_px": 776,
+      "scroll_viewports": 5,
+      "words": 856
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-diagnostics",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 7.9,
+      "tabs": 18,
+      "py": 1407,
+      "sv": 1,
+      "words": 719,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 8.1,
+      "keyboard_tabs": 19,
+      "primary_y_px": 1497,
+      "scroll_viewports": 1,
+      "words": 731
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 494,
+    "row": "page:mission-diagnostics",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 8.4,
+      "tabs": 18,
+      "py": 1457,
+      "sv": 1,
+      "words": 841,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 8.5,
+      "keyboard_tabs": 19,
+      "primary_y_px": 1547,
+      "scroll_viewports": 1,
+      "words": 856
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "page:courses",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 94,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 94
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "page:courses",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 108,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 108
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "page:courses",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.2,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 94,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.2,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 94
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "page:courses",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 108,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 108
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 28.8,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 7525,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 28.9,
+      "keyboard_tabs": 10,
+      "primary_y_px": 445,
+      "scroll_viewports": 0,
+      "words": 7493
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 30.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 8108,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 30.6,
+      "keyboard_tabs": 10,
+      "primary_y_px": 445,
+      "scroll_viewports": 0,
+      "words": 8072
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 51.2,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 7510,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 52,
+      "keyboard_tabs": 4,
+      "primary_y_px": 498,
+      "scroll_viewports": 0,
+      "words": 7478
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 54.1,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 8090,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 54.9,
+      "keyboard_tabs": 4,
+      "primary_y_px": 526,
+      "scroll_viewports": 0,
+      "words": 8054
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-find",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 9.6,
+      "tabs": 21,
+      "py": 687,
+      "sv": 0,
+      "words": 1628,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.6,
+      "keyboard_tabs": 21,
+      "primary_y_px": 691,
+      "scroll_viewports": 0,
+      "words": 1614
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-find",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 9.6,
+      "tabs": 21,
+      "py": 687,
+      "sv": 0,
+      "words": 1727,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.6,
+      "keyboard_tabs": 21,
+      "primary_y_px": 691,
+      "scroll_viewports": 0,
+      "words": 1713
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-find",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 10.5,
+      "tabs": 15,
+      "py": 1036,
+      "sv": 1,
+      "words": 1613,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 10.6,
+      "keyboard_tabs": 15,
+      "primary_y_px": 1064,
+      "scroll_viewports": 1,
+      "words": 1599
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-find",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 11.1,
+      "tabs": 15,
+      "py": 1069,
+      "sv": 1,
+      "words": 1709,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 11.3,
+      "keyboard_tabs": 15,
+      "primary_y_px": 1097,
+      "scroll_viewports": 1,
+      "words": 1695
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-adopt",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 6.1,
+      "tabs": 12,
+      "py": 404,
+      "sv": 0,
+      "words": 2174,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 6.1,
+      "keyboard_tabs": 12,
+      "primary_y_px": 411,
+      "scroll_viewports": 0,
+      "words": 2174
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-adopt",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 6.4,
+      "tabs": 12,
+      "py": 404,
+      "sv": 0,
+      "words": 2391,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 6.6,
+      "keyboard_tabs": 12,
+      "primary_y_px": 411,
+      "scroll_viewports": 0,
+      "words": 2391
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-adopt",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 12.4,
+      "tabs": 6,
+      "py": 444,
+      "sv": 0,
+      "words": 2159,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 12.9,
+      "keyboard_tabs": 6,
+      "primary_y_px": 451,
+      "scroll_viewports": 0,
+      "words": 2159
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-adopt",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 13.6,
+      "tabs": 6,
+      "py": 472,
+      "sv": 0,
+      "words": 2373,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 14.2,
+      "keyboard_tabs": 6,
+      "primary_y_px": 479,
+      "scroll_viewports": 0,
+      "words": 2373
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-alignment",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 9.6,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2026,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.8,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2063
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-alignment",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 9.6,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2390,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.9,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2431
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-alignment",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 16.8,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2011,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 17.8,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2048
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "page:teaching-alignment",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 19.2,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2372,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 20.2,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2413
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching-kit",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.1,
+      "tabs": 14,
+      "py": 741,
+      "sv": 0,
+      "words": 285,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.1,
+      "keyboard_tabs": 14,
+      "primary_y_px": 741,
+      "scroll_viewports": 0,
+      "words": 285
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching-kit",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.1,
+      "tabs": 14,
+      "py": 763,
+      "sv": 0,
+      "words": 308,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.1,
+      "keyboard_tabs": 14,
+      "primary_y_px": 763,
+      "scroll_viewports": 0,
+      "words": 308
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching-kit",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.7,
+      "tabs": 8,
+      "py": 1151,
+      "sv": 1,
+      "words": 270,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.7,
+      "keyboard_tabs": 8,
+      "primary_y_px": 1173,
+      "scroll_viewports": 1,
+      "words": 270
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:teaching-kit",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.8,
+      "tabs": 8,
+      "py": 1284,
+      "sv": 1,
+      "words": 290,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.9,
+      "keyboard_tabs": 8,
+      "primary_y_px": 1312,
+      "scroll_viewports": 1,
+      "words": 290
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:instructors",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.5,
+      "tabs": 14,
+      "py": 644,
+      "sv": 0,
+      "words": 422,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.6,
+      "keyboard_tabs": 14,
+      "primary_y_px": 661,
+      "scroll_viewports": 0,
+      "words": 426
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:instructors",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.6,
+      "tabs": 14,
+      "py": 644,
+      "sv": 0,
+      "words": 492,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.7,
+      "keyboard_tabs": 14,
+      "primary_y_px": 661,
+      "scroll_viewports": 0,
+      "words": 497
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:instructors",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.7,
+      "tabs": 14,
+      "py": 997,
+      "sv": 1,
+      "words": 422,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.8,
+      "keyboard_tabs": 14,
+      "primary_y_px": 1048,
+      "scroll_viewports": 1,
+      "words": 426
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:instructors",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.9,
+      "tabs": 14,
+      "py": 997,
+      "sv": 1,
+      "words": 492,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3,
+      "keyboard_tabs": 14,
+      "primary_y_px": 1073,
+      "scroll_viewports": 1,
+      "words": 497
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:submissions",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3.5,
+      "tabs": 15,
+      "py": 1357,
+      "sv": 1,
+      "words": 719,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.8,
+      "keyboard_tabs": 15,
+      "primary_y_px": 1515,
+      "scroll_viewports": 1,
+      "words": 805
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:submissions",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 3.6,
+      "tabs": 15,
+      "py": 1354,
+      "sv": 1,
+      "words": 789,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.9,
+      "keyboard_tabs": 15,
+      "primary_y_px": 1561,
+      "scroll_viewports": 1,
+      "words": 884
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:submissions",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.9,
+      "tabs": 9,
+      "py": 1911,
+      "sv": 2,
+      "words": 704,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.4,
+      "keyboard_tabs": 9,
+      "primary_y_px": 2246,
+      "scroll_viewports": 2,
+      "words": 790
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:submissions",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 5.4,
+      "tabs": 9,
+      "py": 2070,
+      "sv": 2,
+      "words": 771,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.9,
+      "keyboard_tabs": 9,
+      "primary_y_px": 2449,
+      "scroll_viewports": 3,
+      "words": 866
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:evaluation",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 15,
+      "tabs": 12,
+      "py": 1876,
+      "sv": 2,
+      "words": 3664,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 15.6,
+      "keyboard_tabs": 25,
+      "primary_y_px": 2270,
+      "scroll_viewports": 2,
+      "words": 3791
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:evaluation",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 15.4,
+      "tabs": 12,
+      "py": 1901,
+      "sv": 2,
+      "words": 4009,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 16,
+      "keyboard_tabs": 25,
+      "primary_y_px": 2365,
+      "scroll_viewports": 2,
+      "words": 4223
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:evaluation",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 23.8,
+      "tabs": 12,
+      "py": 3463,
+      "sv": 4,
+      "words": 3664,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 25.9,
+      "keyboard_tabs": 25,
+      "primary_y_px": 4373,
+      "scroll_viewports": 5,
+      "words": 3791
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 491,
+    "row": "page:evaluation",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 26,
+      "tabs": 12,
+      "py": 3587,
+      "sv": 4,
+      "words": 4009,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 28.5,
+      "keyboard_tabs": 25,
+      "primary_y_px": 4621,
+      "scroll_viewports": 5,
+      "words": 4223
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:scenario-studio",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.6,
+      "tabs": 71,
+      "py": 2751,
+      "sv": 3,
+      "words": 946,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.7,
+      "keyboard_tabs": 72,
+      "primary_y_px": 2816,
+      "scroll_viewports": 3,
+      "words": 959
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:scenario-studio",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4.8,
+      "tabs": 71,
+      "py": 2868,
+      "sv": 3,
+      "words": 1062,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.8,
+      "keyboard_tabs": 72,
+      "primary_y_px": 2935,
+      "scroll_viewports": 3,
+      "words": 1075
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:scenario-studio",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 203,
+      "err": "primary action #st-body-add: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 2.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 214
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #st-body-add: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:scenario-studio",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 227,
+      "err": "primary action #st-body-add: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 2.6,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 238
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #st-body-add: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:composer",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.2,
+      "tabs": 11,
+      "py": 315,
+      "sv": 0,
+      "words": 1933,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.3,
+      "keyboard_tabs": 12,
+      "primary_y_px": 350,
+      "scroll_viewports": 0,
+      "words": 1902
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:composer",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4.3,
+      "tabs": 11,
+      "py": 315,
+      "sv": 0,
+      "words": 2059,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.4,
+      "keyboard_tabs": 12,
+      "primary_y_px": 375,
+      "scroll_viewports": 0,
+      "words": 2028
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:composer",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 4.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 395,
+      "err": "primary action #cp-new: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 4.3,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 400
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #cp-new: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:composer",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 429,
+      "err": "primary action #cp-new: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 4.5,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 434
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #cp-new: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-builder",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 5.1,
+      "tabs": 12,
+      "py": 292,
+      "sv": 0,
+      "words": 993,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.1,
+      "keyboard_tabs": 13,
+      "primary_y_px": 326,
+      "scroll_viewports": 0,
+      "words": 997
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-builder",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 5.1,
+      "tabs": 12,
+      "py": 292,
+      "sv": 0,
+      "words": 1104,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.2,
+      "keyboard_tabs": 13,
+      "primary_y_px": 326,
+      "scroll_viewports": 0,
+      "words": 1108
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-builder",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 7.2,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 708,
+      "err": "primary action #cb-example: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 7.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 712
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #cb-example: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-builder",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 7.5,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 800,
+      "err": "primary action #cb-example: the control is not rendered"
+    },
+    "after": {
+      "height_viewports": 7.7,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 804
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": "primary action #cb-example: the control is not rendered"
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-packages",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.1,
+      "tabs": 12,
+      "py": 432,
+      "sv": 0,
+      "words": 142,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.1,
+      "keyboard_tabs": 12,
+      "primary_y_px": 432,
+      "scroll_viewports": 0,
+      "words": 142
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-packages",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.1,
+      "tabs": 12,
+      "py": 457,
+      "sv": 0,
+      "words": 167,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.1,
+      "keyboard_tabs": 12,
+      "primary_y_px": 457,
+      "scroll_viewports": 0,
+      "words": 167
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-packages",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.5,
+      "tabs": 6,
+      "py": 618,
+      "sv": 0,
+      "words": 127,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.5,
+      "keyboard_tabs": 6,
+      "primary_y_px": 642,
+      "scroll_viewports": 0,
+      "words": 127
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 492,
+    "row": "page:course-packages",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.5,
+      "tabs": 6,
+      "py": 642,
+      "sv": 0,
+      "words": 149,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.6,
+      "keyboard_tabs": 6,
+      "primary_y_px": 642,
+      "scroll_viewports": 0,
+      "words": 149
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:validation",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 52.9,
+      "tabs": 12,
+      "py": 655,
+      "sv": 0,
+      "words": 11543,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 60.8,
+      "keyboard_tabs": 14,
+      "primary_y_px": 575,
+      "scroll_viewports": 0,
+      "words": 14063
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:validation",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 53,
+      "tabs": 12,
+      "py": 655,
+      "sv": 0,
+      "words": 11572,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 60.9,
+      "keyboard_tabs": 14,
+      "primary_y_px": 628,
+      "scroll_viewports": 0,
+      "words": 14098
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:validation",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 92.7,
+      "tabs": 6,
+      "py": 1060,
+      "sv": 1,
+      "words": 11038,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 99.7,
+      "keyboard_tabs": 8,
+      "primary_y_px": 907,
+      "scroll_viewports": 1,
+      "words": 13295
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:validation",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 93,
+      "tabs": 6,
+      "py": 1085,
+      "sv": 1,
+      "words": 11064,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 100,
+      "keyboard_tabs": 8,
+      "primary_y_px": 977,
+      "scroll_viewports": 1,
+      "words": 13327
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": 0,
+      "primary_y_px": 0,
+      "scroll_viewports": 0
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:glossary",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 16.5,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2740,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 17.5,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2889
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:glossary",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 17.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 3027,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 18.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 3183
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:glossary",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 20.9,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 2725,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 22.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 2846
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 495,
+    "row": "page:glossary",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 22,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 3009,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 23.7,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 3135
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-investigations",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 5.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 1080,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.8,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 1132
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-investigations",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 5.5,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 1157,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 6.1,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 1209
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-investigations",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 7.9,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 1065,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 8.9,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 1117
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-investigations",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 8.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 1139,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 9.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 1191
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-activities",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 1.6,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 238,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.8,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 238
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-activities",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 1.7,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 261,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 1.8,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 261
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-activities",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 223,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.3,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 223
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 490,
+    "row": "family:teaching-activities",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 243,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 243
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:library-sequence",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 814,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.3,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 850
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:library-sequence",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 3.1,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 851,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 892
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:library-sequence",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 5.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 799,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.6,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 835
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:library-sequence",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 5.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 833,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 5.6,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 874
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "route:observatory-guide",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 2.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 732,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.3,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 732
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "route:observatory-guide",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 2.3,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 805,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 2.3,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 805
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "route:observatory-guide",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3.9,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 717,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 3.9,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 717
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 493,
+    "row": "route:observatory-guide",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 4,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 787,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 787
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:course",
+    "viewport": "1366x800",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 3.9,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 597,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 628
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:course",
+    "viewport": "1366x800",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 3.9,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 659,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 4.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 695
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:course",
+    "viewport": "375x812",
+    "locale": "en",
+    "runs": 3,
+    "before": {
+      "h": 5.7,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 597,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 6.4,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 628
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  },
+  {
+    "prompt": 489,
+    "row": "route:course",
+    "viewport": "375x812",
+    "locale": "es",
+    "runs": 3,
+    "before": {
+      "h": 6.2,
+      "tabs": null,
+      "py": null,
+      "sv": null,
+      "words": 659,
+      "err": null
+    },
+    "after": {
+      "height_viewports": 6.9,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null,
+      "words": 695
+    },
+    "spread": {
+      "height_viewports": 0,
+      "keyboard_tabs": null,
+      "primary_y_px": null,
+      "scroll_viewports": null
+    },
+    "error": null
+  }
+]

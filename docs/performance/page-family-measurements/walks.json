@@ -1,0 +1,646 @@
+[
+  {
+    "walk": "courses by keyboard at 1366x800 in en",
+    "test": "a student opens the example course and continues",
+    "status": "passed",
+    "notes": [
+      "tabs|to the example course: 15",
+      "first-screen|first screen: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "tabs|to Continue: 9"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 1366x800 in en",
+    "test": "the first screen of each of the six built-in courses, recorded",
+    "status": "passed",
+    "notes": [
+      "first-screen|intro-astronomy: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|astronomy-semester: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|solar-system-and-the-sun: title in (109 to 159 px); progress in (173 to 207 px); Continue in (173 to 207 px); first unit in (267 to 311 px)",
+      "first-screen|stellar-astrophysics: title in (109 to 159 px); progress in (173 to 207 px); Continue in (173 to 207 px); first unit in (267 to 311 px)",
+      "first-screen|observing-lab: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|upper-level-modules: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 1366x800 in en",
+    "test": "a student goes to the first unit of the course",
+    "status": "passed",
+    "notes": ["tabs|to the first unit: 10"]
+  },
+  {
+    "walk": "teaching by keyboard at 1366x800 in en",
+    "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+    "status": "passed",
+    "notes": [
+      "tabs|to the first found investigation: 21",
+      "tabs|to the hand-out (make an activity): 27"
+    ]
+  },
+  {
+    "walk": "teaching by keyboard at 1366x800 in en",
+    "test": "an instructor uses the first built-in course as is",
+    "status": "passed",
+    "notes": ["tabs|to the first course: 10"]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in en",
+    "test": "on the scenario studio the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+      "checks|the line once the checks are done: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in en",
+    "test": "on the investigation composer the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Checks: Checking…\"",
+      "checks|the line once the checks are done: pass, \"Checks: The investigation is valid.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in en",
+    "test": "on the course-package builder the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Checks: Checking.\"",
+      "checks|the line once the checks are done: pass, \"Checks: Nothing to fix.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 1366x800 in en",
+    "test": "Open, then the panel index, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 12",
+      "tabs|from Open to the fit summary in the panel index: 14"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 1366x800 in en",
+    "test": "Open, then Tab alone, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 12",
+      "tabs|from Open to the fit summary without the index: 20"
+    ]
+  },
+  {
+    "walk": "the labs by keyboard at 1366x800 in en",
+    "test": "Play in the 3-D lab starts and stops the system",
+    "status": "passed",
+    "notes": ["tabs|to Play: 9"]
+  },
+  {
+    "walk": "the labs by keyboard at 1366x800 in en",
+    "test": "Compute in the mission lab computes the mission again",
+    "status": "passed",
+    "notes": ["tabs|to Compute: 9"]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in en",
+    "test": "the validation page: find the area Eccentric Kepler orbit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":22,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 23"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in en",
+    "test": "the validation page: find what it does not establish",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 14"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in en",
+    "test": "the validation page: reach the control that reruns the checks",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":14,\"enters\":0,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 14"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in en",
+    "test": "the glossary: find the entry Roche limit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":2}",
+      "keys|Tab presses and other key presses: 20"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in en",
+    "test": "the glossary: find the words no longer used",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":14,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 15"
+    ]
+  },
+  {
+    "walk": "the sequence view by keyboard at 1366x800 in en",
+    "test": "a sequence opens from the start view, and its first step opens",
+    "status": "passed",
+    "notes": ["tabs|to the first sequence: 23", "tabs|to the first step: 20"]
+  },
+  {
+    "walk": "the sequence view by keyboard at 1366x800 in en",
+    "test": "a course opens from the start view",
+    "status": "passed",
+    "notes": ["tabs|to the example course: 22"]
+  },
+  {
+    "walk": "courses by keyboard at 1366x800 in es",
+    "test": "a student opens the example course and continues",
+    "status": "passed",
+    "notes": [
+      "tabs|to the example course: 15",
+      "first-screen|first screen: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "tabs|to Continue: 9"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 1366x800 in es",
+    "test": "the first screen of each of the six built-in courses, recorded",
+    "status": "passed",
+    "notes": [
+      "first-screen|intro-astronomy: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|astronomy-semester: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|solar-system-and-the-sun: title in (109 to 159 px); progress in (173 to 207 px); Continue in (173 to 207 px); first unit in (267 to 311 px)",
+      "first-screen|stellar-astrophysics: title in (109 to 159 px); progress in (173 to 207 px); Continue in (173 to 207 px); first unit in (267 to 311 px)",
+      "first-screen|observing-lab: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)",
+      "first-screen|upper-level-modules: title in (109 to 208 px); progress in (222 to 256 px); Continue in (222 to 256 px); first unit in (316 to 360 px)"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 1366x800 in es",
+    "test": "a student goes to the first unit of the course",
+    "status": "passed",
+    "notes": ["tabs|to the first unit: 10"]
+  },
+  {
+    "walk": "teaching by keyboard at 1366x800 in es",
+    "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+    "status": "passed",
+    "notes": [
+      "tabs|to the first found investigation: 21",
+      "tabs|to the hand-out (make an activity): 27"
+    ]
+  },
+  {
+    "walk": "teaching by keyboard at 1366x800 in es",
+    "test": "an instructor uses the first built-in course as is",
+    "status": "passed",
+    "notes": ["tabs|to the first course: 10"]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in es",
+    "test": "on the scenario studio the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+      "checks|the line once the checks are done: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in es",
+    "test": "on the investigation composer the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Comprobaciones: Comprobando…\"",
+      "checks|the line once the checks are done: pass, \"Comprobaciones: La investigación es válida.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 1366x800 in es",
+    "test": "on the course-package builder the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Comprobaciones: Comprobando.\"",
+      "checks|the line once the checks are done: pass, \"Comprobaciones: Nada que corregir.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 1366x800 in es",
+    "test": "Open, then the panel index, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 12",
+      "tabs|from Open to the fit summary in the panel index: 14"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 1366x800 in es",
+    "test": "Open, then Tab alone, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 12",
+      "tabs|from Open to the fit summary without the index: 20"
+    ]
+  },
+  {
+    "walk": "the labs by keyboard at 1366x800 in es",
+    "test": "Play in the 3-D lab starts and stops the system",
+    "status": "passed",
+    "notes": ["tabs|to Play: 9"]
+  },
+  {
+    "walk": "the labs by keyboard at 1366x800 in es",
+    "test": "Compute in the mission lab computes the mission again",
+    "status": "passed",
+    "notes": ["tabs|to Compute: 9"]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in es",
+    "test": "the validation page: find the area Eccentric Kepler orbit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":22,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 23"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in es",
+    "test": "the validation page: find what it does not establish",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 14"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in es",
+    "test": "the validation page: reach the control that reruns the checks",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":14,\"enters\":0,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 14"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in es",
+    "test": "the glossary: find the entry Roche limit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":2}",
+      "keys|Tab presses and other key presses: 20"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 1366x800 in es",
+    "test": "the glossary: find the words no longer used",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":14,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 15"
+    ]
+  },
+  {
+    "walk": "the sequence view by keyboard at 1366x800 in es",
+    "test": "a sequence opens from the start view, and its first step opens",
+    "status": "passed",
+    "notes": ["tabs|to the first sequence: 23", "tabs|to the first step: 20"]
+  },
+  {
+    "walk": "the sequence view by keyboard at 1366x800 in es",
+    "test": "a course opens from the start view",
+    "status": "passed",
+    "notes": ["tabs|to the example course: 22"]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in en",
+    "test": "a student opens the example course and continues",
+    "status": "passed",
+    "notes": [
+      "tabs|to the example course: 15",
+      "first-screen|first screen: title in (181 to 380 px); progress in (394 to 457 px); Continue in (423 to 457 px); first unit in (517 to 561 px)",
+      "tabs|to Continue: 9"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in en",
+    "test": "the first screen of each of the six built-in courses, recorded",
+    "status": "passed",
+    "notes": [
+      "first-screen|intro-astronomy: title in (181 to 380 px); progress in (394 to 457 px); Continue in (423 to 457 px); first unit in (517 to 561 px)",
+      "first-screen|astronomy-semester: title in (181 to 429 px); progress in (443 to 507 px); Continue in (473 to 507 px); first unit in (567 to 611 px)",
+      "first-screen|solar-system-and-the-sun: title in (181 to 280 px); progress in (294 to 358 px); Continue in (324 to 358 px); first unit in (418 to 487 px)",
+      "first-screen|stellar-astrophysics: title in (181 to 231 px); progress in (245 to 309 px); Continue in (275 to 309 px); first unit in (368 to 412 px)",
+      "first-screen|observing-lab: title in (181 to 380 px); progress in (394 to 457 px); Continue in (423 to 457 px); first unit in (517 to 561 px)",
+      "first-screen|upper-level-modules: title in (181 to 380 px); progress in (394 to 457 px); Continue in (423 to 457 px); first unit in (517 to 561 px)"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in en",
+    "test": "a student goes to the first unit of the course",
+    "status": "passed",
+    "notes": ["tabs|to the first unit: 10"]
+  },
+  {
+    "walk": "teaching by keyboard at 375x812 in en",
+    "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+    "status": "passed",
+    "notes": [
+      "tabs|to the first found investigation: 15",
+      "tabs|to the hand-out (make an activity): 21"
+    ]
+  },
+  {
+    "walk": "teaching by keyboard at 375x812 in en",
+    "test": "an instructor uses the first built-in course as is",
+    "status": "passed",
+    "notes": ["tabs|to the first course: 4"]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in en",
+    "test": "on the scenario studio the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+      "checks|the line once the checks are done: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in en",
+    "test": "on the investigation composer the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Checks: Checking…\"",
+      "checks|the line once the checks are done: pass, \"Checks: The investigation is valid.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in en",
+    "test": "on the course-package builder the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Checks: Checking.\"",
+      "checks|the line once the checks are done: pass, \"Checks: Nothing to fix.\"",
+      "tabs|to the checks line: 5"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 375x812 in en",
+    "test": "Open, then the panel index, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 6",
+      "tabs|from Open to the fit summary in the panel index: 14"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 375x812 in en",
+    "test": "Open, then Tab alone, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 6",
+      "tabs|from Open to the fit summary without the index: 20"
+    ]
+  },
+  {
+    "walk": "the labs by keyboard at 375x812 in en",
+    "test": "Play in the 3-D lab starts and stops the system",
+    "status": "passed",
+    "notes": ["tabs|to Play: 9"]
+  },
+  {
+    "walk": "the labs by keyboard at 375x812 in en",
+    "test": "Compute in the mission lab computes the mission again",
+    "status": "passed",
+    "notes": ["tabs|to Compute: 9"]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in en",
+    "test": "the validation page: find the area Eccentric Kepler orbit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":17,\"enters\":2,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 19"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in en",
+    "test": "the validation page: find what it does not establish",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 8"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in en",
+    "test": "the validation page: reach the control that reruns the checks",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":8,\"enters\":0,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 8"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in en",
+    "test": "the glossary: find the entry Roche limit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":12,\"enters\":2,\"pageDowns\":3}",
+      "keys|Tab presses and other key presses: 17"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in en",
+    "test": "the glossary: find the words no longer used",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":8,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 9"
+    ]
+  },
+  {
+    "walk": "the sequence view by keyboard at 375x812 in en",
+    "test": "a sequence opens from the start view, and its first step opens",
+    "status": "passed",
+    "notes": ["tabs|to the first sequence: 17", "tabs|to the first step: 14"]
+  },
+  {
+    "walk": "the sequence view by keyboard at 375x812 in en",
+    "test": "a course opens from the start view",
+    "status": "passed",
+    "notes": ["tabs|to the example course: 16"]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in es",
+    "test": "a student opens the example course and continues",
+    "status": "passed",
+    "notes": [
+      "tabs|to the example course: 15",
+      "first-screen|first screen: title in (181 to 429 px); progress in (443 to 507 px); Continue in (473 to 507 px); first unit in (567 to 611 px)",
+      "tabs|to Continue: 9"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in es",
+    "test": "the first screen of each of the six built-in courses, recorded",
+    "status": "passed",
+    "notes": [
+      "first-screen|intro-astronomy: title in (181 to 429 px); progress in (443 to 507 px); Continue in (473 to 507 px); first unit in (567 to 611 px)",
+      "first-screen|astronomy-semester: title in (181 to 429 px); progress in (443 to 507 px); Continue in (473 to 507 px); first unit in (567 to 611 px)",
+      "first-screen|solar-system-and-the-sun: title in (181 to 280 px); progress in (294 to 358 px); Continue in (324 to 358 px); first unit in (418 to 487 px)",
+      "first-screen|stellar-astrophysics: title in (181 to 231 px); progress in (245 to 309 px); Continue in (275 to 309 px); first unit in (368 to 412 px)",
+      "first-screen|observing-lab: title in (181 to 429 px); progress in (443 to 507 px); Continue in (473 to 507 px); first unit in (567 to 611 px)",
+      "first-screen|upper-level-modules: title in (181 to 380 px); progress in (394 to 457 px); Continue in (423 to 457 px); first unit in (517 to 561 px)"
+    ]
+  },
+  {
+    "walk": "courses by keyboard at 375x812 in es",
+    "test": "a student goes to the first unit of the course",
+    "status": "passed",
+    "notes": ["tabs|to the first unit: 10"]
+  },
+  {
+    "walk": "teaching by keyboard at 375x812 in es",
+    "test": "an instructor finds a teaching page, opens it and reaches its hand-out",
+    "status": "passed",
+    "notes": [
+      "tabs|to the first found investigation: 15",
+      "tabs|to the hand-out (make an activity): 21"
+    ]
+  },
+  {
+    "walk": "teaching by keyboard at 375x812 in es",
+    "test": "an instructor uses the first built-in course as is",
+    "status": "passed",
+    "notes": ["tabs|to the first course: 4"]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in es",
+    "test": "on the scenario studio the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+      "checks|the line once the checks are done: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in es",
+    "test": "on the investigation composer the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Comprobaciones: Comprobando…\"",
+      "checks|the line once the checks are done: pass, \"Comprobaciones: La investigación es válida.\"",
+      "tabs|to the checks line: 11"
+    ]
+  },
+  {
+    "walk": "the authoring checks line by keyboard at 375x812 in es",
+    "test": "on the course-package builder the checks line takes the reader to the checks",
+    "status": "passed",
+    "notes": [
+      "checks|the line on first sight: pass, \"Comprobaciones: Comprobando.\"",
+      "checks|the line once the checks are done: pass, \"Comprobaciones: Nada que corregir.\"",
+      "tabs|to the checks line: 5"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 375x812 in es",
+    "test": "Open, then the panel index, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 6",
+      "tabs|from Open to the fit summary in the panel index: 14"
+    ]
+  },
+  {
+    "walk": "the Observatory by keyboard at 375x812 in es",
+    "test": "Open, then Tab alone, to the fit summary",
+    "status": "passed",
+    "notes": [
+      "tabs|to Open: 6",
+      "tabs|from Open to the fit summary without the index: 20"
+    ]
+  },
+  {
+    "walk": "the labs by keyboard at 375x812 in es",
+    "test": "Play in the 3-D lab starts and stops the system",
+    "status": "passed",
+    "notes": ["tabs|to Play: 9"]
+  },
+  {
+    "walk": "the labs by keyboard at 375x812 in es",
+    "test": "Compute in the mission lab computes the mission again",
+    "status": "passed",
+    "notes": ["tabs|to Compute: 9"]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in es",
+    "test": "the validation page: find the area Eccentric Kepler orbit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":17,\"enters\":2,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 19"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in es",
+    "test": "the validation page: find what it does not establish",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 8"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in es",
+    "test": "the validation page: reach the control that reruns the checks",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":8,\"enters\":0,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 8"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in es",
+    "test": "the glossary: find the entry Roche limit",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":12,\"enters\":2,\"pageDowns\":3}",
+      "keys|Tab presses and other key presses: 17"
+    ]
+  },
+  {
+    "walk": "the reference pages by keyboard at 375x812 in es",
+    "test": "the glossary: find the words no longer used",
+    "status": "passed",
+    "notes": [
+      "find|to the target: {\"tabs\":8,\"enters\":1,\"pageDowns\":0}",
+      "keys|Tab presses and other key presses: 9"
+    ]
+  },
+  {
+    "walk": "the sequence view by keyboard at 375x812 in es",
+    "test": "a sequence opens from the start view, and its first step opens",
+    "status": "passed",
+    "notes": ["tabs|to the first sequence: 17", "tabs|to the first step: 14"]
+  },
+  {
+    "walk": "the sequence view by keyboard at 375x812 in es",
+    "test": "a course opens from the start view",
+    "status": "passed",
+    "notes": ["tabs|to the example course: 16"]
+  }
+]
