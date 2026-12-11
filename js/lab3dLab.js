@@ -1432,6 +1432,12 @@ function retranslate() {
   tell();
 }
 
+// Open the default system, then say why the address's own was not.
+//
+// The notice follows the open, which clears it.
+const openInstead = text =>
+  open(state.choice).then(() => notice(text, true, 'error'));
+
 /**
  * A link that carries a system (a scenario pack's, js/lab3d/link.js), opened
  * as a file is: through the same checks, with the reason when it is refused.
@@ -1450,10 +1456,7 @@ async function openLink(fragment) {
   } catch {
     why = 'unreadable';
   }
-  if (!found)
-    return open(state.choice).then(() =>
-      notice(t('l3.status.badLink', { why }), true, 'error')
-    );
+  if (!found) return openInstead(t('l3.status.badLink', { why }));
   state.fileSystem = found;
   $('l3-system').value = 'file';
   return open('file');
@@ -1469,12 +1472,7 @@ function openSaved(id) {
   } catch {
     /* not there, or not readable: said below */
   }
-  if (!found) {
-    // After the lab has opened one, for opening clears the notice.
-    return open(state.choice).then(() =>
-      notice(t('l3.status.noSaved'), true, 'error')
-    );
-  }
+  if (!found) return openInstead(t('l3.status.noSaved'));
   state.fileSystem = found;
   $('l3-system').value = 'file';
   return open('file');
@@ -1636,9 +1634,7 @@ async function init() {
   else if (saved) openSaved(saved);
   else if (/^#sys\d/.test(location.hash)) openLink(location.hash);
   else if (asked && asked !== state.choice && !embed)
-    open(state.choice).then(() =>
-      notice(t('l3.status.badLink', { why: asked.slice(0, 24) }), true, 'error')
-    );
+    openInstead(t('l3.status.badLink', { why: asked.slice(0, 24) }));
   else open(state.choice);
   embed?.kit.startBridge({
     options: embed.options,
