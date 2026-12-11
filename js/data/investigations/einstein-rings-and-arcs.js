@@ -42,6 +42,8 @@ const CHECKS = {
     'The three readings of one lens must come from one setting of the instrument, and some of yours were taken at different settings. Take all three again without changing a control in between.',
   mismatch:
     'One of your lenses has a total magnification that does not match the positions of its two images: for a given kind of lens, where the two images are fixes how bright they are together. Take the three readings together, at one setting, without editing them.',
+  rounded:
+    'One of your lenses has a total magnification that does not match the positions of its two images, and some of its numbers look rounded to two figures. Use the three figures the instrument prints, or take the readings with “Take reading”.',
 };
 
 /** Half a unit in the last figure the instrument prints (three significant figures). */
@@ -391,8 +393,20 @@ const EINSTEIN_RINGS_AND_ARCS = {
         if (sets.some(s => s.states.some(x => differ(x, s.states[0]))))
           return { level: 'error', message: CHECKS.mixed };
         const kinds = sets.map(s => kindsOf(s.out, s.inn, s.mu, s.states[0]));
-        if (kinds.some(k => !k.length))
-          return { level: 'error', message: CHECKS.mismatch };
+        const bad = kinds.findIndex(k => !k.length);
+        if (bad >= 0) {
+          // Typed numbers cut to two figures cannot be told from a wrong magnification: say what to do.
+          const s = sets[bad];
+          const two = x => {
+            const k = 10 ** (1 - Math.floor(Math.log10(Math.abs(x))));
+            return Math.round(x * k) / k === x;
+          };
+          const rounded = s.states.length < 3 && [s.out, s.inn, s.mu].some(two);
+          return {
+            level: 'error',
+            message: rounded ? CHECKS.rounded : CHECKS.mismatch,
+          };
+        }
         const [ka, kb] = kinds;
         if (ka.length === 1 && kb.length === 1 && ka[0] === kb[0]) {
           return {

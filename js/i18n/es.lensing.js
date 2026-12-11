@@ -174,6 +174,8 @@ export const ES_LENSING = {
     'Las tres lecturas de una lente deben salir de un mismo ajuste del instrumento, y algunas de las tuyas se tomaron con ajustes distintos. Vuelve a tomar las tres sin cambiar ningún control entre una y otra.',
   'lessonFn.oneOfYourLensesHasA256':
     'Una de tus lentes tiene una amplificación total que no corresponde a las posiciones de sus dos imágenes: para un tipo de lente dado, dónde están las dos imágenes fija cuánto brillan juntas. Toma las tres lecturas juntas, con un solo ajuste, sin editarlas.',
+  'lessonFn.oneOfYourLensesHasA237':
+    'Una de tus lentes tiene una amplificación total que no corresponde a las posiciones de sus dos imágenes, y algunos de sus números parecen redondeados a dos cifras. Usa las tres cifras que imprime el instrumento, o toma las lecturas con “Tomar la lectura”.',
   'lessonFn.theSameRingADifferentGalaxy259':
     'El mismo anillo, otra galaxia, otras imágenes: 1,5 y 0,5 radios de Einstein, y una amplificación total de 4. Para esta lente el total es 2 ÷ desplazamiento. Qué lente sea cambia lo que significa una imagen dada, así que un anillo solo no dice cómo está repartida la masa.',
   'lessonFn.thisStepStartsFromTheMass99':

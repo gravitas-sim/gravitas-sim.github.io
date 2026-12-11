@@ -491,6 +491,70 @@ describe('Einstein Rings and Arcs: the inversion', () => {
       expect(check(find, printed(exact), {}).level).toBe('ok');
     }
   });
+  // Settings across the control range (offset 0.05 to 3, mass 1 to 10^13, distance 1 kpc to 3 Gpc), so that the
+  // agreement of the three numbers does not rest on one lucky setting: small and large offsets, both kinds.
+  const POINTS = [
+    { kind: 0, logM: 0, logD: 0.5, y: 0.05 },
+    { kind: 0, logM: 6.5, logD: 3, y: 0.5 },
+    { kind: 0, logM: 11, logD: 6, y: 1.5 },
+    { kind: 0, logM: 13, logD: 6.5, y: 3 },
+  ].map(v => ({ size: 0.1, ...v }));
+  const SPHERES = [
+    { kind: 1, logM: 1, logD: 1, y: 0.05 },
+    { kind: 1, logM: 9, logD: 4.5, y: 0.3 },
+    { kind: 1, logM: 11.4, logD: 6, y: 0.6 },
+    { kind: 1, logM: 12, logD: 5.5, y: 0.95 },
+  ].map(v => ({ size: 0.1, ...v }));
+  /** The authored refusals that say the three numbers do not belong together. */
+  const INCONSISTENT =
+    /cannot be negative|zero or a negative|does not match the positions|must come from one setting/;
+  test('the agreement check passes three-figure readings of a lens at any offset in the range, taken or typed', () => {
+    for (const v of [...POINTS, ...SPHERES]) {
+      const r = reading(v);
+      const trio = x => ({
+        [`${x}_out`]: r.out,
+        [`${x}_in`]: r.inn,
+        [`${x}_mu`]: r.mu,
+      });
+      const exact = { ...trio('a'), ...trio('b') };
+      // an inner image so close to the lens that three figures cannot carry it is not asked for
+      for (const how of [
+        {},
+        Object.fromEntries(Object.keys(exact).map(k => [k, took(v)])),
+      ]) {
+        const said = check(find, printed(exact), how);
+        // the positions are not the lesson's, so the check may refuse for that, never for disagreement
+        expect(said.message).not.toMatch(INCONSISTENT);
+      }
+    }
+  });
+  test('the same settings are accepted at three figures and refused, with the rounding named, at two', () => {
+    const [ok, how] = sets(point, sphere);
+    const twoFigures = x => Number(x.toPrecision(2));
+    // positions of the lesson's target are exact at two figures; the magnifications are not
+    const typedTwo = {
+      ...ok,
+      a_mu: twoFigures(ok.a_mu),
+      b_mu: twoFigures(ok.b_mu),
+    };
+    const refused = check(find, typedTwo, {});
+    expect(refused.level).toBe('error');
+    expect(refused.message).toMatch(/rounded to two figures/);
+    expect(refused.message).toMatch(/three figures the instrument prints/);
+    expect(ES_LENSING[lessonKey(refused.message)]).toMatch(/dos cifras/);
+    expect(ES_LENSING[lessonKey(refused.message)]).toMatch(/tres cifras/);
+    // three figures pass; with the positions recorded and the magnifications typed over, two figures are refused too
+    expect(check(find, printed(ok), {}).level).toBe('ok');
+    const { a_mu, b_mu, ...positionsTaken } = how;
+    expect(check(find, printed(ok), positionsTaken).level).toBe('ok');
+    expect(check(find, typedTwo, positionsTaken).message).toMatch(
+      /rounded to two figures/
+    );
+    // a magnification that is simply wrong, at three figures, is not called rounding
+    const wrong = check(find, { ...ok, a_mu: 2.47 }, {});
+    expect(wrong.message).not.toMatch(/rounded/);
+    expect(wrong.message).toMatch(/does not match the positions/);
+  });
   test('a negative, sub-unity or absurd total magnification is refused, however the readings were taken', () => {
     const [good, how] = sets(point, sphere);
     for (const mu of [-1, 0, 0.5]) {
