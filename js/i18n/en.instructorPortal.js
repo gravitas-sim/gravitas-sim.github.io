@@ -40,16 +40,16 @@ export const EN_INSTRUCTORPORTAL = {
   'ipo.gen.curriculum.name': 'Curriculum Map',
   'ipo.gen.curriculum.text':
     'Every investigation side by side: topic, timing, difficulty, where it fits in a course, prerequisites and objectives.',
-  'ipo.gen.exoplanet.name': 'Exoplanet Observatory Guide',
+  'ipo.gen.exoplanet.name': 'Exoplanet Observatory Instructor Guide',
   'ipo.gen.exoplanet.text':
-    'The five guided investigations with real TESS light curves in /observatory/: curriculum map, data and licenses, teaching notes and assignment sheets.',
+    'The five guided investigations with real TESS light curves in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
   'ipo.gen.exoplanetKey.name': 'Exoplanet Observatory Answer Key',
   'ipo.gen.exoplanetKey.text':
     'Every step of the five investigations, answered from a reference run on the same data.',
-  'ipo.gen.populations.name': 'Stellar Populations Guide',
+  'ipo.gen.populations.name': 'Stars and Their Populations Instructor Guide',
   'ipo.gen.populations.text':
-    'The five guided investigations with real SDSS, SEGUE and TESS data and MIST models in /observatory/: curriculum map, data and licenses, teaching notes and assignment sheets.',
-  'ipo.gen.populationsKey.name': 'Stellar Populations Answer Key',
+    'The five guided investigations with real SDSS, SEGUE and TESS data and MIST models in /observatory/: curriculum map, data and licenses, teaching notes and a hand-out sheet for each investigation.',
+  'ipo.gen.populationsKey.name': 'Stars and Their Populations Answer Key',
   'ipo.gen.populationsKey.text':
     'Every step of the five investigations, answered from a reference run on the same data.',
   'ipo.teaching.name': 'Teaching with Gravitas',
@@ -62,7 +62,7 @@ export const EN_INSTRUCTORPORTAL = {
   'ipo.model.open': 'Read the model page',
   'ipo.zip.name': 'Everything, in one archive',
   'ipo.zip.text':
-    'All {n} documents as a ZIP, with each investigation’s guide and answer key in its own folder.',
+    'All {n} documents as a ZIP, with each investigation’s instructor guide and answer key in its own folder.',
   'ipo.zip.button': 'Download all instructor materials (ZIP)',
 
   // Classroom activities
@@ -72,7 +72,7 @@ export const EN_INSTRUCTORPORTAL = {
   'ipo.act.formats.many': '{n} formats',
   'ipo.act.built': 'Built from {lesson}',
   'ipo.act.noScenario': 'No fixed scenario',
-  'ipo.act.guide': 'Activity Guide, all formats (PDF)',
+  'ipo.act.guide': 'Instructor Guide, all formats (PDF)',
   'ipo.fmt.minutes': '~{n} min (estimate)',
   'ipo.fmt.worksheet': 'Student Worksheet (PDF)',
   'ipo.fmt.none': 'No worksheet: this format is projected and answered aloud.',

@@ -29,17 +29,18 @@ export const ES_INSTRUCTORPORTAL = {
   'ipo.gen.curriculum.name': 'Mapa curricular',
   'ipo.gen.curriculum.text':
     'Todas las investigaciones lado a lado: tema, duración, dificultad, dónde encajan en un curso, requisitos previos y objetivos.',
-  'ipo.gen.exoplanet.name': 'Guía del Observatorio de exoplanetas',
+  'ipo.gen.exoplanet.name': 'Guía docente del Observatorio de exoplanetas',
   'ipo.gen.exoplanet.text':
-    'Las cinco investigaciones guiadas con curvas de luz reales de TESS en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y hojas de tareas.',
+    'Las cinco investigaciones guiadas con curvas de luz reales de TESS en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
   'ipo.gen.exoplanetKey.name':
     'Clave de respuestas del Observatorio de exoplanetas',
   'ipo.gen.exoplanetKey.text':
     'Cada paso de las cinco investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
-  'ipo.gen.populations.name': 'Guía de poblaciones estelares',
+  'ipo.gen.populations.name': 'Guía docente: las estrellas y sus poblaciones',
   'ipo.gen.populations.text':
-    'Las cinco investigaciones guiadas con datos reales de SDSS, SEGUE y TESS y modelos MIST en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y hojas de tareas.',
-  'ipo.gen.populationsKey.name': 'Clave de respuestas de poblaciones estelares',
+    'Las cinco investigaciones guiadas con datos reales de SDSS, SEGUE y TESS y modelos MIST en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
+  'ipo.gen.populationsKey.name':
+    'Clave de respuestas: las estrellas y sus poblaciones',
   'ipo.gen.populationsKey.text':
     'Cada paso de las cinco investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
   'ipo.teaching.name': 'Enseñar con Gravitas',
@@ -52,7 +53,7 @@ export const ES_INSTRUCTORPORTAL = {
   'ipo.model.open': 'Leer la página del modelo',
   'ipo.zip.name': 'Todo, en un solo archivo',
   'ipo.zip.text':
-    'Los {n} documentos en un ZIP, con la guía y la clave de respuestas de cada investigación en su propia carpeta.',
+    'Los {n} documentos en un ZIP, con la guía docente y la clave de respuestas de cada investigación en su propia carpeta.',
   'ipo.zip.button': 'Descargar todos los materiales para docentes (ZIP)',
 
   'ipo.act.count': '{n} actividades, {docs} documentos',
@@ -61,7 +62,7 @@ export const ES_INSTRUCTORPORTAL = {
   'ipo.act.formats.many': '{n} formatos',
   'ipo.act.built': 'Construida a partir de {lesson}',
   'ipo.act.noScenario': 'Sin escenario fijo',
-  'ipo.act.guide': 'Guía de la actividad, todos los formatos (PDF)',
+  'ipo.act.guide': 'Guía docente, todos los formatos (PDF)',
   'ipo.fmt.minutes': '~{n} min (estimación)',
   'ipo.fmt.worksheet': 'Hoja de trabajo para estudiantes (PDF)',
   'ipo.fmt.none':
