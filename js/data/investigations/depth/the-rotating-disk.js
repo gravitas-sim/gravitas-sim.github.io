@@ -34,9 +34,9 @@ export const ROTATION_DOTS = [
 
 // How far a speed read off the plot may sit from the dots, in km/s. The
 // vertical axis runs 0 to 320 over 166 to 216 pixels, so a pixel is 1.5 to
-// 1.9 km/s and the ticks are 100 km/s apart; 15 km/s is about eight pixels on
-// the shortest plot (a few dot widths), enough to read a dot between ticks by
-// eye and less than the 18 km/s the inner dots differ from their neighbours.
+// 1.9 km/s, and its ticks are 100 km/s apart. 15 km/s is about eight pixels on
+// the shortest plot, a few dot widths: enough to read a dot between ticks by
+// eye, and far less than the 70 to 100 km/s by which the swapped readings miss.
 export const READING_SLACK = 15;
 
 /**
