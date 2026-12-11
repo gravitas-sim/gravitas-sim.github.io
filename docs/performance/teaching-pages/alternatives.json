@@ -1,0 +1,242 @@
+[
+ {
+  "row": "find",
+  "alt": "A",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 691,
+  "wholly_in_first_screen": true,
+  "tabs": 21,
+  "height_viewports": 9.6
+ },
+ {
+  "row": "find",
+  "alt": "B",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 615,
+  "wholly_in_first_screen": true,
+  "tabs": 17,
+  "height_viewports": 9.5
+ },
+ {
+  "row": "find",
+  "alt": "C",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 603,
+  "wholly_in_first_screen": true,
+  "tabs": 13,
+  "height_viewports": 9.5
+ },
+ {
+  "row": "adopt",
+  "alt": "A",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 724,
+  "wholly_in_first_screen": true,
+  "tabs": 21,
+  "height_viewports": 6.1
+ },
+ {
+  "row": "adopt",
+  "alt": "B",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 545,
+  "wholly_in_first_screen": true,
+  "tabs": 12,
+  "height_viewports": 6.1
+ },
+ {
+  "row": "adopt",
+  "alt": "C",
+  "viewport": "1366x800",
+  "locale": "en",
+  "y": 621,
+  "wholly_in_first_screen": true,
+  "tabs": 13,
+  "height_viewports": 6
+ },
+ {
+  "row": "find",
+  "alt": "A",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 691,
+  "wholly_in_first_screen": true,
+  "tabs": 21,
+  "height_viewports": 9.6
+ },
+ {
+  "row": "find",
+  "alt": "B",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 615,
+  "wholly_in_first_screen": true,
+  "tabs": 17,
+  "height_viewports": 9.5
+ },
+ {
+  "row": "find",
+  "alt": "C",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 603,
+  "wholly_in_first_screen": true,
+  "tabs": 13,
+  "height_viewports": 9.5
+ },
+ {
+  "row": "adopt",
+  "alt": "A",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 724,
+  "wholly_in_first_screen": true,
+  "tabs": 21,
+  "height_viewports": 6.6
+ },
+ {
+  "row": "adopt",
+  "alt": "B",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 545,
+  "wholly_in_first_screen": true,
+  "tabs": 12,
+  "height_viewports": 6.6
+ },
+ {
+  "row": "adopt",
+  "alt": "C",
+  "viewport": "1366x800",
+  "locale": "es",
+  "y": 621,
+  "wholly_in_first_screen": true,
+  "tabs": 13,
+  "height_viewports": 6.5
+ },
+ {
+  "row": "find",
+  "alt": "A",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 1064,
+  "wholly_in_first_screen": false,
+  "tabs": 15,
+  "height_viewports": 10.6
+ },
+ {
+  "row": "find",
+  "alt": "B",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 879,
+  "wholly_in_first_screen": false,
+  "tabs": 11,
+  "height_viewports": 10.4
+ },
+ {
+  "row": "find",
+  "alt": "C",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 719,
+  "wholly_in_first_screen": true,
+  "tabs": 7,
+  "height_viewports": 10.2
+ },
+ {
+  "row": "adopt",
+  "alt": "A",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 1280,
+  "wholly_in_first_screen": false,
+  "tabs": 15,
+  "height_viewports": 12.9
+ },
+ {
+  "row": "adopt",
+  "alt": "B",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 818,
+  "wholly_in_first_screen": false,
+  "tabs": 6,
+  "height_viewports": 12.9
+ },
+ {
+  "row": "adopt",
+  "alt": "C",
+  "viewport": "375x812",
+  "locale": "en",
+  "y": 886,
+  "wholly_in_first_screen": false,
+  "tabs": 7,
+  "height_viewports": 12.4
+ },
+ {
+  "row": "find",
+  "alt": "A",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 1097,
+  "wholly_in_first_screen": false,
+  "tabs": 15,
+  "height_viewports": 11.3
+ },
+ {
+  "row": "find",
+  "alt": "B",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 913,
+  "wholly_in_first_screen": false,
+  "tabs": 11,
+  "height_viewports": 11
+ },
+ {
+  "row": "find",
+  "alt": "C",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 752,
+  "wholly_in_first_screen": true,
+  "tabs": 7,
+  "height_viewports": 10.8
+ },
+ {
+  "row": "adopt",
+  "alt": "A",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 1333,
+  "wholly_in_first_screen": false,
+  "tabs": 15,
+  "height_viewports": 14.2
+ },
+ {
+  "row": "adopt",
+  "alt": "B",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 871,
+  "wholly_in_first_screen": false,
+  "tabs": 6,
+  "height_viewports": 14.2
+ },
+ {
+  "row": "adopt",
+  "alt": "C",
+  "viewport": "375x812",
+  "locale": "es",
+  "y": 939,
+  "wholly_in_first_screen": false,
+  "tabs": 7,
+  "height_viewports": 13.8
+ }
+]

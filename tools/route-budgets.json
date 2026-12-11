@@ -68,11 +68,11 @@
         "requests": 10
       },
       "studio": {
-        "kb": 1041.8,
+        "kb": 1042.5,
         "requests": 55
       },
       "composer": {
-        "kb": 553.8,
+        "kb": 554.5,
         "requests": 32
       },
       "course-builder": {
@@ -88,11 +88,11 @@
         "requests": 11
       },
       "lab3d-lab": {
-        "kb": 822.1,
+        "kb": 822.2,
         "requests": 36
       },
       "lab3d-guide": {
-        "kb": 1001.5,
+        "kb": 1001.7,
         "requests": 41
       },
       "mission": {
@@ -194,15 +194,15 @@
         "requests": 4
       },
       "studio": {
-        "kb": 236.3,
+        "kb": 236.4,
         "requests": 3
       },
       "composer": {
-        "kb": 299.9,
+        "kb": 300.1,
         "requests": 16
       },
       "course-builder": {
-        "kb": 752.0,
+        "kb": 752.1,
         "requests": 14
       },
       "course-home": {

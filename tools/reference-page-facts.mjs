@@ -231,16 +231,49 @@ function keyboardPlan() {
     let cost;
     let how;
     const det = a.closest('details:not([open])');
+    // The stop that is the last before the link's own (its summary, for a
+    // link in a closed disclosure) and the presses after it.
+    let own = a;
+    let after = 1;
     if (det) {
-      const summary = det.querySelector('summary');
+      own = det.querySelector('summary');
+      // A disclosure that is not drawn at this width (the phone's copy of a
+      // list the wide layout shows open) is no route: its summary has no Tab
+      // stop, and counting it made the wide figure for the area list 5.
+      if (!tabs.includes(own)) continue;
       const inside = [...det.querySelectorAll('a[href], button')];
-      cost = tabs.indexOf(summary) + 1 + 1 + inside.indexOf(a) + 1 + 1;
+      after = 1 + inside.indexOf(a) + 1 + 1;
       how = 'Tab to the contents disclosure, Enter, Tab to the link, Enter';
-    } else {
-      const i = tabs.indexOf(a);
-      if (i < 0) continue;
-      cost = i + 1 + 1;
-      how = `Tab x${i + 1}, Enter`;
+    }
+    const iOwn = tabs.indexOf(own);
+    if (iOwn < 0) continue;
+    cost = iOwn + 1 + after;
+    if (!det) how = `Tab x${iOwn + 1}, Enter`;
+    // Enter on a link that leads to a place moves the Tab order to that place,
+    // so the next Tab is the first stop after it: a task link at the top, then
+    // Tab on from where it lands, can be cheaper than Tab from the top to the
+    // link itself.
+    for (const l of document.querySelectorAll('a[href^="#"]')) {
+      // Only the page's own links: the skip link at the top would take the
+      // header's stops out of every figure, and the record counts them.
+      if (l === a || !tabs.includes(l) || l.closest('summary')) continue;
+      if (!l.closest('main')) continue;
+      const lid = decodeURIComponent(l.getAttribute('href').slice(1));
+      const place = lid ? document.getElementById(lid) : null;
+      if (!place || place === target || place.getClientRects().length === 0)
+        continue;
+      const first = tabs.findIndex(
+        el =>
+          place === el ||
+          place.contains(el) ||
+          Boolean(place.compareDocumentPosition(el) & 4 /* following */)
+      );
+      if (first < 0 || first > iOwn) continue;
+      const hop = tabs.indexOf(l) + 1 + 1 + (iOwn - first + 1) + after;
+      if (hop < cost) {
+        cost = hop;
+        how = `Tab x${tabs.indexOf(l) + 1}, Enter "${(l.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 30)}", Tab on x${iOwn - first + 1}${det ? ', Enter, Tab to the link' : ''}, Enter`;
+      }
     }
     const entry = {
       id,
@@ -264,6 +297,9 @@ async function keyboardWalk(page, fact) {
   await page.evaluate(() => {
     window.scrollTo(0, 0);
     document.activeElement?.blur?.();
+    // The pointer walk before this one may have opened a disclosure; the
+    // keyboard reader starts from the page as it loads.
+    for (const d of document.querySelectorAll('details[open]')) d.open = false;
   });
   const s = await page.evaluate(probeState, fact);
   if (s.inView) return { events: 0, route: [] };

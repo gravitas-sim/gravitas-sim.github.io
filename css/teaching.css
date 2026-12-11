@@ -475,6 +475,12 @@
   .teach-activity-fallback {
     border-left: 3px solid var(--warning);
   }
+  /* Where landOnActivity (js/teachingPage.js) puts the reader. */
+  .teach-activity,
+  .teach-activity-format,
+  .teach-activity-fallback {
+    scroll-margin-top: var(--space-4);
+  }
 
   @media (max-width: 767px) {
     .teach-activity-formats {

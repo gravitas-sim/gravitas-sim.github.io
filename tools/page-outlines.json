@@ -137,7 +137,7 @@
       "path": "/glossary/",
       "scope": "page",
       "h1": "The words Gravitas uses",
-      "headings": "1 2 3 2+ 3+ 2+",
+      "headings": "1 2+ 3+ 2+",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
@@ -474,13 +474,13 @@
       "path": "/validation/",
       "scope": "page",
       "h1": "What Gravitas Has Been Checked Against",
-      "headings": "1 2+ 3 2 3+ 2+ 3+ 2",
+      "headings": "1 2 3 2 3+ 2+ 3+ 2",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
-        "region+",
+        "region",
         "navigation:On this page",
         "contentinfo"
       ]

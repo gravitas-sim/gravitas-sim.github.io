@@ -710,6 +710,24 @@ function renderActivities() {
   }
 }
 
+/**
+ * Bring the reader to what the address named: the line that says what was not
+ * found, else the format asked for, else the activity. Once, when the page
+ * opens; an address with a fragment is left to the browser.
+ */
+function landOnActivity() {
+  if (!activityRoute?.asked || location.hash) return;
+  const note = $('activityFallback');
+  const target =
+    (!note?.hidden && note) ||
+    document.querySelector('.teach-activity-format.is-selected') ||
+    $('teachActivities').children[ACTIVITIES.indexOf(activityRoute.activity)];
+  if (!target) return;
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView();
+}
+
 function renderPatterns() {
   const grid = $('teachPatterns');
   if (!grid) return;
@@ -1061,6 +1079,7 @@ export async function initTeachingPage() {
   activityRoute = routeFor(location.search);
   await useLanguage(preferred());
   renderAll();
+  landOnActivity();
   mountShell({
     onLanguage: async id => {
       await useLanguage(id);

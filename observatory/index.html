@@ -26,6 +26,7 @@
       .ow-index { margin: var(--space-4) 0 }
       .ow-ix-title { margin: 0 0 var(--space-2); font-weight: var(--weight-semibold) }
       .ow-ix-groups { display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)) }
+      .ow-ix-more { margin: var(--space-3) 0 0 }
       .ow-ix-label { margin: 0; color: var(--text-secondary); font-size: var(--text-sm); text-transform: uppercase; letter-spacing: .04em }
       .ow-index ul { list-style: none; margin: 0; padding: 0 }
       .ow-ix-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); padding: 0.0625rem 0 }
@@ -352,179 +353,13 @@ try {
         Real observations, and your own files, as a plot, a table and an
         image at once.
       </p>
-      <p>
-        <a href="../catalog/" data-i18n="obs.catalog"
-          >Install more data from the catalog</a
-        >
-      </p>
-
-      <section class="ui-card" aria-labelledby="obsOpenTitle">
-        <h2 id="obsOpenTitle" data-i18n="obs.open.title">
-          Open an observation
-        </h2>
-        <div class="ui-grid is-end">
-          <label class="ui-field">
-            <span data-i18n="obs.open.fixture">A real observation</span>
-            <select class="ui-select" id="obsFixture"></select>
-          </label>
-          <div>
-            <button
-              id="obsOpen"
-              class="ui-button"
-              type="button"
-              data-i18n="obs.open.button"
-            >
-              Open
-            </button>
-          </div>
-        </div>
-        <label class="ui-field" style="margin-top: var(--space-4)">
-          <span data-i18n="obs.import.file">Or import your own file</span>
-          <input
-            class="ui-file"
-            id="obsFile"
-            type="file"
-            accept=".csv,.tsv,.txt,.json,.fits,.fit,.fts,.png,.jpg,.jpeg,text/csv,text/tab-separated-values,application/json,image/png,image/jpeg"
-            aria-describedby="obsImportHint"
-          />
-        </label>
-        <p id="obsImportHint" class="ui-hint" data-i18n="obs.import.hint">
-          CSV, tab- or semicolon-separated text, or JSON, up to 5 MB and
-          200,000 rows; or a FITS image, PNG or JPEG of up to 4,194,304
-          pixels. It stays on this device.
-        </p>
-        <p id="obsImageHelp" class="ui-hint" data-i18n="obs.import.imageHelp">
-          Images come in two kinds. A FITS frame can be quantitative: its pixel
-          values measure light, and with the header and what you state about
-          it, marks, photometry and astrometry can be allowed. A PNG or a JPEG
-          is display-only: its numbers are gray levels made for the eye, so you
-          can mark it and measure it in pixels, but photometry and astrometry
-          are refused, because they need pixels that count light and positions
-          tied to the sky.
-        </p>
-        <details id="obsArchivePanel" class="ui-disclosure" style="margin-top: var(--space-4)">
-          <summary id="obsArchiveSum" data-i18n="obs.arc.title">
-            Or find a star's Gaia epochs at CDS (live, opt-in)
-          </summary>
-        </details>
-        <details id="obsSeqPanel" class="ui-disclosure" style="margin-top: var(--space-4)">
-          <summary id="obsSeqSum" data-i18n="obs.sq.title">Frames to a light curve</summary>
-          <div id="obsSeqBody"><p data-i18n="obs.sq.offline"></p></div>
-        </details>
-      </section>
-
       <details id="obsGuidePanel" class="ui-card ui-disclosure ow-panel">
         <summary id="obsGuideSum" data-i18n="obs.gd.title">Guided investigations</summary>
+        <h2 class="visually-hidden" data-i18n="obs.gd.title">Guided investigations</h2>
       </details>
-
-      <section
-        id="obsImageImport"
-        class="ui-card"
-        hidden
-        aria-labelledby="obsImpTitle"
-      ></section>
-
-      <section
-        id="obsImport"
-        class="ui-card"
-        hidden
-        aria-labelledby="obsImportTitle"
-      >
-        <h2 id="obsImportTitle" tabindex="-1" data-i18n="obs.import.title">
-          Check what you are importing
-        </h2>
-        <ul id="obsImportProblems" class="ui-alert is-error" role="alert" hidden></ul>
-        <div id="obsImportForm">
-          <p id="obsImportSummary"></p>
-          <ul id="obsImportComments" class="ui-hint" hidden></ul>
-          <div class="ui-table-wrap is-numeric"><table id="obsPreview"></table></div>
-          <div class="ui-grid is-end">
-            <label class="ui-field">
-              <span data-i18n="obs.import.kind">What kind of data this is</span>
-              <select class="ui-select" id="obsImportKind"></select>
-            </label>
-            <label class="ui-field">
-              <span data-i18n="obs.import.titleLabel">Title</span>
-              <input class="ui-input" id="obsImportTitleIn" type="text" maxlength="120" />
-            </label>
-            <label class="ui-field">
-              <span>
-                <input id="obsDecimalComma" type="checkbox" />
-                <span data-i18n="obs.import.decimalComma"
-                  >Numbers use a decimal comma</span
-                >
-              </span>
-            </label>
-          </div>
-          <fieldset id="obsTimeFields" class="ui-fieldset" hidden>
-            <legend data-i18n="obs.import.timeTitle">The time axis</legend>
-            <div class="ui-grid is-end">
-              <label class="ui-field">
-                <span data-i18n="obs.import.timeFormat">How it counts</span>
-                <select class="ui-select" id="obsTimeFormat"></select>
-              </label>
-              <label class="ui-field">
-                <span data-i18n="obs.import.timeScale">Time scale</span>
-                <select class="ui-select" id="obsTimeScale"></select>
-              </label>
-            </div>
-          </fieldset>
-          <fieldset id="obsSpectralFields" class="ui-fieldset" hidden>
-            <legend data-i18n="obs.import.spectralTitle">The spectral axis</legend>
-            <div class="ui-grid is-end">
-              <label class="ui-field">
-                <span data-i18n="obs.import.medium">Wavelengths measured in</span>
-                <select class="ui-select" id="obsMedium"></select>
-              </label>
-              <label class="ui-field">
-                <span data-i18n="obs.import.frame">Frame</span>
-                <input
-                  class="ui-input"
-                  id="obsFrame"
-                  type="text"
-                  maxlength="60"
-                  placeholder="observed"
-                  data-i18n-placeholder="obs.import.framePlaceholder"
-                />
-              </label>
-            </div>
-          </fieldset>
-          <fieldset class="ui-fieldset">
-            <legend data-i18n="obs.import.columnsTitle">Columns</legend>
-            <p class="ui-hint" data-i18n="obs.import.unitRule">
-              Every column of numbers needs a unit. Nothing is assumed: choose
-              one, choose "no unit" for a ratio, or say it is not stated.
-            </p>
-            <div id="obsMapping"></div>
-          </fieldset>
-          <div class="ui-toolbar">
-            <button
-              id="obsImportGo"
-              class="ui-button"
-              type="button"
-              data-i18n="obs.import.go"
-            >
-              Import
-            </button>
-            <button
-              id="obsImportCancel"
-              class="ui-button"
-              type="button"
-              data-i18n="obs.import.cancel"
-            >
-              Cancel
-            </button>
-          </div>
-        </div>
-      </section>
 
       <section id="obsWork" hidden aria-labelledby="obsTitle">
         <h2 id="obsTitle" tabindex="-1"></h2>
-        <dl id="obsSource" class="ui-meta"></dl>
-        <details id="obsSeeingPanel" class="ui-card ui-disclosure ow-panel" open>
-          <summary id="obsSeeingSum" data-i18n="obs.seeing.title">What you are seeing</summary>
-          <ul id="obsSeeing"></ul>
-        </details>
 
         <div id="obsAxes" class="ui-grid is-end">
           <label class="ui-field">
@@ -537,11 +372,6 @@ try {
           </label>
         </div>
 
-        <p id="obsKeys" class="ui-hint" data-i18n="obs.keys">
-          Drag across the plot or the image, or click the table, to select.
-          With the keyboard: arrow keys move, Shift with an arrow selects,
-          Space adds or removes one, Escape clears.
-        </p>
         <div class="ow-views">
           <div>
             <figure id="obsPlotBox">
@@ -567,6 +397,11 @@ try {
               ></canvas>
               <ul id="obsLegend" class="ui-legend is-stacked"></ul>
             </figure>
+            <p id="obsKeys" class="ui-hint" data-i18n="obs.keys">
+              Drag across the plot or the image, or click the table, to select.
+              With the keyboard: arrow keys move, Shift with an arrow selects,
+              Space adds or removes one, Escape clears.
+            </p>
             <p id="obsReadout" class="ui-hint"></p>
           </div>
           <div>
@@ -612,6 +447,12 @@ try {
           </div>
         </div>
 
+        <dl id="obsSource" class="ui-meta"></dl>
+        <details id="obsSeeingPanel" class="ui-card ui-disclosure ow-panel" open>
+          <summary id="obsSeeingSum" data-i18n="obs.seeing.title">What you are seeing</summary>
+          <ul id="obsSeeing"></ul>
+        </details>
+
         <nav id="obsIndex" class="ui-card ow-index" aria-labelledby="obsIndexName">
           <p id="obsIndexName" class="ow-ix-title" data-i18n="obs.ix.title">Panels, by what they are for</p>
           <div class="ow-ix-groups">
@@ -653,6 +494,7 @@ try {
               </ul>
             </div>
           </div>
+          <p class="ow-ix-more"><a href="#obsOpenTitle" data-i18n="obs.open.title">Open an observation</a></p>
         </nav>
 
         <details id="obsChangesPanel" class="ui-card ui-disclosure ow-panel">
@@ -892,6 +734,167 @@ try {
           </button>
         </div>
         <p id="obsImageSaveNote" class="ui-hint" hidden></p>
+      </section>
+
+      <section class="ui-card" aria-labelledby="obsOpenTitle">
+        <h2 id="obsOpenTitle" data-i18n="obs.open.title">
+          Open an observation
+        </h2>
+        <div class="ui-grid is-end">
+          <label class="ui-field">
+            <span data-i18n="obs.open.fixture">A real observation</span>
+            <select class="ui-select" id="obsFixture"></select>
+          </label>
+          <div>
+            <button
+              id="obsOpen"
+              class="ui-button"
+              type="button"
+              data-i18n="obs.open.button"
+            >
+              Open
+            </button>
+          </div>
+        </div>
+        <p>
+          <a href="../catalog/" data-i18n="obs.catalog"
+            >Install more data from the catalog</a
+          >
+        </p>
+        <label class="ui-field" style="margin-top: var(--space-4)">
+          <span data-i18n="obs.import.file">Or import your own file</span>
+          <input
+            class="ui-file"
+            id="obsFile"
+            type="file"
+            accept=".csv,.tsv,.txt,.json,.fits,.fit,.fts,.png,.jpg,.jpeg,text/csv,text/tab-separated-values,application/json,image/png,image/jpeg"
+            aria-describedby="obsImportHint"
+          />
+        </label>
+        <p id="obsImportHint" class="ui-hint" data-i18n="obs.import.hint">
+          CSV, tab- or semicolon-separated text, or JSON, up to 5 MB and
+          200,000 rows; or a FITS image, PNG or JPEG of up to 4,194,304
+          pixels. It stays on this device.
+        </p>
+        <p id="obsImageHelp" class="ui-hint" data-i18n="obs.import.imageHelp">
+          Images come in two kinds. A FITS frame can be quantitative: its pixel
+          values measure light, and with the header and what you state about
+          it, marks, photometry and astrometry can be allowed. A PNG or a JPEG
+          is display-only: its numbers are gray levels made for the eye, so you
+          can mark it and measure it in pixels, but photometry and astrometry
+          are refused, because they need pixels that count light and positions
+          tied to the sky.
+        </p>
+        <details id="obsArchivePanel" class="ui-disclosure" style="margin-top: var(--space-4)">
+          <summary id="obsArchiveSum" data-i18n="obs.arc.title">
+            Or find a star's Gaia epochs at CDS (live, opt-in)
+          </summary>
+        </details>
+        <details id="obsSeqPanel" class="ui-disclosure" style="margin-top: var(--space-4)">
+          <summary id="obsSeqSum" data-i18n="obs.sq.title">Frames to a light curve</summary>
+          <div id="obsSeqBody"><p data-i18n="obs.sq.offline"></p></div>
+        </details>
+      </section>
+
+      <section
+        id="obsImageImport"
+        class="ui-card"
+        hidden
+        aria-labelledby="obsImpTitle"
+      ></section>
+
+      <section
+        id="obsImport"
+        class="ui-card"
+        hidden
+        aria-labelledby="obsImportTitle"
+      >
+        <h2 id="obsImportTitle" tabindex="-1" data-i18n="obs.import.title">
+          Check what you are importing
+        </h2>
+        <ul id="obsImportProblems" class="ui-alert is-error" role="alert" hidden></ul>
+        <div id="obsImportForm">
+          <p id="obsImportSummary"></p>
+          <ul id="obsImportComments" class="ui-hint" hidden></ul>
+          <div class="ui-table-wrap is-numeric"><table id="obsPreview"></table></div>
+          <div class="ui-grid is-end">
+            <label class="ui-field">
+              <span data-i18n="obs.import.kind">What kind of data this is</span>
+              <select class="ui-select" id="obsImportKind"></select>
+            </label>
+            <label class="ui-field">
+              <span data-i18n="obs.import.titleLabel">Title</span>
+              <input class="ui-input" id="obsImportTitleIn" type="text" maxlength="120" />
+            </label>
+            <label class="ui-field">
+              <span>
+                <input id="obsDecimalComma" type="checkbox" />
+                <span data-i18n="obs.import.decimalComma"
+                  >Numbers use a decimal comma</span
+                >
+              </span>
+            </label>
+          </div>
+          <fieldset id="obsTimeFields" class="ui-fieldset" hidden>
+            <legend data-i18n="obs.import.timeTitle">The time axis</legend>
+            <div class="ui-grid is-end">
+              <label class="ui-field">
+                <span data-i18n="obs.import.timeFormat">How it counts</span>
+                <select class="ui-select" id="obsTimeFormat"></select>
+              </label>
+              <label class="ui-field">
+                <span data-i18n="obs.import.timeScale">Time scale</span>
+                <select class="ui-select" id="obsTimeScale"></select>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset id="obsSpectralFields" class="ui-fieldset" hidden>
+            <legend data-i18n="obs.import.spectralTitle">The spectral axis</legend>
+            <div class="ui-grid is-end">
+              <label class="ui-field">
+                <span data-i18n="obs.import.medium">Wavelengths measured in</span>
+                <select class="ui-select" id="obsMedium"></select>
+              </label>
+              <label class="ui-field">
+                <span data-i18n="obs.import.frame">Frame</span>
+                <input
+                  class="ui-input"
+                  id="obsFrame"
+                  type="text"
+                  maxlength="60"
+                  placeholder="observed"
+                  data-i18n-placeholder="obs.import.framePlaceholder"
+                />
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="ui-fieldset">
+            <legend data-i18n="obs.import.columnsTitle">Columns</legend>
+            <p class="ui-hint" data-i18n="obs.import.unitRule">
+              Every column of numbers needs a unit. Nothing is assumed: choose
+              one, choose "no unit" for a ratio, or say it is not stated.
+            </p>
+            <div id="obsMapping"></div>
+          </fieldset>
+          <div class="ui-toolbar">
+            <button
+              id="obsImportGo"
+              class="ui-button"
+              type="button"
+              data-i18n="obs.import.go"
+            >
+              Import
+            </button>
+            <button
+              id="obsImportCancel"
+              class="ui-button"
+              type="button"
+              data-i18n="obs.import.cancel"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
       </section>
       <p id="obsStatus" class="visually-hidden" role="status" aria-live="polite"></p>
     </main>

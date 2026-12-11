@@ -138,9 +138,9 @@
       "redesign": "LANDED",
       "owner": 493,
       "supporting": [452],
-      "reason": "An opened observation lists its panels by job in one index (look, measure, compare, bring in more) with each panel's state: open, closed, or not available for this observation and why (D-R4-493-01; direction chosen, D-R4-DIRECTION-01). Page length for the TESS light curve, panels closed, local headless Chromium, viewport heights: 3.83 to 4.33 at 1366x800 and 5.20 to 6.08 at 375x812 in English; the first measuring control stays at y 1330 and 2084 (the index sits under the plot, not above it). Open item: that control is still about 1.7 and 2.6 screens down, below the launcher; moving the launcher is a script change in a module at its ceiling.",
+      "reason": "An opened observation lists its panels by job in one index (look, measure, compare, bring in more) with each panel's state: open, closed, or not available for this observation and why (D-R4-493-01; direction chosen, D-R4-DIRECTION-01). Composition repaired in D-R4-412O-01 to -09: the guided investigations (one closed line) come first, then an opened observation (title, axis choice, plot, selection; provenance and 'What you are seeing' under the plot), then the launcher that opened it, in markup order, so reading order and focus order agree. Cost, on the closed page: Open moves from y 441 to 487 at 1366x800 and from 577 and 602 to 634 and 659 at 375x812 (English and Spanish), still in the first screen, with the same Tab presses (12 and 6) and the same page length (1.4, 1.4, 1.9 and 2.0 viewport heights). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-01",
       "note": "",
       "measure": [
         {
@@ -165,7 +165,7 @@
       "redesign": "LANDED",
       "owner": 494,
       "supporting": [422],
-      "reason": "The four fieldsets sit two across at a desktop width in their own order, and What to measure, the price line and Run share the last cell, so Run follows the price line and is at y 836 (it was 1050) at 1366 in English: not in the first 800 px, one short scroll; the page keeps the four fieldsets in order and folds no input, and the price line stays a stated limit directly above Run. On a phone the fieldsets stack and Run is where it was (about 1930 px).",
+      "reason": "The four fieldsets sit two across at a desktop width in their own order, and What to measure, the price line and Run share the last cell, so Run follows the price line and is at y 836 (it was 1050) at 1366 in English: not in the first 800 px, one short scroll; the page keeps the four fieldsets in order and folds no input, and the price line stays a stated limit directly above Run. On a phone the fieldsets stack and Run is where it was (about 1930 px). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Run at y 836 at 1366 (English; 861 in Spanish) and 1,930 at 375 (2,070), 22 and 16 Tab presses, page 1.9 and 3.4 viewport heights; unchanged.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -242,11 +242,11 @@
       "primary_action": "Show or hide the figure controls (#fbControls)",
       "job": "workspace",
       "template": "ui-page is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages. Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the page is 2.6 viewport heights at 1366 and 3.9 to 4.0 at 375; the named control, the play controls choice, is 19 Tab presses and 1,147 px away at 1366 (one scroll) and 13 presses and 1,353 px (1,425 in Spanish) at 375, and every figure is identical before and after the authoring change; the page holds no check model and gains none, and its 72rem width stays as recorded (D-R4-492-03). Walked by keyboard at both widths in both languages: Tab reaches the choice, Space turns it off and the embed markup says controls=none; axe finds nothing on the page. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -273,7 +273,7 @@
       "redesign": "LANDED",
       "owner": 494,
       "supporting": [],
-      "reason": "Play, Step and Restart are under the title, the three panel buttons one step away, and the language bar, note, intro and the link to the kernel's diagnostics (with a sentence on what is there) are below the view. Play is at y 202 at 1366 and 322 at 375 (it was 560 and 1540). The view pad, canvas keys and the embedded figure are unchanged.",
+      "reason": "Play, Step and Restart are under the title, the three panel buttons one step away, and the language bar, note, intro and the link to the kernel's diagnostics (with a sentence on what is there) are below the view. Play is at y 202 at 1366 and 322 at 375 (it was 560 and 1540). The view pad, canvas keys and the embedded figure are unchanged. Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Play at y 202 at 1366 and 322 at 375 in both languages, 9 Tab presses at both widths, no scroll; page 2.9 and 4.4 viewport heights (Spanish 3.0 and 4.6); unchanged.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -296,13 +296,13 @@
       "primary_action": "Run the chosen problem (#lb-go)",
       "job": "reference",
       "template": "ui-page",
-      "disposition": "REVISED",
-      "redesign": "LANDED",
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 494,
       "supporting": [],
-      "reason": "A sentence at the top says what the page checks and links to the 3-D lab (the lab links back). The run control moved 462 to 487 px at 1366 and 874 to 924 at 375 in English because of that sentence, and the page has one more Tab stop; the page is not recomposed as a check sheet here.",
+      "reason": "The foundations landed (a sentence at the top says what the page checks and links to the 3-D lab; the lab links back; Run at y 487 at 1366 and 924 at 375 in English, 16 Tab presses, page 1.4 and 2.1 viewport heights). Recomposing the page is not built: no direction is recorded for a page that is run and then read for a verdict, so three arrangements were measured after a run and the choice is recorded in D-R4-412L-02 with a recommendation (the verdict first, B). Measured as built after a run: the first check verdict is at y 1,043 at 1366 (1.3 screens) and 1,611 at 375 (2.0 screens); the arrangements put it at 715 or 537 and at 1,200 or 1,253. Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Found and not repaired: the two path plots stay empty or a single line for R3 and R5 (R5 is the problem the page opens on), because the reference problems' own run options record no positions for R3 and one sample for R5 (js/lab3d/references.js, which this change does not touch).",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412L-02",
       "note": "",
       "measure": [
         {
@@ -327,7 +327,7 @@
       "redesign": "LANDED",
       "owner": 494,
       "supporting": [],
-      "reason": "Compute the mission, Save the plan and Evidence are under the title, then the not-for alert (unchanged), the intro, the language bar, the note and the link row with a sentence pointing to the core's diagnostics. The plan's fieldsets sit two across in their order, no panel added or removed. Compute is at y 202 at 1366 and 371 at 375 (it was 1640 and 2648).",
+      "reason": "Compute the mission, Save the plan and Evidence are under the title, then the not-for alert (unchanged), the intro, the language bar, the note and the link row with a sentence pointing to the core's diagnostics. The plan's fieldsets sit two across in their order, no panel added or removed. Compute is at y 202 at 1366 and 371 at 375 (it was 1640 and 2648). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Compute at y 202 at 1366 and 371 at 375 (Spanish 421), 9 Tab presses at both widths, no scroll; page 9.1 and 12.5 viewport heights (Spanish 9.5 and 13.4); unchanged.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -350,13 +350,13 @@
       "primary_action": "Compute the transfer (#mn-transfer-go)",
       "job": "reference",
       "template": "ui-page",
-      "disposition": "REVISED",
-      "redesign": "LANDED",
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 494,
       "supporting": [],
-      "reason": "A sentence at the top says what the page checks and links to the mission lab (the lab links back); the not-for alert is unchanged. Compute is at 726 px against 710 at 1366 and 1497 against 1432 at 375 in English, one more Tab stop; the page is not recomposed as a check sheet here.",
+      "reason": "The foundations landed (a sentence at the top says what the page checks and links to the mission lab; the lab links back; the not-for alert is unchanged; Compute at y 726 at 1366 and 1,497 at 375 in English, 19 Tab presses, page 4.2 and 8.1 viewport heights). Recomposing the page is not built: the page holds six calculators and one set of 51 reference checks at its foot, and which of them is the page's first action is a choice of direction that DESIGN_SYSTEM.md does not record; three arrangements were measured after the checks ran and the choice is recorded in D-R4-412L-02 with a recommendation (the reference checks first, B, which also moves the named primary action). As built the first check verdict is at y 2,765 at 1366 (3.5 screens) and 5,313 at 375 (6.5 screens). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). The odd figure of the walks' note (Spanish at 1366, 5 scrolls for a control at y 776) is the tool's: the control spans 776 to 812 and straddles the bottom of the 800 px window, and the tool scrolls whole windows until the control is wholly in view, which it never is after the first; the control is reached by Tab and the page's own focus scroll. The page is not at fault.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412L-02",
       "note": "",
       "measure": [
         {
@@ -377,11 +377,11 @@
       "primary_action": "Open the example course (main a[href])",
       "job": "catalogue",
       "template": "ui-page is-narrow",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 489,
       "supporting": [424, 425],
-      "reason": "",
+      "reason": "The course home with no course open offers the example course, a course file and the course-package builder, the controls of an open course above them (D-R4-489-01, direction chosen; D-R4-412-60). Measured 2026-12-11, local headless Chromium, three passes identical (conditions in D-R4-412-60), viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 1.0, 1.0, 1.2, 1.4; the example course link, the row's primary action, at 432, 432, 676 and 777 px, 15 Tab presses from the top at both widths in both languages. Walk: a student opens the example course from this page and continues, 4 of 4 pass, 15 and 9 Tab presses. Open item, recorded and unchanged: with no course open the controls for an open course (Show, notes for instructors, Print) stand above the example link, as DESIGN_SYSTEM.md records, and there are two Open a course file buttons.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -391,7 +391,7 @@
           "path": "/course/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "a[href=\"?course=intro-astronomy\"]" }
         }
       ]
     },
@@ -435,7 +435,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [371],
-      "reason": "Quick start is step 1 and \"Why and how it works\" step 2 in the body and in the contents list; the first control of the quick start is 6 Tab presses sooner. No heading added or removed.",
+      "reason": "Quick start is step 1 and \"Why and how it works\" step 2 in the body and in the contents list; no heading added or removed. Measured with tools/surface-measure.mjs on the tree before this change and on the tip (local, headless Chromium, three passes, spread 0; docs/performance/teach-pages-measurements.md): the first control of the quick start is 44 Tab presses from the top against 50 at 1366 and 38 against 44 at 375, in both languages, and 2,611 px down against 6,542 at 1366 and 5,293 against 13,377 at 375 in English; the page is 28.9 and 52.0 viewport heights long in English before and after, and the first action (the first built-in course) is 10 Tab presses at 1366 and 4 at 375 in all three trees. The by-hand figures of D-R4-491-03 are reproduced to the digit (D-R4-412-80).",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -446,6 +446,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#teachMinimal a.is-primary" }
+        },
+        {
+          "id": "quickstart",
+          "path": "/teaching/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#teachQuickstart a" }
         }
       ]
     },
@@ -458,13 +465,13 @@
       "primary_action": "Open a found investigation",
       "job": "instructor",
       "template": "doc-main is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "Composition kept as D-R4-490-01 records it (the filters stand before the table); nothing built. Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158, service workers blocked): the first found investigation is at 691 px with 21 Tab presses at 1366 and at 1,064 px (one scroll) with 15 at 375 (Spanish 1,097 px), the page 9.6 viewport heights at 1366 and 10.6 at 375 (Spanish 11.3); the keyboard walk (an instructor finds a page, opens it and reaches its hand-out: 21 and 27 Tab presses at 1366, 15 and 21 at 375) passes in both languages at both widths. At 375 no result is on the first screen; the three alternatives measured (as built; four filters and the rest behind a shut More filters; all nine behind one shut Filters disclosure, first result at 719 px with 7 Tab presses) need a choice of composition that DESIGN_SYSTEM.md does not record, so they are put with a recommendation in D-R4-412-70 and the row stays deferred. Landed meanwhile: the measured states, the walks and the sweep of docs/performance/teaching-pages/.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-70",
       "note": "",
       "measure": [
         {
@@ -485,13 +492,13 @@
       "primary_action": "Follow the first section link",
       "job": "instructor",
       "template": "doc-main is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "Composition kept as D-R4-490-01 records it (the guide keeps its contents list before its first section); nothing built. Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158): the first contents link is at 411 px with 12 Tab presses at 1366 and 451 px with 6 at 375; the first link of the first step (Teach: one course in fifteen minutes, the first real action) is at 724 px with 21 Tab presses at 1366 and at 1,280 px (one scroll) with 15 at 375 (Spanish 1,333 px); the page is 6.1 viewport heights at 1366 and 12.9 at 375 (Spanish 6.6 and 14.2). The contents row is 114 px tall at 1366 and 398 px at 375, and the Start here heading is at 560 px at 1366 and 885 px at 375 (Spanish 913), so at 375 the first section starts below the first screen. The two alternatives measured (Start here first, then the contents row: first step link at 545 px with 12 Tab presses at 1366 and 818 px with 6 at 375; the contents row as a shut disclosure, which D-R4-490-01 chose against) are a choice of composition that DESIGN_SYSTEM.md does not record, so they are put with a recommendation in D-R4-412-71 and the row stays deferred. The walk of the guide (a section by its contents link, then the first step's link to the Teach quick start) passes in both languages at both widths.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-71",
       "note": "",
       "measure": [
         {
@@ -500,6 +507,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "nav.ad-toc a[href]" }
+        },
+        {
+          "id": "first-step",
+          "path": "/teaching/adopt/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#minimal-h ~ ol a[href]" }
         }
       ]
     },
@@ -597,7 +611,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [],
-      "reason": "No content change: the worked page under the Teach frame rule (ui-page).",
+      "reason": "No content change: the worked page under the Teach frame rule (ui-page). Measured with tools/surface-measure.mjs (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the control the row names (#includeWritten) is at 1,515 px at 1366 and 2,246 px at 375 in English, in the trees before and after the Teach frame, so that change did not move it; against the same instrument at bdd6a1af it is 1,378 and 1,958 px, and the move (+144 and +295 px at 6ae2e4445) is the class summary's statement of what it does not say, drawn before any report is read. The file chooser, where the work starts, is 11 Tab presses and 509 px at 1366 and 5 and 744 px at 375, unmoved. Recorded as a decision, not brought back (D-R4-412-84).",
       "sitemap_reason": "Kept out of search on purpose: it is under /instructors/, which robots.txt disallows, and the page carries a robots noindex meta tag.",
       "decision": "",
       "note": "",
@@ -608,6 +622,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#includeWritten" }
+        },
+        {
+          "id": "files",
+          "path": "/instructors/submissions/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#picker" }
         }
       ]
     },
@@ -624,7 +645,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [],
-      "reason": "Three task links and a contents list of its ten sections follow the lede and its note; the note and the ethics section stay in place.",
+      "reason": "Three task links and a contents list of its ten sections follow the lede and its note; the note and the ethics section stay in place. Measured with tools/surface-measure.mjs before and after (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the page is 15.2 to 15.6 viewport heights long at 1366 and 24.8 to 25.9 at 375 in English (not 0.5 at both: the by-hand figure of D-R4-491-02); Tab presses from the top to the first control of the first form, the concept assessment, the usability questionnaire and the export go 11 to 24, 17 to 30, 45 to 58 and 54 to 67, and by a task link or the contents, Enter and one Tab (walk, 4 widths and languages) are 10, 11, 19 and 12. The control the row names (#setting-0) goes 12 to 25 Tab presses and 1,925 to 2,270 px at 1366, 3,513 to 4,373 px at 375: the 13 links of the three tasks and the contents. Recorded as a decision, not brought back (D-R4-412-83).",
       "sitemap_reason": "The page carries a robots noindex meta tag, so it is kept out of search on purpose.",
       "decision": "",
       "note": "",
@@ -635,6 +656,34 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#setting-0" }
+        },
+        {
+          "id": "fidelity",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ek-investigations" }
+        },
+        {
+          "id": "concept",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#q01-0" }
+        },
+        {
+          "id": "usability",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#u1-0" }
+        },
+        {
+          "id": "export",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ekVersion" }
         }
       ]
     },
@@ -647,11 +696,11 @@
       "primary_action": "Add a body to the scenario (#st-body-add)",
       "job": "workspace",
       "template": "ui-page is-full",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel: a mark and a word for pass, fail or pending, and the panel's own heading and summary, so no string is new (D-R4-492-01, -412-92). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high (43 px at 375 where its sentence wraps), at y 250 at 1366 and y 380 at 375 (429 in Spanish), 11 Tab presses from the top, wholly in the first window in all 18 cells of the input counts; the page is 4.6 to 4.7 viewport heights at 1366 in English (4.8 to 4.8 in Spanish) and 2.4 to 2.4 at 375 (2.5 to 2.6); Add a body is 71 to 72 Tab presses and 2,782 to 2,818 px (2,901 to 2,937 in Spanish) at 1366, and not drawn at 375 where the page is read-only (the state `checks-line` now measures the line there). Where the aside is stacked (800 by 900) the Checks heading was 4 PageDown presses away and the line shows the state in the first window. The aside's order did not change. The keyboard walk takes the reader from the line to the Checks heading at both widths in both languages, at 200 percent zoom (683 by 400) and with text spacing; the line is pending while the page checks (repaired, D-R4-412-91) and was below the first screen of a phone in Spanish (moved under the title, D-R4-412-92); axe finds nothing on the page in four themes and two languages. The page opens with its line failing (4 problems), the page's own account of its starting state. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -662,6 +711,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#st-body-add" }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "[data-checks-line] a" }
         }
       ]
     },
@@ -674,11 +730,11 @@
       "primary_action": "Start a new investigation (#cp-new)",
       "job": "workspace",
       "template": "ui-page is-full",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel (D-R4-492-01, -412-92), and the aside is ordered by tier (D-R4-492-02). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high at y 250 at 1366 and 429 at 375, 11 Tab presses from the top; the page is 4.3 to 4.3 viewport heights (English; 4.4 to 4.4 in Spanish) at 1366 and 4.3 to 4.3 (4.5 to 4.5) at 375; Start a new investigation is 11 to 12 Tab presses and 316 to 354 px (341 to 379) at 1366, not drawn at 375 (read-only). Aside, English, px from its top: Preview 561 to 164 (in the first window at 1366, 0 PageDown), Changes 2,094 to 701, Translation 443 to 819, Estimates 164 to 937 (it was in the first window at 1366 and is not), Publish, Answer key and Report 118 further; PageDown presses to every panel in turn 18 to 18 at 375 and 39 to 40 at 800 (Preview 2 to 1, Changes 4 to 2, Translation 1 to 2, Estimates 1 to 2, Publish 2 to 3 at 375): two panels sooner, three later, none folded. D-R4-492-02's reversal condition (a panel that now needs more events) is met for Translation, Estimates and Publish, and the choice to keep or reverse is the maintainer's (D-R4-412-90). Walked by keyboard at both widths in both languages, at 200 percent zoom and with text spacing; the line is pending while the page checks (D-R4-412-91); axe finds nothing on the page. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -689,6 +745,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#cp-new" }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/lesson/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "[data-checks-line] a" }
         }
       ]
     },
@@ -701,11 +764,11 @@
       "primary_action": "Load the example course (#cb-example)",
       "job": "workspace",
       "template": "ui-page is-full",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel (D-R4-492-01, -412-92), and the aside is ordered by tier (D-R4-492-02). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high at y 204 at 1366 and 265 at 375, 11 Tab presses from the top (5 at 375); the page is 5.1 to 5.1 viewport heights (5.1 to 5.2 in Spanish) at 1366 and 7.3 to 7.4 (7.7 to 7.7) at 375; Load the example course is 12 to 13 Tab presses and 292 to 330 px at 1366, not drawn at 375 (read-only). Aside, English, px from its top: Preview 3,750 to 164 (first control 124 to 71 Tab presses at 1366, 63 to 10 at 375; 7 to 1 PageDown at 375), Changes 4,448 to 861 (7 to 2), and the panels that moved down: Translation 646 to 979, Time 416 to 1,097, Pins and upgrades 164 to 1,327 (it was in the first window at 1366 and is not), What it depends on 764 to 1,580, Links 2,318 to 3,133; PageDown presses to every panel in turn 25 to 18 at 375 and 50 to 51 at 800: two panels sooner, four to five later, none folded. D-R4-492-02's reversal condition is met for the four that moved down, and the choice to keep or reverse is the maintainer's (D-R4-412-90). Walked by keyboard at both widths in both languages, at 200 percent zoom and with text spacing; the line is pending while the page checks (D-R4-412-91); axe finds nothing on the page. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -716,6 +779,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#cb-example" }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/course/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "[data-checks-line] a" }
         }
       ]
     },
@@ -728,11 +798,11 @@
       "primary_action": "Make a package (#pkMake)",
       "job": "workspace",
       "template": "ui-page",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages. Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the page is 1.1 viewport heights at 1366 and 1.5 to 1.6 at 375, Open and check it is 12 Tab presses and 432 px (457 in Spanish) away at 1366 and 6 and 642 px at 375, and every figure is identical before and after the authoring change; the page holds no check model and gains none, and its 64rem width stays as recorded (D-R4-492-03). Walked by keyboard at both widths in both languages: Tab reaches the link box, a link typed there and Tab reach Open and check it, and Enter says in the status what a link that is not an investigation was; axe finds nothing on the page. Nothing is changed here. Not run: a valid link walked by keyboard (e2e/packKey.spec.js and e2e/remixDelivery.spec.js carry it by pointer), a real phone, a screen reader.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -786,7 +856,7 @@
       "redesign": "LANDED",
       "owner": 495,
       "supporting": [454],
-      "reason": "The page opens with three tasks and the pass count and date read from the results; the contents reach every area (its check count beside it) and the limits in one action; the area list is a closed disclosure at 375. Composition recorded in DESIGN_SYSTEM.md (Reference page, for finding); register rows D-R4-DIRECTION-03 and D-R4-495-01.",
+      "reason": "The page opens with a card of three tasks: the run button itself (its note, progress and result), the list of areas (a closed disclosure inside the task at 375, a link to the open two-column list in the contents from 768) and the limits, with the pass count and date read from the results. Keyboard events from the top of the page (tools/reference-page-facts.mjs, corrected; before the redesign, tip, repair): area 12, 13 and 11 at 375 and 17, 17 and 17 at 1366; limits 11, 8 and 8 and 17, 14 and 14; rerun 1, 6 and 0 and 0, 0 and 0. Tab presses to Run all checks (tools/surface-measure.mjs, three passes): 6, 8 and 5 at 375 and 12, 14 and 11 at 1366. Length in viewport heights: 99.2, 99.7 and 99.4 at 375 and 59.5, 60.8 and 60.7 at 1366; 75 more checks and one more area account for 6.6 and 6.5 of the 7.9 and 7.0 the checkpoint quotes and the first build of the card for the rest, so the length is recorded, not brought back. Walks (e2e/pageFamilyWalks.spec.js): 88 of 88 at both widths in both languages; axe, reflow at 320, forced colours and target size green for the page. Composition in DESIGN_SYSTEM.md (Reference page, for finding); register rows D-R4-DIRECTION-03, D-R4-495-01 and D-R4-412R-01 to -03; figures and conditions in docs/performance/reference-page-costs.md. NOT RUN: a phone, a screen reader, a fluent Spanish reader, 200 percent zoom and text spacing.",
       "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. The page carries a canonical link to its own address.",
       "decision": "",
       "note": "",
@@ -813,7 +883,7 @@
       "redesign": "LANDED",
       "owner": 495,
       "supporting": [454],
-      "reason": "The page opens with one line naming what it holds (counts computed by its generator), three tasks and a contents list of its five sections and seven topics; every id is kept and the words that stay gained ids. Register rows D-R4-DIRECTION-03 and D-R4-495-01.",
+      "reason": "The page opens with one line naming what it holds (counts computed by its generator), a card of three tasks that are links, the first holding the seven topics, and a contents list of its five sections; every id is kept and the words that stay have ids. The card on the tip showed its own markup as text and had no link (tools/glossary.mjs escaped it); it is written with markup now, by the generator. Keyboard events from the top of the page (corrected tool; before the redesign, tip, repair): the entry Roche limit 9, 11 and 9 at 375 and 15, 17 and 15 at 1366; the words no longer used 16, 9 and 13 and 21, 15 and 19. Length in viewport heights: 21.3, 22.4 and 22.4 at 375 and 16.7, 17.5 and 17.5 at 1366, recorded as the price of the opening the direction asks for. Walks (e2e/pageFamilyWalks.spec.js): 88 of 88 at both widths in both languages; axe, reflow at 320, forced colours and target size green for the page. Composition in DESIGN_SYSTEM.md (Reference page, for finding); register rows D-R4-DIRECTION-03, D-R4-495-01 and D-R4-412R-01 to -03; figures and conditions in docs/performance/reference-page-costs.md. NOT RUN: a phone, a screen reader, a fluent Spanish reader, 200 percent zoom and text spacing.",
       "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. The page carries a canonical link to its own address.",
       "decision": "",
       "note": "",
@@ -836,13 +906,13 @@
       "primary_action": "Read or print the manual",
       "job": "reference",
       "template": "PDF in the browser viewer",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 495,
       "supporting": [],
-      "reason": "",
+      "reason": "The manual review (item 7a) is deferred to the maintainer. The manual is hand-written LaTeX (manual/gravitas-user-manual.tex) with facts.tex, scenarios.tex and investigations.tex written by npm run manual, and no LaTeX engine is installed on the build host, so the PDF cannot be regenerated here. The stale statements D-R4-495-03 lists (the header menu in section 3.1, the first-visit front door, the sentences that name Library and My work) need the hand-written text corrected and the PDF regenerated. npm run manual:check passes: the PDF matches the application's generated facts. The page has no measured state: it is the browser's PDF viewer. Recorded as D-R4-495-03 says, which is PROPOSED; D-R4-412R-04 records this deferral and is PROPOSED too.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-495-03",
       "note": "",
       "measure": []
     },
@@ -891,7 +961,7 @@
       "redesign": "LANDED",
       "owner": 490,
       "supporting": [],
-      "reason": "One order for all 146 pages (the 4 that point to a moved investigation keep their single section): title, lede, Start and Preview, the facts, a labelled contents row, the hand-out and the instructor materials, then the long sections with the step outline before what is marked. Start is in the first screen at 1366 and 375 px on the sampled pages; the composition is recorded in DESIGN_SYSTEM.md (Instructor page for preparing and reviewing).",
+      "reason": "One order for all 146 pages (the 4 that point to a moved investigation keep their single section): title, lede, Start and Preview, the facts, a labelled contents row, the hand-out and the instructor materials, then the long sections with the step outline before what is marked; the composition is recorded in DESIGN_SYSTEM.md (Instructor page for preparing and reviewing). All 146 pages were opened in a browser (1366x800 and 375x812, both languages, 584 cells): Start is wholly on the first screen on 146 of 146 at 1366 (bottom edge at most 580 px, 13 Tab presses) and on 141 of 146 in English and 135 of 146 in Spanish at 375 (7 Tab presses); the cells that miss are the pages with a long lede, whose Start bottom edge is 824 to 969 px of 812 (the Library summary is the lede; one runs to 641 px at 375 in Spanish), put to the maintainer in D-R4-412-72. The hand-out link is at 1,149 to 1,369 px (27 Tab presses) at 1366 and 2,053 px at the median at 375 (21 Tab presses) on the 120 pages that carry one. No page scrolls sideways, every contents link reaches a drawn heading, no id repeats, each page has one h1, no script or console error; axe with no rule off (wcag2a to wcag22aa and best-practice) reports 0 violations on all 149 pages at 1024 (English Midnight, Spanish Midnight, English Daylight) and at 375.",
       "sitemap_reason": "",
       "decision": "",
       "note": "Each lesson batch (content prompts) also changes this surface without closing it.",
@@ -901,7 +971,7 @@
           "path": "/teaching/investigation/a-binary-stars-orbit/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "main a.ui-button.is-primary" }
         }
       ]
     },
@@ -923,7 +993,7 @@
       "redesign": "LANDED",
       "owner": 490,
       "supporting": [421],
-      "reason": "The start actions of each format sit directly under the lede, before the facts; the question and the formats keep their two headings.",
+      "reason": "The start actions of each format sit directly under the lede, before the facts; the question and the formats keep their two headings. The 3 pages were opened in a browser (1366x800 and 375x812, both languages): the first format's Open it is wholly on the first screen on all 12 cells (bottom edge 546 to 574 px at 1366 and 633 to 666 px at 375; 14 Tab presses at 1366 and 8 at 375), the pages are 1.5 to 1.8 viewport heights at 1366 and 2.1 to 2.4 at 375, no sideways scroll, no script or console error, axe 0 violations at 1024 and 375; the keyboard walk from the page to the activity opening passes in both languages at both widths.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -933,7 +1003,7 @@
           "path": "/teaching/activity/orbital-speed/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "main table a.ui-button" }
         }
       ]
     },
@@ -1015,13 +1085,13 @@
       "primary_action": "Follow an ordered path of investigations",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 489,
       "supporting": [426],
-      "reason": "",
+      "reason": "Landed: each card of a sequence carries its place in the whole sequence and one line says how many are finished and which comes next (D-R4-489-01). Measured 2026-12-11, three passes identical (conditions in D-R4-412-60), /library/?sequence=the-sky&group=sequence, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 3.3, 3.4, 5.6, 5.6; the first step link, the row's primary action and a whole card, at 687, 687, 1025 and 1025 px, 485 and 431 px high, 20 and 14 Tab presses; the group title at 552 and 764 px and the progress line at 652 and 990 px (below the first screen at 375). Walk: a sequence opens from the start view and its first step opens, 4 of 4 pass. Not landed: the path does not begin the page, because the Library's Find card (197 px at 1366, 386 at 375) stands above it, and no direction is recorded for where that card goes in a sequence view. The measured alternatives and the recommendation (the Find card collapsed behind its own heading while a sequence is open) are in D-R4-412-62; the Library frame's composition is the coordinator's to decide.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-62",
       "note": "",
       "measure": [
         {
@@ -1029,7 +1099,7 @@
           "path": "/library/?sequence=the-sky&group=sequence",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "#libResults .lib-group ol > li a.lib-link" }
         }
       ]
     },
@@ -1155,13 +1225,13 @@
       "primary_action": "Open a lesson at any step with the author overlay (or the student view)",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed and walked by keyboard at 1366 by 800 and 375 by 812 in both languages (Tab reaches the step box in 3 presses at 1366 and 4 at 375, a typed number and Enter move the lesson, Next is 2 presses on). Defect found: at 1366 by 800, 1366 by 900 and 1024 by 768 the authoring bar is squeezed to 41 px of its 185 (its own top padding): it is a flex item with the default shrink in a lesson panel that is already more than full, so the step box is inside a band that scrolls; it is whole (186 px) at 1920 by 1080 and at 375. The same panel in the student view is clipped at its foot on this step at 1366 by 800 (the lesson's footer buttons begin 18 px below the panel's edge), which is the lesson panel's. Measured alternatives, by an injected rule: the bar with flex-shrink 0 is whole (186 px) and pushes the rest of the panel down 145 px; the bar with its facts and findings behind a disclosure is 75 px and needs a script change. The composition of the bar in the panel is not recorded in the design direction, so it is not chosen here: recommendation in D-R4-412-95. The bar's labels, facts and findings are English in both languages (the checker's messages are English); recorded, not changed. Captured in docs/captures/authoring-checks/states/.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-95",
       "note": "",
       "measure": []
     },
@@ -1203,21 +1273,21 @@
       "primary_action": "Follow a guided measurement",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 493,
       "supporting": [413, 414, 415, 416],
-      "reason": "",
+      "reason": "With ?guide=<id> the guide's own controls come before the launcher: its Start button (#gdStart, now the row's primary action, ledger state ready on it) is at y 912 before and 420 after at 1366x800 (inside the first screen; one scroll before, none after, 20 Tab presses before and 14 after, English and Spanish), and at 375x812 at y 1625 and 1670 before and 836 and 881 after (English, Spanish) with 2 scrolls before and 1 after and 14 Tab presses before and 8 after: still below the first screen at the phone's width by 24 and 69 px, which is the stated remaining cost (the suite and investigation choices above it are in the first screen, walk: suite at y 587 and 632). Page length unchanged (2.3, 2.3, 3.9 and 4.0 viewport heights); Open moves below the guide on this route (y 1199 at 1366). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-02",
       "note": "",
       "measure": [
         {
           "id": "guide",
           "path": "/observatory/?guide=exo-star",
           "seeds": [],
-          "ready": "main",
-          "primary": null
+          "ready": "#gdStart",
+          "primary": { "selector": "#gdStart" }
         }
       ]
     },
@@ -1235,15 +1305,23 @@
       "primary_action": "Open the named observation (as pressing Open)",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 493,
       "supporting": [],
-      "reason": "",
+      "reason": "Opening a named observation (?open=<id>, or pressing Open) now shows the work first: focus is on the observation's title and the first measuring control, the axis choice (#obsAxisX), is one Tab press away and in the first screen (ledger state added: /observatory/?open=tess-light-curve, primary #obsAxisX), at y 1569 before and 464 after at 1366x800 (English and Spanish), and at y 2705 and 2754 before and 589 and 614 after at 375x812 (English, Spanish), scrolls to bring it into view 5 and 3 before, 0 after; page length 4.6, 4.6, 7.0 and 7.2 viewport heights before, 4.7, 4.7, 7.0 and 7.2 after; with every panel closed the control was at y 1330 and 2084 (tools/observatory-states.mjs) and the plot now starts at y 504 and 687 (712 in Spanish at 375). The tool's own Tab count for this state (51 and 45 before, 52 and 46 after) is not a count from the top of the page: the page moves focus to the observation's title when it opens, so the count starts there and wraps round the document; the keyboard figures are the walk's (e2e/pageFamilyWalks.spec.js): one Tab from the title to the axis choice, and 14 from the title to the Fit summary through the panel index (unchanged), 21 by Tab alone (20 before: the index gained one link). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-01",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "open",
+          "path": "/observatory/?open=tess-light-curve",
+          "seeds": [],
+          "ready": "#obsWork:not([hidden]) #obsAxisX",
+          "primary": { "selector": "#obsAxisX" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-system",
@@ -1259,15 +1337,23 @@
       "primary_action": "Open a named 3-D system",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 494,
       "supporting": [],
-      "reason": "",
+      "reason": "Read in js/lab3dLab.js and js/figureBuilder.js, with the Library's eight routes (`/3d/?system=R1` to R8), by opening each of the eight at both widths: each opens the named system (the list shows it, the address keeps it, the system plays), Play at y 202 at 1366 and 322 at 375 and 9 Tab presses, the same as the page itself. One defect was found and repaired: any other value (R9, r3, R3 with a space) opened the default system and rewrote the address with no word to the reader. The lab now says which name it did not find and that it opened a reference system instead (the lab's own notice for a link it cannot read, `l3.status.badLink`, with the name as its reason; no string was added, so the Spanish is the catalogue's); an empty value is left as it was, and an embedded figure shows no notice. The measured state `system` is added to the row (`/3d/?system=R3`). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Two walks were added to e2e/pageFamilyWalks.spec.js (a named system opens and plays; a name the lab does not have is said and a reference system opens), eight tests at both widths in both languages. No renderer file, reference problem, guide or the address rewrite of an opened system changed.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "system",
+          "path": "/3d/?system=R3",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#l3-play" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-guide",
@@ -1347,11 +1433,11 @@
       "primary_action": "Start the first unit of the course",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 489,
       "supporting": [424, 425],
-      "reason": "",
+      "reason": "The course page opens with title, term, progress and Continue, then the units as a numbered navigation, then the controls (D-R4-489-01 and -02). The first screen holds: title, progress, Continue and the first unit link are wholly inside it for all six built-in courses at 1366 x 800 and 375 x 812 in English and Spanish (24 of 24 cells, asserted by e2e/pageFamilyWalks.spec.js), for the example course with progress seeded and for a staged draft (8 cells); the lowest first unit link ends at 360 px of 800 and 611 px of 812. Measured 2026-12-11, three passes identical (conditions in D-R4-412-60), the example course, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 4.4, 4.4, 6.4, 6.9; the first unit link, the row's primary action, at 316, 316, 575 and 625 px, 10 Tab presses. The units list's cost stands (D-R4-412-61). Walks: first unit 4 of 4 pass, the example course and Continue 4 of 4, the six-course first screen 4 of 4.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -1361,7 +1447,7 @@
           "path": "/course/?course=intro-astronomy",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "nav.ch-units a" }
         }
       ]
     },
@@ -1379,11 +1465,11 @@
       "primary_action": "Preview the draft or open the course from the link",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 489,
       "supporting": [],
-      "reason": "",
+      "reason": "?draft=1 opens the pack the course-package builder staged in this browser as the course page, the same template as route:course, or says that nothing is staged and offers the controls (D-R4-412-60). Walks: a staged draft opens with title, progress, Continue and the first unit link wholly in the first screen (4 of 4 pass at both widths in both languages; Continue after 9 Tab presses, the first unit 1 more), and an empty draft says so and offers the controls (4 of 4 pass). The measurement tool cannot stage a draft, so no page length is recorded for this state; the figures of route:course are the template's.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -1403,15 +1489,25 @@
       "primary_action": "Run a demonstration here",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 491,
       "supporting": [421],
-      "reason": "",
+      "reason": "An address that names a format, an activity, or one that is not there, now lands on it: the page brings into view and focuses the line that says what was not found, else the format asked for, else the activity, once when it opens, and leaves an address with a fragment to the browser (js/teachingPage.js, landOnActivity; css/teaching.css). Before, the format was 9,322 px down at 1366 (59 Tab presses) and 18,755 px at 375 (53) in English and the line 7,621 px down, with nothing at the top to show the address was read; now (walks by keyboard, 4 widths and languages, 24 of 24; e2e/pageFamilyWalks.spec.js) the card or the line is in the first screen (top at 16 to 17 px) and one Tab press reaches Start, which opens the lesson. axe: no violation on the four landings at both widths in both languages. The tool's figure for Tab presses from the top reads 246 and 240 after, because a browser keeps the landing as the start of sequential navigation; the page's length and the card's position are unchanged (docs/performance/teach-pages-measurements.md, D-R4-412-81).",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "format",
+          "path": "/teaching/?activity=orbital-speed&format=lab",
+          "seeds": [],
+          "ready": ".teach-activity-format.is-selected",
+          "primary": {
+            "selector": ".teach-activity-format.is-selected .teach-activity-launch"
+          }
+        }
+      ]
     },
     {
       "id": "mode:home-introduction",
@@ -1667,9 +1763,9 @@
       "redesign": "LANDED",
       "owner": 493,
       "supporting": [],
-      "reason": "The 17 disclosure panels keep their ids, order and content; each is now one link and one key from the panel index (Tab presses from Open to the Fit panel: 37 before, 18 to its index entry plus Enter and Enter, D-R4-493-01).",
+      "reason": "The 17 disclosure panels keep their ids, order and content; each is now one link and one key from the panel index (Tab presses from Open to the Fit panel: 37 before D-R4-493-01, 14 to its index entry from the observation's title, then Enter and Enter; 21 by Tab alone, 20 before D-R4-412O-05 added the index's link to the launcher). Walk: e2e/pageFamilyWalks.spec.js, both widths, both languages.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412O-05",
       "note": "",
       "measure": []
     },
@@ -1704,13 +1800,13 @@
       "primary_action": "Open a guide, key, note or worksheet",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 491,
       "supporting": [],
-      "reason": "",
+      "reason": "Judged from js/instructorPortal.js alone: the unlocked view was not opened, measured or walked (no passphrase, no gated document). The code draws nine general cards, three activity cards with six formats and then one card for every one of 120 investigations, none paged, behind at least 18 stops before the investigation search, and builds every one of its strings in English in a page whose static text is in both languages. Its composition is a choice DESIGN_SYSTEM.md does not record for this view, and a redesign cannot be walked without the passphrase, so the foundations (frame, public part, bilingual static text) stand and the redesign is deferred; the alternatives and the recommendation are in D-R4-412-82 and docs/performance/teach-pages-measurements.md.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-82",
       "note": "",
       "measure": []
     },
@@ -2108,11 +2204,11 @@
       "primary_action": "Keep one version",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed in the course builder at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -2132,11 +2228,11 @@
       "primary_action": "Keep one version",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed in the scenario studio at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -2156,11 +2252,11 @@
       "primary_action": "Keep one version",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed in the composer at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -2317,11 +2413,11 @@
       "primary_action": "Open the named draft",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 492,
       "supporting": [],
-      "reason": "",
+      "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages: ?open=<id> opens the saved draft the id names in the scenario studio, the composer and the course builder, and a name the browser does not hold opens the last draft saved (js/studioPage.js, js/composerPage.js, js/coursePage.js). Walked at both widths in both languages for each builder (e2e/pageFamilyWalks.spec.js): the draft is made in a window wide enough to edit and opened at the walk's width, a phone reading it. Nothing is changed here. The route has no measured state of its own (the tool seeds only the introduction keys). Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -2341,11 +2437,11 @@
       "primary_action": "Add the named item to the draft",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 489,
       "supporting": [],
-      "reason": "",
+      "reason": "?add=<investigation> or ?activity=<fragment> on the course-package builder puts the named item in the draft with its pin recorded, and a name that is no investigation adds nothing (D-R4-412-60). Walks: ?add=keplers-laws leaves exactly that lesson in the draft, read from storage (4 of 4 pass at both widths in both languages; 20 Tab presses to the syllabus link at 1366 and 7 at 375), and an unknown name adds nothing (4 of 4 pass). The page is page:course-builder's (owner 492), whose length and checks are measured there; the builder is read-only on a phone and shows the added item in its changes list. The ?activity= form is not walked here; its link is checked in e2e/instructorFlow.spec.js.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -2394,15 +2490,23 @@
       "primary_action": "Filter the finder",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "A walk by keyboard and a measurement of the filtered address /teaching/find/?level=intro&chapter=3 (1366x800 and 375x812, English and Spanish): the address sets both filters before anything is pressed, the count line reads the shown and total rows, every row left holds both choices, a change by keyboard moves the address and keeps the other filter, and Clear filters empties the address and returns focus to Level. The first found investigation is at 691 px with 22 Tab presses at 1366 (Clear filters is one more stop) and at 1,064 px with 16 at 375; the page is 2.4 viewport heights at 1366 and 3.1 at 375 (Spanish 3.3) with the choices applied. Nothing to change; if the filters move behind a disclosure (D-R4-412-70) the disclosure must open when the address carries a filter.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "filtered",
+          "path": "/teaching/find/?level=intro&chapter=3",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#adTable tbody tr:not([hidden]) a[href]" }
+        }
+      ]
     }
   ]
 }

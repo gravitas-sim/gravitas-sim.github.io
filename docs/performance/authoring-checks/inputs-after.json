@@ -1,0 +1,1373 @@
+{
+ "root": "/home/user/gravitas-sim.github.io",
+ "rows": [
+  {
+   "builder": "studio",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 579,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 88
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 911,
+     "aside_y": 349,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 92
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 1322,
+     "aside_y": 760,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Checks: 4 problem(s) to fix before the scenario can be saved.",
+    "state": "fail",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 539,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 686,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 68
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 1222,
+     "aside_y": 701,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 1340,
+     "aside_y": 819,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 1458,
+     "aside_y": 937,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 1738,
+     "aside_y": 1216,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 71
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -522,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 2055,
+     "aside_y": 1533,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 2546,
+     "aside_y": 2024,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 75
+    }
+   ],
+   "line": {
+    "text": "Checks: The investigation is valid.",
+    "state": "pass",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "1366x800",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 511,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 658,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 71
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 1356,
+     "aside_y": 861,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 1474,
+     "aside_y": 979,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 1592,
+     "aside_y": 1097,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 1822,
+     "aside_y": 1327,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 2074,
+     "aside_y": 1580,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 3628,
+     "aside_y": 3133,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 73
+    }
+   ],
+   "line": {
+    "text": "Checks: Nothing to fix.",
+    "state": "pass",
+    "y": 202,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "studio",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 621,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 88
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 973,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 92
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 1384,
+     "aside_y": 780,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.",
+    "state": "fail",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 605,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 752,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 68
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 1289,
+     "aside_y": 701,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 1407,
+     "aside_y": 819,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 1525,
+     "aside_y": 937,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 1805,
+     "aside_y": 1216,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 71
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -588,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 2122,
+     "aside_y": 1533,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 2613,
+     "aside_y": 2024,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 75
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: La investigación es válida.",
+    "state": "pass",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "1366x800",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 511,
+     "aside_y": 17,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 658,
+     "aside_y": 164,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": 71
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 1356,
+     "aside_y": 861,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 1474,
+     "aside_y": 979,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 1592,
+     "aside_y": 1097,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 1822,
+     "aside_y": 1327,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 2074,
+     "aside_y": 1580,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 3702,
+     "aside_y": 3207,
+     "at_rest": false,
+     "page_downs": null,
+     "tabs": 73
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: Nada que corregir.",
+    "state": "pass",
+    "y": 202,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "studio",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 3670,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 88
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 3903,
+     "aside_y": 250,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 92
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 4578,
+     "aside_y": 925,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Checks: 4 problem(s) to fix before the scenario can be saved.",
+    "state": "fail",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 3419,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 3566,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 68
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 4304,
+     "aside_y": 903,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 4422,
+     "aside_y": 1021,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 4540,
+     "aside_y": 1139,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 4770,
+     "aside_y": 1368,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 71
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -3402,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 5025,
+     "aside_y": 1623,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 5388,
+     "aside_y": 1986,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 75
+    }
+   ],
+   "line": {
+    "text": "Checks: The investigation is valid.",
+    "state": "pass",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "800x900",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 4131,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 4278,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 71
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 5425,
+     "aside_y": 1311,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 5543,
+     "aside_y": 1429,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 5661,
+     "aside_y": 1547,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 5866,
+     "aside_y": 1752,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 6078,
+     "aside_y": 1964,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 7041,
+     "aside_y": 2927,
+     "at_rest": false,
+     "page_downs": 8,
+     "tabs": 73
+    }
+   ],
+   "line": {
+    "text": "Checks: Nothing to fix.",
+    "state": "pass",
+    "y": 202,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "studio",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 3861,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 88
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 4094,
+     "aside_y": 250,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 92
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 4768,
+     "aside_y": 925,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.",
+    "state": "fail",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 3506,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 3653,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 68
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 4391,
+     "aside_y": 903,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 4509,
+     "aside_y": 1021,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 4627,
+     "aside_y": 1139,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 4857,
+     "aside_y": 1368,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 71
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -3489,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 5112,
+     "aside_y": 1623,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 5474,
+     "aside_y": 1986,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 75
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: La investigación es válida.",
+    "state": "pass",
+    "y": 248,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "800x900",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 4131,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 4278,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 71
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 5425,
+     "aside_y": 1311,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 5543,
+     "aside_y": 1429,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 5661,
+     "aside_y": 1547,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 5866,
+     "aside_y": 1752,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 6078,
+     "aside_y": 1964,
+     "at_rest": false,
+     "page_downs": 7,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 7091,
+     "aside_y": 2976,
+     "at_rest": false,
+     "page_downs": 8,
+     "tabs": 73
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: Nada que corregir.",
+    "state": "pass",
+    "y": 202,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "studio",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Checks",
+     "y": 1013,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 14
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Preview",
+     "y": 1366,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 18
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Changes",
+     "y": 1731,
+     "aside_y": 735,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Checks: 4 problem(s) to fix before the scenario can be saved.",
+    "state": "fail",
+    "y": 378,
+    "height": 43,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Checks",
+     "y": 1095,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Preview",
+     "y": 1241,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 16
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Changes",
+     "y": 1744,
+     "aside_y": 666,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Translation",
+     "y": 1862,
+     "aside_y": 784,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimates",
+     "y": 1980,
+     "aside_y": 902,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publish",
+     "y": 2259,
+     "aside_y": 1181,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": 19
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Kept from the original, not editable here",
+     "y": 0,
+     "aside_y": -1078,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Answer key",
+     "y": 2602,
+     "aside_y": 1525,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Report evidence",
+     "y": 3180,
+     "aside_y": 2102,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 23
+    }
+   ],
+   "line": {
+    "text": "Checks: The investigation is valid.",
+    "state": "pass",
+    "y": 427,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "375x812",
+   "locale": "en",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Checks",
+     "y": 928,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Preview",
+     "y": 1075,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 10
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Changes",
+     "y": 1685,
+     "aside_y": 774,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Translation",
+     "y": 1803,
+     "aside_y": 892,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Time",
+     "y": 1921,
+     "aside_y": 1010,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Pins and upgrades",
+     "y": 2151,
+     "aside_y": 1240,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "What it depends on",
+     "y": 2414,
+     "aside_y": 1503,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Links",
+     "y": 4240,
+     "aside_y": 3329,
+     "at_rest": false,
+     "page_downs": 5,
+     "tabs": 12
+    }
+   ],
+   "line": {
+    "text": "Checks: Nothing to fix.",
+    "state": "pass",
+    "y": 263,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 5,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "studio",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "st-checks-h",
+     "title": "Comprobaciones",
+     "y": 1137,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 14
+    },
+    {
+     "id": "st-preview-h",
+     "title": "Vista previa",
+     "y": 1490,
+     "aside_y": 370,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 18
+    },
+    {
+     "id": "st-diff-h",
+     "title": "Cambios",
+     "y": 1855,
+     "aside_y": 735,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.",
+    "state": "fail",
+    "y": 427,
+    "height": 43,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "composer",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cp-checks-h",
+     "title": "Comprobaciones",
+     "y": 1144,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cp-preview-h",
+     "title": "Vista previa",
+     "y": 1291,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 16
+    },
+    {
+     "id": "cp-diff-h",
+     "title": "Cambios",
+     "y": 1793,
+     "aside_y": 666,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-translation-h",
+     "title": "Traducción",
+     "y": 1911,
+     "aside_y": 784,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-estimate-h",
+     "title": "Estimaciones",
+     "y": 2029,
+     "aside_y": 902,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cp-publish-h",
+     "title": "Publicar",
+     "y": 2333,
+     "aside_y": 1206,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": 19
+    },
+    {
+     "id": "cp-kept-h",
+     "title": "Se conserva del original, no editable aquí",
+     "y": 0,
+     "aside_y": -1127,
+     "at_rest": true,
+     "page_downs": 0,
+     "tabs": null
+    },
+    {
+     "id": "cp-key-h",
+     "title": "Clave de respuestas",
+     "y": 2729,
+     "aside_y": 1601,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cp-report-h",
+     "title": "Evidencia del informe",
+     "y": 3328,
+     "aside_y": 2201,
+     "at_rest": false,
+     "page_downs": 4,
+     "tabs": 23
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: La investigación es válida.",
+    "state": "pass",
+    "y": 427,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 11,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  },
+  {
+   "builder": "course-builder",
+   "viewport": "375x812",
+   "locale": "es",
+   "panels": [
+    {
+     "id": "cb-checks-h",
+     "title": "Comprobaciones",
+     "y": 1030,
+     "aside_y": 17,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": null
+    },
+    {
+     "id": "cb-preview-h",
+     "title": "Vista previa",
+     "y": 1177,
+     "aside_y": 164,
+     "at_rest": false,
+     "page_downs": 1,
+     "tabs": 10
+    },
+    {
+     "id": "cb-diff-h",
+     "title": "Cambios",
+     "y": 1787,
+     "aside_y": 774,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-translation-h",
+     "title": "Traducción",
+     "y": 1905,
+     "aside_y": 892,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-estimate-h",
+     "title": "Tiempo",
+     "y": 2023,
+     "aside_y": 1010,
+     "at_rest": false,
+     "page_downs": 2,
+     "tabs": null
+    },
+    {
+     "id": "cb-review-h",
+     "title": "Fijaciones y actualizaciones",
+     "y": 2278,
+     "aside_y": 1265,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cb-graph-h",
+     "title": "De qué depende",
+     "y": 2540,
+     "aside_y": 1527,
+     "at_rest": false,
+     "page_downs": 3,
+     "tabs": null
+    },
+    {
+     "id": "cb-links-h",
+     "title": "Enlaces",
+     "y": 4465,
+     "aside_y": 3452,
+     "at_rest": false,
+     "page_downs": 6,
+     "tabs": 12
+    }
+   ],
+   "line": {
+    "text": "Comprobaciones: Nada que corregir.",
+    "state": "pass",
+    "y": 263,
+    "height": 22,
+    "in_first_window": true,
+    "tabs": 5,
+    "enter_leaves_heading_wholly_in_window": true
+   }
+  }
+ ]
+}

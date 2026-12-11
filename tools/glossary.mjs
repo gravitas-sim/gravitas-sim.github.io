@@ -917,6 +917,9 @@ const esc = s =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const both = (en, es, tag = 'span') =>
   `<${tag} class="gs-en">${esc(en)}</${tag}><${tag} class="gs-es" lang="es">${esc(es)}</${tag}>`;
+/** As `both`, for text written here with its own markup (a bold lead, a link): nothing is escaped. */
+const bothHtml = (en, es, tag = 'span') =>
+  `<${tag} class="gs-en">${en}</${tag}><${tag} class="gs-es" lang="es">${es}</${tag}>`;
 
 /**
  * The terms that have a definition, by topic, each topic's terms in the order
@@ -1018,23 +1021,26 @@ export function render() {
     es: `Esta página reúne ${NOUNS.length} sustantivos, ${termCount} términos de la ciencia en ${topics.length} temas, las ${METHODS.length} palabras que dicen de dónde viene una incertidumbre, ${RETIRED.length} palabras que ya no usamos y ${STAY.length} palabras que se quedan.`,
   };
   out.push(`<p>${both(holds.en, holds.es)}</p>`);
+  const topicLinks = topics
+    .map(t => `<li><a href="#terms-${t.id}">${both(t.en, t.es)}</a></li>`)
+    .join('');
   out.push(
     `<div class="doc-tasks" role="group" aria-labelledby="tasks-h"><p class="doc-tasks-label" id="tasks-h">${both('Three common tasks', 'Tres usos frecuentes')}</p><ul>`
   );
   out.push(
-    `<li>${both(
-      '<strong>Look up a word of the science.</strong> Pick its <a href="#terms-contents">topic</a>; each term is defined once, in order of name.',
-      '<strong>Buscar una palabra de la ciencia.</strong> Elige su <a href="#terms-contents">tema</a>; cada término se define una sola vez, por orden de nombre.'
-    )}</li>`
+    `<li>${bothHtml(
+      '<strong>Look up a word of the science.</strong> Pick its topic; each term is defined once, in order of name.',
+      '<strong>Buscar una palabra de la ciencia.</strong> Elige su tema; cada término se define una sola vez, por orden de nombre.'
+    )}<ul class="gl-topics gl-pick" id="terms-contents">${topicLinks}</ul></li>`
   );
   out.push(
-    `<li>${both(
+    `<li>${bothHtml(
       '<strong>Check which word to use.</strong> <a href="#retired">Words we no longer use</a> gives the one replacement for each.',
       '<strong>Comprobar qué palabra usar.</strong> <a href="#retired">Palabras que ya no usamos</a> da el único reemplazo de cada una.'
     )}</li>`
   );
   out.push(
-    `<li>${both(
+    `<li>${bothHtml(
       '<strong>Learn the eight nouns.</strong> <a href="#nouns">The eight nouns</a> name everything there is to open, run or make.',
       '<strong>Aprender los ocho sustantivos.</strong> <a href="#nouns">Los ocho sustantivos</a> nombran todo lo que hay para abrir, ejecutar o crear.'
     )}</li>`
@@ -1061,19 +1067,6 @@ export function render() {
   for (const [id, en, es] of sections)
     out.push(`<li><a href="#${id}">${both(en, es)}</a></li>`);
   out.push('</ol>');
-  const topicLinks = topics
-    .map(t => `<li><a href="#terms-${t.id}">${both(t.en, t.es)}</a></li>`)
-    .join('');
-  const topicsHead = both(
-    `Topics of the science (${topics.length})`,
-    `Temas de la ciencia (${topics.length})`
-  );
-  out.push(
-    `<div id="terms-contents"><div class="doc-toc-wide"><h3>${topicsHead}</h3><ul>${topicLinks}</ul></div>`
-  );
-  out.push(
-    `<div class="doc-toc-narrow"><details class="ui-disclosure"><summary>${topicsHead}</summary><ul>${topicLinks}</ul></details></div></div>`
-  );
   out.push('</nav>');
   out.push(`<section id="nouns" aria-labelledby="nouns-h">`);
   out.push(

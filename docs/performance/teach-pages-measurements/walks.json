@@ -1,0 +1,226 @@
+[
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an address that names an activity lands on its format, and Start opens it",
+    "status": "passed",
+    "notes": [
+      "landing|the format card: 16.3 to 590.8 px of 800, scrolled 8782 of 22302",
+      "tabs|Tab presses from where the address left focus: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an address that names an activity that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.7 to 59.9 px of 800, scrolled 7605 of 22362",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an address that names a format that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.7 to 59.9 px of 800, scrolled 7605 of 22362",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an address that names an activity and no format lands on the activity",
+    "status": "passed",
+    "notes": [
+      "landing|the activity: 15.7 to 1268.6 px of 800, scrolled 10635 of 22302"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an address with a fragment keeps the fragment",
+    "status": "passed",
+    "notes": []
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in en",
+    "test": "an instructor goes from the task links and the contents to a section of the evidence kit",
+    "status": "passed",
+    "notes": [
+      "tabs|before you collect: Tab presses to the link: 9",
+      "tabs|before you collect: the first control: #ek-investigations after one more Tab press",
+      "tabs|give an instrument: Tab presses to the link: 10",
+      "tabs|give an instrument: the first control: #q01-0 after one more Tab press",
+      "tabs|export and analyse: Tab presses to the link: 11",
+      "tabs|export and analyse: the first control: #ekVersion after one more Tab press",
+      "tabs|the usability questionnaire (contents): Tab presses to the link: 18",
+      "tabs|the usability questionnaire (contents): the first control: #u1-0 after one more Tab press"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an address that names an activity lands on its format, and Start opens it",
+    "status": "passed",
+    "notes": [
+      "landing|the format card: 16.2 to 685.3 px of 800, scrolled 9264 of 23692",
+      "tabs|Tab presses from where the address left focus: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an address that names an activity that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.9 to 60.1 px of 800, scrolled 8017 of 23752",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an address that names a format that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.9 to 60.1 px of 800, scrolled 8017 of 23752",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an address that names an activity and no format lands on the activity",
+    "status": "passed",
+    "notes": [
+      "landing|the activity: 15.7 to 1338.3 px of 800, scrolled 11306 of 23692"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an address with a fragment keeps the fragment",
+    "status": "passed",
+    "notes": []
+  },
+  {
+    "walk": "the Teach pages by keyboard at 1366x800 in es",
+    "test": "an instructor goes from the task links and the contents to a section of the evidence kit",
+    "status": "passed",
+    "notes": [
+      "tabs|before you collect: Tab presses to the link: 9",
+      "tabs|before you collect: the first control: #ek-investigations after one more Tab press",
+      "tabs|give an instrument: Tab presses to the link: 10",
+      "tabs|give an instrument: the first control: #q01-0 after one more Tab press",
+      "tabs|export and analyse: Tab presses to the link: 11",
+      "tabs|export and analyse: the first control: #ekVersion after one more Tab press",
+      "tabs|the usability questionnaire (contents): Tab presses to the link: 18",
+      "tabs|the usability questionnaire (contents): the first control: #u1-0 after one more Tab press"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an address that names an activity lands on its format, and Start opens it",
+    "status": "passed",
+    "notes": [
+      "landing|the format card: 16.4 to 640.5 px of 812, scrolled 18073 of 41075",
+      "tabs|Tab presses from where the address left focus: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an address that names an activity that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.8 to 80.1 px of 812, scrolled 15346 of 41155",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an address that names a format that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 15.8 to 80.1 px of 812, scrolled 15346 of 41155",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an address that names an activity and no format lands on the activity",
+    "status": "passed",
+    "notes": [
+      "landing|the activity: 15.6 to 1773.2 px of 812, scrolled 20542 of 41075"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an address with a fragment keeps the fragment",
+    "status": "passed",
+    "notes": []
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in en",
+    "test": "an instructor goes from the task links and the contents to a section of the evidence kit",
+    "status": "passed",
+    "notes": [
+      "tabs|before you collect: Tab presses to the link: 9",
+      "tabs|before you collect: the first control: #ek-investigations after one more Tab press",
+      "tabs|give an instrument: Tab presses to the link: 10",
+      "tabs|give an instrument: the first control: #q01-0 after one more Tab press",
+      "tabs|export and analyse: Tab presses to the link: 11",
+      "tabs|export and analyse: the first control: #ekVersion after one more Tab press",
+      "tabs|the usability questionnaire (contents): Tab presses to the link: 18",
+      "tabs|the usability questionnaire (contents): the first control: #u1-0 after one more Tab press"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an address that names an activity lands on its format, and Start opens it",
+    "status": "passed",
+    "notes": [
+      "landing|the format card: 17.1 to 711.0 px of 812, scrolled 18943 of 43419",
+      "tabs|Tab presses from where the address left focus: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an address that names an activity that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 16.3 to 80.6 px of 812, scrolled 16007 of 43499",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an address that names a format that is not there lands on the line that says so",
+    "status": "passed",
+    "notes": [
+      "landing|the line: 16.3 to 80.6 px of 812, scrolled 16007 of 43499",
+      "tabs|Tab presses to the first Start: 1"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an address that names an activity and no format lands on the activity",
+    "status": "passed",
+    "notes": [
+      "landing|the activity: 16.8 to 1844.1 px of 812, scrolled 21551 of 43419"
+    ]
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an address with a fragment keeps the fragment",
+    "status": "passed",
+    "notes": []
+  },
+  {
+    "walk": "the Teach pages by keyboard at 375x812 in es",
+    "test": "an instructor goes from the task links and the contents to a section of the evidence kit",
+    "status": "passed",
+    "notes": [
+      "tabs|before you collect: Tab presses to the link: 9",
+      "tabs|before you collect: the first control: #ek-investigations after one more Tab press",
+      "tabs|give an instrument: Tab presses to the link: 10",
+      "tabs|give an instrument: the first control: #q01-0 after one more Tab press",
+      "tabs|export and analyse: Tab presses to the link: 11",
+      "tabs|export and analyse: the first control: #ekVersion after one more Tab press",
+      "tabs|the usability questionnaire (contents): Tab presses to the link: 18",
+      "tabs|the usability questionnaire (contents): the first control: #u1-0 after one more Tab press"
+    ]
+  }
+]

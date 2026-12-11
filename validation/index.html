@@ -102,34 +102,32 @@ try {
         </p>
       </div>
 
-      <div class="doc-tasks" role="group" aria-labelledby="tasks-h">
+      <div class="doc-tasks val-tasks" role="group" aria-labelledby="tasks-h">
         <p class="doc-tasks-label" id="tasks-h"><span class="gs-en">Three common tasks</span><span class="gs-es" lang="es">Tres usos frecuentes</span></p>
         <ul>
-          <li><span class="gs-en"><strong>Run the checks again.</strong> <a href="#run">Run all checks</a> in this tab; it takes about ten seconds and sends nothing anywhere.</span><span class="gs-es" lang="es"><strong>Volver a ejecutar las comprobaciones.</strong> <a href="#run">Ejecuta todas las comprobaciones</a> en esta pestaña; tarda unos diez segundos y no envía nada a ningún sitio.</span></li>
-          <li><span class="gs-en"><strong>Find one area.</strong> Pick it from <a href="#areas-contents">the list of areas</a>, each with its number of checks.</span><span class="gs-es" lang="es"><strong>Encontrar un área.</strong> Elígela en <a href="#areas-contents">la lista de áreas</a>, cada una con su número de comprobaciones.</span></li>
-          <li><span class="gs-en"><strong>Read what is not established.</strong> <a href="#limits">What this does not establish</a> says what no check covers.</span><span class="gs-es" lang="es"><strong>Leer lo que no se establece.</strong> <a href="#limits">Lo que esto no establece</a> dice qué no cubre ninguna comprobación.</span></li>
-        </ul>
-        <p class="val-now" id="valNow" aria-live="polite"></p>
-      </div>
-
-      <section class="val-run" id="run" aria-label="Run the suite">
-        <div class="val-run-head">
-          <div>
-            <h2><span class="gs-en">Run it yourself</span><span class="gs-es" lang="es">Ejecútalo tú mismo</span></h2>
+          <li class="val-task-run" id="run">
+            <span class="gs-en"><strong>Run the checks again.</strong></span><span class="gs-es" lang="es"><strong>Volver a ejecutar las comprobaciones.</strong></span>
             <p id="valRunNote">
               <span class="gs-en">About ten seconds. Nothing is sent anywhere; the whole suite
               executes in a background thread in this tab.</span><span class="gs-es" lang="es">Unos diez segundos. No se envía nada a ningún sitio; todo el conjunto se ejecuta en un hilo en segundo plano de esta pestaña.</span>
             </p>
-          </div>
-          <button type="button" class="val-run-btn" id="valRunBtn">
-            <span class="gs-en">Run all checks</span><span class="gs-es" lang="es">Ejecutar todas las comprobaciones</span>
-          </button>
-        </div>
-        <div class="val-run-bar" id="valRunBar" hidden>
-          <div class="val-run-fill"></div>
-        </div>
-        <p class="val-run-result" id="valRunResult" hidden></p>
-      </section>
+            <button type="button" class="val-run-btn" id="valRunBtn">
+              <span class="gs-en">Run all checks</span><span class="gs-es" lang="es">Ejecutar todas las comprobaciones</span>
+            </button>
+            <div class="val-run-bar" id="valRunBar" hidden>
+              <div class="val-run-fill"></div>
+            </div>
+            <p class="val-run-result" id="valRunResult" hidden></p>
+          </li>
+          <li>
+            <span class="gs-en"><strong>Find one area.</strong></span><span class="gs-es" lang="es"><strong>Encontrar un área.</strong></span>
+            <span class="val-find-wide"><span class="gs-en">Pick it from <a href="#areas-contents">the list of areas</a>, each with its number of checks.</span><span class="gs-es" lang="es">Elígela en <a href="#areas-contents">la lista de áreas</a>, cada una con su número de comprobaciones.</span></span>
+            <div class="val-find-narrow" id="areas-card"></div>
+          </li>
+          <li><span class="gs-en"><strong>Read what is not established.</strong> <a href="#limits">What this does not establish</a> says what no check covers.</span><span class="gs-es" lang="es"><strong>Leer lo que no se establece.</strong> <a href="#limits">Lo que esto no establece</a> dice qué no cubre ninguna comprobación.</span></li>
+        </ul>
+        <p class="val-now" id="valNow" aria-live="polite"></p>
+      </div>
 
       <!-- The verdict, before any explanation of it. A reader who wants only
            the headline should not have to hunt for it. -->

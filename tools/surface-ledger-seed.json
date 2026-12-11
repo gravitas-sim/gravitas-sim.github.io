@@ -341,7 +341,7 @@
           "path": "/course/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "a[href=\"?course=intro-astronomy\"]" }
         }
       ]
     },
@@ -393,6 +393,15 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#teachMinimal a.is-primary" }
+        },
+        {
+          "id": "quickstart",
+          "path": "/teaching/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#teachQuickstart a"
+          }
         }
       ]
     },
@@ -444,6 +453,15 @@
           "ready": "main",
           "primary": {
             "selector": "nav.ad-toc a[href]"
+          }
+        },
+        {
+          "id": "first-step",
+          "path": "/teaching/adopt/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#minimal-h ~ ol a[href]"
           }
         }
       ]
@@ -549,6 +567,15 @@
           "primary": {
             "selector": "#includeWritten"
           }
+        },
+        {
+          "id": "files",
+          "path": "/instructors/submissions/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#picker"
+          }
         }
       ]
     },
@@ -576,6 +603,42 @@
           "primary": {
             "selector": "#setting-0"
           }
+        },
+        {
+          "id": "fidelity",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#ek-investigations"
+          }
+        },
+        {
+          "id": "concept",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#q01-0"
+          }
+        },
+        {
+          "id": "usability",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#u1-0"
+          }
+        },
+        {
+          "id": "export",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#ekVersion"
+          }
         }
       ]
     },
@@ -601,6 +664,15 @@
           "ready": "main",
           "primary": {
             "selector": "#st-body-add"
+          }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
           }
         }
       ]
@@ -628,6 +700,15 @@
           "primary": {
             "selector": "#cp-new"
           }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/lesson/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
+          }
         }
       ]
     },
@@ -653,6 +734,15 @@
           "ready": "main",
           "primary": {
             "selector": "#cb-example"
+          }
+        },
+        {
+          "id": "checks-line",
+          "path": "/studio/course/",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "[data-checks-line] a"
           }
         }
       ]
@@ -825,7 +915,9 @@
           "path": "/teaching/investigation/a-binary-stars-orbit/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": {
+            "selector": "main a.ui-button.is-primary"
+          }
         }
       ]
     },
@@ -852,7 +944,9 @@
           "path": "/teaching/activity/orbital-speed/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": {
+            "selector": "main table a.ui-button"
+          }
         }
       ]
     },
@@ -935,7 +1029,7 @@
           "path": "/library/?sequence=the-sky&group=sequence",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "#libResults .lib-group ol > li a.lib-link" }
         }
       ]
     },
@@ -1082,8 +1176,8 @@
           "id": "guide",
           "path": "/observatory/?guide=exo-star",
           "seeds": [],
-          "ready": "main",
-          "primary": null
+          "ready": "#gdStart",
+          "primary": { "selector": "#gdStart" }
         }
       ]
     },
@@ -1103,7 +1197,16 @@
       "template": null,
       "owner": 493,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "open",
+          "path": "/observatory/?open=tess-light-curve",
+          "seeds": [],
+          "ready": "#obsWork:not([hidden]) #obsAxisX",
+          "primary": { "selector": "#obsAxisX" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-system",
@@ -1121,7 +1224,16 @@
       "template": null,
       "owner": 494,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "system",
+          "path": "/3d/?system=R3",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#l3-play" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-guide",
@@ -1200,7 +1312,7 @@
           "path": "/course/?course=intro-astronomy",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "nav.ch-units a" }
         }
       ]
     },
@@ -1238,7 +1350,18 @@
       "template": null,
       "owner": 491,
       "supporting": [421],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "format",
+          "path": "/teaching/?activity=orbital-speed&format=lab",
+          "seeds": [],
+          "ready": ".teach-activity-format.is-selected",
+          "primary": {
+            "selector": ".teach-activity-format.is-selected .teach-activity-launch"
+          }
+        }
+      ]
     },
     {
       "id": "mode:home-introduction",
@@ -2012,7 +2135,18 @@
       "template": null,
       "owner": 490,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "filtered",
+          "path": "/teaching/find/?level=intro&chapter=3",
+          "seeds": [],
+          "ready": "main",
+          "primary": {
+            "selector": "#adTable tbody tr:not([hidden]) a[href]"
+          }
+        }
+      ]
     }
   ],
   "scan": {
