@@ -1,0 +1,621 @@
+{
+  "about": "The reference walks of e2e/pageFamilyWalks.spec.js on each tree. The tip is the committed docs/performance/page-family-measurements/walks.json (the pages are the same as on d896a149); the before tree is 98bbc6de with the spec copied in; the repair is this branch. The repair also has the opening-card walks, which the other trees do not.",
+  "before": [
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":15,\"enters\":1,\"pageDowns\":1}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":16,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 12"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 21"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":15,\"enters\":1,\"pageDowns\":1}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":16,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 12"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 21"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":9,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 12"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":10,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 6"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 10"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":11,\"enters\":1,\"pageDowns\":4}",
+        "Tab presses and other key presses: 16"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":9,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 12"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":10,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 6"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 10"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":11,\"enters\":1,\"pageDowns\":4}",
+        "Tab presses and other key presses: 16"
+      ]
+    }
+  ],
+  "tip": [
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":22,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 23"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":14,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 20"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":14,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":22,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 23"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":14,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 20"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":14,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":2,\"pageDowns\":0}",
+        "Tab presses and other key presses: 19"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":8,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":2,\"pageDowns\":3}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":8,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 9"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":17,\"enters\":2,\"pageDowns\":0}",
+        "Tab presses and other key presses: 19"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":8,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":2,\"pageDowns\":3}",
+        "Tab presses and other key presses: 17"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":8,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 9"
+      ]
+    }
+  ],
+  "repair": [
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":21,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 22"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":11,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":18,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 19"
+      ]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in en",
+      "test": "the validation page: the first stops are the run, the areas and the limits",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 11"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in en",
+      "test": "the validation page: the area list in the card reaches an area",
+      "status": "passed",
+      "notes": ["Tab presses to the area through the card: 15"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in en",
+      "test": "the glossary: the first stops are the seven topics, and the tasks are links",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 11"]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":21,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 22"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":13,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 14"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":11,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":2}",
+        "Tab presses and other key presses: 15"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 1366x800 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":18,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 19"
+      ]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in es",
+      "test": "the validation page: the first stops are the run, the areas and the limits",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 11"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in es",
+      "test": "the validation page: the area list in the card reaches an area",
+      "status": "passed",
+      "notes": ["Tab presses to the area through the card: 15"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 1366x800 in es",
+      "test": "the glossary: the first stops are the seven topics, and the tasks are links",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 11"]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":9,\"enters\":2,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":5,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 5"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 10"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in en",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 13"
+      ]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in en",
+      "test": "the validation page: the first stops are the run, the areas and the limits",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 5"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in en",
+      "test": "the validation page: the area list in the card reaches an area",
+      "status": "passed",
+      "notes": ["Tab presses to the area through the card: 9"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in en",
+      "test": "the glossary: the first stops are the seven topics, and the tasks are links",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 5"]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find the area Eccentric Kepler orbit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":9,\"enters\":2,\"pageDowns\":0}",
+        "Tab presses and other key presses: 11"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: find what it does not establish",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":7,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 8"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the validation page: reach the control that reruns the checks",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":5,\"enters\":0,\"pageDowns\":0}",
+        "Tab presses and other key presses: 5"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the entry Roche limit",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":6,\"enters\":1,\"pageDowns\":3}",
+        "Tab presses and other key presses: 10"
+      ]
+    },
+    {
+      "walk": "the reference pages by keyboard at 375x812 in es",
+      "test": "the glossary: find the words no longer used",
+      "status": "passed",
+      "notes": [
+        "to the target: {\"tabs\":12,\"enters\":1,\"pageDowns\":0}",
+        "Tab presses and other key presses: 13"
+      ]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in es",
+      "test": "the validation page: the first stops are the run, the areas and the limits",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 5"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in es",
+      "test": "the validation page: the area list in the card reaches an area",
+      "status": "passed",
+      "notes": ["Tab presses to the area through the card: 9"]
+    },
+    {
+      "walk": "the reference pages' opening cards at 375x812 in es",
+      "test": "the glossary: the first stops are the seven topics, and the tasks are links",
+      "status": "passed",
+      "notes": ["to the first control of the page body: 5"]
+    }
+  ]
+}

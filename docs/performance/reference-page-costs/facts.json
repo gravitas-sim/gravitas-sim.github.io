@@ -1,0 +1,1359 @@
+{
+  "about": "tools/reference-page-facts.mjs (the corrected tool) on each tree; prototypes are scratch copies of the tip with one change, never shipped. treeClean is false for the trees measured in scratch checkouts because the tool and the ledger were copied in.",
+  "before": {
+    "commit": "98bbc6de",
+    "treeClean": false,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 3,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x15, Enter \"Every check, by area\" (#areas)",
+          "PageDown x1"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x16, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 16.7,
+        "pointer_events": 5,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 16.7,
+        "pointer_events": 6,
+        "keyboard_events": 21,
+        "keyboard_route": [
+          "Tab x17, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 3,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x15, Enter \"Cada comprobación, por área\" (#areas)",
+          "PageDown x1"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x16, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 17.6,
+        "pointer_events": 5,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 17.6,
+        "pointer_events": 6,
+        "keyboard_events": 21,
+        "keyboard_route": [
+          "Tab x17, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 4,
+        "keyboard_events": 12,
+        "keyboard_route": [
+          "Tab x9, Enter \"Every check, by area\" (#areas)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab x10, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 1,
+        "keyboard_events": 1,
+        "keyboard_route": ["PageDown x1"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 21.3,
+        "pointer_events": 5,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 21.3,
+        "pointer_events": 8,
+        "keyboard_events": 16,
+        "keyboard_route": [
+          "Tab x11, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 4,
+        "keyboard_events": 12,
+        "keyboard_route": [
+          "Tab x9, Enter \"Cada comprobación, por área\" (#areas)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab x10, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 1,
+        "keyboard_events": 1,
+        "keyboard_route": ["PageDown x1"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 22.5,
+        "pointer_events": 7,
+        "keyboard_events": 10,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 22.5,
+        "pointer_events": 8,
+        "keyboard_events": 16,
+        "keyboard_route": [
+          "Tab x11, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ]
+      }
+    ]
+  },
+  "tip": {
+    "commit": "d896a149",
+    "treeClean": false,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"the list of areas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"la lista de áreas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 4,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x6, Enter \"the list of areas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "keyboard_route": ["Tab x5, Enter \"Run all checks\" (#run)"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 5,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab x5, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 4,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x6, Enter \"la lista de áreas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "keyboard_route": [
+          "Tab x5, Enter \"Ejecuta todas las comprobaciones\" (#run)"
+        ]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 6,
+        "keyboard_events": 12,
+        "keyboard_route": [
+          "Tab x5, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  },
+  "repair": {
+    "commit": "38bbcda0",
+    "treeClean": false,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.7,
+        "pointer_events": null,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"the list of areas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.7,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.7,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 3,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 19,
+        "keyboard_route": [
+          "Tab x18, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": null,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"la lista de áreas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.3,
+        "pointer_events": 3,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.3,
+        "pointer_events": 1,
+        "keyboard_events": 19,
+        "keyboard_route": [
+          "Tab x18, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.4,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.4,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.4,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 3,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 2,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.7,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.7,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 4,
+        "keyboard_events": 10,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 2,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  },
+  "prototypeValidationReorder": {
+    "commit": "d896a149",
+    "treeClean": false,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 2,
+        "keyboard_events": 18,
+        "keyboard_route": [
+          "Tab x13, Enter \"the list of areas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 2,
+        "keyboard_events": 18,
+        "keyboard_route": [
+          "Tab x13, Enter \"la lista de áreas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 4,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x7, Enter \"the list of areas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 5,
+        "keyboard_events": 11,
+        "keyboard_route": [
+          "Tab x5, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 4,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x7, Enter \"la lista de áreas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 6,
+        "keyboard_events": 12,
+        "keyboard_route": [
+          "Tab x5, Enter \"The eight nounsLos ocho sustan\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  },
+  "prototypeGlossaryLinksOnly": {
+    "commit": "d896a149",
+    "treeClean": false,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"the list of areas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"topic\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x12, Enter \"la lista de áreas\", Tab on x3, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 4,
+        "keyboard_events": 17,
+        "keyboard_route": [
+          "Tab x11, Enter \"tema\", Tab on x2, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 1,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 4,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x6, Enter \"the list of areas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "keyboard_route": ["Tab x5, Enter \"Run all checks\" (#run)"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.2,
+        "pointer_events": 5,
+        "keyboard_events": 12,
+        "keyboard_route": [
+          "Tab x5, Enter \"topic\", Tab on x3, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.2,
+        "pointer_events": 1,
+        "keyboard_events": 7,
+        "keyboard_route": [
+          "Tab x6, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 4,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x6, Enter \"la lista de áreas\", Tab on x1, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "keyboard_route": [
+          "Tab x5, Enter \"Ejecuta todas las comprobaciones\" (#run)"
+        ]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.5,
+        "pointer_events": 6,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x5, Enter \"tema\", Tab on x3, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.5,
+        "pointer_events": 1,
+        "keyboard_events": 7,
+        "keyboard_route": [
+          "Tab x6, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  },
+  "repairReadByTheToolAsCommitted": {
+    "commit": "99fcee86",
+    "treeClean": true,
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": null,
+        "keyboard_events": 5,
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 3,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 19,
+        "keyboard_route": [
+          "Tab x18, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": null,
+        "keyboard_events": 5,
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "keyboard_route": [
+          "Tab x13, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.3,
+        "pointer_events": 3,
+        "keyboard_events": 15,
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.3,
+        "pointer_events": 1,
+        "keyboard_events": 19,
+        "keyboard_route": [
+          "Tab x18, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.5,
+        "pointer_events": 2,
+        "keyboard_events": 10,
+        "keyboard_route": [
+          "Tab x9, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.5,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.5,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 3,
+        "keyboard_events": 9,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 2,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Words we no longer use\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.8,
+        "pointer_events": 3,
+        "keyboard_events": 10,
+        "keyboard_route": [
+          "Tab x9, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.8,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "keyboard_route": [
+          "Tab x7, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 4,
+        "keyboard_events": 10,
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 2,
+        "keyboard_events": 13,
+        "keyboard_route": [
+          "Tab x12, Enter \"Palabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  }
+}

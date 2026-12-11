@@ -993,6 +993,100 @@ for (const vp of VIEWPORTS) {
       }
     });
 
+    // ---- the reference pages' opening cards -----------------------------------
+    // The card holds what it names: the control that runs the checks, the list
+    // of areas and the topics are the first stops of the page body, so a
+    // reader reaches them before any other control, and not by a link to
+    // something further down. The counts are recorded, not asserted.
+    test.describe(`the reference pages' opening cards ${where}`, () => {
+      test.use({ viewport: { width: vp.width, height: vp.height } });
+      const BODY = '#main a[href], #main button, #main summary';
+      const stopOf = page =>
+        page.evaluate(() => {
+          const e = document.activeElement;
+          return {
+            tag: e?.tagName,
+            id: e?.id ?? '',
+            href: e?.getAttribute('href') ?? '',
+            text: (e?.innerText ?? '').replace(/\s+/g, ' ').trim(),
+          };
+        });
+
+      test('the validation page: the first stops are the run, the areas and the limits', async ({
+        page,
+      }) => {
+        await openDoc(page, '/validation/', locale);
+        note('to the first control of the page body', await tabTo(page, BODY));
+        expect((await stopOf(page)).id).toBe('valRunBtn');
+        await page.keyboard.press('Tab');
+        const second = await stopOf(page);
+        // On a phone the area list is the task itself; wide, the task links to it.
+        if (vp.width < 768) {
+          expect(second.tag).toBe('SUMMARY');
+          expect(second.text).toMatch(/^(Areas|Áreas) \(\d+\)$/);
+        } else {
+          expect(second.href).toBe('#areas-contents');
+        }
+        await page.keyboard.press('Tab');
+        expect((await stopOf(page)).href).toBe('#limits');
+        await expect(page.locator('#valNow')).not.toBeEmpty();
+      });
+
+      test('the validation page: the area list in the card reaches an area', async ({
+        page,
+      }) => {
+        await openDoc(page, '/validation/', locale);
+        const link = 'a[href="#g-eccentric-kepler-orbit"]';
+        let tabs;
+        if (vp.width < 768) {
+          // The summary in the card opens with Enter; Tab on to the area.
+          tabs = await tabTo(page, '#areas-card summary');
+          await page.keyboard.press('Enter');
+          tabs += await tabTo(page, link);
+        } else {
+          // Enter on the task's link moves the Tab order to the list; Tab on.
+          tabs = await tabTo(page, 'a[href="#areas-contents"]');
+          await page.keyboard.press('Enter');
+          await settled(page);
+          tabs += await tabTo(page, link);
+        }
+        await page.keyboard.press('Enter');
+        note('Tab presses to the area through the card', tabs);
+        for (let n = 0; n <= PAGE_DOWNS; n++) {
+          await settled(page);
+          if (await wholly(page, '#g-eccentric-kepler-orbit h3')) break;
+          await page.keyboard.press('PageDown');
+        }
+        expect(await wholly(page, '#g-eccentric-kepler-orbit h3')).toBe(true);
+      });
+
+      test('the glossary: the first stops are the seven topics, and the tasks are links', async ({
+        page,
+      }) => {
+        await openDoc(page, '/glossary/', locale);
+        const card = await page.locator('.doc-tasks').innerText();
+        expect(card).not.toMatch(/[<>]/);
+        note('to the first control of the page body', await tabTo(page, BODY));
+        const topics = await page.evaluate(() =>
+          [...document.querySelectorAll('.doc-tasks ul#terms-contents a')].map(
+            a => a.getAttribute('href')
+          )
+        );
+        expect(topics).toHaveLength(7);
+        const seen = [(await stopOf(page)).href];
+        for (let i = 1; i < topics.length; i++) {
+          await page.keyboard.press('Tab');
+          seen.push((await stopOf(page)).href);
+        }
+        expect(seen).toEqual(topics);
+        // Then the two tasks that are links, and then the contents.
+        await page.keyboard.press('Tab');
+        expect((await stopOf(page)).href).toBe('#retired');
+        await page.keyboard.press('Tab');
+        expect((await stopOf(page)).href).toBe('#nouns');
+      });
+    });
+
     // ---- the sequence view --------------------------------------------------
     test.describe(`the sequence view by keyboard ${where}`, () => {
       test.use({ viewport: { width: vp.width, height: vp.height } });

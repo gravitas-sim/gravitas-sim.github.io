@@ -419,6 +419,15 @@
     columns: 2;
     column-gap: var(--space-6);
   }
+  .val-find-narrow {
+    display: none;
+  }
+  .val-find-narrow ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .val-toc-n {
     margin-left: var(--space-2);
     font-family: var(--font-mono);
@@ -439,6 +448,12 @@
       display: none;
     }
     .doc-toc-narrow {
+      display: block;
+    }
+    .val-find-wide {
+      display: none;
+    }
+    .val-find-narrow {
       display: block;
     }
     .doc-tasks {
@@ -931,33 +946,10 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* --- Run it yourself ----------------------------------------------------- */
+  /* --- The run, in the opening card --- */
 
-  .val-run {
-    margin: var(--space-5) 0;
-    padding: var(--space-4) var(--space-5);
-    border: 1px solid var(--accent-line);
-    border-radius: var(--radius-lg);
-    background: var(--accent-soft);
-  }
-
-  .val-run-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
-
-  .val-run h2 {
-    margin: 0;
-    font-size: var(--text-lg);
-    border: 0;
-    padding: 0;
-  }
-
-  .val-run p {
-    margin: var(--space-1) 0 0;
+  .val-task-run p {
+    margin: var(--space-1) 0 var(--space-3);
     font-size: var(--text-sm);
     color: var(--text-secondary);
     max-width: 52ch;
@@ -2742,6 +2734,14 @@
     list-style: none;
     margin: var(--space-3) 0;
     padding: 0;
+  }
+  .doc-tasks .gl-pick {
+    gap: var(--space-1) var(--space-4);
+    margin: var(--space-2) 0 var(--space-1);
+    padding: 0;
+  }
+  .doc-tasks .gl-pick li {
+    margin: 0;
   }
 }
 
