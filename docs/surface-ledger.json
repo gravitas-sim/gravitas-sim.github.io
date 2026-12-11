@@ -458,13 +458,13 @@
       "primary_action": "Open a found investigation",
       "job": "instructor",
       "template": "doc-main is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "Composition kept as D-R4-490-01 records it (the filters stand before the table); nothing built. Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158, service workers blocked): the first found investigation is at 691 px with 21 Tab presses at 1366 and at 1,064 px (one scroll) with 15 at 375 (Spanish 1,097 px), the page 9.6 viewport heights at 1366 and 10.6 at 375 (Spanish 11.3); the keyboard walk (an instructor finds a page, opens it and reaches its hand-out: 21 and 27 Tab presses at 1366, 15 and 21 at 375) passes in both languages at both widths. At 375 no result is on the first screen; the three alternatives measured (as built; four filters and the rest behind a shut More filters; all nine behind one shut Filters disclosure, first result at 719 px with 7 Tab presses) need a choice of composition that DESIGN_SYSTEM.md does not record, so they are put with a recommendation in D-R4-412-70 and the row stays deferred. Landed meanwhile: the measured states, the walks and the sweep of docs/performance/teaching-pages/.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-70",
       "note": "",
       "measure": [
         {
@@ -485,13 +485,13 @@
       "primary_action": "Follow the first section link",
       "job": "instructor",
       "template": "doc-main is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "Composition kept as D-R4-490-01 records it (the guide keeps its contents list before its first section); nothing built. Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158): the first contents link is at 411 px with 12 Tab presses at 1366 and 451 px with 6 at 375; the first link of the first step (Teach: one course in fifteen minutes, the first real action) is at 724 px with 21 Tab presses at 1366 and at 1,280 px (one scroll) with 15 at 375 (Spanish 1,333 px); the page is 6.1 viewport heights at 1366 and 12.9 at 375 (Spanish 6.6 and 14.2). The contents row is 114 px tall at 1366 and 398 px at 375, and the Start here heading is at 560 px at 1366 and 885 px at 375 (Spanish 913), so at 375 the first section starts below the first screen. The two alternatives measured (Start here first, then the contents row: first step link at 545 px with 12 Tab presses at 1366 and 818 px with 6 at 375; the contents row as a shut disclosure, which D-R4-490-01 chose against) are a choice of composition that DESIGN_SYSTEM.md does not record, so they are put with a recommendation in D-R4-412-71 and the row stays deferred. The walk of the guide (a section by its contents link, then the first step's link to the Teach quick start) passes in both languages at both widths.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-71",
       "note": "",
       "measure": [
         {
@@ -500,6 +500,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "nav.ad-toc a[href]" }
+        },
+        {
+          "id": "first-step",
+          "path": "/teaching/adopt/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#minimal-h ~ ol a[href]" }
         }
       ]
     },
@@ -891,7 +898,7 @@
       "redesign": "LANDED",
       "owner": 490,
       "supporting": [],
-      "reason": "One order for all 146 pages (the 4 that point to a moved investigation keep their single section): title, lede, Start and Preview, the facts, a labelled contents row, the hand-out and the instructor materials, then the long sections with the step outline before what is marked. Start is in the first screen at 1366 and 375 px on the sampled pages; the composition is recorded in DESIGN_SYSTEM.md (Instructor page for preparing and reviewing).",
+      "reason": "One order for all 146 pages (the 4 that point to a moved investigation keep their single section): title, lede, Start and Preview, the facts, a labelled contents row, the hand-out and the instructor materials, then the long sections with the step outline before what is marked; the composition is recorded in DESIGN_SYSTEM.md (Instructor page for preparing and reviewing). All 146 pages were opened in a browser (1366x800 and 375x812, both languages, 584 cells): Start is wholly on the first screen on 146 of 146 at 1366 (bottom edge at most 580 px, 13 Tab presses) and on 141 of 146 in English and 135 of 146 in Spanish at 375 (7 Tab presses); the cells that miss are the pages with a long lede, whose Start bottom edge is 824 to 969 px of 812 (the Library summary is the lede; one runs to 641 px at 375 in Spanish), put to the maintainer in D-R4-412-72. The hand-out link is at 1,149 to 1,369 px (27 Tab presses) at 1366 and 2,053 px at the median at 375 (21 Tab presses) on the 120 pages that carry one. No page scrolls sideways, every contents link reaches a drawn heading, no id repeats, each page has one h1, no script or console error; axe with no rule off (wcag2a to wcag22aa and best-practice) reports 0 violations on all 149 pages at 1024 (English Midnight, Spanish Midnight, English Daylight) and at 375.",
       "sitemap_reason": "",
       "decision": "",
       "note": "Each lesson batch (content prompts) also changes this surface without closing it.",
@@ -901,7 +908,7 @@
           "path": "/teaching/investigation/a-binary-stars-orbit/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "main a.ui-button.is-primary" }
         }
       ]
     },
@@ -923,7 +930,7 @@
       "redesign": "LANDED",
       "owner": 490,
       "supporting": [421],
-      "reason": "The start actions of each format sit directly under the lede, before the facts; the question and the formats keep their two headings.",
+      "reason": "The start actions of each format sit directly under the lede, before the facts; the question and the formats keep their two headings. The 3 pages were opened in a browser (1366x800 and 375x812, both languages): the first format's Open it is wholly on the first screen on all 12 cells (bottom edge 546 to 574 px at 1366 and 633 to 666 px at 375; 14 Tab presses at 1366 and 8 at 375), the pages are 1.5 to 1.8 viewport heights at 1366 and 2.1 to 2.4 at 375, no sideways scroll, no script or console error, axe 0 violations at 1024 and 375; the keyboard walk from the page to the activity opening passes in both languages at both widths.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -933,7 +940,7 @@
           "path": "/teaching/activity/orbital-speed/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "main table a.ui-button" }
         }
       ]
     },
@@ -2394,15 +2401,23 @@
       "primary_action": "Filter the finder",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 490,
       "supporting": [],
-      "reason": "",
+      "reason": "A walk by keyboard and a measurement of the filtered address /teaching/find/?level=intro&chapter=3 (1366x800 and 375x812, English and Spanish): the address sets both filters before anything is pressed, the count line reads the shown and total rows, every row left holds both choices, a change by keyboard moves the address and keeps the other filter, and Clear filters empties the address and returns focus to Level. The first found investigation is at 691 px with 22 Tab presses at 1366 (Clear filters is one more stop) and at 1,064 px with 16 at 375; the page is 2.4 viewport heights at 1366 and 3.1 at 375 (Spanish 3.3) with the choices applied. Nothing to change; if the filters move behind a disclosure (D-R4-412-70) the disclosure must open when the address carries a filter.",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "filtered",
+          "path": "/teaching/find/?level=intro&chapter=3",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#adTable tbody tr:not([hidden]) a[href]" }
+        }
+      ]
     }
   ]
 }
