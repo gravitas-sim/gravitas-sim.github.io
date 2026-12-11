@@ -435,7 +435,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [371],
-      "reason": "Quick start is step 1 and \"Why and how it works\" step 2 in the body and in the contents list; the first control of the quick start is 6 Tab presses sooner. No heading added or removed.",
+      "reason": "Quick start is step 1 and \"Why and how it works\" step 2 in the body and in the contents list; no heading added or removed. Measured with tools/surface-measure.mjs on the tree before this change and on the tip (local, headless Chromium, three passes, spread 0; docs/performance/teach-pages-measurements.md): the first control of the quick start is 44 Tab presses from the top against 50 at 1366 and 38 against 44 at 375, in both languages, and 2,611 px down against 6,542 at 1366 and 5,293 against 13,377 at 375 in English; the page is 28.9 and 52.0 viewport heights long in English before and after, and the first action (the first built-in course) is 10 Tab presses at 1366 and 4 at 375 in all three trees. The by-hand figures of D-R4-491-03 are reproduced to the digit (D-R4-412-80).",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
@@ -446,6 +446,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#teachMinimal a.is-primary" }
+        },
+        {
+          "id": "quickstart",
+          "path": "/teaching/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#teachQuickstart a" }
         }
       ]
     },
@@ -604,7 +611,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [],
-      "reason": "No content change: the worked page under the Teach frame rule (ui-page).",
+      "reason": "No content change: the worked page under the Teach frame rule (ui-page). Measured with tools/surface-measure.mjs (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the control the row names (#includeWritten) is at 1,515 px at 1366 and 2,246 px at 375 in English, in the trees before and after the Teach frame, so that change did not move it; against the same instrument at bdd6a1af it is 1,378 and 1,958 px, and the move (+144 and +295 px at 6ae2e4445) is the class summary's statement of what it does not say, drawn before any report is read. The file chooser, where the work starts, is 11 Tab presses and 509 px at 1366 and 5 and 744 px at 375, unmoved. Recorded as a decision, not brought back (D-R4-412-84).",
       "sitemap_reason": "Kept out of search on purpose: it is under /instructors/, which robots.txt disallows, and the page carries a robots noindex meta tag.",
       "decision": "",
       "note": "",
@@ -615,6 +622,13 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#includeWritten" }
+        },
+        {
+          "id": "files",
+          "path": "/instructors/submissions/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#picker" }
         }
       ]
     },
@@ -631,7 +645,7 @@
       "redesign": "LANDED",
       "owner": 491,
       "supporting": [],
-      "reason": "Three task links and a contents list of its ten sections follow the lede and its note; the note and the ethics section stay in place.",
+      "reason": "Three task links and a contents list of its ten sections follow the lede and its note; the note and the ethics section stay in place. Measured with tools/surface-measure.mjs before and after (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the page is 15.2 to 15.6 viewport heights long at 1366 and 24.8 to 25.9 at 375 in English (not 0.5 at both: the by-hand figure of D-R4-491-02); Tab presses from the top to the first control of the first form, the concept assessment, the usability questionnaire and the export go 11 to 24, 17 to 30, 45 to 58 and 54 to 67, and by a task link or the contents, Enter and one Tab (walk, 4 widths and languages) are 10, 11, 19 and 12. The control the row names (#setting-0) goes 12 to 25 Tab presses and 1,925 to 2,270 px at 1366, 3,513 to 4,373 px at 375: the 13 links of the three tasks and the contents. Recorded as a decision, not brought back (D-R4-412-83).",
       "sitemap_reason": "The page carries a robots noindex meta tag, so it is kept out of search on purpose.",
       "decision": "",
       "note": "",
@@ -642,6 +656,34 @@
           "seeds": [],
           "ready": "main",
           "primary": { "selector": "#setting-0" }
+        },
+        {
+          "id": "fidelity",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ek-investigations" }
+        },
+        {
+          "id": "concept",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#q01-0" }
+        },
+        {
+          "id": "usability",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#u1-0" }
+        },
+        {
+          "id": "export",
+          "path": "/evaluation/",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#ekVersion" }
         }
       ]
     },
@@ -1418,15 +1460,25 @@
       "primary_action": "Run a demonstration here",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 491,
       "supporting": [421],
-      "reason": "",
+      "reason": "An address that names a format, an activity, or one that is not there, now lands on it: the page brings into view and focuses the line that says what was not found, else the format asked for, else the activity, once when it opens, and leaves an address with a fragment to the browser (js/teachingPage.js, landOnActivity; css/teaching.css). Before, the format was 9,322 px down at 1366 (59 Tab presses) and 18,755 px at 375 (53) in English and the line 7,621 px down, with nothing at the top to show the address was read; now (walks by keyboard, 4 widths and languages, 24 of 24; e2e/pageFamilyWalks.spec.js) the card or the line is in the first screen (top at 16 to 17 px) and one Tab press reaches Start, which opens the lesson. axe: no violation on the four landings at both widths in both languages. The tool's figure for Tab presses from the top reads 246 and 240 after, because a browser keeps the landing as the start of sequential navigation; the page's length and the card's position are unchanged (docs/performance/teach-pages-measurements.md, D-R4-412-81).",
       "sitemap_reason": "",
       "decision": "",
       "note": "",
-      "measure": []
+      "measure": [
+        {
+          "id": "format",
+          "path": "/teaching/?activity=orbital-speed&format=lab",
+          "seeds": [],
+          "ready": ".teach-activity-format.is-selected",
+          "primary": {
+            "selector": ".teach-activity-format.is-selected .teach-activity-launch"
+          }
+        }
+      ]
     },
     {
       "id": "mode:home-introduction",
@@ -1719,13 +1771,13 @@
       "primary_action": "Open a guide, key, note or worksheet",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 491,
       "supporting": [],
-      "reason": "",
+      "reason": "Judged from js/instructorPortal.js alone: the unlocked view was not opened, measured or walked (no passphrase, no gated document). The code draws nine general cards, three activity cards with six formats and then one card for every one of 120 investigations, none paged, behind at least 18 stops before the investigation search, and builds every one of its strings in English in a page whose static text is in both languages. Its composition is a choice DESIGN_SYSTEM.md does not record for this view, and a redesign cannot be walked without the passphrase, so the foundations (frame, public part, bilingual static text) stand and the redesign is deferred; the alternatives and the recommendation are in D-R4-412-82 and docs/performance/teach-pages-measurements.md.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-412-82",
       "note": "",
       "measure": []
     },

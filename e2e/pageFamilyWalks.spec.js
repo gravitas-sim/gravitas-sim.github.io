@@ -623,6 +623,157 @@ for (const vp of VIEWPORTS) {
       });
     });
 
+    // ---- the Teach pages ------------------------------------------------------
+    test.describe(`the Teach pages by keyboard ${where}`, () => {
+      test.use({ viewport: { width: vp.width, height: vp.height } });
+
+      // An address that names a classroom activity lands on it. The list of
+      // activities sits far down the Teach page, so a reader who is sent to
+      // one has to arrive where it is, with the format asked for in view and
+      // its Start one Tab press away, and a reader sent to one that is not
+      // there has to meet the line that says so.
+      test('an address that names an activity lands on its format, and Start opens it', async ({
+        page,
+      }) => {
+        await openDoc(
+          page,
+          '/teaching/?activity=orbital-speed&format=lab',
+          locale
+        );
+        const card = '.teach-activity-format.is-selected';
+        await expect(page.locator(card)).toHaveCount(1);
+        await expect(page.locator(card)).toHaveAttribute(
+          'aria-current',
+          'true'
+        );
+        await expect
+          .poll(() =>
+            page.evaluate(
+              sel =>
+                Math.round(
+                  document.querySelector(sel).getBoundingClientRect().top
+                ),
+              card
+            )
+          )
+          .toBeLessThan(vp.height / 2);
+        // Nothing but the address has moved the page: the card is in the first
+        // screen, and where it is is recorded.
+        expect(await whereIs(page, card)).toMatch(/px of/);
+        note('the format card', await whereIs(page, card), 'landing');
+        const launch = `${card} a.teach-activity-launch`;
+        note(
+          'Tab presses from where the address left focus',
+          await tabTo(page, launch)
+        );
+        await expect.poll(() => wholly(page, launch)).toBe(true);
+        await page.keyboard.press('Enter');
+        await page.waitForURL(
+          /\/\?activity=orbital-speed&format=lab#activity=orbital-speed\/lab/
+        );
+        await expect(page.locator('#investigationPanel')).toBeVisible({
+          timeout: 30_000,
+        });
+      });
+
+      for (const [name, query, reason] of [
+        ['an activity that is not there', '?activity=nope', 'nope'],
+        [
+          'a format that is not there',
+          '?activity=orbital-speed&format=nope',
+          'nope',
+        ],
+      ]) {
+        test(`an address that names ${name} lands on the line that says so`, async ({
+          page,
+        }) => {
+          await openDoc(page, `/teaching/${query}`, locale);
+          await expect(page.locator('#activityFallback')).toBeVisible();
+          await expect(page.locator('#activityFallback')).toContainText(reason);
+          await expect.poll(() => wholly(page, '#activityFallback')).toBe(true);
+          note('the line', await whereIs(page, '#activityFallback'), 'landing');
+          // The list follows it, and a reader can go on to a format.
+          note(
+            'Tab presses to the first Start',
+            await tabTo(page, '#teachActivities a.teach-activity-launch')
+          );
+        });
+      }
+
+      test('an address that names an activity and no format lands on the activity', async ({
+        page,
+      }) => {
+        await openDoc(page, '/teaching/?activity=star-sizes', locale);
+        const card =
+          '#teachActivities .teach-activity:has(a[href*="activity=star-sizes"])';
+        await expect(page.locator(card)).toHaveCount(1);
+        await expect
+          .poll(() => wholly(page, `${card} .teach-activity-title`))
+          .toBe(true);
+        expect(
+          await page.evaluate(sel => document.activeElement?.matches(sel), card)
+        ).toBe(true);
+        note('the activity', await whereIs(page, card), 'landing');
+      });
+
+      test('an address with a fragment keeps the fragment', async ({
+        page,
+      }) => {
+        await openDoc(
+          page,
+          '/teaching/?activity=orbital-speed&format=lab#build',
+          locale
+        );
+        await expect.poll(() => wholly(page, '#build')).toBe(true);
+      });
+
+      // The task links and the contents of the evidence kit: Tab to the link,
+      // Enter, and the next Tab press is the section's own first control.
+      test('an instructor goes from the task links and the contents to a section of the evidence kit', async ({
+        page,
+      }) => {
+        for (const [stage, link, heading] of [
+          ['before you collect', 'a[href="#ethics"]', '#ethics'],
+          ['give an instrument', '.ek-tasks a[href="#concept"]', '#concept'],
+          ['export and analyse', '.ek-tasks a[href="#export"]', '#export'],
+          [
+            'the usability questionnaire (contents)',
+            '.ek-toc a[href="#usability"]',
+            '#usability',
+          ],
+        ]) {
+          await openDoc(page, '/evaluation/', locale);
+          note(`${stage}: Tab presses to the link`, await tabTo(page, link));
+          await page.keyboard.press('Enter');
+          await settled(page);
+          await expect.poll(() => wholly(page, heading)).toBe(true);
+          // The next Tab press is the first control after the heading.
+          const expected = await page.evaluate(h => {
+            const at = document.querySelector(h);
+            return [
+              ...document.querySelectorAll(
+                'main a[href], main button, main input, main select, main textarea'
+              ),
+            ].find(
+              e =>
+                !e.disabled &&
+                e.getClientRects().length > 0 &&
+                at.compareDocumentPosition(e) & at.DOCUMENT_POSITION_FOLLOWING
+            )?.id;
+          }, heading);
+          expect(expected).toBeTruthy();
+          await page.keyboard.press('Tab');
+          expect(await page.evaluate(() => document.activeElement?.id)).toBe(
+            expected
+          );
+          note(
+            `${stage}: the first control`,
+            `#${expected} after one more Tab press`
+          );
+        }
+      });
+    });
+
     // ---- authoring ----------------------------------------------------------
     test.describe(`the authoring checks line by keyboard ${where}`, () => {
       test.use({ viewport: { width: vp.width, height: vp.height } });
