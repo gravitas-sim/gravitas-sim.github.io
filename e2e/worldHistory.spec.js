@@ -350,14 +350,16 @@ test('the scenarios the seed line calls fixed are the ones a seed does not chang
           ].join()
         )
       ).join('|');
-    const build = (key, seed) => {
+    // A scenario's kits are fetched before its first build (js/world/kits.js).
+    const build = async (key, seed) => {
       ui.SETTINGS.preset_scenario = key;
-      ui.initialize_simulation({ seed });
+      await ui.initialize_simulation({ seed });
       return bodies();
     };
-    const found = Object.keys(info.SCENARIO_INFO).filter(
-      key => build(key, 'one seed') === build(key, 'another seed')
-    );
+    const found = [];
+    for (const key of Object.keys(info.SCENARIO_INFO))
+      if ((await build(key, 'one seed')) === (await build(key, 'another seed')))
+        found.push(key);
     ui.state.paused = true;
     return { listed: [...FIXED].sort(), found: found.sort() };
   });

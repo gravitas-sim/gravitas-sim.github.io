@@ -299,7 +299,7 @@ for (const [profileId, profile] of Object.entries(DEVICE.profiles)) {
         await page.evaluate(async () => {
           const ui = await import('/js/ui.js');
           ui.SETTINGS.preset_scenario = 'star-cluster';
-          ui.initialize_simulation({ seed: 'profile' });
+          await ui.initialize_simulation({ seed: 'profile' });
           ui.state.paused = false;
         });
         const report = await page.evaluate(async () => {

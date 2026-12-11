@@ -64,7 +64,7 @@ async function run(page, scene, style) {
       ui.SETTINGS.quality_tier = 'full';
       ui.SETTINGS.drawing_style = style;
       ui.SETTINGS.preset_scenario = scene;
-      ui.initialize_simulation({ seed: 'drawing-parity' });
+      await ui.initialize_simulation({ seed: 'drawing-parity' });
       ui.SETTINGS.drawing_style = style;
       ui.state.paused = true;
       // Large enough that a planet's surface and a star's disc are drawn in detail.

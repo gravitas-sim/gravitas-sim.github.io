@@ -925,7 +925,7 @@ async function runSweepTrial(cfg) {
   // it is a LAB_VARIABLE of this scenario and the scenario is not changing.
   try {
     settings[spec.parameter] = value;
-    host.initializeSimulation({ seed: spec.seed });
+    await host.initializeSimulation({ seed: spec.seed });
   } catch (err) {
     console.warn('Sweep trial failed to build:', err);
     trial.status = SWEEP.TRIAL_STATUS.BUILD_FAILED;
@@ -1192,7 +1192,7 @@ export async function runSweep(spec, opts = {}) {
     // same scenario, so without this the first trial's value would be reset to
     // the scenario's own and the sweep would open with a duplicate point.
     settings.preset_scenario = spec.scenario;
-    host.initializeSimulation({ seed });
+    await host.initializeSimulation({ seed });
 
     // Advances, not samples: there is one sample before the first advance and
     // one after each, so `frames` advances span frames * dtSim.

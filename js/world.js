@@ -1123,7 +1123,7 @@ const rebuildBuiltSystem = () =>
  * place.
  *
  * @param {string} key - A scenario id, or the English name it had before ids
- * @returns {boolean} True if the scenario existed and was loaded
+ * @returns {boolean|Promise<?boolean>} True if the scenario existed and was loaded (a promise of it where its kits had to be fetched first)
  */
 export function loadScenarioByKey(key, options = {}) {
   const id = scenarioId(key);
@@ -1148,8 +1148,8 @@ export function loadScenarioByKey(key, options = {}) {
   // The small transient readout over the canvas. It refuses to fire before the
   // user has interacted and in the first few hundred frames, which is what
   // keeps it off the screen during start-up.
-  kits.whenBuilt(built, () => (show_scenario_info(), updateSpeedDisplay()));
-  return true;
+  const shown = () => (show_scenario_info(), updateSpeedDisplay(), true);
+  return kits.whenBuilt(built, shown);
 }
 
 // The scenario gallery lives in js/scenarioBrowser.js. It renders the catalog,

@@ -19,7 +19,7 @@ async function orbiter(page, app) {
   await page.evaluate(async () => {
     const ui = await import('/js/ui.js');
     ui.SETTINGS.preset_scenario = 'keplers-2nd-law';
-    ui.initialize_simulation({ seed: 'orbit-geometry' });
+    await ui.initialize_simulation({ seed: 'orbit-geometry' });
     ui.state.paused = true;
     ui.state.zoom = 1;
     ui.state.pan = { x: 0, y: 0 };
@@ -141,7 +141,7 @@ test('the Sizes button opens the statement, and Escape closes it', async ({
   await page.evaluate(async () => {
     const ui = await import('/js/ui.js');
     ui.SETTINGS.preset_scenario = 'solar-system';
-    ui.initialize_simulation({ seed: 'sizes' });
+    await ui.initialize_simulation({ seed: 'sizes' });
     ui.state.paused = true;
   });
   const button = page.locator('#readoutSizes');
@@ -169,7 +169,7 @@ test('switched on and straight off, the overlay ends off', async ({
   const after = await page.evaluate(async () => {
     const ui = await import('/js/ui.js');
     ui.SETTINGS.preset_scenario = 'keplers-2nd-law';
-    ui.initialize_simulation({ seed: 'orbit-geometry' });
+    await ui.initialize_simulation({ seed: 'orbit-geometry' });
     ui.state.paused = true;
     const physics = await import('/js/physics.js');
     const body = physics.planets.find(p => p.name === 'Eccentric Orbiter');

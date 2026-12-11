@@ -156,10 +156,14 @@ export async function applySharedLinkFromUrl() {
  */
 export function applySharePayload(payload, origin) {
   applyingLink = true;
+  const done = () => (applyingLink = false);
   try {
-    return applyShareState(payload, origin);
-  } finally {
-    applyingLink = false;
+    // Where the scenario's kits had to be fetched first the build comes later (world/kits.js), still the link's.
+    const built = applyShareState(payload, origin);
+    return built?.then ? built.finally(done) : (done(), built);
+  } catch (err) {
+    done();
+    throw err;
   }
 }
 

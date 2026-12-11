@@ -44,7 +44,7 @@ async function scenario(page, name, settings = {}) {
       const ui = await import('/js/ui.js');
       const physics = await import('/js/physics.js');
       ui.SETTINGS.preset_scenario = key;
-      ui.initialize_simulation({ seed: 'conservation' });
+      await ui.initialize_simulation({ seed: 'conservation' });
       Object.assign(ui.SETTINGS, s);
       physics.updatePhysicsSettings(ui.SETTINGS);
     },

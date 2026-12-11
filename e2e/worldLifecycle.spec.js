@@ -265,7 +265,7 @@ test.describe('the world lifecycle', () => {
       out.gravity = ui.SETTINGS.galaxy_gravity;
 
       // A rebuild forgets the edit.
-      ui.initialize_simulation({ seed: 'e2e' });
+      await ui.initialize_simulation({ seed: 'e2e' });
       out.afterRebuild = carries();
 
       window.dispatchEvent(

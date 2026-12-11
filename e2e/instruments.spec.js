@@ -443,7 +443,7 @@ test.describe('the integrator setting', () => {
       const out = [];
       for (const key of Object.keys(info.SCENARIO_INFO)) {
         ui.SETTINGS.preset_scenario = key;
-        ui.initialize_simulation({ seed: 'integrator-default' });
+        await ui.initialize_simulation({ seed: 'integrator-default' });
         const want = expected[key] || 'Symplectic Euler';
         const got = P.activeIntegrator();
         if (got !== want) out.push(`${key}: ${got}, expected ${want}`);
@@ -467,9 +467,9 @@ test.describe('the integrator setting', () => {
       const out = [];
       for (const key of keys) {
         ui.SETTINGS.preset_scenario = key;
-        ui.initialize_simulation({ seed: 'integrator-default' });
+        await ui.initialize_simulation({ seed: 'integrator-default' });
         ui.SETTINGS.preset_scenario = 'solar-system';
-        ui.initialize_simulation({ seed: 'integrator-default' });
+        await ui.initialize_simulation({ seed: 'integrator-default' });
         if (P.activeIntegrator() !== 'Symplectic Euler') {
           out.push(`${key} left ${P.activeIntegrator()} in force`);
         }
@@ -563,7 +563,7 @@ test.describe('the mass a body gravitates with and the mass it reports', () => {
       };
       for (const key of Object.keys(info.SCENARIO_INFO)) {
         ui.SETTINGS.preset_scenario = key;
-        ui.initialize_simulation({ seed: 'mass-agreement' });
+        await ui.initialize_simulation({ seed: 'mass-agreement' });
         // A looser bound for the planets and giants: several scenarios build a
         // body from a mass in one of those two units and label it in the other,
         // and the round trip goes through two independently published ratios

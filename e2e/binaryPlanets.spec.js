@@ -44,11 +44,11 @@ const runToCompletion = async (page, spec) => {
     const panel = await import('/js/binaryRunPanel.js');
 
     SETTINGS.preset_scenario = s.scenario;
-    ui.initialize_simulation({ seed: 'e2e' });
+    await ui.initialize_simulation({ seed: 'e2e' });
     if (s.planetA !== undefined) SETTINGS.binary_lab_planet_a = s.planetA;
     if (s.periods !== undefined) SETTINGS.binary_lab_periods = s.periods;
     if (s.timestep !== undefined) SETTINGS.max_timestep = s.timestep;
-    ui.initialize_simulation({ seed: 'e2e' });
+    await ui.initialize_simulation({ seed: 'e2e' });
 
     panel.armBinaryRun();
     const dt = SETTINGS.max_timestep;
@@ -168,7 +168,7 @@ test.describe('the controlled binary', () => {
     await page.evaluate(async () => {
       const ui = await import('/js/ui.js');
       const { state } = await import('/js/appState.js');
-      ui.initialize_simulation({ seed: 'different-seed-entirely' });
+      await ui.initialize_simulation({ seed: 'different-seed-entirely' });
       state.paused = true;
     });
     // Nothing here is seeded, so a different seed must make no difference.
@@ -411,7 +411,7 @@ test.describe('the panel', () => {
     // A rebuild is not a reason to reappear after being dismissed.
     await page.evaluate(async () => {
       const ui = await import('/js/ui.js');
-      ui.initialize_simulation({ seed: 'e2e' });
+      await ui.initialize_simulation({ seed: 'e2e' });
     });
     await expect(page.locator('#binaryRunContainer')).toBeHidden();
     // Choosing the scenario again is.
@@ -466,7 +466,7 @@ test.describe('the panel', () => {
       await ensureDeferredMessages();
       SETTINGS.preset_scenario = 'binary-planet-lab';
       SETTINGS.binary_lab_periods = 1;
-      ui.initialize_simulation({ seed: 'e2e' });
+      await ui.initialize_simulation({ seed: 'e2e' });
       panel.setBinaryRunEnabled(true);
       panel.armBinaryRun();
       let guard = 0;
@@ -501,9 +501,9 @@ test.describe('the panel', () => {
       const { SETTINGS } = await import('/js/appState.js');
       const watch = await import('/js/binaryWatch.js');
       SETTINGS.preset_scenario = 'binary-planet-lab';
-      ui.initialize_simulation({ seed: 'e2e' });
+      await ui.initialize_simulation({ seed: 'e2e' });
       SETTINGS.binary_lab_periods = 1;
-      ui.initialize_simulation({ seed: 'e2e' });
+      await ui.initialize_simulation({ seed: 'e2e' });
       const panel = await import('/js/binaryRunPanel.js');
       panel.setBinaryRunEnabled(true);
       panel.armBinaryRun();
