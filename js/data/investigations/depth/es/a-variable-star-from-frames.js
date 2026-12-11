@@ -22,7 +22,7 @@ export default {
       prompt: 'El periodo, en horas',
       hints: ['Multiplica los días por 24.'],
       worked:
-        '0,1223 × 24 = 2,93 horas. Las 40 imágenes, separadas 11 minutos, cubren 7,2 horas, así que la serie contiene dos ciclos y medio, y por eso el periodo se conoce solo a cerca del dos por ciento.',
+        '0,1223 × 24 = 2,93 horas. Las 40 imágenes, separadas 11 minutos, cubren cerca de 7,2 horas, así que la serie contiene solo unos dos ciclos y medio, y un periodo ajustado a tan pocos ciclos es el número menos seguro de la tabla, que no imprime error para él.',
       feedback: {
         close: 'Casi. Multiplica los días por 24.',
         'wrong-order-of-magnitude':
@@ -59,21 +59,29 @@ export default {
       },
     },
     {
-      title: 'Todo el proceso, desde las imágenes',
-      body: `Esta investigación ha usado la reducción del laboratorio en una noche ordenada. El panel «De imágenes a una curva de luz» del Observatorio hace cada paso desde las imágenes en bruto de una secuencia inventada: calibra, marca las estrellas una sola vez, alinea cada imagen con la primera (el telescopio se mueve), mide todas las estrellas, elige las estrellas de comparación por su brillo y su constancia, y hace la curva de luz con sus errores. Ábrelo, deja la semilla en 1 y cada ajuste como está, pulsa «Ejecutar el proceso» y avanza hasta la curva de luz.`,
-      prompt: 'El periodo que encuentra el proceso para la semilla 1, en horas',
-      hints: [
-        'El último paso da el periodo en días, con su error. Multiplica por 24.',
+      title: 'Elegir la estrella de comparación',
+      body: `Esta investigación ha usado la reducción del laboratorio en una noche ordenada. El panel «De imágenes a una curva de luz» del Observatorio hace cada paso desde las imágenes en bruto de una secuencia inventada y te deja elegir la estrella de comparación. Ábrelo, deja la semilla en 1, marca «Hacer que la estrella de comparación C2 también varíe» y pulsa «Ejecutar el proceso». En el paso «Estrellas de comparación», cada candidata tiene una constancia (un chi cuadrado reducido): la estrella de control del proceso, una prueba de cada una frente a las demás. Mira la curva de luz que hace. Luego marca solo la candidata que la tabla llama inestable, pulsa «Usar las estrellas marcadas y ejecutar de nuevo», y mira otra vez la curva de luz y su chi cuadrado reducido.`,
+      prompt:
+        '¿Qué cambia cuando la única estrella de comparación es variable, y qué te lo advirtió antes?',
+      options: [
+        'Nada: cualquier estrella del campo quita las nubes igual de bien',
+        'La curva ya no es la de la propia estrella: la variación de la comparación pasa a ella, el periodo sale mal y el seno ajusta mal; su constancia en la tabla lo advertía',
+        'La curva es más brillante y por eso tiene menos ruido',
+        'Las nubes ya no se cancelan, porque la estrella de comparación es más débil',
       ],
-      worked:
-        'Cerca de 0,1202 × 24 = 2,88 horas, con un error de 0,0004 días (0,01 horas) y una semiamplitud de 0,0502 ± 0,0012 magnitudes. Los datos se hicieron con un periodo de 0,12 días, 2,88 horas, y una semiamplitud de 0,05 magnitudes: el proceso recupera las dos desde imágenes en bruto, aunque ninguna imagen apunta igual y las nubes atenuaron cada estrella en una décima. Una segunda estrella del campo varía solo si lo pides: marca «Hacer que la estrella de comparación C2 también varíe», ejecuta de nuevo, y el paso de comparación la marca y la deja fuera.',
-      feedback: {
-        close:
-          'Casi. Lee el periodo en días en el último paso y multiplícalo por 24.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: una décima de día son un par de horas.',
-        off: 'días × 24.',
-      },
+      misconceptions: [
+        {
+          say: 'Las nubes se dividen fuera con cualquier estrella de comparación constante, pero una estrella de comparación que varía mete su propia variación en el cociente. Compara la curva de luz y su chi cuadrado reducido con la primera ejecución.',
+        },
+        {
+          say: 'Las nubes multiplican todas las estrellas de una imagen, así que se dividen fuera del cociente con cualquier estrella de comparación. Lo que añade una comparación variable es su propia variación.',
+        },
+      ],
+      hints: [
+        'Compara el periodo y el chi cuadrado reducido del seno en tus dos ejecuciones, y mira la columna de constancia antes de elegir.',
+      ],
+      because:
+        'Se supone que una estrella de comparación es constante. Cuando varía, su variación se divide dentro del objetivo: el periodo de la curva de luz y el ajuste salen mal, y la prueba de constancia, que para cada candidata hace lo que la estrella de control hizo para la curva del laboratorio, la marca antes de que la uses. Elegida por su constancia además de por su brillo, una estrella de comparación da el periodo cerca de 2,88 horas y una semiamplitud cerca de 0,05 magnitudes con que se hizo la secuencia.',
     },
   ],
 };

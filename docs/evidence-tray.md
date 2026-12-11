@@ -102,7 +102,7 @@ compare a number the student committed with the one they read.
 | where-galaxies-live | 1 | 0 |
 | what-a-ccd-records | 2 | 0 |
 | signal-noise-and-exposure | 1 | 0 |
-| a-variable-star-from-frames | 1 | 0 |
+| a-variable-star-from-frames | 2 | 1 |
 | the-beat-of-a-star | 2 | 0 |
 | leavitts-law | 1 | 0 |
 | the-first-rung | 2 | 0 |

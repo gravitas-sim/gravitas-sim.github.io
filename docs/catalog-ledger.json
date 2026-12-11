@@ -1077,8 +1077,8 @@
         "js/data/investigations/es/a-variable-star-from-frames.js"
       ],
       "instrument_files": ["js/detectorWidgets.js"],
-      "depths": { "core": 8, "quantitative": 2, "advanced": 3 },
-      "spanish_steps": { "core": 8, "deeper": 5 },
+      "depths": { "core": 9, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 10 },
@@ -1093,23 +1093,40 @@
         "failed_legs": [],
         "register": ["D-R10-63", "D-R10-72"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-406-02",
+          "owner": 406,
+          "note": "the period is no longer called good to about two percent: the instrument prints no error on it and the span over the period does not give that figure; a derivation would need a period error from the fit."
+        }
+      ],
+      "questions": {
+        "Q1": "Differential photometry removes the cloud, a check star gives the precision, and the uncalibrated night shows calibration is not optional; the student finds each from the instrument. In the advanced pipeline the student chooses the comparison star and sees a variable one spoil the curve.",
+        "Q2": "Each step names the picture to choose in the instrument; the amplitude estimate is committed before the fit and held until it is compared.",
+        "Q3": "Scene, plot, table and text agree: the same 0.070, 0.0088 and 0.042 magnitude, and the same period of 0.122 day.",
+        "Q4": "The student chooses the picture, estimates the amplitude before the fit and, at the advanced depth, chooses the comparison star in the Observatory pipeline and judges it by its steadiness, the pipeline’s check star.",
+        "Q5": "Quantitative is unchanged in kind; advanced keeps how-many-errors and the-uncalibrated-night and adds the comparison choice as an inference about a variable comparison."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: each step opens at the picture it names.",
+        "L3": "HOLDS: predict-the-curve no longer states that the variable changes by 0.04 magnitude or its ratio to the check star’s scatter; the estimate is held until the fit.",
+        "L4": "HOLDS: the amplitude and its ratio to the scatter are stated at the step that settles the estimate, after the fit.",
+        "L5": "HOLDS: no accessible description states the amplitude."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "the-whole-pipeline",
+          "change": "RETIRED to choose-the-comparison-star: the student chooses the comparison star in the Observatory pipeline and judges it by its steadiness test instead of retyping the period."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "c538119f9711582705e6a4aa4b04d27ef0f4d99456d3a8ad95cc8b311dff8d20"
     },
     {
       "id": "investigation:architectures",
@@ -7440,23 +7457,62 @@
         ],
         "register": ["D-R10-210-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-406-01",
+          "owner": 406,
+          "note": "the kernel’s failed legs (B2, B3, B4 against the published Rubin tables in u and g, and no authentic leg) are not touched: no step compares the lesson with a published figure, and the lesson says it is a calculation."
+        },
+        {
+          "ref": "D-R4-406-01",
+          "owner": 406,
+          "note": "the faintest-star step still asks the student to subtract two printed limits (T1 open item); the validators’ feedback messages are English in both languages."
+        }
+      ],
+      "questions": {
+        "Q1": "The student predicts which of four magnitude and exposure pairs are read-limited and tests three pairs of their own choosing in the ccd-snr instrument; the share of the noise squared that belongs to the read noise changes from pair to pair, which a paragraph could not show.",
+        "Q2": "The instrument opens at a magnitude and exposure none of the listed pairs uses; the step names the three controls and the Read noise’s share row, and says to choose pairs that can show where the answer changes.",
+        "Q3": "The scene is quiet and the panel carries the numbers; the instrument rows, the steps and the Spanish agree on read-limited meaning the read noise squared is the largest term.",
+        "Q4": "The student decides which pairs to test (advanced) and the target and the sky for the exposure (core); three pairs on one side fail with an authored message, and so do repeated pairs.",
+        "Q5": "Advanced is one cross-regime prediction, the test of three pairs, the inference of what decided it, the gain of 0.96 magnitude against the square-root law’s 0.75, and the crossover as a check; the share and exposure steps ask for inference, not arithmetic on printed numbers."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the instrument opens at a neutral setting (the cross-regime steps at V = 13 and 30 s, the exposure step at a dark site with a target of 50); no step is answered by the opening state.",
+        "L3": "HOLDS: the explanation of the cross-regime prediction is held until the step that settles it, and no earlier body names which pairs are read-limited; why-more-than-double no longer says which term limits.",
+        "L4": "HOLDS: the hint of what-limits-the-bright-star says to compare the four terms and gives no value; no misconception text prints a term’s value.",
+        "L5": "HOLDS: the instrument table prints terms and shares as a calculator does; no accessible description states which pairs are read-limited."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "the-square-root-promise",
+          "change": "RETIRED to which-pairs-are-read-limited: the student predicts which pairs are read-limited instead of typing 2.5 log 2."
+        },
+        {
+          "sid": "budget-bright-dark",
+          "change": "RETIRED to test-the-pairs: three pairs of the student’s choosing, with the read noise’s share taken from the instrument."
+        },
+        { "sid": "budget-faint-short", "change": "RETIRED to test-the-pairs." },
+        {
+          "sid": "budget-faint-moon",
+          "change": "RETIRED to test-the-pairs; the corrected regime wording of the maintainer decision of 2026-11-16 is used in what-sets-the-regime and gain-against-the-law."
+        },
+        {
+          "sid": "the-read-noise-share-bright",
+          "change": "RETIRED to the-read-noise-role-bright: the regime and why, not the printed share."
+        },
+        {
+          "sid": "the-read-noise-share-faint",
+          "change": "RETIRED to the-read-noise-role-faint: the regime and why, not the printed share."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "ef7ec666796fd9ead4603d0e7e4d02f21a48e6987cb224b6c136edb43127e01e"
     },
     {
       "id": "investigation:spectra-tell-temperature-and-gravity",
@@ -10703,7 +10759,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "5db0216522364399be72ff8c4fcf2fd3430603783e9d2effe0a799653f7a358d"
+      "hash": "e01fa93913f96e874b62cdbef7e5e7e61110cb6834734e86e9f1bc7d1018d853"
     },
     {
       "id": "investigation:what-a-crater-diameter-is-worth",

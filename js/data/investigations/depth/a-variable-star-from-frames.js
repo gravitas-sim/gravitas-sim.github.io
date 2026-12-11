@@ -53,7 +53,7 @@ export default {
       tolerance: 0.1,
       hints: ['Multiply the days by 24.'],
       worked:
-        '0.1223 × 24 = 2.93 hours. The 40 frames, 11 minutes apart, cover 7.2 hours, so the run holds two and a half cycles, which is why the period is known only to about two percent.',
+        '0.1223 × 24 = 2.93 hours. The 40 frames, 11 minutes apart, cover about 7.2 hours, so the run holds only about two and a half cycles, and a period fitted to so few cycles is the least certain number in the table, which prints no error for it.',
       feedback: {
         close: 'Close. Multiply the days by 24.',
         'wrong-order-of-magnitude':
@@ -109,29 +109,39 @@ export default {
       tool: DIFF({ mode: 2, reduction: 0, truth: 1 }),
     },
     {
-      sid: 'the-whole-pipeline',
+      sid: 'choose-the-comparison-star',
       after: 'is-it-real',
       depth: 'advanced',
       type: 'question',
-      kind: 'numeric',
-      title: 'The whole pipeline, from the frames',
-      body: `This investigation has used the lab’s reduction on one tidy night. The Observatory’s “Frames to a light curve” panel runs every step from the raw frames of a made-up sequence: it calibrates, marks the stars once, lines each frame up with the first (the telescope wanders), measures every star, chooses comparison stars by how bright and how steady they are, and makes the light curve with its errors. Open it, leave the seed at 1 and every setting as it is, press “Run the pipeline”, and step through to the light curve.`,
-      prompt: 'The period the pipeline finds for seed 1, in hours',
-      unit: 'h',
-      answer: 2.88,
-      tolerance: 0.1,
-      hints: [
-        'The last step gives the period in days, with its error. Multiply by 24.',
+      kind: 'choice',
+      title: 'Choosing the comparison star',
+      body: `This investigation has used the lab’s reduction on one tidy night. The Observatory’s “Frames to a light curve” panel runs every step from the raw frames of a made-up sequence and lets you choose the comparison star. Open it, leave the seed at 1, tick “Make comparison star C2 vary too” and press “Run the pipeline”. At the “Comparison stars” step, each candidate has a steadiness (a reduced chi-square): the pipeline’s check star, a test of each one against the others. Look at the light curve it makes. Then tick only the candidate the table calls unsteady, press “Use the ticked stars and run again”, and look at the light curve and its reduced chi-square again.`,
+      prompt:
+        'What changes when the one comparison star is a variable, and what told you beforehand?',
+      options: [
+        'Nothing: any star in the field removes the cloud equally well',
+        'The curve is no longer the star’s own: the comparison’s variation is put into it, the period comes out wrong and the sinusoid fits badly; its steadiness in the table warned of it',
+        'The curve is brighter and so has less noise',
+        'The cloud no longer cancels, because the comparison star is fainter',
       ],
-      worked:
-        'About 0.1202 × 24 = 2.88 hours, with an error of 0.0004 day (0.01 hour) and a semi-amplitude of 0.0502 ± 0.0012 magnitude. The data were made with a period of 0.12 day, 2.88 hours, and a semi-amplitude of 0.05 magnitude: the pipeline gets both back from raw frames, though no frame was pointed alike and the cloud dimmed every star by a tenth. A second star of the field varies only if you ask: tick “Make comparison star C2 vary too”, run again, and the comparison step flags it and leaves it out.',
-      feedback: {
-        close:
-          'Close. Read the period in days from the last step and multiply by 24.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: a tenth of a day is a couple of hours.',
-        off: 'days × 24.',
-      },
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'any-star',
+          option: 0,
+          say: 'The cloud divides out of any steady comparison star, but a comparison star that varies puts its own variation into the ratio. Compare the light curve and its reduced chi-square with the first run.',
+        },
+        {
+          id: 'cloud-returns',
+          option: 3,
+          say: 'The cloud multiplies every star in a frame, so it divides out of the ratio with any comparison star. What a variable comparison adds is its own variation.',
+        },
+      ],
+      hints: [
+        'Compare the period and the reduced chi-square of the sinusoid in your two runs, and look at the steadiness column before you choose.',
+      ],
+      because:
+        'A comparison star is assumed steady. When it varies, its variation is divided into the target: the period of the light curve and the fit are wrong, and the steadiness test, which does for each candidate what the check star did for the lab’s curve, flags it before you use it. Chosen by how steady it is as well as how bright it is, a comparison star gives the period near 2.88 hours and a semi-amplitude near 0.05 magnitude that the sequence was made with.',
       tool: DIFF({ mode: 2 }),
     },
   ],

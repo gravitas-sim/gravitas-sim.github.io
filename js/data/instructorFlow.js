@@ -1911,7 +1911,7 @@ export default {
       {
         from: 'is-it-real',
         to: 'is-it-real',
-        text: 'The amplitude is more than twenty errors and about four times the check star’s scatter.',
+        text: 'Students’ estimate of the amplitude, held until now, beside the fit: more than twenty errors and about four to five times the check star’s scatter.',
       },
       {
         from: 'what-you-worked-out',
