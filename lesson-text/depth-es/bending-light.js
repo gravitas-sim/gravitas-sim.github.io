@@ -52,13 +52,13 @@ export default {
     },
     'where-the-rays-cross': {
       title: 'Dónde se cruzan los rayos',
-      body: 'Los rayos que rozan el Sol se desvían todos hacia él el ángulo que da el instrumento en su limbo, así que cruzan la recta que pasa por su centro a una distancia <em>d</em> = R ÷ α del Sol, donde R es el radio y α está en radianes. Un telescopio colocado ahí vería enfocada toda la luz del limbo del Sol. La unidad astronómica son 1,496 × 10<sup>8</sup> km.',
+      body: 'La luz de una fuente lejana situada detrás del Sol se desvía al pasar. Los rayos que rozan el Sol se desvían todos hacia él el ángulo que da el instrumento en su limbo, así que cruzan la recta que va de la fuente al centro del Sol a una distancia <em>d</em> = R ÷ α del Sol, donde R es el radio y α está en radianes. Un telescopio colocado ahí recibiría la luz de esa fuente que pasa por todo el contorno del limbo, reunida. La unidad astronómica son 1,496 × 10<sup>8</sup> km.',
       prompt: 'La distancia a la que se cruzan los rayos del limbo',
       hints: [
         'd = 695.700 km ÷ 8,49 × 10⁻⁶, y luego divide entre la unidad astronómica.',
       ],
       worked:
-        'd = 695.700 km ÷ 8,49 × 10⁻⁶ = 8,19 × 10¹⁰ km, que son 548 unidades astronómicas: unas trece veces la distancia de Neptuno. Es el punto más cercano de la lente gravitatoria del Sol. Un rayo que pasa más lejos se desvía menos, así que cruza más lejos: a dos radios solares la desviación es la mitad y el cruce está cuatro veces más lejos, de modo que la lente del Sol es una línea de focos y no un punto.',
+        'd = 695.700 km ÷ 8,49 × 10⁻⁶ = 8,19 × 10¹⁰ km, que son 548 unidades astronómicas: unas dieciocho veces la distancia orbital de Neptuno (30 unidades astronómicas). Es el punto más cercano de la lente gravitatoria del Sol. Un rayo que pasa más lejos se desvía menos, así que cruza más lejos: a dos radios solares la desviación es la mitad y el cruce está cuatro veces más lejos, de modo que la lente del Sol es una línea de focos y no un punto.',
       feedback: {
         close:
           'Casi. Comprueba que α esté en radianes al dividir R entre ella.',
