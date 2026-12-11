@@ -1126,7 +1126,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c538119f9711582705e6a4aa4b04d27ef0f4d99456d3a8ad95cc8b311dff8d20"
+      "hash": "6d3b56b310d2f5785d2253ef69957595c0aab08584c53c5527243abebb2881d1"
     },
     {
       "id": "investigation:architectures",
@@ -7512,7 +7512,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ef7ec666796fd9ead4603d0e7e4d02f21a48e6987cb224b6c136edb43127e01e"
+      "hash": "ffff02fa7c4b7195a9071c91c448fdb2cc201b35e9fb28aa5557e6e20f6b9b06"
     },
     {
       "id": "investigation:spectra-tell-temperature-and-gravity",
@@ -10785,7 +10785,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "e01fa93913f96e874b62cdbef7e5e7e61110cb6834734e86e9f1bc7d1018d853"
+      "hash": "b341d5d607735bf0817d335ad0d424ebffeed97d780c039709e53091f03f7ac4"
     },
     {
       "id": "investigation:what-a-crater-diameter-is-worth",
@@ -12306,7 +12306,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "89de25b904aef23993aa4b23a4fb95617bb5f3d904cb76499059732a8b9a8d7c"
+      "hash": "b4a2b90aa2cee984dea16bd70260dbacacfa8a97b8fe37ac6603d42d8e0057f2"
     },
     {
       "id": "investigation:why-rings",

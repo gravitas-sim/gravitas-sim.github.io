@@ -100,7 +100,7 @@ The browser half takes about seven minutes on the private port.
 | 18 | `power-law-gravity` | 1: `key:question.explain` |
 | 19 | `propose-an-observation` | 1: `key:measure.plan` |
 | 20 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 21 | `the-first-rung` | 1: `depth-step:advanced/predict` |
+| 21 | `signal-noise-and-exposure` | 1: `depth-step:advanced/predict` |
 | 22 | `why-venus-is-hot` | 1: `key:read.decides` |
 
 | # | Activity cut | Tokens it adds |
