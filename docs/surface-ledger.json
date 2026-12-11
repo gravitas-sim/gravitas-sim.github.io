@@ -391,7 +391,7 @@
           "path": "/course/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "a[href=\"?course=intro-astronomy\"]" }
         }
       ]
     },
@@ -1029,7 +1029,7 @@
           "path": "/library/?sequence=the-sky&group=sequence",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "#libResults .lib-group ol > li a.lib-link" }
         }
       ]
     },
@@ -1361,7 +1361,7 @@
           "path": "/course/?course=intro-astronomy",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "nav.ch-units a" }
         }
       ]
     },

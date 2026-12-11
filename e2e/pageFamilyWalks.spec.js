@@ -29,11 +29,11 @@
 // A walk counts the Tab presses from where focus starts, and the count is
 // recorded as an annotation of the test; the only limit is a bound on the
 // search for the control, so a walk fails when the control cannot be reached or
-// the task does not land, not when the control is far. Where the page's
-// first screen is what a row claims (title, progress, Continue and the first
-// unit of a course), the positions are recorded beside the Tab presses and are
-// not asserted here: whether they hold is the ledger row's to decide from the
-// measurement, not this walk's. Internal inspection by emulation: not a study,
+// the task does not land, not when the control is far. Where a page's first
+// screen is what a row claims, the positions are recorded beside the Tab
+// presses; the course page's claim (title, progress, Continue and the first
+// unit wholly inside the first screen, for all six courses) is asserted, and no
+// other position or length is. Internal inspection by emulation: not a study,
 // a person, a real phone or a screen reader.
 // =============================================================================
 
@@ -116,12 +116,13 @@ async function openReady(page, url, locale, extra) {
 }
 
 /**
- * Whether each named element is wholly inside the first screen, as a note.
+ * Whether each named element is wholly inside the first screen: recorded as a
+ * note, and returned as the names of the ones that are not.
  *
  * @param {import('@playwright/test').Page} page - The page, at its top
  * @param {Array<[string, string]>} named - [name, selector] pairs
  * @param {string} [label] - What the note is called
- * @returns {Promise<void>}
+ * @returns {Promise<string[]>} The names of the elements absent or not wholly inside
  */
 async function noteFirstScreen(page, named, label = 'first screen') {
   const found = await page.evaluate(entries => {
@@ -131,13 +132,18 @@ async function noteFirstScreen(page, named, label = 'first screen') {
       const el = [...document.querySelectorAll(selector)].find(
         e => e.getClientRects().length > 0
       );
-      if (!el) return `${name} absent`;
+      if (!el) return { name, text: `${name} absent`, inside: false };
       const r = el.getBoundingClientRect();
       const inside = r.top >= 0 && r.bottom <= vh;
-      return `${name} ${inside ? 'in' : 'below'} (${Math.round(r.top)} to ${Math.round(r.bottom)} px)`;
+      return {
+        name,
+        text: `${name} ${inside ? 'in' : 'below'} (${Math.round(r.top)} to ${Math.round(r.bottom)} px)`,
+        inside,
+      };
     });
   }, named);
-  note(label, found.join('; '), 'first-screen');
+  note(label, found.map(f => f.text).join('; '), 'first-screen');
+  return found.filter(f => !f.inside).map(f => f.name);
 }
 
 /**
@@ -302,12 +308,16 @@ for (const vp of VIEWPORTS) {
         await page.waitForURL(/\/course\/\?course=intro-astronomy/);
         await expect(page.locator('#ch-course')).toBeVisible();
         await expect(page.locator('#ch-continue')).toBeVisible();
-        await noteFirstScreen(page, [
-          ['title', '#ch-title'],
-          ['progress', '#ch-progress'],
-          ['Continue', '#ch-continue'],
-          ['first unit', '.ch-units a'],
-        ]);
+        // The course's claim: where the reader is, what is next and the first
+        // unit are in the first screen, with the progress seeded.
+        expect(
+          await noteFirstScreen(page, [
+            ['title', '#ch-title'],
+            ['progress', '#ch-progress'],
+            ['Continue', '#ch-continue'],
+            ['first unit', '.ch-units a'],
+          ])
+        ).toEqual([]);
         await page.evaluate(() => {
           window.scrollTo(0, 0);
           document.activeElement?.blur?.();
@@ -328,7 +338,7 @@ for (const vp of VIEWPORTS) {
         });
       });
 
-      test('the first screen of each of the six built-in courses, recorded', async ({
+      test('the first screen of each of the six built-in courses holds', async ({
         page,
       }) => {
         const courses = LIBRARY.entries.filter(e => e.format === 'course');
@@ -341,16 +351,19 @@ for (const vp of VIEWPORTS) {
           });
           await expect(page.locator('#ch-course')).toBeVisible();
           await expect(page.locator('#ch-continue')).toBeVisible();
-          await noteFirstScreen(
-            page,
-            [
-              ['title', '#ch-title'],
-              ['progress', '#ch-progress'],
-              ['Continue', '#ch-continue'],
-              ['first unit', '.ch-units a'],
-            ],
-            id
-          );
+          expect(
+            await noteFirstScreen(
+              page,
+              [
+                ['title', '#ch-title'],
+                ['progress', '#ch-progress'],
+                ['Continue', '#ch-continue'],
+                ['first unit', '.ch-units a'],
+              ],
+              id
+            ),
+            `${id}: the first screen holds the title, the progress, Continue and the first unit`
+          ).toEqual([]);
         }
       });
 
@@ -368,6 +381,93 @@ for (const vp of VIEWPORTS) {
         await page.keyboard.press('Enter');
         // The link scrolls to the unit and leaves the address as it was.
         await expect.poll(() => wholly(page, '#ch-unit-0')).toBe(true);
+      });
+    });
+
+    // ---- course drafts and links that add to one ------------------------------
+    test.describe(`course drafts and the add link by keyboard ${where}`, () => {
+      test.use({ viewport: { width: vp.width, height: vp.height } });
+
+      test('a draft the builder staged opens as the course page, first screen holding', async ({
+        page,
+      }) => {
+        // The builder leaves the pack it previews in this browser's storage;
+        // the example course stands in for it, under a draft's own name.
+        const { INTRO_ASTRONOMY } =
+          await import('../js/data/courses/intro-astronomy.js');
+        const draft = {
+          ...INTRO_ASTRONOMY,
+          id: 'my-draft',
+          title: { en: 'My draft course', es: 'Mi curso en borrador' },
+        };
+        await openDoc(page, '/course/?draft=1', locale, {
+          gravitas_course_preview: JSON.stringify(draft),
+        });
+        await expect(page.locator('#ch-course')).toBeVisible();
+        await expect(page.locator('#ch-title')).toHaveText(
+          locale === 'es' ? 'Mi curso en borrador' : 'My draft course'
+        );
+        expect(
+          await noteFirstScreen(page, [
+            ['title', '#ch-title'],
+            ['progress', '#ch-progress'],
+            ['Continue', '#ch-continue'],
+            ['first unit', '.ch-units a'],
+          ])
+        ).toEqual([]);
+        note('to Continue', await tabTo(page, '#ch-continue'));
+        note('to the first unit', await tabTo(page, 'nav.ch-units a'));
+      });
+
+      test('a draft with nothing staged says so and offers the controls', async ({
+        page,
+      }) => {
+        await openDoc(page, '/course/?draft=1', locale);
+        await expect(page.locator('#ch-empty')).toBeVisible();
+        await expect(page.locator('#ch-course')).toBeHidden();
+        note('to the language buttons', await tabTo(page, '#ch-tools button'));
+      });
+
+      test('a link that adds an investigation puts it in the draft', async ({
+        page,
+      }) => {
+        await openDoc(page, '/studio/course/?add=keplers-laws', locale);
+        await expect(page.locator('body')).toHaveAttribute(
+          'data-ready',
+          'true',
+          { timeout: 60_000 }
+        );
+        await expect(page.locator('#cb-status')).not.toBeEmpty();
+        const items = await page.evaluate(() => {
+          const key = Object.keys(localStorage).find(k =>
+            k.startsWith('gravitas_course_draft:')
+          );
+          const doc = key ? JSON.parse(localStorage.getItem(key)) : null;
+          const pack = doc?.doc ?? doc;
+          return (pack?.units?.[0]?.items ?? []).map(i => i.lesson);
+        });
+        expect(items).toEqual(['keplers-laws']);
+        note('to the syllabus link', await tabTo(page, '#cb-syllabus'));
+      });
+
+      test('a link that names no investigation adds nothing', async ({
+        page,
+      }) => {
+        await openDoc(page, '/studio/course/?add=no-such-lesson', locale);
+        await expect(page.locator('body')).toHaveAttribute(
+          'data-ready',
+          'true',
+          { timeout: 60_000 }
+        );
+        const items = await page.evaluate(() => {
+          const key = Object.keys(localStorage).find(k =>
+            k.startsWith('gravitas_course_draft:')
+          );
+          const doc = key ? JSON.parse(localStorage.getItem(key)) : null;
+          const pack = doc?.doc ?? doc;
+          return (pack?.units ?? []).flatMap(u => u.items.map(i => i.lesson));
+        });
+        expect(items).not.toContain('no-such-lesson');
       });
     });
 
@@ -625,6 +725,14 @@ for (const vp of VIEWPORTS) {
           'data-entry',
           sequence.entries[0]
         );
+        // The sequence's own group opens with its title, the line of how many
+        // are finished and which is next, and the first step.
+        const group = '#libResults .lib-group';
+        await noteFirstScreen(page, [
+          ['sequence title', `${group} > h2`],
+          ['progress line', `${group} > .lib-seqline`],
+          ['first step', `${group} ol > li a.lib-link`],
+        ]);
         note(
           'to the first step',
           await tabTo(page, '#libResults .lib-group ol > li a.lib-link')
