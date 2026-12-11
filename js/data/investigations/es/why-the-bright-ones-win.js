@@ -122,3 +122,9 @@ export default {
     },
   ],
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m => m.speech([() => import('../messages/why-the-bright-ones-win.js')]),
+    () => {}
+  );
