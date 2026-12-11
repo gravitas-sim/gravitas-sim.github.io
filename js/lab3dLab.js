@@ -1635,6 +1635,10 @@ async function init() {
   if (guide) openGuides({ id: guide, path: params.get('path') });
   else if (saved) openSaved(saved);
   else if (/^#sys\d/.test(location.hash)) openLink(location.hash);
+  else if (asked && asked !== state.choice && !embed)
+    open(state.choice).then(() =>
+      notice(t('l3.status.badLink', { why: asked.slice(0, 24) }), true, 'error')
+    );
   else open(state.choice);
   embed?.kit.startBridge({
     options: embed.options,

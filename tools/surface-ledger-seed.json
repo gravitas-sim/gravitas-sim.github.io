@@ -1134,7 +1134,16 @@
       "template": null,
       "owner": 494,
       "supporting": [],
-      "note": ""
+      "note": "",
+      "measure": [
+        {
+          "id": "system",
+          "path": "/3d/?system=R3",
+          "seeds": [],
+          "ready": "main",
+          "primary": { "selector": "#l3-play" }
+        }
+      ]
     },
     {
       "id": "route:lab3d-guide",

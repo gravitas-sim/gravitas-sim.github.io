@@ -19,7 +19,8 @@
 //                  studio, the investigation composer, the course-package
 //                  builder) takes the reader to the checks
 //   observatory    Open, then the panel index, to the fit summary
-//   labs           Play in the 3-D lab; Compute in the mission lab
+//   labs           Play in the 3-D lab; a named 3-D system from its address;
+//                  Compute in the mission lab
 //   reference      the find tasks of the validation and glossary pages: an
 //                  area, the limits, the control that reruns every check, one
 //                  glossary entry, the retired words
@@ -731,6 +732,36 @@ for (const vp of VIEWPORTS) {
         await page.keyboard.press('Enter');
         await expect.poll(playing).toBe(true);
         await expect.poll(tau, { timeout: 15_000 }).toBeGreaterThan(held);
+      });
+
+      test('a named 3-D system opens from its address and plays', async ({
+        page,
+      }) => {
+        await openReady(page, '/3d/?system=R3', locale);
+        // The address chose the system: the list says so, and the address keeps it.
+        await expect(page.locator('#l3-system')).toHaveValue('R3');
+        expect(new URL(page.url()).searchParams.get('system')).toBe('R3');
+        await expect(page.locator('#l3-notice')).toBeHidden();
+        note('to Play', await tabTo(page, '#l3-play'));
+        const playing = () => page.evaluate(() => window.gravitasLab3d.playing);
+        expect(await playing()).toBe(true);
+        await page.keyboard.press('Enter');
+        await expect.poll(playing).toBe(false);
+      });
+
+      test('a 3-D system name the lab does not have is said, and a reference system opens', async ({
+        page,
+      }) => {
+        await openReady(page, '/3d/?system=R9', locale);
+        const notice = page.locator('#l3-notice');
+        await expect(notice).toBeVisible();
+        await expect(notice).toContainText('R9');
+        await expect(notice).toHaveAttribute('data-kind', 'error');
+        // A reference system is open and the address names it, not R9.
+        const shown = await page.locator('#l3-system').inputValue();
+        expect(shown).toMatch(/^R[1-8]$/);
+        expect(new URL(page.url()).searchParams.get('system')).toBe(shown);
+        note('to Play', await tabTo(page, '#l3-play'));
       });
 
       test('Compute in the mission lab computes the mission again', async ({
