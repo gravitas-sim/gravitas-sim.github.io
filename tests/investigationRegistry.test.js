@@ -218,7 +218,7 @@ const SHARED_ES = SHARED.filter(
     f !== 'exoplanet-sequence.js' &&
     f !== 'campaign-sequence.js' &&
     f !== 'gaia-sequence.js'
-);
+).concat('measurement-images.js'); // the Spanish of the three image lessons, beside the shared file
 
 describe('loading a lesson', () => {
   test('there is one file per lesson and no strays', () => {
@@ -258,6 +258,8 @@ describe('loading a lesson', () => {
         // The three measurement and claim lessons, moved out of
         // measurement-sequence.js, which re-exports them.
         'measurement-claims.js',
+        // The three image measurement lessons, likewise (their Spanish too).
+        'measurement-images.js',
         // The instructor guides of the stellar-activity lessons, likewise.
         'stellar-activity-guides.js',
         // The instructor content of the survey lessons, likewise.

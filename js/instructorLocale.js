@@ -114,6 +114,7 @@ import REFITTING_A_TRANSIT from './data/investigations/es/refitting-a-transit.js
 import TWO_PERIODOGRAMS from './data/investigations/es/two-periodograms.js';
 import SAMPLING_A_POSTERIOR from './data/investigations/es/sampling-a-posterior.js';
 import MEASUREMENT_SHADOWS from './data/investigations/es/measurement-sequence.js';
+import MEASUREMENT_IMAGE_SHADOWS from './data/investigations/es/measurement-images.js';
 import MEASUREMENT_DEEPER from './data/investigations/depth/es/measurement-sequence.js';
 import SATELLITE_SHADOWS from './data/investigations/es/satellite-sequence.js';
 import WHY_RINGS_ES from './data/investigations/es/why-rings.js';
@@ -188,6 +189,7 @@ export const SHADOWS = Object.freeze({
   'two-periodograms': TWO_PERIODOGRAMS,
   'sampling-a-posterior': SAMPLING_A_POSTERIOR,
   ...MEASUREMENT_SHADOWS,
+  ...MEASUREMENT_IMAGE_SHADOWS,
   ...SATELLITE_SHADOWS,
   'why-rings': WHY_RINGS_ES,
   ...ATMOSPHERE_SHADOWS,

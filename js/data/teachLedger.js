@@ -6,6 +6,7 @@
 
 export const TEACH_LEDGER = {
   'a-lens-passing-by': { decision: true },
+  'a-binary-stars-orbit': { decision: true },
   'a-night-at-the-telescope': { decision: true },
   'a-universe-of-stars': { decision: true },
   'a-variable-star-from-frames': { decision: true },
@@ -41,6 +42,7 @@ export const TEACH_LEDGER = {
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
   'how-far-and-how-sure': { decision: true },
+  'how-far-is-that-star': { decision: true },
   'how-fast-does-it-spin': { decision: true },
   'how-fast-does-the-star-spin': { decision: true },
   'how-hot-is-the-day-side': { decision: true },
@@ -175,6 +177,7 @@ export const TEACH_LEDGER = {
   'what-gaia-does-not-see': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'what-is-a-measurement': { decision: true },
+  'what-is-in-this-field': { decision: true },
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
   'when-the-method-must-refuse': { decision: true },

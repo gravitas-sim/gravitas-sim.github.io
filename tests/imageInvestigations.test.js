@@ -15,7 +15,11 @@ import { PACK, DATA } from '../js/data/ephemeris/solarSystem2025.js';
 import { heliocentric } from '../js/kernels/sky/planets.js';
 import { createEarth } from '../js/measure/astrometric-series.js';
 import * as EN from '../js/data/investigations/measurement-sequence.js';
-import * as ES from '../js/data/investigations/es/measurement-sequence.js';
+import * as ES_SEQUENCE from '../js/data/investigations/es/measurement-sequence.js';
+import * as ES_IMAGES from '../js/data/investigations/es/measurement-images.js';
+
+// The Spanish of the three image lessons sits in its own file, beside the shared one.
+const ES = { ...ES_SEQUENCE, ...ES_IMAGES };
 import * as DEEP from '../js/data/investigations/depth/measurement-sequence.js';
 import * as DEEP_ES from '../js/data/investigations/depth/es/measurement-sequence.js';
 
@@ -166,6 +170,34 @@ describe('How Far Is That Star?: the numbers', () => {
     expect(r.ok).toBe(false);
     expect(typeof r.code).toBe('string');
   });
+  test('eight epochs are the fewest that give a parallax, and the step knows it', () => {
+    for (const n of [5, 6, 7]) expect(star({ fit: 2, n }).res.ok).toBe(false);
+    const r = star({ fit: 2, n: 8 }).res;
+    expect(r.ok).toBe(true);
+    const step = lesson('how-far-is-that-star').steps.find(
+      s => s.sid === 'fewest-epochs'
+    );
+    const p = Number((r.params.parallax.value * 1000).toFixed(1));
+    expect(step.validate({ n: 8, p }).level).toBe('ok');
+    // Fewer than the minimum: the refusal, and the step says there is no parallax there.
+    const few = step.validate({ n: 7, p });
+    expect(few.level).toBe('error');
+    expect(few.message).toMatch(/gives no parallax at that count/);
+    // More than the minimum: a parallax, and the step says to go lower.
+    const more = step.validate({ n: 10, p });
+    expect(more.level).toBe('warn');
+    expect(more.message).toMatch(/lower/i);
+  });
+  test('the step opens in a refusal, away from the count it asks for', () => {
+    const step = lesson('how-far-is-that-star').steps.find(
+      s => s.sid === 'fewest-epochs'
+    );
+    expect(step.tool.start.n).toBeLessThan(8);
+    const rows = W.IMAGING_WIDGETS.find(w => w.id === 'star-parallax').readout({
+      ...step.tool.start,
+    });
+    expect(rows.find(r => r.id === 'parallax').value).toBe('-');
+  });
   test('a stated zero point moves the absolute parallax by that amount', () => {
     const r = star({ fit: 2, n: 14, zero: 1 }).res;
     near(r.distance.parallax.absolute.value * 1000, 61.3, 0.3);
@@ -175,6 +207,47 @@ describe('How Far Is That Star?: the numbers', () => {
 
 describe("A Binary Star's Orbit: the numbers", () => {
   const orbit = v => W.orbitView({ n: 12, model: 0, plx: 100, ...v });
+  test('the period and its uncertainty at 8, 10 and 12 epochs, each taken at its own count', () => {
+    const step = lesson('a-binary-stars-orbit').steps.find(
+      s => s.sid === 'the-orbit-at-three-counts'
+    );
+    const at = n => orbit({ n }).fit.elements.P;
+    const r2 = x => Number(x.toFixed(2));
+    const values = {
+      p8: r2(at(8).value),
+      s8: r2(at(8).sigma),
+      p10: r2(at(10).value),
+      s10: r2(at(10).sigma),
+      p12: r2(at(12).value),
+      s12: r2(at(12).sigma),
+    };
+    expect(step.validate(values).level).toBe('ok');
+    // The period at 12 epochs copied into the 8-epoch field is not the period at 8.
+    expect(step.validate({ ...values, p8: values.p12 }).level).toBe('error');
+    // The uncertainty narrows as the epochs cover more of the orbit.
+    expect(values.s8).toBeGreaterThan(values.s10);
+    expect(values.s10).toBeGreaterThan(values.s12);
+    // Below eight epochs there is no orbit, and the instrument opens there.
+    expect(orbit({ n: 7 }).fit.ok).toBe(false);
+    expect(step.tool.start.n).toBeLessThan(8);
+  });
+  test('a circle is refused with a chi-square the step reads from the refusal', () => {
+    const c = orbit({ model: 1 });
+    expect(c.fit.code).toBe('inconsistent');
+    const step = lesson('a-binary-stars-orbit').steps.find(
+      s => s.sid === 'a-circle-tried'
+    );
+    expect(step.validate({ chi2: Math.round(c.fit.data.chi2) }).level).toBe(
+      'ok'
+    );
+    // The chi-square of the circle at six epochs, where the instrument opens, is not the answer.
+    const open = orbit({ model: 1, n: 6 }).fit.data.chi2;
+    expect(step.validate({ chi2: Math.round(open) }).level).toBe('error');
+    const row = W.IMAGING_WIDGETS.find(w => w.id === 'binary-orbit')
+      .readout({ n: 12, model: 1, plx: 100 })
+      .find(r => r.id === 'why');
+    expect(row.text).toBe(String(Math.round(c.fit.data.chi2)));
+  });
   test('the elliptical fit', () => {
     const el = orbit().fit.elements;
     near(el.P.value, 14.13, 0.15);
@@ -265,15 +338,11 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
   });
   test("A Binary Star's Orbit", () => {
     const o = W.orbitView({ n: 12, model: 0, plx: 100 });
-    ok('a-binary-stars-orbit', 'the-elliptical-fit', {
-      P: o.fit.elements.P.value,
-      a: o.fit.elements.a.value,
-      e: o.fit.elements.e.value,
-    });
-    ok('a-binary-stars-orbit', 'the-mass-sum', {
-      m: o.mass.value,
-      lo: o.mass.intervals[0].lo,
-      hi: o.mass.intervals[0].hi,
+    ok('a-binary-stars-orbit', 'the-mass-of-the-pair', {
+      a: Number(o.fit.elements.a.value.toFixed(3)),
+      P: Number(o.fit.elements.P.value.toFixed(2)),
+      plx: 100,
+      m: Number(o.mass.value.toFixed(2)),
     });
   });
   test('the numeric answers are the recomputed values', () => {
@@ -311,9 +380,9 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
       0.05
     );
     near(
-      deeper('how-far-is-that-star', 'how-many-sigma').answer,
-      j.params.parallax.value / j.params.parallax.sigma,
-      1
+      deeper('how-far-is-that-star', 'the-parallax-error-share').answer,
+      (100 * j.params.parallax.sigma) / j.params.parallax.value,
+      0.2
     );
     for (const id of IDS)
       for (const s of withAllDepths(lesson(id)).steps.filter(

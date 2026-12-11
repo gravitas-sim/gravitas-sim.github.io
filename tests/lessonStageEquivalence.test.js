@@ -146,7 +146,8 @@ describe('staged lessons draw the stage they always drew', () => {
     // 43 distinct stages after the detector, composition and observing revisions dropped the stages no step uses any more.
     // 40 after the three lensing lessons moved to the quiet canvas and dropped their lens scenes (D-R4-T4-CI-14).
     // 35 after the two detector and three selection lessons moved to the quiet canvas (D-R4-406-01, D-R4-411-01, D-R4-T4-CI-18).
-    expect(Object.keys(now).length).toBeGreaterThanOrEqual(35);
+    // 34 after the three image measurement lessons moved to the quiet canvas (D-R4-404-01, -04, -07): the one placeholder stage they shared is used by no step any more, so one distinct stage fewer.
+    expect(Object.keys(now).length).toBeGreaterThanOrEqual(34);
     expect(Object.values(now).every(s => s.count > 0)).toBe(true);
     const doc = { stages: now, where };
     if (process.env.RECORD_STAGE_FIXTURE) {

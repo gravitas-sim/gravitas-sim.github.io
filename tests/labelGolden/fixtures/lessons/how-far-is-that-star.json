@@ -10,8 +10,10 @@
     ["steps.the-parallax.fields.0.unit","mas"],
     ["steps.the-parallax.fields.1.unit","mas"],
     ["steps.the-parallax.fields.2.unit","pc"],
+    ["steps.fewest-epochs.fields.0.unit",""],
+    ["steps.fewest-epochs.fields.1.unit","mas"],
     ["steps.the-distance-by-hand.unit","pc"],
-    ["steps.how-many-sigma.unit",""],
+    ["steps.the-parallax-error-share.unit","%"],
     ["steps.fewer-epochs-wider.unit",""],
     ["steps.a-zero-point.fields.0.unit","mas"],
     ["steps.a-zero-point.fields.1.unit","pc"]
@@ -38,10 +40,10 @@
     "unit": "pc"
    },
    {
-    "sid": "how-many-sigma",
-    "answer": "39.5",
-    "tolerance": "1",
-    "unit": ""
+    "sid": "the-parallax-error-share",
+    "answer": "2.5",
+    "tolerance": "0.2",
+    "unit": "%"
    },
    {
     "sid": "fewer-epochs-wider",
@@ -63,6 +65,9 @@
    },
    "the-parallax": {
     "validate": {"calls":242,"distinct":2,"digest":"bd9d4e49ee19d22f","samples":[null,{"level":"error","message":"Choose parallax and motion with 14 epochs, then read “Parallax, relative”, its uncertainty and “Distance, 1 over the parallax”."}]}
+   },
+   "fewest-epochs": {
+    "validate": {"calls":232,"distinct":3,"digest":"e5e40041825fa3c0","samples":[null,{"level":"error","message":"The panel gives no parallax at that count. Raise “Epochs used” until the status changes, and record the first count that gives a number."},{"level":"warn","message":"The panel gave a parallax at a lower count too. Lower “Epochs used” one at a time, and record the lowest count at which it still gives a number."}]}
    },
    "a-zero-point": {
     "validate": {"calls":232,"distinct":2,"digest":"9f1b898a3874be3e","samples":[null,{"level":"error","message":"Set the correction to 1.0 mas with parallax and motion and 14 epochs, then read “Parallax, absolute” and the distance."}]}

@@ -2,12 +2,10 @@
   "note": "Findings of each lesson-standard rule per lesson (tools/authoring/standardRules.mjs), seeded from the tip. A lesson may not rise above its count, and one that falls has its count lowered here with node tools/lesson-standard.mjs --record. An absent lesson holds zero. `content/completion` is the rule that warns when a lesson ends on a graded step, run on the core, quantitative and advanced layouts, and is held at zero. `acceptance/decision-unreviewed` counts lessons whose acceptance entry has not yet recorded what the student decides.",
   "rules": {
     "acceptance/decision-unreviewed": {
-      "a-binary-stars-orbit": 1,
       "a-universe-of-stars": 1,
       "a-variable-star-from-frames": 1,
       "binary-star-planets": 1,
       "butterfly-effect": 1,
-      "how-far-is-that-star": 1,
       "lagrange-points": 1,
       "signal-noise-and-exposure": 1,
       "the-clock-that-drifts": 1,
@@ -16,7 +14,6 @@
       "the-transit-that-was-a-star": 1,
       "weighing-jupiter": 1,
       "what-a-ccd-records": 1,
-      "what-is-in-this-field": 1,
       "when-orbits-lock": 1,
       "which-kind-of-variable": 1,
       "why-rings": 1
@@ -99,7 +96,6 @@
       "a-night-at-the-telescope": 2,
       "butterfly-effect": 2,
       "coordinates-and-time": 2,
-      "how-far-is-that-star": 2,
       "what-a-spectrum-is-made-of": 4,
       "what-does-plus-minus-claim": 2
     },

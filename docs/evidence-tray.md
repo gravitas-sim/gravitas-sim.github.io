@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-64 short-answer steps in 50 lessons; 64 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+65 short-answer steps in 50 lessons; 65 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -64,8 +64,9 @@ after its reveal and never prints an authored answer.
 | what-does-plus-minus-claim | 12 | what-would-prove-it-wrong |  |  | 11 | coverage-at-one-sigma (2), coverage-at-two-sigma (2), biased-coverage (2), an-asymmetric-interval (2), the-symmetric-shortcut (1), upper-limit-coverage (2) | predict-one-sigma (revealed at coverage-at-one-sigma), predict-the-biased-instrument (revealed at biased-coverage), predict-the-upper-limit (revealed at upper-limit-coverage) |
 | when-the-method-must-refuse | 13 | what-would-you-refuse |  |  | 11 | try-a-mass (2), try-a-small-mass (2), the-lower-limit (2), fit-the-line (3), a-model-that-fits (2) | predict-the-mass (revealed at try-a-mass), predict-the-line (revealed at fit-the-line), predict-the-parabola (revealed at a-model-that-fits) |
 | measuring-the-moon | 9 | what-would-change-it |  |  | 6 | mark-the-disc-width (2), a-pair-that-stops-short (2), measure-the-plain (1), squeezed-at-the-plain (1) | predict-the-scale (revealed at mark-the-disc-width), predict-the-plain (revealed at measure-the-plain) |
-| how-far-is-that-star | 9 | say-what-relative-means |  |  | 7 | the-shift (2), a-straight-line-fails (2), the-parallax (3) | predict-the-shift (revealed at the-shift), predict-a-straight-line (revealed at a-straight-line-fails) |
-| a-binary-stars-orbit | 8 | say-what-the-sum-needs |  |  | 6 | the-elliptical-fit (3), the-mass-sum (3) | predict-the-shape (revealed at a-circle-first) |
+| how-far-is-that-star | 9 | say-what-relative-means |  |  | 9 | the-shift (2), a-straight-line-fails (2), the-parallax (3), fewest-epochs (2) | predict-the-shift (revealed at the-shift), predict-a-straight-line (revealed at a-straight-line-fails) |
+| a-binary-stars-orbit | 6 | which-count-to-trust |  |  | 7 | a-circle-tried (1), the-orbit-at-three-counts (6) | predict-the-circle (revealed at what-the-refusal-says) |
+| a-binary-stars-orbit | 9 | say-what-the-sum-needs |  |  | 11 | a-circle-tried (1), the-orbit-at-three-counts (6), the-mass-of-the-pair (4) | predict-the-circle (revealed at what-the-refusal-says) |
 | ios-fire | 6 | two-interiors-one-heat |  |  | 6 | heating-at-two-eccentricities (2), find-the-interiors (4) | double-predict (revealed at what-doubling-did) |
 | propose-an-observation | 6 | how-close-was-the-depth |  |  | 7 | write-your-plan (5), what-the-plan-reaches (2) | none |
 | propose-an-observation | 7 | how-close-was-the-density |  |  | 7 | write-your-plan (5), what-the-plan-reaches (2) | predict-the-depth (revealed at how-close-was-the-depth) |
@@ -118,7 +119,7 @@ compare a number the student committed with the one they read.
 | which-surface-is-older | 1 | 0 |
 | craters-by-size | 1 | 0 |
 | what-a-crater-diameter-is-worth | 1 | 0 |
-| what-is-in-this-field | 1 | 0 |
+| what-is-in-this-field | 2 | 1 |
 | weighing-jupiter | 1 | 0 |
 | tides-that-move-the-moon | 1 | 0 |
 | the-gaps-in-the-belt | 1 | 0 |

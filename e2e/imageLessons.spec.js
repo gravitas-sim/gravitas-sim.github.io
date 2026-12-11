@@ -34,7 +34,7 @@ const CASES = [
   },
   {
     id: 'a-binary-stars-orbit',
-    sid: 'the-mass-sum',
+    sid: 'the-mass-of-the-pair',
     row: /Mass sum/i,
     rowEs: /Suma de masas/i,
   },
