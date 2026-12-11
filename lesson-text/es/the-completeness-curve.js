@@ -112,3 +112,9 @@ export default {
     },
   },
 };
+
+export const messages = () =>
+  import('../../../i18n/messageSpeech.js').then(
+    m => m.speech([() => import('../messages/the-completeness-curve.js')]),
+    () => {}
+  );
