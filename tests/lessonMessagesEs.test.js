@@ -82,7 +82,12 @@ beforeAll(async () => {
 describe('the checks of every lesson answer in Spanish', () => {
   const opened = {};
   beforeAll(async () => {
-    for (const id of ids) opened[id] = await loadInvestigation(id, 'es');
+    // The English lesson first: Jest links a module graph once, and the loader
+    // asks for a lesson and its Spanish shadow together, which can share modules.
+    for (const id of ids) {
+      await loadInvestigation(id, 'en');
+      opened[id] = await loadInvestigation(id, 'es');
+    }
   });
 
   test('every lesson is covered by the generated list of its modules', () => {
