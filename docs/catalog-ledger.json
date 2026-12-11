@@ -8644,6 +8644,11 @@
           "ref": "D-R4-386-01",
           "owner": 386,
           "note": "Step the-distance-twice: The computed verdict and refusal texts of this step have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        },
+        {
+          "ref": "D-R4-412-13",
+          "owner": 386,
+          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
         }
       ],
       "questions": {
@@ -8670,7 +8675,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN.",
+      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand, no file of the row has changed since, and the lesson was not read again here; REVISED would claim a changed task that D-R4-386-01 says is not changed.",
       "step_revisions": [
         {
           "sid": "a-term-for-the-gas",
@@ -9817,7 +9822,13 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 348,
+          "note": "Editorial stays OPEN until a wording pass lands, then the hash is re-recorded; or the maintainer accepts the lesson as it is and says so in the register."
+        }
+      ],
       "questions": {
         "Q1": "The student finds, from stretches they take from the panel at four distances of their own (at least a factor of four apart, the slider position kept), that each halving of the distance multiplies the stretch by the same factor; estimates the stretch at a distance they did not use and then reads it; finds from three masses of their own that the stretch goes with the mass once; and finds by moving the slider where stretch equals grip for comet ice and for iron, with the panel's equal-at row and ruler tick withheld. The stretch, balance and Roche panels are closed-form calculations of the lesson's formula, not readings of the scene (D-R4-348-02); only the first panel and the black hole readout are computed from the bodies on the canvas.",
         "Q2": "Each measuring step names the panel and the control (Take reading beside the stretch, the distance slider, the mass slider, the Comet ice and Iron buttons, the highlight slider); the hunt says the panel does not print where the bars meet and that the ratio of stretch to grip is one at the crossing; the canvas is the Earth and Moon through take-the-center-away, quiet from what-the-far-side-arrow, and the black hole scene from the-extreme-case-running-live (tests/tidesLesson.test.js). Not walked as a student.",
@@ -9842,7 +9853,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "REVISED",
-      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN.",
+      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN. Editorial STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the English text was read again and three places still state, before the held Sun-against-Moon prediction, that distance matters more than mass (the explanation of now-change-the-companion, the explanation of what-the-mass-graph-says and the body of the-relationship-written-down); the other defects above were not read again. A ledger change cannot repair wording.",
       "step_revisions": [
         {
           "sid": "choose-four-distances",
@@ -10053,7 +10064,13 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 329,
+          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
+        }
+      ],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
@@ -10068,7 +10085,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "",
+      "reason": "STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 30 core and 6 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
       "step_revisions": [
         {
           "sid": "a-firefly-beside-a-lighthouse",
@@ -10872,7 +10889,13 @@
       "audit": "FOCUSED",
       "scene_class": "engine-integrated stage",
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-412-13",
+          "owner": 332,
+          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
+        }
+      ],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
@@ -10887,7 +10910,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN.",
+      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
       "step_revisions": [
         {
           "sid": "you-cannot-put-a-star",
@@ -12512,6 +12535,11 @@
           "ref": "D-R4-386-01",
           "owner": 386,
           "note": "Step period-alone: The computed verdict and refusal texts of the four measure steps (period-alone, read-the-table, add-the-amplitude, the-shape) have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        },
+        {
+          "ref": "D-R4-412-13",
+          "owner": 386,
+          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
         }
       ],
       "questions": {
@@ -12538,7 +12566,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN.",
+      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand, no file of the row has changed since, and the lesson was not read again here; REVISED would claim a changed task that D-R4-386-01 says is not changed.",
       "step_revisions": [
         {
           "sid": "five-kinds-of-star",
