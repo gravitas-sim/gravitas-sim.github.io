@@ -11,7 +11,8 @@ import {
   recordAnswer,
   typedNumber,
 } from '../js/answerParse.js';
-import { unitIdOf } from '../js/units/registry.js';
+import { ALIASES, unitIdOf } from '../js/units/registry.js';
+import { readFileSync } from 'node:fs';
 import {
   AU_METERS,
   EARTH_MASS_KG,
@@ -346,6 +347,31 @@ describe('a step that names a unit and declares no dimension', () => {
     }
     expect(unitIdOf('mag/airmass')).toBeUndefined();
     expect(unitIdOf('airmass')).toBeUndefined();
+  });
+
+  test("the local spellings of sources per square degree are the registry's own", () => {
+    // answerParse does not import the registry, so its list is pinned here.
+    const id = unitIdOf('sources per square degree');
+    expect(id).toBe('sources/deg2');
+    const registry = [
+      id,
+      ...[...ALIASES].filter(([, v]) => v === id).map(([k]) => k),
+    ];
+    for (const spelling of registry)
+      expect(
+        parseAnswer(`314 ${spelling}`, { unit: 'sources per square degree' }).ok
+      ).toBe(true);
+    // And the other way: nothing the registry calls a different unit is read.
+    expect(
+      parseAnswer('314 deg2', { unit: 'sources per square degree' }).ok
+    ).toBe(false);
+  });
+
+  test('answerParse has no import of the unit registry, static or transitive', () => {
+    const source = readFileSync('js/answerParse.js', 'utf8');
+    expect([...source.matchAll(/from\s+'([^']+)'/g)].map(m => m[1])).toEqual([
+      './constants.js',
+    ]);
   });
 
   test('the unit of another field is still refused', () => {
