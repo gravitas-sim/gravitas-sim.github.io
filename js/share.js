@@ -92,7 +92,9 @@ export async function applySharedLinkFromUrl() {
   if (!hasSharedLink()) return false;
   try {
     const payload = await decodePayload(location.hash);
-    const result = applySharePayload(payload);
+    // A world whose kits had to be fetched first arrives a moment later (world/kits.js).
+    const result = await applySharePayload(payload);
+    if (!result) return false;
 
     // The scenario card explains what the student is looking at, and someone
     // arriving from a link has had none of the context of choosing it.

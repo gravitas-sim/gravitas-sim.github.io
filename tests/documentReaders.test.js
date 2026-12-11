@@ -70,6 +70,12 @@ const PARSES = {
   // Not a document anyone opens.
   'js/lecture.js': [1, 'none', OWN],
   'js/world.js': [1, 'none', OWN],
+  // The live settings as they were, put back when a build misses a kit (guard()).
+  'js/world/kits.js': [
+    1,
+    'none',
+    'the settings object as this build stringified it the line before, never a document',
+  ],
   'js/settingsPanel.js': [1, 'none', OWN],
   'js/settingsSchema.js': [
     2,

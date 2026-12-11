@@ -26,6 +26,10 @@ import { geometryFor, rowFor } from '../js/shareState.js';
 import { buildWorld } from '../js/world/build.js';
 import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { withSeed } from '../js/rng.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 
 const noop = () => {};
 

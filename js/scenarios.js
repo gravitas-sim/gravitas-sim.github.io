@@ -13,7 +13,7 @@
 // settings, declared in SCENARIO_GEOMETRY at the end of this file (Roadmap II Prompt
 // 108, SCENARIO_GEOMETRY.md), or placed by code in js/world/build.js, keyed on the same ids.
 // =============================================================================
-import { RING_TIDE_PRESETS } from './data/tidePresets.js';
+import { RING_TIDE_PRESETS } from './world/kits.js';
 
 /**
  * The last preset this function set up.

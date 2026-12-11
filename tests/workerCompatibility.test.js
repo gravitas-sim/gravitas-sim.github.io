@@ -79,6 +79,7 @@ describe('a realm with no DOM', () => {
     const out = inCleanRealm(`
       const p = await import('./js/physics.js');
       const { buildWorld } = await import('./js/world/build.js');
+      await (await import('./js/world/kits.js')).loadAllKits();
       const { applyPreset } = await import('./js/scenarios.js');
       const { DEFAULT_SETTINGS } = await import('./js/appState.js');
       const { withSeed, normalizeSeed } = await import('./js/rng.js');
@@ -120,6 +121,7 @@ describe('ordinary browser behaviour is unchanged', () => {
     // The guard in js/world/build.js must not have turned a real dispatch into
     // a permanent no-op. jsdom has a window, so the event must fire.
     const { buildWorld } = await import('../js/world/build.js');
+    await (await import('../js/world/kits.js')).loadAllKits();
     const { applyPreset } = await import('../js/scenarios.js');
     const { DEFAULT_SETTINGS } = await import('../js/appState.js');
 

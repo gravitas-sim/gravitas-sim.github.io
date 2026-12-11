@@ -128,7 +128,7 @@ test.describe('heavy scenarios stay finite', () => {
         const p = await import('/js/physics.js');
         try {
           ui.SETTINGS.preset_scenario = k;
-          ui.initialize_simulation({ seed: 'catalog-sweep' });
+          await ui.initialize_simulation({ seed: 'catalog-sweep' });
         } catch (err) {
           return { key: k, why: `build threw: ${err.message}` };
         }

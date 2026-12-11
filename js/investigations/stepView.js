@@ -18,7 +18,7 @@ import {
 } from '../lessonMarkup.js';
 import { announce, loadFailed } from '../notify.js';
 import { formatTime } from '../units.js';
-import { checkAnswer, gradeAnswer, toleranceFor } from '../answerCheck.js';
+import * as engine from './engineParts.js';
 import {
   decimalSeparatorFor,
   localeOfAnswer,
@@ -45,8 +45,6 @@ import {
   put,
 } from '../storage/local.js';
 import { ENTRY_LINK, isKeptLink, isTooLongLink } from '../names.js';
-import { migrateSavedProgress } from '../platform/resolver.js';
-import { assignmentStorageKey, shortHash } from '../assignments/assignment.js';
 import {
   classifyStorageError,
   readProgress,
@@ -396,7 +394,7 @@ export function stepMarkup(step, c) {
   if (step.kind === 'numeric') {
     const locked = saved !== undefined && saved !== '';
     const graded = locked
-      ? gradeAnswer(step, saved, {
+      ? engine.gradeAnswer(step, saved, {
           locale: localeOfAnswer(responses, id, getLocale()),
         })
       : null;
@@ -425,7 +423,7 @@ export function stepMarkup(step, c) {
       // A named misconception, and only a named one; failing that, what the
       // author wrote for this kind of miss. Everything else is simply not the
       // right number, which is what it says.
-      const tol = toleranceFor(step);
+      const tol = engine.toleranceFor(step);
       const missed = matchMisconception(step, graded.value, tol);
       const said = missed
         ? misconceptionText(missed)
@@ -751,33 +749,37 @@ export function bindStepInputs(h) {
     announce(t('inv.answer.changed'));
   });
 
+  // The marking arrives with the first press (engineParts.js).
+  const choose = btn => {
+    const choice = Number(btn.dataset.option);
+    h.responses()[`${id}:first`] ??= choice;
+    h.responses()[id] = choice;
+    h.attempts()[id] = (h.attempts()[id] || 0) + 1;
+    h.save();
+    h.renderStep();
+    const step = h.currentStep();
+    // A held prediction has no verdict yet, on screen or off it: what is
+    // announced is the note h.renderStep() has just drawn, not a grade.
+    announce(
+      els.body.querySelector('.inv-held')?.textContent ||
+        (engine.checkAnswer(step, choice)
+          ? t('inv.answer.correct')
+          : [
+              t('inv.answer.recorded'),
+              spoken(
+                matchMisconception(step, choice, 0) &&
+                  misconceptionText(matchMisconception(step, choice, 0))
+              ),
+              spoken(step.because),
+            ]
+              .filter(Boolean)
+              .join(' '))
+    );
+  };
   els.body.querySelectorAll('[data-option]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const choice = Number(btn.dataset.option);
-      h.responses()[`${id}:first`] ??= choice;
-      h.responses()[id] = choice;
-      h.attempts()[id] = (h.attempts()[id] || 0) + 1;
-      h.save();
-      h.renderStep();
-      const step = h.currentStep();
-      // A held prediction has no verdict yet, on screen or off it: what is
-      // announced is the note h.renderStep() has just drawn, not a grade.
-      announce(
-        els.body.querySelector('.inv-held')?.textContent ||
-          (checkAnswer(step, choice)
-            ? t('inv.answer.correct')
-            : [
-                t('inv.answer.recorded'),
-                spoken(
-                  matchMisconception(step, choice, 0) &&
-                    misconceptionText(matchMisconception(step, choice, 0))
-                ),
-                spoken(step.because),
-              ]
-                .filter(Boolean)
-                .join(' '))
-      );
-    });
+    btn.addEventListener('click', () =>
+      engine.whenReady(['answer'], () => choose(btn))
+    );
   });
 
   els.body.querySelectorAll('[data-answer]').forEach(area => {
@@ -911,7 +913,8 @@ export function bindStepInputs(h) {
       // appears is one a screen reader never hears.
       announce(els.body.querySelector('.inv-feedback')?.textContent ?? '');
     };
-    checkBtn.addEventListener('click', submit);
+    const press = () => engine.whenReady(['answer'], submit);
+    checkBtn.addEventListener('click', press);
     numeric.oninput = () => {
       typed[id] = numeric.value;
       h.save();
@@ -919,7 +922,7 @@ export function bindStepInputs(h) {
     numeric.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
-        submit();
+        press();
       }
     });
   }
@@ -1002,7 +1005,7 @@ const progressArea = () => (host.assigned() ? 'assignments' : 'progress');
  * @returns {string} The storage key
  */
 export function keyForAssignment(a) {
-  const hash = shortHash(`${a.l}|${a.s.join(',')}|${a.t}`);
+  const hash = engine.shortHash(`${a.l}|${a.s.join(',')}|${a.t}`);
   const key = `gravitas_assignment_${hash}`;
   if (host.authoring()) return key;
   try {
@@ -1010,7 +1013,7 @@ export function keyForAssignment(a) {
       const old = Object.keys(localStorage)
         .filter(
           k =>
-            k === assignmentStorageKey(a) ||
+            k === engine.assignmentStorageKey(a) ||
             new RegExp(`^gravitas_assignment_\\d{6}${hash}$`).test(k)
         )
         .sort()
@@ -1352,7 +1355,7 @@ function read(id, lesson) {
   const progress = readProgress(data, lesson);
   // A lesson from a capability package may have renamed a control since the
   // answers were saved; its manifest says how, and this applies it.
-  progress.responses = migrateSavedProgress(id, progress.responses);
+  progress.responses = engine.migrateSavedProgress(id, progress.responses);
   keepEarlier(id, progress.earlier);
   // Only this lesson's own typed text: a draft is never carried between records.
   for (const [k, v] of Object.entries(data?.drafts ?? {}))

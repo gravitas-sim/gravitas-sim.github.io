@@ -288,7 +288,7 @@ describe('Restart and New Random Version', () => {
   for (const key of ['solar-system', 'star-cluster', 'binary-bh']) {
     test(`${key}: the same seed builds the same world; a new seed another`, async () => {
       appState.SETTINGS.preset_scenario = key;
-      world.initialize_simulation({ seed: 'characterization' });
+      await world.initialize_simulation({ seed: 'characterization' });
       const first = digest();
       const seed = rng.getWorldSeed();
       place(9000, 9000);
@@ -311,7 +311,7 @@ describe('Restart and New Random Version', () => {
     const text = doc.getElementById('scenarioSeedText');
     const copy = doc.getElementById('scenarioSeedCopy');
     appState.SETTINGS.preset_scenario = 'solar-system';
-    world.initialize_simulation({ seed: 'a' });
+    await world.initialize_simulation({ seed: 'a' });
     expect(rng.drawsLastSeeded()).toBeGreaterThan(0);
     // A new scenario's card arrives closed; the line is written on opening.
     box.open = true;

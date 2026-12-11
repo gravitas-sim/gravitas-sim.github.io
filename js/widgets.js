@@ -30,7 +30,7 @@ import {
 import { t } from './i18n/index.js';
 import { currentTier, prefersReducedMotion } from './quality.js';
 // For the bundle's sake, not for anything they export: what reaches this
-// registry reaches all thirteen start-up modules the families share, as it did
+// registry reaches all ten start-up modules the families share, as it did
 // when the families were imported here (js/instrumentStartup.js says why). The
 // same list as that module's, imported here directly rather than through it: a
 // module with no code of its own is still a file of its own, and every lesson
@@ -38,17 +38,13 @@ import { currentTier, prefersReducedMotion } from './quality.js';
 import './bodyVisuals.js';
 import './darkMatter.js';
 import './mond.js';
-import './data/exoplanetSystems.js';
-import './data/trappist1.js';
 import './habitability.js';
 import './instruments.js';
 import './lesson/evolutionScene.js';
 import './quality.js';
-import './resonance/systems.js';
 import './stellar/geometry.js';
 import './stellar/mainSequence.js';
 import './stellar/state.js';
-import { loadBuiltin } from './platform/resolver.js';
 import { FAMILIES } from './platform/catalog.generated.js';
 
 // Every widget family's prose lives in the deferred half of the catalog,
@@ -107,7 +103,10 @@ export function topUpWords(ticks = 150) {
 /** A LAZY_FAMILIES entry read from the family's capability package. */
 function fromPackage(familyId, path) {
   const [entry, pick, ids] = FAMILIES[familyId];
-  return { ids, load: () => loadBuiltin(entry), path, pick: m => m[pick] };
+  // The resolver is fetched with the first packaged family, not with the registry.
+  const load = () =>
+    import('./platform/resolver.js').then(m => m.loadBuiltin(entry));
+  return { ids, load, path, pick: m => m[pick] };
 }
 
 /**
@@ -721,6 +720,12 @@ export async function whenWidgetsReady() {
   // './bodyVisuals.js' is not in cache" - where a browser does not. It costs a
   // reader of the whole catalog nothing: every one of them fetches it anyway.
   await import('./instrumentStartup.js');
+  // The package resolver, which the spectra, light and power-law families all
+  // reach, is linked first too: it is no longer one of this module's static
+  // imports, so three concurrent first requests for it met it half-linked under
+  // jest ("request for './catalog.generated.js' is from a module not been
+  // linked"). Every family fetches it anyway.
+  await import('./platform/resolver.js');
   // The variable-star family reaches the forward models' shared setup, which
   // the survey, sky and lensing families reach too: asked for together under a
   // loaded machine, jest's linker lost it ("request for '../setup.js' is not in

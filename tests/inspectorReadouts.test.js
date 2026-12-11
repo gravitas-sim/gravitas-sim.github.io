@@ -47,6 +47,8 @@ beforeAll(async () => {
   info = await import('../js/inspectorInfo.js');
   format = await import('../js/format.js');
   await import('../js/bodyEffects.js');
+  // The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+  await (await import('../js/world/kits.js')).loadAllKits();
 });
 
 const LISTS = [

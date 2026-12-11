@@ -94,12 +94,18 @@ import {
 } from './astrometry.js';
 import { SCENARIO_INFO } from './data/scenarioInfo.js';
 import { SCENARIO_TAGS } from './data/scenarioTags.js';
-import { applyPreset, scenarioId } from './scenarios.js';
-import { buildWorld } from './world/build.js';
+import {
+  SCENARIO_GEOMETRY,
+  SCENARIO_PRESETS,
+  applyPreset,
+  scenarioId,
+} from './scenarios.js';
+import { ENGINE_GEOMETRY, buildWorld } from './world/build.js';
+import * as kits from './world/kits.js';
 import { t } from './i18n/index.js';
 import { scenarioTitle, scenarioSummary } from './i18n/scenario.js';
 import { resetPotentialCache } from './vectorOverlay.js';
-import { toast } from './notify.js';
+import { loadFailed, toast } from './notify.js';
 import { isToolActive } from './sandboxTools.js';
 import {
   withSeed,
@@ -282,6 +288,15 @@ let worldPack = null;
  * @returns {number} The seed the world was built from
  */
 
+/** The scenario kits a build will read that are not fetched yet (world/kits.js). */
+export const kitsDue = (id, revision) =>
+  kits.missingKits(
+    kits.kitsFor(
+      geometryFor(id, revision) ?? SCENARIO_GEOMETRY[id] ?? ENGINE_GEOMETRY[id],
+      SCENARIO_PRESETS[id]
+    )
+  );
+
 const initialize_simulation = (options = {}) => {
   // The world about to be torn down is the one anything currently playing was
   // a measurement of. A chirp that outlives its binary is not a signal from
@@ -314,7 +329,20 @@ const initialize_simulation = (options = {}) => {
     (options.keepSeed && scenario === current_scenario_name
       ? current_scenario_revision
       : currentRevision(scenario));
-  withSeed(seed, () => build_simulation());
+  // The build is synchronous, so what it reads is fetched first (world/kits.js).
+  const later = kits.guard({
+    needed: kitsDue(scenario, buildRevision),
+    settings: SETTINGS,
+    pending: [
+      () => pendingSettingsOverride,
+      v => (pendingSettingsOverride = v),
+    ],
+    run: () => withSeed(seed, () => build_simulation()),
+    rebuild: () =>
+      initialize_simulation({ ...options, seed, revision: buildRevision }),
+    failed: err => loadFailed(() => initialize_simulation(options), err),
+  });
+  if (later) return later;
   seedDraws = drawsLastSeeded();
   paintSeed();
   // The object lists have just been repopulated; the physics caches hold the
@@ -1005,62 +1033,63 @@ const applyShareState = (payload, origin) => {
 
   const seed = payloadSeed(payload);
 
-  // An empty list is an Undo capture of an empty world (a link never has one).
-  if (Array.isArray(payload.b)) {
-    // A full payload describes a world no seed reproduces. Build the scenario
-    // first so settings, starfield and preset geometry are right, then replace
-    // the bodies with the ones the link actually carries.
-    initialize_simulation({ seed, revision });
-    rebuildWorldFromStates(payload.b);
-    commitSettings('share-link');
-    // The baseline was taken over the world these bodies just replaced.
-    resetConservationBaseline();
-    markWorldTouched();
-    if (scenario === 'None') builtSystem = { link: payload };
-  } else {
-    initialize_simulation({ seed, revision });
-  }
-
-  // Settings the author changed after the world was built are applied now, in
-  // the same order they happened, so live-applied values like gravity land on
-  // an already-generated system rather than shaping the generation itself.
-  if (payload.a) {
-    Object.assign(SETTINGS, payload.a);
-    commitSettings('share-link-delta');
-  }
-
-  if (Array.isArray(payload.c) && payload.c.length === 3) {
-    const [zoom, panX, panY] = payload.c;
-    if (Number.isFinite(zoom) && zoom > 0)
-      state.zoom = zoom * (state.viewScale || 1);
-    if (Number.isFinite(panX) && Number.isFinite(panY)) {
-      const k = state.viewScale || 1;
-      state.pan = { x: panX * k, y: panY * k };
+  // What follows the build waits for it where its kits had to be fetched first (world/kits.js).
+  const after = () => {
+    // An empty list is an Undo capture of an empty world (a link never has one).
+    if (Array.isArray(payload.b)) {
+      // A full payload describes a world no seed reproduces. Build the scenario
+      // first so settings, starfield and preset geometry are right, then replace
+      // the bodies with the ones the link actually carries.
+      rebuildWorldFromStates(payload.b);
+      commitSettings('share-link');
+      // The baseline was taken over the world these bodies just replaced.
+      resetConservationBaseline();
+      markWorldTouched();
+      if (scenario === 'None') builtSystem = { link: payload };
     }
-  }
 
-  state.paused = payload.p === 1;
-  setCurrentScenarioName(scenario, revision);
+    // Settings the author changed after the world was built are applied now, in
+    // the same order they happened, so live-applied values like gravity land on
+    // an already-generated system rather than shaping the generation itself.
+    if (payload.a) {
+      Object.assign(SETTINGS, payload.a);
+      commitSettings('share-link-delta');
+    }
 
-  const extras = applyExtras(payload);
+    if (Array.isArray(payload.c) && payload.c.length === 3) {
+      const [zoom, panX, panY] = payload.c;
+      if (Number.isFinite(zoom) && zoom > 0)
+        state.zoom = zoom * (state.viewScale || 1);
+      if (Number.isFinite(panX) && Number.isFinite(panY)) {
+        const k = state.viewScale || 1;
+        state.pan = { x: panX * k, y: panY * k };
+      }
+    }
 
-  updateSpeedDisplay();
-  updateObjectTypeButton();
+    state.paused = payload.p === 1;
+    setCurrentScenarioName(scenario, revision);
 
-  // A migrated revision opens the corrected world and says so (never silently).
-  if (notice)
-    import('./scenarioNotice.js')
-      .then(m => m.showRevisionNotice(notice))
-      .catch(() => {});
+    const extras = applyExtras(payload);
 
-  return {
-    scenario,
-    revision,
-    notice,
-    kind: payload.b ? 'full' : 'seeded',
-    bodies: allBodies().length,
-    extras,
+    updateSpeedDisplay();
+    updateObjectTypeButton();
+
+    // A migrated revision opens the corrected world and says so (never silently).
+    if (notice)
+      import('./scenarioNotice.js')
+        .then(m => m.showRevisionNotice(notice))
+        .catch(() => {});
+
+    return {
+      scenario,
+      revision,
+      notice,
+      kind: payload.b ? 'full' : 'seeded',
+      bodies: allBodies().length,
+      extras,
+    };
   };
+  return kits.whenBuilt(initialize_simulation({ seed, revision }), after);
 };
 // What js/systemBuilder.js needs from the coordinator to build a world (the
 // rest it imports itself), handed down so that it never imports this module.
@@ -1112,13 +1141,14 @@ export function loadScenarioByKey(key, options = {}) {
   // `options` is passed straight through, so a caller that needs the same
   // world twice - the browser tests that check a display setting cannot change
   // one - can name the seed instead of getting a fresh one each time.
-  if (record) replaceWorld('load', () => initialize_simulation(build));
-  else initialize_simulation(build);
+  let built;
+  const rebuild = () => (built = initialize_simulation(build));
+  if (record) replaceWorld('load', rebuild);
+  else rebuild();
   // The small transient readout over the canvas. It refuses to fire before the
   // user has interacted and in the first few hundred frames, which is what
   // keeps it off the screen during start-up.
-  show_scenario_info();
-  updateSpeedDisplay();
+  kits.whenBuilt(built, () => (show_scenario_info(), updateSpeedDisplay()));
   return true;
 }
 

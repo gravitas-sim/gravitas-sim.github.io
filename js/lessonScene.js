@@ -504,3 +504,17 @@ export function restoreSelection(selection) {
   selectBody(body);
   return true;
 }
+
+/**
+ * Release any sound a lesson started: a waveform still playing after its step
+ * sounds like an answer. Sent as an event, because js/gwAudio.js pulls in the
+ * whole waveform model; the scope is the prefix js/gwWidgets.js owns.
+ */
+export function releaseLessonAudio() {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent('gravitasStopSignalAudio', {
+      detail: { scope: 'gw-lab:' },
+    })
+  );
+}

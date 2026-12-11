@@ -238,6 +238,8 @@ describe('Solar System, one-way gravity', () => {
     );
     globalThis.HTMLCanvasElement.prototype.getContext = () => ctx;
     const world = await import('../js/world.js');
+    // The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+    await (await import('../js/world/kits.js')).loadAllKits();
     const state = await import('../js/appState.js');
     state.SETTINGS.preset_scenario = 'solar-system';
     world.initialize_simulation({ seed: 7 });

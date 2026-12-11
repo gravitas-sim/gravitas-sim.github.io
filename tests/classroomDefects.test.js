@@ -17,6 +17,7 @@ import {
   stepMarkup,
 } from '../js/investigations/stepView.js';
 import { readProgress } from '../js/investigations/progressSchema.js';
+import { part } from '../js/investigations/engineParts.js';
 import { BOUNDARY } from './compat/boundary.mjs';
 
 const lesson = {
@@ -146,7 +147,9 @@ describe('a typed number is kept without being an answer', () => {
     expect('drafts' in stored()).toBe(false);
   });
 
-  test('Check makes it an answer, once, and the draft is gone', () => {
+  test('Check makes it an answer, once, and the draft is gone', async () => {
+    // The marking arrives with the first press (js/investigations/engineParts.js).
+    await part('answer');
     const box = show();
     type(box, '8');
     body.querySelector('[data-check-numeric]').click();

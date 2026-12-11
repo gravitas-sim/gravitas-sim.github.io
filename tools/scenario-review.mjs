@@ -59,6 +59,10 @@ import {
 } from '../js/gravityAssist.js';
 import { startAssistWatch, stopAssistWatch } from '../js/assistWatch.js';
 import { jacobiConstant, massRatio } from '../js/cr3bp.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 
 const ROOT = new URL('../', import.meta.url);
 export const CLAIMS_FILE = 'tests/fixtures/scenario-review/claims.json';

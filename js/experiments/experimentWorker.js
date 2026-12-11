@@ -30,6 +30,7 @@ import * as appState from '../appState.js';
 import * as rng from '../rng.js';
 import * as timestep from '../timestep.js';
 import * as units from '../units.js';
+import { loadAllKits } from '../world/kits.js';
 import {
   calibrate,
   engineFingerprint,
@@ -39,13 +40,17 @@ import {
 
 const modules = { physics, build, scenarios, appState, rng, timestep, units };
 
-self.onmessage = e => {
-  // A Worker's clock starts when the Worker is made, and the page posts its
-  // one message straight away; the message waits until this module and the
-  // engine have loaded. So the time now is what starting a realm costs here.
-  const startMs = performance.now();
+// The world build reads its scenario kits synchronously (js/world/kits.js), so they are fetched before the first message is taken.
+const kitsReady = loadAllKits();
+self.onmessage = async e => {
   const msg = e.data || {};
   try {
+    await kitsReady;
+    // A Worker's clock starts when the Worker is made, and the page posts its
+    // one message straight away; the message waits until this module, the
+    // engine and its kits have loaded. So the time now is what starting a
+    // realm costs here.
+    const startMs = performance.now();
     if (msg.type === 'run') {
       let last = -1;
       const result = runTrial(modules, msg.manifest, msg.trial, {

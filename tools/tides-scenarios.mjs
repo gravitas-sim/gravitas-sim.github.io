@@ -26,6 +26,11 @@ import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { withSeed } from '../js/rng.js';
 import { bumpWorldGeneration } from '../js/engine/state.js';
 import { resonanceRadius, rocheLimit } from '../js/kernels/tides/index.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first,
+// for the tests and the scripts that import this file alike.
+await loadAllKits();
 
 const noop = () => {};
 const ROOT = new URL('../', import.meta.url);

@@ -61,9 +61,10 @@ beforeAll(async () => {
   window.isSplashActive = false;
 });
 
-beforeEach(() => {
+beforeEach(async () => {
   jest.useFakeTimers();
-  world.initialize_simulation({ seed: 7 });
+  // The Solar System's comets are a scenario kit, fetched before the build (js/world/kits.js).
+  await world.initialize_simulation({ seed: 7 });
 });
 
 afterEach(() => {
