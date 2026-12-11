@@ -27,6 +27,7 @@ export const EN_OCCURRENCE = {
   'occW.axis.eff': 'Share of transiting planets recovered',
   'occW.axis.snr': 'Signal to noise of the injected transit',
   'occW.axis.rate': 'Planets per star in the bin',
+  'occW.range': '{a} to {b}',
   'occW.legend.radius': '{a} to {b} Earth radii',
   'occW.legend.measured': 'Measured',
   'occW.legend.band': 'One sigma',
@@ -65,8 +66,10 @@ export const EN_OCCURRENCE = {
     'No listings: fewer than {v} planets per star in the bin, at 95 percent. Not a rate.',
   'occW.v.floor':
     'Not constrained: the survey lists {c} planets for every planet per star here, below {f}. No rate and no limit.',
-  'occW.v.sum':
-    '{s} planets per star over the {a} bins with a rate; {b} bins give only a limit and {c} are not constrained and are not added',
+  'occW.v.sum': '{s} planets per star {rates}; {limits} and {free}',
+  'occW.v.sumRates': 'over the {n} bins with a rate',
+  'occW.v.sumLimits': '{n} bins give only a limit',
+  'occW.v.sumFree': '{n} are not constrained and are not added',
   'occW.v.truth':
     '{t} planets per star in the bin; {r} of the {n} listings are planets and {f} are not',
   'occW.a':

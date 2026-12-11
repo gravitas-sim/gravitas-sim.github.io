@@ -25,11 +25,14 @@ export const EN_LENSING = {
     'A model: a point mass and a ray of light, in the weak field',
   'lensW.b.value.how':
     'Thin lens, weak field, one point mass: the bending is 4GM/(c²b), valid only far outside the Schwarzschild radius',
+  'lensW.b.value.howBare':
+    'Thin lens, weak field, one point mass: valid only far outside the Schwarzschild radius',
   'lensW.b.row.mass': 'Mass of the lens',
   'lensW.b.row.impact': 'Closest approach',
   'lensW.b.row.rs': 'Schwarzschild radius 2GM/c²',
   'lensW.b.row.ratio': 'Closest approach divided by the Schwarzschild radius',
   'lensW.b.row.alpha': 'Bending of the ray, 4GM/(c² b)',
+  'lensW.b.row.alphaBare': 'Bending of the ray',
   'lensW.b.row.newton':
     'Half of that: the bending a Newtonian particle would get',
   'lensW.b.row.valid': 'Is the weak-field formula trustworthy here?',

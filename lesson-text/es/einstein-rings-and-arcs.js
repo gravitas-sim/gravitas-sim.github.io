@@ -34,7 +34,7 @@ export default {
         'Compara con ángulos que conoces: la Luna mide medio grado, y un telescopio en tierra distingue detalles de un segundo de arco.',
       ],
       because:
-        'Aproximadamente un milisegundo de arco. El radio de Einstein de una estrella a distancias de kiloparsecs es mucho menor de lo que resuelve cualquier telescopio, y por eso las estrellas hacen un suceso de microlente en vez de un anillo visible.',
+        'Alrededor de un milisegundo de arco. El radio de Einstein de una estrella a distancias de kiloparsecs es mucho menor de lo que resuelve la imagen convencional, limitada por la turbulencia o con un solo telescopio, y por eso las estrellas hacen un suceso de microlente en vez de un anillo visible; solo la interferometría lo ha resuelto, separando las dos imágenes de un suceso (el instrumento GRAVITY del VLTI midió un radio de Einstein de 1,87 ± 0,03 milisegundos de arco, Dong et al. 2019).',
     },
     'a-star-ring': {
       title: 'El anillo de una estrella',

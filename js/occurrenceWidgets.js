@@ -109,7 +109,7 @@ const stepControl = (id, label, max, value, format) => ({
 });
 
 const range = ([a, b]) =>
-  `${fixed(a, a < 10 ? 1 : 0)} to ${fixed(b, b < 10 ? 1 : 0)}`;
+  t('occW.range', { a: fixed(a, a < 10 ? 1 : 0), b: fixed(b, b < 10 ? 1 : 0) });
 const radiusLabel = k => range(radiusRange(k));
 const periodLabel = j => range(periodRange(j));
 const radiusControl = value =>
@@ -456,9 +456,9 @@ const GRID = {
         label: t('occW.row.sum'),
         value: t('occW.v.sum', {
           s: rate(sum.sum),
-          a: sum.rates,
-          b: sum.limits,
-          c: sum.unconstrained,
+          rates: t('occW.v.sumRates', { n: sum.rates }),
+          limits: t('occW.v.sumLimits', { n: sum.limits }),
+          free: t('occW.v.sumFree', { n: sum.unconstrained }),
         }),
       },
     ];

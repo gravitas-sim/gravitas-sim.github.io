@@ -157,17 +157,17 @@ export const HOW_MANY_EARTHS = {
         'The share you read is the recovery part of the completeness below. A planet this small is found when its many transits add up, so some are found and many are not, and the share climbs as the planet grows: its dip then rises above the noise.',
       body: `The second panel has the listings of one searched population. Look at planets of 1 to 2 Earth radii with periods of 8 to 16
              days. The completeness row says how many planets the survey lists for every planet per star in this bin: transit
-             probability times recovery, added up over the stars. The listings are divided by it, and by the share of listings that are
-             not planets (the reliability, stated).`,
+             probability times recovery, added up over the stars. To turn listings into a rate, first multiply them by the share of
+             listings that are real planets (the reliability, stated in the panel), then divide by the completeness.`,
       prompt:
         'The bin has 10 listings. About how many planets per star is that?',
       options: ['10', 'About 0.12', 'About 0.012', 'About 8'],
       answer: 1,
       hints: [
-        'Divide the listings by the completeness, then take the reliability off.',
+        'Multiply the listings by the reliability, the share of them that are real planets, then divide by the completeness.',
       ],
       because:
-        'The survey lists 82 planets for every planet per star here. Ten listings are therefore about 0.12 planets per star (10 over 82 is 0.122, and a reliability of 0.95 takes it to 0.116). The listings said 10; the rate says what that means per star.',
+        'The survey lists 82 planets for every planet per star here. Ten listings are therefore about 0.12 planets per star (10 listings times a reliability of 0.95 is 9.5 real planets, and 9.5 over 81.8 is 0.116). The listings said 10; the rate says what that means per star.',
       tool: GRID(),
     },
     {
@@ -230,8 +230,8 @@ export const HOW_MANY_EARTHS = {
       sid: 'what-you-can-now-say',
       type: 'read',
       title: 'What you can now say',
-      body: `A rate is the listings divided by the completeness, with the reliability taken off: the planets per star that would give what the
-             survey listed. The completeness is the chance of a transit times the chance the search recovers it, added over the stars, and
+      body: `A rate is the listings times the reliability (the share of them that are real planets), divided by the completeness: the planets per
+             star that would give what the survey listed. The completeness is the chance of a transit times the chance the search recovers it, added over the stars, and
              it falls with period and with size. Another population moves a bin by about the square root of its listings. A bin the survey
              could hardly see gives no rate, and a bin with no listing where it could have seen gives only a limit.
              \n\nTo ask which kinds of planet a survey misses, and to set its listing beside the true rates, go to
@@ -272,7 +272,7 @@ export const HOW_MANY_EARTHS_DEEPER = {
           return {
             level: 'ok',
             message:
-              'Ten listings over a completeness of 81.8, times the reliability of 0.95, give 0.116 planets per star, and the exact Poisson interval for ten counts runs from 0.080 to 0.166.',
+              'Ten listings times a reliability of 0.95, over a completeness of 81.8, give 0.116 planets per star, and the exact Poisson interval for ten counts runs from 0.080 to 0.166.',
           };
         }
         return {
@@ -428,15 +428,15 @@ export const HOW_MANY_EARTHS_ES = {
       title: 'De los listados a una tasa',
       compare:
         'La parte que leíste es la parte de recuperación de la completitud de abajo. Un planeta tan pequeño se encuentra cuando se suman sus muchos tránsitos, así que algunos se encuentran y muchos no, y la parte sube al crecer el planeta: su caída pasa entonces por encima del ruido.',
-      body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Los listados se dividen entre ella, y entre la parte de listados que no son planetas (la fiabilidad, declarada).`,
+      body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Para convertir listados en una tasa, multiplica primero los listados por la parte de ellos que son planetas reales (la fiabilidad, declarada en el panel) y divide después entre la completitud.`,
       prompt:
         'La casilla tiene 10 listados. ¿Cuántos planetas por estrella son?',
       options: ['10', 'Cerca de 0,12', 'Cerca de 0,012', 'Cerca de 8'],
       hints: [
-        'Divide los listados entre la completitud y quita después la fiabilidad.',
+        'Multiplica los listados por la fiabilidad, la parte de ellos que son planetas reales, y divide después entre la completitud.',
       ],
       because:
-        'El sondeo lista 82 planetas por cada planeta por estrella aquí. Diez listados son por tanto unos 0,12 planetas por estrella (10 entre 82 es 0,122, y una fiabilidad de 0,95 lo deja en 0,116). Los listados decían 10; la tasa dice qué significa eso por estrella.',
+        'El sondeo lista 82 planetas por cada planeta por estrella aquí. Diez listados son por tanto unos 0,12 planetas por estrella (10 listados por una fiabilidad de 0,95 son 9,5 planetas reales, y 9,5 entre 81,8 es 0,116). Los listados decían 10; la tasa dice qué significa eso por estrella.',
     },
     {
       title: 'Otra población',
@@ -482,7 +482,7 @@ export const HOW_MANY_EARTHS_ES = {
     },
     {
       title: 'Lo que ya puedes decir',
-      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
+      body: `Una tasa es los listados por la fiabilidad (la parte de ellos que son planetas reales), divididos entre la completitud: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
              \n\nPara preguntar qué tipos de planeta se le escapan a un sondeo y poner su listado junto a las tasas verdaderas, ve a <em>¿Qué tipos de planetas existen?</em>. Para ver cómo se agrupan en sus sistemas los planetas que halla un sondeo, ve a <em>Arquitecturas</em>.`,
     },
   ],
@@ -570,7 +570,7 @@ const CONTENT = {
     keyConcepts: [
       {
         heading: 'A rate needs the completeness',
-        body: 'The completeness of a bin is the chance a planet transits (R*/a) times the chance the search recovers it, added over the stars: the survey lists that many planets for every planet per star. The rate is the listings over it, with the stated reliability taken off, and it may exceed one planet per star.',
+        body: 'The completeness of a bin is the chance a planet transits (R*/a) times the chance the search recovers it, added over the stars: the survey lists that many planets for every planet per star. The rate is the listings times the stated reliability (the share that are real planets), over it, and it may exceed one planet per star.',
       },
       {
         heading: 'Injection and recovery',
@@ -660,7 +660,7 @@ const FLOW = {
     {
       from: 'what-you-can-now-say',
       to: 'what-you-can-now-say',
-      text: 'The summary: a rate is the listings over the completeness with the reliability taken off, and what a bin that could not be seen gives.',
+      text: 'The summary: a rate is the listings times the reliability, over the completeness, and what a bin that could not be seen gives.',
     },
   ],
 };

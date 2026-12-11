@@ -369,6 +369,21 @@ const normalizeUnit = u =>
     .replace(/\s+/g, '')
     .replace(/µ/g, 'u');
 
+// Other spellings of two field units, as normalizeUnit writes them. Kept here
+// and not read from the unit registry, which this module must not import;
+// tests/answerParse.test.js pins the first group to it. The second is no
+// registry unit on purpose (validate.js reads mag/airmass as a compound).
+const SPELLINGS = [
+  ['sourcespersquaredegree', 'sources/deg2', 'fuentesporgradocuadrado'],
+  [
+    'mag/airmass',
+    'magperairmass',
+    'magnitudesperairmass',
+    'magpormasadeaire',
+    'magnitudespormasadeaire',
+  ],
+];
+
 /**
  * Which dimension a unit token belongs to, if any.
  *
@@ -419,7 +434,12 @@ export function parseAnswer(raw, step = {}, locale = 'en') {
     // No declared dimension, so nothing can be converted. The step's own label
     // is the one unit that means "the number as asked for".
     const declared = normalizeUnit(step.unit);
-    if (declared && normalizeUnit(rest) === declared) {
+    const typed = normalizeUnit(rest);
+    if (
+      declared &&
+      (typed === declared ||
+        SPELLINGS.some(g => g.includes(typed) && g.includes(declared)))
+    ) {
       return { ok: true, value: number.value, unit: rest, converted: false };
     }
     const known = lookupUnit(rest);

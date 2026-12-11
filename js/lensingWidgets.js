@@ -64,6 +64,8 @@ const take = (v, sig = 3) => {
 /**
  * The rows a step shows. A step names the rows it keeps (`rows: [ids]`) or the ones that would print what
  * it asks for (`withhold: [ids]`); the first row (what this is) and the last (what is left out) stay.
+ * `withhold` may also name 'formula': the bending's row and the last row then say the same without
+ * writing the rule 4GM/(c²b), for a prediction step that asks how the bending depends on the mass.
  */
 const shown = (spec, rows) => {
   let out = rows;
@@ -366,6 +368,9 @@ const BENDING = {
   draw: drawBending,
   readout(v, _ctx, spec) {
     const f = bendingView(v);
+    // A prediction step may keep the rule out of the labels, so that the readout does not answer it.
+    const noRule =
+      Array.isArray(spec?.withhold) && spec.withhold.includes('formula');
     return shown(spec, [
       ...sourceRow('lensW.b.value.source'),
       {
@@ -393,7 +398,7 @@ const BENDING = {
       },
       {
         id: 'alpha',
-        label: t('lensW.b.row.alpha'),
+        label: t(noRule ? 'lensW.b.row.alphaBare' : 'lensW.b.row.alpha'),
         value: withUnit(num(f.arcsec, 3), '″'),
         text: f.arcsec >= 1e-3 && f.arcsec < 1e5 ? take(f.arcsec) : undefined,
         emphasis: true,
@@ -409,7 +414,7 @@ const BENDING = {
         value: t(f.weak ? 'lensW.b.value.valid' : 'lensW.b.value.invalid'),
         emphasis: !f.weak,
       },
-      howRow('lensW.b.value.how'),
+      howRow(noRule ? 'lensW.b.value.howBare' : 'lensW.b.value.how'),
     ]);
   },
 };

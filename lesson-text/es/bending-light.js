@@ -30,7 +30,7 @@ export default {
     },
     'predict-the-far-ray': {
       title: 'Un rayo cien veces más lejos',
-      body: `El punto muestra el rayo que roza el Sol. Imagina ahora un rayo que pasa junto al Sol a 100 radios solares. Aquí las líneas están ocultas para que te comprometas antes de verlas. Todavía no cambies el instrumento.`,
+      body: `El punto muestra el rayo que roza el Sol. Imagina ahora un rayo que pasa junto al Sol a 100 radios solares. Aquí las líneas y los controles están ocultos, para que te comprometas antes de poder ver la respuesta.`,
       prompt: 'La desviación del rayo más lejano será&hellip;',
       options: [
         'cien veces menor',
@@ -68,7 +68,7 @@ export default {
     },
     'predict-ten-times-the-mass': {
       title: 'Una estrella diez veces más masiva',
-      body: `Ahora deja el rayo en el limbo del Sol, a un radio solar, y cambia el Sol por una estrella de <strong>diez</strong> masas solares. Todavía no cambies el instrumento.`,
+      body: `Ahora deja el rayo en el limbo del Sol, a un radio solar, y cambia el Sol por una estrella de <strong>diez</strong> masas solares. Aquí los controles están ocultos, para que te comprometas antes de poder fijar la masa y leer la respuesta.`,
       prompt: 'La desviación del rayo será&hellip;',
       options: [
         'diez veces mayor',
@@ -103,7 +103,7 @@ export default {
     },
     'what-1919-showed': {
       title: 'Lo que decidió el eclipse de 1919',
-      body: `Para un rayo que roza el Sol, el instrumento da la desviación que tomaste al principio y, debajo, la mitad newtoniana. Las expediciones de Eddington fotografiaron estrellas cerca del Sol durante el eclipse del 29 de mayo de 1919 y midieron 1,98 ± 0,12 y 1,61 ± 0,30 segundos de arco en sus dos sitios. Pon esas medidas junto a tu lectura y su mitad newtoniana.`,
+      body: `Para un rayo que roza el Sol, el instrumento da la desviación que tomaste al principio y, debajo, la mitad newtoniana. Dos expediciones fotografiaron estrellas cerca del Sol durante el eclipse del 29 de mayo de 1919, y Dyson, Eddington y Davidson (1920) publicaron 1,98 ± 0,12 segundos de arco con el telescopio de 4 pulgadas en Sobral y 1,61 ± 0,30 en Príncipe, donde cada ± es un error probable (un error al azar es igual de probable que sea mayor o menor). Las nubes estropearon las placas de Príncipe, así que ese resultado pesa mucho menos; una tercera serie, la del telescopio astrográfico de Sobral, salió desenfocada, dio 0,93 y se le concedió poco peso. Pon los dos resultados junto a tu lectura y su mitad newtoniana.`,
       prompt: '¿Qué afirmación apoyan las mediciones?',
       options: [
         'La desviación está cerca del valor que tomaste, y la mitad newtoniana queda descartada',
@@ -113,17 +113,17 @@ export default {
       ],
       misconceptions: [
         {
-          say: 'Las dos mediciones están lejos de la mitad newtoniana: una está a más de ocho barras de error por encima y la otra a más de dos. Rodean el valor que tomaste.',
+          say: 'Los dos resultados están lejos de la mitad newtoniana: el de Sobral está a unos nueve errores probables por encima y el de Príncipe a unos dos y medio. Rodean el valor que tomaste.',
         },
         {
           say: 'La gravedad de Newton también desvía la luz, la mitad, así que “ninguna desviación” no era lo que decía ninguna de las dos teorías. El valor de Newton no es cero, y ninguna medición está cerca de cero.',
         },
       ],
       hints: [
-        'Compara cada medición con tu lectura y con su mitad newtoniana, en unidades de la barra de error de la propia medición.',
+        'Compara cada resultado con tu lectura y con su mitad newtoniana, en unidades del error probable del propio resultado.',
       ],
       because:
-        'Las mediciones concuerdan con la relatividad general, el valor completo, y excluyen la mitad newtoniana (el valor 1,98 por unas nueve barras de error, el 1,61 por unas dos y media). El resultado fue noticia porque podía haber salido al revés.',
+        'Los resultados que se conservaron favorecen la relatividad general, el valor completo, frente a la mitad newtoniana: el de Sobral por unos nueve errores probables, y es el que aporta la mayor parte de la evidencia, y el de Príncipe por unos dos y medio, que por sí solo sería menos decisivo. El resultado fue noticia porque podía haber salido al revés.',
     },
     'where-the-formula-fails': {
       title: '¿A qué distancia pasa el rayo?',

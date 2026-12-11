@@ -833,7 +833,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "62bbdecb482b45722d63a53918fd5a6b7d016b9fa3dcdf99a97546a8cf7b5021"
+      "hash": "a621ff166e96842dd29d03fef0f6ae9fbb6e86268130931d725680cee1a0b1cd"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -930,7 +930,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "01b94a0e36e34d651e5a91310ec0cf573f138b671d2410ed495ed9a39aa53d1e"
+      "hash": "a23d2302656f74e8cdd5d02394787b2487680bda29ecdaff9ddc4c8de07f7a81"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1361,7 +1361,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "acf728f6aca0c3d9eaf7a99cbdcdf1aa435574b63d08be457e651f7ef8ec82cd"
+      "hash": "6444ab455cd7a19ae8614b99c7e6dffd890cdbd7709b6b182ecafe1ac120a5ef"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -2104,7 +2104,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "1525ab1b6ed3de8b616d3f97dd79af5acbcc6f2007f69cc874ded6b218b57a90"
+      "hash": "cbda71705d0de37fbda21a743f5aa2c9e5b84311f2806c41b626c5bd0fa5e0ec"
     },
     {
       "id": "investigation:craters-by-size",
@@ -2542,7 +2542,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "12bb4e8e9b81167ea6d9903b12175de2a6fa8fa24142a5c2070458312334bc23"
+      "hash": "9efdbc43308efb987ffae080c2ecf198fc9e5c16cd82e1422a62921d42489ab1"
     },
     {
       "id": "investigation:exo-dilution",
@@ -3028,7 +3028,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "9db5850039628d8da4e5b98d19bbb5db9069c24dce65a48fe0132ef9f6ec0538"
+      "hash": "82f020292dcfdc5708174c0a354eb5e978e5fd72be33e599484afccaa5cc7508"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -4031,7 +4031,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "c4b04188dd884d897cf92f4a0dfa50640528784c606f958fe3a3241c9d477cf2"
+      "hash": "95e93149043cb00e487ecbbb732ef853b9f391e08bd8b6abe21b2ed87c921f1a"
     },
     {
       "id": "investigation:how-old-is-this-white-dwarf",
@@ -7028,7 +7028,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "65942c9267be7928d9e20d3532c014757889bdd784fed512ea56f0856818488f",
+      "hash": "e93c55a38d8f2f45142ceb256e317f7366f9057c4460a7901183fd98bb50a098",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8685,7 +8685,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "66daba580b1dac497e9b20f74700af2ccc053ab4b4788b20fdda1d9a39ab7176"
+      "hash": "c4cd6cda0f7e90c86c1bd70ad2bfa0f755b12ef4984072e89dac421c89feae01"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -12431,7 +12431,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "b4a2b90aa2cee984dea16bd70260dbacacfa8a97b8fe37ac6603d42d8e0057f2"
+      "hash": "2a34e1c2fa5e156a14a015600fbcbd18d4158138dea152c6fc87dcf616e61c93"
     },
     {
       "id": "investigation:why-rings",
