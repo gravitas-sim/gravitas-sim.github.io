@@ -749,7 +749,7 @@ export function bindStepInputs(h) {
     announce(t('inv.answer.changed'));
   });
 
-  // The marking arrives with the first press (engineParts.js).
+  // What is drawn needs no marking; what is announced does, and it arrives with the first press (engineParts.js).
   const choose = btn => {
     const choice = Number(btn.dataset.option);
     h.responses()[`${id}:first`] ??= choice;
@@ -760,26 +760,27 @@ export function bindStepInputs(h) {
     const step = h.currentStep();
     // A held prediction has no verdict yet, on screen or off it: what is
     // announced is the note h.renderStep() has just drawn, not a grade.
-    announce(
-      els.body.querySelector('.inv-held')?.textContent ||
-        (engine.checkAnswer(step, choice)
-          ? t('inv.answer.correct')
-          : [
-              t('inv.answer.recorded'),
-              spoken(
-                matchMisconception(step, choice, 0) &&
-                  misconceptionText(matchMisconception(step, choice, 0))
-              ),
-              spoken(step.because),
-            ]
-              .filter(Boolean)
-              .join(' '))
+    const held = els.body.querySelector('.inv-held')?.textContent;
+    engine.whenReady(['answer'], () =>
+      announce(
+        held ||
+          (engine.checkAnswer(step, choice)
+            ? t('inv.answer.correct')
+            : [
+                t('inv.answer.recorded'),
+                spoken(
+                  matchMisconception(step, choice, 0) &&
+                    misconceptionText(matchMisconception(step, choice, 0))
+                ),
+                spoken(step.because),
+              ]
+                .filter(Boolean)
+                .join(' '))
+      )
     );
   };
   els.body.querySelectorAll('[data-option]').forEach(btn => {
-    btn.addEventListener('click', () =>
-      engine.whenReady(['answer'], () => choose(btn), btn)
-    );
+    btn.addEventListener('click', () => choose(btn));
   });
 
   els.body.querySelectorAll('[data-answer]').forEach(area => {

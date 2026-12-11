@@ -1,43 +1,52 @@
 // =============================================================================
 // The lesson engine's answer modules, fetched at first use
 // -----------------------------------------------------------------------------
-// Four groups of modules the engine (js/investigations.js, stepView.js and the
-// widget registry) used to import statically, none of which runs before a
-// student's first answer:
+// Four groups the engine (investigations.js, stepView.js, the widget registry)
+// used to import statically and none of which runs before a first answer:
 //
-//   answer      the marking (js/answerCheck.js): the first choice press, the
-//               first numeric Check, a saved numeric answer on screen, a lesson
-//               with a `when` step, the report
-//   assignment  an assignment link's steps and key (js/assignments/assignment.js,
-//               js/investigations/progressBackup.js)
-//   hole        black-hole facts in SI (js/blackHolePhysics.js), for the lessons
+//   answer      the marking (answerCheck.js): a numeric Check, a saved numeric
+//               answer on screen, a lesson with a `when` step, the report, and
+//               what a choice press announces
+//   assignment  an assignment link's steps and key (assignments/assignment.js,
+//               investigations/progressBackup.js)
+//   hole        black-hole facts in SI (blackHolePhysics.js), for the lessons
 //               LESSON_PARTS names
-//   platform    the package resolver and what it needs (js/platform/resolver.js,
-//               builtins, semver, migrate), for a packaged lesson
+//   platform    the package resolver (platform/resolver.js and what it
+//               imports), for a packaged lesson
 //
-// One cached fetch each. The functions below keep the names and the arguments
-// of the modules they stand for, and are synchronous: the part is awaited at
-// the door (a press, a lesson opening, a depth change, the finish dialog) and
-// the engine's own code reads it afterwards. Reaching one before its door has
-// run is a bug in the door, so it throws and says which.
-//
-// Still static, because they run in the render of every step: answerParse.js,
-// answerFeedback.js and platform/catalog.generated.js.
+// One cached fetch each. The functions below keep the names and arguments of
+// the modules they stand for and are synchronous: the part is awaited at the
+// door (a press, a lesson opening, a depth change, the finish dialog) and the
+// engine reads it afterwards. Reaching one before its door has run is a bug in
+// the door, so it throws and says which. Still static, because they run in the
+// render of every step: answerParse.js, answerFeedback.js, catalog.generated.js.
 // =============================================================================
 
 import { loadFailed } from '../notify.js';
 import { LESSONS } from '../platform/catalog.generated.js';
 
-/** Literal import()s, so a bundler can give each group a chunk of its own. */
+/**
+ * Literal import()s, so a bundler can give each group a chunk of its own. A
+ * browser keeps a failed module URL for the life of the page, so the second
+ * ask goes to a new one (js/lesson/stageGate.js says why).
+ */
+const from = (n, load, path) =>
+  n ? import(new URL(`${path}?retry=${n}`, import.meta.url).href) : load();
 const LOADERS = {
-  answer: () => import('../answerCheck.js'),
-  assignment: () =>
+  answer: n => from(n, () => import('../answerCheck.js'), '../answerCheck.js'),
+  assignment: n =>
     Promise.all([
-      import('../assignments/assignment.js'),
-      import('./progressBackup.js'),
+      from(
+        n,
+        () => import('../assignments/assignment.js'),
+        '../assignments/assignment.js'
+      ),
+      from(n, () => import('./progressBackup.js'), './progressBackup.js'),
     ]).then(([assignment, backup]) => ({ assignment, backup })),
-  hole: () => import('../blackHolePhysics.js'),
-  platform: () => import('../platform/resolver.js'),
+  hole: n =>
+    from(n, () => import('../blackHolePhysics.js'), '../blackHolePhysics.js'),
+  platform: n =>
+    from(n, () => import('../platform/resolver.js'), '../platform/resolver.js'),
 };
 
 /**
@@ -48,6 +57,7 @@ export const LESSON_PARTS = Object.freeze({ 'black-holes': ['hole'] });
 
 const loads = new Map();
 const got = {};
+const asked = {};
 
 /**
  * One part, fetched once however many ask, and forgotten on failure so the
@@ -59,9 +69,10 @@ export function part(name) {
   if (!loads.has(name))
     loads.set(
       name,
-      LOADERS[name]().then(
+      LOADERS[name](asked[name] ?? 0).then(
         m => (got[name] = m),
         err => {
+          asked[name] = (asked[name] ?? 0) + 1;
           loads.delete(name);
           throw err;
         }

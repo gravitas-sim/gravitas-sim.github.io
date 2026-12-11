@@ -1,34 +1,40 @@
 // =============================================================================
-// World kits: the scenario modules the world build reads only for some scenarios
+// World kits: the modules the world build reads for only some scenarios
 // -----------------------------------------------------------------------------
-// js/world/build.js used to import eight modules that one scenario or two read
-// (the binary and gravity-assist laboratories, the ring and Roche-pass systems,
-// the Solar System's comets, the slingshot star, HD 209458, TRAPPIST-1 and the
-// resonant systems). Every lesson fetched all of them with the first world.
-// They are kits now, fetched together before a build that reads them.
-//
-// The build stays synchronous and seeded (an await inside it would let the
-// seeded generator be drawn on by something else). So what a build needs is
-// fetched first, from the scenario's declared geometry and preset (kitsFor), by
-// whoever is about to build (initialize_simulation in js/world.js). A hint that
+// Eight modules (the binary and gravity-assist laboratories, the ring and
+// Roche-pass systems, the Solar System's comets, the slingshot star, HD 209458,
+// TRAPPIST-1, the resonant systems) that every lesson fetched with its first
+// world. The build stays synchronous and seeded, so what it needs is fetched
+// first, from the scenario's declared geometry and preset (kitsFor), by
+// whoever is about to build (initialize_simulation, js/world.js). A hint that
 // misses costs a failed build and a round trip, never a wrong world: kit()
-// throws KitMissing, initialize_simulation puts back what the build had read,
-// loads the kit and builds again from the same seed.
-//
-// Headless callers that build directly (the validation runs, the trial runner,
-// a pack's world, the tools and the tests) call `await loadAllKits()` once.
+// throws KitMissing, guard() puts back what the build had read and builds
+// again from the same seed. Headless callers that build directly call
+// `await loadAllKits()` once.
 // =============================================================================
 
-/** Literal import()s, so a bundler can give each kit a chunk of its own. */
+/**
+ * Literal import()s, so a bundler can give each kit a chunk of its own; the
+ * second ask for one that failed goes to a new URL, as a browser keeps a failed
+ * module URL for the life of the page (js/lesson/stageGate.js).
+ */
+const kitAt = (path, load) => n =>
+  n ? import(new URL(`${path}?retry=${n}`, import.meta.url).href) : load();
 const LOADERS = {
-  binary: () => import('../binaryOrbits.js'),
-  assist: () => import('../gravityAssist.js'),
-  tidal: () => import('./tidalSystems.js'),
-  comets: () => import('./comets.js'),
-  slingshot: () => import('./slingshotStar.js'),
-  exoplanets: () => import('../data/exoplanetSystems.js'),
-  trappist: () => import('../data/trappist1.js'),
-  resonance: () => import('../resonance/systems.js'),
+  binary: kitAt('../binaryOrbits.js', () => import('../binaryOrbits.js')),
+  assist: kitAt('../gravityAssist.js', () => import('../gravityAssist.js')),
+  tidal: kitAt('./tidalSystems.js', () => import('./tidalSystems.js')),
+  comets: kitAt('./comets.js', () => import('./comets.js')),
+  slingshot: kitAt('./slingshotStar.js', () => import('./slingshotStar.js')),
+  exoplanets: kitAt(
+    '../data/exoplanetSystems.js',
+    () => import('../data/exoplanetSystems.js')
+  ),
+  trappist: kitAt('../data/trappist1.js', () => import('../data/trappist1.js')),
+  resonance: kitAt(
+    '../resonance/systems.js',
+    () => import('../resonance/systems.js')
+  ),
 };
 
 /** What a rule of a declared geometry reads, by rule name and by `published-system` name. */
@@ -43,11 +49,7 @@ const BY_SYSTEM = {
   'jupiter-trojans': 'resonance',
 };
 
-/**
- * The two Ring and Tide scenarios' geometry, which the engine table spreads
- * into its own at start-up, so it is data here and not in the kit that makes
- * their bodies (tidalSystems.js).
- */
+/** The Ring Gap and Roche Pass geometry the engine table spreads into its own at start-up (their bodies are the tidal kit's). */
 export const TIDAL_GEOMETRY = {
   // prettier-ignore
   'ring-gap': { recenter: true, steps: [{ rule: { name: 'published-system', params: { system: 'ring-gap' } } }] },
@@ -55,11 +57,7 @@ export const TIDAL_GEOMETRY = {
   'roche-pass': { recenter: true, steps: [{ rule: { name: 'published-system', params: { system: 'roche-pass' } } }] },
 };
 
-/**
- * The settings of the two scale-model scenarios Ring Gap and Roche Pass; G
- * carries the distance. A row of the scenario table, which lists them from
- * start-up, so it is read here with the engine's geometry table, not with the kit.
- */
+/** Their settings rows (G carries the distance), which the scenario table lists from start-up. */
 const EMPTY = {
   num_black_holes: 0,
   num_stars: 0,
@@ -114,6 +112,7 @@ export class KitMissing extends Error {
 
 const loads = new Map();
 const got = {};
+const asked = {};
 
 /**
  * A kit's module, fetched once however many ask, forgotten on failure so the
@@ -125,9 +124,10 @@ function load(name) {
   if (!loads.has(name))
     loads.set(
       name,
-      new Promise(resolve => resolve(LOADERS[name]())).then(
+      new Promise(resolve => resolve(LOADERS[name](asked[name] ?? 0))).then(
         m => (got[name] = m),
         err => {
+          asked[name] = (asked[name] ?? 0) + 1;
           loads.delete(name);
           throw err;
         }
@@ -165,16 +165,13 @@ let latest = 0;
 /**
  * One world build with what it reads fetched first. Returns nothing when the
  * build ran; else a promise of `rebuild()`'s result (null when it did not
- * happen), made after the kits arrive. The kits the scenario's declaration
- * and preset hint at (`needed`) are fetched before the build; if a build
- * still reaches for one that is not there, the settings it had read (the
- * preset is applied over them, and a link's are taken) are put back, so the
- * rebuild starts from what the first attempt did, and the same seed builds
- * the same world.
+ * happen), made once the kits arrive. If a build reaches for a kit its hint
+ * missed, the settings it had read (the preset is applied over them, a link's
+ * are taken) are put back, so the rebuild starts where the first began.
  * @param {object} p
  * @param {string[]} p.needed - missingKits(kitsFor(...)) for the scenario
  * @param {object} p.settings - The live settings, restored in place
- * @param {[() => *, (v: *) => void]} p.pending - Get and put the settings a link is holding for the build
+ * @param {[() => *, (v: *) => void]} p.pending - Get and put the settings a link holds for the build
  * @param {() => void} p.run - The seeded, synchronous build
  * @param {() => *} p.rebuild - Build again, once the kits are in
  * @param {(err: Error) => void} p.failed - A kit could not be fetched
@@ -205,6 +202,7 @@ export function guard({ needed, settings, pending, run, rebuild, failed }) {
 export const forgetKits = () => {
   loads.clear();
   for (const name of Object.keys(got)) delete got[name];
+  for (const name of Object.keys(asked)) delete asked[name];
 };
 
 /** Every kit: for a headless caller that builds worlds directly. */
@@ -212,9 +210,8 @@ export const loadAllKits = () => loadKits(Object.keys(LOADERS));
 
 /**
  * The kits a scenario's build will read, from its declaration and its preset
- * row: a named laboratory or system in its geometry, comets in its population,
- * the slingshot star in its settings. A superset costs a request; a miss
- * costs a round trip (see above).
+ * row (a laboratory or system in its geometry, comets, the slingshot star). A
+ * superset costs a request; a miss costs a round trip (see guard).
  * @param {object} [declared] - A geometry declaration (`place` and `steps`)
  * @param {object} [preset] - The scenario's settings row
  * @returns {string[]} Kit names

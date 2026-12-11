@@ -78,6 +78,7 @@ import {
   getSimulationTime,
 } from './physics.js';
 import { command, state } from './appState.js';
+import { EV_STOP_SIGNAL_AUDIO } from './names.js';
 import { setBoundTest } from './bodyLabels.js';
 import { selectBodyInScene, setBodySelector } from './widgetRuntime.js';
 
@@ -513,7 +514,7 @@ export function restoreSelection(selection) {
 export function releaseLessonAudio() {
   if (typeof window === 'undefined') return;
   window.dispatchEvent(
-    new CustomEvent('gravitasStopSignalAudio', {
+    new CustomEvent(EV_STOP_SIGNAL_AUDIO, {
       detail: { scope: 'gw-lab:' },
     })
   );
