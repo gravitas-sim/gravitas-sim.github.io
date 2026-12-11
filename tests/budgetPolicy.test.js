@@ -388,6 +388,19 @@ describe('the re-baseline command refuses', () => {
         },
       },
     };
+    // The Spanish of the lessons' check messages drew 121.7 KB: a second
+    // one-time exception, for the maintainer to confirm (D-R4-T4-CI-26).
+    s = {
+      ...s,
+      policy: {
+        ...s.policy,
+        allowance: {
+          ...s.policy.allowance,
+          grantedKb:
+            Math.round((s.policy.allowance.grantedKb + 121.7) * 10) / 10,
+        },
+      },
+    };
     expect(() =>
       rebaseline(s, request({ kb: 0.2, release: 'd' }), clean)
     ).toThrow(/cumulative cap/);
