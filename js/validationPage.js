@@ -369,11 +369,9 @@ const both = (en, es) =>
   `<span class="gs-en">${en}</span><span class="gs-es" lang="es">${es}</span>`;
 
 /**
- * The list of areas: one link to each area table, with its number of checks.
- * At 768 px and above it is an open list in columns in the contents. Below
- * that it is one closed disclosure inside the second task of the opening card,
- * so the reader's first stops on a phone are the run, the area list and the
- * limits; it is navigation, and every area stays in the page.
+ * The list of areas, one link to each area table with its number of checks:
+ * open in columns in the contents from 768 px, and below that one closed
+ * disclosure in the second task of the opening card.
  *
  * @param {Array} checks - Every check
  */
