@@ -723,6 +723,34 @@ function drawList(rows) {
   setTimeout(more, 0);
 }
 
+/**
+ * A page that arrives on a sequence (`?sequence=`) is for following it, so the
+ * Find card folds behind its own heading, closed, and the path's title, its
+ * line and its first card begin the page; the search stays one Tab stop away.
+ * The card is opened by the reader and stays open while the sequence is. Only
+ * a page that arrived on a sequence folds: choosing a sequence from the card's
+ * own menu does not take the menus away.
+ */
+let foldOnSequence = false;
+let findOpen = false;
+
+function foldFind(view) {
+  if (!state.filters.sequence) foldOnSequence = false;
+  const folded = foldOnSequence && view === 'browse';
+  if (!folded) findOpen = false;
+  const toggle = $('libFindToggle');
+  toggle.hidden = !folded;
+  $('libFindName').hidden = folded;
+  toggle.setAttribute('aria-expanded', String(folded && findOpen));
+  $('libFindBody').hidden = folded && !findOpen;
+  $('libFind').classList.toggle('is-compact', folded);
+  $('libFind').classList.toggle('is-folded', folded && !findOpen);
+}
+
+/** Put focus where the search is: its field, or the heading that opens it. */
+const focusFind = () =>
+  ($('libFindBody').hidden ? $('libFindToggle') : $('libSearch')).focus();
+
 function render() {
   if (!state.library) return;
   translatePage();
@@ -736,6 +764,7 @@ function render() {
   document.documentElement.dataset.view = view;
   $('libStart').hidden = view !== 'start';
   $('libFind').hidden = view === 'topic' || view === 'item';
+  foldFind(view);
   $('libDetail').hidden = view !== 'topic' && view !== 'item';
   // On a topic or an item page the page's one h1 is the topic's or the
   // item's own title (drawn in the article); the generic title and its
@@ -920,6 +949,10 @@ function wire() {
     render();
     $('libBrowse').focus();
   });
+  $('libFindToggle').addEventListener('click', () => {
+    findOpen = !findOpen;
+    foldFind(viewOf());
+  });
   $('libClear').addEventListener('click', () => {
     clearTimeout(timer);
     search.value = '';
@@ -932,7 +965,7 @@ function wire() {
     const key = e.currentTarget.dataset.relax;
     if (key === 'query') search.value = '';
     await setFilter(key, '');
-    search.focus();
+    focusFind();
   });
 }
 
@@ -978,6 +1011,7 @@ async function start() {
   const moved = state.library.sequenceAliases ?? {};
   state.filters.sequence =
     moved[state.filters.sequence] ?? state.filters.sequence;
+  foldOnSequence = state.filters.sequence !== '';
   state.path = state.path.replace(
     /^seq:(.+)$/,
     (m, id) => `seq:${moved[id] ?? id}`
