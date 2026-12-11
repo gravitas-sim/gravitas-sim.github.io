@@ -398,8 +398,14 @@ const PHOTOMETRIC_CALIBRATION = {
             ? ''
             : fixed(s.parameters.k.sigma ?? 0, 3),
         label: t('pcW.row.k'),
-        value:
-          `${pm(s.parameters.k, 3)} ${t('pcW.v.perAirmass')} ${st(s.parameters.k)}`.trim(),
+        value: [
+          pm(s.parameters.k, 3),
+          // The unit belongs to a number; "not constrained" has none.
+          s.parameters.k.value === null ? '' : t('pcW.v.perAirmass'),
+          st(s.parameters.k),
+        ]
+          .filter(Boolean)
+          .join(' '),
         emphasis: true,
       },
       {

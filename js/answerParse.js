@@ -24,9 +24,10 @@
 // step wanted, and a student who typed nonsense is not quietly given a number
 // they did not write.
 //
-// Kept free of everything but js/constants.js, which is itself pure, because
-// this runs in the browser and again in Node when the instructor answer keys
-// are generated. The site and the key have to disagree about nothing.
+// Kept free of everything but js/constants.js and the unit registry's lookup,
+// which are themselves pure, because this runs in the browser and again in
+// Node when the instructor answer keys are generated. The site and the key
+// have to disagree about nothing.
 // =============================================================================
 
 import {
@@ -36,6 +37,7 @@ import {
   SOLAR_MASS_KG,
   SOLAR_RADIUS_M,
 } from './constants.js';
+import { unitIdOf } from './units/registry.js';
 
 /** Why a value could not be read. Each is a distinct thing to tell a student. */
 export const PARSE_FAILURE = Object.freeze({
@@ -370,6 +372,43 @@ const normalizeUnit = u =>
     .replace(/µ/g, 'u');
 
 /**
+ * Spellings of a field unit the registry deliberately does not hold. A rate of
+ * extinction in magnitudes per airmass is no registry unit: the instrument
+ * check reads `mag/airmass` as the compound magnitude per airmass, so it stays
+ * out of the registry and its spellings are listed here, in the form
+ * normalizeUnit gives them.
+ */
+const FIELD_UNIT_SPELLINGS = [
+  [
+    'mag/airmass',
+    'magperairmass',
+    'magnitudesperairmass',
+    'magpormasadeaire',
+    'magnitudespormasadeaire',
+  ],
+];
+
+/**
+ * Whether what a student typed after the number is the step's own unit: the
+ * exact label, the same unit under another registry spelling ("sources/deg2"
+ * for "sources per square degree", in either language), or one of the listed
+ * spellings of a field unit the registry does not hold.
+ *
+ * @param {string} typed - The text after the number
+ * @param {string} [declared] - The step's `unit`
+ * @returns {boolean} Whether they name the same unit
+ */
+function isDeclaredUnit(typed, declared) {
+  const a = normalizeUnit(typed);
+  const b = normalizeUnit(declared);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  const id = unitIdOf(typed);
+  if (id !== undefined && id === unitIdOf(declared)) return true;
+  return FIELD_UNIT_SPELLINGS.some(g => g.includes(a) && g.includes(b));
+}
+
+/**
  * Which dimension a unit token belongs to, if any.
  *
  * @param {string} token - As typed
@@ -418,8 +457,7 @@ export function parseAnswer(raw, step = {}, locale = 'en') {
   if (!expect) {
     // No declared dimension, so nothing can be converted. The step's own label
     // is the one unit that means "the number as asked for".
-    const declared = normalizeUnit(step.unit);
-    if (declared && normalizeUnit(rest) === declared) {
+    if (isDeclaredUnit(rest, step.unit)) {
       return { ok: true, value: number.value, unit: rest, converted: false };
     }
     const known = lookupUnit(rest);

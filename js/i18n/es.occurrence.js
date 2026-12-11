@@ -27,6 +27,7 @@ export const ES_OCCURRENCE = {
   'occW.axis.eff': 'Parte de los planetas que transitan y se recuperan',
   'occW.axis.snr': 'Señal a ruido del tránsito inyectado',
   'occW.axis.rate': 'Planetas por estrella en la casilla',
+  'occW.range': '{a} a {b}',
   'occW.legend.radius': '{a} a {b} radios terrestres',
   'occW.legend.measured': 'Medida',
   'occW.legend.band': 'Una sigma',
@@ -55,20 +56,37 @@ export const ES_OCCURRENCE = {
     'Se recupera el {e} por ciento de los planetas que transitan aquí; {g} es la suma de las probabilidades de tránsito sobre las estrellas',
   'occW.v.completeness':
     '{c} planetas listados por cada planeta por estrella ({f} de las estrellas tienen {m} o más tránsitos a este período)',
-  'occW.v.listed': '{n} listados',
+  'occW.v.listed': { one: '{n} listado', other: '{n} listados' },
   'occW.v.reliability':
     '{r}: se toma el {p} por ciento de los listados por planetas',
-  'occW.v.rate':
-    '{v} planetas por estrella, de {lo} a {hi} (intervalo {lv}); {n} listados',
+  'occW.v.rate': {
+    one: '{v} planetas por estrella, de {lo} a {hi} (intervalo {lv}); {n} listado',
+    other:
+      '{v} planetas por estrella, de {lo} a {hi} (intervalo {lv}); {n} listados',
+  },
   'occW.v.rateAbove': ' Es más de un planeta por estrella en la casilla.',
   'occW.v.limit':
     'Sin listados: menos de {v} planetas por estrella en la casilla, al 95 por ciento. No es una tasa.',
   'occW.v.floor':
     'Sin acotar: el sondeo lista {c} planetas por cada planeta por estrella aquí, menos de {f}. Ni tasa ni límite.',
-  'occW.v.sum':
-    '{s} planetas por estrella sobre las {a} casillas con tasa; {b} casillas dan solo un límite y {c} no están acotadas y no se suman',
-  'occW.v.truth':
-    '{t} planetas por estrella en la casilla; {r} de los {n} listados son planetas y {f} no',
+  'occW.v.sum': '{s} planetas por estrella {rates}; {limits} y {free}',
+  'occW.v.sumRates': {
+    one: 'sobre {n} casilla con tasa',
+    other: 'sobre las {n} casillas con tasa',
+  },
+  'occW.v.sumLimits': {
+    one: '{n} casilla da solo un límite',
+    other: '{n} casillas dan solo un límite',
+  },
+  'occW.v.sumFree': {
+    one: '{n} no está acotada y no se suma',
+    other: '{n} no están acotadas y no se suman',
+  },
+  'occW.v.truth': {
+    one: '{t} planetas por estrella en la casilla; {r} de {n} listado es un planeta y {f} no',
+    other:
+      '{t} planetas por estrella en la casilla; {r} de los {n} listados son planetas y {f} no',
+  },
   'occW.a':
     'Estrellas y planetas sintéticos. La búsqueda es el filtro adaptado al período y la fase conocidos, así que la completitud es mejor que la de una búsqueda real. El intervalo lleva solo el error de cuenta de los listados: la fiabilidad se declara y se toma como exacta, y la completitud tiene un pequeño error propio.',
 };
