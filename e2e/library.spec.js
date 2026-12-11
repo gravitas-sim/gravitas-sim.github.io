@@ -652,6 +652,110 @@ test.describe('a sequence shows its order', () => {
   }
 });
 
+test.describe('a sequence puts the path first (the Find card folds)', () => {
+  const sky = LIBRARY.sequences.find(s => s.id === 'the-sky');
+  const toggle = page => page.locator('#libFindToggle');
+  const body = page => page.locator('#libFindBody');
+
+  test('the Find card is one closed button under its own heading, and the path starts the page', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?sequence=the-sky&group=sequence');
+    await expect(
+      page.getByRole('heading', { name: 'Find something' })
+    ).toHaveCount(1);
+    await expect(toggle(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(toggle(page)).toHaveAttribute('aria-controls', 'libFindBody');
+    await expect(body(page)).toBeHidden();
+    await expect(page.locator('#libSearch')).toBeHidden();
+    // The title, the line and the first step are the first things after it.
+    const group = page.locator('#libResults .lib-group').first();
+    const top = el => el.evaluate(e => e.getBoundingClientRect().top);
+    const find = await top(page.locator('#libFind'));
+    expect(await top(group.locator('> h2'))).toBeGreaterThan(find);
+    expect(await top(group.locator('> h2'))).toBeLessThan(
+      await top(group.locator('> .lib-seqline'))
+    );
+    expect(await top(group.locator('ol > li a.lib-link').first())).toBeLessThan(
+      page.viewportSize().height
+    );
+    await expect(group.locator('ol > li')).toHaveCount(sky.entries.length);
+  });
+
+  test('one Tab stop reaches it; Enter opens the search, and Enter again folds it', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?sequence=the-sky&group=sequence');
+    await page.locator('#libFindToggle').focus();
+    await page.keyboard.press('Enter');
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await expect(body(page)).toBeVisible();
+    await page.keyboard.press('Tab');
+    await expect(page.locator('#libSearch')).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Space');
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(body(page)).toBeHidden();
+    // Folded, the next stop after the heading is the path, not the search.
+    await page.keyboard.press('Tab');
+    expect(
+      await page.evaluate(() => document.activeElement.closest('#libFind'))
+    ).toBeNull();
+  });
+
+  test('a search typed in the open card narrows the sequence and the card stays open', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?sequence=the-sky&group=sequence');
+    await toggle(page).click();
+    await page.locator('#libSearch').fill('zzzqqq');
+    await expect(page.locator('#libEmpty')).toBeVisible();
+    await expect(body(page)).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('#libClear').click();
+    await expect(body(page)).toBeVisible();
+    await expect(page.locator('#libFindToggle')).toBeHidden();
+    await expect(page.locator('html')).toHaveAttribute('data-view', 'start');
+  });
+
+  test('a filter that empties a sequence on arrival is relaxed from the page, and focus stays in reach', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?sequence=the-sky&group=sequence&q=zzzqqq');
+    await expect(page.locator('#libEmpty')).toBeVisible();
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await page.locator('#libRelax').click();
+    await expect(page.locator('#libEmpty')).toBeHidden();
+    await expect(toggle(page)).toBeFocused();
+  });
+
+  test('the Library without a sequence keeps the Find card as it was; choosing a sequence from it does not fold it', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?browse=1');
+    await expect(toggle(page)).toBeHidden();
+    await expect(page.locator('#libSearch')).toBeVisible();
+    await page.locator('#libMore summary').click();
+    await page.locator('#libSequence').selectOption('the-sky');
+    await expect(cards(page)).toHaveCount(sky.entries.length);
+    await expect(toggle(page)).toBeHidden();
+    await expect(page.locator('#libSearch')).toBeVisible();
+  });
+
+  test('it holds in Spanish, and the heading follows a change of language', async ({
+    page,
+  }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem('gravitas_locale', 'es')
+    );
+    await openLibrary(page, '?sequence=the-sky&group=sequence');
+    await expect(toggle(page)).toHaveText('Buscar algo');
+    await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
+    await expect(body(page)).toBeHidden();
+  });
+});
+
 test.describe('the one resume record', () => {
   test('a card opened from a sequence is noted with its pathway, and the next context is left', async ({
     page,

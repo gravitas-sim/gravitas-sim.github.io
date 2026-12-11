@@ -1692,14 +1692,39 @@ for (const vp of VIEWPORTS) {
         // The sequence's own group opens with its title, the line of how many
         // are finished and which is next, and the first step.
         const group = '#libResults .lib-group';
-        await noteFirstScreen(page, [
-          ['sequence title', `${group} > h2`],
-          ['progress line', `${group} > .lib-seqline`],
-          ['first step', `${group} ol > li a.lib-link`],
-        ]);
+        // The path begins the page: the Find card is folded behind its own
+        // heading, so the title and the line are wholly in the first screen and
+        // the first step starts in it (the step is a whole card, taller than
+        // what is left, so it is not asked to end there).
+        expect(
+          await noteFirstScreen(page, [
+            ['sequence title', `${group} > h2`],
+            ['progress line', `${group} > .lib-seqline`],
+          ])
+        ).toEqual([]);
+        const firstStep = await page.evaluate(sel => {
+          const r = document.querySelector(sel).getBoundingClientRect();
+          return { top: Math.round(r.top), vh: window.innerHeight };
+        }, `${group} ol > li a.lib-link`);
+        note(
+          'first step',
+          `starts at ${firstStep.top} px of ${firstStep.vh}`,
+          'first-screen'
+        );
+        expect(firstStep.top).toBeLessThan(firstStep.vh);
+        // The Find card is one closed button, one Tab stop, and the search is
+        // behind it.
+        await expect(page.locator('#libFindToggle')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+        await expect(page.locator('#libSearch')).toBeHidden();
+        const toFind = await tabTo(page, '#libFindToggle');
+        note('to the Find button', toFind);
         note(
           'to the first step',
-          await tabTo(page, '#libResults .lib-group ol > li a.lib-link')
+          toFind +
+            (await tabTo(page, '#libResults .lib-group ol > li a.lib-link'))
         );
         await page.keyboard.press('Enter');
         await page.waitForURL(u => !u.pathname.startsWith('/library'));

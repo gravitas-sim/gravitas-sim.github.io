@@ -1424,6 +1424,21 @@ offers anything else.
   view sits in the Library's frame: its title is in the first screen and its
   first step starts at 687 px (1366) and 1,025 px (375), under the Find card;
   where that card goes in a sequence view is not decided here (D-R4-412-62).
+- The Find card in a sequence view (maintainer decision of 2026-12-11, decided
+  by the recommendation of D-R4-412-62, which this settles; register rows
+  D-R4-412S-01 to -09). A page that arrives on a sequence (`?sequence=`) folds
+  the Library's Find card behind its own heading as a disclosure: one button in
+  the heading (`aria-expanded`, closed), one Tab stop, so the path's title, its
+  line and its first card begin the page. The reader opens it for the search,
+  the filters and Browse everything, and it stays open while a sequence is
+  chosen. Every other Library view, and a sequence chosen from the card's own
+  menu, keep the card open as it was. Measured (the sky sequence, three passes
+  identical): the title and the line are wholly in the first screen at 1366 x
+  800 and 375 x 812 in both languages (the line was below it at 375), and the
+  first step starts at 552 px and 701 px (687 and 1,025 before), reached in 13
+  and 7 Tab presses (20 and 14 before). The first card is 485 and 431 px high
+  and is not wholly in the first screen at either width; no alternative
+  measured puts it there at 375.
 
 ## Reference page, for finding
 
