@@ -781,6 +781,10 @@ export function createOrbitPanel(root, lab) {
       update();
     });
     $('l3o-load').addEventListener('click', () => {
+      // An applied edit empties the fields and leaves the panel unloaded: Load
+      // brings them back, so a second edit can be typed and applied.
+      ui.loaded = true;
+      update();
       const o = readOrbit(ui.body);
       if (o && !o.radial) load(o.el);
       say(tr('o.loaded'));
