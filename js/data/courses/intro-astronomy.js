@@ -17,7 +17,7 @@ export const INTRO_ASTRONOMY = {
   format: ID_COURSE_PACK,
   formatVersion: 2,
   id: 'intro-astronomy',
-  version: '1.0.0',
+  version: '1.1.0',
   gravitas: '1.0.0',
   locales: ['en', 'es'],
   pinning: 'compatible',
@@ -27,9 +27,9 @@ export const INTRO_ASTRONOMY = {
     esOf: '95334307',
   },
   summary: {
-    en: "Four units for a first course in astronomy, built from Gravitas investigations that are already published. Students watch the sky move and explain it, find what decides whether an orbit comes back, read a star's temperature and size from its light, and measure a real planet around another star. Each unit has an optional reading or model for students who want the background first, and an advanced investigation for students who want more.",
-    es: 'Cuatro unidades para un primer curso de astronomía, hechas con investigaciones de Gravitas ya publicadas. Los estudiantes ven moverse el cielo y lo explican, descubren qué decide si una órbita vuelve, leen en la luz de una estrella su temperatura y su tamaño, y miden un planeta real alrededor de otra estrella. Cada unidad tiene una lectura o un modelo opcional para quien quiera primero el contexto, y una investigación avanzada para quien quiera más.',
-    esOf: '456a05cb',
+    en: "Four units for a first course in astronomy, built from Gravitas investigations that are already published. Students watch the sky move and explain it, find what decides whether an orbit comes back, read a star's temperature and size from its light, and measure a real planet around another star. Each unit has an optional reading or model for students who want the background first, and an advanced investigation for students who want more. Times are estimates, not timed with a class.",
+    es: 'Cuatro unidades para un primer curso de astronomía, hechas con investigaciones de Gravitas ya publicadas. Los estudiantes ven moverse el cielo y lo explican, descubren qué decide si una órbita vuelve, leen en la luz de una estrella su temperatura y su tamaño, y miden un planeta real alrededor de otra estrella. Cada unidad tiene una lectura o un modelo opcional para quien quiera primero el contexto, y una investigación avanzada para quien quiera más. Los tiempos son estimaciones, no medidos con una clase.',
+    esOf: 'bbfd6a59',
   },
   audience: {
     en: 'A first college course in astronomy, or an advanced high-school class. No calculus.',
@@ -120,9 +120,9 @@ export const INTRO_ASTRONOMY = {
           minutes: 30,
           objectives: ['orbits'],
           title: {
-            en: 'Astronomy 2e, chapter 3: Orbits and Gravity',
-            es: 'Astronomy 2e, capítulo 3: órbitas y gravedad (en inglés)',
-            esOf: '58a3b8aa',
+            en: 'Reading: Astronomy 2e, chapter 3: Orbits and Gravity',
+            es: 'Lectura: Astronomy 2e, capítulo 3: órbitas y gravedad (en inglés)',
+            esOf: '77b7fdf6',
           },
           cite: {
             authors:
@@ -254,9 +254,9 @@ export const INTRO_ASTRONOMY = {
           dataset: 'sdss-g',
           needs: ['a-universe-of-stars'],
           studentNote: {
-            en: "A real spectrum of a star like the Sun, from the Sloan Digital Sky Survey. Find the wavelength where it is brightest and estimate the star's temperature from it.",
-            es: 'Un espectro real de una estrella parecida al Sol, del Sloan Digital Sky Survey. Busca la longitud de onda donde es más brillante y estima con ella la temperatura de la estrella.',
-            esOf: 'd4cfb16c',
+            en: "A real spectrum of a star like the Sun, from the Sloan Digital Sky Survey. Task: find the wavelength where it is brightest and estimate the star's temperature from it. Question: how sure are you of the peak, and what would a wrong peak do to your temperature?",
+            es: 'Un espectro real de una estrella parecida al Sol, del Sloan Digital Sky Survey. Tarea: busca la longitud de onda donde es más brillante y estima con ella la temperatura de la estrella. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
+            esOf: '75403ead',
           },
         },
         {
@@ -306,9 +306,9 @@ export const INTRO_ASTRONOMY = {
             esOf: '8989162e',
           },
           teacherNote: {
-            en: 'A thirty-minute cut of a seventy-minute investigation. It ends at why the square root of the depth is not the radius ratio; the period, the angle and a blended binary are in the full investigation, which is the one to set for a longer class.',
-            es: 'Un recorte de treinta minutos de una investigación de setenta. Termina en por qué la raíz cuadrada de la profundidad no es el cociente de radios; el período, el ángulo y una binaria mezclada están en la investigación completa, que es la que conviene asignar en una clase más larga.',
-            esOf: '4448a7cb',
+            en: 'A cut of about thirty minutes (an estimate) from an investigation that takes 50 to 70. It ends at why the square root of the depth is not the radius ratio; the period, the angle and a blended binary are in the full investigation, which is the one to set for a longer class.',
+            es: 'Un recorte de unos treinta minutos (una estimación) de una investigación que dura de 50 a 70. Termina en por qué la raíz cuadrada de la profundidad no es el cociente de radios; el período, el ángulo y una binaria mezclada están en la investigación completa, que es la que conviene asignar en una clase más larga.',
+            esOf: '4a1b09e5',
           },
           minutes: 30,
           assignment: {
@@ -337,9 +337,9 @@ export const INTRO_ASTRONOMY = {
           dataset: 'tess-light-curve',
           needs: ['a-first-transit'],
           studentNote: {
-            en: 'The same planet, observed by TESS in 2022. Find a transit in the data and measure its depth yourself.',
-            es: 'El mismo planeta, observado por TESS en 2022. Busca un tránsito en los datos y mide tú su profundidad.',
-            esOf: '721b3baf',
+            en: 'The same planet, observed by TESS in 2022. Task: find a transit in the data and measure its depth yourself. Question: does your depth agree with the one you read in A first transit, and if not, why?',
+            es: 'El mismo planeta, observado por TESS en 2022. Tarea: busca un tránsito en los datos y mide tú su profundidad. Pregunta: ¿coincide tu profundidad con la que leíste en Un primer tránsito y, si no, por qué?',
+            esOf: 'ae1cad76',
           },
         },
         {

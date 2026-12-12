@@ -5,7 +5,7 @@ import { ID_COURSE_PACK } from '../../names.js';
 // A gravitas.course-pack/2 (js/course/pack.js, COURSE_PACKS.md), pinned to the
 // investigations as they are now: the planetary unit of a first astronomy
 // course, OpenStax Astronomy 2e chapters 7 to 16, with the topics Gravitas has
-// no investigation for yet listed as readings with the reason (D-R10-206-01).
+// no investigation for listed as readings (D-R10-206-01).
 // Opened as /course/?course=solar-system-and-the-sun. Teaching material under
 // CC BY 4.0 like the lessons it orders (LICENSES.md); the Spanish has not been
 // read by a fluent speaker.
@@ -15,7 +15,7 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
   format: ID_COURSE_PACK,
   formatVersion: 2,
   id: 'solar-system-and-the-sun',
-  version: '1.0.0',
+  version: '1.1.0',
   gravitas: '1.0.0',
   locales: ['en', 'es'],
   pinning: 'compatible',
@@ -26,9 +26,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
     esOf: '6dfa7bee',
   },
   summary: {
-    en: 'Five units for the part of a first astronomy course on the planets, moons, small bodies and the Sun, with the OpenStax Astronomy 2e chapters they follow (7 to 16). Each unit has a reading and short investigations; the longer majors and upper depths are marked advanced. The last unit lists, with the reason, what Gravitas has no investigation for yet.',
-    es: 'Cinco unidades para la parte de un primer curso de astronomía dedicada a los planetas, las lunas, los cuerpos pequeños y el Sol, con los capítulos de OpenStax Astronomy 2e que siguen (7 a 16). Cada unidad tiene una lectura e investigaciones cortas; las más largas, de especialidad y de nivel superior, se marcan como avanzadas. La última unidad enumera, con el motivo, aquello para lo que Gravitas aún no tiene investigación.',
-    esOf: '00a4d919',
+    en: 'Five units for the part of a first astronomy course on the planets, moons, small bodies and the Sun, with the OpenStax Astronomy 2e chapters they follow (7 to 16). Each unit has a reading and short investigations; the longer majors and upper depths are marked advanced. The last unit lists readings for what Gravitas has no investigation for. Times are estimates, not timed with a class.',
+    es: 'Cinco unidades para la parte de un primer curso de astronomía dedicada a los planetas, las lunas, los cuerpos pequeños y el Sol, con los capítulos de OpenStax Astronomy 2e que siguen (7 a 16). Cada unidad tiene una lectura e investigaciones cortas; las más largas, de especialidad y de nivel superior, se marcan como avanzadas. La última unidad enumera lecturas para aquello de lo que Gravitas no tiene investigación. Los tiempos son estimaciones, no medidos con una clase.',
+    esOf: 'ff5a8584',
   },
   audience: {
     en: 'A first college course in astronomy for non-majors, or an advanced high-school class. No calculus.',
@@ -112,9 +112,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           minutes: 30,
           objectives: ['scale'],
           title: {
-            en: 'Astronomy 2e, chapter 7: Other Worlds: An Introduction to the Solar System',
-            es: 'Astronomy 2e, capítulo 7: Otros mundos, una introducción al sistema solar (en inglés)',
-            esOf: '2cf8bf06',
+            en: 'Reading: Astronomy 2e, chapter 7: Other Worlds: An Introduction to the Solar System',
+            es: 'Lectura: Astronomy 2e, capítulo 7: Otros mundos, una introducción al sistema solar (en inglés)',
+            esOf: '13423af2',
           },
           cite: {
             authors:
@@ -137,7 +137,7 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'the-scale-of-the-solar-system',
           objectives: ['scale'],
           pin: {
-            fp: '50a03e13',
+            fp: '9c42cb26',
             n: 8,
           },
         },
@@ -163,9 +163,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           minutes: 60,
           objectives: ['worlds'],
           title: {
-            en: 'Astronomy 2e, chapters 8 to 10: Earth as a Planet, Cratered Worlds, and Earthlike Planets: Venus and Mars',
-            es: 'Astronomy 2e, capítulos 8 a 10: La Tierra como planeta, mundos con cráteres y planetas parecidos a la Tierra: Venus y Marte (en inglés)',
-            esOf: '07f0e4a0',
+            en: 'Reading: Astronomy 2e, chapters 8 to 10: Earth as a Planet, Cratered Worlds, and Earthlike Planets: Venus and Mars',
+            es: 'Lectura: Astronomy 2e, capítulos 8 a 10: La Tierra como planeta, mundos con cráteres y planetas parecidos a la Tierra: Venus y Marte (en inglés)',
+            esOf: 'ccf8a59c',
           },
           cite: {
             authors:
@@ -188,8 +188,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'why-venus-is-hot',
           objectives: ['worlds'],
           pin: {
-            fp: '291bb6ed',
-            n: 9,
+            fp: 'd465ad0d',
+            n: 11,
           },
         },
         {
@@ -210,8 +210,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           objectives: ['worlds'],
           needs: ['why-venus-is-hot'],
           pin: {
-            fp: '2aead709',
-            n: 7,
+            fp: 'a5b21607',
+            n: 9,
           },
         },
         {
@@ -222,8 +222,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           objectives: ['worlds'],
           needs: ['which-surface-is-older'],
           pin: {
-            fp: '29424a58',
-            n: 9,
+            fp: '5e4c33f4',
+            n: 10,
           },
         },
       ],
@@ -248,9 +248,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           minutes: 60,
           objectives: ['moons'],
           title: {
-            en: 'Astronomy 2e, chapters 11 and 12: The Giant Planets, and Rings, Moons, and Pluto',
-            es: 'Astronomy 2e, capítulos 11 y 12: Los planetas gigantes, y anillos, lunas y Plutón (en inglés)',
-            esOf: 'a5466e4c',
+            en: 'Reading: Astronomy 2e, chapters 11 and 12: The Giant Planets, and Rings, Moons, and Pluto',
+            es: 'Lectura: Astronomy 2e, capítulos 11 y 12: Los planetas gigantes, y anillos, lunas y Plutón (en inglés)',
+            esOf: 'ed7ebbe8',
           },
           cite: {
             authors:
@@ -273,8 +273,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'moons-of-the-giants',
           objectives: ['moons'],
           pin: {
-            fp: '7fd8bb28',
-            n: 10,
+            fp: '48be80d1',
+            n: 11,
           },
         },
         {
@@ -283,8 +283,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'why-rings',
           objectives: ['moons'],
           pin: {
-            fp: 'bd3b1ea8',
-            n: 8,
+            fp: 'e56dd39d',
+            n: 10,
           },
         },
         {
@@ -294,7 +294,7 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'tides-that-move-the-moon',
           objectives: ['moons'],
           pin: {
-            fp: '382d883b',
+            fp: '170b34db',
             n: 6,
           },
         },
@@ -306,8 +306,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           objectives: ['moons'],
           needs: ['tides-that-move-the-moon'],
           pin: {
-            fp: 'e85823d0',
-            n: 6,
+            fp: '9aff5deb',
+            n: 7,
           },
         },
       ],
@@ -332,9 +332,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           minutes: 30,
           objectives: ['small'],
           title: {
-            en: 'Astronomy 2e, chapter 13: Comets and Asteroids: Debris of the Solar System',
-            es: 'Astronomy 2e, capítulo 13: Cometas y asteroides, restos del sistema solar (en inglés)',
-            esOf: '5bccf0b4',
+            en: 'Reading: Astronomy 2e, chapter 13: Comets and Asteroids: Debris of the Solar System',
+            es: 'Lectura: Astronomy 2e, capítulo 13: Cometas y asteroides, restos del sistema solar (en inglés)',
+            esOf: 'd68892e8',
           },
           cite: {
             authors:
@@ -357,8 +357,8 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           lesson: 'comets-and-the-sun',
           objectives: ['small'],
           pin: {
-            fp: '2cf7e8b3',
-            n: 9,
+            fp: '30346621',
+            n: 10,
           },
         },
         {
@@ -403,9 +403,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           minutes: 60,
           objectives: ['sun'],
           title: {
-            en: 'Astronomy 2e, chapters 15 and 16: The Sun: A Garden-Variety Star, and The Sun: A Nuclear Powerhouse',
-            es: 'Astronomy 2e, capítulos 15 y 16: El Sol, una estrella corriente, y el Sol, una central nuclear (en inglés)',
-            esOf: '658a626c',
+            en: 'Reading: Astronomy 2e, chapters 15 and 16: The Sun: A Garden-Variety Star, and The Sun: A Nuclear Powerhouse',
+            es: 'Lectura: Astronomy 2e, capítulos 15 y 16: El Sol, una estrella corriente, y el Sol, una central nuclear (en inglés)',
+            esOf: 'effe4890',
           },
           cite: {
             authors:
@@ -447,14 +447,14 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
     {
       id: 'not-yet',
       title: {
-        en: 'Not here yet: readings with the reason (optional)',
-        es: 'Aún no está aquí: lecturas con el motivo (opcional)',
-        esOf: '731348df',
+        en: 'More readings, with no investigation (optional)',
+        es: 'Más lecturas, sin investigación (opcional)',
+        esOf: '19b4bfad',
       },
       summary: {
-        en: 'Topics of these chapters that Gravitas does not have an investigation for yet, each with the reason.',
-        es: 'Temas de estos capítulos para los que Gravitas aún no tiene una investigación, cada uno con el motivo.',
-        esOf: 'b56dd00d',
+        en: 'Topics of these chapters that Gravitas has no investigation for. Each item is a reading.',
+        es: 'Temas de estos capítulos para los que Gravitas no tiene una investigación. Cada elemento es una lectura.',
+        esOf: 'd283cb52',
       },
       items: [
         {
@@ -462,10 +462,11 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           kind: 'reading',
           path: 'advanced',
           minutes: 30,
+          objectives: ['worlds'],
           title: {
-            en: 'Astronomy 2e, chapter 7: how the worlds compare inside',
-            es: 'Astronomy 2e, capítulo 7: cómo se comparan los mundos por dentro (en inglés)',
-            esOf: 'c47ca397',
+            en: 'Reading: Astronomy 2e, chapter 7: how the worlds compare inside',
+            es: 'Lectura: Astronomy 2e, capítulo 7: cómo se comparan los mundos por dentro (en inglés)',
+            esOf: '40e37d6b',
           },
           cite: {
             authors:
@@ -477,9 +478,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'There is no investigation comparing the worlds’ densities and interiors yet: the interior-structure inversion did not pass its validation gate and the comparison workbench is not built.',
-            es: 'Aún no hay una investigación que compare las densidades y los interiores de los mundos: la inversión de la estructura interior no superó su puerta de validación y el banco de comparación no está construido.',
-            esOf: 'd3b4fb2f',
+            en: 'This chapter covers how the sizes, masses and densities of the worlds compare, and what that says about their insides. Look for why a world’s density tells rock from ice and gas. Gravitas has no investigation for this topic, so it is a reading.',
+            es: 'Este capítulo trata de cómo se comparan los tamaños, las masas y las densidades de los mundos, y de lo que eso dice de su interior. Fíjate en por qué la densidad de un mundo distingue la roca del hielo y del gas. Gravitas no tiene una investigación sobre este tema, así que es una lectura.',
+            esOf: '1f3bf801',
           },
         },
         {
@@ -487,10 +488,11 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           kind: 'reading',
           path: 'advanced',
           minutes: 30,
+          objectives: ['worlds'],
           title: {
-            en: 'Astronomy 2e, chapter 10: reading the surface of Mars',
-            es: 'Astronomy 2e, capítulo 10: leer la superficie de Marte (en inglés)',
-            esOf: 'd8d49ff8',
+            en: 'Reading: Astronomy 2e, chapter 10: reading the surface of Mars',
+            es: 'Lectura: Astronomy 2e, capítulo 10: leer la superficie de Marte (en inglés)',
+            esOf: 'ce45e24c',
           },
           cite: {
             authors:
@@ -502,9 +504,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Marking craters, channels and dunes on a Mars picture needs a marking instrument Gravitas does not have yet.',
-            es: 'Marcar cráteres, canales y dunas en una imagen de Marte necesita un instrumento de marcado que Gravitas aún no tiene.',
-            esOf: '54635f90',
+            en: 'This chapter covers the craters, channels and dunes seen in pictures of Mars. Look for what each kind of feature suggests about how the surface formed. Gravitas has no investigation for this topic, so it is a reading.',
+            es: 'Este capítulo trata de los cráteres, los canales y las dunas que se ven en las imágenes de Marte. Fíjate en lo que cada tipo de rasgo sugiere sobre cómo se formó la superficie. Gravitas no tiene una investigación sobre este tema, así que es una lectura.',
+            esOf: 'd870a599',
           },
         },
         {
@@ -512,10 +514,11 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           kind: 'reading',
           path: 'advanced',
           minutes: 30,
+          objectives: ['worlds'],
           title: {
-            en: 'Astronomy 2e, chapter 7: absolute ages from craters',
-            es: 'Astronomy 2e, capítulo 7: edades absolutas a partir de cráteres (en inglés)',
-            esOf: 'bc5a5289',
+            en: 'Reading: Astronomy 2e, chapter 7: absolute ages from craters',
+            es: 'Lectura: Astronomy 2e, capítulo 7: edades absolutas a partir de cráteres (en inglés)',
+            esOf: 'f5b2a5c5',
           },
           cite: {
             authors:
@@ -527,9 +530,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Gravitas ranks surfaces by relative age only: an absolute age needs a calibrated chronology that did not pass its gate. The orbit of an asteroid from a few observations did not pass its gate either.',
-            es: 'Gravitas solo ordena las superficies por edad relativa: una edad absoluta necesita una cronología calibrada que no superó su puerta. La órbita de un asteroide a partir de pocas observaciones tampoco superó la suya.',
-            esOf: '912948bd',
+            en: 'This chapter covers how crater counts rank surfaces by age and how rock samples turn that ranking into dates. Look for what is needed to give an age a number. Which Surface Is Older? in this course covers the ranking; this reading is only about the dates.',
+            es: 'Este capítulo trata de cómo los recuentos de cráteres ordenan las superficies por edad y de cómo las muestras de roca convierten ese orden en fechas. Fíjate en qué hace falta para dar un número a una edad. ¿Qué superficie es más antigua? de este curso trata del orden; esta lectura trata solo de las fechas.',
+            esOf: 'f28b3950',
           },
         },
         {
@@ -537,10 +540,11 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           kind: 'reading',
           path: 'advanced',
           minutes: 30,
+          objectives: ['sun'],
           title: {
-            en: 'Astronomy 2e, chapter 15: the solar cycle and space weather',
-            es: 'Astronomy 2e, capítulo 15: el ciclo solar y el clima espacial (en inglés)',
-            esOf: '3d50543c',
+            en: 'Reading: Astronomy 2e, chapter 15: the solar cycle and space weather',
+            es: 'Lectura: Astronomy 2e, capítulo 15: el ciclo solar y el clima espacial (en inglés)',
+            esOf: 'afc00520',
           },
           cite: {
             authors:
@@ -552,9 +556,9 @@ export const SOLAR_SYSTEM_AND_THE_SUN = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'The eleven-year sunspot cycle needs a table of sunspot numbers that Gravitas has not been given the right to ship yet, so there is no investigation of space weather.',
-            es: 'El ciclo de once años de las manchas solares necesita una tabla de números de manchas que Gravitas aún no tiene derecho a distribuir, así que no hay una investigación sobre clima espacial.',
-            esOf: '5cb10d44',
+            en: 'This chapter covers the eleven-year sunspot cycle and the space weather that comes with it. Look for how the number of sunspots rises and falls and what that does near Earth. Gravitas has no investigation for this topic, so it is a reading.',
+            es: 'Este capítulo trata del ciclo de once años de las manchas solares y del clima espacial que lo acompaña. Fíjate en cómo sube y baja el número de manchas y en qué efecto tiene cerca de la Tierra. Gravitas no tiene una investigación sobre este tema, así que es una lectura.',
+            esOf: '032987a9',
           },
         },
       ],
