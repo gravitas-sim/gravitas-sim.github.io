@@ -231,9 +231,16 @@ describe('what the acceptance audit states about the guides', () => {
     }
   );
 
-  test('the guides that ask for a written explanation: the audit found one, and the first three 3-D guides have since gained a closing one', () => {
+  test('the guides that ask for a written explanation: the audit found one, and the first three 3-D guides and two mission lab guides have since gained a closing one', () => {
     expect(
       guides.filter(g => g.steps.some(s => s.kind === 'explain')).map(g => g.id)
-    ).toEqual(['l3-planes', 'l3-elements', 'l3-frames', 'ml-cruise']);
+    ).toEqual([
+      'l3-planes',
+      'l3-elements',
+      'l3-frames',
+      'ml-orbit',
+      'ml-window',
+      'ml-cruise',
+    ]);
   });
 });
