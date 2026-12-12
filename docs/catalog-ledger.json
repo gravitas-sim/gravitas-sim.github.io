@@ -2592,7 +2592,7 @@
       ],
       "shadows": ["js/i18n/es.exoplanet.js"],
       "instrument_files": [],
-      "depths": { "core": 8 },
+      "depths": { "core": 11 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-exoplanet", "position": 1 }],
       "courses": [],
@@ -2678,7 +2678,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "6b11c32d416d3333b1b55904286de8466175e272461ebc4d0bbe1e788b8b728e"
+      "hash": "d27ed101ef5b40157b9ca26aaf6131c277ef77426aa349504a59b53ca53090bd"
     },
     {
       "id": "investigation:exo-fit",
@@ -2812,7 +2812,7 @@
       ],
       "shadows": ["js/i18n/es.exoplanet.js"],
       "instrument_files": [],
-      "depths": { "core": 10 },
+      "depths": { "core": 12 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-exoplanet", "position": 0 }],
       "courses": [],
@@ -2893,7 +2893,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c574622be473938a51369050630e4959fad607af4db67b555dfa61b489a35f46"
+      "hash": "28a774e2cda8965073b5a1f17ae3d299dc2a55dcec1d8bc452d1873cd8031b02"
     },
     {
       "id": "investigation:extending-an-experiment",
