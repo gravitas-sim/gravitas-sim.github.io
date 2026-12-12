@@ -188,7 +188,7 @@ test.describe('the course home', () => {
     await page.locator('#ch-teacher').check();
     await expect(page.locator('#ch-guide-h')).toHaveText('For instructors');
     await expect(page.locator('#ch-item-a-first-transit')).toContainText(
-      'A thirty-minute cut of a seventy-minute investigation.'
+      'A cut of about thirty minutes (an estimate) from an investigation that takes 50 to 70.'
     );
   });
 
@@ -444,7 +444,7 @@ test.describe('the course-pack builder', () => {
     await page.locator('#cb-reviewed-keplers-laws').check();
     await page.locator('#cb-upgrade').click();
     await expect(page.locator('#cb-status')).toHaveText(
-      '1 upgraded; the course is now version 1.1.0, a minor version.'
+      '1 upgraded; the course is now version 1.2.0, a minor version.'
     );
     await expect(page.locator('#cb-review-summary')).toHaveText(
       'All 8 investigations are as pinned.'

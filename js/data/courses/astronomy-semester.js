@@ -13,7 +13,7 @@ export const ASTRONOMY_SEMESTER = {
   format: ID_COURSE_PACK,
   formatVersion: 2,
   id: 'astronomy-semester',
-  version: '1.0.0',
+  version: '1.1.0',
   gravitas: '1.0.0',
   locales: ['en', 'es'],
   pinning: 'compatible',
@@ -24,9 +24,9 @@ export const ASTRONOMY_SEMESTER = {
     esOf: 'ff971f2a',
   },
   summary: {
-    en: 'Units that follow the order of OpenStax Astronomy 2e and give each a hands-on investigation: the sky, gravity and orbits, light, the Solar System and the Sun, stars, other worlds, compact objects and galaxies. Each unit names the book chapter it goes with, has an optional reading for students who want the background first, and an advanced investigation for those who want more. It supplements a lecture course; it does not replace one.',
-    es: 'Unidades que siguen el orden de OpenStax Astronomy 2e y dan a cada una una investigación práctica: el cielo, la gravedad y las órbitas, la luz, el sistema solar y el Sol, las estrellas, otros mundos, los objetos compactos y las galaxias. Cada unidad nombra el capítulo del libro con el que va, tiene una lectura opcional para quien quiera primero el contexto y una investigación avanzada para quien quiera más. Complementa un curso de clases; no lo sustituye.',
-    esOf: 'd29159be',
+    en: 'Units that follow the order of OpenStax Astronomy 2e and give each a hands-on investigation: the sky, gravity and orbits, light, the Solar System and the Sun, stars, other worlds, compact objects and galaxies. Each unit names the book chapter it goes with, has an optional reading for students who want the background first, and an advanced investigation for those who want more. It supplements a lecture course; it does not replace one. Times are estimates, not timed with a class.',
+    es: 'Unidades que siguen el orden de OpenStax Astronomy 2e y dan a cada una una investigación práctica: el cielo, la gravedad y las órbitas, la luz, el sistema solar y el Sol, las estrellas, otros mundos, los objetos compactos y las galaxias. Cada unidad nombra el capítulo del libro con el que va, tiene una lectura opcional para quien quiera primero el contexto y una investigación avanzada para quien quiera más. Complementa un curso de clases; no lo sustituye. Los tiempos son estimaciones, no medidos con una clase.',
+    esOf: 'f6e24122',
   },
   audience: {
     en: 'A one-semester college astronomy course for non-majors, or an advanced high-school class. No calculus.',
@@ -134,11 +134,11 @@ export const ASTRONOMY_SEMESTER = {
           kind: 'reading',
           path: 'intro',
           minutes: 30,
-          objectives: [],
+          objectives: ['sky'],
           title: {
-            en: 'Astronomy 2e, chapter 2: Observing the Sky',
-            es: 'Astronomy 2e, capítulo 2: Observar el cielo (en inglés)',
-            esOf: '7421a64c',
+            en: 'Reading: Astronomy 2e, chapter 2: Observing the Sky',
+            es: 'Lectura: Astronomy 2e, capítulo 2: Observar el cielo (en inglés)',
+            esOf: 'f7eb8b20',
           },
           cite: {
             authors:
@@ -161,7 +161,7 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'the-turning-sky',
           objectives: ['sky'],
           pin: {
-            fp: 'f906a846',
+            fp: '2d98c0cc',
             n: 10,
           },
         },
@@ -172,8 +172,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['sky'],
           needs: ['the-turning-sky'],
           pin: {
-            fp: '64690989',
-            n: 9,
+            fp: '5d102a6b',
+            n: 10,
           },
         },
         {
@@ -183,7 +183,7 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['sky'],
           needs: ['the-sun-through-the-year'],
           pin: {
-            fp: 'e9d7b2a9',
+            fp: '02d0e8fe',
             n: 10,
           },
         },
@@ -194,8 +194,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['sky'],
           needs: ['the-turning-sky'],
           pin: {
-            fp: 'b66b6025',
-            n: 11,
+            fp: 'c63f56c1',
+            n: 13,
           },
         },
         {
@@ -225,11 +225,11 @@ export const ASTRONOMY_SEMESTER = {
           kind: 'reading',
           path: 'intro',
           minutes: 30,
-          objectives: [],
+          objectives: ['gravity'],
           title: {
-            en: 'Astronomy 2e, chapter 3: Orbits and Gravity',
-            es: 'Astronomy 2e, capítulo 3: Órbitas y gravedad (en inglés)',
-            esOf: '58a3b8aa',
+            en: 'Reading: Astronomy 2e, chapter 3: Orbits and Gravity',
+            es: 'Lectura: Astronomy 2e, capítulo 3: Órbitas y gravedad (en inglés)',
+            esOf: '77b7fdf6',
           },
           cite: {
             authors:
@@ -289,8 +289,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'tides',
           objectives: ['gravity'],
           pin: {
-            fp: 'b5be54c1',
-            n: 30,
+            fp: '1818b37c',
+            n: 36,
           },
         },
         {
@@ -321,8 +321,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'color-and-temperature',
           objectives: ['light'],
           pin: {
-            fp: '7be525cf',
-            n: 11,
+            fp: '6facc345',
+            n: 13,
           },
         },
         {
@@ -355,9 +355,9 @@ export const ASTRONOMY_SEMESTER = {
           dataset: 'sdss-g',
           needs: ['what-a-spectrum-is-made-of'],
           studentNote: {
-            en: 'A real spectrum of a star like the Sun. Find where it is brightest and estimate the temperature.',
-            es: 'Un espectro real de una estrella parecida al Sol. Busca dónde es más brillante y estima la temperatura.',
-            esOf: 'a412042e',
+            en: 'A real spectrum of a star like the Sun. Task: find where it is brightest and estimate the temperature. Question: how sure are you of the peak, and what would a wrong peak do to your temperature?',
+            es: 'Un espectro real de una estrella parecida al Sol. Tarea: busca dónde es más brillante y estima la temperatura. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
+            esOf: '72897af3',
           },
         },
       ],
@@ -381,7 +381,7 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'the-scale-of-the-solar-system',
           objectives: ['solar'],
           pin: {
-            fp: '50a03e13',
+            fp: '9c42cb26',
             n: 8,
           },
         },
@@ -391,8 +391,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'why-venus-is-hot',
           objectives: ['solar'],
           pin: {
-            fp: '291bb6ed',
-            n: 9,
+            fp: 'd465ad0d',
+            n: 11,
           },
         },
         {
@@ -411,8 +411,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'moons-of-the-giants',
           objectives: ['solar'],
           pin: {
-            fp: '7fd8bb28',
-            n: 10,
+            fp: '48be80d1',
+            n: 11,
           },
         },
         {
@@ -421,8 +421,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'comets-and-the-sun',
           objectives: ['solar'],
           pin: {
-            fp: '2cf7e8b3',
-            n: 9,
+            fp: '30346621',
+            n: 10,
           },
         },
         {
@@ -474,7 +474,7 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'weighing-stars',
           objectives: ['stars'],
           pin: {
-            fp: '5d378d36',
+            fp: '83fcaad7',
             n: 36,
           },
         },
@@ -496,8 +496,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['stars'],
           needs: ['lives-of-stars'],
           pin: {
-            fp: 'be2999dd',
-            n: 9,
+            fp: '70d52819',
+            n: 12,
           },
         },
         {
@@ -508,8 +508,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['stars'],
           needs: ['inside-a-star'],
           pin: {
-            fp: 'bc570fde',
-            n: 9,
+            fp: 'f1a9525f',
+            n: 11,
           },
         },
       ],
@@ -528,13 +528,13 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'transit-photometry',
           objectives: ['worlds'],
           teacherNote: {
-            en: 'A seventy-minute investigation: set it over two sittings or give the second half as homework.',
-            es: 'Una investigación de setenta minutos: asígnenla en dos sesiones o dejen la segunda mitad como trabajo en casa.',
-            esOf: '5f8fff4b',
+            en: 'An investigation of 50 to 70 minutes: set it over two sittings or give the second half as homework.',
+            es: 'Una investigación de 50 a 70 minutos: asígnenla en dos sesiones o dejen la segunda mitad como trabajo en casa.',
+            esOf: 'f17c11d3',
           },
           pin: {
-            fp: '8908fdd2',
-            n: 29,
+            fp: '6a329d4d',
+            n: 30,
           },
         },
         {
@@ -545,8 +545,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['worlds'],
           needs: ['transit-photometry'],
           pin: {
-            fp: '480cbfeb',
-            n: 38,
+            fp: '306a4df0',
+            n: 39,
           },
         },
         {
@@ -568,9 +568,9 @@ export const ASTRONOMY_SEMESTER = {
           dataset: 'tess-light-curve',
           needs: ['transit-photometry'],
           studentNote: {
-            en: 'The same planet, observed by TESS. Find a transit and measure its depth yourself.',
-            es: 'El mismo planeta, observado por TESS. Busca un tránsito y mide tú su profundidad.',
-            esOf: '4c586d60',
+            en: 'The same planet, observed by TESS. Task: find a transit and measure its depth yourself. Question: how much of the dip can you trust, given how far the points scatter around it?',
+            es: 'El mismo planeta, observado por TESS. Tarea: busca un tránsito y mide tú su profundidad. Pregunta: ¿cuánto de la caída es fiable, dado cuánto se dispersan los puntos a su alrededor?',
+            esOf: '67cfb661',
           },
         },
       ],
@@ -589,8 +589,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'black-holes',
           objectives: ['compact'],
           pin: {
-            fp: '18e7a6c0',
-            n: 30,
+            fp: '32a04ea6',
+            n: 32,
           },
         },
         {
@@ -611,8 +611,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['compact'],
           needs: ['what-is-a-gravitational-wave'],
           pin: {
-            fp: 'a4dd072b',
-            n: 32,
+            fp: 'd06e4324',
+            n: 33,
           },
         },
       ],
@@ -631,8 +631,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'the-suns-motion',
           objectives: ['galaxies'],
           pin: {
-            fp: '07937a42',
-            n: 10,
+            fp: '87b1aa67',
+            n: 12,
           },
         },
         {
@@ -642,8 +642,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['galaxies'],
           needs: ['the-suns-motion'],
           pin: {
-            fp: '7b5244c3',
-            n: 12,
+            fp: 'f0f19913',
+            n: 14,
           },
         },
         {
@@ -652,8 +652,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'missing-mass',
           objectives: ['galaxies'],
           pin: {
-            fp: 'af2cdbff',
-            n: 33,
+            fp: '57feb9f5',
+            n: 31,
           },
         },
         {
@@ -662,8 +662,8 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'the-expanding-universe',
           objectives: ['galaxies'],
           pin: {
-            fp: '9c3f4cde',
-            n: 9,
+            fp: 'e8a6a658',
+            n: 10,
           },
         },
         {
@@ -674,7 +674,7 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['galaxies'],
           needs: ['the-expanding-universe'],
           pin: {
-            fp: 'a8ab6d5a',
+            fp: '848361e2',
             n: 7,
           },
         },
