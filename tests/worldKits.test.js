@@ -290,3 +290,21 @@ describe('a hint that misses', () => {
     expect(failed).toHaveLength(1);
   });
 });
+
+describe('what a step or a link names is read as the build reads it', () => {
+  test('a scenario named by its English name, or with settings of its own, names its kits', () => {
+    kits.forgetKits();
+    // A lesson step's setup says 'Solar System', not its id (js/investigations.js).
+    expect(world.kitsDue('Solar System')).toEqual(
+      world.kitsDue('solar-system')
+    );
+    expect(world.kitsDue('Solar System')).toContain('comets');
+    expect(world.kitsDue('TRAPPIST-1 System')).toEqual(['trappist']);
+    // A step's own settings can add what its scenario's row has none of.
+    expect(world.kitsDue('binary-bh')).not.toContain('comets');
+    expect(world.kitsDue('binary-bh', undefined, { num_comets: 3 })).toContain(
+      'comets'
+    );
+    expect(world.kitsDue(undefined)).toEqual([]);
+  });
+});

@@ -213,6 +213,30 @@ describe('each kind of entry, undone and redone', () => {
     expect(bodies()).toHaveLength(0);
   });
 
+  test('a gallery load whose scenario kits are fetched first still leaves its entry', async () => {
+    // The Solar System's comets are a kit (js/world/kits.js): with none loaded
+    // the build comes later, and the entry for the world it replaced must be
+    // made when it has, not before (the rebuild empties the stack).
+    const kits = await import('../js/world/kits.js');
+    kits.forgetKits();
+    const was = bodies().map(exact);
+    const loaded = world.loadScenarioByKey('solar-system', { record: true });
+    expect(loaded).toBeInstanceOf(Promise);
+    expect(await loaded).toBe(true);
+    const { undoStack } = controls.historyStack();
+    expect(undoStack.map(e => `${e.k}:${e.kind}`)).toEqual(['world:load']);
+    expect(await controls.undo()).toBe(true);
+    expect(bodies().map(b => b.id)).toEqual(was.map(b => b.id));
+  });
+
+  test('a replacement that is not built (superseded) leaves no entry', async () => {
+    const { recordWorld } = controls;
+    expect(await recordWorld('load', () => Promise.resolve(null))).toBe(false);
+    expect(controls.historyStack().undoStack).toHaveLength(0);
+    expect(await recordWorld('load', () => Promise.resolve(7))).toBe(true);
+    expect(controls.historyStack().undoStack).toHaveLength(1);
+  });
+
   test('entries before a world entry still apply after it is undone', async () => {
     const p = place(500, 500);
     const id = p.id;

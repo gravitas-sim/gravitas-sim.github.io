@@ -288,14 +288,15 @@ let worldPack = null;
  * @returns {number} The seed the world was built from
  */
 
-/** The scenario kits a build will read that are not fetched yet (world/kits.js). */
-export const kitsDue = (id, revision) =>
-  kits.missingKits(
-    kits.kitsFor(
-      geometryFor(id, revision) ?? SCENARIO_GEOMETRY[id] ?? ENGINE_GEOMETRY[id],
-      SCENARIO_PRESETS[id]
-    )
+/** The scenario kits a build will read that are not fetched yet (world/kits.js); `scenario` may be a name, `settings` a link's or step's own. */
+export const kitsDue = (scenario, revision, settings) => {
+  const id = scenarioId(scenario) ?? scenario;
+  const geometry =
+    geometryFor(id, revision) ?? SCENARIO_GEOMETRY[id] ?? ENGINE_GEOMETRY[id];
+  return kits.missingKits(
+    kits.kitsFor(geometry, { ...SCENARIO_PRESETS[id], ...settings })
   );
+};
 
 const initialize_simulation = (options = {}) => {
   // The world about to be torn down is the one anything currently playing was
@@ -331,7 +332,7 @@ const initialize_simulation = (options = {}) => {
       : currentRevision(scenario));
   // The build is synchronous, so what it reads is fetched first (world/kits.js).
   const later = kits.guard({
-    needed: kitsDue(scenario, buildRevision),
+    needed: kitsDue(scenario, buildRevision, pendingSettingsOverride),
     settings: SETTINGS,
     pending: [
       () => pendingSettingsOverride,
@@ -410,10 +411,10 @@ const backToOpened = () =>
 
 // A named action that replaces the world leaves one full-state Undo entry
 // (js/controls.js keeps the stack) and says once that hand-made changes went.
-const recordWorld = optionalCommand(
-  'recordWorld',
-  (kind, fn) => fn() !== false
-);
+const recordWorld = optionalCommand('recordWorld', (kind, fn) => {
+  const out = fn();
+  return out?.then ? out.then(v => v !== null && v !== false) : out !== false;
+});
 const sayHistory = optionalCommand('sayHistory', () => {});
 // The words that say a saved world opened, while the replacement is running.
 // They arrive a moment later (js/worldShare.js is fetched when needed), and so
@@ -423,18 +424,18 @@ let openedWords = null;
 const replaceWorld = (kind, fn) => {
   const touched = worldTouched;
   openedWords = null;
-  const done = recordWorld(kind, fn);
-  const words = openedWords;
-  openedWords = null;
-  if (done && touched)
-    sayHistory(
-      'history.handmade',
-      null,
-      { label: t('rail.undo'), run: command('undo') },
-      words
-    );
-  else if (words) words.then(text => toast(text));
-  return done;
+  // A build that fetches its kits first is recorded, and said, once made (world/kits.js).
+  const settle = done => {
+    const words = openedWords;
+    openedWords = null;
+    if (done && touched) {
+      const undo = { label: t('rail.undo'), run: command('undo') };
+      sayHistory('history.handmade', null, undo, words);
+    } else if (words) words.then(text => toast(text));
+    return done;
+  };
+  const recorded = recordWorld(kind, fn);
+  return recorded?.then ? recorded.then(settle) : settle(recorded);
 };
 
 // Set when the author changes the world by hand. A seeded link stops being a

@@ -225,8 +225,7 @@ const hideObjectInspector = command('hideObjectInspector');
 const showAreaSweepFor = command('showAreaSweepFor');
 const setAreaSweepSuppressed = command('setAreaSweepSuppressed');
 const syncPlacementAvailability = command('syncPlacementAvailability');
-// The scenario kits a step's scene needs that are not here yet (js/world/kits.js), as the world asks it.
-const kitsDue = optionalCommand('kitsDue', () => []);
+const kitsDue = optionalCommand('kitsDue', () => []); // js/world/kits.js
 
 let active = null; // the investigation object
 let stepIndex = 0;
@@ -1807,7 +1806,8 @@ function goToStep(index, { rebuild = false, open = false } = {}) {
       ? carriedStage(active.steps, at, s => inDepth(s, depth))
       : null);
   const due = canvasDue(at);
-  const kits = kitsDue(setupInForceAt(at)?.scenario);
+  const need = setupInForceAt(at); // its scenario, revision and settings say which kits
+  const kits = kitsDue(need?.scenario, need?.revision, need?.settings);
   if (due || kits.length || (declared && !stageLoaded(declared))) {
     const turn = openGeneration;
     els.panel.setAttribute('aria-busy', 'true');
