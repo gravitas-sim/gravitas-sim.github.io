@@ -247,7 +247,7 @@
       "source": ["js/data/activities.js", "js/i18n/en.activities.js"],
       "shadows": ["js/i18n/es.activities.js"],
       "instrument_files": [],
-      "depths": { "core": 3 },
+      "depths": { "core": 4 },
       "languages": ["en", "es"],
       "sequences": [],
       "courses": [],

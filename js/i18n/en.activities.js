@@ -40,7 +40,7 @@ export const EN_ACTIVITIES = {
 
   'teach.activity.orbital-speed.demonstration.for': 'Projected, instructor-led',
   'teach.activity.orbital-speed.demonstration.intro':
-    'A prediction, the motion, and the reason — in the time it takes to change topic. Ask the room to commit to an answer before anything moves; the equal-area slices at the end are the payoff.',
+    'A prediction, the motion, and the reason — in the time it takes to change topic. Ask the room to commit to an answer before anything moves; the equal-area slices at the end are the payoff. It assesses the prediction and whether the room can connect it to equal areas; nobody measures anything or types.',
   'teach.activity.orbital-speed.demonstration.closing':
     'Close by asking the room what would have to be true for a planet to move at a constant speed. The answer — a circular orbit, where the distance never changes — is the one that shows they have the idea rather than the phrase.',
 
@@ -53,9 +53,9 @@ export const EN_ACTIVITIES = {
 
   'teach.activity.orbital-speed.route.for': 'One reader, at a machine',
   'teach.activity.orbital-speed.route.intro':
-    'Commit to where the planet moves fastest before anything runs. Your answer is recorded and left unmarked until the measurement settles it — the experiment decides, not the answer key. Then run it, read the speed and the distance at both extremes with the event watch, and say what is being traded.',
+    'Commit to where the planet moves fastest before anything runs. Your answer is recorded and left unmarked until the measurement settles it — the experiment decides, not the answer key. Then run it, read the speed and the distance at both extremes with the event watch, and say what is being traded. This route assesses the prediction, the two readings and one written explanation. It leaves out the shape of the ellipse, the equal-area wedges and the third law.',
   'teach.activity.orbital-speed.route.closing':
-    'You measured the product of speed and distance at two points on one orbit and found it unchanged. That is angular momentum, and it is conserved because gravity pulls along the line joining the two bodies and so exerts no torque about the star. The full investigation takes the same measurement to Kepler’s three laws and to where they stop working.',
+    'You read the speed and the distance at the closest and the furthest point of one orbit, and the table worked out the ratio of the two speeds: the planet is much faster where it is closer. The speed changes because angular momentum is conserved: gravity pulls along the line joining the two bodies, so it exerts no torque about the star. Multiply each speed by its distance and the products come out nearly the same; this route did not ask you to. The full investigation takes the same readings on to Kepler’s three laws and to where they stop working.',
 
   'teach.activity.binary-planets.title':
     'Planets around two stars: where can an orbit survive?',
@@ -72,7 +72,7 @@ export const EN_ACTIVITIES = {
   'teach.activity.binary-planets.route.for':
     'One reader, two runs of the same binary',
   'teach.activity.binary-planets.route.intro':
-    'The same binary, the same seed, the same twenty periods: the only thing that changes between the two runs is where the planet starts. Predict what moving it out to 0.30 separations does, then run it and read when it left.',
+    'First run the planet where it starts, at 0.15 of the binary separation, for twenty periods (about half a minute). Then predict what moving it out to 0.30 does, run it and read when it left. The binary, the seed and the twenty periods are the same: the only thing that changes between the two runs is where the planet starts. This route assesses a prediction made against a baseline, one time read off a run and what "ejected" means; it leaves out the five-separation sweep, the check at a smaller step and the planet that goes round both stars.',
   'teach.activity.binary-planets.route.closing':
     'Two runs of one seeded system, differing in one number, is a controlled experiment — and the second one ends with the planet unbound rather than on a wider orbit. The full investigation repeats it at five separations, asks whether the edge it finds is physics or arithmetic, and rechecks it at a smaller integration step.',
 
@@ -87,24 +87,24 @@ export const EN_ACTIVITIES = {
   'teach.activity.star-sizes.objective.1':
     'Predict the radius ratio of two stars from their luminosities at a shared temperature',
   'teach.activity.star-sizes.objective.2':
-    'Read temperature, luminosity and radius for a star off the comparison card and the H–R diagram, and say which of the three was measured and which was derived',
+    'Read the radius of each star off the comparison card, and place a point on the H–R diagram by its temperature and luminosity',
   'teach.activity.star-sizes.route.for': 'One reader, at a machine',
   'teach.activity.star-sizes.route.intro':
-    'Two stars are standing on the canvas and on the diagram beside it. Commit to a radius ratio, then select each one in turn and read the numbers the comparison card gives you. The numbers come from published evolutionary tracks, not from the simulation, and the card says so.',
+    'Two stars are standing on the canvas and on the diagram beside it. Commit to a radius ratio, then select each one in turn and read the numbers the comparison card gives you. Then use the diagram those stars live on: place its cursor, read the temperature and luminosity there, and move sideways at one luminosity. The numbers come from published evolutionary tracks, not from the simulation, and the card says so. This route assesses the prediction, the radii, the two axes and the sideways move; it does not ask which of temperature, luminosity and radius was measured and which derived.',
   'teach.activity.star-sizes.route.closing':
     'Luminosity is surface area times what each square meter radiates, so at a fixed temperature the radius goes as the square root of the luminosity. Three hundred times the light is about seventeen times the radius. The full investigation builds the whole H–R diagram this way and then asks what a survey of real stars would and would not have seen.',
 
   'teach.activity.orbital-speed.guided.for':
     'One student or a pair, at a machine',
   'teach.activity.orbital-speed.guided.intro':
-    'Shape the orbit yourself, commit to a prediction, then let the simulation stop at the two moments that settle it. The measurements attach to your notebook as you take them.',
+    'Move the eccentricity slider to see how the shape of an ellipse follows from it, commit to a prediction about the speed, then let the simulation stop at the two moments that settle it. The measurements attach to your notebook as you take them. The slider draws its own ellipse and does not change the orbit you measure. This format assesses the prediction, both readings, the explanation and the equal-area wedges; it leaves out where the star sits and the third law.',
   'teach.activity.orbital-speed.guided.closing':
-    'For a transfer: set the eccentricity slider to 0.7 and predict the speed ratio before measuring it again. A rounder orbit should give a ratio nearer one — say why before you check.',
+    'For a transfer: set the eccentricity slider to 0.7 and then to 0.3, and say at which of the two the speeds at the closest and furthest points would differ more, and why. The slider only draws the shape and the simulation does not measure these orbits, so the check is your own explanation, not a reading.',
 
   'teach.activity.orbital-speed.lab.for':
     'A full period, individually or in pairs',
   'teach.activity.orbital-speed.lab.intro':
-    'The whole argument, measured rather than asserted: where the star sits, how the shape is defined, two orbits compared under control, the speeds at both extremes, and where the reasoning stops working.',
+    'The first two laws, measured rather than asserted: where the star sits and what is at the empty focus, how the shape is defined, a prediction about speed checked at both extremes with the event watch, the equal areas, and where the reasoning stops working. It leaves out the third law: no period is measured.',
   'teach.activity.orbital-speed.lab.closing':
-    'The comparison is controlled because both orbiters go round the same star with the same semi-major axis, so eccentricity is the only thing that differs. The final step asks where that description fails — a pair of comparable masses, where neither body simply orbits the other.',
+    'Everything you measured was on one orbit round one star, so the speeds at its two extremes can be compared directly. The final step asks where that description fails: a pair of comparable masses, where neither body simply orbits the other. The third law, and how a period weighs a star, are in the full investigation.',
 };

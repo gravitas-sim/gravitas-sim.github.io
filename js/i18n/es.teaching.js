@@ -316,7 +316,7 @@ export const ES_TEACHING = {
     'Que la gravedad atrae dos masas y se debilita con la distancia. Nada más: sin cálculo en ninguna parte, y cada investigación indica sus propios requisitos en su ficha. La aritmética es la única matemática que necesita una ruta corta.',
   'teach.quickstart.timing.title': 'Cuánto se tarda',
   'teach.quickstart.timing.text':
-    'Las rutas cortas de esta página duran de tres a cinco minutos cada una. Una actividad de aula, cinco, veinte o cincuenta. Cada investigación imprime su propia estimación, y todos esos números son estimaciones razonadas a partir de los pasos, no tiempos medidos con una clase: ninguno lo ha sido.',
+    'Las rutas cortas de esta página duran de seis a diez minutos cada una. Una actividad de aula, cinco, veinte o cuarenta y cinco. Cada investigación imprime su propia estimación, y todos esos números son estimaciones razonadas a partir de los pasos, no tiempos medidos con una clase: ninguno lo ha sido.',
   'teach.quickstart.devices.title': 'Dónde funciona',
   'teach.quickstart.devices.text':
     'En cualquier navegador actual. No hay nada que instalar, ni cuenta, ni servidor: son archivos estáticos. Está pensado para funcionar en el tipo de Chromebook escolar modesto que ya tiene varios años, en el nivel de calidad bajo, y sigue funcionando sin red una vez abierta la pestaña.',
