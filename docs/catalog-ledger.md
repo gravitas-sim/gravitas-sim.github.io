@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 51, REVISED 122. Redesign: OPEN 52, REVIEWED CLEAR 24, REVISED 92, CONSOLIDATED 4, DEFERRED 1. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
+Editorial: OPEN 49, REVISED 124. Redesign: OPEN 50, REVIEWED CLEAR 24, REVISED 94, CONSOLIDATED 4, DEFERRED 1. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -53,10 +53,10 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:detect-this-planet`                   | lesson      |   355 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:einstein-rings-and-arcs`              | lesson      |   400 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          2 |
 | `investigation:exo-dilution`                         | observatory |   414 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:exo-find`                             | observatory |   413 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:exo-find`                             | observatory |   413 | FOCUSED  | -                       | REVISED   | REVISED        | NOT VERIFIED | -                                     |          5 |
 | `investigation:exo-fit`                              | observatory |   330 | STRONG   | -                       | REVISED   | REVISED        | NOT VERIFIED | -                                     |          4 |
 | `investigation:exo-planet`                           | observatory |   414 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:exo-star`                             | observatory |   413 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:exo-star`                             | observatory |   413 | FOCUSED  | -                       | REVISED   | REVISED        | NOT VERIFIED | -                                     |          4 |
 | `investigation:extending-an-experiment`              | lesson      |   362 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:flares`                               | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          1 |
 | `investigation:from-photons-to-a-number`             | lesson      |   408 | REDESIGN | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          0 |
