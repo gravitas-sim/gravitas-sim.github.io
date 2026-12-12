@@ -35,11 +35,13 @@ const NOTES = {
     'The central idea is one line: light that is not the host’s fills the transit in by its share, so a depth shrinks by the host’s share and k by its square root.',
     'Neither SAP nor PDCSAP flux is the truth. PDCSAP’s correction assumes the catalog, the pipeline’s model of each star’s light and the host; SAP assumes nothing and so is diluted.',
     'The light curve cannot say which star is the host. Ask students what observation could: separating the two stars in an image, taking each star’s spectrum, or watching where the light comes from during a transit are all reasonable proposals.',
+    'Revised, in the same steps: no option or message names CROWDSAP or its rule before a student has tried; the prediction of the two depths is read back beside the student’s ratio, and the student’s own diluted k is shown beside the published values. The three vetting steps of the advanced path are graded against the page’s numbers, not the student’s. No step was retired.',
   ],
   'exo-planet': [
     'Passing the odd/even and secondary tests does not prove a planet; it removes two ways an eclipsing binary would give itself away. The blend limit on the advanced path removes the cataloged neighbors, and says what it cannot remove.',
     'The mass needs radial velocities, which no Gravitas pack holds for a transiting star; the radial-velocity investigation works with a simulated survey. As an extension, a class can combine the fitted radius with Stassun et al. (2017)’s mass, 0.73 +/- 0.04 Jupiter masses, labeled as adopted, for a density of about 0.36 g/cm3.',
     'The simulation step compares a built world with a measurement: the simulation uses rounded published values, and the two need not agree to the last digit.',
+    'Revised, in the same steps: the introduction no longer names the two tests before the prediction, which comes back in the closing panel beside what the tests found. The odd/even and secondary numbers are computed by the page, because the Observatory has no tool for them, so those two steps are choices read from the panel, not measurements; the panels no longer print the threshold. The simulation step needs the fit of Investigation 3. No step was retired.',
   ],
 };
 

@@ -19,6 +19,7 @@ export const ES_EXOPLANET = {
   'gd.show.crowdHd': 'HD 209458: CROWDSAP',
   'gd.show.crowdK13': 'Kepler-13: CROWDSAP',
   'gd.show.yourShare': 'Tu predicción de la parte de A en la luz',
+  'gd.show.yourFit': 'Tu ajuste, con la luz de la otra estrella puesta: k',
   'gd.show.shareA':
     'La parte de Kepler-13A en la luz del par, según el catálogo',
   'gd.show.radiusA': 'Un radio publicado de HD 209458',
@@ -36,10 +37,14 @@ export const ES_EXOPLANET = {
   'gd.show.even': 'Tránsitos pares: profundidad',
   'gd.show.apart': 'Su diferencia, en unidades de su incertidumbre',
   'gd.show.significance': 'La profundidad, en unidades de su incertidumbre',
-  'gd.show.sigmas': '{value} (hace falta {limit} para que cuente)',
   'gd.show.primary': 'El tránsito: profundidad',
   'gd.show.secondary': 'Media órbita después: profundidad',
   'gd.show.epoch': 'Época de la caja más profunda',
+  'gd.show.yourSign': 'Lo que predijiste que delataría a una binaria',
+  'gd.show.vettedOdd':
+    'Profundidad impar frente a par, en unidades de la incertidumbre de su diferencia',
+  'gd.show.vettedSecondary':
+    'Caída media órbita después, en unidades de su incertidumbre',
   'gd.show.count': 'Tránsitos en la curva de luz, con el periodo de tu pliegue',
   'gd.show.yourCount': 'Tu estimación de los tránsitos, a ojo',
   'gd.show.simStar': 'La estrella de la simulación: radio',
@@ -68,9 +73,11 @@ export const ES_EXOPLANET = {
   'gd.show.how.published':
     'NASA Exoplanet Archive, tabla Planetary Systems, consultada el 2026-09-26: el cociente de radios de cada análisis, el radio de la estrella (radios solares) y el del planeta (radios de Júpiter).',
   'gd.show.how.oddEven':
-    'Calculado en esta página: la profundidad de los tránsitos impares y la de los pares, medidas como las profundidades de la investigación 4.',
+    'Calculado en esta página, porque las herramientas de medida del Observatorio no tienen un paso para ello: la profundidad de los tránsitos impares y de los pares, cada una medida como las profundidades de la investigación 4.',
   'gd.show.how.secondary':
-    'Calculado en esta página: la misma profundidad, medida media órbita después del tránsito en lugar de en él.',
+    'Calculado en esta página, porque las herramientas de medida del Observatorio no tienen un paso para ello: la misma profundidad, medida media órbita después del tránsito en lugar de en él.',
+  'gd.show.how.vetted':
+    'Calculado en esta página, como en los dos pasos anteriores: la diferencia entre las profundidades impar y par, y la profundidad media órbita después, cada una en unidades de su propia incertidumbre. Tu predicción es la que hiciste al principio.',
   'gd.show.how.count':
     'Calculado en esta página: las órbitas en las que la curva de luz tiene puntos dentro de la mitad central del tránsito, con el periodo del pliegue que hiciste (el periodo adoptado si todavía no has plegado).',
   'gd.show.how.simulation':
@@ -343,31 +350,31 @@ export const ES_EXOPLANET = {
     'La curva de luz decidió k y la forma del tránsito, y decidió a/R* y b solo juntos; lo que dejaste libre y el tramo de datos que usaste fueron elecciones tuyas, y el ajuste las registra. El radio del planeta necesitó un número más, el de la estrella, de una fuente publicada que elegiste y arrastrado con su incertidumbre. El panel de ajuste nombra cada parámetro como ajustado, fijo o derivado: esa lista es la declaración honesta de lo que decidieron los datos.',
   'gd.exo-dilution.title': '4. Una estrella que no está sola',
   'gd.exo-dilution.summary':
-    'Kepler-13: la luz de una compañera oculta buena parte del tránsito, y la curva de luz no puede decir de quién es el planeta.',
+    'Kepler-13: dos estrellas en una misma apertura, y lo que la luz de la segunda hace a un tránsito y al tamaño del planeta.',
   'gd.exo-dilution.intro.title': 'Dos estrellas, un tránsito',
   'gd.exo-dilution.intro.text':
-    'Kepler-13 es el par de la investigación 1: dos estrellas casi iguales, a 1,2 segundos de arco, en una misma apertura de TESS. Un planeta transita una de ellas cada 1,76 días. Aquí mides cuánto del tránsito oculta la luz de la otra estrella, qué hace eso con el tamaño del planeta y qué no puede decirte la curva de luz por sí sola.',
+    'Kepler-13 es el par de la investigación 1: dos estrellas casi iguales, a 1,2 segundos de arco, en una misma apertura de TESS. Un planeta transita una de ellas cada 1,76 días. Aquí mides qué hace la luz de la otra estrella al tránsito y al tamaño del planeta, y luego te preguntas de quién es el planeta.',
   'gd.exo-dilution.open-sap.title': 'Abre la curva de luz recogida',
   'gd.exo-dilution.open-sap.text':
     'Abre la curva de luz SAP de Kepler-13: la luz de la apertura tal como se recogió, con la de todas las estrellas.',
   'gd.exo-dilution.open-sap.ok': 'Abierta.',
   'gd.exo-dilution.open-pdcsap.title': 'Abre la curva de luz corregida',
   'gd.exo-dilution.open-pdcsap.text':
-    'Abre ahora la curva de luz PDCSAP del mismo sector: las mismas cadencias, con las correcciones del procesado, una de las cuales resta la parte de la luz de las otras estrellas suponiendo que la luz que importa es la del objetivo, A.',
+    'Abre ahora la curva de luz PDCSAP del mismo sector: las mismas cadencias, con las correcciones del procesado aplicadas.',
   'gd.exo-dilution.open-pdcsap.ok': 'Abierta. Compara el tránsito en cada una.',
-  'gd.exo-dilution.predict-ratio.title': 'Predice: ¿cuánto menos profundo?',
+  'gd.exo-dilution.predict-ratio.title': 'Predice: las dos profundidades',
   'gd.exo-dilution.predict-ratio.text':
     'Predice: ¿cómo es la profundidad del tránsito en la luz recogida (SAP) comparada con la de la luz corregida (PDCSAP)?',
-  'gd.exo-dilution.predict-ratio.opt.same':
-    'La misma: corregir la luz no puede cambiar una caída',
+  'gd.exo-dilution.predict-ratio.opt.same': 'La misma profundidad en las dos',
   'gd.exo-dilution.predict-ratio.opt.crowdsap':
-    'Menos profunda, más o menos en el factor CROWDSAP',
-  'gd.exo-dilution.predict-ratio.opt.double': 'El doble de profunda',
+    'Menos profunda en la luz recogida (SAP)',
+  'gd.exo-dilution.predict-ratio.opt.double':
+    'Más profunda en la luz recogida (SAP)',
   'gd.exo-dilution.ratio.title': 'Las dos profundidades, medidas igual',
   'gd.exo-dilution.ratio.text':
     'Esta página mide la profundidad de cada tránsito de la misma manera: el flujo medio en la mitad central del tránsito frente a la media lejos de él, con el periodo de 1,763588 días (Esteves et al. 2015) y la época en la que la caída es más profunda. ¿Cuánto da la profundidad SAP dividida entre la profundidad PDCSAP?',
   'gd.exo-dilution.ratio.ok':
-    '{value}: cerca de CROWDSAP, 0,549. El flujo PDCSAP es el flujo SAP sin la parte de la luz de las otras estrellas, lo que hace la caída más profunda en 1 ÷ CROWDSAP.',
+    'El catálogo atribuye 0,549 de la luz de la apertura a A. Ten presentes ese número y tu cociente: los pasos siguientes usan los dos.',
   'gd.exo-dilution.ratio.no':
     'Divide la profundidad SAP entre la profundidad PDCSAP, las dos del recuadro de arriba.',
   'gd.exo-dilution.fit-raw.title': 'Ajusta la luz recogida',
@@ -384,10 +391,10 @@ export const ES_EXOPLANET = {
   'gd.exo-dilution.dilute.title':
     '¿Cuánta luz no es de la estrella del planeta?',
   'gd.exo-dilution.dilute.text':
-    'La «parte de la luz que viene de otras estrellas» del panel de ajuste es la fracción de la luz de la apertura que no es de la estrella del planeta: el modelo rellena el tránsito en esa fracción. Si la estrella es A, ¿cuánto vale, a partir de CROWDSAP?',
+    'La curva de luz PDCSAP tiene quitada de los datos la parte de la luz que viene de otras estrellas; la «parte de la luz que viene de otras estrellas» del panel de ajuste pone esa misma parte en el modelo: la fracción de la luz de la apertura que no es de la estrella del planeta, en la que el modelo rellena el tránsito. Si la estrella es A, ¿cuánto vale esa parte? CROWDSAP es la parte que es de A; la investigación 1 muestra dónde guarda ese valor el registro del conjunto de datos.',
   'gd.exo-dilution.dilute.ok': '{value}: uno menos CROWDSAP.',
   'gd.exo-dilution.dilute.no':
-    'Es la parte que no es de A: uno menos CROWDSAP.',
+    'CROWDSAP es la parte de la luz de la apertura que es de A. El panel de ajuste pide la otra parte, la que no es de A.',
   'gd.exo-dilution.fit-diluted.title': 'Ajústala de nuevo, diluida',
   'gd.exo-dilution.fit-diluted.text':
     'Escribe esa parte en el panel de ajuste y ajusta de nuevo la curva de luz SAP.',
@@ -412,7 +419,7 @@ export const ES_EXOPLANET = {
     '¿Qué parte de la curva de luz podría distinguir el tránsito de A del de B, si las dos estrellas caen dentro de un mismo píxel?',
   'gd.exo-dilution.vet-tests.title': '¿Pasan las pruebas de la curva de luz?',
   'gd.exo-dilution.vet-tests.text':
-    'Dos pruebas que una curva de luz puede hacer por sí sola: si los tránsitos impares y pares tienen la misma profundidad, y si hay una caída media órbita después del tránsito. El panel muestra la segunda en esta curva. Hazlas como las hace el panel de verificación (una profundidad es una caja en medio del tránsito frente a una línea base a su alrededor, con los errores ensanchados por el ruido rojo). Una prueba que el ruido impide decidir es no concluyente, no un aprobado.\n\nEn la curva SAP, ¿qué dicen las dos pruebas juntas?',
+    'Dos pruebas que una curva de luz puede hacer por sí sola: si los tránsitos impares y pares tienen la misma profundidad, y si hay una caída media órbita después del tránsito. Aquí una profundidad es una caja en medio del tránsito frente a una línea base a su alrededor, con los errores ensanchados por el ruido rojo. Una prueba que el ruido impide decidir es no concluyente, no un aprobado.\n\nEl panel muestra la segunda prueba en esta curva; la página ha calculado las dos, y esta respuesta se corrige con sus números, no con una medida tuya. En la curva SAP, ¿qué dicen las dos pruebas juntas?',
   'gd.exo-dilution.vet-tests.opt.pass': 'Las dos pasan',
   'gd.exo-dilution.vet-tests.opt.fail': 'Al menos una falla',
   'gd.exo-dilution.vet-tests.opt.inconclusive': 'Al menos una no puede decidir',
@@ -422,14 +429,14 @@ export const ES_EXOPLANET = {
     'Compara las profundidades impares y pares con su error combinado, y la caída en la fase un medio con su propio error. El secundario de un planeta es demasiado pequeño para verse aquí.',
   'gd.exo-dilution.vet-upper.title': 'Lo que permite un secundario ausente',
   'gd.exo-dilution.vet-upper.text':
-    'No se vio ningún secundario, así que los datos solo lo acotan: una caída mayor que tres errores estándar se habría visto. Toma tres veces el error de la profundidad en la fase un medio, como fracción del flujo.',
+    'No se vio ningún secundario, así que los datos solo lo acotan: una caída mayor que tres errores estándar se habría visto. Toma tres veces el error de la profundidad en la fase un medio del panel, como fracción del flujo. Se corrige con la cifra de la propia página para ese error, no con una medida tuya.',
   'gd.exo-dilution.vet-upper.ok':
     '{value}: un secundario menos profundo que esto podría esconderse en el ruido. Un límite superior es la forma honesta de decir «no se vio».',
   'gd.exo-dilution.vet-upper.no':
     'Multiplica por tres el error junto a la profundidad del secundario y dalo como fracción del flujo (no en partes por millón).',
   'gd.exo-dilution.vet-blind.title': 'Lo que los aprobados dejan abierto',
   'gd.exo-dilution.vet-blind.text':
-    'Las dos pruebas pasaron. ¿Qué resuelve eso sobre el tránsito diluido?',
+    'Las dos pruebas pasaron, con los números de la página. ¿Qué resuelve eso sobre el tránsito diluido?',
   'gd.exo-dilution.vet-blind.opt.planet': 'Es un planeta de la estrella A',
   'gd.exo-dilution.vet-blind.opt.blend':
     'Es una mezcla, así que no es un planeta',
@@ -444,10 +451,10 @@ export const ES_EXOPLANET = {
     'Un mismo planeta tiene cocientes de radios publicados de 0,065 a 0,087 y radios de 1,41 a 2,30 radios de Júpiter. Tus ajustes muestran de dónde sale buena parte de ese intervalo: qué luz se quita, y el radio de qué estrella multiplica k. Un ajuste sin diluir de la luz recogida da un cociente cercano al menor publicado. Cuando un resultado depende de una elección que los datos no pueden hacer, la elección forma parte del resultado.',
   'gd.exo-planet.title': '5. ¿Es un planeta?',
   'gd.exo-planet.summary':
-    'Tránsitos pares e impares, media órbita después, la versión de la simulación y lo que un tránsito no puede pesar.',
+    'Qué delataría a una binaria, dos pruebas sobre una curva de luz real, la versión de la simulación y lo que un tránsito no puede pesar.',
   'gd.exo-planet.intro.title': 'Una caída todavía no es un planeta',
   'gd.exo-planet.intro.text':
-    'Dos estrellas que se eclipsan pueden producir una caída que se repite, y también un par así cuya luz se mezcla con la de una estrella más brillante. Antes de llamar planeta a una caída, los astrónomos la ponen a prueba con la propia curva de luz: ¿son iguales los tránsitos pares y los impares, y hay una segunda caída media órbita después? Luego se preguntan qué no puede decirles la curva de luz.',
+    'Dos estrellas que se eclipsan pueden producir una caída que se repite, y también un par así cuya luz se mezcla con la de una estrella más brillante. Antes de llamar planeta a una caída, los astrónomos la ponen a prueba con la propia curva de luz y luego se preguntan qué no puede decirles. Aquí predices qué delataría a una binaria, haces las pruebas con la curva de luz de HD 209458 y lees tú mismo los números. El paso de la simulación, hacia el final, pone el HD 209458 de Gravitas junto al k que ajustaste en la investigación 3, así que haz antes esa investigación.',
   'gd.exo-planet.predict-binary.title': 'Predice: ¿qué delata a una binaria?',
   'gd.exo-planet.predict-binary.text':
     'Predice: ¿cuál de estas cosas mostraría que una caída viene de dos estrellas que se eclipsan, no de un planeta?',
@@ -464,23 +471,23 @@ export const ES_EXOPLANET = {
   'gd.exo-planet.open.ok': 'Abierta.',
   'gd.exo-planet.odd-even.title': 'Pares e impares',
   'gd.exo-planet.odd-even.text':
-    'Dos estrellas desiguales que se eclipsan, miradas con la mitad de su periodo real, alternan una caída profunda y otra menos profunda. Esta página mide por separado los tránsitos impares y los pares. ¿Difieren en más de tres veces la incertidumbre de su diferencia?',
+    'Dos estrellas desiguales que se eclipsan, miradas con la mitad de su periodo real, alternan una caída profunda y otra menos profunda. Las herramientas de medida del Observatorio no tienen un paso para esto, así que esta página mide por separado los tránsitos impares y los pares, como una caja en medio de cada tránsito frente a la luz de alrededor, y te muestra el resultado. Lee las dos profundidades con sus incertidumbres, y la línea «Su diferencia, en unidades de su incertidumbre». ¿Difieren las dos profundidades en más de tres veces la incertidumbre de su diferencia?',
   'gd.exo-planet.odd-even.opt.equal':
     'No: pares e impares son iguales dentro de sus incertidumbres',
   'gd.exo-planet.odd-even.opt.different': 'Sí: difieren',
   'gd.exo-planet.odd-even.ok':
     'Eso dicen los datos. Iguales dentro de sus incertidumbres no es señal de dos estrellas desiguales; distintos lo sería.',
   'gd.exo-planet.odd-even.no':
-    'Compara su diferencia, en unidades de su incertidumbre, con 3.',
+    'Dos profundidades que no son iguales todavía no son tránsitos distintos: una diferencia solo cuenta frente a su propia incertidumbre, la línea «Su diferencia, en unidades de su incertidumbre» del panel. Comprueba también que comparaste la profundidad impar con la par y con nada más.',
   'gd.exo-planet.secondary.title': 'Media órbita después',
   'gd.exo-planet.secondary.text':
-    'Media órbita después de un tránsito, el planeta pasa por detrás de su estrella. Una estrella compañera que eclipsara pasaría también por detrás, y su propia parte de la luz desaparecería. Esta página mide la profundidad media órbita después del tránsito. ¿Hay ahí una caída de más de tres veces su incertidumbre?',
+    'Media órbita después de un tránsito, el planeta pasa por detrás de su estrella. Una estrella compañera que eclipsara pasaría también por detrás, y su propia parte de la luz desaparecería. Las herramientas de medida del Observatorio tampoco tienen un paso para esto, así que esta página mide la profundidad media órbita después del tránsito, con la misma caja, y te muestra el resultado. Lee la profundidad y su incertidumbre. ¿Hay ahí una caída de más de tres veces su incertidumbre?',
   'gd.exo-planet.secondary.opt.none': 'No',
   'gd.exo-planet.secondary.opt.dip': 'Sí',
   'gd.exo-planet.secondary.ok':
     'Eso dicen los datos. El eclipse de una estrella compañera se vería aquí casi siempre; la luz propia de un planeta es mucho más débil que la de una estrella.',
   'gd.exo-planet.secondary.no':
-    'Compara la profundidad, en unidades de su incertidumbre, con 3.',
+    'Una profundidad solo cuenta frente a su propia incertidumbre: el panel da la profundidad con su incertidumbre al lado, y la línea «La profundidad, en unidades de su incertidumbre». Una profundidad distinta de cero todavía no es una caída.',
   'gd.exo-planet.blend.title': '¿Una estrella al fondo?',
   'gd.exo-planet.blend.text':
     'Una binaria eclipsante débil en la misma apertura también podría producir una caída, diluida por la luz de HD 209458. El CROWDSAP de SPOC para esta curva de luz es 0,99778908: esa parte de la luz de la apertura es de HD 209458, según el catálogo, y el resto es de todas las demás estrellas catalogadas.\n\n¿Cuál es la caída más profunda que podrían producir esas otras estrellas, si toda su luz desapareciera a la vez? Dala como fracción de la luz.',
@@ -492,15 +499,18 @@ export const ES_EXOPLANET = {
   'gd.exo-planet.simulation.text':
     'La investigación de tránsitos de Gravitas y su Transit Lab simulan HD 209458 con una estrella de 1,155 radios solares y un planeta de 1,38 radios de Júpiter: valores redondeados de la bibliografía. ¿Qué cociente de radios k usa la simulación? Un radio solar son 9,7312 radios de Júpiter.',
   'gd.exo-planet.simulation.ok':
-    '{value}. Ponlo junto al k que encontró tu ajuste en la investigación 3: la simulación se construye con valores publicados, tu ajuste con esta curva de luz, y no tienen por qué coincidir hasta la última cifra.',
-  'gd.exo-planet.simulation.no': 'Divide 1,38 entre 1,155 × 9,7312.',
+    '{value}. La simulación se construye con valores publicados redondeados; el k que encontró tu propio ajuste en la investigación 3 sale de esta curva de luz. No tienen por qué coincidir hasta la última cifra.',
+  'gd.exo-planet.simulation.no':
+    'El cociente de radios es el radio del planeta dividido entre el de la estrella, los dos en la misma unidad.',
   'gd.exo-planet.mass.title': 'Lo que un tránsito no puede pesar',
   'gd.exo-planet.mass.text':
     'La curva de luz dio el tamaño de HD 209458 b. ¿Qué haría falta para conocer su masa, y con ella su densidad?',
-  'gd.exo-planet.mass.opt.transit': 'Una curva de luz más larga',
+  'gd.exo-planet.mass.opt.transit':
+    'Una curva de luz más larga: más tránsitos, observados durante más semanas',
   'gd.exo-planet.mass.opt.rv':
-    'La velocidad radial de la estrella: su bamboleo hacia nosotros y alejándose mientras el planeta orbita',
-  'gd.exo-planet.mass.opt.depth': 'Una profundidad de tránsito más precisa',
+    'La velocidad radial de la estrella: su movimiento hacia nosotros y alejándose',
+  'gd.exo-planet.mass.opt.depth':
+    'Una profundidad más precisa: menos incertidumbre en la profundidad de la caída',
   'gd.exo-planet.mass.ok':
     'Sí. Un tránsito da un tamaño; el movimiento de la estrella da una masa (también, en planetas que tiran unos de otros, el momento de sus tránsitos). Stassun et al. (2017) dan a HD 209458 b 0,73 ± 0,04 masas de Júpiter, a partir de velocidades radiales. Gravitas todavía no trae velocidades radiales de una estrella con tránsitos, así que aquí la densidad del planeta queda sin medir; la investigación de velocidad radial trabaja con un sondeo simulado.',
   'gd.exo-planet.mass.no':

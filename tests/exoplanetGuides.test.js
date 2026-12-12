@@ -61,6 +61,7 @@ const SHOWS = [
   'simulation',
   'vshape',
   'myFit',
+  'vetted',
 ];
 
 /** A seeded uniform stream (mulberry32), and normal deviates from it. */
@@ -220,8 +221,9 @@ describe('the guides as data', () => {
           expect(s.check.kind).toBe('measured');
         }
     }
-    // exo-star links its two prediction readbacks, exo-find its one.
-    expect(links).toBe(2 * 2 + 2);
+    // exo-star links its two prediction readbacks, exo-find its one, exo-dilution
+    // its one (the depths) and exo-planet its one (the wrap panel).
+    expect(links).toBe(2 * 2 + 2 + 2 + 2);
     // The names collide with nothing: no other suite's step has them.
     const { GUIDES: others } =
       await import('../js/observatory/guides/populations.js');
@@ -717,6 +719,110 @@ describe('the reference run against the literature', () => {
   });
 });
 
+describe('exo-dilution and exo-planet: no word names the answer or its rule before the attempt', () => {
+  const both = k => [EN_GUIDES[k], ES_GUIDES[k]];
+
+  test('the prediction of the two depths offers shallower, deeper and the same, and no option names CROWDSAP or a factor', () => {
+    for (const o of ['same', 'crowdsap', 'double'])
+      for (const text of both(`gd.exo-dilution.predict-ratio.opt.${o}`))
+        expect(text).not.toMatch(/CROWDSAP|factor|doble|twice|×|÷/i);
+    // The title does not say which way, and nothing before the prediction
+    // says what the corrected light curve does to the dip.
+    for (const k of [
+      'gd.exo-dilution.predict-ratio.title',
+      'gd.exo-dilution.intro.text',
+      'gd.exo-dilution.open-pdcsap.text',
+    ])
+      for (const text of both(k))
+        expect(text).not.toMatch(
+          /shallow|hides|menos profund|oculta|subtract|resta/i
+        );
+  });
+
+  test('the ratio, the dilution and the planet’s tests: an ok or a miss states no rule before the step that asks for it', () => {
+    for (const text of both('gd.exo-dilution.ratio.ok')) {
+      expect(text).toMatch(/0[.,]549/);
+      expect(text).not.toMatch(
+        /CROWDSAP|÷|close to|cerca de|deepens|más profunda/
+      );
+    }
+    for (const text of both('gd.exo-dilution.dilute.no'))
+      expect(text).not.toMatch(/one minus|uno menos|1 ?[-−]/i);
+    // The panels print no threshold: the question states it, the reader applies it.
+    expect(Object.keys(EN_GUIDES)).not.toContain('gd.show.sigmas');
+    for (const k of ['gd.exo-planet.odd-even.no', 'gd.exo-planet.secondary.no'])
+      for (const text of both(k))
+        expect(text).not.toMatch(/\bwith 3\b|con 3\b/);
+  });
+
+  test('the steps graded against the page’s own numbers say so, in both languages', () => {
+    for (const k of [
+      'gd.exo-dilution.vet-tests.text',
+      'gd.exo-dilution.vet-upper.text',
+    ])
+      for (const text of both(k))
+        expect(text).toMatch(/measurement of yours|medida tuya/);
+    for (const text of both('gd.exo-dilution.vet-blind.text'))
+      expect(text).toMatch(/page’s numbers|números de la página/);
+  });
+
+  test('the two tests the page computes are said to be the page’s, because the Observatory has no tool for them, and the prerequisite is on the intro', () => {
+    // A vetting result a `do` check could read would need a measurement tool
+    // that makes one; none does, so the odd/even and secondary steps stay
+    // choices graded from science.js, and no kind of check reads one.
+    const reads = ['opened', 'folded', 'measured', 'fitted', 'changed'];
+    const src = readFileSync(
+      path.join(REPO, 'js/observatory/guides/core.js'),
+      'utf8'
+    );
+    for (const kind of reads) expect(src).toContain(`'${kind}'`);
+    expect(src).not.toMatch(/oddEven|odd-even|secondary|vetting/);
+    for (const k of [
+      'gd.exo-planet.odd-even.text',
+      'gd.exo-planet.secondary.text',
+    ])
+      for (const text of both(k))
+        expect(text).toMatch(
+          /Observatory’s measurement tools|herramientas de medida del Observatorio/
+        );
+    for (const text of both('gd.exo-planet.intro.text'))
+      expect(text).toMatch(/Investigation 3|investigación 3/);
+    // Neither the intro nor the summary says what gives a binary away
+    // before the reader predicts it.
+    for (const k of ['gd.exo-planet.intro.text', 'gd.exo-planet.summary'])
+      for (const text of both(k))
+        expect(text).not.toMatch(
+          /odd|even|half an orbit|impares|pares|media órbita/i
+        );
+  });
+
+  test('the mass options are of one length and one kind of detail, so the right one is not the longest', () => {
+    for (const lang of [EN_GUIDES, ES_GUIDES]) {
+      const n = ['transit', 'rv', 'depth'].map(
+        o => lang[`gd.exo-planet.mass.opt.${o}`].length
+      );
+      expect(Math.max(...n) / Math.min(...n)).toBeLessThan(1.25);
+      expect(n[1]).toBeLessThanOrEqual(Math.min(...n) * 1.1);
+    }
+  });
+
+  test('the published values are shown with the reader’s own diluted k on top, and a missing fit says nothing', () => {
+    const h = { t: id => id, fmt: v => (Number.isFinite(v) ? String(v) : '—') };
+    const rows = k =>
+      G.SHOWS.published.rows(
+        {
+          quantity: (id, name) =>
+            id === 'fit-diluted' && name === 'k' ? k : null,
+        },
+        {},
+        h
+      );
+    expect(rows(0.0854)[0]).toEqual(['gd.show.yourFit', '0.0854']);
+    expect(rows(null)[0]).toEqual(['gd.show.yourFit', '—']);
+    expect(rows(0.0854).length).toBe(1 + G.ADOPTED.kepler13.published.length);
+  });
+});
+
 // --- The runner -----------------------------------------------------------------------
 
 describe('the runner', () => {
@@ -1202,6 +1308,106 @@ describe('the prediction link in exo-find', () => {
       EN_GUIDES['gd.exo-find.predict-by-eye.opt.seven'],
       EN_GUIDES['gd.show.count'],
       '8',
+    ]);
+    main.remove();
+  }, 30_000);
+});
+
+describe('the prediction link in exo-planet', () => {
+  test('the prediction of what gives a binary away comes back in the wrap panel beside what the two tests found; the tests are choices read from the panel, and a wrong turn is answered in words with no value', async () => {
+    const root = globalThis.document.createElement('details');
+    root.open = true;
+    const main = globalThis.document.createElement('main');
+    main.append(root);
+    globalThis.document.body.append(main);
+    const messages = {};
+    const run = { observations: await R.openTargets(G.TARGETS) };
+    const said = [];
+    const panel = P.mountGuidePanel(root, {
+      t: (id, vars) =>
+        (messages[id] ?? id).replace(/\{(\w+)\}/g, (w, k) =>
+          vars && k in vars ? vars[k] : w
+        ),
+      number: v => String(v),
+      registerMessages: parts => Object.assign(messages, parts.en),
+      language: () => 'en',
+      open: () => {},
+      status: text => said.push(text),
+      state: {
+        source: run.observations.hd209458,
+        history: { changes: () => [] },
+        fits: [],
+      },
+      openFixture: async () => run.observations.hd209458,
+      lightCurveObservation: async () => null,
+      nodes: async () => [],
+      showPanel: async () => true,
+    });
+    await panel.ready;
+    const settle = () => new Promise(r => globalThis.setTimeout(r, 50));
+    const pick = async id => {
+      root.querySelector(`input[value="${id}"]`).checked = true;
+      root.querySelector('#gdCheck').click();
+      await settle();
+    };
+    const next = () => root.querySelector('#gdNext').click();
+    root.querySelector('#gdGuide').value = 'exo-planet';
+    root.querySelector('#gdPath').value = 'intro';
+    root.querySelector('#gdStart').click();
+    next();
+    expect(panel.snapshot().step).toBe('predict-binary');
+    await pick('alternate');
+    expect(panel.snapshot().record['predict-binary']).toEqual({
+      choice: 'alternate',
+      ok: null,
+    });
+    next();
+    next();
+    // The odd and even depths: the panel prints them and what they come to,
+    // and no threshold.
+    expect(panel.snapshot().step).toBe('odd-even');
+    await settle();
+    const shown = () =>
+      [...root.querySelectorAll('#gdShow dt, #gdShow dd')].map(
+        n => n.textContent
+      );
+    expect(shown().join(' ')).not.toMatch(/it takes/);
+    // The wrong turn: a gap read without its uncertainty. The miss says what
+    // counts and gives no value.
+    await pick('different');
+    expect(panel.snapshot().record['odd-even'].ok).toBe(false);
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-planet.odd-even.no']);
+    expect(said.at(-1)).not.toMatch(/\d/);
+    await pick('equal');
+    expect(panel.snapshot().record['odd-even'].ok).toBe(true);
+    next();
+    await pick('dip');
+    expect(panel.snapshot().record.secondary.ok).toBe(false);
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-planet.secondary.no']);
+    await pick('none');
+    expect(panel.snapshot().record.secondary.ok).toBe(true);
+    // A choice step carries no link of its own (it would read back "{value}"):
+    // the prediction is read back in the wrap panel.
+    expect(said.at(-1)).not.toMatch(/\{value\}|You chose/);
+    for (let i = 0; i < 3; i++) next();
+    expect(panel.snapshot().step).toBe('wrap');
+    await settle();
+    const rows = shown();
+    const r = G.transitOf(
+      C.answerContext({
+        evidence: () => null,
+        observation: t => run.observations[t],
+      }),
+      'hd209458',
+      G.periodOf('hd209458')
+    );
+    expect(rows.slice(0, 6)).toEqual([
+      EN_GUIDES['gd.show.yourSign'],
+      EN_GUIDES['gd.exo-planet.predict-binary.opt.alternate'],
+      EN_GUIDES['gd.show.vettedOdd'],
+      String(Number(r.oddEven.sigmas.toPrecision(6))),
+      EN_GUIDES['gd.show.vettedSecondary'],
+      String(Number((r.secondary.depth / r.secondary.error).toPrecision(6))),
     ]);
     main.remove();
   }, 30_000);
