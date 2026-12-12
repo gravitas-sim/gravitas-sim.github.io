@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://gravitas-sim.online/sdk/schemas/lab3d-guide-report-1.schema.json",
   "title": "gravitas.lab3d-guide-report/1",
-  "description": "The file a reader downloads from one of the 3-D lab's guided investigations: the curriculum version, the guide and path, the language, the reader's name and one row per step (an answer step with what was typed, whether it passed or was shown and, once either, the expected answer; a choice step with the choice and whether it was a prediction; a do step with whether it passed and, where the step records one, the recorded system and time). It has no clock in it. Nothing reads it back (a student's file cannot be opened again), so the schema states what the writer writes, in js/lab3d/view/guidePanel.js reportOf(). FORMATS.md lists it.",
+  "description": "The file a reader downloads from one of the 3-D lab's guided investigations: the curriculum version, the guide and path, the language, the reader's name and one row per step (an answer step with what was typed, whether it passed or was shown and, once either, the expected answer; a choice step with the choice and whether it was a prediction; a do step with whether it passed and, where the step records one, the recorded system and time; an explain step, a written reflection, with the text and whether it reached its length, never marked; a step that answers an earlier prediction also carries that choice as `predicted`; and, once the guide has retired a step the reader had answered, an `earlier` list with each such answer under its old id, what it asked and its successor). It has no clock in it. Nothing reads it back (a student's file cannot be opened again), so the schema states what the writer writes, in js/lab3d/view/guidePanel.js reportOf(). FORMATS.md lists it.",
   "type": "object",
   "required": [
     "format",
@@ -57,7 +57,8 @@
               "read",
               "answer",
               "choose",
-              "do"
+              "do",
+              "explain"
             ]
           },
           "typed": {},
@@ -77,6 +78,62 @@
             "properties": {
               "system": {},
               "t": {}
+            }
+          },
+          "predicted": {}
+        }
+      }
+    },
+    "earlier": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "kind",
+          "typed",
+          "choice",
+          "passed",
+          "to",
+          "release",
+          "was"
+        ],
+        "properties": {
+          "step": {
+            "type": "string"
+          },
+          "kind": {
+            "const": "earlier"
+          },
+          "typed": {},
+          "choice": {},
+          "passed": {
+            "type": "boolean"
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "release": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "was": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "en": {
+                "type": "string"
+              },
+              "es": {
+                "type": "string"
+              }
             }
           }
         }

@@ -52,6 +52,17 @@ export const ES_LAB3DGUIDES = {
   'g3.unit.starRadii': 'Tu respuesta, en radios de la estrella',
   'g3.unit.fraction': 'Tu respuesta, como fracción (no como porcentaje)',
   'g3.unit.none': 'Tu respuesta (un número sin unidades)',
+  'g3.yours': 'Tu predicción: {choice}',
+  'g3.noPrediction': 'No registraste una predicción para este paso.',
+  'g3.explain': 'Tu reflexión (al menos {n} palabras)',
+  'g3.saveText': 'Guardar mi reflexión',
+  'g3.explainSaved':
+    'Guardada. Tu reflexión va en tu informe; nadie la califica.',
+  'g3.explainShort':
+    'Guardada, con {have} palabras. Escribe al menos {n} palabras para terminar este paso; nadie lo califica.',
+  'g3.earlierHeading': 'Respondido en una versión anterior',
+  'g3.earlierTo': 'ahora se pregunta en «{step}»',
+  'g3.earlierGone': 'este paso ya no está en la guía',
 
   // --- Los sistemas que traen las guías
   'gd.target.R1': 'Una órbita de Kepler inclinada (R1)',
@@ -71,7 +82,7 @@ export const ES_LAB3DGUIDES = {
     'Dos cuerpos orbitan en un plano que permanece fijo en el espacio. El laboratorio dibuja un plano de referencia, z = 0, como una cuadrícula. La inclinación de una órbita es el ángulo entre su plano y el plano de referencia, y la línea de los nodos es donde los dos planos se cortan.',
   'gd.l3-planes.predict-shape.title': 'Predice: la vista desde arriba',
   'gd.l3-planes.predict-shape.text':
-    'Esta órbita es una elipse inclinada 40° respecto del plano de referencia. Mirando justo hacia abajo sobre el plano de referencia, ¿qué forma tendrá su trayectoria?',
+    'Esta órbita es una elipse inclinada respecto del plano de referencia. Mirando justo hacia abajo sobre el plano de referencia, ¿qué forma tendrá su trayectoria?',
   'gd.l3-planes.predict-shape.opt.same': 'La misma elipse, del mismo tamaño',
   'gd.l3-planes.predict-shape.opt.narrower':
     'Una elipse comprimida a través de la línea de los nodos',
@@ -97,23 +108,29 @@ export const ES_LAB3DGUIDES = {
     'Correcto. Mirando hacia abajo, las distancias a lo largo de la línea de los nodos se conservan, y las que la atraviesan se reducen por cos i. Una imagen 2-D de una órbita inclinada es una proyección, no la órbita.',
   'gd.l3-planes.shape.no':
     'Vuelve a mirar la trayectoria sobre la cuadrícula. A lo largo de la línea de los nodos nada se reduce; a través de ella, cada distancia se multiplica por el coseno de la inclinación.',
+  'gd.l3-planes.estimate-tilt.title': 'Estima la inclinación',
+  'gd.l3-planes.estimate-tilt.text':
+    'Juzga con la vista 3-D cuánto se inclina esta órbita respecto del plano de referencia: elige la vista «Desde arriba, en ángulo», o gira la vista, y compara la órbita con la cuadrícula. Elige la franja en la que crees que cae. Todavía no se lee nada del laboratorio, y una predicción no se califica.',
+  'gd.l3-planes.estimate-tilt.opt.low': 'Menos de unos 25°',
+  'gd.l3-planes.estimate-tilt.opt.mid': 'De unos 25° a 55°',
+  'gd.l3-planes.estimate-tilt.opt.high': 'Más de unos 55°',
   'gd.l3-planes.orbit-tool.title': 'Mide la órbita',
   'gd.l3-planes.orbit-tool.text':
     'Elige el instrumento «Órbita» sobre el secundario. Lee la órbita a partir de las posiciones y las velocidades, no de la imagen. La tabla bajo la vista tiene los mismos números.',
   'gd.l3-planes.orbit-tool.ok':
     'El instrumento de órbita está sobre el secundario.',
-  'gd.l3-planes.inclination.title': 'La inclinación',
-  'gd.l3-planes.inclination.text':
-    '¿Cuál es la inclinación del secundario, en grados? Está en la lectura y en la tabla de órbitas.',
-  'gd.l3-planes.inclination.ok':
-    'Correcto: 40°, el ángulo entre el plano de la órbita y el plano de referencia.',
-  'gd.l3-planes.inclination.no':
+  'gd.l3-planes.tilt-reading.title': 'La inclinación',
+  'gd.l3-planes.tilt-reading.text':
+    '¿Cuál es la inclinación del secundario, en grados? Está en la lectura y en la tabla de órbitas, y tu estimación aparece encima. Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,1°. La necesitarás para tu reflexión final.',
+  'gd.l3-planes.tilt-reading.ok':
+    'Correcto: el ángulo entre el plano de la órbita y el plano de referencia. Compáralo con la franja que elegiste.',
+  'gd.l3-planes.tilt-reading.no':
     'No del todo. Lee «i» en la lectura, o la columna de inclinación de la tabla de órbitas.',
   'gd.l3-planes.node.title': 'El nodo ascendente',
   'gd.l3-planes.node.text':
     'Donde el secundario cruza el plano de referencia hacia arriba está el nodo ascendente. Su dirección desde el primario se da como un ángulo desde el eje x, la longitud del nodo ascendente. ¿Cuánto vale, en grados? Está en la tabla de órbitas.',
   'gd.l3-planes.node.ok':
-    'Correcto: 30°. Junto con la inclinación, fija el plano de la órbita en el espacio; un modelo plano no tiene ni lo uno ni lo otro.',
+    'Correcto. Junto con la inclinación, fija el plano de la órbita en el espacio; un modelo plano no tiene ni lo uno ni lo otro.',
   'gd.l3-planes.node.no':
     'No del todo. La columna «Nodo ascendente» de la tabla de órbitas lo tiene, medido desde +x.',
   'gd.l3-planes.edge-on.title': 'Mira a lo largo del canto de la órbita',
@@ -135,7 +152,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-planes.periapsis.text':
     'Dentro de su plano, la elipse está girada de modo que su periastro (su punto más cercano al primario) queda a un ángulo del nodo ascendente: el argumento del periastro. ¿Cuánto vale, en grados?',
   'gd.l3-planes.periapsis.ok':
-    'Correcto: 60°. La inclinación, el nodo y el periastro juntos orientan la elipse en el espacio.',
+    'Correcto. La inclinación, el nodo y el periastro juntos orientan la elipse en el espacio.',
   'gd.l3-planes.periapsis.no':
     'No del todo. Está en la tabla de órbitas, en la columna «Argumento del periastro».',
   'gd.l3-planes.frame.title': 'Cambia el marco',
@@ -158,6 +175,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-planes.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-planes.limits.text':
     'Masas puntuales bajo la gravedad newtoniana, integradas por el núcleo validado. Los elementos son osculadores: la órbita de dos cuerpos que seguirían ahora las posiciones y velocidades. Aquí permanecen fijos; con un tercer cuerpo derivarían. Las medidas son las cuatro cifras significativas de la tabla.',
+  'gd.l3-planes.reflect.title': 'Tu reflexión',
+  'gd.l3-planes.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio? ¿Qué observaste? ¿Qué deduces sobre cómo se coloca en el espacio una órbita inclinada? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra la tabla, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-eclipse
   'gd.l3-eclipse.title': 'Visto desde fuera',
@@ -481,82 +501,94 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-elements.panel.text':
     'Pulsa «Editor de órbitas y vista del cielo». Su primera sección, «Órbita», muestra los seis elementos y dice respecto de qué se miden, en qué ejes, en qué instante, en qué escala de tiempo y en qué unidades. Pulsa «Cargar los elementos actuales» para rellenar los campos.',
   'gd.l3-elements.panel.ok': 'El editor de órbitas está abierto.',
-  'gd.l3-elements.predict-a.title': 'Predice: duplicar el semieje mayor',
-  'gd.l3-elements.predict-a.text':
-    'Vas a hacer la órbita el doble de grande, a = 2, dejando lo demás igual. ¿Cómo cambiará el período? La tercera ley de Kepler es T² ∝ a³.',
-  'gd.l3-elements.predict-a.opt.same': 'Queda igual',
-  'gd.l3-elements.predict-a.opt.double': 'Se duplica',
-  'gd.l3-elements.predict-a.opt.x283': 'Crece en un factor de 2,83',
-  'gd.l3-elements.predict-a.opt.x4': 'Crece en un factor de 4',
-  'gd.l3-elements.edit-a.title': 'Hazla el doble de grande',
-  'gd.l3-elements.edit-a.text':
-    'Escribe 2 en el campo de a y pulsa Aplicar. La ejecución continúa desde este instante sobre la órbita nueva; solo cambia el planeta, que conserva su inclinación, su forma y su lugar a lo largo de la órbita.',
-  'gd.l3-elements.edit-a.ok': 'La órbita tiene ahora a = 2.',
-  'gd.l3-elements.period.title': 'El período nuevo',
-  'gd.l3-elements.period.text':
-    'Lee el período en el instrumento. ¿Cuánto vale, en tiempo de código? (Con a = 1 era 2π, unos 6,28.)',
-  'gd.l3-elements.period.ok': 'Correcto: unos 17,77, que es 2π × 2^1,5.',
-  'gd.l3-elements.period.no':
-    'No del todo. El período es 2π por la raíz cuadrada de a³ dividido entre la masa de la estrella (1 aquí); con a = 2 es 2π × 2,83.',
-  'gd.l3-elements.ratio.title': '¿Qué predicción era la correcta?',
-  'gd.l3-elements.ratio.text':
-    'Compara el período nuevo con el anterior, 2π. ¿En qué factor creció?',
-  'gd.l3-elements.ratio.opt.same': 'Quedó igual',
-  'gd.l3-elements.ratio.opt.double': 'Se duplicó',
-  'gd.l3-elements.ratio.opt.x283': 'Creció en un factor de 2,83',
-  'gd.l3-elements.ratio.opt.x4': 'Creció en un factor de 4',
-  'gd.l3-elements.ratio.ok':
-    'Correcto: 2^1,5 = 2,83. Una órbita mayor es más lenta de dos maneras, un camino más largo y una velocidad menor, y el período crece más deprisa que el tamaño.',
-  'gd.l3-elements.ratio.no':
-    'Compara los dos períodos: 17,77 ÷ 6,28. Un período que fuera con el tamaño se duplicaría; uno que fuera con su cuadrado se multiplicaría por cuatro.',
-  'gd.l3-elements.edit-e.title': 'Aliárgala',
-  'gd.l3-elements.edit-e.text':
-    'Escribe 0,7 en el campo de e y pulsa Aplicar. La órbita conserva su tamaño y su inclinación y se convierte en una elipse alargada.',
-  'gd.l3-elements.edit-e.ok': 'La órbita tiene ahora e = 0,7.',
-  'gd.l3-elements.periapsis.title': 'El acercamiento máximo',
-  'gd.l3-elements.periapsis.text':
-    '¿Cuánto se acerca el planeta a la estrella, en el periapsis? Es a × (1 − e).',
-  'gd.l3-elements.periapsis.ok':
-    'Correcto: 0,6. El apoapsis, el punto más lejano, es a × (1 + e), 3,4.',
-  'gd.l3-elements.periapsis.no':
-    'No del todo. Con a = 2 y e = 0,7, la distancia mínima es 2 × (1 − 0,7).',
-  'gd.l3-elements.edit-i.title': 'Inclínala',
-  'gd.l3-elements.edit-i.text':
-    'Escribe 60 en el campo de i y pulsa Aplicar. La órbita forma ahora un ángulo de 60° con el plano de referencia.',
-  'gd.l3-elements.edit-i.ok': 'La órbita tiene ahora i = 60°.',
+  'gd.l3-elements.predict-period.title':
+    'Predice: cambia el tamaño de la órbita',
+  'gd.l3-elements.predict-period.text':
+    'Vas a cambiar el semieje mayor a por un valor tuyo, dejando lo demás igual. ¿Cómo cambiará el período con él?',
+  'gd.l3-elements.predict-period.opt.same': 'El período no cambia',
+  'gd.l3-elements.predict-period.opt.p1': 'El período cambia en proporción a a',
+  'gd.l3-elements.predict-period.opt.p15':
+    'El período cambia como a elevada a 1,5',
+  'gd.l3-elements.predict-period.opt.p2':
+    'El período cambia como a al cuadrado',
+  'gd.l3-elements.choose-a.title': 'Elige un tamaño tuyo',
+  'gd.l3-elements.choose-a.text':
+    'Elige un valor tuyo para a, entre 0,4 y 4 y al menos 0,25 distinto del valor con que empezó. Escríbelo en el campo de a y pulsa Aplicar. La ejecución continúa desde este instante sobre la órbita nueva; solo cambia el planeta, que conserva su inclinación, su forma y su lugar a lo largo de la órbita. Anota tu valor: lo compararás con el anterior.',
+  'gd.l3-elements.choose-a.ok': 'La órbita tiene un semieje mayor nuevo.',
+  'gd.l3-elements.choose-a.no':
+    'Ese es el valor inicial, está demasiado cerca de él o queda fuera del intervalo. Elige una a entre 0,4 y 4 que difiera al menos 0,25 del valor con que empezó, escríbela en el campo de a y pulsa Aplicar.',
+  'gd.l3-elements.period-of-a.title': 'Tu período nuevo',
+  'gd.l3-elements.period-of-a.text':
+    'Lee el período en el instrumento. ¿Cuánto vale, en tiempo de código? (Con a = 1, al empezar, era 2π, unos 6,28.) Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,1. La necesitarás para tu reflexión final.',
+  'gd.l3-elements.period-of-a.ok':
+    'Correcto. Guarda los dos períodos y los dos valores de a para el paso siguiente.',
+  'gd.l3-elements.period-of-a.no':
+    'No del todo. Lee el período en el instrumento de órbita, después de pulsar Aplicar.',
+  'gd.l3-elements.period-power.title': '¿Qué predicción era la correcta?',
+  'gd.l3-elements.period-power.text':
+    'Divide tu período nuevo entre el anterior, 2π, y tu a nueva entre la anterior, 1. Para tu propio par, ¿qué potencia del cociente de los valores de a da el cociente de los períodos?',
+  'gd.l3-elements.period-power.opt.same': 'El período no cambió',
+  'gd.l3-elements.period-power.opt.p1': 'En proporción a a',
+  'gd.l3-elements.period-power.opt.p15': 'Como a elevada a 1,5',
+  'gd.l3-elements.period-power.opt.p2': 'Como a al cuadrado',
+  'gd.l3-elements.period-power.ok':
+    'Correcto: el período va como a elevada a 1,5, que es la tercera ley de Kepler, T² ∝ a³. Una órbita mayor es más lenta de dos maneras, un camino más largo y una velocidad menor, y por eso el período crece más deprisa que el tamaño.',
+  'gd.l3-elements.period-power.no':
+    'Compara tus dos cocientes, el de los períodos y el de los valores de a. Prueba cada opción con tu propio par: ¿qué potencia del segundo cociente da el primero?',
+  'gd.l3-elements.choose-e.title': 'Aliárgala',
+  'gd.l3-elements.choose-e.text':
+    'Elige un valor tuyo para e, entre 0,1 y 0,9 y al menos 0,15 distinto del valor con que empezó. Escríbelo en el campo de e y pulsa Aplicar. La órbita conserva su tamaño y su inclinación y se alarga más o menos.',
+  'gd.l3-elements.choose-e.ok': 'La órbita tiene una excentricidad nueva.',
+  'gd.l3-elements.choose-e.no':
+    'Elige una e entre 0,1 y 0,9 que difiera al menos 0,15 del valor con que empezó, escríbela en el campo de e y pulsa Aplicar.',
+  'gd.l3-elements.periapsis-dist.title': 'El acercamiento máximo',
+  'gd.l3-elements.periapsis-dist.text':
+    '¿Cuánto se acerca el planeta a la estrella, en el periapsis, en tu órbita? Calcúlalo a partir de tu a y tu e, y compruébalo con el instrumento.',
+  'gd.l3-elements.periapsis-dist.ok':
+    'Correcto. El punto más lejano, el apoapsis, es a × (1 + e).',
+  'gd.l3-elements.periapsis-dist.no':
+    'No del todo. Usa tu propia a y tu propia e, y compara con la distancia del periapsis que lee el instrumento.',
+  'gd.l3-elements.choose-i.title': 'Inclínala',
+  'gd.l3-elements.choose-i.text':
+    'Elige un valor tuyo para i, en grados, entre 1 y 89 y al menos 15 distinto del valor con que empezó. Escríbelo en el campo de i y pulsa Aplicar. La órbita forma ahora tu ángulo con el plano de referencia.',
+  'gd.l3-elements.choose-i.ok': 'La órbita tiene una inclinación nueva.',
+  'gd.l3-elements.choose-i.no':
+    'Elige una i entre 1 y 89 grados que difiera al menos 15 grados del valor con que empezó, escríbela en el campo de i y pulsa Aplicar.',
   'gd.l3-elements.observe.title': 'Mírala de lado',
   'gd.l3-elements.observe.text':
     'En «El cielo, visto por un observador», pon el acimut en −90 y la elevación en 0, y pulsa «Fijar el observador». Este observador mira a lo largo del plano de referencia, desde −y.',
   'gd.l3-elements.observe.ok':
     'El observador está fijado: la figura del cielo muestra la órbita vista a lo largo del plano de referencia.',
-  'gd.l3-elements.height.title': '¿Cuánto sube?',
-  'gd.l3-elements.height.text':
-    'En la tabla del cielo, «Punto más alto en el cielo» da cuánto se eleva la órbita sobre el plano de referencia, en unidades de código. ¿Qué lee?',
-  'gd.l3-elements.height.ok':
-    'Correcto: unos 0,54. Cuánto sube una órbita inclinada depende de su forma y de hacia dónde apunta su periapsis, además de i, así que es menos que a sen i, 1,73.',
-  'gd.l3-elements.height.no':
+  'gd.l3-elements.height-read.title': '¿Cuánto sube?',
+  'gd.l3-elements.height-read.text':
+    'En la tabla del cielo, «Punto más alto en el cielo» da cuánto se eleva la órbita sobre el plano de referencia, en unidades de código. ¿Qué lee para tu órbita? Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,01.',
+  'gd.l3-elements.height-read.ok':
+    'Correcto. Cuánto sube una órbita inclinada depende de su forma y de hacia dónde apunta su periapsis, además de i; no es simplemente a × sen i.',
+  'gd.l3-elements.height-read.no':
     'No del todo. Lee «Punto más alto en el cielo» en la tabla del cielo, con el observador en acimut −90 y elevación 0.',
   'gd.l3-elements.before-node.title': 'Guarda la órbita como está',
   'gd.l3-elements.before-node.text':
     'Pausa y pulsa «Guardar este momento» para anotar la órbita antes del siguiente cambio.',
   'gd.l3-elements.before-node.ok': 'La órbita está guardada.',
-  'gd.l3-elements.edit-node.title': 'Gira el nodo',
-  'gd.l3-elements.edit-node.text':
-    'Escribe 100 en el campo de Ω (era 40) y pulsa Aplicar. La órbita conserva su inclinación y su forma y gira alrededor del eje vertical.',
-  'gd.l3-elements.edit-node.ok': 'El nodo es ahora Ω = 100°.',
+  'gd.l3-elements.choose-node.title': 'Gira el nodo',
+  'gd.l3-elements.choose-node.text':
+    'Elige un valor tuyo para Ω, en grados, al menos 30 distinto del valor con que empezó. Escríbelo en el campo de Ω y pulsa Aplicar. La órbita conserva su inclinación y su forma y gira alrededor del eje vertical.',
+  'gd.l3-elements.choose-node.ok': 'El nodo tiene un valor nuevo.',
+  'gd.l3-elements.choose-node.no':
+    'Elige una Ω que difiera al menos 30 grados del valor con que empezó (los ángulos dan la vuelta: 350 está a 10 de 0), escríbela en el campo de Ω y pulsa Aplicar.',
   'gd.l3-elements.after-node.title': 'Guarda la órbita girada',
   'gd.l3-elements.after-node.text': 'Pulsa «Guardar este momento» otra vez.',
   'gd.l3-elements.after-node.ok': 'La órbita girada está guardada.',
-  'gd.l3-elements.node-tilt.title': '¿Cuánto giró el plano?',
-  'gd.l3-elements.node-tilt.text':
-    'La inclinación no cambió, i = 60° las dos veces, pero el plano de la órbita sí. ¿Qué ángulo hay entre el plano de antes y el de después? Es el ángulo entre las normales de las órbitas, con cos θ = cos²i + sen²i cos ΔΩ.',
-  'gd.l3-elements.node-tilt.ok':
-    'Correcto: unos 51,3°. Girar el nodo 60° con i = 60° gira el plano 51°, porque una inclinación alrededor de otro eje es otro plano.',
-  'gd.l3-elements.node-tilt.no':
-    'No del todo. Con i = 60° y ΔΩ = 60°, cos θ = 0,25 + 0,75 × 0,5.',
+  'gd.l3-elements.plane-turn.title': '¿Cuánto giró el plano?',
+  'gd.l3-elements.plane-turn.text':
+    'La inclinación no cambió, pero el plano de la órbita sí. ¿Qué ángulo hay entre el plano de antes y el de después, según tus dos momentos guardados? Es el ángulo entre las normales de las órbitas, con cos θ = cos²i + sen²i cos ΔΩ.',
+  'gd.l3-elements.plane-turn.ok':
+    'Correcto. Girar el nodo cambia el plano aunque la inclinación siga igual, porque una inclinación alrededor de otro eje es otro plano.',
+  'gd.l3-elements.plane-turn.no':
+    'No del todo. Usa tu propia i y el tamaño de tu giro, ΔΩ, la diferencia entre los dos valores de Ω que guardaste.',
   'gd.l3-elements.predict-flat.title': 'Predice: haz la órbita plana',
   'gd.l3-elements.predict-flat.text':
-    'Vas a poner la inclinación en 0, de modo que la órbita quede en el plano de referencia. Una órbita en el plano no lo atraviesa en ninguna parte, así que dónde está su nodo no significa nada. ¿Qué hará el editor con Ω?',
+    'Vas a poner la inclinación en 0, de modo que la órbita quede en el plano de referencia. El nodo Ω es por donde la órbita sube a través de ese plano. ¿Qué hará el editor con Ω?',
   'gd.l3-elements.predict-flat.opt.kept': 'Conservar la Ω de antes',
   'gd.l3-elements.predict-flat.opt.zero': 'Leer Ω como 0 y pasar el ángulo a ω',
   'gd.l3-elements.edit-flat.title': 'Aplánala',
@@ -579,20 +611,23 @@ export const ES_LAB3DGUIDES = {
     'Correcto: 0, por convención. El nodo es donde la órbita cruza el plano, y una órbita plana nunca lo cruza; la lectura pasa ese ángulo a ω para que la órbita siga descrita. Un modelo plano es uno en el que el nodo no existe.',
   'gd.l3-elements.flat-node.no':
     'Lee Ω en los campos, después de pulsar «Cargar los elementos actuales».',
-  'gd.l3-elements.edit-m.title': 'Mueve el planeta a lo largo de su órbita',
-  'gd.l3-elements.edit-m.text':
-    'Pausa. Escribe 90 en el campo de M y pulsa Aplicar. Solo cambia el lugar del planeta en la órbita; la órbita sigue igual.',
-  'gd.l3-elements.edit-m.ok': 'El planeta está en M = 90°.',
+  'gd.l3-elements.choose-m.title': 'Mueve el planeta a lo largo de su órbita',
+  'gd.l3-elements.choose-m.text':
+    'Pausa. Elige un valor tuyo para M, en grados, al menos 30 distinto de 90. Escríbelo en el campo de M y pulsa Aplicar. Solo cambia el lugar del planeta en la órbita; la órbita sigue igual.',
+  'gd.l3-elements.choose-m.ok':
+    'El planeta está en un lugar nuevo de su órbita.',
+  'gd.l3-elements.choose-m.no':
+    'Elige una M que difiera al menos 30 grados de 90 (los ángulos dan la vuelta), escríbela en el campo de M y pulsa Aplicar, con la ejecución en pausa.',
   'gd.l3-elements.kept-m.title': 'Guarda este momento',
   'gd.l3-elements.kept-m.text': 'Pulsa «Guardar este momento».',
   'gd.l3-elements.kept-m.ok': 'El momento está guardado.',
-  'gd.l3-elements.distance.title': '¿A qué distancia de la estrella?',
-  'gd.l3-elements.distance.text':
-    '¿A qué distancia de la estrella está el planeta en este momento, en unidades de código? Es a × (1 − e cos E), donde E resuelve M = E − e sen E.',
-  'gd.l3-elements.distance.ok':
-    'Correcto: unos 2,77, ya más lejos que a, 2. Un cuarto de órbita en tiempo lleva al planeta más de un cuarto del camino, porque se mueve más deprisa cerca de la estrella.',
-  'gd.l3-elements.distance.no':
-    'No del todo. Resuelve E − 0,7 sen E = π/2 para E (unos 2,15) y calcula 2 × (1 − 0,7 cos E). O lee la distancia en el instrumento de órbita.',
+  'gd.l3-elements.distance-read.title': '¿A qué distancia de la estrella?',
+  'gd.l3-elements.distance-read.text':
+    '¿A qué distancia de la estrella está el planeta en el momento que guardaste, en unidades de código? Calcúlalo a partir de tu a, tu e y tu M, y compáralo con el instrumento de órbita.',
+  'gd.l3-elements.distance-read.ok':
+    'Correcto. La distancia cambia según dónde esté el planeta en su órbita: va del acercamiento máximo al punto más lejano.',
+  'gd.l3-elements.distance-read.no':
+    'No del todo. Usa los elementos del momento que guardaste y compara con la distancia que lee el instrumento de órbita.',
   'gd.l3-elements.flat.title':
     'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-elements.flat.text':
@@ -600,6 +635,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-elements.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-elements.limits.text':
     'Los elementos aquí son osculadores: la órbita de dos cuerpos que seguiría el planeta si la atracción de todo lo demás cesara en este instante. En el modo de ejecución solo Kepler esa es exactamente la órbita que se sigue para siempre. En el modo de ejecución N cuerpos, los demás cuerpos atraen al planeta y los elementos se desplazan; el editor cambia solo el cuerpo que eliges y lo que lo orbita. La estrella y todos los demás cuerpos quedan bit a bit como estaban.',
+  'gd.l3-elements.reflect.title': 'Tu reflexión',
+  'gd.l3-elements.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué valores elegiste para los elementos, y por qué? ¿Qué observaste que hacía cada uno a la órbita, y qué potencia llevó tu par de tamaños a tu par de períodos? ¿Qué deduces sobre lo que controla cada uno de los seis números, y sobre lo que le pasa a Ω cuando una órbita es plana? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-frames
   'gd.l3-frames.title': 'Cambiar de marco',
@@ -616,8 +654,8 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-frames.i-system.title':
     'La inclinación del planeta b respecto de la eclíptica',
   'gd.l3-frames.i-system.text':
-    '¿Cuál es la inclinación del planeta b, en grados, en los ejes propios del sistema?',
-  'gd.l3-frames.i-system.ok': 'Correcto: 8°.',
+    '¿Cuál es la inclinación del planeta b, en grados, en los ejes propios del sistema? Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,1°. La necesitarás para tu reflexión final.',
+  'gd.l3-frames.i-system.ok': 'Correcto.',
   'gd.l3-frames.i-system.no':
     'No del todo. Lee i en la lectura, con el plano de referencia en los ejes propios del sistema.',
   'gd.l3-frames.predict-eq.title': 'Predice: mídela desde el ecuador',
@@ -634,7 +672,7 @@ export const ES_LAB3DGUIDES = {
     'La inclinación del planeta b respecto del ecuador',
   'gd.l3-frames.i-eq.text': '¿Cuál es ahora la inclinación del planeta b?',
   'gd.l3-frames.i-eq.ok':
-    'Correcto: unos 30,0°. Ni 8° + 23,44° ni 23,44° − 8°: los nodos de los dos planos deciden cómo se combinan las inclinaciones.',
+    'Correcto. No es ni la suma ni la diferencia de las dos inclinaciones: los nodos de los dos planos deciden cómo se combinan.',
   'gd.l3-frames.i-eq.no':
     'No del todo. Vuelve a leer i en la lectura, con el plano ecuatorial elegido.',
   'gd.l3-frames.larger.title': '¿Qué predicción era la correcta?',
@@ -657,6 +695,12 @@ export const ES_LAB3DGUIDES = {
     'Correcto: i, Ω y ω. Girar los ejes no cambia el tamaño de una órbita (a), su forma (e) ni dónde está el planeta a lo largo de ella (M); cambia los ángulos que sitúan el plano de la órbita y su eje mayor.',
   'gd.l3-frames.changed.no':
     'Compara a, e y M en los ejes del sistema y en el plano ecuatorial. ¿Cuáles de los seis difieren?',
+  'gd.l3-frames.predict-inv.title':
+    'Predice: qué órbita queda más cerca del plano invariable',
+  'gd.l3-frames.predict-inv.text':
+    'Vas a medir las dos órbitas desde el plano invariable, el plano perpendicular al momento angular total de los planetas. Con las masas que da la introducción, ¿la órbita de qué planeta quedará más cerca de ese plano?',
+  'gd.l3-frames.predict-inv.opt.b': 'El planeta b, el ligero',
+  'gd.l3-frames.predict-inv.opt.c': 'El planeta c, el pesado',
   'gd.l3-frames.plane-inv.title': 'Elige el plano invariable',
   'gd.l3-frames.plane-inv.text':
     'En «Plano de referencia», elige «Plano invariable (momento angular total)». El momento angular total de los cuerpos respecto de su centro de masa apunta a lo largo de su eje +z, y no cambia en un sistema aislado.',
@@ -664,20 +708,19 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-frames.i-b-inv.title': 'El planeta b desde el plano invariable',
   'gd.l3-frames.i-b-inv.text':
     '¿Cuál es ahora la inclinación del planeta b, en grados?',
-  'gd.l3-frames.i-b-inv.ok': 'Correcto: unos 13,3°.',
+  'gd.l3-frames.i-b-inv.ok': 'Correcto.',
   'gd.l3-frames.i-b-inv.no':
     'No del todo. Lee i del planeta b, con el plano invariable elegido.',
   'gd.l3-frames.i-c-inv.title': 'El planeta c desde el plano invariable',
   'gd.l3-frames.i-c-inv.text':
-    'Pon el instrumento «Órbita» sobre el planeta c. ¿Cuál es ahora su inclinación?',
-  'gd.l3-frames.i-c-inv.ok':
-    'Correcto: unos 0,23°. El planeta pesado lleva casi todo el momento angular, así que el plano invariable es casi su propio plano.',
+    'Pon el instrumento «Órbita» sobre el planeta c. ¿Cuál es ahora su inclinación? Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,05°.',
+  'gd.l3-frames.i-c-inv.ok': 'Correcto.',
   'gd.l3-frames.i-c-inv.no':
     'No del todo. Pon el instrumento sobre el planeta c y lee i, con el plano invariable elegido.',
   'gd.l3-frames.closer.title':
     '¿Qué órbita queda más cerca del plano invariable?',
   'gd.l3-frames.closer.text':
-    '¿La órbita de qué planeta está más cerca del plano invariable?',
+    'Compara tu predicción, que aparece encima, con las dos inclinaciones que leíste desde el plano invariable. ¿La órbita de qué planeta está más cerca de él?',
   'gd.l3-frames.closer.opt.b': 'El planeta b, el ligero',
   'gd.l3-frames.closer.opt.c': 'El planeta c, el pesado',
   'gd.l3-frames.closer.ok':
@@ -693,7 +736,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-frames.i-sky.text':
     'Pon el instrumento «Órbita» sobre el planeta b. ¿Cuál es su inclinación respecto de la dirección de frente de este observador?',
   'gd.l3-frames.i-sky.ok':
-    'Correcto: unos 83,9°. Una inclinación de 90° sería de canto; esta órbita se ve casi, pero no exactamente, a lo largo de su plano.',
+    'Correcto. Una inclinación de 90° sería de canto; esta órbita se ve casi, pero no exactamente, a lo largo de su plano.',
   'gd.l3-frames.i-sky.no':
     'No del todo. Lee i del planeta b, con el cielo del observador elegido.',
   'gd.l3-frames.flat.title': 'Lo que un modelo plano conserva y lo que pierde',
@@ -702,6 +745,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-frames.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-frames.limits.text':
     'Los planos aquí son ejes fijos, girados al leer. El plano invariable se calcula a partir del momento angular de los cuerpos respecto de su centro de masa; el plano ecuatorial usa la oblicuidad de J2000 y vale solo para sistemas en unidades solares. El modo de ejecución solo Kepler mantiene fija cada órbita, así que no puede mostrar que los planetas se tiran de los planos el uno al otro. En el modo de ejecución N cuerpos el nodo del planeta b gira en el plano invariable, retrocediendo unos 1,27 grados cada 100 órbitas del planeta interior, algo que una ejecución solo Kepler no puede mostrar.',
+  'gd.l3-frames.reflect.title': 'Tu reflexión',
+  'gd.l3-frames.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Desde qué planos mediste, y qué pusiste o elegiste? ¿Qué observaste que pasaba con las inclinaciones, y qué órbita quedó más cerca del plano invariable en comparación con tu predicción? ¿Qué deduces sobre lo que significa una inclinación sin su plano de referencia? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra la tabla, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-seen
   'gd.l3-seen.title': 'Visto desde aquí',

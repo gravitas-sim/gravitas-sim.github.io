@@ -120,19 +120,29 @@ test.describe('the 3-D lab’s guided investigations', () => {
     await choose(page, 'narrower');
     await expect(say(page)).toContainText('Right.');
     await next(page);
+    // The tilt is estimated from the 3-D view before anything is read.
+    await expect(title(page)).toHaveText('Estimate the tilt');
+    await expect(page.locator('#l3-guide')).not.toContainText('40');
+    await choose(page, 'mid');
+    await expect(say(page)).toContainText('Recorded');
+    await next(page);
     await doIt(page);
     await expect(say(page)).toContainText(
       'The orbit instrument is on the secondary.'
     );
     await pause(page);
     await next(page);
+    // The estimate is shown beside the reading.
+    await expect(page.locator('#l3-guide-prior')).toHaveText(
+      'Your prediction: About 25° to 55°'
+    );
     await answer(page, await orbitCell(page, 'secondary', 3));
-    await expect(say(page)).toContainText('Right: 40°');
+    await expect(say(page)).toContainText('Right: the angle between');
     await next(page);
     await answer(page, '120');
     await expect(say(page)).toContainText('Not quite');
     await answer(page, await orbitCell(page, 'secondary', 4));
-    await expect(say(page)).toContainText('Right: 30°');
+    await expect(say(page)).toContainText('Right. With the inclination');
     await next(page);
     await doIt(page);
     await expect(page.locator('#l3-preset')).toHaveValue('edgeOn');
@@ -323,20 +333,70 @@ test.describe('the 3-D lab’s guided investigations', () => {
     await doIt(page);
     await expect(page.locator('#l3-orbit-panel')).toBeVisible();
     await next(page);
-    await choose(page, 'x283');
+    await choose(page, 'p1');
     await expect(say(page)).toContainText('Recorded');
     await next(page);
-    // The reader's own path: type a in the editor and press Apply.
+    // The step names a range and a margin, not a value.
+    await expect(page.locator('#l3-guide')).toContainText('of your own');
+    await expect(page.locator('#l3-guide')).not.toContainText('Type 2');
+    // The reader's own path: type a in the editor and press Apply. The
+    // starting value is refused with the step's own message ...
     await page.locator('#l3o-load').click();
-    await page.locator('#l3o-fields input').first().fill('2');
+    await page.locator('#l3o-apply').click();
+    await expect(say(page)).toContainText('too close to it');
+    // ... and a value of the reader's own is taken.
+    await page.locator('#l3o-load').click();
+    await page.locator('#l3o-fields input').first().fill('2.5');
     await page.locator('#l3o-apply').click();
     await expect(page.locator('#l3o-say')).toContainText('Applied');
+    await expect(say(page)).toContainText(
+      'The orbit has a new semi-major axis'
+    );
     await next(page);
-    await answer(page, '17.77');
-    await expect(say(page)).toContainText('Right: about 17.77');
+    // The answer follows that value: 2 pi times 2.5 to the power 1.5.
+    await answer(page, '24.84');
+    await expect(say(page)).toContainText('Right. Keep both periods');
     await next(page);
-    await choose(page, 'x283');
-    await expect(say(page)).toContainText('Right: 2^1.5');
+    // The reader's earlier prediction is shown, and the power is found from their own pair.
+    await expect(page.locator('#l3-guide-prior')).toHaveText(
+      'Your prediction: The period changes in proportion to a'
+    );
+    await choose(page, 'p1');
+    await expect(say(page)).toContainText('Compare your two ratios');
+    await choose(page, 'p15');
+    await expect(say(page)).toContainText(
+      'Right: the period goes as a to the power 1.5'
+    );
+  });
+
+  test('a closing reflection is typed, saved and carried by the report', async ({
+    page,
+  }) => {
+    await openGuide(page, 'l3-planes');
+    await page.locator('#l3-guide nav summary').click();
+    await page.locator('nav button[data-at="13"]').click();
+    await expect(title(page)).toHaveText('Your reflection');
+    const text = Array.from({ length: 30 }, (_, k) => `word${k}`).join(' ');
+    await page.locator('#l3-guide-text').fill('Too short.');
+    await page.locator('#l3-guide-save-text').click();
+    await expect(say(page)).toContainText('at least 25 words');
+    await page.locator('#l3-guide-text').fill(text);
+    await page.locator('#l3-guide-save-text').click();
+    await expect(say(page)).toContainText('nobody marks it');
+    await page.locator('#l3-guide-finish').click();
+    await expect(page.locator('#l3-guide')).toContainText('word29');
+    const [d] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#l3-guide-save').click(),
+    ]);
+    const r = JSON.parse(readFileSync(await d.path(), 'utf8'));
+    expect(r.curriculum).toBe('1.2.0');
+    expect(r.steps.at(-1)).toEqual({
+      step: 'reflect',
+      kind: 'explain',
+      typed: text,
+      passed: true,
+    });
   });
 
   test('a libration is refused in the Kepler-only mode, by the lab, and runs in N-body', async ({
@@ -450,12 +510,12 @@ test.describe('the 3-D lab’s guided investigations', () => {
     });
     await openGuide(page, 'l3-planes');
     expect(await page.evaluate(() => window.gravitasLab3d.webgl)).toBe(false);
-    for (let n = 0; n < 5; n++) await next(page);
+    for (let n = 0; n < 6; n++) await next(page);
     await doIt(page);
     await pause(page);
     await next(page);
     await answer(page, await orbitCell(page, 'secondary', 3));
-    await expect(say(page)).toContainText('Right: 40°');
+    await expect(say(page)).toContainText('Right: the angle between');
   });
 
   test('reads in Spanish, passes axe in both languages and fits a phone', async ({

@@ -33,12 +33,20 @@
 //
 // A step is `path: 'both'` or `'advanced'`, as in the Observatory's suites.
 // Its words are `gd.<guide>.<step>.title`, `.text`, `.ok` and `.no`, and a
-// choice's options `.opt.<option>`, in js/i18n/{en,es}.lab3dGuides.js. The
-// runner is js/lab3d/view/guidePanel.js; tests/lab3dGuides.test.js checks
-// every step against these rules and every answer against a reference run.
+// choice's options `.opt.<option>`, in js/i18n/{en,es}.lab3dGuides.js. An
+// `explain` step is a written reflection: at least `minWords` words, recorded
+// in the report and never marked, with a title and a text and nothing else.
+// A step's `answers` names an earlier prediction whose choice the step shows
+// beside its own task. A guide's `retired` map is the task-change contract's
+// (a revised step takes a new id; the old id keeps its saved answer, shown as
+// an earlier version). The data of l3-planes, l3-elements and l3-frames is in
+// ./data.js. The runner is js/lab3d/view/guidePanel.js;
+// tests/lab3dGuides.test.js checks every step against these rules and every
+// answer against a reference run.
 // =============================================================================
 
 import { fromElements } from '../elements.js';
+import { ELEMENTS, FRAMES, PLANES } from './data.js';
 import { FORMAT, gravityOf } from '../state.js';
 import {
   apparentEllipse,
@@ -53,7 +61,7 @@ import {
   transitOf,
 } from '../view/instruments.js';
 
-export const CURRICULUM_VERSION = '1.1.0';
+export const CURRICULUM_VERSION = '1.2.0';
 
 /**
  * The run modes a step may declare (js/lab3d/runModes.js): the physical mode
@@ -504,10 +512,20 @@ export function evaluateCheck(check, c, step) {
     case 'elements': {
       const el = orbitOf(c.now(check.target), check.body, c.G);
       if (!el) return false;
-      const v =
-        check.quantity === 'a' || check.quantity === 'e'
-          ? el[check.quantity]
-          : turn(el[check.quantity]);
+      const linear = check.quantity === 'a' || check.quantity === 'e';
+      const v = linear ? el[check.quantity] : turn(el[check.quantity]);
+      // `any`: a value of the reader's own, inside the editor's range and
+      // moved off the starting value by at least a margin (round the circle
+      // for an angle); `value` and `tolerance` are for a value the step names.
+      if (check.any) {
+        const { from, margin, min, max } = check.any;
+        const away = Math.abs(v - from);
+        return (
+          v >= min - 1e-9 &&
+          v <= max + 1e-9 &&
+          (linear ? away : Math.min(away, 360 - away)) >= margin
+        );
+      }
       return Math.abs(v - check.value) <= check.tolerance;
     }
     default:
@@ -814,17 +832,14 @@ export const CORRECT = {
     if (b === null) return null;
     return b * STAR_RADIUS < 10 * (STAR_RADIUS + PLANET_RADIUS) ? 'yes' : 'no';
   },
-  // l3-elements: the period against a = 1, by Kepler's third law (a^1.5)
-  periodRatio: c => {
+  // l3-elements: the power that takes the reader's own a (against a = 1) to
+  // their period, from the pair they made; null until a is off 1 by a fifth,
+  // where the powers cannot be told apart.
+  periodPower: c => {
     const el = orbitOf(c.now('el-start'), 'planet', c.G);
-    return el
-      ? nearest(el.period / PERIOD_AT_ONE(c), {
-          same: 1,
-          double: 2,
-          x283: 2 ** 1.5,
-          x4: 4,
-        })
-      : null;
+    if (!el || Math.abs(Math.log(el.a)) < 0.2) return null;
+    const p = Math.log(el.period / PERIOD_AT_ONE(c)) / Math.log(el.a);
+    return nearest(p, { same: 0, p1: 1, p15: 1.5, p2: 2 });
   },
   flatNode: c => {
     const el = orbitOf(c.now('el-start'), 'planet', c.G);
@@ -926,103 +941,7 @@ export const CORRECT = {
  * moment the reader chooses, for answers that read it.
  */
 export const GUIDES = [
-  {
-    id: 'l3-planes',
-    mode: 'nbody',
-    minutes: { intro: 20, advanced: 30 },
-    // The depths it can be read at (DEPTH.md): the introductory path is the
-    // core, the advanced path is the advanced depth.
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'predict-shape',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'narrower', 'circle'],
-        correct: null,
-      },
-      {
-        id: 'open',
-        kind: 'do',
-        path: 'both',
-        go: { open: 'R1', set: { preset: 'top', tool: 'none' } },
-        check: { kind: 'look', target: 'R1', preset: 'top' },
-      },
-      {
-        id: 'play',
-        kind: 'do',
-        path: 'both',
-        go: { play: true },
-        check: { kind: 'played', target: 'R1', body: 'secondary', orbits: 1 },
-      },
-      {
-        id: 'shape',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'narrower', 'circle'],
-        correct: 'narrower',
-        answers: 'predict-shape',
-      },
-      {
-        id: 'orbit-tool',
-        kind: 'do',
-        path: 'both',
-        go: { set: { tool: 'elements', a: 'secondary' } },
-        check: { kind: 'tool', target: 'R1', tool: 'elements', a: 'secondary' },
-      },
-      {
-        id: 'inclination',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'inclination', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'node',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'node', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'edge-on',
-        kind: 'do',
-        path: 'both',
-        go: { set: { preset: 'edgeOn', follow: 'secondary' } },
-        check: { kind: 'look', target: 'R1', preset: 'edgeOn' },
-      },
-      {
-        id: 'edge-shape',
-        kind: 'choose',
-        path: 'both',
-        options: ['line', 'ellipse', 'circle'],
-        correct: 'line',
-      },
-      {
-        id: 'periapsis',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'periapsis', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'frame',
-        kind: 'do',
-        path: 'advanced',
-        go: { set: { frame: 'body:primary' } },
-        check: { kind: 'frame', target: 'R1', frame: 'body:primary' },
-      },
-      {
-        id: 'frame-elements',
-        kind: 'choose',
-        path: 'advanced',
-        options: ['unchanged', 'changed'],
-        correct: 'unchanged',
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
+  PLANES,
   {
     id: 'l3-eclipse',
     mode: 'nbody',
@@ -1375,337 +1294,8 @@ export const GUIDES = [
   },
 
   // --- Curriculum II (Prompt 271) ---------------------------------------------------
-  {
-    id: 'l3-elements',
-    mode: 'kepler',
-    minutes: { intro: 30, advanced: 40 },
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open',
-        kind: 'do',
-        path: 'both',
-        go: { open: 'el-start', set: { tool: 'elements', a: 'planet' } },
-        check: {
-          kind: 'tool',
-          target: 'el-start',
-          tool: 'elements',
-          a: 'planet',
-        },
-      },
-      {
-        id: 'panel',
-        kind: 'do',
-        path: 'both',
-        go: { panel: true },
-        check: { kind: 'panel' },
-      },
-      {
-        id: 'predict-a',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'double', 'x283', 'x4'],
-        correct: null,
-      },
-      {
-        id: 'edit-a',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { a: 2 } } },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'a',
-          value: 2,
-          tolerance: 0.01,
-        },
-      },
-      {
-        id: 'period',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'period', tolerance: 0.1, unit: ANSWER_UNIT.none },
-      },
-      {
-        id: 'ratio',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'double', 'x283', 'x4'],
-        correct: { answer: 'periodRatio' },
-        answers: 'predict-a',
-      },
-      {
-        id: 'edit-e',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { e: 0.7 } } },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'e',
-          value: 0.7,
-          tolerance: 0.005,
-        },
-      },
-      {
-        id: 'periapsis',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'periapsisDistance',
-          tolerance: 0.01,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      {
-        id: 'edit-i',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { i: 60 } } },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'i',
-          value: 60,
-          tolerance: 0.5,
-        },
-      },
-      {
-        id: 'observe',
-        kind: 'do',
-        path: 'both',
-        go: { observer: { az: -90, el: 0 } },
-        check: { kind: 'observer', az: -90, el: 0 },
-      },
-      {
-        id: 'height',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'maxHeight',
-          tolerance: 0.01,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      {
-        id: 'before-node',
-        kind: 'do',
-        path: 'advanced',
-        record: true,
-        go: { pause: true },
-        check: { kind: 'recorded', target: 'el-start' },
-      },
-      {
-        id: 'edit-node',
-        kind: 'do',
-        path: 'advanced',
-        go: { edit: { planet: { Omega: 100 } }, pause: true },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'Omega',
-          value: 100,
-          tolerance: 0.5,
-        },
-      },
-      {
-        id: 'after-node',
-        kind: 'do',
-        path: 'advanced',
-        record: true,
-        check: { kind: 'recorded', target: 'el-start' },
-      },
-      {
-        id: 'node-tilt',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'nodeTilt', tolerance: 0.3, unit: 'deg' },
-      },
-      {
-        id: 'predict-flat',
-        kind: 'choose',
-        path: 'both',
-        options: ['kept', 'zero'],
-        correct: null,
-      },
-      {
-        id: 'edit-flat',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { i: 0 } } },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'i',
-          value: 0,
-          tolerance: 0.05,
-        },
-      },
-      {
-        id: 'flat-omega',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'flatOmega', tolerance: 0.5, unit: 'deg' },
-      },
-      {
-        id: 'flat-node',
-        kind: 'choose',
-        path: 'both',
-        options: ['kept', 'zero'],
-        correct: { answer: 'flatNode' },
-        answers: 'predict-flat',
-      },
-      {
-        id: 'edit-m',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { M: 90 } }, pause: true },
-        check: {
-          kind: 'elements',
-          target: 'el-start',
-          body: 'planet',
-          quantity: 'M',
-          value: 90,
-          tolerance: 0.5,
-        },
-      },
-      {
-        id: 'kept-m',
-        kind: 'do',
-        path: 'both',
-        record: true,
-        check: { kind: 'recorded', target: 'el-start' },
-      },
-      {
-        id: 'distance',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'distanceKept',
-          tolerance: 0.02,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
-  {
-    id: 'l3-frames',
-    mode: 'kepler',
-    minutes: { intro: 25, advanced: 35 },
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'frames-solar',
-          set: { tool: 'elements', a: 'b', plane: 'system' },
-        },
-        check: {
-          kind: 'tool',
-          target: 'frames-solar',
-          tool: 'elements',
-          a: 'b',
-        },
-      },
-      {
-        id: 'i-system',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'incBsys', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'predict-eq',
-        kind: 'choose',
-        path: 'both',
-        options: ['smaller', 'same', 'larger'],
-        correct: null,
-      },
-      {
-        id: 'plane-eq',
-        kind: 'do',
-        path: 'both',
-        go: { set: { plane: 'equatorial' } },
-        check: { kind: 'plane', target: 'frames-solar', plane: 'equatorial' },
-      },
-      {
-        id: 'i-eq',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'incBeq', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'larger',
-        kind: 'choose',
-        path: 'both',
-        options: ['smaller', 'same', 'larger'],
-        correct: { answer: 'equatorialLarger' },
-        answers: 'predict-eq',
-      },
-      {
-        id: 'changed',
-        kind: 'choose',
-        path: 'both',
-        options: ['all', 'three', 'one'],
-        correct: { answer: 'changedSet' },
-      },
-      {
-        id: 'plane-inv',
-        kind: 'do',
-        path: 'both',
-        go: { set: { plane: 'invariable' } },
-        check: { kind: 'plane', target: 'frames-solar', plane: 'invariable' },
-      },
-      {
-        id: 'i-b-inv',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'incBinv', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'i-c-inv',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'incCinv', tolerance: 0.05, unit: 'deg' },
-      },
-      {
-        id: 'closer',
-        kind: 'choose',
-        path: 'both',
-        options: ['b', 'c'],
-        correct: { answer: 'closerToInvariable' },
-      },
-      {
-        id: 'plane-sky',
-        kind: 'do',
-        path: 'advanced',
-        go: { observer: { az: -90, el: 0 }, set: { plane: 'sky' } },
-        check: { kind: 'plane', target: 'frames-solar', plane: 'sky' },
-      },
-      {
-        id: 'i-sky',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'incBsky', tolerance: 0.1, unit: 'deg' },
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
+  ELEMENTS,
+  FRAMES,
   {
     id: 'l3-seen',
     mode: 'kepler',

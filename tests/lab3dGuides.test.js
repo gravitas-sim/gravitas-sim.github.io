@@ -1,3 +1,4 @@
+/* global document, localStorage */
 // =============================================================================
 // The 3-D curriculum: its rules, its words, its key and its physics
 // -----------------------------------------------------------------------------
@@ -10,6 +11,7 @@
 // =============================================================================
 
 import { describe, test, expect } from '@jest/globals';
+import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import process from 'node:process';
 import { TextDecoder } from 'node:util';
@@ -21,9 +23,16 @@ import {
   PLANET_RADIUS,
   STAR_RADIUS,
   TARGETS,
+  CURRICULUM_VERSION,
   evaluateCheck,
 } from '../js/lab3d/guides/curriculum.js';
-import { reportOf, REPORT_FORMAT } from '../js/lab3d/view/guidePanel.js';
+import {
+  createGuidePanel,
+  readProgress,
+  reportOf,
+  REPORT_FORMAT,
+  REPORT_VERSION,
+} from '../js/lab3d/view/guidePanel.js';
 import { stepsOn } from '../js/observatory/guides/core.js';
 import { REFERENCES } from '../js/lab3d/references.js';
 import { EN_LAB3DGUIDES } from '../js/i18n/en.lab3dGuides.js';
@@ -32,7 +41,7 @@ import { LAB3D_KEY } from '../js/data/lab3dAnswerKey.js';
 import { lab3dAnswerKey, lab3dInstructorGuide } from '../js/lab3dGuideDocs.js';
 
 const DEG = Math.PI / 180;
-const KINDS = ['read', 'do', 'answer', 'choose'];
+const KINDS = ['read', 'do', 'answer', 'choose', 'explain'];
 const CHECKS = [
   'opened',
   'look',
@@ -60,8 +69,18 @@ describe('the guides are well formed', () => {
     // The advanced path only adds: every introductory step is on it.
     const adv = stepsOn(g, 'advanced').map(s => s.id);
     for (const s of stepsOn(g, 'intro')) expect(adv).toContain(s.id);
-    // Each ends by saying what a flat model keeps and where the model stops.
-    expect(ids.slice(-2)).toEqual(['flat', 'limits']);
+    // Each ends by saying what a flat model keeps and where the model stops,
+    // and may close with one written reflection after that.
+    const reflections = g.steps.filter(s => s.kind === 'explain');
+    expect(reflections.length).toBeLessThanOrEqual(1);
+    expect(
+      ids.filter(id => !reflections.some(r => r.id === id)).slice(-2)
+    ).toEqual(['flat', 'limits']);
+    if (reflections.length) {
+      expect(ids.at(-1)).toBe(reflections[0].id);
+      expect(reflections[0]).toMatchObject({ path: 'both' });
+      expect(reflections[0].minWords).toBeGreaterThan(0);
+    }
     for (const [n, s] of g.steps.entries()) {
       expect(KINDS).toContain(s.kind);
       expect(['both', 'advanced']).toContain(s.path);
@@ -90,6 +109,29 @@ describe('the guides are well formed', () => {
           expect(g.steps[p].options).toEqual(s.options);
         }
       }
+      // A reading can set an earlier prediction beside it, and a prediction
+      // an answer step reads back is one the reader made before it.
+      if (s.kind === 'answer' && s.answers) {
+        const p = g.steps.findIndex(q => q.id === s.answers);
+        expect(p).toBeGreaterThanOrEqual(0);
+        expect(p).toBeLessThan(n);
+        expect(g.steps[p]).toMatchObject({ kind: 'choose', correct: null });
+      }
+      // A value of the reader's own is held to a range and to a margin, and
+      // what "Do it for me" applies passes the same check.
+      if (s.kind === 'do' && s.check?.any) {
+        const { from, margin, min, max } = s.check.any;
+        const q = s.check.quantity;
+        const v = s.go.edit.planet[q];
+        const d = Math.abs(v - from);
+        expect(min).toBeLessThan(max);
+        expect(from >= min && from <= max).toBe(true);
+        expect(v >= min && v <= max).toBe(true);
+        expect(
+          ['a', 'e'].includes(q) ? d : Math.min(d, 360 - d)
+        ).toBeGreaterThanOrEqual(margin);
+      }
+      if (s.kind === 'explain') expect(s.minWords).toBeGreaterThan(0);
     }
     // Every guide asks for a prediction, has the reader change something,
     // and measures.
@@ -109,6 +151,8 @@ describe('every step has its words in both languages', () => {
       const b = `gd.${g.id}.${s.id}`;
       need.push(`${b}.title`, `${b}.text`);
       if (s.kind === 'do') need.push(`${b}.ok`);
+      // A step that takes a value of the reader's own says why one is refused.
+      if (s.kind === 'do' && s.check.any) need.push(`${b}.no`);
       if (s.kind === 'answer') need.push(`${b}.ok`, `${b}.no`);
       if (s.kind === 'choose') {
         for (const o of s.options) need.push(`${b}.opt.${o}`);
@@ -365,5 +409,439 @@ describe('the instructor documents', () => {
     expect(answers.startsWith('%PDF')).toBe(true);
     expect(guide).toContain('/3d/?guide=l3-kozai');
     expect(guide).not.toContain('/observatory/?guide=l3');
+  });
+});
+
+// --- Prompt-free names: the reader's own edits, predictions shown back, and the reflection
+
+const guide = id => GUIDES.find(g => g.id === id);
+const REVISED = ['l3-planes', 'l3-elements', 'l3-frames'];
+
+describe('a value of the reader’s own', () => {
+  const lab = (a, G = 1) => ({
+    state: {
+      system: 'el-start',
+      ids: ['star', 'planet'],
+      mode: 'kepler',
+      t0: 0,
+      tau: 0,
+    },
+    G,
+    // A circular orbit of radius a about a star of mass 1, in the plane.
+    now: () => ({
+      ids: ['star', 'planet'],
+      alive: [1, 1],
+      m: [1, 1e-6],
+      x: [0, 0, 0, a, 0, 0],
+      v: [0, 0, 0, 0, Math.sqrt(1 / a), 0],
+      t: 0,
+    }),
+    recorded: () => null,
+  });
+  const step = id => guide('l3-elements').steps.find(s => s.id === id);
+
+  test('any value inside the range and off the start by the margin passes', () => {
+    const { check } = step('choose-a');
+    for (const a of [0.5, 0.7, 1.3, 2, 3.9]) {
+      expect(evaluateCheck(check, lab(a), step('choose-a'))).toBe(true);
+    }
+  });
+  test('a no-op edit, a value too near the start and one out of range are refused', () => {
+    const { check } = step('choose-a');
+    for (const a of [1, 1.1, 0.9, 4.5, 0.2])
+      expect(evaluateCheck(check, lab(a), step('choose-a'))).toBe(false);
+  });
+  test('the answers follow the reader’s own value', () => {
+    for (const a of [0.5, 2, 3]) {
+      const c = lab(a);
+      expect(ANSWERS.period(c)).toBeCloseTo(2 * Math.PI * a ** 1.5, 3);
+      expect(CORRECT.periodPower(c)).toBe('p15');
+    }
+    // Off its start by less than a fifth, the powers cannot be told apart.
+    expect(CORRECT.periodPower(lab(1.1))).toBeNull();
+  });
+  test('an angle is off its start the short way round', () => {
+    const { check } = step('choose-node');
+    const at = O => ({
+      state: { system: 'el-start', ids: ['star', 'planet'], mode: 'kepler' },
+      G: 1,
+      now: () => {
+        // An orbit inclined 30°, node O degrees, from elements.
+        const i = 30 * DEG;
+        const w = O * DEG;
+        const n = [Math.cos(w), Math.sin(w), 0];
+        const v = [
+          -Math.sin(w) * Math.cos(i),
+          Math.cos(w) * Math.cos(i),
+          Math.sin(i),
+        ];
+        return {
+          ids: ['star', 'planet'],
+          alive: [1, 1],
+          m: [1, 1e-6],
+          x: [0, 0, 0, ...n],
+          v: [0, 0, 0, ...v],
+          t: 0,
+        };
+      },
+      recorded: () => null,
+    });
+    expect(evaluateCheck(check, at(40), step('choose-node'))).toBe(false);
+    expect(evaluateCheck(check, at(60), step('choose-node'))).toBe(false);
+    expect(evaluateCheck(check, at(100), step('choose-node'))).toBe(true);
+    expect(evaluateCheck(check, at(350), step('choose-node'))).toBe(true);
+  });
+  test('no edit value is dictated in the text of l3-elements', () => {
+    const g = guide('l3-elements');
+    for (const s of g.steps.filter(q => q.id.startsWith('choose-'))) {
+      const words = EN_LAB3DGUIDES[`gd.l3-elements.${s.id}.text`];
+      // The step names a range and a margin, never "type 2".
+      expect(words).toMatch(/of your own/);
+      expect(words).not.toMatch(/\bType \d/);
+    }
+  });
+  test('l3-planes does not state the tilt before the reader has read it', () => {
+    for (const id of ['predict-shape', 'estimate-tilt'])
+      expect(EN_LAB3DGUIDES[`gd.l3-planes.${id}.text`]).not.toMatch(/\b40\b/);
+  });
+});
+
+describe('the closing reflection and the prediction shown back', () => {
+  const fakeLab = () => {
+    const state = {
+      system: 'R1',
+      ids: ['primary', 'secondary'],
+      mode: 'nbody',
+    };
+    return {
+      language: () => 'en',
+      addSystems: () => {},
+      onChange: () => {},
+      read: () => state,
+      mode: () => state.mode,
+      setMode: async () => {},
+      open: async () => {},
+      set: () => {},
+      exact: () => null,
+      exactSystem: () => null,
+      G: () => 1,
+      origin: () => null,
+      observer: () => ({ az: -90, el: 0 }),
+      now: () => null,
+      play: () => {},
+    };
+  };
+  const mount = async (id, path, saved) => {
+    document.body.innerHTML = '<section id="l3-guide"></section>';
+    localStorage.clear();
+    if (saved)
+      localStorage.setItem(
+        `gravitas_lab3d_guide_${id}_${path}`,
+        JSON.stringify(saved)
+      );
+    const root = document.getElementById('l3-guide');
+    const panel = createGuidePanel(root, fakeLab());
+    await panel.show({ id, path });
+    return root;
+  };
+  const stored = (id, path) =>
+    JSON.parse(localStorage.getItem(`gravitas_lab3d_guide_${id}_${path}`));
+  const at = (id, path, step) =>
+    stepsOn(guide(id), path).findIndex(s => s.id === step);
+
+  test.each(
+    REVISED.flatMap(id => ['intro', 'advanced'].map(path => [id, path]))
+  )(
+    '%s, %s path: ends in one explain step whose text the report carries',
+    async (id, path) => {
+      const steps = stepsOn(guide(id), path);
+      expect(steps.filter(s => s.kind === 'explain').map(s => s.id)).toEqual([
+        'reflect',
+      ]);
+      expect(steps.at(-1).id).toBe('reflect');
+      const root = await mount(id, path, {
+        curriculum: CURRICULUM_VERSION,
+        answers: {},
+        records: {},
+        at: steps.length - 1,
+      });
+      const box = root.querySelector('#l3-guide-text');
+      expect(box).not.toBeNull();
+      // Too short: kept, and said not yet long enough.
+      box.value = 'Too short.';
+      root.querySelector('#l3-guide-save-text').click();
+      expect(root.querySelector('#l3-guide-say').textContent).toMatch(
+        /at least 25 words/
+      );
+      expect(stored(id, path).answers.reflect).toMatchObject({
+        typed: 'Too short.',
+        passed: false,
+      });
+      const text = Array.from({ length: 30 }, (_, k) => `word${k}`).join(' ');
+      root.querySelector('#l3-guide-text').value = text;
+      root.querySelector('#l3-guide-save-text').click();
+      expect(root.querySelector('#l3-guide-say').textContent).toMatch(
+        /nobody marks it/
+      );
+      const row = reportOf(
+        guide(id),
+        path,
+        readProgress(stored(id, path))
+      ).steps.at(-1);
+      expect(row).toEqual({
+        step: 'reflect',
+        kind: 'explain',
+        typed: text,
+        passed: true,
+      });
+    }
+  );
+
+  test('a reflection is not marked: it is in neither count of the report', async () => {
+    const root = await mount('l3-planes', 'intro', {
+      curriculum: CURRICULUM_VERSION,
+      answers: { reflect: { typed: 'x '.repeat(30), passed: true } },
+      records: {},
+      at: stepsOn(guide('l3-planes'), 'intro').length - 1,
+    });
+    root.querySelector('#l3-guide-finish').click();
+    expect(root.textContent).toContain('0 of the 8 checked steps passed');
+    expect(root.textContent).toContain('Your reflection');
+  });
+
+  test('a step that answers a prediction shows the reader’s earlier choice, or says there is none', async () => {
+    const i = at('l3-elements', 'intro', 'period-power');
+    const root = await mount('l3-elements', 'intro', {
+      curriculum: CURRICULUM_VERSION,
+      answers: { 'predict-period': { choice: 'p1' } },
+      records: {},
+      at: i,
+    });
+    expect(root.querySelector('#l3-guide-prior').textContent).toBe(
+      'Your prediction: The period changes in proportion to a'
+    );
+    const none = await mount('l3-elements', 'intro', {
+      curriculum: CURRICULUM_VERSION,
+      answers: {},
+      records: {},
+      at: i,
+    });
+    expect(none.querySelector('#l3-guide-prior').textContent).toMatch(
+      /did not record/
+    );
+    // A reading steps shows the estimate beside it; a plain step shows nothing.
+    const reading = await mount('l3-planes', 'intro', {
+      curriculum: CURRICULUM_VERSION,
+      answers: { 'estimate-tilt': { choice: 'mid' } },
+      records: {},
+      at: at('l3-planes', 'intro', 'tilt-reading'),
+    });
+    expect(reading.querySelector('#l3-guide-prior').textContent).toBe(
+      'Your prediction: About 25° to 55°'
+    );
+    const plain = await mount('l3-planes', 'intro', { at: 0 });
+    expect(plain.querySelector('#l3-guide-prior')).toBeNull();
+  });
+
+  test('the report carries both: the earlier choice and the result', () => {
+    const g = guide('l3-planes');
+    const r = reportOf(g, 'intro', {
+      answers: {
+        'estimate-tilt': { choice: 'mid' },
+        'tilt-reading': { typed: '40', passed: true, expected: 40 },
+      },
+      records: {},
+    });
+    expect(r.steps.find(s => s.step === 'tilt-reading')).toEqual({
+      step: 'tilt-reading',
+      kind: 'answer',
+      typed: '40',
+      passed: true,
+      shown: false,
+      expected: 40,
+      predicted: 'mid',
+    });
+    // A step with no `answers` link has no `predicted` field.
+    expect(r.steps.find(s => s.step === 'node')).not.toHaveProperty(
+      'predicted'
+    );
+  });
+
+  test('a step asking for a reading or an estimate holds the view description back', async () => {
+    const root = await mount('l3-planes', 'intro', {
+      curriculum: CURRICULUM_VERSION,
+      answers: {},
+      records: {},
+      at: at('l3-planes', 'intro', 'estimate-tilt'),
+    });
+    expect(root.dataset.holds).toBe('true');
+    root.querySelector('#l3-guide-next').click();
+    expect(root.dataset.holds).toBe('false');
+    root.querySelector('#l3-guide-next').click();
+    expect(root.dataset.holds).toBe('true');
+    root.querySelector('#l3-guide-list').click();
+    expect(root.dataset.holds).toBe('false');
+  });
+});
+
+describe('a guide saved before this version still opens', () => {
+  const read = f =>
+    JSON.parse(readFileSync(`tests/fixtures/lab3d-guides/${f}`, 'utf8'));
+  const saved = read('progress-1.1.0.json');
+  const reports = read('report-1.1.0.json');
+
+  test('the curriculum is one minor on, and the major is the saved one', () => {
+    expect(CURRICULUM_VERSION).toBe('1.2.0');
+    for (const r of Object.values(saved)) expect(r.curriculum).toBe('1.1.0');
+  });
+
+  test.each(Object.keys(saved))(
+    '%s: the saved record is read, answers kept under their old ids',
+    key => {
+      const rec = readProgress(saved[key]);
+      expect(rec.answers).toEqual(saved[key].answers);
+      expect(rec.at).toBe(saved[key].at);
+      expect(Object.keys(rec.records)).toEqual(Object.keys(saved[key].records));
+    }
+  );
+
+  test.each(Object.keys(saved))(
+    '%s: its report keeps every unchanged step row, and lists a retired one with its old meaning',
+    key => {
+      const [id, path] = key.split('_');
+      const g = guide(id);
+      const now = reportOf(g, path, readProgress(saved[key]), {
+        name: 'A. Student',
+        locale: 'en',
+      });
+      const old = reports[key];
+      expect(now.curriculum).toBe(CURRICULUM_VERSION);
+      expect(old.curriculum).toBe('1.1.0');
+      const live = new Set(g.steps.map(s => s.id));
+      const gone = Object.keys(g.retired ?? {});
+      // The rows of the steps that kept their ids read as they did.
+      for (const row of old.steps) {
+        if (!live.has(row.step)) continue;
+        const mine = now.steps.find(s => s.step === row.step);
+        const { predicted, ...rest } = mine;
+        expect(rest).toEqual(row);
+        expect(
+          predicted === undefined ||
+            typeof predicted === 'string' ||
+            predicted === null
+        ).toBe(true);
+      }
+      // Each retired step that was answered is listed, with its meaning and its successor.
+      const listed = (now.earlier ?? []).map(r => r.step);
+      const answered = gone.filter(i => saved[key].answers[i]);
+      expect(listed).toEqual([...answered].sort());
+      for (const row of now.earlier ?? []) {
+        const was = g.retired[row.step];
+        expect(row).toMatchObject({
+          kind: 'earlier',
+          to: was.to,
+          release: '1.2.0',
+          was: was.was,
+        });
+        expect(live.has(row.to)).toBe(true);
+        const a = saved[key].answers[row.step];
+        expect(row.typed ?? row.choice).toBe(a.typed ?? a.choice ?? null);
+        expect(row.passed).toBe(Boolean(a.passed));
+      }
+      // Every id an old report row names is a live step or a retired one.
+      for (const row of old.steps)
+        expect(live.has(row.step) || gone.includes(row.step)).toBe(true);
+    }
+  );
+
+  test('the old report’s step rows are the rows the new writer writes for the same answers, bar the one field a linked step gains', () => {
+    const key = 'l3-planes_intro';
+    const now = reportOf(guide('l3-planes'), 'intro', readProgress(saved[key]));
+    for (const row of reports[key].steps) {
+      if (row.step === 'inclination') continue;
+      const mine = { ...now.steps.find(s => s.step === row.step) };
+      // `predicted` is the one addition: on a step that answers a prediction.
+      if (guide('l3-planes').steps.find(s => s.id === row.step).answers)
+        delete mine.predicted;
+      expect(JSON.stringify(mine)).toBe(JSON.stringify(row));
+    }
+  });
+
+  test('every retired step names a live successor and says what it asked in both languages', () => {
+    for (const id of REVISED) {
+      const g = guide(id);
+      for (const [old, r] of Object.entries(g.retired ?? {})) {
+        expect(g.steps.some(s => s.id === old)).toBe(false);
+        expect(g.steps.some(s => s.id === r.to)).toBe(true);
+        expect(typeof r.release).toBe('string');
+        expect(r.was.en).toBeTruthy();
+        expect(r.was.es).toBeTruthy();
+        // No words of a retired step are left in either catalog.
+        expect(
+          Object.keys(EN_LAB3DGUIDES).filter(k =>
+            k.startsWith(`gd.${id}.${old}.`)
+          )
+        ).toEqual([]);
+      }
+    }
+    // Every step whose saved answer meant something else now has a new id.
+    expect(Object.keys(guide('l3-elements').retired).sort()).toEqual(
+      [
+        'distance',
+        'edit-a',
+        'edit-e',
+        'edit-i',
+        'edit-m',
+        'edit-node',
+        'height',
+        'node-tilt',
+        'period',
+        'periapsis',
+        'predict-a',
+        'ratio',
+      ].sort()
+    );
+    expect(Object.keys(guide('l3-planes').retired)).toEqual(['inclination']);
+  });
+
+  test('the report format stays at version 1: additive, and nothing reads it back', () => {
+    expect(REPORT_VERSION).toBe(1);
+    for (const r of Object.values(reports))
+      expect(r.formatVersion).toBe(REPORT_VERSION);
+    const kinds = new Set();
+    for (const id of REVISED)
+      for (const path of ['intro', 'advanced'])
+        for (const row of reportOf(guide(id), path, {
+          answers: {},
+          records: {},
+        }).steps) {
+          kinds.add(row.kind);
+          // A row only gains fields an older reader would ignore.
+          expect(Object.keys(row)).toEqual(
+            expect.arrayContaining(['step', 'kind'])
+          );
+        }
+    expect([...kinds].sort()).toEqual([
+      'answer',
+      'choose',
+      'do',
+      'explain',
+      'read',
+    ]);
+  });
+
+  test('another major version is kept as earlier answers, not read as this one’s', () => {
+    const rec = readProgress({
+      curriculum: '2.0.0',
+      answers: { a: { typed: '1' } },
+      records: {},
+      at: 4,
+    });
+    expect(rec).toEqual({
+      answers: {},
+      records: {},
+      at: 0,
+      earlier: { a: { typed: '1' } },
+    });
   });
 });

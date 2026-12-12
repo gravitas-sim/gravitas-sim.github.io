@@ -4518,7 +4518,11 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "Seen from outside",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 14 },
@@ -4558,10 +4562,14 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "The language of orbits",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 25 },
+      "depths": { "core": 26 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 1 }],
       "courses": [],
@@ -4569,39 +4577,106 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student changes each element to a value of their own and sees what it moves and what it leaves; finding that the period goes as a power of a, from their own pair, is something a paragraph states and a lab lets them test.",
+        "Q2": "Each step says which element to change and within what range, what to watch (the instrument, the sky table, the kept moments) and what to record; the editor's own report says what the numbers are measured about.",
+        "Q3": "The editor, the orbit instrument, the sky table and the prose use the same six elements, code units and degrees; the answers read the student's own orbit, so no step quotes a number the student did not make.",
+        "Q4": "The student decides how much to change each element (within the lab's range and off the start by a margin), which relation links the periods to the sizes, and when the flat orbit is a convention; a no-op edit is refused with the step's own message.",
+        "Q5": "The advanced path adds the turn of the node and the angle between the planes, from the student's own two kept moments; no step is arithmetic on supplied numbers, and every reading answered by the page follows the student's value."
+      },
+      "leak": {
+        "L1": "FIXED: the edit steps no longer show a value to type; the readings are graded against the student's own edit.",
+        "L2": "HOLDS: the editor opens on the starting orbit and the steps ask for a value off it; the flattening names its value because setting i to zero is the step.",
+        "L3": "FIXED: the prediction of the period no longer follows a statement of Kepler's third law; the statement is made after the student has compared their own pair.",
+        "L4": "FIXED: the dictated `.no` texts, formulas and numbers are gone: a wrong answer points at the readout or the element, with no figure.",
+        "L5": "FIXED: the view description leaves the orbit numbers out while a reading is asked (the panel marks the step)."
+      },
+      "task_rule_items": [
+        "T1: the periapsis distance, the height and the distance are read from, or worked out against, the instrument; a captured reading is not used (open).",
+        "T2: the period prediction returns beside the student's own pair (the step shows the choice above the options and the report records both).",
+        "T3: one change at a time, the rest held: each element is edited alone and the period power is found from one changed element.",
+        "T4: no transfer is added; the flattening is the second case of the lesson.",
+        "T5: feedback for every option of the power step and the flat-node step; the numeric steps keep pointers to a readout."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED, the extreme case: twelve steps dictated every value to type and gave the formula and the number in the feedback. Now the student chooses each element's value within the lab's range (the check accepts any value off the start by a margin, in the guide's `elements` check), the answers follow the student's own orbit, the period power is found from the student's own pair, and the lesson closes with a written reflection that carries the uncertainty. The flattening (i = 0, Omega becomes 0 while omega absorbs it) is kept as it was. Deferred: a typed uncertainty field (written in the reflection), and capture of the printed readings (K1 is not used). Twelve steps took new ids under the task-change contract; saved answers under the old ids stay readable and are shown as answered in an earlier version. Walked in a locally served browser at 1366 and 375 wide in both languages; no phone was used, so the walk stays NOT RUN.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 417,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "predict-a",
+          "change": "REVISE: retired, successor predict-period (a prediction of how the period changes with a value of the student's own, among four relations)."
+        },
+        {
+          "sid": "edit-a",
+          "change": "REVISE: retired, successor choose-a (a value of the student's own for a)."
+        },
+        {
+          "sid": "period",
+          "change": "REVISE: retired, successor period-of-a (graded against the student's own a; asks what limits the reading)."
+        },
+        {
+          "sid": "ratio",
+          "change": "REVISE: retired, successor period-power (the power found from the student's own pair)."
+        },
+        {
+          "sid": "edit-e",
+          "change": "REVISE: retired, successor choose-e (a value of the student's own for e)."
+        },
+        {
+          "sid": "periapsis",
+          "change": "REVISE: retired, successor periapsis-dist (graded against the student's own a and e)."
+        },
+        {
+          "sid": "edit-i",
+          "change": "REVISE: retired, successor choose-i (a value of the student's own for i)."
+        },
+        {
+          "sid": "height",
+          "change": "REVISE: retired, successor height-read (graded against the student's own orbit; asks what limits the reading)."
+        },
+        {
+          "sid": "edit-node",
+          "change": "REVISE: retired, successor choose-node (a value of the student's own for the node)."
+        },
+        {
+          "sid": "node-tilt",
+          "change": "REVISE: retired, successor plane-turn (the turn of the plane from the student's own two moments)."
+        },
+        {
+          "sid": "edit-m",
+          "change": "REVISE: retired, successor choose-m (a value of the student's own for M)."
+        },
+        {
+          "sid": "distance",
+          "change": "REVISE: retired, successor distance-read (the distance at the student's own M)."
+        },
+        {
+          "sid": "predict-flat",
+          "change": "REWORD: the sentence that gave the answer is gone."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "bdaab3b86123460664529724b22e4cd78ad87cd26ec9122273412f02234a2d09"
     },
     {
       "id": "investigation:l3-frames",
       "kind": "investigation",
       "format": "lab3d",
       "title": "Changing frames",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 16 },
+      "depths": { "core": 18 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 2 }],
       "courses": [],
@@ -4609,36 +4684,66 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student sees one orbit's inclination change with the plane it is measured from while its size, shape and place along the orbit do not, and sees the invariable plane follow the mass; two planets in three planes cannot be shown in a paragraph.",
+        "Q2": "The opening names the two planets and their masses, and each step names the control (the plane choice), what to read and what to compare.",
+        "Q3": "The instrument, the table and the prose use the same planes, the same planet names and degrees; the equatorial plane uses the J2000 obliquity the prose gives.",
+        "Q4": "The student decides which plane to measure from and, before the invariable plane is chosen, which planet's orbit will lie nearer to it, from the masses; the prediction can be made badly and the readings show it.",
+        "Q5": "The advanced path adds the observer's sky, where an inclination of 90 degrees is edge-on; no deeper step is arithmetic on supplied numbers."
+      },
+      "leak": {
+        "L1": "HOLDS: no step prints an expected value before the student acts.",
+        "L2": "HOLDS: the guide opens on the system's own axes, and each plane is chosen by the student.",
+        "L3": "FIXED: the prediction of which orbit lies nearer the invariable plane is asked before either inclination from that plane is read, and the confirmation of the first reading no longer says why.",
+        "L4": "FIXED: the confirmations no longer repeat the numbers or explain the mass argument before the choice that asks for it.",
+        "L5": "FIXED: the view description leaves the orbit numbers out while a reading is asked."
+      },
+      "task_rule_items": [
+        "T1: the readings are typed from a table the page prints; capture is not used (open).",
+        "T2: the prediction of the invariable-plane step returns beside the student's choice in the closing step (shown above the options; both in the report).",
+        "T4: no transfer; the sky plane is the second case on the advanced path.",
+        "T5: feedback for every option of the equatorial and the changed-set steps."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the inclinations from the invariable plane were read before any prediction. Now the student predicts which planet's orbit will lie nearer that plane, from the stated masses, before choosing it; the choice is shown beside the later question and recorded; the measuring steps ask what limits the reading; and the lesson closes with a written reflection. The kernel, the reference case and every tolerance are as they were. Deferred: a typed uncertainty field (written in the reflection), and capture of the printed readings (K1 is not used). Walked in a locally served browser at 1366 and 375 wide in both languages for the lab and the runner; no phone was used, so the walk stays NOT RUN.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 417,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "predict-inv",
+          "change": "INSERT: which planet's orbit will lie nearer the invariable plane, from the masses, before either inclination from that plane is read."
+        },
+        {
+          "sid": "closer",
+          "change": "REWORD: shows the student's prediction beside the question; the task and the answer are the same."
+        },
+        {
+          "sid": "i-system, i-c-inv",
+          "change": "REWORD: ask what limits the reading."
+        },
+        {
+          "sid": "i-b-inv, i-c-inv, i-system, i-eq, i-sky",
+          "change": "REWORD: the confirmations no longer repeat the numbers or explain the mass argument early."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "eb84bfdcda9276bc2231612462d89cc45b96efb3042cc8b0bc676ba150ef09ea"
     },
     {
       "id": "investigation:l3-kozai",
       "kind": "investigation",
       "format": "lab3d",
       "title": "A distant third body",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 17 },
@@ -4678,7 +4783,11 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "Two orbits’ planes",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 15 },
@@ -4718,10 +4827,14 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "An orbit’s plane",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 15 },
+      "depths": { "core": 17 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 0 }],
       "courses": [],
@@ -4729,36 +4842,66 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student can see, in the 3-D view and from the edge, that an orbit's plane is tilted and that the picture from above is a projection; a paragraph cannot show the same orbit from two sides.",
+        "Q2": "The step opens with a view and says what to change (the look), what to watch (the trail against the grid) and what to record (a band for the tilt before any reading, then the reading).",
+        "Q3": "The scene, the orbit instrument, the orbits table and the prose all name the secondary's inclination and node about the primary, in degrees; the frame step uses the wording the lab prints.",
+        "Q4": "The student decides how steep the orbit looks (a band, from the view, before reading anything) and then reads it; a wrong band is a wrong estimate that the reading shows, and the step asks what limits the reading.",
+        "Q5": "The advanced path adds the argument of periapsis and the frame change, where the student tests that a frame leaves the elements alone; no deeper step is arithmetic on supplied numbers."
+      },
+      "leak": {
+        "L1": "HOLDS: no step states the tilt before the student reads it; the estimate asks for a band, and the shape prediction no longer says 40 degrees.",
+        "L2": "HOLDS: the orbit opens in the look the step names; no instrument is opened in the state a later step asks the student to reach.",
+        "L3": "FIXED: the shape prediction no longer states the angle before it is asked; the rule that a projection shortens distances across the line of nodes is stated only after the answer.",
+        "L4": "FIXED: the confirmations of the reading, the node and the periapsis no longer repeat their numbers; the first rung of a wrong answer points at a column, not at the value.",
+        "L5": "FIXED: the view description leaves the orbit numbers out while a step holds an answer back, including the estimate (the panel marks the step; describe.js reads the mark)."
+      },
+      "task_rule_items": [
+        "T1: the inclination and the node are still read from a table the page prints; the reading is a typed value with its tolerance named, not a captured reading (no capture form is used here).",
+        "T2: the estimate comes back beside the reading (the step shows the student's band above the field, and the report records both).",
+        "T4: no second case; the lesson is one orbit. A transfer is recorded as not available.",
+        "T5: feedback for each wrong option of the shape step and the edge-on step; the numeric steps keep their pointers to a column, with no authored misconception (open)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the tilt was stated before the student read it, and the lesson had no written reflection or uncertainty. Now the student estimates the tilt in a band from the 3-D view, reads it with the estimate beside it and is asked what limits the reading, and closes by writing what was set, observed and inferred and how sure they are. The kernel, the reference case and every tolerance are as they were. The `frame` step's wording was checked in the lab and already matches what the page prints (\"Centered on primary\"): the audit lead is refuted. Deferred: a typed uncertainty field (the uncertainty is written in the closing reflection), and capture of the printed readings (K1 is not used). Walked in a locally served browser at 1366 and 375 wide in both languages; no phone was used, so the walk stays NOT RUN.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 417,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "inclination",
+          "change": "REVISE: retired, successor tilt-reading (a band is estimated from the 3-D view first and the reading is set beside it; the step asks what limits the reading)."
+        },
+        {
+          "sid": "estimate-tilt",
+          "change": "INSERT: the tilt is estimated from the 3-D view in three bands before any reading."
+        },
+        {
+          "sid": "predict-shape",
+          "change": "REWORD: the tilt is no longer stated."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
+        },
+        {
+          "sid": "node, periapsis",
+          "change": "REWORD: the confirmations no longer repeat the number."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "3db00795819acc37c87444b35715cdaecc507508eeb29b03c03a8b3d7f8acc40"
     },
     {
       "id": "investigation:l3-resonant",
       "kind": "investigation",
       "format": "lab3d",
       "title": "Resonant pairs",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 17 },
@@ -4798,7 +4941,11 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "Seen from here",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 20 },
@@ -4838,7 +4985,11 @@
       "kind": "investigation",
       "format": "lab3d",
       "title": "Mutual inclinations",
-      "source": ["js/i18n/en.lab3dGuides.js", "js/lab3d/guides/curriculum.js"],
+      "source": [
+        "js/i18n/en.lab3dGuides.js",
+        "js/lab3d/guides/curriculum.js",
+        "js/lab3d/guides/data.js"
+      ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
       "depths": { "core": 19 },
