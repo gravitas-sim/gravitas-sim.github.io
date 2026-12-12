@@ -20,6 +20,12 @@
 // names its value, because setting i to zero is the step.
 // =============================================================================
 
+/** The answer kinds a step's `unit` names (the runner's `g3.unit.*` words), not units of the registry. */
+export const ANSWER_UNIT = Object.freeze({
+  none: 'none',
+  starRadii: 'starRadii',
+});
+
 export const PLANES = {
   id: 'l3-planes',
   mode: 'nbody',
@@ -285,7 +291,7 @@ export const ELEMENTS = {
       id: 'period-of-a',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'period', tolerance: 0.1, unit: 'none' },
+      expect: { answer: 'period', tolerance: 0.1, unit: ANSWER_UNIT.none },
     },
     {
       id: 'period-power',
@@ -306,7 +312,11 @@ export const ELEMENTS = {
       id: 'periapsis-dist',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'periapsisDistance', tolerance: 0.01, unit: 'none' },
+      expect: {
+        answer: 'periapsisDistance',
+        tolerance: 0.01,
+        unit: ANSWER_UNIT.none,
+      },
     },
     {
       id: 'choose-i',
@@ -326,7 +336,7 @@ export const ELEMENTS = {
       id: 'height-read',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'maxHeight', tolerance: 0.01, unit: 'none' },
+      expect: { answer: 'maxHeight', tolerance: 0.01, unit: ANSWER_UNIT.none },
     },
     {
       id: 'before-node',
@@ -408,7 +418,11 @@ export const ELEMENTS = {
       id: 'distance-read',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'distanceKept', tolerance: 0.02, unit: 'none' },
+      expect: {
+        answer: 'distanceKept',
+        tolerance: 0.02,
+        unit: ANSWER_UNIT.none,
+      },
     },
     { id: 'flat', kind: 'read', path: 'both' },
     { id: 'limits', kind: 'read', path: 'both' },

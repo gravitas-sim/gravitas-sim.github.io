@@ -46,7 +46,7 @@
 // =============================================================================
 
 import { fromElements } from '../elements.js';
-import { ELEMENTS, FRAMES, PLANES } from './data.js';
+import { ANSWER_UNIT, ELEMENTS, FRAMES, PLANES } from './data.js';
 import { FORMAT, gravityOf } from '../state.js';
 import {
   apparentEllipse,
@@ -71,9 +71,6 @@ export const CURRICULUM_VERSION = '1.2.0';
 export const MODES = ['kepler', 'nbody', 'precomputed'];
 const DEG = Math.PI / 180;
 const TAU = 2 * Math.PI;
-
-/** The answer kinds a step's `unit` names (the runner's `g3.unit.*` words), not units of the registry. */
-const ANSWER_UNIT = Object.freeze({ none: 'none', starRadii: 'starRadii' });
 
 /** The eclipse systems' star and planet, in code units (a = 1). */
 export const STAR_RADIUS = 0.005;
