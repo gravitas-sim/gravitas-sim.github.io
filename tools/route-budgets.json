@@ -88,11 +88,11 @@
         "requests": 11
       },
       "lab3d-lab": {
-        "kb": 822.2,
+        "kb": 822.4,
         "requests": 36
       },
       "lab3d-guide": {
-        "kb": 1016.3,
+        "kb": 1016.4,
         "requests": 41
       },
       "mission": {
@@ -215,10 +215,10 @@
       },
       "lab3d-lab": {
         "kb": 588.9,
-        "requests": 3
+        "requests": 4
       },
       "lab3d-guide": {
-        "kb": 807.6,
+        "kb": 807.8,
         "requests": 5
       },
       "mission": {
