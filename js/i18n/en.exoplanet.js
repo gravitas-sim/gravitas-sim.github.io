@@ -207,7 +207,7 @@ export const EN_EXOPLANET = {
     'Folded at {value} days: the transits lie at phase zero, one on top of another.',
   'gd.exo-find.fold-half.title': 'Fold at half the period',
   'gd.exo-find.fold-half.text':
-    'Fold the light curve again, this time at half the period your search found, with the same epoch: the workspace’s fold change takes a period and an epoch. Then compare the new fold with your first.',
+    'Fold the light curve again, this time at half the period your search found, with the same epoch: the “Change what you are looking at” panel has a fold that takes a period and an epoch. Then compare the new fold with your first.',
   'gd.exo-find.fold-half.ok':
     'Folded at {value} days. Compare it with the fold at the search’s period: where did the transits go?',
   'gd.exo-find.why-half.title': 'Why every other transit?',
@@ -224,7 +224,7 @@ export const EN_EXOPLANET = {
     'An instrument fault or a second planet would not line up with exactly half of the period you found. Look at which cycles of the half-period fold hold a dip, and how far apart in time the dips are.',
   'gd.exo-find.fold-twice.title': 'Fold at twice the period',
   'gd.exo-find.fold-twice.text':
-    'Fold once more, now at twice the period your search found, with the same epoch. Compare where the transits fall with the two folds before it.',
+    'Fold once more, now at twice the period your search found, with the same epoch, from the same panel. Compare where the transits fall with the two folds before it.',
   'gd.exo-find.fold-twice.ok':
     'Folded at {value} days: each cycle holds two transits, half a cycle apart. A fold at any whole multiple of the period still stacks the transits, so only the shortest period that stacks every one of them is the orbit.',
   'gd.exo-find.no-error.title': 'Where an uncertainty comes from',

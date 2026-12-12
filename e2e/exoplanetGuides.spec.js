@@ -51,10 +51,10 @@ test.describe('the Exoplanet Observatory guides', () => {
   }) => {
     await openGuide(page, 'guide=exo-star');
     await expect(title(page)).toHaveText(
-      'Step 1 of 9: Before the planet, the light'
+      'Step 1 of 11: Before the planet, the light'
     );
     await next(page);
-    await expect(title(page)).toContainText('Step 2 of 9');
+    await expect(title(page)).toContainText('Step 2 of 11');
     await page.locator('#gdGo').click();
     await opens(page, 1);
     await expect(page.locator('#obsTitle')).toContainText('HD 209458');
@@ -75,7 +75,9 @@ test.describe('the Exoplanet Observatory guides', () => {
 
     // Progress outlives a reload.
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(title(page)).toContainText('Step 3 of 9', { timeout: 30_000 });
+    await expect(title(page)).toContainText('Step 3 of 11', {
+      timeout: 30_000,
+    });
     await expect(
       page.locator('#gdProgress li:nth-child(3) button')
     ).toHaveAttribute('data-state', 'done');
@@ -108,6 +110,73 @@ test.describe('the Exoplanet Observatory guides', () => {
     await expect(title(page)).toContainText('Fold it');
     await node.locator('button[data-action="fold"]').click();
     await expect(feedback(page)).toContainText(/Folded at 3\.52\d* days/, {
+      timeout: 30_000,
+    });
+  });
+
+  test('the search settings are the reader’s: a range that leaves the dip out is refused in words, a defensible one passes, and the folds at half and twice the period pass their steps', async ({
+    page,
+  }) => {
+    test.slow();
+    await openGuide(page, 'guide=exo-find&path=advanced');
+    await jump(page, 3);
+    await expect(title(page)).toContainText('Search for it');
+    // The words name no menu entry and no setting's value.
+    await expect(page.locator('#gdCard, #gdStepTitle')).not.toContainText(
+      /default settings/
+    );
+    await page.locator('#gdGo').click();
+    await opens(page, 1);
+    await expect(page.locator('#msRun')).toBeVisible({ timeout: 30_000 });
+    await page.locator('#msTool').selectOption('box');
+    // A range above the dip's period peaks at twice it.
+    await page.locator('#msMin').fill('5');
+    await page.locator('#msMax').fill('10');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes li[data-node="m1"] table')).toBeVisible(
+      { timeout: 60_000 }
+    );
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'false');
+    await expect(feedback(page)).toContainText('range of trial periods');
+    await expect(feedback(page)).not.toContainText(/\d\.\d/);
+    // Another range, the reader's own, passes.
+    await page.locator('#msMin').fill('2');
+    await page.locator('#msMax').fill('6');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes li[data-node="m2"] table')).toBeVisible(
+      { timeout: 60_000 }
+    );
+    await expect(feedback(page)).toContainText(
+      /Found: a period of 3\.52\d* days/,
+      { timeout: 30_000 }
+    );
+    // The folds, typed into the workspace's fold change.
+    const fold = async period => {
+      if (!(await page.locator('#obsFoldPeriod').isVisible()))
+        await page.locator('#obsChangesSum').click();
+      await page.locator('#obsFoldPeriod').fill(String(period));
+      await page.locator('#obsFoldEpoch').fill('2826.8');
+      await page.locator('#obsFoldGo').click();
+    };
+    await jump(page, 7);
+    await expect(title(page)).toContainText('Fold at half the period');
+    await fold(1.762);
+    await expect(feedback(page)).toContainText(/Folded at 1\.762 days/, {
+      timeout: 30_000,
+    });
+    await next(page);
+    await expect(title(page)).toContainText('Why every other transit?');
+    await page.locator('input[value="two"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'false');
+    await page.locator('input[value="half"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await next(page);
+    await expect(title(page)).toContainText('Fold at twice the period');
+    await fold(7.048);
+    await expect(feedback(page)).toContainText(/Folded at 7\.048 days/, {
       timeout: 30_000,
     });
   });

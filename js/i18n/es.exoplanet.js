@@ -208,7 +208,7 @@ export const ES_EXOPLANET = {
     'Plegada con {value} días: los tránsitos quedan en la fase cero, uno encima de otro.',
   'gd.exo-find.fold-half.title': 'Pliega con la mitad del periodo',
   'gd.exo-find.fold-half.text':
-    'Pliega la curva de luz otra vez, ahora con la mitad del periodo que encontró tu búsqueda y la misma época: el cambio de plegado del espacio de trabajo pide un periodo y una época. Luego compara el nuevo plegado con el primero.',
+    'Pliega la curva de luz otra vez, ahora con la mitad del periodo que encontró tu búsqueda y la misma época: el panel «Cambiar lo que estás viendo» tiene un plegado que pide un periodo y una época. Luego compara el nuevo plegado con el primero.',
   'gd.exo-find.fold-half.ok':
     'Plegada con {value} días. Compárala con el plegado con el periodo de la búsqueda: ¿adónde fueron los tránsitos?',
   'gd.exo-find.why-half.title': '¿Por qué uno de cada dos tránsitos?',
@@ -225,7 +225,7 @@ export const ES_EXOPLANET = {
     'Un fallo del instrumento o un segundo planeta no se alinearían con exactamente la mitad del periodo que encontraste. Mira qué ciclos del plegado con la mitad del periodo tienen una caída, y cuánto distan en el tiempo las caídas.',
   'gd.exo-find.fold-twice.title': 'Pliega con el doble del periodo',
   'gd.exo-find.fold-twice.text':
-    'Pliega una vez más, ahora con el doble del periodo que encontró tu búsqueda y la misma época. Compara dónde caen los tránsitos con los dos plegados anteriores.',
+    'Pliega una vez más, ahora con el doble del periodo que encontró tu búsqueda y la misma época, desde el mismo panel. Compara dónde caen los tránsitos con los dos plegados anteriores.',
   'gd.exo-find.fold-twice.ok':
     'Plegada con {value} días: cada ciclo tiene dos tránsitos, separados medio ciclo. Un plegado con cualquier múltiplo entero del periodo sigue apilando los tránsitos, así que solo el periodo más corto que los apila todos es la órbita.',
   'gd.exo-find.no-error.title': 'De dónde sale una incertidumbre',

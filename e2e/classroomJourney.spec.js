@@ -407,7 +407,7 @@ async function walkGuide(page, testInfo, ctx) {
   const title = page.locator('#gdStepTitle');
   await expect(title).toBeVisible({ timeout: 30_000 });
   await expect(title).toContainText(/1\D+9/);
-  R.row('open the link', 'PASS', `guide ${GUIDE}, step 1 of 9`);
+  R.row('open the link', 'PASS', `guide ${GUIDE}, step 1 of 11`);
 
   if (keyboard) {
     const n = await tabTo(page, '#gdNext');
