@@ -31,7 +31,7 @@ test.describe('a seeded world', () => {
         const ui = await import('/js/ui.js');
         const p = await import('/js/physics.js');
         ui.SETTINGS.preset_scenario = 'star-cluster';
-        ui.initialize_simulation({ seed: 'determinism-check' });
+        await ui.initialize_simulation({ seed: 'determinism-check' });
         ui.state.paused = true;
         return [...p.stars, ...p.planets, ...p.bh_list].map(b => [
           b.mass,
@@ -52,7 +52,7 @@ test.describe('a seeded world', () => {
       const ui = await import('/js/ui.js');
       const p = await import('/js/physics.js');
       ui.SETTINGS.preset_scenario = 'star-cluster';
-      ui.initialize_simulation({ seed: 'a-different-seed' });
+      await ui.initialize_simulation({ seed: 'a-different-seed' });
       ui.state.paused = true;
       return [...p.stars, ...p.planets, ...p.bh_list].map(b => [
         b.mass,

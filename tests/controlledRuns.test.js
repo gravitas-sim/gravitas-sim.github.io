@@ -48,6 +48,8 @@ beforeAll(async () => {
   );
   globalThis.HTMLCanvasElement.prototype.getContext = () => ctx;
   world = await import('../js/world.js');
+  // The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+  await (await import('../js/world/kits.js')).loadAllKits();
   physics = await import('../js/physics.js');
   render = await import('../js/render.js');
   app = await import('../js/appState.js');

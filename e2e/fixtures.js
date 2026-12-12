@@ -320,7 +320,7 @@ export function makeApp(page) {
           // initialize_simulation takes the seed, so a run is reproducible.
           // loadScenarioByKey is the single public entry point but does not
           // accept one, and the whole suite depends on a fixed world.
-          ui.initialize_simulation({ seed });
+          await ui.initialize_simulation({ seed });
           ui.state.paused = !run;
           return true;
         },

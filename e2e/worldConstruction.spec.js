@@ -166,7 +166,7 @@ async function digestCatalog(page) {
       let error = null;
       try {
         ui.SETTINGS.preset_scenario = key;
-        ui.initialize_simulation({ seed });
+        await ui.initialize_simulation({ seed });
       } catch (err) {
         error = String(err && err.message ? err.message : err);
       }

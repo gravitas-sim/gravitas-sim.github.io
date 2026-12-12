@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->25424<!--/fact--> tests across <!--fact:jestSuites-->801<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->25512<!--/fact--> tests across <!--fact:jestSuites-->805<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -369,9 +369,9 @@ It reports what the browser downloads at start-up separately from what is deferr
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->567<!--/fact--> KB           | <!--fact:buildStartupFiles-->60<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->10216<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1022<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->789<!--/fact--> KB** |                                               |
+| JavaScript at start-up | <!--fact:buildStartupJs-->558<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->10233<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1040<!--/fact--> |
+| **Initial download**   | **<!--fact:buildInitialDownload-->779<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
@@ -492,7 +492,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->5032<!--/fact--> tests
+The suite is <!--fact:e2eTests-->5033<!--/fact--> tests
 in <!--fact:e2eFiles-->300<!--/fact--> files and takes several minutes in
 Chromium.
 

@@ -112,7 +112,7 @@ async function sky(page, app, { scenario, seed = 'sky', tier } = {}) {
       async ({ scenario: key, seed: s }) => {
         const ui = await import('/js/ui.js');
         ui.SETTINGS.preset_scenario = key;
-        ui.initialize_simulation({ seed: s });
+        await ui.initialize_simulation({ seed: s });
         ui.state.paused = true;
         ui.state.pan = { x: 0, y: 0 };
         ui.state.zoom = 1;

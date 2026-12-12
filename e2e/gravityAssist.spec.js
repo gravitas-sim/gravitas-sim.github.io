@@ -37,9 +37,9 @@ const fly = async (page, spec) => {
     const panel = await import('/js/assistPanel.js');
 
     SETTINGS.preset_scenario = s.scenario;
-    ui.initialize_simulation({ seed: 'e2e' });
+    await ui.initialize_simulation({ seed: 'e2e' });
     if (s.b !== undefined) SETTINGS.assist_impact_parameter = s.b;
-    ui.initialize_simulation({ seed: 'e2e' });
+    await ui.initialize_simulation({ seed: 'e2e' });
 
     panel.armAssistRun();
     const dt = SETTINGS.max_timestep;
@@ -162,7 +162,7 @@ test.describe('the controlled encounter', () => {
     const first = await snapshot();
     await page.evaluate(async () => {
       const ui = await import('/js/ui.js');
-      ui.initialize_simulation({ seed: 'something-else-entirely' });
+      await ui.initialize_simulation({ seed: 'something-else-entirely' });
     });
     // Nothing here is sampled, so nothing here is seeded.
     expect(await snapshot()).toEqual(first);

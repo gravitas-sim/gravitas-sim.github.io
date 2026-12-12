@@ -1,13 +1,13 @@
 {
- "total": 580534,
+ "total": 561623,
  "modules": [
   {
    "module": "js/i18n/en.js",
-   "bytes": 89934
+   "bytes": 90459
   },
   {
    "module": "js/world/build.js",
-   "bytes": 38566
+   "bytes": 38929
   },
   {
    "module": "js/render.js",
@@ -19,7 +19,7 @@
   },
   {
    "module": "js/ui.js",
-   "bytes": 16180
+   "bytes": 16197
   },
   {
    "module": "js/radialVelocity.js",
@@ -27,7 +27,7 @@
   },
   {
    "module": "js/placement.js",
-   "bytes": 14730
+   "bytes": 14714
   },
   {
    "module": "js/engine/bodies.js",
@@ -35,11 +35,11 @@
   },
   {
    "module": "js/bodyDraw.js",
-   "bytes": 14393
+   "bytes": 13975
   },
   {
    "module": "js/bodyDrawSky.js",
-   "bytes": 12851
+   "bytes": 12886
   },
   {
    "module": "js/engine/collisions.js",
@@ -47,15 +47,15 @@
   },
   {
    "module": "js/world.js",
-   "bytes": 11962
+   "bytes": 12224
   },
   {
    "module": "js/shareState.js",
-   "bytes": 11777
+   "bytes": 11878
   },
   {
    "module": "js/controls.js",
-   "bytes": 11384
+   "bytes": 11383
   },
   {
    "module": "js/captureMeasure.js",
@@ -74,8 +74,12 @@
    "bytes": 8552
   },
   {
+   "module": "js/bodyVisuals.js",
+   "bytes": 8211
+  },
+  {
    "module": "js/settingsSchema.js",
-   "bytes": 7738
+   "bytes": 7866
   },
   {
    "module": "js/audio.js",
@@ -83,27 +87,19 @@
   },
   {
    "module": "js/engine/conservation.js",
-   "bytes": 7362
-  },
-  {
-   "module": "js/scenarioBrowser.js",
-   "bytes": 7315
-  },
-  {
-   "module": "js/bodyVisuals.js",
-   "bytes": 7226
+   "bytes": 7412
   },
   {
    "module": "js/soundPanel.js",
    "bytes": 6562
   },
   {
-   "module": "js/vectorOverlay.js",
-   "bytes": 6268
+   "module": "js/share.js",
+   "bytes": 6292
   },
   {
-   "module": "js/share.js",
-   "bytes": 6213
+   "module": "js/vectorOverlay.js",
+   "bytes": 6268
   },
   {
    "module": "js/data/objectNames.js",
@@ -118,24 +114,16 @@
    "bytes": 5574
   },
   {
-   "module": "js/resonance/systems.js",
-   "bytes": 5300
+   "module": "js/main.js",
+   "bytes": 5454
   },
   {
    "module": "js/inspectorGate.js",
    "bytes": 5075
   },
   {
-   "module": "js/main.js",
-   "bytes": 5072
-  },
-  {
-   "module": "js/tutorial.js",
-   "bytes": 5060
-  },
-  {
    "module": "js/appState.js",
-   "bytes": 4765
+   "bytes": 4786
   },
   {
    "module": "js/engine/blackHole.js",
@@ -143,11 +131,11 @@
   },
   {
    "module": "js/engine/forces.js",
-   "bytes": 4727
+   "bytes": 4742
   },
   {
    "module": "js/canvasSummary.js",
-   "bytes": 4718
+   "bytes": 4737
   },
   {
    "module": "js/referenceFrame.js",
@@ -175,11 +163,11 @@
   },
   {
    "module": "js/i18n/index.js",
-   "bytes": 3349
+   "bytes": 3564
   },
   {
    "module": "js/quality.js",
-   "bytes": 3137
+   "bytes": 3211
   },
   {
    "module": "js/bodyLabels.js",
@@ -190,20 +178,24 @@
    "bytes": 2956
   },
   {
+   "module": "js/exoplanetObservables.js",
+   "bytes": 2918
+  },
+  {
+   "module": "js/world/kits.js",
+   "bytes": 2835
+  },
+  {
    "module": "js/format.js",
    "bytes": 2615
   },
   {
-   "module": "js/exoplanetObservables.js",
-   "bytes": 2607
+   "module": "js/names.js",
+   "bytes": 2408
   },
   {
    "module": "js/habitability.js",
    "bytes": 2399
-  },
-  {
-   "module": "js/names.js",
-   "bytes": 2380
   },
   {
    "module": "js/observerControls.js",
@@ -230,12 +222,12 @@
    "bytes": 2206
   },
   {
-   "module": "js/orbital.js",
+   "module": "js/investigationsLoader.js",
    "bytes": 2183
   },
   {
-   "module": "js/investigationsLoader.js",
-   "bytes": 2155
+   "module": "js/orbital.js",
+   "bytes": 2183
   },
   {
    "module": "js/stellar/state.js",
@@ -244,10 +236,6 @@
   {
    "module": "js/place/massChoice.js",
    "bytes": 1926
-  },
-  {
-   "module": "js/world/tidalSystems.js",
-   "bytes": 1869
   },
   {
    "module": "js/world/separate.js",
@@ -274,10 +262,6 @@
    "bytes": 1638
   },
   {
-   "module": "js/gravityAssist.js",
-   "bytes": 1422
-  },
-  {
    "module": "js/units.js",
    "bytes": 1382
   },
@@ -290,16 +274,16 @@
    "bytes": 1309
   },
   {
+   "module": "js/i18n/dom.js",
+   "bytes": 1304
+  },
+  {
    "module": "js/notify.js",
-   "bytes": 1221
+   "bytes": 1249
   },
   {
    "module": "js/rng.js",
    "bytes": 1175
-  },
-  {
-   "module": "js/i18n/dom.js",
-   "bytes": 1100
   },
   {
    "module": "js/theme.js",
@@ -308,10 +292,6 @@
   {
    "module": "js/widgetRuntime.js",
    "bytes": 1078
-  },
-  {
-   "module": "js/binaryOrbits.js",
-   "bytes": 1071
   },
   {
    "module": "js/pauseAtEventBridge.js",
@@ -342,12 +322,12 @@
    "bytes": 969
   },
   {
-   "module": "js/observerGeometry.js",
-   "bytes": 912
+   "module": "js/drawingStyle.js",
+   "bytes": 944
   },
   {
-   "module": "js/i18n/es.giants.js",
-   "bytes": 904
+   "module": "js/observerGeometry.js",
+   "bytes": 912
   },
   {
    "module": "js/welcomeGate.js",
@@ -366,28 +346,8 @@
    "bytes": 769
   },
   {
-   "module": "js/data/exoplanetSystems.js",
-   "bytes": 685
-  },
-  {
-   "module": "js/world/comets.js",
-   "bytes": 628
-  },
-  {
-   "module": "js/data/tidePresets.js",
-   "bytes": 623
-  },
-  {
    "module": "js/instrumentGate.js",
    "bytes": 618
-  },
-  {
-   "module": "js/data/trappist1.js",
-   "bytes": 593
-  },
-  {
-   "module": "js/world/slingshotStar.js",
-   "bytes": 563
   },
   {
    "module": "js/exportBridge.js",
@@ -399,15 +359,15 @@
   },
   {
    "module": "js/experiments/variableKeys.js",
-   "bytes": 464
+   "bytes": 481
   },
   {
    "module": "js/timestep.js",
    "bytes": 463
   },
   {
-   "module": "js/i18n/es.actionKeys.js",
-   "bytes": 459
+   "module": "js/actionKeys.js",
+   "bytes": 435
   },
   {
    "module": "js/overlays.js",
@@ -416,10 +376,6 @@
   {
    "module": "js/i18n/en.actionKeys.js",
    "bytes": 380
-  },
-  {
-   "module": "js/actionKeys.js",
-   "bytes": 369
   },
   {
    "module": "js/data/scenarioTags.js",
@@ -432,6 +388,10 @@
   {
    "module": "js/followCamera.js",
    "bytes": 313
+  },
+  {
+   "module": "js/i18n/en.drawing.js",
+   "bytes": 284
   },
   {
    "module": "js/sonify/law.js",

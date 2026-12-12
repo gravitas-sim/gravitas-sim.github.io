@@ -141,7 +141,7 @@ test.describe('a reading survives the world it came from', () => {
     await app.waitForFrames(30);
     await page.evaluate(async () => {
       const ui = await import('/js/ui.js');
-      ui.initialize_simulation({ seed: 'a-different-world' });
+      await ui.initialize_simulation({ seed: 'a-different-world' });
     });
     await app.waitForFrames(30);
 

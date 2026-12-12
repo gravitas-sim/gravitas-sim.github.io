@@ -83,6 +83,8 @@ beforeAll(async () => {
   lightCurve = await import('../js/lightCurve.js');
   visuals = await import('../js/bodyVisuals.js');
   constants = await import('../js/constants.js');
+  // The world build reads its scenario kits synchronously (js/world/kits.js).
+  await (await import('../js/world/kits.js')).loadAllKits();
 });
 
 /** Build a scenario the way the trace tools do, ready to step. */

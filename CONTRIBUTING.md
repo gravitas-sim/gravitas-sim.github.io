@@ -174,9 +174,9 @@ their ceilings:
 | `js/i18n/es.rest.js` | 3,514 | 3,514 |
 | `js/i18n/en.rest.js` | 3,140 | 3,140 |
 | `js/data/investigations/observing-sequence.js` | 2,971 | 2,971 |
-| `js/investigations.js` | 2,908 | 2,908 |
+| `js/investigations.js` | 2,902 | 2,902 |
 | `js/render.js` | 2,615 | 2,615 |
-| `js/world/build.js` | 2,535 | 2,535 |
+| `js/world/build.js` | 2,532 | 2,532 |
 | `js/composerPage.js` | 2,528 | 2,528 |
 <!--/fact-block-->
 

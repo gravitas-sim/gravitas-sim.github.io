@@ -21,6 +21,8 @@ export const loadRealm = () =>
     import('../../rng.js'),
     import('../../timestep.js'),
     import('../../units.js'),
+    // The scenario kits the world build reads (world/kits.js).
+    import('../../world/kits.js').then(k => k.loadAllKits()),
   ]).then(([physics, build, scenarios, appState, rng, timestep, units]) => ({
     physics,
     build,

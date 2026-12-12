@@ -634,7 +634,7 @@ test.describe('the quality tier is chosen from the frame rate', () => {
           q.setTier(t);
           ui.SETTINGS.quality_tier = t;
           ui.SETTINGS.preset_scenario = k;
-          ui.initialize_simulation({ seed: 'caps' });
+          await ui.initialize_simulation({ seed: 'caps' });
           const lists = [
             'bh_list',
             'stars',
@@ -715,12 +715,12 @@ test.describe('the quality tier is chosen from the frame rate', () => {
       ui.SETTINGS.preset_scenario = 'galactic-collision';
 
       q.setTier('full');
-      ui.initialize_simulation({ seed: 'no-edit' });
+      await ui.initialize_simulation({ seed: 'no-edit' });
       const before = Object.fromEntries(watched.map(k => [k, ui.SETTINGS[k]]));
       const bodiesFull = p.asteroids.length + p.stars.length;
 
       q.setTier('low');
-      ui.initialize_simulation({ seed: 'no-edit' });
+      await ui.initialize_simulation({ seed: 'no-edit' });
       const after = Object.fromEntries(watched.map(k => [k, ui.SETTINGS[k]]));
       const bodiesLow = p.asteroids.length + p.stars.length;
 

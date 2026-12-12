@@ -18,6 +18,11 @@ import { buildWorld } from '../js/world/build.js';
 import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { withSeed } from '../js/rng.js';
 import { currentRevision, geometryFor, rowFor } from '../js/shareState.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): every
+// test that builds through this file has them before its first build.
+await loadAllKits();
 
 export const LISTS = [
   'bh_list',

@@ -31,7 +31,7 @@ async function shareLinkFor(page, scenario, seed = 'e2e-presentation') {
       const ui = await import('/js/ui.js');
       const { encodePayload, shareUrl } = await import('/js/shareState.js');
       ui.SETTINGS.preset_scenario = scenario;
-      ui.initialize_simulation({ seed });
+      await ui.initialize_simulation({ seed });
       const payload = ui.captureShareState({
         kind: 'seeded',
         includeCamera: true,

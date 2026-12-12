@@ -136,14 +136,6 @@ export function* rochePassSystem(G, published, periapsisRadii = 1.3) {
   }
 }
 
-/** The two geometry-table entries. */
-export const TIDAL_GEOMETRY = {
-  // prettier-ignore
-  'ring-gap': { recenter: true, steps: [{ rule: { name: 'published-system', params: { system: 'ring-gap' } } }] },
-  // prettier-ignore
-  'roche-pass': { recenter: true, steps: [{ rule: { name: 'published-system', params: { system: 'roche-pass' } } }] },
-};
-
 /** The generator for a tidal system, or null. */
 export function tidalSystem(system, G, published, periapsisRadii) {
   if (system === 'ring-gap') return ringGapSystem(G, published);

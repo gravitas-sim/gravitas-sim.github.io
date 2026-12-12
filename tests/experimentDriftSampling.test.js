@@ -34,10 +34,14 @@ import {
 import * as physics from '../js/physics.js';
 import * as bench from '../js/experiments/bench.js';
 import { buildWorld } from '../js/world/build.js';
+import { loadAllKits } from '../js/world/kits.js';
 import { applyPreset, resetPresetMemory } from '../js/scenarios.js';
 import { DEFAULT_SETTINGS } from '../js/appState.js';
 import { withSeed, normalizeSeed } from '../js/rng.js';
 import { frameAdvance, substepPlan } from '../js/timestep.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 import { METRICS } from '../js/experiments/metrics.js';
 
 const FRAMES = 60;

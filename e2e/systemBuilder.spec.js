@@ -428,7 +428,7 @@ test.describe('the Orbital System Builder', () => {
           forExperiment: true,
         });
       const first = capture();
-      ui.applyShareState(JSON.parse(JSON.stringify(first)));
+      await ui.applyShareState(JSON.parse(JSON.stringify(first)));
       ui.state.paused = true;
       return [hashState(first), hashState(capture())];
     });

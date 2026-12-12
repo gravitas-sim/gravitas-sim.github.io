@@ -376,8 +376,9 @@ function setQuery(next) {
 
 function choose(key) {
   if (!key) return;
-  closeScenarioBrowser();
-  onSelect?.(key);
+  // A scenario whose kits are fetched first is built a moment later (js/world/kits.js):
+  // the gallery stays until the world it chose is there, so nothing reads the old one.
+  Promise.resolve(onSelect?.(key)).finally(closeScenarioBrowser);
 }
 
 /** Show the gallery. */

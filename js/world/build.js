@@ -28,16 +28,12 @@
 //   pins this for all 53 scenarios.
 // =============================================================================
 
-import { systemLayout } from '../binaryOrbits.js';
-import { encounterState } from '../gravityAssist.js';
 import {
   EARTH_MASSES_PER_JUPITER_MASS,
   JUPITER_MASSES_PER_SOLAR_MASS,
 } from '../constants.js';
 import { haloEnclosedMass } from '../darkMatter.js';
-import { TIDAL_GEOMETRY, tidalSystem } from './tidalSystems.js';
-import { HD209458 } from '../data/exoplanetSystems.js';
-import { TRAPPIST1_PLANETS, TRAPPIST1_STAR } from '../data/trappist1.js';
+import { TIDAL_GEOMETRY, kit } from './kits.js';
 import {
   Asteroid,
   BlackHole,
@@ -74,24 +70,15 @@ import {
   white_dwarfs,
 } from '../physics.js';
 import { resetFrame } from '../referenceFrame.js';
-import {
-  GALILEAN,
-  balance,
-  galileanBodies,
-  plutoBodies,
-  trojanBodies,
-} from '../resonance/systems.js';
 import { SCENARIO_GEOMETRY, expandGeometry, scenarioId } from '../scenarios.js';
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
-import { cometStart, cometStartRevision1 } from './comets.js';
 import {
   START_APART,
   applyPresetLayout,
   pushApart,
   separateAll,
 } from './separate.js';
-import { fireSlingshotStar } from './slingshotStar.js';
 
 // Every type, for a declaration that replaces none of the generated population.
 // prettier-ignore
@@ -509,7 +496,7 @@ const laboratoryRules = {
     const m2Solar = S.binary_lab_m2;
     const separation = S.binary_lab_separation * AU;
     const planetMass = EARTH_MASS_UNIT;
-    const layout = systemLayout({
+    const layout = kit('binary').systemLayout({
       mode: p.mode,
       m1: m1Solar * SOLAR_MASS_UNIT,
       m2: m2Solar * SOLAR_MASS_UNIT,
@@ -668,7 +655,7 @@ const laboratoryRules = {
         persistent: true,
       },
     });
-    const state = encounterState({
+    const state = kit('assist').encounterState({
       mu,
       b: S.assist_impact_parameter,
       vInf: S.assist_v_infinity,
@@ -1952,15 +1939,16 @@ export const buildWorld = ctx => {
   }
 
   // The slingshot test star (js/world/slingshotStar.js).
-  fireSlingshotStar(SETTINGS, {
-    stars,
-    bh_list,
-    neutron_stars,
-    white_dwarfs,
-    planets,
-    gas_giants,
-    asteroids,
-  });
+  if (SETTINGS.test_star_slingshot && stars.length)
+    kit('slingshot').fireSlingshotStar(SETTINGS, {
+      stars,
+      bh_list,
+      neutron_stars,
+      white_dwarfs,
+      planets,
+      gas_giants,
+      asteroids,
+    });
 
   // Show enhanced scenario info box
   show_enhanced_scenario_info(starting_preset);
@@ -2086,14 +2074,18 @@ export const buildWorld = ctx => {
         if (system === 'hd209458') return hd209458(G);
         if (system === 'kuiper-belt') return kuiperBelt(G);
         if (system === 'solar-system') return solarSystem(G);
-        const tidal = tidalSystem(system, G, published, periapsisRadii);
-        if (tidal) return tidal;
+        if (Object.hasOwn(TIDAL_GEOMETRY, system))
+          return kit('tidal').tidalSystem(system, G, published, periapsisRadii);
+        const res = kit('resonance');
         if (system === 'galilean') {
-          spec = galileanBodies(G, detuned ? { detune: GALILEAN.detune } : {});
-        } else if (system === 'pluto-neptune') spec = plutoBodies(G);
-        else spec = trojanBodies(G);
+          spec = res.galileanBodies(
+            G,
+            detuned ? { detune: res.GALILEAN.detune } : {}
+          );
+        } else if (system === 'pluto-neptune') spec = res.plutoBodies(G);
+        else spec = res.trojanBodies(G);
         if (system !== 'jupiter-trojans')
-          balance([spec.primary, ...spec.bodies]);
+          res.balance([spec.primary, ...spec.bodies]);
         return [spec.primary, ...spec.bodies].map(published);
       },
     };
@@ -2273,8 +2265,12 @@ export const buildWorld = ctx => {
           yield {
             type: 'Comet',
             ...(ctx.revision === 1
-              ? cometStartRevision1(c, G * stars[0].mass, theta)
-              : cometStart(c, G * stars[0].mass, (2 * Math.PI * i) / 12)),
+              ? kit('comets').cometStartRevision1(c, G * stars[0].mass, theta)
+              : kit('comets').cometStart(
+                  c,
+                  G * stars[0].mass,
+                  (2 * Math.PI * i) / 12
+                )),
             assign: {
               name: c.name,
               period: c.period,
@@ -2295,7 +2291,7 @@ export const buildWorld = ctx => {
     // planet is made without a mass (the constructor draws one) and given its
     // own after, as the hand-built block did, so the generator is drawn the same.
     const hd209458 = G => {
-      const sys = HD209458;
+      const sys = kit('exoplanets').HD209458;
       const R_SUN = 0.00465047 * SIM_UNITS_PER_AU;
       const R_JUP_IN_SUNS = 0.102763;
       const starMass = sys.star.massSolar * SOLAR_MASS_UNIT;
@@ -2348,6 +2344,7 @@ export const buildWorld = ctx => {
     // there is none) and seven planets, every number from js/data/trappist1.js,
     // which the habitable zone instruments read too.
     const trappist = G => {
+      const { TRAPPIST1_PLANETS, TRAPPIST1_STAR } = kit('trappist');
       const starMass = TRAPPIST1_STAR.massInSuns * SOLAR_MASS_UNIT;
       const records = [
         {

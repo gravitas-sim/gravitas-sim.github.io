@@ -85,15 +85,30 @@ const captureWorld = () => {
   c.b ??= [];
   return c;
 };
-/** Run fn, which rebuilds (and so empties the stack), keeping the stack. */
+/**
+ * Run fn, which rebuilds (and so empties the stack), keeping the stack; where
+ * fn returns a promise (a build waiting for its kits, js/world/kits.js) the
+ * stack is put back when that settles, for the rebuild is what empties it.
+ */
 const keepingStack = fn => {
   const held = [undoStack.slice(), redoStack.slice()];
-  try {
-    return fn();
-  } finally {
+  const back = v => {
     undoStack.splice(0, Infinity, ...held[0]);
     redoStack.splice(0, Infinity, ...held[1]);
+    return v;
+  };
+  let out;
+  try {
+    out = fn();
+  } finally {
+    if (!out?.then) back();
   }
+  return out?.then
+    ? out.then(back, err => {
+        back();
+        throw err;
+      })
+    : out;
 };
 
 function push(entry) {
@@ -151,13 +166,18 @@ export function recordPlacement(obj) {
  *
  * @param {string} kind - restart, random, load, reset, clear, saved, opened
  * @param {Function} fn - The action
- * @returns {boolean} True if the world was replaced
+ * @returns {boolean|Promise<boolean>} True if the world was replaced (a promise of it where its kits had to be fetched first)
  */
 export function recordWorld(kind, fn) {
   const before = captureWorld();
-  if (keepingStack(fn) === false) return false;
-  push({ k: 'world', kind, state: before });
-  return true;
+  // false: nothing happened; null: a build that did not (superseded, or its kits did not arrive).
+  const entered = done => {
+    if (done === false || done === null) return false;
+    push({ k: 'world', kind, state: before });
+    return true;
+  };
+  const out = keepingStack(fn);
+  return out?.then ? out.then(entered) : entered(out);
 }
 
 /** Drop the stack: called when the simulation is rebuilt. */

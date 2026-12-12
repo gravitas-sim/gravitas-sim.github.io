@@ -109,9 +109,9 @@ test.describe('the trials', () => {
         const units = await import('/js/units.js');
 
         ui.SETTINGS.preset_scenario = 'binary-planet-lab';
-        ui.initialize_simulation({ seed });
+        await ui.initialize_simulation({ seed });
         ui.SETTINGS.binary_lab_planet_a = v;
-        ui.initialize_simulation({ seed });
+        await ui.initialize_simulation({ seed });
 
         const planet = physics.planets[0];
         const primary = physics.stars.find(s => s.name === 'Star A');

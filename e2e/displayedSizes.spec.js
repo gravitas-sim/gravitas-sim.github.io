@@ -17,7 +17,7 @@ async function scene(page, scenario, { zoom, seed = 'sizes' } = {}) {
     async ({ scenario: key, zoom: z, seed: s }) => {
       const ui = await import('/js/ui.js');
       ui.SETTINGS.preset_scenario = key;
-      ui.initialize_simulation({ seed: s });
+      await ui.initialize_simulation({ seed: s });
       ui.state.paused = true;
       if (z) ui.state.zoom = z;
       ui.state.pan = { x: 0, y: 0 };
@@ -352,7 +352,7 @@ test.describe('ring systems survive a round trip', () => {
         const ui = await import('/js/ui.js');
         const physics = await import('/js/physics.js');
         ui.SETTINGS.preset_scenario = 'supermassive-bh';
-        ui.initialize_simulation({ seed: 'ringtrip' });
+        await ui.initialize_simulation({ seed: 'ringtrip' });
         return physics.gas_giants.map(g => ({
           id: g.id,
           rings: Boolean(g.hasRings),
@@ -388,7 +388,7 @@ test.describe('ring systems survive a round trip', () => {
       const physics = await import('/js/physics.js');
       const visuals = await import('/js/bodyVisuals.js');
       ui.SETTINGS.preset_scenario = 'supermassive-bh';
-      ui.initialize_simulation({ seed: 'ringsave' });
+      await ui.initialize_simulation({ seed: 'ringsave' });
 
       const before = physics.gas_giants.map(g => ({
         id: g.id,

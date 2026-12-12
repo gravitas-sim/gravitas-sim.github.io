@@ -509,7 +509,7 @@ test.describe('the simulation is described in words', () => {
         subtree: true,
       });
       for (let trial = 0; trial < 5; trial++) {
-        ui.initialize_simulation({ seed: 'e2e' });
+        await ui.initialize_simulation({ seed: 'e2e' });
         await new Promise(r => setTimeout(r, 200));
       }
       observer.disconnect();

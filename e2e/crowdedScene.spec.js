@@ -177,7 +177,7 @@ test.describe('the tiers', () => {
           quality.setTier('full');
           ui.SETTINGS.quality_tier = 'full';
           ui.SETTINGS.preset_scenario = scene;
-          ui.initialize_simulation({ seed: 'tier-run' });
+          await ui.initialize_simulation({ seed: 'tier-run' });
           quality.setTier(tier);
           ui.SETTINGS.quality_tier = tier;
           Math.random = mulberry32(1234);

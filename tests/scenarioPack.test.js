@@ -2,10 +2,14 @@ import { describe, test, expect } from '@jest/globals';
 
 import * as physics from '../js/physics.js';
 import { buildWorld } from '../js/world/build.js';
+import { loadAllKits } from '../js/world/kits.js';
 import { applyPreset } from '../js/scenarios.js';
 import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { withSeed, parseSeed } from '../js/rng.js';
 import { SCENARIO_INFO } from '../js/data/scenarioInfo.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 import {
   checkPack,
   compileScenarioPack,

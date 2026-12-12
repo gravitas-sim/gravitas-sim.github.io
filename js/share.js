@@ -92,7 +92,9 @@ export async function applySharedLinkFromUrl() {
   if (!hasSharedLink()) return false;
   try {
     const payload = await decodePayload(location.hash);
-    const result = applySharePayload(payload);
+    // A world whose kits had to be fetched first arrives a moment later (world/kits.js).
+    const result = await applySharePayload(payload);
+    if (!result) return false;
 
     // The scenario card explains what the student is looking at, and someone
     // arriving from a link has had none of the context of choosing it.
@@ -154,10 +156,14 @@ export async function applySharedLinkFromUrl() {
  */
 export function applySharePayload(payload, origin) {
   applyingLink = true;
+  const done = () => (applyingLink = false);
   try {
-    return applyShareState(payload, origin);
-  } finally {
-    applyingLink = false;
+    // Where the scenario's kits had to be fetched first the build comes later (world/kits.js), still the link's.
+    const built = applyShareState(payload, origin);
+    return built?.then ? built.finally(done) : (done(), built);
+  } catch (err) {
+    done();
+    throw err;
   }
 }
 

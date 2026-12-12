@@ -73,7 +73,7 @@ async function shareAndRestore(page, { kind, frameOnStar = false }) {
       frame.resetFrame();
 
       const decoded = await share.decodePayload(`#${fragment}`);
-      ui.applyShareState(decoded);
+      await ui.applyShareState(decoded);
 
       return { before, after: observe(), fragmentLength: fragment.length };
     },
@@ -162,7 +162,7 @@ test.describe('an ordinary share link reproduces the viewing context', () => {
         ui.captureShareState({ kind: 'seeded' })
       );
       ast.setAssumedDistance(10);
-      ui.applyShareState(await share.decodePayload(`#${fragment}`));
+      await ui.applyShareState(await share.decodePayload(`#${fragment}`));
 
       const restored = ast.getAssumedDistance();
       ast.setAstrometryEnabled(true);
@@ -193,7 +193,7 @@ test.describe('an ordinary share link reproduces the viewing context', () => {
       // before the extras existed.
       const payload = ui.captureShareState({ kind: 'seeded' });
       delete payload.x;
-      ui.applyShareState(
+      await ui.applyShareState(
         await share.decodePayload(`#${await share.encodePayload(payload)}`)
       );
 

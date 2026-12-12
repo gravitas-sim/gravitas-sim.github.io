@@ -62,8 +62,10 @@ import {
   SETTINGS,
   command,
   holdClock,
+  optionalCommand,
   releaseHold,
 } from './appState.js';
+import { loadKits } from './world/kits.js';
 import * as timeline from './timeline.js';
 
 import {
@@ -73,7 +75,6 @@ import {
   conservationDrift,
   getWorldGeneration,
 } from './physics.js';
-import { blackHoleFacts } from './blackHolePhysics.js';
 import {
   habitableZoneBounds,
   habitableZoneStatus,
@@ -143,8 +144,6 @@ import { payloadFromSetup } from './shareState.js';
 // dynamic-imports the loader, the loader this) that a convenience re-export alone made.
 import { toast, announce, loadFailed, refuseLink } from './notify.js';
 import { captureToNotebook, setEvidenceContext } from './widgetRuntime.js';
-// Its own module, so the instructor answer keys (generated in Node) grade with the same function.
-import { checkAnswer } from './answerCheck.js';
 import {
   UNITS,
   localeOfAnswer,
@@ -152,8 +151,7 @@ import {
   recordAnswer,
   typedNumber,
 } from './answerParse.js';
-import { filterResponses, stepBindings } from './assignments/assignment.js';
-import { stepFingerprint } from './investigations/progressBackup.js';
+import * as engine from './investigations/engineParts.js';
 import {
   bindChooserHost,
   closeBrowser,
@@ -209,6 +207,7 @@ import {
   evidenceSnapshot,
   leaveLessonScope,
   modeDescription,
+  releaseLessonAudio,
   releaseModelOwnership,
   resolveRole,
   roleOf,
@@ -217,7 +216,7 @@ import {
 } from './lessonScene.js';
 import * as branch from './lessonBranch.js';
 
-export { checkAnswer, closeBrowser, openBrowser };
+export { closeBrowser, openBrowser };
 
 const applyShareState = command('applyShareState');
 const captureShareState = command('captureShareState');
@@ -226,6 +225,7 @@ const hideObjectInspector = command('hideObjectInspector');
 const showAreaSweepFor = command('showAreaSweepFor');
 const setAreaSweepSuppressed = command('setAreaSweepSuppressed');
 const syncPlacementAvailability = command('syncPlacementAvailability');
+const kitsDue = optionalCommand('kitsDue', () => []); // js/world/kits.js
 
 let active = null; // the investigation object
 let stepIndex = 0;
@@ -452,7 +452,7 @@ function probeContext() {
      * dark disc is a drawing at a scale chosen so orbits fit, and the Schwarzschild radius is a length in km;
      * the readout that uses this says which is which.
      */
-    holeFacts: blackHoleFacts,
+    holeFacts: engine.holeFacts,
     /** Where the observed star is in its orbit, what a spectrograph reads now, and the panel's half-range. */
     rvNow: () => {
       const star = observedStar();
@@ -785,8 +785,10 @@ const canvasDue = at =>
   !canvasMod &&
   [active, ...active.steps].some((x, i) => x.canvas && i <= at + 1);
 
-/** Fetch the plot, ellipse and import code a lesson needs; the canvas code comes with the first step that declares one. */
-const loadSeams = async ({ steps }) => {
+/** Fetch the plot, ellipse, import and marking code a lesson needs; the canvas code comes with the first step that declares one. */
+const loadSeams = async (lesson, held) => {
+  const { steps } = lesson;
+  await engine.ready(engine.neededBy(lesson, held));
   if (
     !figures &&
     steps.some(
@@ -1790,20 +1792,6 @@ function setupInForceAt(index) {
   return null;
 }
 
-/**
- * Release any sound a lesson started: a waveform still playing after its step
- * sounds like an answer. Sent as an event, because js/gwAudio.js pulls in the
- * whole waveform model; the scope is the prefix js/gwWidgets.js owns.
- */
-function releaseLessonAudio() {
-  if (typeof window === 'undefined') return;
-  window.dispatchEvent(
-    new CustomEvent('gravitasStopSignalAudio', {
-      detail: { scope: 'gw-lab:' },
-    })
-  );
-}
-
 /** Move to a step; `rebuild` reloads the scenario (and stage) in force there. */
 function goToStep(index, { rebuild = false, open = false } = {}) {
   if (!active) return;
@@ -1818,17 +1806,21 @@ function goToStep(index, { rebuild = false, open = false } = {}) {
       ? carriedStage(active.steps, at, s => inDepth(s, depth))
       : null);
   const due = canvasDue(at);
-  if (due || (declared && !stageLoaded(declared))) {
+  const need = setupInForceAt(at); // its scenario, revision and settings say which kits
+  const kits = kitsDue(need?.scenario, need?.revision, need?.settings);
+  if (due || kits.length || (declared && !stageLoaded(declared))) {
     const turn = openGeneration;
     els.panel.setAttribute('aria-busy', 'true');
     announce(t('inv.tool.loading'));
     if (open) els.body.textContent = t('inv.tool.loading');
     const again = () => goToStep(at, { rebuild, open });
-    // Canvas code, then stage code: the first wait hands back the second's promise, so opening resolves once the scene is up.
+    // Canvas code, then the scenario's kits, then stage code: the first wait hands back the next's promise, so opening resolves once the scene is up.
     return (
       due
         ? import('./lessonCanvas.js').then(m => (canvasMod = m))
-        : loadStage(declared)
+        : kits.length
+          ? loadKits(kits)
+          : loadStage(declared)
     )
       .then(() => turn === openGeneration && active && again())
       .catch(err => {
@@ -1899,7 +1891,7 @@ async function changeDepth(by) {
     locale: getLocale(),
   });
   if (!r || r.lesson.id !== active?.id) return;
-  await loadSeams(r.lesson);
+  await loadSeams(r.lesson, { saved: true });
   if (r.lesson.id !== active?.id) return;
   ({ depth, deepest, depthName } = r);
   depthChoice = depth;
@@ -1926,7 +1918,7 @@ function stepApplies(index) {
   const value = responses[key];
   if (!target || value === undefined || value === '') return false;
   if (target.reveal && !visited.has(target.reveal)) return false;
-  const right = checkAnswer(target, value, {
+  const right = engine.checkAnswer(target, value, {
     locale: localeOfAnswer(responses, key, getLocale()),
   });
   if (right === null) return false;
@@ -1965,7 +1957,7 @@ let openGeneration = 0;
 export async function openInvestigation(id, opts = {}) {
   const generation = ++openGeneration;
   // The one await in the panel's life: below it, the lesson is fully in hand.
-  let inv = await loadInvestigation(id);
+  let inv = await engine.fetchLesson(id, loadInvestigation);
   if (generation !== openGeneration) return;
   if (!inv) return { ok: false, reason: 'noLesson' };
   const was = id;
@@ -2017,7 +2009,7 @@ export async function openInvestigation(id, opts = {}) {
   // Core needs no download: its name is in the page.
   if (!depthName && inv.depths)
     depthName = els.where.dataset[getLocale() === 'es' ? 'coreEs' : 'coreEn'];
-  await loadSeams(inv);
+  await loadSeams(inv, engine.held(opts.assignment, peekDepth(id)));
   if (generation !== openGeneration) return;
   // Every step key is written into the panel's attributes and selectors. The
   // pack validator and the lesson checker refuse a sid that could end an
@@ -2034,7 +2026,7 @@ export async function openInvestigation(id, opts = {}) {
   setEntryLink(opts.link);
   assignmentBinding = null;
   if (assignment) {
-    assignmentBinding = stepBindings(assignment, inv, stepFingerprint);
+    assignmentBinding = engine.stepBindings(assignment, inv);
     if (!assignmentBinding.usable) {
       assignment = null;
       assignmentBinding = null;
@@ -2060,7 +2052,7 @@ export async function openInvestigation(id, opts = {}) {
   if (assignment && saved?.responses) {
     // A step rewritten under its own id since the assignment was made is a
     // different question: its old answer is held back, not shown.
-    responses = filterResponses(
+    responses = engine.filterResponses(
       assignmentBinding,
       saved.responses,
       sid => `${inv.id}:${sid}`
@@ -2326,7 +2318,7 @@ const finishHost = () => ({
     decodeEntities,
     formatTime,
     typedNumber,
-    checkAnswer,
+    checkAnswer: engine.checkAnswer,
     localeOfAnswer,
     helpStages,
     helpTaken,
@@ -2343,7 +2335,8 @@ const finishHost = () => ({
 const finishAction =
   (name, failedKey = 'inv.report.failed') =>
   () =>
-    import('./investigations/finish.js')
+    engine
+      .afterAnswer(() => import('./investigations/finish.js'))
       .then(m => m[name](finishHost()))
       .catch(() => toast(t(failedKey)));
 
@@ -2794,7 +2787,8 @@ export function initInvestigations({ signal } = {}) {
     // Reset first, so choosing the same file twice fires again.
     event.target.value = '';
     if (file) {
-      import('./investigations/finish.js')
+      engine
+        .afterAnswer(() => import('./investigations/finish.js'))
         .then(m => m.restoreBackup(finishHost(), file))
         .catch(() => toast(t('inv.backup.failed')));
     }

@@ -39,6 +39,10 @@ self.onmessage = async e => {
     const { applyPreset } = await import(origin + '/js/scenarios.js');
     const { DEFAULT_SETTINGS } = await import(origin + '/js/appState.js');
     const { withSeed, normalizeSeed } = await import(origin + '/js/rng.js');
+    // The build reads its scenario kits synchronously, so a Worker that builds
+    // a world fetches them first (js/world/kits.js).
+    const { loadAllKits } = await import(origin + '/js/world/kits.js');
+    if (!e.data.withoutKits) await loadAllKits();
 
     const SETTINGS = { ...DEFAULT_SETTINGS, preset_scenario: scenario };
     const state = { zoom: 1, pan: { x: 0, y: 0 }, selectedObject: null };
@@ -88,11 +92,12 @@ self.onmessage = async e => {
  *
  * @param {import('@playwright/test').Page} page - The page under test
  * @param {string[]} scenarios - Scenario keys to build
+ * @param {boolean} [withoutKits] - Build without fetching the scenario kits first
  * @returns {Promise<Array<object>>} One report per scenario
  */
-const buildInWorkers = (page, scenarios) =>
+const buildInWorkers = (page, scenarios, withoutKits = false) =>
   page.evaluate(
-    ([source, keys]) => {
+    ([source, keys, skip]) => {
       const url = URL.createObjectURL(
         new Blob([source], { type: 'text/javascript' })
       );
@@ -109,12 +114,13 @@ const buildInWorkers = (page, scenarios) =>
             scenario,
             seed: 'characterization',
             steps: 50,
+            withoutKits: skip,
             origin: location.origin,
           });
         });
       return Promise.all(keys.map(one)).finally(() => URL.revokeObjectURL(url));
     },
-    [WORKER_SOURCE, scenarios]
+    [WORKER_SOURCE, scenarios, withoutKits]
   );
 
 test.describe('the engine runs in a Worker realm', () => {
@@ -158,5 +164,21 @@ test.describe('the engine runs in a Worker realm', () => {
     // And low enough to have come from a counter that started fresh, rather
     // than one continuing from the page's own world.
     expect(solar[0].lowestId).toBeLessThan(1000);
+  });
+
+  test('a Worker that builds a comet scenario waits for its kit first', async ({
+    app,
+    page,
+  }) => {
+    await app.boot();
+    // The Solar System's comets are a scenario kit (js/world/kits.js), fetched
+    // before a build reads them. Without the wait the build says which kit it
+    // reached for; with it, the same Worker builds and integrates.
+    const [bare] = await buildInWorkers(page, ['Solar System'], true);
+    expect(bare.ok).toBe(false);
+    expect(bare.message).toContain('comets');
+    const [waited] = await buildInWorkers(page, ['Solar System']);
+    expect(waited.ok, `worker failed: ${waited.message}`).toBe(true);
+    expect(waited.advanced).toBe(true);
   });
 });

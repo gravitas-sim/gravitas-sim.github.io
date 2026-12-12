@@ -59,6 +59,8 @@ export async function loadEngine() {
     import('../timestep.js'),
     import('../lessonStage.js'),
     import('../engine/conservation.js'),
+    // The scenario kits the world build reads (world/kits.js): every one, for a headless build.
+    import('../world/kits.js').then(k => k.loadAllKits()),
   ]);
   return {
     physics,

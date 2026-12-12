@@ -21,6 +21,10 @@ import { applyPreset } from '../js/scenarios.js';
 import { buildWorld } from '../js/world/build.js';
 import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { engine } from '../js/random/streams.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 
 const LISTS = [
   'bh_list',

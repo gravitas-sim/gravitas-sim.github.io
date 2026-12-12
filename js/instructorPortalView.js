@@ -437,7 +437,7 @@ function investigationRow(inv, c) {
   const first = byId(`${inv.id}-guide`);
   const stamp = el(
     'p',
-    'res-meta',
+    'res-stamp',
     first?.lessonVersion
       ? t('ipo.inv.stampVersion', {
           generated: ctx.manifest.generated,

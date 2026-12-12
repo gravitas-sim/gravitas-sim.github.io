@@ -32,6 +32,8 @@ const m = {
   timestep: await load('js/timestep.js'),
   units: await load('js/units.js'),
 };
+// The world build reads its scenario kits synchronously (js/world/kits.js).
+await (await load('js/world/kits.js')).loadAllKits();
 const R = await load('js/experiments/trialRunner.js');
 const manifest = {
   model: { scenario: 'Binary Planet Lab' },

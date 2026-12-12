@@ -104,7 +104,7 @@ test('a world in a scene with no star says its shading is illustration', async (
     const physics = await import('/js/physics.js');
     const { summaryText } = await import('/js/canvasSummary.js');
     ui.SETTINGS.preset_scenario = 'earth-moon-system';
-    ui.initialize_simulation({ seed: 'close-world' });
+    await ui.initialize_simulation({ seed: 'close-world' });
     const earth = physics.planets.find(p => p.name === 'Earth');
     ui.state.selectedObject = { object: earth, type: 'Planet' };
     return summaryText();

@@ -78,6 +78,7 @@ import {
   getSimulationTime,
 } from './physics.js';
 import { command, state } from './appState.js';
+import { EV_STOP_SIGNAL_AUDIO } from './names.js';
 import { setBoundTest } from './bodyLabels.js';
 import { selectBodyInScene, setBodySelector } from './widgetRuntime.js';
 
@@ -503,4 +504,18 @@ export function restoreSelection(selection) {
   if (!body) return false;
   selectBody(body);
   return true;
+}
+
+/**
+ * Release any sound a lesson started: a waveform still playing after its step
+ * sounds like an answer. Sent as an event, because js/gwAudio.js pulls in the
+ * whole waveform model; the scope is the prefix js/gwWidgets.js owns.
+ */
+export function releaseLessonAudio() {
+  if (typeof window === 'undefined') return;
+  window.dispatchEvent(
+    new CustomEvent(EV_STOP_SIGNAL_AUDIO, {
+      detail: { scope: 'gw-lab:' },
+    })
+  );
 }

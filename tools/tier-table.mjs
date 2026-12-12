@@ -52,6 +52,10 @@ import {
 } from '../js/quality.js';
 import { SCENARIO_INFO } from '../js/data/scenarioInfo.js';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
+import { loadAllKits } from '../js/world/kits.js';
+
+// The world build reads its scenario kits synchronously (js/world/kits.js): fetched first.
+await loadAllKits();
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(ROOT, 'docs/tier-invariance.md');

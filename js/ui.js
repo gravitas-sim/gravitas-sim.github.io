@@ -26,12 +26,14 @@ import { loadFailed, announce } from './notify.js';
 import { scenarioTitle, scenarioSummary } from './i18n/scenario.js';
 
 import { generateStarfield } from './render.js';
+import { whenBuilt } from './world/kits.js';
 import {
   initWorld,
   allBodies,
   clearWorld,
   apply_preset,
   initialize_simulation,
+  kitsDue,
   show_scenario_info,
   show_enhanced_scenario_info,
   save_simulation_state,
@@ -781,8 +783,7 @@ document.getElementById('settingsApply').onclick = () => {
 
   if (needsRebuild.length > 0) {
     setPendingSettings(changed);
-    initialize_simulation();
-    show_scenario_info();
+    whenBuilt(initialize_simulation(), show_scenario_info);
   } else {
     // Live path: push the new values into the physics layer and repaint the
     // background if it depends on anything that changed.
@@ -1188,6 +1189,7 @@ registerCommands({
   openSavedFile,
   addBodyFromState,
   initialize_simulation,
+  kitsDue,
   show_enhanced_scenario_info,
   loadScenarioByKey,
   setInspectorSuppressed,

@@ -63,12 +63,12 @@ const STATUS_MS = 400;
  */
 export async function resetFigure({ reset, authored, services }) {
   if (reset === 'authored' && authored) {
-    services.applySharePayload(await decodePayload(authored));
+    await services.applySharePayload(await decodePayload(authored));
   } else {
     const scenario = authored
       ? (await decodePayload(authored)).s
       : services.scenario();
-    services.loadScenarioByKey(scenario);
+    await services.loadScenarioByKey(scenario);
   }
   settle(services);
 }
@@ -135,7 +135,7 @@ export function startEmbedBridge({
         } catch {
           throw new Error('bad-state');
         }
-        services.applySharePayload(payload);
+        await services.applySharePayload(payload);
         settle(services);
         return;
       }

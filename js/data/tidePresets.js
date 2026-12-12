@@ -1,4 +1,4 @@
-// Rings and tides (Prompt 204 part 2): settings of the two scale-model scenarios; G carries the distance.
+// Settings of the two scale-model scenarios; G carries the distance.
 const EMPTY = {
   num_black_holes: 0,
   num_stars: 0,
