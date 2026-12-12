@@ -384,6 +384,17 @@ Measured widths: the three builders 76rem (a 1216 px column at 1366), the
 packs page 64rem (1024 px), the figure builder 72rem (1152 px); the heading is
 32 px on all five. Recorded, none changed.
 
+The line sits directly under the title, so it is on the first screen of a phone
+in both languages (it was below it in Spanish when it followed the intro and the
+read-only note). Its state is pass, fail or pending, and it is pending while the
+page says it is checking. The docked strip, the alternative the line's row
+names, was captured and measured beside it and is not adopted: it covers a
+focused control on 8 to 17 Tab stops of a page at 1366 unless scroll padding is
+added. Measured on 2026-12-11 (D-R4-412-90 to -93, `docs/performance/authoring-checks.md`):
+the line adds 22 px and one Tab press; the order of the asides takes fewer
+presses to reach Preview and Changes and more to reach the panels that moved
+down, and D-R4-492-02's reversal condition is for the maintainer.
+
 **The other panels (Prompt 483).** The same three tiers hold for every panel
 and state the sandbox opens, at 1366x800 and 375x812; `docs/workspace-states.md`
 has the placement table (control, tier, where, why) and the measurements.
@@ -416,6 +427,28 @@ short scroll, and no input is folded. Each lab and its diagnostics page link to
 each other in a sentence that says what is on the other page, and the "not for"
 alerts keep their words. Register rows D-R4-494-01 to -03 hold the three places
 the 3-D controls were compared and the numbers.
+
+The two diagnostics pages (`/lab3d/`, `/mission/`) keep the composition they
+have: the run control, then the results. No direction is recorded for them
+(the reference-page direction above is for long pages that are read to find one
+thing; these are run, then read for a verdict), so recomposing them is not
+built; the three arrangements that were measured, and the one recommended, are
+in register row D-R4-412L-02. A name in a 3-D system address that the lab does
+not have (`?system=R9`) is said in the lab's notice, and a reference system
+opens (D-R4-412L-01).
+
+**The diagnostics pages and the verdict (D-R4-412K-01 to -04).**
+A page that is run and then read for a verdict puts the verdict first: a count
+line, then the checks, then what was measured; nothing else moves, and the run
+control, its Tab order and every table keep their places. `/lab3d/` is Run, then
+"Against the reference" (a line that says how many checks pass, then the table),
+then "Results" (what the run measured, warnings and events), then the plots and
+the speed table. `/mission/` keeps the composition it had: the six calculators are the page's
+task and stay first, and the reference cases follow them (the verdict-first
+order was measured, moved Compute the transfer about 1,850 px down at 1366, and
+was declined, D-R4-412K-04). The "not for" alerts and the links between
+each page and its lab are unchanged. This replaces the paragraph above where it
+says the two pages keep the composition they had.
 
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
@@ -545,6 +578,40 @@ two-column list. Matched captures of both are in `spike/teaching-contents/`
 341 px for the two columns at 1366 and the same at 375 px (398 against 407),
 so it takes less of the first screens.
 
+**Find and the adopter's guide keep their compositions; the alternatives are
+measured and not built** (register rows D-R4-412-70 and D-R4-412-71; figures and
+captures in `docs/performance/teaching-pages.md` and `spike/teaching-find-adopt/`).
+At 375 px neither shows its first real action on the first screen: the first
+found investigation is 1,064 px down Find (15 Tab presses) and the first step's
+link 1,280 px down the guide (15). Alternatives for Find: nine filters then the
+table (built), four filters with the rest behind a shut More filters (879 px),
+all nine behind one shut Filters disclosure (719 px, on the first screen). For
+the guide: the contents row then Start here (built), Start here then the
+contents row (818 px), the contents row as a shut disclosure (886 px; the
+contents row's own decision chose a wrapped row against a disclosure). A
+disclosure that holds the filters must open when the address carries a filter.
+Until one is chosen the rows stay deferred.
+
+**Find and the adopter's guide, as chosen** (register rows D-R4-412T-01 to -09;
+maintainer decision of 2026-12-11, decided by recommendation; this paragraph
+follows the one above and settles what it left open). *Find:* the nine filters
+stand in one native `details` (`details.ui-disclosure.ad-filters`, its summary
+"Filters" followed by how many are set) before the table. `js/teach/find.js`
+leaves it shut below 768 px and opens it from 768 px up, so the finder is as it
+was on a wide screen and a phone's first screen holds the first found
+investigation (696 px, seven Tab presses, against 1,064 px and fifteen). It also
+opens at any width when the address carries a filter, because a shared view
+(`route:teaching-find-filters`) depends on the filter being visible. The
+summary keeps a 26 px minimum height, the filters keep their order, and the
+count line and the table stand after the disclosure. *The guide:* Start here
+comes first and the contents row follows it, the order the Teach page already
+uses (the first action, then the contents); the row stays a wrapped row of
+links, not a disclosure (the contents-row decision of D-R4-490-01 stands). The
+first step's link is at 545 px at 1366 and 818 px at 375, which is 6 px below a
+phone's first screen. Long ledes (D-R4-412-72, 16 of 584 investigation cells at
+375) are left as they are; shortening the summaries is editorial work in the
+Library data and is not done here.
+
 **The frame of the Teach pages (Prompt 491).** One rule: a page read from top
 to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
 page falls under it:
@@ -567,19 +634,60 @@ register row D-R4-491-01).
 **`/evaluation/` opens with its tasks.** After the lede and the "not yet used
 in a class" note come three links for where to start (before you collect, give an
 instrument, export and analyse) and a contents list of all ten sections, in
-columns that fall to one on a phone. Tab presses and Enter from the top of the
-page to the first control of a section, before and after (identical at both
-widths and both languages): ethics 11 to 10, the concept assessment 17 to 11,
-the usability questionnaire 45 to 19, the export 54 to 12. The page is 0.5
-viewport heights longer. Two compositions of the contents are captured in
-`spike/evaluation-contents/` (1366 and 375, two themes, both languages): A a
-wrapped row, B columns (built; 221 px against 228 px at 1366, 570 px both at
-375).
+columns that fall to one on a phone. By a task link or the contents, Enter and
+one Tab press, the first control of a section is 10 Tab presses away for the
+first form (the ethics note has none), 11 for the concept assessment, 19 for the
+usability questionnaire and 12 for the export (a walk, identical at both widths
+and both languages); by Tab alone, with the 13 links in front, the same controls
+go from 11 to 24, 17 to 30, 45 to 58 and 54 to 67, and the control the ledger
+row names (`#setting-0`) from 12 to 25. The page is 0.4 to 0.5 viewport heights
+longer at 1366 and 1.1 at 375. All figures are the page-measurement tool's, on
+the tree before and the tip (`docs/performance/teach-pages-measurements.md`;
+D-R4-412-80 replaces the figures counted by hand in D-R4-491-02, and D-R4-412-83
+records the cost to the reader who goes down by Tab). Two compositions of the
+contents are captured in `spike/evaluation-contents/` (1366 and 375, two themes,
+both languages): A a wrapped row, B columns (built; 221 px against 228 px at
+1366, 570 px both at 375).
+
 
 **`/teaching/` reads in the order of the work.** "Quick start" is step 1 and
 "Why and how it works" step 2, because the first control of the quick start is
-6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375) and its heading is
-about 4,000 px nearer the top. The contents list is written in the same order.
+6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375, both languages, the
+tool's figures; the control is 6,542 to 2,611 px down at 1366 and 13,377 to
+5,293 px at 375 in English). The contents list is written in the same order.
+
+**An address that names an activity lands on it (`/teaching/?activity=`).** The
+list of classroom activities is far down the Teach page, so the page reads the
+address once when it opens and brings into view, and gives focus to, the line
+that says what was not found, else the format asked for, else the activity; an
+address with a fragment of its own is left to the browser. The next Tab press is
+the target's Start, and the target keeps a scroll margin of `--space-4`. Before,
+the format was 9,322 px down at 1366 and 18,755 px at 375 (59 and 53 Tab
+presses) with nothing at the top to show the address was read; now the card or
+the line is in the first screen and one Tab press reaches Start (walks, both
+widths, both languages; D-R4-412-81).
+
+**The instructor materials once unlocked are deferred.** The view is built by
+`js/instructorPortal.js`: nine general cards, three activity cards and then a
+card for each of 120 investigations behind at least 18 stops before the search,
+with its own strings in English only. Its composition is not recorded here and
+it cannot be walked without the passphrase, so the frame and the public part
+stand and the redesign waits for a decision (D-R4-412-82: a contents row of
+three links is recommended, then compact rows).
+
+**The instructor materials once unlocked are built to that recommendation, and
+the row stays deferred until the passphrase holder has measured it
+(D-R4-412M-07).** The view opens with a contents row of three links after the
+lede (general resources, classroom activities, investigation materials with
+search), as the evidence kit and the generated pages do; then the three parts in
+their order. The investigations are compact rows: title and subtitle with the
+facts on the left; the guide, the key and the Spanish notes, the two links and
+the disclosure of further documents on the right. A document button draws the
+kind of document and keeps its full name for a screen reader. Every word the
+script draws is in `js/i18n/en.instructorPortal.js` and `es.instructorPortal.js`;
+what the bundle and the data carry stays English and is marked `lang="en"` in
+the Spanish page. Measured on a synthetic bundle only; the measurement and the
+walk of the real unlocked view are not run (D-R4-412M-08).
 
 ### Entry page for starting (Home)
 
@@ -1212,6 +1320,51 @@ follows it: grounds and edges go red, text goes warm. The plots keep the
 object hues, as the simulation's canvas does. A proposal to give the plots
 their own red set is in the token proposals below.
 
+## The Observatory's workspace and panel index
+
+The Observatory (`/observatory/`) applies the workspace hierarchy above
+(Prompt 493; direction chosen under register row D-R4-DIRECTION-01). It adds
+no component: the cards, disclosures, grids and the navigation list already in
+the page. Register rows D-R4-493-01 to -03 hold the panel index's decision and
+D-R4-412O-01 to -09 the first-screen composition below.
+
+**Tiers.** *At hand*, in the first screen of an opened observation: its title,
+the axis choice (`#obsAxisX`, `#obsAxisY`) and the plot or image, with the
+selection, mask, note, undo and redo beside the plot. *One step away*: the panel
+index, then each panel it lists, one disclosure each, closed until opened;
+provenance (what it is, credit, license, citations) and "What you are seeing"
+directly under the plot, open. *Advanced*: the guided investigations, the Gaia
+epochs at CDS, frames to a light curve, import, and the launcher that opens
+another observation.
+
+**Order, which is the focus order.** The page is one column and its order is
+its markup order, with no visual reordering: the title and the introduction;
+the guided investigations (one closed line; open, they come before the
+launcher); the opened observation, when there is one (title, axes, plot,
+selection, then provenance and "What you are seeing", the panel index, the
+panels, the table, the saves); then the launcher (open an observation, import a
+file, the catalog link, the two lines that open the Gaia and frame panels) and
+the import forms. Closed, the page is the introduction, the guide's line and
+the launcher, as before, with Open in the first screen. Once an observation is
+open, focus is on its title, and one Tab reaches the axis choice. The panel
+index ends with one link to the launcher ("Open an observation"), so no panel
+or launcher is more than one link from the index.
+
+**The panel index.** One labelled navigation (`#obsIndex`) under the
+plot, above the panels: the panels by job, in four groups (look, measure,
+compare, bring in more), each entry a link to the panel's summary and a word
+for its state, read from the panel itself (open, closed, or not available for
+this observation, with the reason in words). It is shown for every kind of
+observation, so a panel that does not apply is listed, not missing. It names no
+limit and opens nothing; the link only moves focus to the summary, and the
+reader opens the panel. The index is not a menu and holds no control of its own.
+
+**Rules.** A first-screen claim names its widths, language and theme, and is
+re-measured with `node tools/surface-measure.mjs --only observatory` (the
+rows' figures are viewport heights and pixels, never a feeling). A panel's id,
+position among the panels, content and limits do not move to meet a figure; a
+new control goes in a tier before it goes in a place.
+
 ## Touch measurement
 
 How any instrument that reads a value off a picture is operated by a finger,
@@ -1294,16 +1447,42 @@ offers anything else.
   set from `--pos`, so a filter never renumbers), and one line above the list
   says how many are finished and which is next.
 - Print: the controls and Continue are hidden; items are ruled lines, not boxes.
+- Measured, 2026-12-11 (register rows D-R4-412-60 to -62; the walks are
+  `e2e/pageFamilyWalks.spec.js`). On a course page the title, the progress line,
+  Continue and the first unit link are wholly in the first screen for all six
+  courses at 1366 x 800 and 375 x 812 in English and Spanish, and the walk
+  asserts it (the lowest first unit link ends at 360 px of 800 and 611 px of
+  812). The units list keeps its numbered column: each unit is one row at the
+  44 px a touch target needs, and a row of links or two columns would save at
+  most 0.26 screen heights at 1366 and 0.03 at 375 (D-R4-412-61). A sequence
+  view sits in the Library's frame: its title is in the first screen and its
+  first step starts at 687 px (1366) and 1,025 px (375), under the Find card;
+  where that card goes in a sequence view is not decided here (D-R4-412-62).
+- The Find card in a sequence view (maintainer decision of 2026-12-11, decided
+  by the recommendation of D-R4-412-62, which this settles; register rows
+  D-R4-412S-01 to -09). A page that arrives on a sequence (`?sequence=`) folds
+  the Library's Find card behind its own heading as a disclosure: one button in
+  the heading (the link-button component, `aria-expanded`, closed), one Tab stop, so the path's title, its
+  line and its first card begin the page. The reader opens it for the search,
+  the filters and Browse everything, and it stays open while a sequence is
+  chosen. Every other Library view, and a sequence chosen from the card's own
+  menu, keep the card open as it was. Measured (the sky sequence, three passes
+  identical): the title and the line are wholly in the first screen at 1366 x
+  800 and 375 x 812 in both languages (the line was below it at 375), and the
+  first step starts at 536 px and 701 px (687 and 1,025 before), reached in 13
+  and 7 Tab presses (20 and 14 before). The first card is 485 and 431 px high
+  and is not wholly in the first screen at either width; no alternative
+  measured puts it there at 375.
 
 ## Reference page, for finding
 
 The family direction for long reference pages (the model, validation and glossary pages) is the one the model page was built with. Maintainer decision, 2026-12-10 (go with the recommendation), register row D-R4-DIRECTION-03, citing D-R4-454-02. The job is finding one thing in a long page, so the page says what it is, offers its common tasks and lists what it holds before any of it.
 
-- **Opening.** The lede, then (model) a purpose paragraph or (glossary) one line naming what the page holds with its counts computed, then a task card (`.doc-tasks`, a labelled group, three tasks, each a bold action and the link that does it). A figure the page can read from its own data, such as the validation pass count and date, is read from that data and never typed.
-- **Contents.** A labelled `nav` that names every section and, where the page has many entries, every entry (`.doc-toc`). From 768 px it is an open list in two columns (`.doc-toc-wide`); at 375 px a long list is a closed native `details.ui-disclosure` labelled with its count (`.doc-toc-narrow`), because it is navigation and every entry stays in the page. A short list (five sections) stays open. A contents list built from data is written by the code that writes the sections, from the same grouping.
+- **Opening.** The lede, then (model) a purpose paragraph or (glossary) one line naming what the page holds with its counts computed, then a task card (`.doc-tasks`, a labelled group, three tasks, each a bold action and the link that does it). A figure the page can read from its own data, such as the validation pass count and date, is read from that data and never typed. The card holds what a task names where that is one control or a few choices, so a reader's first stops are the work and not a link to it: the validation page's first task is the run button itself with its note, progress and result (`#run`), and the glossary's first task holds the seven topics, open, as its choices (`.gl-pick`). The other tasks are a link each. Every task is written once with its link as markup, in both languages, and no task shows its own markup as text (the generator writes the glossary's with `bothHtml`).
+- **Contents.** A labelled `nav` that names every section and, where the page has many entries, every entry (`.doc-toc`). From 768 px it is an open list in two columns (`.doc-toc-wide`); at 375 px a long list is a closed native `details.ui-disclosure` labelled with its count (`.doc-toc-narrow`), because it is navigation and every entry stays in the page. A short list (five sections, seven topics) stays open. A contents list built from data is written by the code that writes the sections, from the same grouping. Where the card's task is the list, the list is written there for the width that needs it: the validation page's second task is the closed disclosure of the 49 areas at 375 px (so a phone's first three stops are the run, the area list and the limits), and a link to the open two-column list in the contents from 768 px; the glossary's contents are its five sections, its topics being the card's.
 - **Reading measure.** Running text is at most 75 characters wide (the validation page's text blocks are 72ch inside a 1080 px frame; the glossary's definitions 62ch).
 - **Row and entry setting.** A check is a table row a reader can scan: quantity, measured, expected, error, tolerance and a bar, the verdict as a word and a mark; a glossary entry is a term and its definition, with a link to where it is used where there is one. Anchors never change.
-- **Alternatives considered** (matched measurements in the pull request of 2026-12-10): the validation areas as a list in columns (chosen, 49 links, two columns from 768 px, one closed disclosure at 375) or grouped by kind (not chosen: 25 of the 49 areas hold checks of more than one kind, so a group by kind would file an area under a kind only some of its checks have); the glossary as topics (chosen) or an A to Z index (not built; 81 terms, a longer list than the seven topics it would replace).
+- **Alternatives considered** (matched measurements in the pull request of 2026-12-10): the validation areas as a list in columns (chosen, 49 links, two columns from 768 px, one closed disclosure at 375) or grouped by kind (not chosen: 25 of the 49 areas hold checks of more than one kind, so a group by kind would file an area under a kind only some of its checks have); the glossary as topics (chosen) or an A to Z index (not built; 81 terms, a longer list than the seven topics it would replace). Repair of the keyboard costs the first build added at 375 px (measured in `docs/performance/reference-page-costs.md`, register row D-R4-412R-01): the task card as first built put three links, then the contents' links and a disclosure's summary, ahead of the list a reader came for; the alternatives measured were the card with each task a link and the contents reordered (area list first; the run section before the card), the control and the list in the card (chosen), and the redesign reverted. The card's disclosure does not carry the shared `.doc-toc-narrow`, whose summary is a flex row that drops the browser's marker; it keeps the marker and has its own two rules (`.val-find-narrow`).
 
 ## Token proposals
 

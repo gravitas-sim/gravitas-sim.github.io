@@ -1,0 +1,1348 @@
+{
+ "cells": [
+  {
+   "row": "page:figure-builder",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 19,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1147,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 575,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 19,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1147,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 575,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:figure-builder",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 19,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1147,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 655,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 19,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1147,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 655,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:figure-builder",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 3.9,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1353,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 560,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 3.9,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1353,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 560,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:figure-builder",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1425,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 637,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 1425,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 1,
+     "spread": 0
+    },
+    "words": {
+     "med": 637,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 71,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 2782,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 3,
+     "spread": 0
+    },
+    "words": {
+     "med": 948,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.7,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 72,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 2818,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 3,
+     "spread": 0
+    },
+    "words": {
+     "med": 959,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.8,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 71,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 2901,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 3,
+     "spread": 0
+    },
+    "words": {
+     "med": 1064,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.8,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 72,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 2937,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 3,
+     "spread": 0
+    },
+    "words": {
+     "med": 1075,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": "primary action #st-body-add: the control is not rendered",
+    "height_viewports": {
+     "med": 2.4,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 203,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #st-body-add: the control is not rendered",
+    "height_viewports": {
+     "med": 2.4,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 214,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": "primary action #st-body-add: the control is not rendered",
+    "height_viewports": {
+     "med": 2.5,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 227,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #st-body-add: the control is not rendered",
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 238,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.7,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 250,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 959,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.8,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 250,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1075,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 380,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 214,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:scenario-studio",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 2.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 429,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 238,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 316,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1897,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 354,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1902,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 341,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 2023,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 379,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 2028,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": "primary action #cp-new: the control is not rendered",
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 395,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #cp-new: the control is not rendered",
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 400,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": "primary action #cp-new: the control is not rendered",
+    "height_viewports": {
+     "med": 4.5,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 429,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #cp-new: the control is not rendered",
+    "height_viewports": {
+     "med": 4.5,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 434,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 250,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1902,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 250,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 2028,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.3,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 429,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 400,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:composer",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 4.5,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 429,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 434,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 292,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 993,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 330,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 997,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 292,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1104,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.2,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 13,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 330,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1108,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": "primary action #cb-example: the control is not rendered",
+    "height_viewports": {
+     "med": 7.3,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 708,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #cb-example: the control is not rendered",
+    "height_viewports": {
+     "med": 7.4,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 712,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": "primary action #cb-example: the control is not rendered",
+    "height_viewports": {
+     "med": 7.7,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 800,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": "primary action #cb-example: the control is not rendered",
+    "height_viewports": {
+     "med": 7.7,
+     "spread": 0
+    },
+    "keyboard_tabs": null,
+    "primary_y_px": null,
+    "scroll_viewports": null,
+    "words": {
+     "med": 804,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 204,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 997,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "checks-line",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 5.2,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 11,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 204,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 1108,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 7.4,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 5,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 265,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 712,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-builder",
+   "state": "checks-line",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": null,
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 7.7,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 5,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 265,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 804,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-packages",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 432,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 142,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 432,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 142,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-packages",
+   "state": "page",
+   "viewport": "1366x800",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 457,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 167,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.1,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 12,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 457,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 167,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-packages",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "en",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.5,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 6,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 642,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 127,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.5,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 6,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 642,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 127,
+     "spread": 0
+    }
+   }
+  },
+  {
+   "row": "page:course-packages",
+   "state": "page",
+   "viewport": "375x812",
+   "locale": "es",
+   "before": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 6,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 642,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 149,
+     "spread": 0
+    }
+   },
+   "after": {
+    "runs": 3,
+    "error": null,
+    "height_viewports": {
+     "med": 1.6,
+     "spread": 0
+    },
+    "keyboard_tabs": {
+     "med": 6,
+     "spread": 0
+    },
+    "primary_y_px": {
+     "med": 642,
+     "spread": 0
+    },
+    "scroll_viewports": {
+     "med": 0,
+     "spread": 0
+    },
+    "words": {
+     "med": 149,
+     "spread": 0
+    }
+   }
+  }
+ ]
+}

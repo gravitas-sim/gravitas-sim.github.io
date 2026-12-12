@@ -228,3 +228,16 @@ node node_modules/.bin/playwright test e2e/pageFamilyWalks.spec.js --project=chr
 ```
 
 `figures.json` here holds the 108 cells with their before figures, the medians, the spread of the three passes and the tool's error where it gave one; `walks.json` holds each walk's result and its annotations. Compare a later run only on a machine with these conditions.
+
+## The sequence view after the Find card folds (2026-12-11)
+
+`route:library-sequence`, `/library/?sequence=the-sky&group=sequence`, measured twice on the same machine and conditions as above (a cloud container, Node 22.23.5, Playwright 1.64.0, headless Chromium 158, service worker blocked, no throttling, nothing else running): `v4` at `16bf22aa`, and the same tree with the Find card folded (its button the design system's link-button component) behind its heading while a sequence is open (`node tools/surface-measure.mjs --only 'route:library-sequence#sequence ' --print`, three passes each; the three passes agree exactly on every field). Positions are document y in pixels, from the top of the page.
+
+| Cell | Page, viewport heights | Title | Progress line | First step link | Tab presses to the first step |
+| --- | --- | --- | --- | --- | --- |
+| 1366 x 800 en | 3.3 → 3.1 | 552 → 401 | 652 → 501 | 687 → 536 | 20 → 13 |
+| 1366 x 800 es | 3.4 → 3.2 | 552 → 401 | 652 → 501 | 687 → 536 | 20 → 13 |
+| 375 x 812 en | 5.6 → 5.2 | 804 → 479 | 990 → 665 | 1,025 → 701 | 14 → 7 |
+| 375 x 812 es | 5.6 → 5.2 | 804 → 479 | 990 → 665 | 1,025 → 701 | 14 → 7 |
+
+The Find card is 54 px high folded at 1366 and 70 px at 375 (197 px and 386 px before). The title and the progress line are wholly inside the first screen in all four cells; the first step link starts inside it (264 of its 485 px at 1366, 111 of its 431 px at 375) and ends at 1,021 and 1,132 px, so it is not wholly inside; a scroll of 221 and 320 px brings it wholly on screen. The tool's `scroll_viewports` for this cell reads 4 and 6 after (4 and 1 before) and is not comparable: it scrolls whole viewports and stops only when the link is wholly on screen, so a card that starts inside the first screen and ends below it is scrolled past. The words on the page fall by 85 to 86 (the folded card's labels are not drawn). Walks and checks are in the pull request and in register row D-R4-412S-03.

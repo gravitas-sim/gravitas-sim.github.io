@@ -1,0 +1,585 @@
+{
+ "spec": "e2e/pageFamilyWalks.spec.js",
+ "run": {
+  "tests": 124,
+  "failed": 0,
+  "authoringTests": 60,
+  "authoringPassed": 60
+ },
+ "tests": [
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in en",
+   "test": "on the scenario studio the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 474,
+   "annotations": [
+    "checks: the line on first sight: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+    "checks: the states the line took: pending, fail",
+    "checks: the line once the checks are done: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in en",
+   "test": "on the investigation composer the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 577,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Checks: Checking…\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Checks: The investigation is valid.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in en",
+   "test": "on the course-package builder the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 572,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Checks: Checking.\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Checks: Nothing to fix.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "the figure builder: Tab reaches the play controls choice and Space changes the figure it describes",
+   "status": "passed",
+   "ms": 697,
+   "annotations": [
+    "tabs: to the play controls choice: 19"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "the packs page: Tab reaches the link box and Open and check it, and Enter says what the link was",
+   "status": "passed",
+   "ms": 283,
+   "annotations": [
+    "tabs: to the link box: 11",
+    "tabs: from the link box to Open and check it: 1"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "the author preview: Tab reaches the step box, a number and Next move the lesson",
+   "status": "passed",
+   "ms": 4062,
+   "annotations": [
+    "first-screen: the step box seen before any key: false",
+    "tabs: to the step box: 3",
+    "tabs: from the step box to Next: 2",
+    "first-screen: the bar in the window: 222 to 263 px of 800"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the scenario studio a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 734,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the scenario studio the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1660,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the investigation composer a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 433,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the investigation composer the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1460,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the course-package builder a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 536,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in en",
+   "test": "on the course-package builder the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1250,
+   "annotations": []
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in en",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 373,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in en",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 491,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in en",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 490,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 5"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in en",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 414,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in en",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 534,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in en",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 561,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in es",
+   "test": "on the scenario studio the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 485,
+   "annotations": [
+    "checks: the line on first sight: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+    "checks: the states the line took: pending, fail",
+    "checks: the line once the checks are done: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in es",
+   "test": "on the investigation composer the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 554,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Comprobaciones: Comprobando…\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Comprobaciones: La investigación es válida.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 1366x800 in es",
+   "test": "on the course-package builder the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 556,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Comprobaciones: Comprobando.\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Comprobaciones: Nada que corregir.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "the figure builder: Tab reaches the play controls choice and Space changes the figure it describes",
+   "status": "passed",
+   "ms": 812,
+   "annotations": [
+    "tabs: to the play controls choice: 19"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "the packs page: Tab reaches the link box and Open and check it, and Enter says what the link was",
+   "status": "passed",
+   "ms": 306,
+   "annotations": [
+    "tabs: to the link box: 11",
+    "tabs: from the link box to Open and check it: 1"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "the author preview: Tab reaches the step box, a number and Next move the lesson",
+   "status": "passed",
+   "ms": 4034,
+   "annotations": [
+    "first-screen: the step box seen before any key: false",
+    "tabs: to the step box: 3",
+    "tabs: from the step box to Next: 2",
+    "first-screen: the bar in the window: 222 to 263 px of 800"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the scenario studio a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 778,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the scenario studio the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1651,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the investigation composer a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 424,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the investigation composer the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1634,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the course-package builder a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 577,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 1366x800 in es",
+   "test": "on the course-package builder the conflict dialog opens on Cancel, keeps focus in it, closes on Escape and keeps both on Enter",
+   "status": "passed",
+   "ms": 1310,
+   "annotations": []
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in es",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 346,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in es",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 544,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at 200 percent zoom of 1366 by 800 (683 by 400) in es",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 488,
+   "annotations": [
+    "checks: the line: 22 px high",
+    "tabs: to the checks line: 5"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in es",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 397,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in es",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 595,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 1366 by 800 in es",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 569,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in en",
+   "test": "on the scenario studio the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 390,
+   "annotations": [
+    "checks: the line on first sight: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+    "checks: the states the line took: pending, fail",
+    "checks: the line once the checks are done: fail, \"Checks: 4 problem(s) to fix before the scenario can be saved.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in en",
+   "test": "on the investigation composer the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 507,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Checks: Checking…\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Checks: The investigation is valid.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in en",
+   "test": "on the course-package builder the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 490,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Checks: Checking.\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Checks: Nothing to fix.\"",
+    "tabs: to the checks line: 5"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "the figure builder: Tab reaches the play controls choice and Space changes the figure it describes",
+   "status": "passed",
+   "ms": 526,
+   "annotations": [
+    "tabs: to the play controls choice: 13"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "the packs page: Tab reaches the link box and Open and check it, and Enter says what the link was",
+   "status": "passed",
+   "ms": 281,
+   "annotations": [
+    "tabs: to the link box: 5",
+    "tabs: from the link box to Open and check it: 1"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "the author preview: Tab reaches the step box, a number and Next move the lesson",
+   "status": "passed",
+   "ms": 3851,
+   "annotations": [
+    "first-screen: the step box seen before any key: true",
+    "tabs: to the step box: 4",
+    "tabs: from the step box to Next: 2",
+    "first-screen: the bar in the window: 572 to 768 px of 812"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "on the scenario studio a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 606,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "on the investigation composer a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 506,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in en",
+   "test": "on the course-package builder a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 507,
+   "annotations": []
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in en",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 350,
+   "annotations": [
+    "checks: the line: 42 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in en",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 477,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in en",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 474,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 5"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in es",
+   "test": "on the scenario studio the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 393,
+   "annotations": [
+    "checks: the line on first sight: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+    "checks: the states the line took: pending, fail",
+    "checks: the line once the checks are done: fail, \"Comprobaciones: 4 problema(s) que resolver antes de poder guardar el escenario.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in es",
+   "test": "on the investigation composer the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 523,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Comprobaciones: Comprobando…\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Comprobaciones: La investigación es válida.\"",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line by keyboard at 375x812 in es",
+   "test": "on the course-package builder the checks line takes the reader to the checks",
+   "status": "passed",
+   "ms": 506,
+   "annotations": [
+    "checks: the line on first sight: pending, \"Comprobaciones: Comprobando.\"",
+    "checks: the states the line took: pending, pass",
+    "checks: the line once the checks are done: pass, \"Comprobaciones: Nada que corregir.\"",
+    "tabs: to the checks line: 5"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "the figure builder: Tab reaches the play controls choice and Space changes the figure it describes",
+   "status": "passed",
+   "ms": 532,
+   "annotations": [
+    "tabs: to the play controls choice: 13"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "the packs page: Tab reaches the link box and Open and check it, and Enter says what the link was",
+   "status": "passed",
+   "ms": 244,
+   "annotations": [
+    "tabs: to the link box: 5",
+    "tabs: from the link box to Open and check it: 1"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "the author preview: Tab reaches the step box, a number and Next move the lesson",
+   "status": "passed",
+   "ms": 3816,
+   "annotations": [
+    "first-screen: the step box seen before any key: true",
+    "tabs: to the step box: 4",
+    "tabs: from the step box to Next: 2",
+    "first-screen: the bar in the window: 572 to 768 px of 812"
+   ]
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "on the scenario studio a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 663,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "on the investigation composer a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 489,
+   "annotations": []
+  },
+  {
+   "walk": "the other authoring pages by keyboard at 375x812 in es",
+   "test": "on the course-package builder a saved draft opens from ?open=, and a name it does not have opens the last one",
+   "status": "passed",
+   "ms": 507,
+   "annotations": []
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in es",
+   "test": "on the scenario studio the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 323,
+   "annotations": [
+    "checks: the line: 63 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in es",
+   "test": "on the investigation composer the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 476,
+   "annotations": [
+    "checks: the line: 42 px high",
+    "tabs: to the checks line: 11"
+   ]
+  },
+  {
+   "walk": "the authoring checks line at text spacing at 375 by 812 in es",
+   "test": "on the course-package builder the line is read in full and takes the reader to the checks",
+   "status": "passed",
+   "ms": 476,
+   "annotations": [
+    "checks: the line: 21 px high",
+    "tabs: to the checks line: 5"
+   ]
+  }
+ ]
+}

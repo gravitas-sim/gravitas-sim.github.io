@@ -53,6 +53,10 @@
       .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
       #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
+    <style>
+      details.ad-filters > summary { min-height: 26px; padding: var(--space-2) 0; }
+      .ad-set { font-weight: var(--weight-normal); color: var(--text-secondary); }
+    </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
 <script>
@@ -120,6 +124,8 @@ try {
 </div>
 <section aria-labelledby="filters-h">
 <h2 id="filters-h"><span class="gs-en">Find something to teach</span><span class="gs-es" lang="es">Encontrar algo que enseñar</span></h2>
+<details class="ui-disclosure ad-filters" id="adFiltersBox">
+<summary><span class="gs-en">Filters</span><span class="gs-es" lang="es">Filtros</span> <span class="ad-set" id="adSet"></span></summary>
 <form class="ad-find" id="adFilters" role="search" aria-label="Find something to teach">
 <label><span class="gs-en">Level</span><span class="gs-es" lang="es">Nivel</span><select class="ui-select" id="f-level" data-filter="level"><option value="" data-en="Any" data-es="Cualquiera">Any</option><option value="beginner" data-en="Beginner" data-es="Principiante">Beginner</option><option value="intro" data-en="Introductory" data-es="Introductorio">Introductory</option></select></label>
 <label><span class="gs-en">Course level</span><span class="gs-es" lang="es">Nivel del curso</span><select class="ui-select" id="f-course" data-filter="course"><option value="" data-en="Any" data-es="Cualquiera">Any</option><option value="survey" data-en="A survey course for non-majors" data-es="Un curso general para quienes no estudian ciencias">A survey course for non-majors</option><option value="majors" data-en="An introductory course for science majors" data-es="Un curso introductorio para estudiantes de ciencias">An introductory course for science majors</option><option value="upper" data-en="An upper-division course" data-es="Un curso de nivel avanzado">An upper-division course</option></select></label>
@@ -132,6 +138,7 @@ try {
 <label><span class="gs-en">Offline</span><span class="gs-es" lang="es">Sin conexión</span><select class="ui-select" id="f-offline" data-filter="offline"><option value="" data-en="Any" data-es="Cualquiera">Any</option><option value="yes" data-en="Works offline" data-es="Funciona sin conexión">Works offline</option></select></label>
 <button type="button" class="ui-button is-quiet" id="adClear" hidden><span class="gs-en">Clear the filters</span><span class="gs-es" lang="es">Quitar los filtros</span></button>
 </form>
+</details>
 <p id="adCount" class="doc-note" role="status" aria-live="polite"></p>
 </section>
 <div class="doc-table-wrap" tabindex="0"><table class="doc-table" id="adTable"><thead><tr><th scope="col"><span class="gs-en">Investigation or activity</span><span class="gs-es" lang="es">Investigación o actividad</span></th><th scope="col"><span class="gs-en">Kind</span><span class="gs-es" lang="es">Tipo</span></th><th scope="col"><span class="gs-en">Level</span><span class="gs-es" lang="es">Nivel</span></th><th scope="col"><span class="gs-en">Time</span><span class="gs-es" lang="es">Tiempo</span> (<span class="gs-en">minutes</span><span class="gs-es" lang="es">minutos</span>)</th><th scope="col"><span class="gs-en">Mathematics</span><span class="gs-es" lang="es">Matemáticas</span></th></tr></thead><tbody>

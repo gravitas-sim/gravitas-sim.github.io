@@ -1,0 +1,906 @@
+{
+ "root": "/home/user/gravitas-sim.github.io",
+ "rows": [
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 95,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 3752
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 95,
+   "covered": 11,
+   "wholly_covered": 6,
+   "first_covered": [
+    "A",
+    "st-title-en",
+    "st-title-es",
+    "SUMMARY",
+    "st-setting-use_individual_bh_masses",
+    "st-setting-bh_masses"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3716
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 95,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3716
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 78,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 3437
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 78,
+   "covered": 9,
+   "wholly_covered": 5,
+   "first_covered": [
+    "A",
+    "cp-textbook",
+    "SUMMARY",
+    "SUMMARY",
+    "cp-add-kind",
+    "cp-add-item"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3400
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 78,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3400
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 129,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 4108
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 129,
+   "covered": 18,
+   "wholly_covered": 8,
+   "first_covered": [
+    "A",
+    "cb-title-en",
+    "cb-title-es",
+    "cb-objectives-1-text-en",
+    "cb-objectives-1-text-es",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 4070
+  },
+  {
+   "window": "1366x800",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 129,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 4070
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 95,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 3871
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 95,
+   "covered": 11,
+   "wholly_covered": 7,
+   "first_covered": [
+    "A",
+    "st-title-en",
+    "st-title-es",
+    "SUMMARY",
+    "st-setting-enable_asteroids",
+    "st-setting-num_asteroids"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3836
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 95,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3836
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 78,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 3524
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 78,
+   "covered": 8,
+   "wholly_covered": 7,
+   "first_covered": [
+    "A",
+    "cp-title-en",
+    "cp-title-es",
+    "BUTTON",
+    "SUMMARY",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3487
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 78,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 3487
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 129,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.8,
+   "document_height": 4128
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 129,
+   "covered": 23,
+   "wholly_covered": 8,
+   "first_covered": [
+    "A",
+    "cb-title-en",
+    "cb-title-es",
+    "cb-objectives-1-text-en",
+    "cb-objectives-1-text-es",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 4090
+  },
+  {
+   "window": "1366x800",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 129,
+   "covered": 4,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.9,
+   "document_height": 4090
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 21,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 1736
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 21,
+   "covered": 8,
+   "wholly_covered": 6,
+   "first_covered": [
+    "A",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "st-preview",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 1701
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 21,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "st-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 1701
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 26,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 2849
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 26,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cp-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 2811
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 26,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cp-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 2811
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 68,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 4724
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 68,
+   "covered": 17,
+   "wholly_covered": 8,
+   "first_covered": [
+    "A",
+    "cb-preview",
+    "A",
+    "BUTTON",
+    "A",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 4686
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 68,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cb-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 4686
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 21,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 1761
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 21,
+   "covered": 8,
+   "wholly_covered": 6,
+   "first_covered": [
+    "A",
+    "BUTTON",
+    "BUTTON",
+    "BUTTON",
+    "st-preview",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 1725
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 21,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "st-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 1725
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 26,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 2869
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 26,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cp-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 2831
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 26,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cp-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 2831
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 68,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 5.5,
+   "document_height": 5111
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 68,
+   "covered": 21,
+   "wholly_covered": 13,
+   "first_covered": [
+    "A",
+    "cb-preview",
+    "A",
+    "BUTTON",
+    "A",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 5073
+  },
+  {
+   "window": "683x400 (200% zoom)",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 68,
+   "covered": 5,
+   "wholly_covered": 4,
+   "first_covered": [
+    "A",
+    "cb-preview",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 9.8,
+   "document_height": 5073
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 21,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 43,
+   "share_of_window": 5.3,
+   "document_height": 1986
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 21,
+   "covered": 5,
+   "wholly_covered": 2,
+   "first_covered": [
+    "A",
+    "BUTTON",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 60,
+   "share_of_window": 7.4,
+   "document_height": 1928
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 21,
+   "covered": 4,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 60,
+   "share_of_window": 7.4,
+   "document_height": 1928
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 26,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.7,
+   "document_height": 3514
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 26,
+   "covered": 2,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A",
+    "cp-export"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 3476
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 26,
+   "covered": 1,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 3476
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 68,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.7,
+   "document_height": 5981
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 68,
+   "covered": 9,
+   "wholly_covered": 2,
+   "first_covered": [
+    "A",
+    "cb-drafts",
+    "cb-drafts-open",
+    "cb-preview",
+    "BUTTON",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 5944
+  },
+  {
+   "window": "375x812",
+   "locale": "en",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 68,
+   "covered": 2,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A",
+    "cb-preview"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 5944
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "A-line",
+   "stops": 21,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 43,
+   "share_of_window": 5.3,
+   "document_height": 2110
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B-docked-strip",
+   "stops": 21,
+   "covered": 5,
+   "wholly_covered": 2,
+   "first_covered": [
+    "A",
+    "BUTTON",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 60,
+   "share_of_window": 7.4,
+   "document_height": 2052
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "studio",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 21,
+   "covered": 4,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A",
+    "A",
+    "A",
+    "A"
+   ],
+   "strip_height": 60,
+   "share_of_window": 7.4,
+   "document_height": 2052
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "A-line",
+   "stops": 26,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.7,
+   "document_height": 3682
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B-docked-strip",
+   "stops": 26,
+   "covered": 1,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 3645
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "composer",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 26,
+   "covered": 1,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 3645
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "A-line",
+   "stops": 68,
+   "covered": 0,
+   "wholly_covered": 0,
+   "first_covered": [],
+   "strip_height": 22,
+   "share_of_window": 2.7,
+   "document_height": 6278
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B-docked-strip",
+   "stops": 68,
+   "covered": 10,
+   "wholly_covered": 3,
+   "first_covered": [
+    "A",
+    "cb-syllabus",
+    "cb-preview-go",
+    "cb-preview",
+    "A",
+    "BUTTON"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 6240
+  },
+  {
+   "window": "375x812",
+   "locale": "es",
+   "builder": "course-builder",
+   "variant": "B2-docked-strip-with-scroll-padding",
+   "stops": 68,
+   "covered": 2,
+   "wholly_covered": 1,
+   "first_covered": [
+    "A",
+    "cb-preview"
+   ],
+   "strip_height": 39,
+   "share_of_window": 4.8,
+   "document_height": 6240
+  }
+ ]
+}
