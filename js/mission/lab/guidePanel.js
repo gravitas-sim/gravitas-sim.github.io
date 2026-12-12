@@ -16,6 +16,7 @@ import {
   GUIDES,
   correctOption,
   evaluate,
+  noteRun,
   stepsOn,
   wordCount,
 } from './curriculum.js';
@@ -38,6 +39,86 @@ function el(tag, attrs = {}, ...children) {
   return node;
 }
 
+/** Answers saved under a step this guide has since revised (its `retired`). */
+function earlierOf(g, p) {
+  const live = new Set(g.steps.map(x => x.id));
+  return Object.keys(g.retired ?? {})
+    .filter(id => !live.has(id) && p[id] && typeof p[id] === 'object')
+    .sort()
+    .map(id => {
+      const r = g.retired[id];
+      return {
+        step: id,
+        kind: 'earlier',
+        input: p[id].input ?? null,
+        passed: !!p[id].passed,
+        shown: !!p[id].shown,
+        to: r.to,
+        release: r.release,
+        was: r.was,
+      };
+    });
+}
+
+/**
+ * The report: every guide on this path, and the reader's plan and results.
+ * `progressOf(guide)` is the guide's saved progress on the path. Answers saved
+ * under a step a guide has since revised are listed as `earlier`, with the
+ * step's old meaning (formatVersion stays 1: the fields are additive).
+ */
+export function reportOf({ state, path, language, name, progressOf }) {
+  const guides = GUIDES.map(g => {
+    const p = progressOf(g);
+    return {
+      guide: g.id,
+      path,
+      steps: stepsOn(g, path)
+        .filter(s => s.kind !== 'read')
+        .map(s => {
+          const row = {
+            step: s.id,
+            kind: s.kind,
+            input: p[s.id]?.input ?? null,
+            passed: !!p[s.id]?.passed,
+            shown: !!p[s.id]?.shown,
+          };
+          // A step that settles a prediction: the choice beside the result.
+          if (s.resolves) {
+            const made = p[s.resolves.step]?.input ?? null;
+            row.predicted = { step: s.resolves.step, choice: made };
+            if (made !== null && state.mission?.ok)
+              row.measured = {
+                choice: s.resolves.settle(state),
+                ...(s.kind === 'answer' ? { value: s.answer(state) } : {}),
+              };
+          }
+          return row;
+        }),
+      ...(earlierOf(g, p).length ? { earlier: earlierOf(g, p) } : {}),
+    };
+  });
+  const m = state.mission?.ok ? state.mission : null;
+  return {
+    format: REPORT_FORMAT,
+    formatVersion: 1,
+    notFor: 'operational mission design or navigation',
+    language,
+    name,
+    guides,
+    plan: state.plan,
+    results: m && {
+      departDvKmS: m.patched.departDv,
+      captureDvKmS: m.patched.captureDv,
+      c3: m.patched.c3,
+      vinfArrKmS: m.patched.vinfArr,
+      directMissKm: m.direct.missKm,
+      correctionDvKmS: m.correction?.dv ?? null,
+      totalDvKmS: m.budget.total,
+      depotPropellantKg: m.budget.interplanetary.propellantKg,
+    },
+  };
+}
+
 /**
  * @param {object} o
  * @param {Record<string, HTMLElement>} o.els - pick, step, list, name, report
@@ -50,6 +131,9 @@ export function createGuidePanel({ els, t, lab }) {
   let index = 0;
   let progress = load();
   let feedback = '';
+  // The reader's own runs in this visit (curriculum.noteRun); not saved, as
+  // the plan itself is not.
+  let runs = [];
 
   function load() {
     return readJson(STORE(guide.id, path), {});
@@ -59,6 +143,21 @@ export function createGuidePanel({ els, t, lab }) {
   }
   const steps = () => stepsOn(guide, path);
   const words = (s, part, vars) => t(`gd.${guide.id}.${s.id}.${part}`, vars);
+  /** The prediction a step settles, in the reader's words; null before it is made. */
+  const said = s => {
+    const saved = s.resolves && progress[s.resolves.step]?.input;
+    const p = saved && guide.steps.find(x => x.id === s.resolves.step);
+    return p?.options.includes(saved) ? words(p, `opt.${saved}`) : null;
+  };
+  /** What the reader's own lab says about it. */
+  const found = s => {
+    const p = guide.steps.find(x => x.id === s.resolves.step);
+    const state = lab.state();
+    const label = words(p, `opt.${s.resolves.settle(state)}`);
+    return s.kind === 'answer'
+      ? `${label} (${lab.num(s.answer(state))} ${s.unit})`
+      : label;
+  };
 
   function open(id, p = path) {
     guide = GUIDES.find(g => g.id === id) || GUIDES[0];
@@ -77,12 +176,20 @@ export function createGuidePanel({ els, t, lab }) {
 
   async function checkStep(s, input) {
     const state = lab.state();
-    const r = evaluate(s, state, input);
+    runs = noteRun(runs, state);
+    const r = evaluate(s, state, input, runs);
     record(s, { input: input ?? null, passed: r.passed });
     if (r.passed)
       feedback = words(s, 'ok', {
         value: r.expected === undefined ? '' : lab.num(r.expected),
+        ...Object.fromEntries(
+          Object.entries(s.extra?.(state, runs) ?? {}).map(([k, v]) => [
+            k,
+            lab.num(v),
+          ])
+        ),
       });
+    else if (r.blocked) feedback = t(`ml.guide.block.${r.blocked}`);
     else if (s.kind === 'do') feedback = t('ml.guide.notYet');
     else if (s.kind === 'explain')
       feedback = t('ml.guide.tooShort', {
@@ -102,11 +209,18 @@ export function createGuidePanel({ els, t, lab }) {
       await lab.apply(s.go(state));
       return checkStep(s);
     }
-    const r = evaluate(s, lab.state(), null);
+    // An answer that moves the plan first ("Use this" on the cheapest cell).
+    if (s.go) await lab.apply(s.go(state));
+    runs = noteRun(runs, lab.state());
+    const r = evaluate(s, lab.state(), null, runs);
+    if (r.blocked) {
+      feedback = t(`ml.guide.block.${r.blocked}`);
+      return render();
+    }
     feedback =
       s.kind === 'choose'
         ? t('ml.guide.shown', {
-            answer: words(s, `opt.${correctOption(s, lab.state())}`),
+            answer: words(s, `opt.${correctOption(s, lab.state(), runs)}`),
           })
         : t('ml.guide.shown', { answer: `${lab.num(r.expected)} ${s.unit}` });
     render();
@@ -179,6 +293,7 @@ export function createGuidePanel({ els, t, lab }) {
   }
 
   function render() {
+    runs = noteRun(runs, lab.state());
     els.pick.replaceChildren(
       ...GUIDES.map(g => {
         const b = el('button', {
@@ -232,6 +347,14 @@ export function createGuidePanel({ els, t, lab }) {
     });
     next.disabled = index === list.length - 1;
     next.addEventListener('click', () => move(1));
+    // The prediction this step settles, beside what the lab shows once it is.
+    const before = said(s);
+    const beside =
+      before === null
+        ? ''
+        : progress[s.id]?.passed && lab.state().mission?.ok
+          ? t('ml.guide.beside', { said: before, found: found(s) })
+          : t('ml.guide.said', { said: before });
     els.step.replaceChildren(
       el('p', {
         class: 'ml-count',
@@ -241,6 +364,7 @@ export function createGuidePanel({ els, t, lab }) {
       el('p', { text: words(s, 'body') }),
       // A read step has no input; replaceChildren would write null as text.
       box.node ?? '',
+      beside && el('p', { class: 'ml-predicted', text: beside }),
       buttons,
       el('p', {
         class: 'ui-status ml-feedback',
@@ -272,7 +396,12 @@ export function createGuidePanel({ els, t, lab }) {
           render();
         });
         return el('li', {}, b);
-      })
+      }),
+      ...earlierOf(guide, progress).map(e =>
+        el('li', {
+          text: `${e.was[lab.language()] ?? e.step} (${t('ml.guide.earlier')})`,
+        })
+      )
     );
   }
 
@@ -285,46 +414,15 @@ export function createGuidePanel({ els, t, lab }) {
   }
 
   /** The report: every guide on this path, and the reader's plan and results. */
-  function report() {
-    const state = lab.state();
-    const guides = GUIDES.map(g => {
-      let p = readJson(STORE(g.id, path), {});
-      if (g.id === guide.id) p = progress;
-      return {
-        guide: g.id,
-        path,
-        steps: stepsOn(g, path)
-          .filter(s => s.kind !== 'read')
-          .map(s => ({
-            step: s.id,
-            kind: s.kind,
-            input: p[s.id]?.input ?? null,
-            passed: !!p[s.id]?.passed,
-            shown: !!p[s.id]?.shown,
-          })),
-      };
-    });
-    const m = state.mission?.ok ? state.mission : null;
-    return {
-      format: REPORT_FORMAT,
-      formatVersion: 1,
-      notFor: 'operational mission design or navigation',
+  const report = () =>
+    reportOf({
+      state: lab.state(),
+      path,
       language: lab.language(),
       name: els.name.value.trim() || null,
-      guides,
-      plan: state.plan,
-      results: m && {
-        departDvKmS: m.patched.departDv,
-        captureDvKmS: m.patched.captureDv,
-        c3: m.patched.c3,
-        vinfArrKmS: m.patched.vinfArr,
-        directMissKm: m.direct.missKm,
-        correctionDvKmS: m.correction?.dv ?? null,
-        totalDvKmS: m.budget.total,
-        depotPropellantKg: m.budget.interplanetary.propellantKg,
-      },
-    };
-  }
+      progressOf: g =>
+        g.id === guide.id ? progress : readJson(STORE(g.id, path), {}),
+    });
 
   els.report.addEventListener('click', () => {
     const blob = new Blob([`${JSON.stringify(report(), null, 2)}\n`], {

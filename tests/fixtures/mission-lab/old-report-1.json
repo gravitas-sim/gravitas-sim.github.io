@@ -1,0 +1,49 @@
+{
+  "format": "gravitas.mission-lab-report",
+  "formatVersion": 1,
+  "notFor": "operational mission design or navigation",
+  "language": "en",
+  "name": "A. Student",
+  "guides": [
+    {
+      "guide": "ml-orbit",
+      "path": "intro",
+      "steps": [
+        { "step": "predict", "kind": "choose", "input": "climb", "passed": true, "shown": false },
+        { "step": "dv", "kind": "answer", "input": "57.2", "passed": true, "shown": false },
+        { "step": "wait", "kind": "answer", "input": "171", "passed": true, "shown": false },
+        { "step": "compare", "kind": "choose", "input": "turn", "passed": true, "shown": false }
+      ]
+    },
+    {
+      "guide": "ml-window",
+      "path": "intro",
+      "steps": [
+        { "step": "predict", "kind": "choose", "input": "yes", "passed": true, "shown": false },
+        { "step": "open", "kind": "do", "input": null, "passed": true, "shown": false },
+        { "step": "best", "kind": "do", "input": null, "passed": true, "shown": true },
+        { "step": "c3", "kind": "answer", "input": "9.27", "passed": true, "shown": false },
+        { "step": "fast", "kind": "choose", "input": "more", "passed": true, "shown": false }
+      ]
+    }
+  ],
+  "plan": {
+    "parking": { "altitude": 300 },
+    "depot": { "altitude": 400, "phaseDeg": 17 },
+    "depart": { "date": "2026-11-01", "tofDays": 310 },
+    "arrive": { "periapsisAltitude": 400, "apoapsisAltitude": 400 },
+    "correct": null,
+    "vehicle": { "dryKg": 2000, "ispS": 320 },
+    "direct": { "bodies": ["venus", "earth", "mars", "jupiter"], "start": "periapsis" }
+  },
+  "results": {
+    "departDvKmS": 3.5952,
+    "captureDvKmS": 2.0417,
+    "c3": 9.2663,
+    "vinfArrKmS": 2.5688,
+    "directMissKm": 2059495.8,
+    "correctionDvKmS": null,
+    "totalDvKmS": 5.694,
+    "depotPropellantKg": 10339.6
+  }
+}

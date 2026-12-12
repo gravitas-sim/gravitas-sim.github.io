@@ -4,7 +4,7 @@
 // Loaded when a reader presses "Guided investigations", or with
 // ?guide=<id>[&path=advanced]. The investigations are data
 // (js/lab3d/guides/curriculum.js); this draws one step at a time (read, do,
-// answer, choose) and checks it against the lab through the page's labApi
+// answer, choose, explain) and checks it against the lab through the page's labApi
 // (js/lab3dLab.js). Progress is kept in this browser per guide and path, and
 // the report is a file: the same answers make the same bytes (reportOf below).
 // =============================================================================
@@ -61,6 +61,11 @@ export function reportOf(
       row.choice = a.choice ?? null;
       row.prediction = s.correct === null;
       if (s.correct !== null) row.passed = Boolean(a.passed);
+    } else if (s.kind === 'explain') {
+      // A written reflection: recorded, never marked (`passed` is only that it
+      // reached its length).
+      row.typed = a.typed ?? null;
+      row.passed = Boolean(a.passed);
     } else if (s.kind === 'do') {
       row.passed = Boolean(a.passed);
       if (s.record && progress.records[s.id]) {
@@ -68,6 +73,8 @@ export function reportOf(
         row.recorded = { system: r.system, t: r.t };
       }
     }
+    // A step that answers an earlier prediction carries what was chosen there.
+    if (s.answers) row.predicted = progress.answers[s.answers]?.choice ?? null;
     return row;
   });
   // Answers under ids the guide no longer has, one fixed shape each, with its
@@ -100,6 +107,36 @@ export function reportOf(
     name,
     steps,
     ...(earlier.length ? { earlier } : {}),
+  };
+}
+
+/**
+ * A saved record as this version reads it: answers, records and place when it
+ * is of this major curriculum version (a minor version only adds or retires
+ * steps, and an answer under an id the guide has retired stays in `answers`,
+ * where reportOf lists it); another major version is kept as `earlier` and
+ * not read as answers.
+ */
+export function readProgress(saved, revive = r => r) {
+  if (
+    saved &&
+    String(saved.curriculum).split('.')[0] === CURRICULUM_VERSION.split('.')[0]
+  ) {
+    const records = {};
+    for (const [k, r] of Object.entries(saved.records || {}))
+      records[k] = revive(r);
+    return {
+      answers: saved.answers || {},
+      records,
+      at: saved.at || 0,
+      earlier: saved.earlier,
+    };
+  }
+  return {
+    answers: {},
+    records: {},
+    at: 0,
+    earlier: saved && { ...saved.earlier, ...saved.answers },
   };
 }
 
@@ -171,30 +208,12 @@ export function createGuidePanel(root, lab) {
 
   const key = () => `${STORE}${guide.id}_${path}`;
   const load = () => {
-    let saved = null;
     try {
-      saved = readJson(key());
-      if (
-        saved &&
-        String(saved.curriculum).split('.')[0] ===
-          CURRICULUM_VERSION.split('.')[0]
-      ) {
-        const records = {};
-        for (const [k, r] of Object.entries(saved.records || {}))
-          records[k] = revive(r);
-        return {
-          answers: saved.answers || {},
-          records,
-          at: saved.at || 0,
-          earlier: saved.earlier,
-        };
-      }
+      return readProgress(readJson(key()), revive);
     } catch {
       /* storage unavailable or damaged: start afresh */
     }
-    // Another major version is not read as answers, and is not dropped either.
-    const earlier = saved && { ...saved.earlier, ...saved.answers };
-    return { answers: {}, records: {}, at: 0, earlier };
+    return readProgress(null);
   };
   const save = () => {
     try {
@@ -223,6 +242,7 @@ export function createGuidePanel(root, lab) {
 
   function chooser() {
     guide = null;
+    root.dataset.holds = 'false';
     root.hidden = false;
     root.replaceChildren(
       el(
@@ -342,16 +362,31 @@ export function createGuidePanel(root, lab) {
     const a = progress.answers[s.id];
     if (!a) return 'open';
     if (a.shown) return 'shown';
-    if (a.passed) return 'passed';
+    if (a.passed) return s.kind === 'explain' ? 'recorded' : 'passed';
     if (a.choice && s.kind === 'choose' && s.correct === null)
       return 'recorded';
     return 'tried';
+  };
+
+  /** Say whether the step shown holds an answer back (see describe.js). */
+  const setHolds = (on = true) => {
+    const s = steps[at];
+    root.dataset.holds = String(
+      on &&
+        Boolean(guide) &&
+        (s.holds === true ||
+          (s.kind === 'answer' && !/passed|shown/.test(status(s))))
+    );
   };
 
   function draw(focus = false) {
     if (!guide) return;
     const s = steps[at];
     root.hidden = false;
+    // While a step asks for a reading or an estimate its answer is held: "Describe
+    // the view" leaves the orbit numbers out (js/lab3d/view/describe.js).
+    setHolds();
+    const prior = s.answers && steps.find(q => q.id === s.answers);
     const list = el(
       'ol',
       { 'aria-label': tr('g3.progress') },
@@ -388,7 +423,22 @@ export function createGuidePanel(root, lab) {
         text: words(guide, s, 'title'),
       }),
       el('p', { text: words(guide, s, 'text') }),
-      s.kind === 'read'
+      prior
+        ? el('p', {
+            class: 'ui-note',
+            id: 'l3-guide-prior',
+            text: progress.answers[prior.id]?.choice
+              ? tr('g3.yours', {
+                  choice: words(
+                    guide,
+                    prior,
+                    `opt.${progress.answers[prior.id].choice}`
+                  ),
+                })
+              : tr('g3.noPrediction'),
+          })
+        : null,
+      s.kind === 'read' || s.kind === 'explain'
         ? null
         : el('p', {
             class: 'ui-note',
@@ -505,6 +555,24 @@ export function createGuidePanel(root, lab) {
         })
       );
     }
+    if (s.kind === 'explain')
+      return el(
+        'p',
+        {},
+        el('label', {
+          for: 'l3-guide-text',
+          text: tr('g3.explain', { n: s.minWords }),
+        }),
+        el('textarea', {
+          id: 'l3-guide-text',
+          class: 'ui-textarea',
+          rows: 6,
+          autocomplete: 'off',
+          text: progress.answers[s.id]?.typed ?? '',
+        }),
+        ' ',
+        btn({ id: 'l3-guide-save-text', text: tr('g3.saveText') })
+      );
     if (s.kind === 'choose') {
       const a = progress.answers[s.id] ?? {};
       return el(
@@ -556,6 +624,16 @@ export function createGuidePanel(root, lab) {
       refresh(true);
     });
     $('l3-guide-check')?.addEventListener('click', () => checkAnswer(s));
+    $('l3-guide-save-text')?.addEventListener('click', () => {
+      const n = saveText(s);
+      say(
+        tr(n >= s.minWords ? 'g3.explainSaved' : 'g3.explainShort', {
+          n: s.minWords,
+          have: n,
+        })
+      );
+    });
+    $('l3-guide-text')?.addEventListener('change', () => saveText(s));
     $('l3-guide-input')?.addEventListener('keydown', e => {
       if (e.key === 'Enter') checkAnswer(s);
     });
@@ -564,6 +642,7 @@ export function createGuidePanel(root, lab) {
       if (expected === null) return say(tr('g3.missing'));
       Object.assign(answerOf(s), { shown: true, expected });
       save();
+      setHolds();
       say(tr('g3.revealed', { value: formatted(expected) }));
     });
     $('l3-guide-choose')?.addEventListener('click', () => {
@@ -585,6 +664,17 @@ export function createGuidePanel(root, lab) {
       save();
       say(words(guide, s, a.passed ? 'ok' : 'no'));
     });
+  }
+
+  /** Keep what is in the reflection box; its length in words. */
+  function saveText(s) {
+    const box = root.querySelector('#l3-guide-text');
+    if (!box) return 0;
+    const typed = box.value;
+    const n = typed.split(/\s+/).filter(Boolean).length;
+    Object.assign(answerOf(s), { typed, passed: n >= s.minWords });
+    save();
+    return n;
   }
 
   const formatted = v => {
@@ -620,10 +710,11 @@ export function createGuidePanel(root, lab) {
     save();
     say(words(guide, s, a.passed ? 'ok' : 'no'));
     root.querySelector('#l3-guide-reveal').hidden = a.passed;
+    setHolds();
   }
 
   /** Re-check a do step against the lab; the page calls this as it changes. */
-  function refresh(announce = false) {
+  function refresh(announce = false, changed = false) {
     if (!guide) return;
     const s = steps[at];
     if (s.kind !== 'do') return;
@@ -642,6 +733,7 @@ export function createGuidePanel(root, lab) {
       }
     }
     if (ok) say(words(guide, s, 'ok'));
+    else if (changed && s.check.any && !was) say(words(guide, s, 'no'));
     else if (announce || !was)
       say(
         tr(
@@ -649,9 +741,10 @@ export function createGuidePanel(root, lab) {
         )
       );
   }
-  lab.onChange(() => refresh());
+  lab.onChange(() => refresh(false, true));
 
   function move(n) {
+    if (steps[at].kind === 'explain') saveText(steps[at]);
     at = Math.max(0, Math.min(steps.length - 1, n));
     save();
     draw(true);
@@ -659,12 +752,15 @@ export function createGuidePanel(root, lab) {
 
   function report() {
     const name = root.querySelector('#l3-guide-name')?.value ?? '';
+    setHolds(false);
     const data = reportOf(guide, path, progress, {
       name,
       locale: lab.language(),
     });
-    const passed = data.steps.filter(r => r.passed).length;
-    const graded = data.steps.filter(
+    // A reflection is recorded and never marked, so it is in neither count.
+    const marked = data.steps.filter(r => r.kind !== 'explain');
+    const passed = marked.filter(r => r.passed).length;
+    const graded = marked.filter(
       r => r.kind !== 'read' && !r.prediction
     ).length;
     root.replaceChildren(
@@ -694,25 +790,49 @@ export function createGuidePanel(root, lab) {
             .map(r => {
               const s = steps.find(q => q.id === r.step);
               const what =
-                r.kind === 'answer'
+                r.kind === 'answer' || r.kind === 'explain'
                   ? (r.typed ?? '—')
                   : r.kind === 'choose'
                     ? r.choice
                       ? words(guide, s, `opt.${r.choice}`)
                       : '—'
                     : '';
-              const state = r.prediction
-                ? tr('g3.status.recorded')
-                : r.shown
-                  ? tr('g3.status.shown')
-                  : r.passed
-                    ? tr('g3.status.passed')
-                    : tr('g3.status.open');
+              const state =
+                r.prediction || (r.kind === 'explain' && r.typed)
+                  ? tr('g3.status.recorded')
+                  : r.shown
+                    ? tr('g3.status.shown')
+                    : r.passed
+                      ? tr('g3.status.passed')
+                      : tr('g3.status.open');
               return el('li', {
                 text: `${words(guide, s, 'title')}: ${what}${what ? ' — ' : ''}${state}`,
               });
             })
         ),
+        // Answers kept under a step this version has replaced, with what it asked.
+        data.earlier
+          ? el(
+              'div',
+              {},
+              el('h3', { text: tr('g3.earlierHeading') }),
+              el(
+                'ul',
+                {},
+                data.earlier.map(r =>
+                  el('li', {
+                    text: `${r.was?.[lab.language()] ?? r.step}: ${r.typed ?? r.choice ?? '—'} — ${
+                      r.to
+                        ? tr('g3.earlierTo', {
+                            step: tr(`gd.${guide.id}.${r.to}.title`),
+                          })
+                        : tr('g3.earlierGone')
+                    }`,
+                  })
+                )
+              )
+            )
+          : null,
         el(
           'p',
           {},

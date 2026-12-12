@@ -328,6 +328,16 @@ export const ANSWERS = {
 
 /** The option a data-dependent choice accepts, from the same context. */
 export const CORRECT = {
+  // What share of the sector's cadences the QUALITY flags removed: the kept
+  // ones are the light curve's points, each the mean of ten 2-minute cadences
+  // (its reductions say so), so a count of points alone is the usual slip.
+  flaggedShare: c => {
+    const dropped = ANSWERS.qualityDropped(c);
+    const n = c.series('hd209458')?.t.length;
+    if (dropped === null || !n) return null;
+    const f = dropped / (dropped + 10 * n);
+    return f < 0.02 ? 'tiny' : f < 0.1 ? 'few' : f < 0.5 ? 'third' : 'most';
+  },
   // Of the pairs offered, the one the reader's own fit correlates most.
   strongestPair: (c, step) => {
     const fit = c.evidence(step.from)?.results?.fit;
@@ -404,7 +414,7 @@ export const CORRECT = {
 export const GUIDES = [
   {
     id: 'exo-star',
-    minutes: { intro: 15, advanced: 20 },
+    minutes: { intro: 17, advanced: 22 },
     level: 'intro',
     tags: ['exoplanets', 'observing'],
     steps: [
@@ -423,9 +433,25 @@ export const GUIDES = [
         expect: { answer: 'qualityDropped', tolerance: 0 },
       },
       {
+        id: 'quality-share',
+        kind: 'choose',
+        path: 'both',
+        target: 'hd209458',
+        options: ['tiny', 'few', 'third', 'most'],
+        correct: { answer: 'flaggedShare' },
+      },
+      {
+        id: 'quality-fake',
+        kind: 'choose',
+        path: 'both',
+        options: ['gap', 'lower', 'brightest'],
+        correct: 'gap',
+      },
+      {
         id: 'aperture',
         kind: 'do',
         path: 'both',
+        no: true,
         go: { open: 'hd209458-aperture', panel: 'measure' },
         check: {
           kind: 'measured',
@@ -447,6 +473,7 @@ export const GUIDES = [
         id: 'share',
         kind: 'answer',
         path: 'both',
+        after: 'predict-share',
         expect: { answer: 'targetShare', tolerance: 0.01 },
       },
       {
@@ -469,20 +496,40 @@ export const GUIDES = [
         options: ['aperture', 'noise', 'wrong'],
         correct: 'aperture',
       },
-      { id: 'wrap', kind: 'read', path: 'both', show: 'crowding' },
+      {
+        id: 'wrap',
+        kind: 'read',
+        path: 'both',
+        after: 'predict-share',
+        show: 'crowding',
+      },
     ],
   },
   {
     id: 'exo-find',
-    minutes: { intro: 15, advanced: 25 },
+    minutes: { intro: 18, advanced: 29 },
     level: 'intro',
     tags: ['exoplanets', 'observing'],
+    // Steps revised under the task-change contract (CONTRIBUTING_CONTENT.md):
+    // the old id keeps its saved answer, shown as an earlier version. The
+    // successor keeps the old options, so the saved choice still reads.
+    retired: {
+      'predict-count': {
+        to: 'predict-by-eye',
+        release: '3.1',
+        was: {
+          en: 'Predict how many of HD 209458 b’s transits sector 56’s 28 days could hold, knowing its orbit is about three and a half days.',
+          es: 'Predecir cuántos tránsitos de HD 209458 b caben en los 28 días del sector 56, sabiendo que su órbita dura unos tres días y medio.',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
-        id: 'predict-count',
+        id: 'predict-by-eye',
         kind: 'choose',
         path: 'both',
+        go: { open: 'hd209458' },
         options: ['one', 'three', 'seven', 'twenty'],
         correct: null,
       },
@@ -490,6 +537,7 @@ export const GUIDES = [
         id: 'search',
         kind: 'do',
         path: 'both',
+        no: true,
         go: { open: 'hd209458', panel: 'measure' },
         check: {
           kind: 'measured',
@@ -518,13 +566,38 @@ export const GUIDES = [
         check: { kind: 'folded', target: 'hd209458', period: [3.51, 3.54] },
       },
       {
+        id: 'fold-half',
+        kind: 'do',
+        path: 'both',
+        check: { kind: 'folded', target: 'hd209458', period: [1.75, 1.78] },
+      },
+      {
+        id: 'why-half',
+        kind: 'choose',
+        path: 'both',
+        options: ['fault', 'two', 'half'],
+        correct: 'half',
+      },
+      {
+        id: 'fold-twice',
+        kind: 'do',
+        path: 'advanced',
+        check: { kind: 'folded', target: 'hd209458', period: [7.03, 7.08] },
+      },
+      {
         id: 'no-error',
         kind: 'choose',
         path: 'advanced',
         options: ['grid', 'fit', 'none'],
         correct: 'fit',
       },
-      { id: 'wrap', kind: 'read', path: 'both', show: 'count' },
+      {
+        id: 'wrap',
+        kind: 'read',
+        path: 'both',
+        after: 'predict-by-eye',
+        show: 'count',
+      },
     ],
   },
   {
@@ -878,6 +951,7 @@ export const SHOWS = {
         h.t('gd.show.crowdK13'),
         h.fmt(c.pack('kepler13-sap')?.crowding?.crowdsap),
       ],
+      [h.t('gd.show.yourShare'), h.chose(step.after) ?? '—'],
       [h.t('gd.show.shareA'), h.fmt(ANSWERS.targetShare(c))],
     ],
   },
@@ -1031,11 +1105,18 @@ export const SHOWS = {
       ];
     },
   },
+  // The transits in the reader's own fold (the adopted period if the fold
+  // step was not passed), beside what the reader estimated by eye.
   count: {
     needs: ['hd209458'],
     rows: (c, step, h) => {
-      const r = transitOf(c, 'hd209458', periodOf('hd209458'));
+      const r = transitOf(
+        c,
+        'hd209458',
+        c.quantity('fold', 'period') ?? periodOf('hd209458')
+      );
       return [
+        [h.t('gd.show.yourCount'), h.chose(step.after) ?? '—'],
         [
           h.t('gd.show.count'),
           r ? String(r.depth.cycles) : h.t('gd.show.notOpened'),

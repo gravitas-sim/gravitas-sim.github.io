@@ -72,9 +72,11 @@ describe('the catalog is honest about what it offers', () => {
     for (const activity of ACTIVITIES) {
       const route = activity.formats.find(f => f.id === 'route');
       if (!route) continue;
-      // Three to five minutes is what the page says a route takes.
-      expect(route.minutes).toBeGreaterThanOrEqual(3);
-      expect(route.minutes).toBeLessThanOrEqual(5);
+      // Six to ten minutes is what the page says a route takes (the
+      // quickstart's timing text, both languages), re-estimated from the
+      // resolved step lists. An estimate, not a timing.
+      expect(route.minutes).toBeGreaterThanOrEqual(6);
+      expect(route.minutes).toBeLessThanOrEqual(10);
     }
   });
 
@@ -245,10 +247,13 @@ describe('what each format is required to contain', () => {
     ]);
   });
 
-  test('the lab has a controlled comparison and a transfer task', () => {
+  test('the lab finds the empty focus and ends on a transfer task', () => {
     const steps = stepsOf('lab');
-    // Both orbiters go round the same star, so eccentricity is what differs.
+    // The lab measures the eccentric orbit only. Its text says so, and it
+    // claims no comparison of two orbits (the lesson's controlled star-mass
+    // run is a third-law step the lab does not carry).
     expect(steps.map(s => s.sid)).toContain('find-the-foci');
+    expect(steps.map(s => s.sid)).not.toContain('what-the-constant-depends-on');
     // The last step is the transfer: where "the planet orbits the star" stops
     // being the right description.
     expect(steps.at(-1).sid).toBe('where-kepler-s-version-breaks');

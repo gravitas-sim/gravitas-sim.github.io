@@ -326,6 +326,8 @@ It is in English and Spanish throughout. It pins its lessons compatibly, and
 `tests/coursePack.test.js` holds it to the format, to a clean audit and to a
 course link a learning platform keeps whole.
 
+Versions. The three introductory courses (`intro-astronomy`, `astronomy-semester`, `solar-system-and-the-sun`) are 1.1.0, still `gravitas.course-pack/2`: their lesson pins were re-pinned by the reviewed upgrade, every reading is titled as a reading and serves one objective, every dataset item carries a task and a question, and the times are estimates, not timed with a class. A copy made at 1.0.0 opens as before, its pins reading `changed`.
+
 What is left for an instructor who runs it:
 
 - setting dates, in whatever they set dates in;

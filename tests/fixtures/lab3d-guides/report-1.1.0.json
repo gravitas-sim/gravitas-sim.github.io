@@ -1,0 +1,345 @@
+{
+  "l3-planes_intro": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-planes",
+    "path": "intro",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "predict-shape",
+        "kind": "choose",
+        "choice": "narrower",
+        "prediction": true
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "play",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "shape",
+        "kind": "choose",
+        "choice": "narrower",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "orbit-tool",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "inclination",
+        "kind": "answer",
+        "typed": "40",
+        "passed": true,
+        "shown": false,
+        "expected": 40
+      },
+      {
+        "step": "node",
+        "kind": "answer",
+        "typed": "30,0",
+        "passed": true,
+        "shown": false,
+        "expected": 30
+      },
+      {
+        "step": "edge-on",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "edge-shape",
+        "kind": "choose",
+        "choice": "line",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  },
+  "l3-elements_advanced": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-elements",
+    "path": "advanced",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "panel",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "predict-a",
+        "kind": "choose",
+        "choice": "x283",
+        "prediction": true
+      },
+      {
+        "step": "edit-a",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "period",
+        "kind": "answer",
+        "typed": "17.77",
+        "passed": true,
+        "shown": false,
+        "expected": 17.7715
+      },
+      {
+        "step": "ratio",
+        "kind": "choose",
+        "choice": "x283",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "edit-e",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "periapsis",
+        "kind": "answer",
+        "typed": "0,6",
+        "passed": true,
+        "shown": false,
+        "expected": 0.6
+      },
+      {
+        "step": "edit-i",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "observe",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "height",
+        "kind": "answer",
+        "typed": "0.5",
+        "passed": false,
+        "shown": false
+      },
+      {
+        "step": "before-node",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "el-start",
+          "t": 0
+        }
+      },
+      {
+        "step": "edit-node",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "after-node",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "el-start",
+          "t": 0
+        }
+      },
+      {
+        "step": "node-tilt",
+        "kind": "answer",
+        "typed": "50",
+        "passed": false,
+        "shown": true,
+        "expected": 51.3178
+      },
+      {
+        "step": "predict-flat",
+        "kind": "choose",
+        "choice": "zero",
+        "prediction": true
+      },
+      {
+        "step": "edit-flat",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "flat-omega",
+        "kind": "answer",
+        "typed": "170",
+        "passed": true,
+        "shown": false,
+        "expected": 170
+      },
+      {
+        "step": "flat-node",
+        "kind": "choose",
+        "choice": "zero",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "edit-m",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "kept-m",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "el-start",
+          "t": 1.5
+        }
+      },
+      {
+        "step": "distance",
+        "kind": "answer",
+        "typed": "2.77",
+        "passed": true,
+        "shown": false,
+        "expected": 2.77
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  },
+  "l3-frames_intro": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-frames",
+    "path": "intro",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-system",
+        "kind": "answer",
+        "typed": "8",
+        "passed": true,
+        "shown": false,
+        "expected": 8
+      },
+      {
+        "step": "predict-eq",
+        "kind": "choose",
+        "choice": "larger",
+        "prediction": true
+      },
+      {
+        "step": "plane-eq",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-eq",
+        "kind": "answer",
+        "typed": "30",
+        "passed": true,
+        "shown": false,
+        "expected": 29.9863
+      },
+      {
+        "step": "larger",
+        "kind": "choose",
+        "choice": "larger",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "changed",
+        "kind": "choose",
+        "choice": "three",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "plane-inv",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-b-inv",
+        "kind": "answer",
+        "typed": "13.3",
+        "passed": true,
+        "shown": false,
+        "expected": 13.2733
+      },
+      {
+        "step": "i-c-inv",
+        "kind": "answer",
+        "typed": "0.2",
+        "passed": false,
+        "shown": false
+      },
+      {
+        "step": "closer",
+        "kind": "choose",
+        "choice": "c",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  }
+}

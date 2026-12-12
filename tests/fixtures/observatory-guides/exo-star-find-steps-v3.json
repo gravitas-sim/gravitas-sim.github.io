@@ -1,0 +1,121 @@
+{
+  "note": "The steps of exo-star and exo-find as the 3.0 build shipped them (js/observatory/guides/exoplanet.js before the revision): id, kind, path, options, correct. tests/compat/guideRevisions.test.js holds the current guides to them.",
+  "guides": {
+    "exo-star": {
+      "minutes": {
+        "intro": 15,
+        "advanced": 20
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "quality",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "aperture",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "predict-share",
+          "kind": "choose",
+          "path": "both",
+          "options": ["all", "most", "half", "quarter"],
+          "correct": null
+        },
+        {
+          "id": "share",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "open-k13",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "crowdsap",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "why-not-equal",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["aperture", "noise", "wrong"],
+          "correct": "aperture"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both",
+          "show": "crowding"
+        }
+      ]
+    },
+    "exo-find": {
+      "minutes": {
+        "intro": 15,
+        "advanced": 25
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "predict-count",
+          "kind": "choose",
+          "path": "both",
+          "options": ["one", "three", "seven", "twenty"],
+          "correct": null
+        },
+        {
+          "id": "search",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "period",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "minutes-off",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "fold",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "no-error",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["grid", "fit", "none"],
+          "correct": "fit"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both",
+          "show": "count"
+        }
+      ]
+    }
+  }
+}

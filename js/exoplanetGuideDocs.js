@@ -18,11 +18,13 @@ const NOTES = {
     'Students tend to read a light curve as the star’s light alone. The QUALITY count and the aperture are the two places the record says otherwise; ask what else could be in those 23 pixels.',
     'The share of light from two magnitudes is often a student’s first use of magnitudes as a ratio. Expect the sign of the exponent to go wrong, and a ratio of the two stars’ light given instead of A’s share of both.',
     'CROWDSAP is the pipeline’s model of the aperture, from the catalog and a model of how each star’s light spreads, not a measurement from this light curve. The guide treats it as adopted and says so.',
+    'Revised: two choices follow the QUALITY count (the share of the sector the flags removed, where dividing by the light curve’s points is the slip, and whether dropped cadences could fake a transit: they cannot, a gap can hide a transit but not make one), and the Kepler-13 prediction is read back beside the share. About 17 minutes (was 15), advanced 22 (was 20); no step was retired.',
   ],
   'exo-find': [
     'The box search’s default range starts at about a day; a shorter period would be missed. Ask what range students would choose, and what a range that is too narrow would hide.',
     'One sector holds about eight transits, which pins the period to about a minute: that, not a mistake, is why the search differs from the long-baseline literature value.',
     'Folding is a change to the view, recorded and undoable; later measurements say which view they were made on.',
+    'Revised: the first prediction is made by eye (predict-count is retired; its saved answer shows as one from an earlier version). A search range that leaves the period out peaks on a harmonic (0.5 to 2 days: about 1.76; 5 to 10: about 7.05), which the folds at half and twice the period explain. About 18 minutes (was 15), advanced 29 (was 25).',
   ],
   'exo-fit': [
     'The fit is weighted least squares with the pipeline’s errors. It then offers three uncertainties: as given, scaled by the reduced chi-square, and with the correlated-noise factor beta. Discuss which to quote and why; the guide asks for beta on the advanced path.',

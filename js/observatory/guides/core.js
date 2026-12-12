@@ -3,14 +3,13 @@
 // -----------------------------------------------------------------------------
 // A suite (js/observatory/guides/suites.js) is data: guides of steps, the
 // observations they open, how each answer is worked out and how each panel of
-// numbers is drawn. What this module holds is the part no suite writes for
-// itself, pure and DOM-free, so the runner (js/observatory/guidePanel.js), a
-// suite's reference run and its tests all use the one copy:
+// numbers is drawn. This is the pure, DOM-free part no suite writes for itself,
+// shared by the runner (js/observatory/guidePanel.js), a suite's reference run
+// and its tests:
 //
 //   stepsOn        a guide's steps on a path: the introductory one, or the
 //                  advanced one, which only adds steps to it
-//   evaluateCheck  whether a workspace holds what a `do` step asks for: an
-//                  observation open, a measurement, a fold, a fit
+//   evaluateCheck  whether a workspace holds what a `do` step asks for
 //   parseAnswer,   a typed number, with a decimal comma or point, and whether
 //   answerMatches  it is the expected one to a tolerance
 //   answerKey      every step of a suite worked out from a reference run
@@ -107,7 +106,7 @@ export function fitValue(doc, name) {
  * Does the workspace hold what a `do` step asks for? Pure, on plain data.
  *
  *   opened    the target's observation is the one open
- *   folded    it is, and folded at a period in range
+ *   folded    it is, and has been folded at a period in range
  *   measured  a current measurement node of the tool, with the params asked
  *             for, on the target, gives a quantity in range
  *   fitted    a fit of the target, with each setting (a dotted path into the
@@ -136,11 +135,15 @@ export function evaluateCheck(check, w, targets) {
   }
   if (check.kind === 'folded') {
     if (w.source?.id !== id) return { ok: false, why: 'notOpened' };
-    const fold = [...(w.changes || [])].reverse().find(c => c.op === 'fold');
-    if (!fold) return { ok: false, why: 'noFold' };
-    return within(fold.period, check.period)
+    const folds = (w.changes || []).filter(c => c.op === 'fold').reverse();
+    const fold = folds.find(c => within(c.period, check.period));
+    return fold
       ? { ok: true, evidence: fold, value: fold.period }
-      : { ok: false, why: 'foldPeriod', vars: { value: fold.period } };
+      : {
+          ok: false,
+          why: folds.length ? 'foldPeriod' : 'noFold',
+          vars: { value: folds[0]?.period },
+        };
   }
   if (check.kind === 'measured') {
     const mine = (w.nodes || []).filter(

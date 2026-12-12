@@ -301,4 +301,21 @@ export const ES_MISSIONLAB = {
   'ml.guide.shown': 'La respuesta: {answer}.',
   'ml.guide.passed': 'superado',
   'ml.guide.wasShown': 'mostrado',
+  'ml.guide.said': 'Tu predicción: {said}.',
+  'ml.guide.beside': 'Predijiste: {said}. Tu laboratorio muestra: {found}.',
+  'ml.guide.earlier': 'respondido en una versión anterior',
+  'ml.guide.block.twoAltitudes':
+    'Calcula primero la misión con una segunda altitud del depósito: la comparación se lee de tus propias ejecuciones.',
+  'ml.guide.block.drawWindow':
+    'Dibuja primero la ventana: la respuesta se lee de ella.',
+  'ml.guide.block.windowStale':
+    'La ventana se dibujó para otras altitudes que las del plan. Dibújala de nuevo.',
+  'ml.guide.block.insideWindow':
+    'La fecha o el tiempo de vuelo del plan están fuera de la ventana. Elige otros dentro de ella y calcula.',
+  'ml.guide.block.pickOther':
+    'El plan sigue con la fecha y el tiempo de vuelo con que se abrió. Elige otros y calcula.',
+  'ml.guide.block.runTest':
+    'Haz primero la prueba con solo el Sol desde el centro de la Tierra.',
+  'ml.guide.block.tryBoth':
+    'Calcula una vez con Venus, Marte y Júpiter marcados (no la Tierra) desde el centro de la Tierra, y otra sin ningún planeta desde la órbita del depósito.',
 };

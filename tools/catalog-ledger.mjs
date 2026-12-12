@@ -144,6 +144,11 @@ const GUIDE_CATALOGS = Object.freeze({
   ],
 });
 
+/** A guide set's steps that live beside its loader, and so are part of its source. */
+const GUIDE_DATA = Object.freeze({
+  'js/lab3d/guides/curriculum.js': ['js/lab3d/guides/data.js'],
+});
+
 const ACTIVITY_CATALOGS = [
   'js/i18n/en.activities.js',
   'js/i18n/es.activities.js',
@@ -344,7 +349,11 @@ export async function readInventory(root = ROOT) {
       const catalogs = GUIDE_CATALOGS[e.source];
       if (!catalogs)
         throw new Error(`${e.id}: no catalogs known for guide set ${e.source}`);
-      row.source = unique([e.source, catalogs[0]]);
+      row.source = unique([
+        e.source,
+        ...(GUIDE_DATA[e.source] ?? []),
+        catalogs[0],
+      ]);
       row.shadows = [catalogs[1]];
       row.depths = { core: e.steps };
     } else if (e.kind === 'activity') {

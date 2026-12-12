@@ -13,11 +13,13 @@
   "s": [
    "predict-which-is-bigger",
    "measure-the-radius-ratio",
+   "the-two-axes",
    "sideways-at-one-luminosity"
   ],
   "f": [
    "c8129973",
    "45ed7792",
+   "b207b832",
    "986cd21a"
   ],
   "c": "2026-01-02",
@@ -29,6 +31,7 @@
  "sids": [
   "predict-which-is-bigger",
   "measure-the-radius-ratio",
+  "the-two-axes",
   "sideways-at-one-luminosity"
  ],
  "added": [],

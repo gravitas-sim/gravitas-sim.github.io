@@ -290,4 +290,21 @@ export const EN_MISSIONLAB = {
   'ml.guide.shown': 'The answer: {answer}.',
   'ml.guide.passed': 'passed',
   'ml.guide.wasShown': 'shown',
+  'ml.guide.said': 'Your prediction: {said}.',
+  'ml.guide.beside': 'You predicted: {said}. Your lab shows: {found}.',
+  'ml.guide.earlier': 'answered in an earlier version',
+  'ml.guide.block.twoAltitudes':
+    'Compute the mission at a second depot altitude first: the comparison is read from your own runs.',
+  'ml.guide.block.drawWindow':
+    'Draw the window first: the answer is read from it.',
+  'ml.guide.block.windowStale':
+    'The window was drawn for other altitudes than the plan’s. Draw it again.',
+  'ml.guide.block.insideWindow':
+    'The plan’s date or time of flight is outside the window. Choose one inside it, and compute.',
+  'ml.guide.block.pickOther':
+    'The plan still has the date and time of flight it opened with. Choose others, and compute.',
+  'ml.guide.block.runTest':
+    'Run the Sun-alone test from the Earth’s center first.',
+  'ml.guide.block.tryBoth':
+    'Compute once with Venus, Mars and Jupiter ticked (not the Earth) from the Earth’s center, and once with no planet from the depot orbit.',
 };

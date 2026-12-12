@@ -165,8 +165,8 @@ npm run ephemeris:provenance   # the cache against its pins, and the pack rebuil
 
 | # | Part (`id`) | Question | Intro | Advanced |
 |---|---|---|---|---|
-| 1 | In Earth orbit (`ml-orbit`) | What does meeting a depot cost, and why is a plane change dear? | 6 steps, ~15 min | 8 steps, ~25 min |
-| 2 | Leaving for Mars (`ml-window`) | When is the cheapest day to leave in 2026, and what does a faster trip cost? | 7 steps, ~20 min | 9 steps, ~30 min |
+| 1 | In Earth orbit (`ml-orbit`) | What does meeting a depot cost, and why is a plane change dear? | 7 steps, ~15 min | 9 steps, ~25 min |
+| 2 | Leaving for Mars (`ml-window`) | When is the cheapest day to leave in 2026, and what does a faster trip cost? | 8 steps, ~20 min | 10 steps, ~30 min |
 | 3 | On the way (`ml-cruise`) | Why does the patched-conic spacecraft miss Mars, and what does a correction cost? | 11 steps, ~25 min | 14 steps, ~40 min |
 
 The durations are estimates. None has been timed with a class.
@@ -181,6 +181,32 @@ The durations are estimates. None has been timed with a class.
 
 After a wrong answer, or for a "do" step, "Show me" gives the answer or does
 the step.
+
+**What the reader chooses, and what is read back.** The reader chooses the
+depot's altitude (the plan's own box; the 5-degree plane change is a fixed
+comparison and is not an input), the launch date and the flight time. A
+step is graded from the reader's own plan as it was last computed: the
+climb against the plane change (once two altitudes have been run), the extra
+cost of the chosen window cell over the window's cheapest, and, in the
+cruise, the diagnosis from the reader's own tick and untick runs (reference
+case D1 is the test's cross-check, not the grader). "Show me" on the window
+choice takes the cheapest cell, as "Use this" does. A step that settles a
+prediction shows the reader's choice beside what the lab shows, and the
+report carries both (`predicted`, `measured`). `ml-orbit` and `ml-window` each
+end with one written reflection, as `ml-cruise` has its own; none is marked.
+
+**Revised steps.** `compare` is now `compareAt` and `best` is now `pick`
+(task-change contract; release 3.4). A reader's saved answer under the old id
+stays in the saved record, is listed in the step list as "answered in an
+earlier version", and appears in the report under `earlier` with the old id,
+its successor and what it asked; it is never marked against the new key. The
+report stays `formatVersion` 1: the new fields are optional and additive, the
+schema is unchanged in what it requires, and nothing reads a report back.
+
+**A limit of the kernel, not changed here.** A direct flight with the Earth
+ticked and the start at the Earth's center did not finish in a 100-second
+test in Node (the Earth's pull at zero distance is the likely cause, not
+traced); the diagnosis step names Venus, Mars and Jupiter instead.
 
 **The rendezvous or gravity-assist case** is the rendezvous: a Hohmann
 transfer from the parking orbit to the depot. It is the core's validated

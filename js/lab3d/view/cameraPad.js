@@ -112,9 +112,11 @@ export function cameraControls({ scene, reach, t, also, lab }) {
   });
 
   // "Describe the view": the scene in a few sentences (./describe.js, loaded
-  // by URL on the first press; a bundle of its own in dist/, build.js).
+  // on the first press: a lazy chunk of the lab's bundle in dist/, so the
+  // import names the module and the bundler finds it; a URL built from this
+  // file's own would point at the wrong folder once this file is bundled).
   $('l3-describe').addEventListener('click', async () => {
-    const m = await import(new URL('./describe.js', import.meta.url).href);
+    const m = await import('./describe.js');
     const cam = scene()?.readCamera();
     const { text } = await m.describeView(
       lab(),

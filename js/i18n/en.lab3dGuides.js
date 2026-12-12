@@ -53,6 +53,17 @@ export const EN_LAB3DGUIDES = {
   'g3.unit.starRadii': 'Your answer, in star radii',
   'g3.unit.fraction': 'Your answer, as a fraction (not a percentage)',
   'g3.unit.none': 'Your answer (a number without units)',
+  'g3.yours': 'Your prediction: {choice}',
+  'g3.noPrediction': 'You did not record a prediction for this step.',
+  'g3.explain': 'Your reflection (at least {n} words)',
+  'g3.saveText': 'Save my reflection',
+  'g3.explainSaved':
+    'Saved. Your reflection goes in your report; nobody marks it.',
+  'g3.explainShort':
+    'Saved, at {have} words. Write at least {n} words to finish this step; nobody marks it.',
+  'g3.earlierHeading': 'Answered in an earlier version',
+  'g3.earlierTo': 'now asked in “{step}”',
+  'g3.earlierGone': 'this step is no longer in the investigation',
 
   // --- The systems the guides bring
   'gd.target.R1': 'An inclined Kepler orbit (R1)',
@@ -72,7 +83,7 @@ export const EN_LAB3DGUIDES = {
     'Two bodies orbit in a plane that stays fixed in space. The lab draws a reference plane, z = 0, as a grid. An orbit’s inclination is the angle between its plane and the reference plane, and the line of nodes is where the two planes cross.',
   'gd.l3-planes.predict-shape.title': 'Predict: the view from above',
   'gd.l3-planes.predict-shape.text':
-    'This orbit is an ellipse tilted 40° from the reference plane. Looking straight down onto the reference plane, what shape will its path make?',
+    'This orbit is an ellipse tilted from the reference plane. Looking straight down onto the reference plane, what shape will its path make?',
   'gd.l3-planes.predict-shape.opt.same': 'The same ellipse, the same size',
   'gd.l3-planes.predict-shape.opt.narrower':
     'An ellipse squeezed across the line of nodes',
@@ -97,22 +108,28 @@ export const EN_LAB3DGUIDES = {
     'Right. Looking down, distances along the line of nodes are kept, and distances across it shrink by cos i. A 2-D picture of a tilted orbit is a projection, not the orbit.',
   'gd.l3-planes.shape.no':
     'Look again at the trail against the grid. Along the line of nodes nothing shrinks; across it, every distance is multiplied by the cosine of the inclination.',
+  'gd.l3-planes.estimate-tilt.title': 'Estimate the tilt',
+  'gd.l3-planes.estimate-tilt.text':
+    'Judge from the 3-D view how far this orbit is tilted from the reference plane: choose the look “From above, at an angle”, or turn the view, and compare the orbit with the grid. Choose the band you think it falls in. Nothing is read from the lab yet, and a prediction is not marked.',
+  'gd.l3-planes.estimate-tilt.opt.low': 'Less than about 25°',
+  'gd.l3-planes.estimate-tilt.opt.mid': 'About 25° to 55°',
+  'gd.l3-planes.estimate-tilt.opt.high': 'More than about 55°',
   'gd.l3-planes.orbit-tool.title': 'Measure the orbit',
   'gd.l3-planes.orbit-tool.text':
     'Choose the instrument “Orbit” on the secondary. It reads the orbit from the positions and velocities, not from the picture. The table below the view has the same numbers.',
   'gd.l3-planes.orbit-tool.ok': 'The orbit instrument is on the secondary.',
-  'gd.l3-planes.inclination.title': 'The inclination',
-  'gd.l3-planes.inclination.text':
-    'What is the secondary’s inclination, in degrees? It is in the reading and in the orbits table.',
-  'gd.l3-planes.inclination.ok':
-    'Right: 40°, the angle between the orbit’s plane and the reference plane.',
-  'gd.l3-planes.inclination.no':
+  'gd.l3-planes.tilt-reading.title': 'The inclination',
+  'gd.l3-planes.tilt-reading.text':
+    'What is the secondary’s inclination, in degrees? It is in the reading and in the orbits table, and your estimate is shown above it. Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.1°. You will need that for your closing reflection.',
+  'gd.l3-planes.tilt-reading.ok':
+    'Right: the angle between the orbit’s plane and the reference plane. Compare it with the band you chose.',
+  'gd.l3-planes.tilt-reading.no':
     'Not quite. Read “i” in the reading, or the inclination column of the orbits table.',
   'gd.l3-planes.node.title': 'The ascending node',
   'gd.l3-planes.node.text':
     'Where the secondary crosses the reference plane going up is the ascending node. Its direction from the primary is given as an angle from the x axis, the longitude of the ascending node. What is it, in degrees? It is in the orbits table.',
   'gd.l3-planes.node.ok':
-    'Right: 30°. With the inclination, it fixes the orbit’s plane in space; a flat model has neither.',
+    'Right. With the inclination, it fixes the orbit’s plane in space; a flat model has neither.',
   'gd.l3-planes.node.no':
     'Not quite. The orbits table’s “Ascending node” column has it, measured from +x.',
   'gd.l3-planes.edge-on.title': 'Look along the orbit’s own edge',
@@ -133,7 +150,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-planes.periapsis.text':
     'Within its plane, the ellipse is turned so that its periapsis (its closest point to the primary) lies at an angle from the ascending node: the argument of periapsis. What is it, in degrees?',
   'gd.l3-planes.periapsis.ok':
-    'Right: 60°. Inclination, node and periapsis together orient the ellipse in space.',
+    'Right. Inclination, node and periapsis together orient the ellipse in space.',
   'gd.l3-planes.periapsis.no':
     'Not quite. It is in the orbits table, the “Argument of periapsis” column.',
   'gd.l3-planes.frame.title': 'Change the frame',
@@ -156,6 +173,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-planes.limits.title': 'Where the model stops',
   'gd.l3-planes.limits.text':
     'Point masses under Newtonian gravity, integrated by the validated kernel. The elements are osculating: the two-body orbit the positions and velocities would follow now. Here they stay fixed; with a third body they would drift. The measurements are the table’s four significant figures.',
+  'gd.l3-planes.reflect.title': 'Your reflection',
+  'gd.l3-planes.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab? What did you observe? What do you infer about how a tilted orbit is placed in space? And how sure are you of each value you measured, and why: the digits the table shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-eclipse
   'gd.l3-eclipse.title': 'Seen from outside',
@@ -469,82 +489,94 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-elements.panel.text':
     'Press “Orbit editor and sky view”. Its first section, “Orbit”, shows the six elements and says what they are measured about, in which axes, at what moment, in what time scale and in which units. Press “Load the current elements” to fill the fields.',
   'gd.l3-elements.panel.ok': 'The orbit editor is open.',
-  'gd.l3-elements.predict-a.title': 'Predict: double the semi-major axis',
-  'gd.l3-elements.predict-a.text':
-    'You are about to make the orbit twice as large, a = 2, keeping everything else. How will the period change? Kepler’s third law is T² ∝ a³.',
-  'gd.l3-elements.predict-a.opt.same': 'It stays the same',
-  'gd.l3-elements.predict-a.opt.double': 'It doubles',
-  'gd.l3-elements.predict-a.opt.x283': 'It grows by a factor of 2.83',
-  'gd.l3-elements.predict-a.opt.x4': 'It grows by a factor of 4',
-  'gd.l3-elements.edit-a.title': 'Make it twice as large',
-  'gd.l3-elements.edit-a.text':
-    'Type 2 in the field for a and press Apply. The run goes on from this instant on the new orbit; only the planet changes, and it keeps its tilt, its shape and its place along the orbit.',
-  'gd.l3-elements.edit-a.ok': 'The orbit now has a = 2.',
-  'gd.l3-elements.period.title': 'The new period',
-  'gd.l3-elements.period.text':
-    'Read the period from the instrument. What is it, in code time? (At a = 1 it was 2π, about 6.28.)',
-  'gd.l3-elements.period.ok': 'Right: about 17.77, which is 2π × 2^1.5.',
-  'gd.l3-elements.period.no':
-    'Not quite. The period is 2π times the square root of a³ over the star’s mass (1 here); with a = 2 that is 2π × 2.83.',
-  'gd.l3-elements.ratio.title': 'Which prediction was right?',
-  'gd.l3-elements.ratio.text':
-    'Compare the new period with the old one, 2π. By what factor did it grow?',
-  'gd.l3-elements.ratio.opt.same': 'It stayed the same',
-  'gd.l3-elements.ratio.opt.double': 'It doubled',
-  'gd.l3-elements.ratio.opt.x283': 'It grew by a factor of 2.83',
-  'gd.l3-elements.ratio.opt.x4': 'It grew by a factor of 4',
-  'gd.l3-elements.ratio.ok':
-    'Right: 2^1.5 = 2.83. A bigger orbit is slower in two ways, a longer path and a lower speed, and the period grows faster than the size.',
-  'gd.l3-elements.ratio.no':
-    'Compare the two periods: 17.77 ÷ 6.28. A period that went with the size would double; one that went with its square would grow four times.',
-  'gd.l3-elements.edit-e.title': 'Stretch it',
-  'gd.l3-elements.edit-e.text':
-    'Type 0.7 in the field for e and press Apply. The orbit keeps its size and its tilt and becomes a long ellipse.',
-  'gd.l3-elements.edit-e.ok': 'The orbit now has e = 0.7.',
-  'gd.l3-elements.periapsis.title': 'The closest approach',
-  'gd.l3-elements.periapsis.text':
-    'How close does the planet come to the star, at periapsis? It is a × (1 − e).',
-  'gd.l3-elements.periapsis.ok':
-    'Right: 0.6. The apoapsis, the farthest point, is a × (1 + e), 3.4.',
-  'gd.l3-elements.periapsis.no':
-    'Not quite. With a = 2 and e = 0.7, the closest distance is 2 × (1 − 0.7).',
-  'gd.l3-elements.edit-i.title': 'Tilt it',
-  'gd.l3-elements.edit-i.text':
-    'Type 60 in the field for i and press Apply. The orbit now makes an angle of 60° with the reference plane.',
-  'gd.l3-elements.edit-i.ok': 'The orbit now has i = 60°.',
+  'gd.l3-elements.predict-period.title':
+    'Predict: change the size of the orbit',
+  'gd.l3-elements.predict-period.text':
+    'You are about to change the semi-major axis a to a value of your own, keeping everything else. How will the period change with it?',
+  'gd.l3-elements.predict-period.opt.same': 'The period does not change',
+  'gd.l3-elements.predict-period.opt.p1':
+    'The period changes in proportion to a',
+  'gd.l3-elements.predict-period.opt.p15':
+    'The period changes as a to the power 1.5',
+  'gd.l3-elements.predict-period.opt.p2': 'The period changes as a squared',
+  'gd.l3-elements.choose-a.title': 'Choose a size of your own',
+  'gd.l3-elements.choose-a.text':
+    'Choose a value of your own for a, between 0.4 and 4 and at least 0.25 away from where it started. Type it in the field for a and press Apply. The run goes on from this instant on the new orbit; only the planet changes, and it keeps its tilt, its shape and its place along the orbit. Note your value: you will compare it with the old one.',
+  'gd.l3-elements.choose-a.ok': 'The orbit has a new semi-major axis.',
+  'gd.l3-elements.choose-a.no':
+    'That is the starting value, too close to it, or outside the range. Choose a between 0.4 and 4 that is at least 0.25 away from where it started, type it in the field for a, and press Apply.',
+  'gd.l3-elements.period-of-a.title': 'Your new period',
+  'gd.l3-elements.period-of-a.text':
+    'Read the period from the instrument. What is it, in code time? (At the starting a = 1 it was 2π, about 6.28.) Before you check, ask what limits this reading: the digits the instrument shows, or the lab’s tolerance for the step, 0.1. You will need that for your closing reflection.',
+  'gd.l3-elements.period-of-a.ok':
+    'Right. Keep both periods and both values of a for the next step.',
+  'gd.l3-elements.period-of-a.no':
+    'Not quite. Read the period in the orbit instrument, after pressing Apply.',
+  'gd.l3-elements.period-power.title': 'Which prediction was right?',
+  'gd.l3-elements.period-power.text':
+    'Divide your new period by the old one, 2π, and your new a by the old one, 1. For your own pair, which power of the ratio of the a values gives the ratio of the periods?',
+  'gd.l3-elements.period-power.opt.same': 'The period did not change',
+  'gd.l3-elements.period-power.opt.p1': 'In proportion to a',
+  'gd.l3-elements.period-power.opt.p15': 'As a to the power 1.5',
+  'gd.l3-elements.period-power.opt.p2': 'As a squared',
+  'gd.l3-elements.period-power.ok':
+    'Right: the period goes as a to the power 1.5, which is Kepler’s third law, T² ∝ a³. A bigger orbit is slower in two ways, a longer path and a lower speed, so the period grows faster than the size.',
+  'gd.l3-elements.period-power.no':
+    'Compare your two ratios, the periods and the values of a. Try each option on your own pair: which power of the second ratio gives the first?',
+  'gd.l3-elements.choose-e.title': 'Stretch it',
+  'gd.l3-elements.choose-e.text':
+    'Choose a value of your own for e, between 0.1 and 0.9 and at least 0.15 away from where it started. Type it in the field for e and press Apply. The orbit keeps its size and its tilt and becomes more or less stretched.',
+  'gd.l3-elements.choose-e.ok': 'The orbit has a new eccentricity.',
+  'gd.l3-elements.choose-e.no':
+    'Choose an e between 0.1 and 0.9 that is at least 0.15 away from where it started, type it in the field for e, and press Apply.',
+  'gd.l3-elements.periapsis-dist.title': 'The closest approach',
+  'gd.l3-elements.periapsis-dist.text':
+    'How close does the planet come to the star, at periapsis, on your orbit? Work it out from your a and e, and check it against the instrument.',
+  'gd.l3-elements.periapsis-dist.ok':
+    'Right. The farthest point, the apoapsis, is a × (1 + e).',
+  'gd.l3-elements.periapsis-dist.no':
+    'Not quite. Use your own a and e, and compare with the periapsis distance the instrument reads.',
+  'gd.l3-elements.choose-i.title': 'Tilt it',
+  'gd.l3-elements.choose-i.text':
+    'Choose a value of your own for i, in degrees, between 1 and 89 and at least 15 away from where it started. Type it in the field for i and press Apply. The orbit now makes your angle with the reference plane.',
+  'gd.l3-elements.choose-i.ok': 'The orbit has a new inclination.',
+  'gd.l3-elements.choose-i.no':
+    'Choose an i between 1 and 89 degrees that is at least 15 degrees away from where it started, type it in the field for i, and press Apply.',
   'gd.l3-elements.observe.title': 'Look at it from the side',
   'gd.l3-elements.observe.text':
     'Under “The sky, seen by an observer”, set the azimuth to −90 and the elevation to 0, and press “Set the observer”. This observer looks along the reference plane, from −y.',
   'gd.l3-elements.observe.ok':
     'The observer is set: the sky figure shows the orbit as seen along the reference plane.',
-  'gd.l3-elements.height.title': 'How high does it climb?',
-  'gd.l3-elements.height.text':
-    'In the sky table, “Highest point on the sky” reads how far the orbit rises above the reference plane, in code units. What does it read?',
-  'gd.l3-elements.height.ok':
-    'Right: about 0.54. How high a tilted orbit climbs depends on its shape and on where its periapsis points as well as on i, so it is less than a sin i, 1.73.',
-  'gd.l3-elements.height.no':
+  'gd.l3-elements.height-read.title': 'How high does it climb?',
+  'gd.l3-elements.height-read.text':
+    'In the sky table, “Highest point on the sky” reads how far the orbit rises above the reference plane, in code units. What does it read for your orbit? Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.01.',
+  'gd.l3-elements.height-read.ok':
+    'Right. How high a tilted orbit climbs depends on its shape and on where its periapsis points, as well as on i; it is not simply a × sin i.',
+  'gd.l3-elements.height-read.no':
     'Not quite. Read “Highest point on the sky” in the sky table, with the observer at azimuth −90 and elevation 0.',
   'gd.l3-elements.before-node.title': 'Keep the orbit as it is',
   'gd.l3-elements.before-node.text':
     'Pause, and press “Keep this moment” to record the orbit before the next change.',
   'gd.l3-elements.before-node.ok': 'The orbit is recorded.',
-  'gd.l3-elements.edit-node.title': 'Turn the node',
-  'gd.l3-elements.edit-node.text':
-    'Type 100 in the field for Ω (it was 40) and press Apply. The orbit keeps its tilt and its shape and swings round the vertical axis.',
-  'gd.l3-elements.edit-node.ok': 'The node is now Ω = 100°.',
+  'gd.l3-elements.choose-node.title': 'Turn the node',
+  'gd.l3-elements.choose-node.text':
+    'Choose a value of your own for Ω, in degrees, at least 30 away from where it started. Type it in the field for Ω and press Apply. The orbit keeps its tilt and its shape and swings round the vertical axis.',
+  'gd.l3-elements.choose-node.ok': 'The node has a new value.',
+  'gd.l3-elements.choose-node.no':
+    'Choose an Ω at least 30 degrees away from where it started (angles go round, so 350 is 10 away from 0), type it in the field for Ω, and press Apply.',
   'gd.l3-elements.after-node.title': 'Keep the turned orbit',
   'gd.l3-elements.after-node.text': 'Press “Keep this moment” again.',
   'gd.l3-elements.after-node.ok': 'The turned orbit is recorded.',
-  'gd.l3-elements.node-tilt.title': 'How far did the plane turn?',
-  'gd.l3-elements.node-tilt.text':
-    'The inclination did not change, i = 60° both times, yet the orbit’s plane did. What is the angle between the plane before and after? It is the angle between the orbits’ normals, with cos θ = cos²i + sin²i cos ΔΩ.',
-  'gd.l3-elements.node-tilt.ok':
-    'Right: about 51.3°. Turning the node by 60° at i = 60° turns the plane by 51°, because a tilt about a different axis is a different plane.',
-  'gd.l3-elements.node-tilt.no':
-    'Not quite. With i = 60° and ΔΩ = 60°, cos θ = 0.25 + 0.75 × 0.5.',
+  'gd.l3-elements.plane-turn.title': 'How far did the plane turn?',
+  'gd.l3-elements.plane-turn.text':
+    'The inclination did not change, yet the orbit’s plane did. What is the angle between the plane before and after, from your two kept moments? It is the angle between the orbits’ normals, with cos θ = cos²i + sin²i cos ΔΩ.',
+  'gd.l3-elements.plane-turn.ok':
+    'Right. Turning the node changes the plane while the inclination stays the same, because a tilt about a different axis is a different plane.',
+  'gd.l3-elements.plane-turn.no':
+    'Not quite. Use your own i and the size of your turn, ΔΩ, the difference between the two Ω values you kept.',
   'gd.l3-elements.predict-flat.title': 'Predict: make the orbit flat',
   'gd.l3-elements.predict-flat.text':
-    'You are about to set the inclination to 0, so the orbit lies in the reference plane. An orbit in the plane does not rise through it anywhere, so where its node is has no meaning. What will the editor do with Ω?',
+    'You are about to set the inclination to 0, so the orbit lies in the reference plane. The node Ω is where the orbit rises up through that plane. What will the editor do with Ω?',
   'gd.l3-elements.predict-flat.opt.kept': 'Keep the old Ω',
   'gd.l3-elements.predict-flat.opt.zero':
     'Read Ω as 0 and move the angle into ω',
@@ -566,26 +598,31 @@ export const EN_LAB3DGUIDES = {
     'Right: 0, by convention. The node is where the orbit crosses the plane, and a flat orbit never crosses it; the reading puts that angle into ω so the orbit is still described. A flat model is one in which the node does not exist.',
   'gd.l3-elements.flat-node.no':
     'Read Ω in the fields, after pressing “Load the current elements”.',
-  'gd.l3-elements.edit-m.title': 'Move the planet along its orbit',
-  'gd.l3-elements.edit-m.text':
-    'Pause. Type 90 in the field for M and press Apply. Only the planet’s place on the orbit changes; the orbit stays as it is.',
-  'gd.l3-elements.edit-m.ok': 'The planet is at M = 90°.',
+  'gd.l3-elements.choose-m.title': 'Move the planet along its orbit',
+  'gd.l3-elements.choose-m.text':
+    'Pause. Choose a value of your own for M, in degrees, at least 30 away from 90. Type it in the field for M and press Apply. Only the planet’s place on the orbit changes; the orbit stays as it is.',
+  'gd.l3-elements.choose-m.ok': 'The planet is at a new place on its orbit.',
+  'gd.l3-elements.choose-m.no':
+    'Choose an M at least 30 degrees away from 90 (angles go round), type it in the field for M, and press Apply, with the run paused.',
   'gd.l3-elements.kept-m.title': 'Keep this moment',
   'gd.l3-elements.kept-m.text': 'Press “Keep this moment”.',
   'gd.l3-elements.kept-m.ok': 'The moment is recorded.',
-  'gd.l3-elements.distance.title': 'How far from the star?',
-  'gd.l3-elements.distance.text':
-    'How far is the planet from the star at this moment, in code units? It is a × (1 − e cos E), where E solves M = E − e sin E.',
-  'gd.l3-elements.distance.ok':
-    'Right: about 2.77, already farther out than a, 2. A quarter of an orbit in time carries the planet more than a quarter of the way round, because it moves fastest near the star.',
-  'gd.l3-elements.distance.no':
-    'Not quite. Solve E − 0.7 sin E = π/2 for E (about 2.15), then compute 2 × (1 − 0.7 cos E). Or read the distance from the orbit instrument.',
+  'gd.l3-elements.distance-read.title': 'How far from the star?',
+  'gd.l3-elements.distance-read.text':
+    'How far is the planet from the star at the moment you kept, in code units? Work it out from your a, e and M, and compare it with the orbit instrument.',
+  'gd.l3-elements.distance-read.ok':
+    'Right. The distance changes with where the planet is on its orbit: it runs from the closest approach to the farthest point.',
+  'gd.l3-elements.distance-read.no':
+    'Not quite. Use the elements of the moment you kept, and compare with the distance the orbit instrument reads.',
   'gd.l3-elements.flat.title': 'What a flat model keeps, and loses',
   'gd.l3-elements.flat.text':
     'A 2-D model has four of these numbers: a, e, ω (from the reference direction) and M. It has no i, because there is nowhere to tilt to, and no Ω, because a flat orbit has no node. A flat model is therefore right for the size, shape, period and timing of an orbit, and cannot say what a tilted orbit would look like from outside or how it would turn.',
   'gd.l3-elements.limits.title': 'Where the model stops',
   'gd.l3-elements.limits.text':
     'The elements here are osculating: the two-body orbit the planet would follow if the pull of everything else stopped at this instant. In the Kepler-only run mode that is exactly the orbit followed forever. In the N-body run mode, other bodies pull on the planet and the elements drift; the editor changes only the body you choose and what orbits it. The star and every other body are left bit for bit as they were.',
+  'gd.l3-elements.reflect.title': 'Your reflection',
+  'gd.l3-elements.reflect.text':
+    'Write a few sentences in your own words. Which values did you choose for the elements, and why? What did you observe each one do to the orbit, and what power took your own pair of sizes to your pair of periods? What do you infer about what each of the six numbers controls, and about what happens to Ω when an orbit is flat? And how sure are you of each value you measured, and why: the digits the instrument shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-frames
   'gd.l3-frames.title': 'Changing frames',
@@ -601,8 +638,8 @@ export const EN_LAB3DGUIDES = {
     'The planets are open, with the orbit instrument on planet b in the system’s own axes.',
   'gd.l3-frames.i-system.title': 'Planet b’s tilt from the ecliptic',
   'gd.l3-frames.i-system.text':
-    'What is planet b’s inclination, in degrees, in the system’s own axes?',
-  'gd.l3-frames.i-system.ok': 'Right: 8°.',
+    'What is planet b’s inclination, in degrees, in the system’s own axes? Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.1°. You will need that for your closing reflection.',
+  'gd.l3-frames.i-system.ok': 'Right.',
   'gd.l3-frames.i-system.no':
     'Not quite. Read i in the reading, with the reference plane at the system’s own axes.',
   'gd.l3-frames.predict-eq.title': 'Predict: measure it from the equator',
@@ -618,7 +655,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-frames.i-eq.title': 'Planet b’s tilt from the equator',
   'gd.l3-frames.i-eq.text': 'What is planet b’s inclination now?',
   'gd.l3-frames.i-eq.ok':
-    'Right: about 30.0°. Neither 8° + 23.44° nor 23.44° − 8°: the nodes of the two planes decide how the tilts combine.',
+    'Right. It is neither the sum nor the difference of the two tilts: the nodes of the two planes decide how the tilts combine.',
   'gd.l3-frames.i-eq.no':
     'Not quite. Read i again in the reading, with the equatorial plane chosen.',
   'gd.l3-frames.larger.title': 'Which prediction was right?',
@@ -641,6 +678,12 @@ export const EN_LAB3DGUIDES = {
     'Right: i, Ω and ω. Turning the axes does not change the size of an orbit (a), its shape (e), or where the planet is along it (M); it changes the angles that locate the orbit’s plane and its long axis.',
   'gd.l3-frames.changed.no':
     'Compare a, e and M in the system’s axes and in the equatorial plane. Which of the six differ?',
+  'gd.l3-frames.predict-inv.title':
+    'Predict: which orbit is nearer the invariable plane',
+  'gd.l3-frames.predict-inv.text':
+    'You are about to measure both orbits from the invariable plane, the plane perpendicular to the planets’ total angular momentum. Using the masses given in the introduction, which planet’s orbit will lie nearer to that plane?',
+  'gd.l3-frames.predict-inv.opt.b': 'Planet b, the light one',
+  'gd.l3-frames.predict-inv.opt.c': 'Planet c, the heavy one',
   'gd.l3-frames.plane-inv.title': 'Choose the invariable plane',
   'gd.l3-frames.plane-inv.text':
     'Under “Reference plane”, choose “Invariable plane (total angular momentum)”. The total angular momentum of the bodies about their center of mass points along its +z axis, and it does not change in an isolated system.',
@@ -648,19 +691,18 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-frames.i-b-inv.title': 'Planet b from the invariable plane',
   'gd.l3-frames.i-b-inv.text':
     'What is planet b’s inclination now, in degrees?',
-  'gd.l3-frames.i-b-inv.ok': 'Right: about 13.3°.',
+  'gd.l3-frames.i-b-inv.ok': 'Right.',
   'gd.l3-frames.i-b-inv.no':
     'Not quite. Read i for planet b, with the invariable plane chosen.',
   'gd.l3-frames.i-c-inv.title': 'Planet c from the invariable plane',
   'gd.l3-frames.i-c-inv.text':
-    'Put the instrument “Orbit” on planet c. What is its inclination now?',
-  'gd.l3-frames.i-c-inv.ok':
-    'Right: about 0.23°. The heavy planet carries almost all of the angular momentum, so the invariable plane is almost its own plane.',
+    'Put the instrument “Orbit” on planet c. What is its inclination now? Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.05°.',
+  'gd.l3-frames.i-c-inv.ok': 'Right.',
   'gd.l3-frames.i-c-inv.no':
     'Not quite. Put the instrument on planet c and read i, with the invariable plane chosen.',
   'gd.l3-frames.closer.title': 'Which orbit lies nearer the invariable plane?',
   'gd.l3-frames.closer.text':
-    'Which planet’s orbit is closer to the invariable plane?',
+    'Compare your prediction, shown above, with the two inclinations you read from the invariable plane. Which planet’s orbit is closer to it?',
   'gd.l3-frames.closer.opt.b': 'Planet b, the light one',
   'gd.l3-frames.closer.opt.c': 'Planet c, the heavy one',
   'gd.l3-frames.closer.ok':
@@ -675,7 +717,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-frames.i-sky.text':
     'Put the instrument “Orbit” on planet b. What is its inclination from this observer’s face-on direction?',
   'gd.l3-frames.i-sky.ok':
-    'Right: about 83.9°. A 90° tilt would be edge-on; this orbit is seen almost, but not exactly, along its plane.',
+    'Right. An inclination of 90° would be edge-on; this orbit is seen almost, but not exactly, along its plane.',
   'gd.l3-frames.i-sky.no':
     'Not quite. Read i for planet b, with the observer’s sky chosen.',
   'gd.l3-frames.flat.title': 'What a flat model keeps, and loses',
@@ -684,6 +726,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-frames.limits.title': 'Where the model stops',
   'gd.l3-frames.limits.text':
     'The planes here are fixed axes, turned at read time. The invariable plane is computed from the bodies’ angular momentum about their center of mass; the equatorial plane uses the J2000 obliquity and applies to systems in solar units only. The Kepler-only run mode holds every orbit fixed, so it cannot show that the planets pull on each other’s planes. In the N-body run mode planet b’s node turns in the invariable plane, regressing by about 1.27 degrees per 100 orbits of the inner planet, which a Kepler-only run cannot show.',
+  'gd.l3-frames.reflect.title': 'Your reflection',
+  'gd.l3-frames.reflect.text':
+    'Write a few sentences in your own words. Which planes did you measure from, and what did you set or choose? What did you observe happen to the inclinations, and which orbit lay nearest the invariable plane compared with your prediction? What do you infer about what an inclination means without its reference plane? And how sure are you of each value you measured, and why: the digits the table shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-seen
   'gd.l3-seen.title': 'Seen from here',

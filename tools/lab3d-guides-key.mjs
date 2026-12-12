@@ -13,9 +13,10 @@
 //   node tools/lab3d-guides-key.mjs            the key, as a table
 //   node tools/lab3d-guides-key.mjs --json     the key, as JSON
 //   node tools/lab3d-guides-key.mjs --write    and write js/data/lab3dAnswerKey.js
+//                                              and one module per guide in js/data/lab3dKey/
 // =============================================================================
 
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import * as prettier from 'prettier';
 import process from 'node:process';
 import { REFERENCES } from '../js/lab3d/references.js';
@@ -43,6 +44,7 @@ import {
 import { stepsOn } from '../js/observatory/guides/core.js';
 
 const OUT = 'js/data/lab3dAnswerKey.js';
+const KEY_DIR = 'js/data/lab3dKey';
 
 /** The page's labApi, played in Node: no DOM, no Worker, the same numbers. */
 function standIn() {
@@ -298,24 +300,51 @@ if (isMain) {
       );
   }
   if (process.argv.includes('--write')) {
-    // Through Prettier, so the file is a fixed point of format:check.
+    // One module per guide (js/data/lab3dKey/<guide>.js) and an index that
+    // joins them in the guides' order, so a guide's rows grow in a file of
+    // their own. Through Prettier, so every file is a fixed point of
+    // format:check.
     const config = (await prettier.resolveConfig(OUT)) || {};
-    const text = `// =============================================================================
+    const emit = async (file, text) =>
+      writeFileSync(
+        file,
+        await prettier.format(text, { ...config, filepath: file })
+      );
+    mkdirSync(KEY_DIR, { recursive: true });
+    const ids = [...new Set(rows.map(r => r.guide))];
+    for (const id of ids)
+      await emit(
+        `${KEY_DIR}/${id}.js`,
+        `// The 3-D curriculum's answer key for ${id} (written by
+// \`npm run lab3d:key -- --write\`; do not edit by hand).
+
+export const KEY = ${JSON.stringify(
+          rows.filter(r => r.guide === id),
+          null,
+          2
+        )};
+`
+      );
+    const name = id => id.replace(/^l3-/, '');
+    await emit(
+      OUT,
+      `// =============================================================================
 // The 3-D curriculum's answer key (generated)
 // -----------------------------------------------------------------------------
 // Written by \`npm run lab3d:key -- --write\` from a reference run of every
 // guide on each path, through the page's own systems, tick, live sessions and
-// answer functions. Do not edit by hand; tests/lab3dGuides.test.js fails when
-// it is not what the run gives. The instructors' answer key is rendered from
-// it.
+// answer functions, one module per guide in js/data/lab3dKey/. Do not edit by
+// hand; tests/lab3dGuides.test.js fails when it is not what the run gives.
+// The instructors' answer key is rendered from it.
 // =============================================================================
 
-export const LAB3D_KEY = ${JSON.stringify(rows, null, 2)};
-`;
-    writeFileSync(
-      OUT,
-      await prettier.format(text, { ...config, filepath: OUT })
+${ids.map(id => `import { KEY as ${name(id)} } from './lab3dKey/${id}.js';`).join('\n')}
+
+export const LAB3D_KEY = [${ids.map(id => `...${name(id)}`).join(', ')}];
+`
     );
-    console.error(`Wrote ${OUT}: ${rows.length} rows.`);
+    console.error(
+      `Wrote ${OUT} and ${ids.length} guide modules: ${rows.length} rows.`
+    );
   }
 }

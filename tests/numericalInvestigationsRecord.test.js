@@ -62,7 +62,8 @@ describe('what was not built', () => {
     // 331 with the survey lessons' instructor file and Propose an Observation's steps, see tests/instructorDigest.test.js.
     // 332 with From Photons to a Number's own English file, see tests/instructorDigest.test.js.
     // 335 with the image lessons' own three files, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(336);
+    // 345 with the 3-D lab guides' per-guide key files (js/data/lab3dKey/l3-*.js, nine) and js/lab3d/guides/data.js, which moved out of two files that were at their line ceilings; the instructor build reads each (D-R4-T4-CI-41).
+    expect(sourcePathsFor(REPO).length).toBeLessThan(346);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;

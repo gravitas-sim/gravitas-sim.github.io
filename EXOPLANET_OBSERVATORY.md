@@ -6,8 +6,8 @@ or link straight to one: `/observatory/?guide=exo-fit&path=advanced`.
 
 | # | Investigation | The question | Data | Tools | Intro | Advanced |
 |---|---|---|---|---|---|---|
-| 1 | `exo-star`, Whose light is it? | What a light curve records: quality flags, the summed pixels, and a second star in them | HD 209458 light curve and aperture; Kepler-13 SAP | aperture tool, computed panels | 9 steps, ~15 min | 10, ~20 |
-| 2 | `exo-find`, Find the transit | A box search, a period, an epoch and a fold | HD 209458 | box search, fold | 6, ~15 | 8, ~25 |
+| 1 | `exo-star`, Whose light is it? | What a light curve records: quality flags, the summed pixels, and a second star in them | HD 209458 light curve and aperture; Kepler-13 SAP | aperture tool, computed panels | 11 steps, ~17 min | 12, ~22 |
+| 2 | `exo-find`, Find the transit | A box search, a period, an epoch and a fold | HD 209458 | box search, fold | 8, ~18 | 11, ~29 |
 | 3 | `exo-fit`, Fit the transit | The radius ratio, what the data cannot separate, the planet's radius from an adopted star's; at the upper depth the star's density and its circular-orbit caveat, the k-b ellipse, two limb-darkening laws, and why a V-shaped (grazing) transit is ambiguous | HD 209458 | transit fit | 6, ~20 | 14, ~50 |
 | 4 | `exo-dilution`, A star that is not alone | How a companion's light hides a transit, and why the light curve cannot say whose planet it is | Kepler-13 SAP and PDCSAP | transit fit, computed panels | 11, ~20 | 12, ~35 |
 | 5 | `exo-planet`, Is it a planet? | Odd and even transits, a secondary eclipse, a blend, the simulation's version, what a transit cannot weigh | HD 209458 | computed panels | 8, ~20 | 9, ~25 |
@@ -106,8 +106,8 @@ A step checks one of four kinds of number, and says which:
 
 `npm run guides:key` (tools/exoplanet-reference.mjs) does in Node what a reader
 does, with each panel's default settings: the aperture tool at bit 2, the box
-search at its default range, the fold its result offers, and four fits with the
-fit panel's default bounds. It then works every answer out with the guides' own
+search at its default range, the fold its result offers and the folds at half
+and twice its period, and four fits with the fit panel's default bounds. It then works every answer out with the guides' own
 functions and checks every `do` step against the results. Every check passes.
 tests/exoplanetGuides.test.js runs it and holds it to the literature:
 
@@ -150,6 +150,18 @@ nodes and a way to open a panel. A step is `read`, `do`, `answer` or `choose`:
   was shown;
 - a `choose` step is checked against an option, against one computed from the
   data, or, for a prediction, recorded for a later step to answer.
+
+A step may carry three optional fields. `after` names an earlier prediction of
+the same guide: the step's `.ok` message, its notebook note and its panel
+(`h.chose`) say "You chose X; your result is Y" beside the result. `no: true`,
+on a measured `do` step, gives a miss its own authored message
+(`gd.<guide>.<step>.no`) in place of the generic one: it names a group of
+settings or where to look, and never a value. A guide's `retired` map names a
+step that was replaced, with its successor and what it asked, in both languages:
+an answer saved under the old id is kept apart (never read as the successor's)
+and shown on the successor as one from an earlier version; the successor keeps
+the old options. The words for `after` and `retired` (`gd.beside`, `gd.earlier`)
+are in the suite's own catalog, since the suite that uses them carries them.
 
 A reader may move on without passing a step. Progress is kept in this browser
 (localStorage, `gravitas_guides`, per guide). A floating link returns to the

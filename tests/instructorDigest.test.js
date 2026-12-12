@@ -238,7 +238,8 @@ describe('the digest the derived closure produces', () => {
     // 330, 331: the survey lessons' instructor content (survey-instructor.js) and the steps of Propose an Observation (survey-propose.js), split out of survey-sequence.js.
     // 332: From Photons to a Number's English lesson (from-photons-sequence.js), moved whole out of observing-sequence.js to keep it inside its line ceiling.
     // 335 after the image measurement lessons moved into measurement-images.js, depth/measurement-images.js and es/measurement-images.js (D-R4-404-10, D-R4-404-12): three files, the three lessons, their deeper steps and their Spanish, so the three shared sequence files stay under their line ceilings; no step, id or text changed by the move.
-    expect(current.length).toBeLessThan(336);
+    // 345 after the 3-D lab guides' per-guide key files (js/data/lab3dKey/l3-*.js, nine) and js/lab3d/guides/data.js moved out of two files that were at their line ceilings (D-R4-T4-CI-41).
+    expect(current.length).toBeLessThan(346);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).

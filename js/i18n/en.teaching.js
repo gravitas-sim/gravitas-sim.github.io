@@ -337,7 +337,7 @@ export const EN_TEACHING = {
     'That gravity pulls two masses together and weakens with distance. Nothing else is assumed: no calculus anywhere, and each investigation states its own prerequisites on its card. Arithmetic is the only mathematics a short route needs.',
   'teach.quickstart.timing.title': 'How long things take',
   'teach.quickstart.timing.text':
-    'The short routes on this page are three to five minutes each. A classroom activity is five, twenty or fifty. A full investigation prints its own estimate, and every one of these numbers is an estimate reasoned from the steps rather than a figure timed with a class — none of them has been.',
+    'The short routes on this page are six to ten minutes each. A classroom activity is five, twenty or forty-five. A full investigation prints its own estimate, and every one of these numbers is an estimate reasoned from the steps rather than a figure timed with a class — none of them has been.',
   'teach.quickstart.devices.title': 'What it runs on',
   'teach.quickstart.devices.text':
     'Any current browser. There is nothing to install, no account, and no server: the whole thing is static files. It is built to work on the kind of low-end school Chromebook that is several years old, at the low quality tier, and it keeps working with the network off once the tab has been opened.',
