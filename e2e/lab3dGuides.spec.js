@@ -123,6 +123,11 @@ test.describe('the 3-D lab’s guided investigations', () => {
     // The tilt is estimated from the 3-D view before anything is read.
     await expect(title(page)).toHaveText('Estimate the tilt');
     await expect(page.locator('#l3-guide')).not.toContainText('40');
+    // "Describe the view" leaves the orbit's numbers out while the tilt is asked for.
+    await page.locator('#l3-describe').click();
+    await expect(page.locator('#l3-description')).toContainText(
+      'orbit numbers are left out'
+    );
     await choose(page, 'mid');
     await expect(say(page)).toContainText('Recorded');
     await next(page);
@@ -381,6 +386,7 @@ test.describe('the 3-D lab’s guided investigations', () => {
     await expect(page.locator('#l3-guide')).not.toContainText('13.3');
     await choose(page, 'b');
     await expect(say(page)).toContainText('Recorded');
+    await page.locator('#l3-guide nav summary').click();
     await page.locator('nav button[data-at="12"]').click();
     await expect(title(page)).toHaveText(
       'Which orbit lies nearer the invariable plane?'

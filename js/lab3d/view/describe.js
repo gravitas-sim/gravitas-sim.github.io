@@ -13,9 +13,9 @@
 //
 // A description states; it does not interpret. While a guide step is asking
 // for a measurement or an estimate (the panel marks it, data-holds), the orbit
-// numbers are left out (Prompt 280's rule for charts, js/lesson/held.js,
-// applied to the one panel here that holds an answer): they would settle the
-// step before the reader's instrument did.
+// numbers are left out (the rule for charts in js/lesson/held.js, applied to
+// the one panel here that holds an answer): they would settle the step before
+// the reader's instrument did.
 //
 // Loaded on the first press of the button (js/lab3d/view/cameraPad.js), as a
 // bundle of its own (build.js), so no reader of the lab pays for it unasked.

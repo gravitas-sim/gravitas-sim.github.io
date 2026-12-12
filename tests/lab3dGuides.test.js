@@ -412,7 +412,7 @@ describe('the instructor documents', () => {
   });
 });
 
-// --- Prompt-free names: the reader's own edits, predictions shown back, and the reflection
+// --- The reader's own edits, predictions shown back, and the reflection
 
 const guide = id => GUIDES.find(g => g.id === id);
 const REVISED = ['l3-planes', 'l3-elements', 'l3-frames'];
