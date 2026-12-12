@@ -1,14 +1,23 @@
 import { describe, test, expect } from '@jest/globals';
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import { SCENARIO_INFO } from '../js/data/scenarioInfo.js';
+import { registerMessages } from '../js/i18n/index.js';
+import { SCENARIO_INFO, scenarioId } from '../js/data/scenarioInfo.js';
+import { SCENARIO_LESSONS } from '../js/data/scenarioLessons.js';
+import { INVESTIGATIONS } from '../js/data/investigations.js';
+import { EN_SCENARIOTRY } from '../js/i18n/en.scenarioTry.js';
+import { ES_SCENARIOTRY } from '../js/i18n/es.scenarioTry.js';
+import { EN_SCENARIOLINK } from '../js/i18n/en.scenarioLink.js';
+import { ES_SCENARIOLINK } from '../js/i18n/es.scenarioLink.js';
 import { SCENARIO_TAGS, TAG_ORDER, tagLabel } from '../js/data/scenarioTags.js';
 import {
   catalogEntries,
   filterScenarios,
   tagCounts,
   resultSummary,
+  scenarioTry,
+  scenarioLessonLinks,
 } from '../js/scenarioBrowser.js';
 import { assembledIndexHtml } from '../tools/index-fragments.mjs';
 
@@ -276,6 +285,123 @@ describe('the catalog is the only source of truth', () => {
       for (const t of entry.tags) {
         expect(entry.haystack).toContain(tagLabel(t).toLowerCase());
       }
+    }
+  });
+});
+
+// -----------------------------------------------------------------------------
+// What to try on each card, and the investigation it links
+// -----------------------------------------------------------------------------
+describe('the instruction on a scenario card', () => {
+  const ledger = JSON.parse(
+    readFileSync(repoFile('docs/catalog-ledger.json'), 'utf8')
+  );
+  const sandbox = ledger.scenarios.filter(r => r.format === 'sandbox');
+  const idOf = r => r.id.replace(/^scenario:/, '');
+  const settled = sandbox.filter(r => r.disposition !== 'OPEN').map(idOf);
+  const open = sandbox.filter(r => r.disposition === 'OPEN').map(idOf);
+
+  test('the ledger and the catalog list the same Explore scenarios', () => {
+    expect(sandbox.map(idOf).sort()).toEqual([...KEYS].sort());
+    expect(settled.length + open.length).toBe(KEYS.length);
+  });
+
+  test.each(settled)(
+    '%s carries a one or two sentence line in both languages',
+    id => {
+      for (const words of [EN_SCENARIOTRY, ES_SCENARIOTRY]) {
+        const text = words[`scenario.${id}.try`];
+        expect(typeof text).toBe('string');
+        expect(text.trim().length).toBeGreaterThan(30);
+        expect(text.length).toBeLessThan(260);
+        // One or two sentences.
+        expect(text.split(/(?<=[.!?])\s+/).length).toBeLessThanOrEqual(2);
+      }
+      expect(ES_SCENARIOTRY[`scenario.${id}.try`]).not.toBe(
+        EN_SCENARIOTRY[`scenario.${id}.try`]
+      );
+    }
+  );
+
+  test.each(open)('%s, still open, gets no new claim', id => {
+    expect(EN_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+    expect(ES_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+  });
+
+  test('no instruction is written for anything but an Explore scenario', () => {
+    for (const words of [EN_SCENARIOTRY, ES_SCENARIOTRY])
+      for (const id of Object.keys(words))
+        expect(KEYS).toContain(
+          id.replace(/^scenario\./, '').replace(/\.try$/, '')
+        );
+  });
+
+  test('the browser reads it only for a settled card', () => {
+    // The gallery registers these when it opens; the test does it by hand.
+    registerMessages('en', EN_SCENARIOTRY, true);
+    expect(scenarioTry(settled[0])).toBe(
+      EN_SCENARIOTRY[`scenario.${settled[0]}.try`]
+    );
+    expect(scenarioTry(open[0])).toBe('');
+  });
+});
+
+describe('the scenario to investigation map', () => {
+  const library = JSON.parse(
+    readFileSync(repoFile('library/library.json'), 'utf8')
+  );
+  const entries = new Map(library.entries.map(e => [e.id, e]));
+
+  test('is exactly what the lessons load', () => {
+    const derived = {};
+    for (const inv of INVESTIGATIONS)
+      for (const step of inv.steps) {
+        const name = step.setup?.scenario;
+        if (!name) continue;
+        const id = scenarioId(name);
+        expect(id).not.toBeNull();
+        (derived[id] ??= new Set()).add(inv.id);
+      }
+    const written = Object.fromEntries(
+      Object.entries(SCENARIO_LESSONS).map(([k, v]) => [k, new Set(v)])
+    );
+    expect(written).toEqual(derived);
+  });
+
+  test('the Library lists the Explore scenarios and the eight 3-D lab systems', () => {
+    const listed = library.entries
+      .filter(e => e.kind === 'scenario')
+      .map(e => e.id.replace(/^scenario:/, ''));
+    const lab = listed.filter(id => /^3d-r[1-8]$/.test(id));
+    expect(lab).toHaveLength(8);
+    expect(listed.filter(id => !lab.includes(id)).sort()).toEqual(
+      [...KEYS].sort()
+    );
+    // No Explore card exists for a 3-D system, so none has an instruction.
+    for (const id of lab)
+      expect(EN_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+  });
+
+  test('names only Explore scenarios', () => {
+    for (const id of Object.keys(SCENARIO_LESSONS)) expect(KEYS).toContain(id);
+  });
+
+  test('every link resolves to a Library entry, titled as the Library titles it', () => {
+    const ids = new Set(Object.values(SCENARIO_LESSONS).flat());
+    for (const id of ids) {
+      const entry = entries.get(`investigation:${id}`);
+      expect(entry).toBeTruthy();
+      expect(entry.route).toBe(`/#investigation=${id}`);
+      expect(EN_SCENARIOLINK[`scenarioTry.title.${id}`]).toBe(entry.title.en);
+      expect(ES_SCENARIOLINK[`scenarioTry.title.${id}`]).toBe(entry.title.es);
+    }
+  });
+
+  test('a card links at most two investigations and each is true', () => {
+    for (const id of KEYS) {
+      const links = scenarioLessonLinks(id);
+      expect(links.length).toBeLessThanOrEqual(2);
+      for (const l of links) expect(SCENARIO_LESSONS[id]).toContain(l.id);
     }
   });
 });
