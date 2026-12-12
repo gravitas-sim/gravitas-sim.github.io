@@ -57,6 +57,8 @@ export async function referenceRun() {
     await measure(hd, 'box', boxDefaults(seriesOf(hd).t)),
   ];
   const fold = { op: 'fold', ...nodes[1].suggest.fold };
+  // The folds the investigation also asks for: at half the period and at twice.
+  const harmonics = [0.5, 2].map(f => ({ ...fold, period: fold.period * f }));
   const radius = { stellarRadius: { value: 1.19, sigma: 0.02 } };
   const k13 = observations['kepler13-sap'];
   const crowdsap = k13.pack.crowding.crowdsap;
@@ -66,7 +68,12 @@ export async function referenceRun() {
     fitDocument(k13, {}),
     fitDocument(k13, { dilution: 1 - crowdsap }),
   ];
-  return { observations, nodes, fits, changes: { hd209458: [fold] } };
+  return {
+    observations,
+    nodes,
+    fits,
+    changes: { hd209458: [fold, ...harmonics] },
+  };
 }
 
 /**

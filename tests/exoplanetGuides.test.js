@@ -195,6 +195,40 @@ describe('the guides as data', () => {
     }
   });
 
+  test('`after` points at an earlier prediction of the same guide, on every path; `no` is a measured step with its own miss message; no other suite uses either name', async () => {
+    let links = 0;
+    for (const g of G.GUIDES) {
+      for (const p of G.PATHS) {
+        const list = G.stepsOn(g, p);
+        list.forEach((s, i) => {
+          if (!s.after) return;
+          links++;
+          const at = list.findIndex(x => x.id === s.after);
+          const where = `${g.id}.${s.id}`;
+          expect({ where, before: at >= 0 && at < i }).toEqual({
+            where,
+            before: true,
+          });
+          // A prediction is a choice with no right option.
+          expect(list[at].kind).toBe('choose');
+          expect(list[at].correct).toBeNull();
+        });
+      }
+      for (const s of g.steps)
+        if (s.no) {
+          expect(s.kind).toBe('do');
+          expect(s.check.kind).toBe('measured');
+        }
+    }
+    // exo-star links its two prediction readbacks, exo-find its one.
+    expect(links).toBe(2 * 2 + 2);
+    // The names collide with nothing: no other suite's step has them.
+    const { GUIDES: others } =
+      await import('../js/observatory/guides/populations.js');
+    for (const g of others)
+      for (const s of g.steps) expect(Object.keys(s)).not.toContain('after');
+  });
+
   test('the advanced path is the introductory one with steps added, in order', () => {
     for (const g of G.GUIDES) {
       const intro = G.stepsOn(g, 'intro').map(s => s.id);
@@ -342,7 +376,11 @@ describe('the guides as data', () => {
           s.kind === 'answer' ||
           (s.kind === 'choose' && s.correct !== null);
         if (checked) need.push(`${k}.ok`);
-        if (s.kind === 'answer' || (s.kind === 'choose' && s.correct !== null))
+        if (
+          s.kind === 'answer' ||
+          s.no ||
+          (s.kind === 'choose' && s.correct !== null)
+        )
           need.push(`${k}.no`);
         for (const o of s.options || []) need.push(`${k}.opt.${o}`);
         if (s.show) need.push(`gd.show.how.${s.show}`);
@@ -366,7 +404,16 @@ describe('the guides as data', () => {
       ].map(m => m[1]);
     const runner = ids('js/observatory/guidePanel.js');
     expect(runner.length).toBeGreaterThan(20);
-    expect(runner.filter(id => !(id in EN_RUNNER))).toEqual([]);
+    // Two are the words of a step that follows a prediction or replaces an
+    // earlier one: the suite that uses `after` or `retired` carries them.
+    const SUITE_WORDS = ['gd.beside', 'gd.earlier'];
+    expect(
+      runner.filter(id => !(id in EN_RUNNER) && !SUITE_WORDS.includes(id))
+    ).toEqual([]);
+    for (const id of SUITE_WORDS) {
+      expect(EN_EXOPLANET).toHaveProperty([id]);
+      expect(ES_EXOPLANET).toHaveProperty([id]);
+    }
     // The suite's panels are drawn with the runner's translator, `h.t`.
     const suite = ids('js/observatory/guides/exoplanet.js');
     expect(suite.length).toBeGreaterThan(20);
@@ -674,15 +721,15 @@ describe('the reference run against the literature', () => {
 
 describe('the runner', () => {
   test('a typed answer: a point or a comma, and nothing else', () => {
-    expect(P.parseAnswer('0.5')).toBe(0.5);
-    expect(P.parseAnswer(' 0,558 ')).toBe(0.558);
-    expect(P.parseAnswer('3.52e0')).toBe(3.52);
-    expect(P.parseAnswer('')).toBeNull();
-    expect(P.parseAnswer('about 3')).toBeNull();
-    expect(P.parseAnswer('1.2.3')).toBeNull();
-    expect(P.answerMatches(0.119, 0.119262, 0.001)).toBe(true);
-    expect(P.answerMatches(0.121, 0.119262, 0.001)).toBe(false);
-    expect(P.answerMatches(1288, 1288, 0)).toBe(true);
+    expect(C.parseAnswer('0.5')).toBe(0.5);
+    expect(C.parseAnswer(' 0,558 ')).toBe(0.558);
+    expect(C.parseAnswer('3.52e0')).toBe(3.52);
+    expect(C.parseAnswer('')).toBeNull();
+    expect(C.parseAnswer('about 3')).toBeNull();
+    expect(C.parseAnswer('1.2.3')).toBeNull();
+    expect(C.answerMatches(0.119, 0.119262, 0.001)).toBe(true);
+    expect(C.answerMatches(0.121, 0.119262, 0.001)).toBe(false);
+    expect(C.answerMatches(1288, 1288, 0)).toBe(true);
   });
 
   const hd = { id: G.TARGETS.hd209458.observation };
@@ -704,6 +751,96 @@ describe('the runner', () => {
         changes: [{ op: 'fold', period: 3.524 }],
       }).ok
     ).toBe(true);
+    // Any fold made so far counts, so a later fold at half the period does not
+    // undo the one at the period: each of the three folds of exo-find passes.
+    const folds = [3.524, 1.762, 7.048].map(period => ({ op: 'fold', period }));
+    for (const [id, period] of [
+      ['fold', 3.524],
+      ['fold-half', 1.762],
+      ['fold-twice', 7.048],
+    ]) {
+      const check = G.GUIDES.find(g => g.id === 'exo-find').steps.find(
+        x => x.id === id
+      ).check;
+      const got = evaluate(check, { source: hd, changes: folds });
+      expect({ id, ok: got.ok, value: got.value }).toEqual({
+        id,
+        ok: true,
+        value: period,
+      });
+      // And a fold at the other periods alone does not.
+      const others = folds.filter(f => f.period !== period);
+      expect(evaluate(check, { source: hd, changes: others }).why).toBe(
+        'foldPeriod'
+      );
+    }
+  });
+
+  test('the box search: any range that holds the dip’s period passes, and one that leaves it out peaks on a harmonic, which the step’s miss message names a group of settings for', async () => {
+    const K = await import('../tools/guides/reference-kit.mjs');
+    const hdLc = (await R.openTargets(G.TARGETS)).hd209458;
+    const search = G.GUIDES.find(g => g.id === 'exo-find').steps.find(
+      x => x.id === 'search'
+    );
+    const defaults = K.boxDefaults(C.seriesOf(hdLc).t);
+    const tried = async params => {
+      const node = await K.measure(hdLc, 'box', { ...defaults, ...params });
+      return evaluate(search.check, { source: hdLc, nodes: [node] });
+    };
+    // Defensible, different settings.
+    for (const params of [
+      {},
+      { minPeriod: 1, maxPeriod: 10 },
+      { minPeriod: 2, maxPeriod: 6 },
+      { minPeriod: 1, maxPeriod: 14 },
+    ])
+      expect({ params, ok: (await tried(params)).ok }).toEqual({
+        params,
+        ok: true,
+      });
+    // A range below the period peaks at half of it, one above it at twice.
+    for (const params of [
+      { minPeriod: 0.5, maxPeriod: 2 },
+      { minPeriod: 5, maxPeriod: 10 },
+    ]) {
+      const got = await tried(params);
+      expect({ params, ok: got.ok, why: got.why }).toEqual({
+        params,
+        ok: false,
+        why: 'outside',
+      });
+      // The instructor's note quotes these: about half and about twice.
+      const factor = params.maxPeriod === 2 ? 0.5 : 2;
+      expect(
+        Math.abs(got.vars.value / G.ADOPTED.hd209458.period.value - factor)
+      ).toBeLessThan(0.005);
+    }
+    // The miss is authored: it names the two groups, and no period.
+    for (const words of [EN_GUIDES, ES_GUIDES]) {
+      const no = words['gd.exo-find.search.no'];
+      expect(no).not.toMatch(/\d/);
+    }
+    expect(EN_GUIDES['gd.exo-find.search.no']).toMatch(/range/);
+    expect(EN_GUIDES['gd.exo-find.search.no']).toMatch(/durations/);
+    expect(ES_GUIDES['gd.exo-find.search.no']).toMatch(/intervalo/);
+    expect(ES_GUIDES['gd.exo-find.search.no']).toMatch(/duraciones/);
+  }, 60_000);
+
+  test('the share of the sector the quality flags removed: the right band, and the slip of dividing by the points', () => {
+    const pack = { masks: [{ column: 'QUALITY', dropped: 1288 }] };
+    const at = n => ({
+      pack: () => pack,
+      series: () => ({ t: new Array(n).fill(0) }),
+    });
+    // 1,882 points of ten cadences each: 1288 of about 20,100 is 6 percent.
+    expect(G.CORRECT.flaggedShare(at(1882))).toBe('few');
+    // The same count over the points alone would read as most of the sector.
+    expect(1288 / 1882).toBeGreaterThan(0.5);
+    expect(G.CORRECT.flaggedShare(at(1000))).toBe('third');
+    expect(G.CORRECT.flaggedShare(at(100000))).toBe('tiny');
+    expect(
+      G.CORRECT.flaggedShare({ pack: () => null, series: () => null })
+    ).toBe(null);
   });
 
   test('measured: the tool, its settings, the observation, and the value', () => {
@@ -900,7 +1037,7 @@ describe('the runner', () => {
     root.querySelector('#gdPath').value = 'intro';
     root.querySelector('#gdStart').click();
     expect(root.querySelector('#gdStepTitle').textContent).toMatch(
-      /^Step 1 of 9/
+      /^Step 1 of 11/
     );
     const next = () => root.querySelector('#gdNext').click();
     next();
@@ -924,16 +1061,148 @@ describe('the runner', () => {
       shown: false,
     });
     next();
+    // Step 4: the share of the sector the flags removed, a choice graded from
+    // the pack's own record: the slip of dividing by the points is refused.
+    const settle = () => new Promise(r => globalThis.setTimeout(r, 0));
+    const pick = async id => {
+      root.querySelector(`input[value="${id}"]`).checked = true;
+      root.querySelector('#gdCheck').click();
+      await settle();
+    };
+    await pick('most');
+    expect(panel.snapshot().record['quality-share'].ok).toBe(false);
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-star.quality-share.no']);
+    await pick('few');
+    expect(panel.snapshot().record['quality-share'].ok).toBe(true);
     next();
-    // Step 5: a prediction is recorded, whatever it is.
-    root.querySelector('input[value="most"]').checked = true;
+    // Step 5: could dropped cadences fake a dip?
+    await pick('lower');
+    expect(panel.snapshot().record['quality-fake'].ok).toBe(false);
+    await pick('gap');
+    expect(panel.snapshot().record['quality-fake'].ok).toBe(true);
+    next();
+    // Step 6: no measurement yet. The miss is the step's own: it says where to
+    // look, in words, and gives no value.
     root.querySelector('#gdCheck').click();
-    await new Promise(r => globalThis.setTimeout(r, 0));
+    await settle();
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-star.aperture.no']);
+    expect(said.at(-1)).not.toMatch(/\b23\b/);
+    next();
+    // Step 7: a prediction is recorded, whatever it is.
+    await pick('most');
     expect(panel.snapshot().record['predict-share']).toEqual({
       choice: 'most',
       ok: null,
     });
     expect(said.at(-1)).toBe(EN_GUIDES['gd.check.recorded']);
+    next();
+    // Step 8: the share, and what was predicted beside it.
+    root.querySelector('#gdAnswer').value = '0.5584';
+    root.querySelector('#gdCheck').click();
+    await settle();
+    expect(panel.snapshot().record.share.ok).toBe(true);
+    expect(said.at(-1)).toBe(
+      `${EN_GUIDES['gd.exo-star.share.ok'].replace('{value}', '0.5584')} ` +
+        'You chose “Most of it, over 80 percent”; your result is 0.5584.'
+    );
+    // A guess is not read back as a result: a wrong share gets the step's `no`,
+    // which names the slips and shows no arithmetic.
+    root.querySelector('#gdAnswer').value = '0.9';
+    root.querySelector('#gdCheck').click();
+    await settle();
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-star.share.no']);
+    expect(said.at(-1)).not.toMatch(/10\^|÷|0\.2546/);
+    // The wrap panel shows the prediction beside the catalog's share.
+    next();
+    next();
+    next();
+    await new Promise(r => globalThis.setTimeout(r, 100));
+    expect(root.querySelector('#gdShow').textContent).toContain(
+      'Most of it, over 80 percent'
+    );
+    main.remove();
+  }, 30_000);
+});
+
+describe('the prediction link in exo-find', () => {
+  test('the wrap step shows the reader’s estimate beside the transits in their own fold; a missed search says which group of settings to revisit', async () => {
+    const root = globalThis.document.createElement('details');
+    root.open = true;
+    const main = globalThis.document.createElement('main');
+    main.append(root);
+    globalThis.document.body.append(main);
+    const messages = {};
+    const run = { observations: await R.openTargets(G.TARGETS) };
+    const said = [];
+    const panel = P.mountGuidePanel(root, {
+      t: (id, vars) =>
+        (messages[id] ?? id).replace(/\{(\w+)\}/g, (w, k) =>
+          vars && k in vars ? vars[k] : w
+        ),
+      number: v => String(v),
+      registerMessages: parts => Object.assign(messages, parts.en),
+      language: () => 'en',
+      open: () => {},
+      status: text => said.push(text),
+      state: {
+        source: run.observations.hd209458,
+        history: { changes: () => [{ op: 'fold', period: 3.524 }] },
+        fits: [],
+      },
+      openFixture: async () => run.observations.hd209458,
+      lightCurveObservation: async () => null,
+      // A search over a range that leaves the dip's period out: it peaks at
+      // twice the period.
+      nodes: async () => [
+        {
+          tool: 'box',
+          status: 'current',
+          input: { observation: run.observations.hd209458.id },
+          params: {},
+          quantities: [{ id: 'period', value: 7.0468 }],
+        },
+      ],
+      showPanel: async () => true,
+    });
+    await panel.ready;
+    const settle = () => new Promise(r => globalThis.setTimeout(r, 100));
+    root.querySelector('#gdGuide').value = 'exo-find';
+    root.querySelector('#gdPath').value = 'intro';
+    root.querySelector('#gdStart').click();
+    root.querySelector('#gdNext').click();
+    expect(panel.snapshot().step).toBe('predict-by-eye');
+    // The light curve is opened for the estimate, and nothing states the
+    // period or the span before it.
+    expect(root.querySelector('#gdGo')).not.toBeNull();
+    for (const k of [
+      'gd.exo-find.intro.text',
+      'gd.exo-find.predict-by-eye.text',
+    ])
+      expect(EN_GUIDES[k]).not.toMatch(/28|3\.5|three and a half/);
+    root.querySelector('input[value="seven"]').checked = true;
+    root.querySelector('#gdCheck').click();
+    await settle();
+    expect(panel.snapshot().record['predict-by-eye']).toEqual({
+      choice: 'seven',
+      ok: null,
+    });
+    root.querySelector('#gdNext').click();
+    // The search peaked at twice the period: the miss names the settings.
+    root.querySelector('#gdCheck').click();
+    await settle();
+    expect(said.at(-1)).toBe(EN_GUIDES['gd.exo-find.search.no']);
+    for (let i = 0; i < 5; i++) root.querySelector('#gdNext').click();
+    expect(panel.snapshot().step).toBe('wrap');
+    await settle();
+    const rows = [...root.querySelectorAll('#gdShow dt, #gdShow dd')].map(
+      n => n.textContent
+    );
+    expect(rows.slice(0, 4)).toEqual([
+      EN_GUIDES['gd.show.yourCount'],
+      EN_GUIDES['gd.exo-find.predict-by-eye.opt.seven'],
+      EN_GUIDES['gd.show.count'],
+      '8',
+    ]);
     main.remove();
   }, 30_000);
 });
