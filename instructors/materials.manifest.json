@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "8008da213f0dde47bdc2a9d16794093af2833b7f4b8dca92a49c88b549d51352",
+  "sourceDigest": "199c3470789e4674e67e2b398f5186ea6972cfcb797487506ed8d52e9abbbcd2",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -329,7 +329,7 @@
     "js/i18n/en.exoplanet.js": "5dd22c5574f8ecc92e85b5e243fbc710e8968340721d01fff4396c3987c283fe",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
     "js/i18n/en.js": "3fd8452938d934a42cbbdafaa77ffe3f595d7df36c1eb60186f42373bc5c3d7f",
-    "js/i18n/en.lab3dGuides.js": "670f6df98733115d7ef12b3d5c9b03b1e6eb9150ca3f9dff315261a7b22dcab1",
+    "js/i18n/en.lab3dGuides.js": "0be1229a190ff631e288c3d79da6d9fd77c615d867ec2f1e03653a5ec0ba01fc",
     "js/i18n/en.missionLabGuides.js": "8140b36217f901f58bcb7bf3a731f5888c0ee11b04df4e1da46998a46f816561",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
     "js/i18n/en.teaching.js": "4363ff8e5d33d5a870e17173624df82facee65e6923e22e34d55747e167f98be",
