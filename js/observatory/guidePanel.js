@@ -2,28 +2,22 @@
 // Guided investigations in the Observatory: the runner
 // -----------------------------------------------------------------------------
 // Loaded when a reader first opens "Guided investigations", or with
-// ?guide=<id>[&path=advanced], so the page carries none of it at start-up.
-// The investigations are data, in suites (js/observatory/guides/suites.js),
-// each loaded only when chosen; what every suite shares is
-// js/observatory/guides/core.js. This draws one step at a time and checks it
-// against the workspace:
+// ?guide=<id>[&path=advanced]. The investigations are data, in suites
+// (js/observatory/guides/suites.js), each loaded only when chosen; what they
+// share is js/observatory/guides/core.js. This draws one step at a time and
+// checks it against the workspace:
 //
 //   read     text, and sometimes a panel of numbers the suite computes
-//   do       something to do in the workspace, with a button that starts it
-//            (open an observation, open a panel) and a check that looks for
-//            the result: an observation open, a measurement, a fold, a fit
+//   do       something to do in the workspace, with a check that looks for the
+//            result: an observation open, a measurement, a fold, a fit
 //   answer   a number to type, checked against what the data give
 //   choose   an option, checked against the right one, or recorded when it is
-//            a prediction a later step answers
+//            a prediction that a later step (`after`) shows beside its result
 //
-// A reader may move on without passing a step; the progress list says which
-// passed. After a wrong answer the right one can be shown, and the step then
-// says it was shown rather than found. Progress is kept in this browser
-// (localStorage, per guide) and the answers go to the notebook as an
-// Observatory entry (js/notebook/observed.js), where the report can use them.
-//
-// It imports nothing the page starts with: the page lends what it needs, as it
-// does the fit and measurement panels (js/observatory/fitPanel.js says why).
+// A reader may move on without passing a step. Progress is kept in this
+// browser (localStorage, per guide), the answers of a step the guide has since
+// replaced (`retired`) apart as earlier ones, and the answers go to the
+// notebook as one Observatory entry (js/notebook/observed.js).
 // =============================================================================
 
 import { typedNumber } from '../answerParse.js';
@@ -53,14 +47,6 @@ import { EN_CATALOG } from '../i18n/en.catalog.js';
 import { ES_CATALOG } from '../i18n/es.catalog.js';
 import { KEY_GUIDES } from '../names.js';
 
-// The core's pure parts, for the callers that read them from here.
-export {
-  answerMatches,
-  evaluateCheck,
-  fitValue,
-  parseAnswer,
-} from './guides/core.js';
-
 export const GUIDE_VERSION = '1.0.0';
 const STORAGE_KEY = KEY_GUIDES;
 
@@ -77,9 +63,9 @@ const el = (tag, attrs = {}, ...children) => {
 
 /**
  * @param {HTMLDetailsElement} root - The page's #obsGuidePanel
- * @param {object} ctx - What the page lends: t, number, registerMessages,
- *   open, status, state, openFixture, lightCurveObservation, nodes() (the
- *   measurement panel's, or none), showPanel(name)
+ * @param {object} ctx - What the page lends: t, number, language,
+ *   registerMessages, open, status, state, openFixture,
+ *   lightCurveObservation, nodes, showPanel
  */
 export function mountGuidePanel(root, ctx) {
   ctx.registerMessages({
@@ -95,7 +81,7 @@ export function mountGuidePanel(root, ctx) {
     at: 0,
     // Per step id: {value, ok, shown} | {choice, ok} | {passed, value}
     record: {},
-    // Saved answers to steps the guide no longer has (earlier versions).
+    // Answers to steps the guide no longer has.
     earlier: {},
     // The measurement node or fit document that passed a `do` step.
     evidence: {},
@@ -107,9 +93,22 @@ export function mountGuidePanel(root, ctx) {
   const seen = new Map();
   const seenKey = target => `${run.suite?.id}/${target}`;
 
+  // The option a reader chose at an earlier prediction, in words.
+  const chose = id => {
+    const c = run.record[id]?.choice;
+    return c && t(`gd.${run.guide.id}.${id}.opt.${c}`);
+  };
+  // A step that follows a prediction (`after`) says it beside its result.
+  const beside = (s, value) =>
+    chose(s.after)
+      ? ` ${t('gd.beside', { chose: chose(s.after), value })}`
+      : '';
+
   const words = {
     guide: g => t(`gd.${g.id}.title`),
-    step: (s, part) => t(`gd.${run.guide.id}.${s.id}.${part}`),
+    step: (s, part) =>
+      t(`gd.${run.guide.id}.${s.id}.${part}`) +
+      (s.after && part === 'ok' ? beside(s, '{value}') : ''),
     target: id => t(`gd.target.${id}`),
   };
 
@@ -122,7 +121,7 @@ export function mountGuidePanel(root, ctx) {
     return suite;
   }
 
-  // --- What the answers are computed from -----------------------------------------
+  // --- What the answers are computed from
 
   const context = answerContext({
     evidence: id => run.evidence[id],
@@ -191,7 +190,7 @@ export function mountGuidePanel(root, ctx) {
     }
   }
 
-  // --- Checking -------------------------------------------------------------------
+  // --- Checking
 
   const workspace = async () => ({
     source: ctx.state.source,
@@ -216,17 +215,18 @@ export function mountGuidePanel(root, ctx) {
     } else if (!quiet) {
       say(
         false,
-        t(`gd.check.${r.why}`, {
-          target: words.target(step.check.target),
-          value: fmt(r.vars?.value),
-        })
+        step.no
+          ? words.step(step, 'no')
+          : t(`gd.check.${r.why}`, {
+              target: words.target(step.check.target),
+              value: fmt(r.vars?.value),
+            })
       );
     }
     return r.ok;
   }
 
-  // The numbers a later answer reads, kept with the progress so a reload does
-  // not lose them (the evidence itself is not kept: a fit is large).
+  // The numbers a later answer reads, kept so a reload keeps them.
   function valuesOf(e) {
     if (e.quantities)
       return Object.fromEntries(e.quantities.map(q => [q.id, q.value]));
@@ -238,7 +238,6 @@ export function mountGuidePanel(root, ctx) {
     return Object.fromEntries(
       [...(fit?.parameters || []), ...(fit?.derived || [])].flatMap(p => [
         [p.name, p.value],
-        // The uncertainty to quote, which a later answer may compare.
         [`${p.name}Sigma`, fitValue(e, `${p.name}Sigma`)],
       ])
     );
@@ -305,7 +304,7 @@ export function mountGuidePanel(root, ctx) {
     }
   }
 
-  // --- Doing ----------------------------------------------------------------------
+  // --- Doing
 
   async function go(step) {
     const g = step.go;
@@ -320,7 +319,6 @@ export function mountGuidePanel(root, ctx) {
       }
       if (g.panel && !(await ctx.showPanel(g.panel)))
         throw new Error(t('gd.go.noPanel'));
-      // Opening re-renders the page, which may already have passed the step.
       if (step.check && stateOf(step) !== 'done')
         await checkDo(step, { quiet: true });
     } catch (err) {
@@ -328,14 +326,14 @@ export function mountGuidePanel(root, ctx) {
     }
   }
 
-  // --- Words and numbers ----------------------------------------------------------
+  // --- Words and numbers
 
   function fmt(v) {
     return Number.isFinite(v) ? ctx.number(Number(v.toPrecision(6))) : '—';
   }
   const ppm = v => (Number.isFinite(v) ? Math.round(v * 1e6) : '—');
   // What a suite's panels are drawn with.
-  const helpers = { t, fmt, ppm, target: id => words.target(id) };
+  const helpers = { t, fmt, ppm, chose, target: id => words.target(id) };
 
   /** The step's message, with its numbers, where the reader will hear it. */
   function say(ok, text, vars = {}, { reveal: canReveal = false } = {}) {
@@ -344,12 +342,11 @@ export function mountGuidePanel(root, ctx) {
       : text;
     run.feedback = { ok, text: out, canReveal };
     renderFeedback();
-    // A check that passed or failed changes a step's state in the list too.
     if (ui && run.guide) renderProgress();
     ctx.status(out);
   }
 
-  // --- Progress -------------------------------------------------------------------
+  // --- Progress
 
   function save() {
     if (!run.guide) return;
@@ -370,8 +367,7 @@ export function mountGuidePanel(root, ctx) {
     const kept = saved[g.id];
     run.guide = g;
     run.path = PATHS.includes(path) ? path : (kept?.path ?? 'intro');
-    // Another major version is not read as answers; nothing is dropped. What
-    // the guide has no step for stays too, as an earlier version.
+    // Another major version is not read as answers; nothing is dropped.
     const same = String(kept?.v).split('.')[0] === GUIDE_VERSION.split('.')[0];
     run.record = {};
     run.earlier = { ...kept?.earlier };
@@ -396,7 +392,7 @@ export function mountGuidePanel(root, ctx) {
     return r.shown ? 'shown' : 'tried';
   };
 
-  // --- Notebook -------------------------------------------------------------------
+  // --- Notebook
 
   async function toNotebook() {
     const g = run.guide;
@@ -422,7 +418,6 @@ export function mountGuidePanel(root, ctx) {
         quantities,
       },
       source: main ?? { id: g.id, title: words.guide(g) },
-      // Of the observation itself, whichever way it arrived (identity.js).
       digest: main?.columns ? await observationDigest(main) : null,
       changes: [],
       title: t('gd.nb.title', { guide: words.guide(g) }),
@@ -439,6 +434,10 @@ export function mountGuidePanel(root, ctx) {
               : run.record[q.id]?.ok
                 ? 'gd.nb.checked'
                 : 'gd.nb.unchecked'
+          ) +
+          beside(
+            steps().find(s => s.id === q.id),
+            fmt(q.value)
           ),
       },
       steps: states,
@@ -454,11 +453,10 @@ export function mountGuidePanel(root, ctx) {
     );
   }
 
-  // --- Drawing --------------------------------------------------------------------
+  // --- Drawing
 
   let ui = null;
-  // A suite that could not be fetched (offline, and not yet kept by the
-  // service worker): the chooser says so in words and the page carries on.
+  // A suite that could not be fetched (offline): the chooser says so.
   let unavailable = false;
   function build() {
     const intro = el('p', { class: 'ui-hint', text: t('gd.intro') });
@@ -625,6 +623,20 @@ export function mountGuidePanel(root, ctx) {
       .split('\n\n')
       .map(p => el('p', { text: p }));
     const parts = [heading, ...text];
+    // An answer saved under a step this one replaced, with what it asked.
+    for (const [id, r] of Object.entries(run.guide.retired ?? {})) {
+      const a = run.earlier[id];
+      if (a && r.to === step.id)
+        parts.push(
+          el('p', {
+            class: 'ui-note',
+            text: t('gd.earlier', {
+              was: r.was[ctx.language()] ?? r.was.en,
+              answer: a.choice ? words.step(step, `opt.${a.choice}`) : a.value,
+            }),
+          })
+        );
+    }
     if (step.path === 'advanced')
       parts.splice(
         1,
@@ -845,7 +857,7 @@ export function mountGuidePanel(root, ctx) {
     say(true, t('gd.done', { done, of: list.length }));
   }
 
-  // --- Panels of numbers -----------------------------------------------------------
+  // --- Panels of numbers
 
   async function drawShow(step, box) {
     await prepare(step);
@@ -863,7 +875,7 @@ export function mountGuidePanel(root, ctx) {
     box.replaceChildren(...parts);
   }
 
-  // --- The page's calls -------------------------------------------------------------
+  // --- The page's calls
 
   ui = build();
   const params = new URLSearchParams(location.search);

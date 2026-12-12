@@ -10,12 +10,18 @@
 // =============================================================================
 
 export const EN_EXOPLANET = {
+  // Said by the runner where a step follows a prediction (`after`) or replaces
+  // an earlier one (`retired`): the suite that uses them carries the words.
+  'gd.beside': 'You chose “{chose}”; your result is {value}.',
+  'gd.earlier':
+    'Answered in an earlier version, which asked: {was} Your answer was “{answer}”.',
   'gd.target.hd209458': 'HD 209458’s light curve',
   'gd.target.hd209458-aperture': 'HD 209458’s aperture image',
   'gd.target.kepler13-sap': 'Kepler-13’s collected (SAP) light curve',
   'gd.target.kepler13-pdcsap': 'Kepler-13’s corrected (PDCSAP) light curve',
   'gd.show.crowdHd': 'HD 209458: CROWDSAP',
   'gd.show.crowdK13': 'Kepler-13: CROWDSAP',
+  'gd.show.yourShare': 'Your prediction for A’s share of the light',
   'gd.show.shareA': 'Kepler-13A’s share of the pair’s light, from the catalog',
   'gd.show.radiusA': 'A published radius of HD 209458',
   'gd.show.radiusB': 'Another published radius of HD 209458',
@@ -36,7 +42,8 @@ export const EN_EXOPLANET = {
   'gd.show.primary': 'The transit: depth',
   'gd.show.secondary': 'Half an orbit later: depth',
   'gd.show.epoch': 'Epoch of the deepest box',
-  'gd.show.count': 'Transits in the light curve',
+  'gd.show.count': 'Transits in the light curve, at the period of your fold',
+  'gd.show.yourCount': 'Your estimate of the transits, by eye',
   'gd.show.simStar': 'The simulation’s star: radius',
   'gd.show.simPlanet': 'The simulation’s planet: radius',
   'gd.show.rsunRjup': 'Jupiter radii in one solar radius',
@@ -67,7 +74,7 @@ export const EN_EXOPLANET = {
   'gd.show.how.secondary':
     'Computed in this page: the same depth, measured half an orbit after the transit instead of at it.',
   'gd.show.how.count':
-    'Computed in this page: the orbits in which the light curve has points inside the middle half of the transit.',
+    'Computed in this page: the orbits in which the light curve has points inside the middle half of the transit, at the period of the fold you made (the adopted period if you have not folded yet).',
   'gd.show.how.simulation':
     'The simulation’s HD 209458 (js/data/exoplanetSystems.js), and the IAU’s nominal solar and Jovian radii.',
   'gd.exo-star.title': '1. Whose light is it?',
@@ -83,19 +90,45 @@ export const EN_EXOPLANET = {
     'Open. The list of reductions in its details is the light curve’s history.',
   'gd.exo-star.quality.title': 'What the quality flags removed',
   'gd.exo-star.quality.text':
-    'TESS marks the cadences it does not trust in a QUALITY column: those taken while the spacecraft unloaded its reaction wheels, or while scattered light swamped the camera, among others. This package drops every flagged cadence before it averages the rest into 20-minute bins.\n\nHow many cadences did the QUALITY mask drop? The reduction that begins “QUALITY:” says.',
+    'TESS marks the cadences it does not trust in a QUALITY column: those taken while the spacecraft unloaded its reaction wheels, or while scattered light swamped the camera, among others. This package drops every flagged cadence before it averages the rest into 20-minute points.\n\nBefore you trust the light curve, find out how much was thrown away. How many cadences did the QUALITY mask drop? The reduction that begins “QUALITY:” says.',
   'gd.exo-star.quality.ok':
     '{value} cadences. The dataset drops every flagged cadence rather than deciding which flags are harmless, and it says how many.',
   'gd.exo-star.quality.no':
     'That is not what the reductions say. Find the one that begins “QUALITY:” in the observation’s details.',
+  'gd.exo-star.quality-share.title': 'What share was thrown away?',
+  'gd.exo-star.quality-share.text':
+    'The sector lasts about 28 days of 2-minute cadences, and each point of the light curve is the average of ten of them. Using your count, about what share of the sector’s cadences did the QUALITY flags remove?',
+  'gd.exo-star.quality-share.opt.tiny': 'Under 2 percent',
+  'gd.exo-star.quality-share.opt.few': 'Between 2 and 10 percent',
+  'gd.exo-star.quality-share.opt.third': 'Between 10 and 50 percent',
+  'gd.exo-star.quality-share.opt.most': 'More than half',
+  'gd.exo-star.quality-share.ok':
+    'About 6 percent of the sector’s cadences. Most of the light curve is intact, and the flagged cadences are gaps in it.',
+  'gd.exo-star.quality-share.no':
+    'Not that share. Check what you divided by: the sector holds about 28 days of 2-minute cadences, and each point of the light curve is already an average of ten of them.',
+  'gd.exo-star.quality-fake.title': 'Could the flagged cadences fake a dip?',
+  'gd.exo-star.quality-fake.text':
+    'Look at the transits in HD 209458’s light curve: dips of more than one percent. Could throwing out the flagged cadences have made a dip that deep appear where there was none?',
+  'gd.exo-star.quality-fake.opt.gap':
+    'No: a dropped cadence leaves a gap, and the cadences that remain keep their own brightness',
+  'gd.exo-star.quality-fake.opt.lower':
+    'Yes: with fewer cadences averaged, the brightness comes out lower',
+  'gd.exo-star.quality-fake.opt.brightest':
+    'Only if the flagged cadences were the brightest ones, and then by about the depth of a transit',
+  'gd.exo-star.quality-fake.ok':
+    'No. A dropped cadence is a measurement taken away, not one changed. Even if the flags had taken only the brightest cadences, the mean would move by a tiny part of a transit’s depth, because the points scatter far less than the dip is deep. A gap can hide a transit, but it cannot make one.',
+  'gd.exo-star.quality-fake.no':
+    'Think about what dropping a cadence does to the cadences that stay. Then compare how far the points scatter around the baseline with how deep the transits are.',
   'gd.exo-star.aperture.title': 'The pixels that were summed',
   'gd.exo-star.aperture.text':
-    'Open HD 209458’s aperture image: each pixel’s flags say how the pipeline used it. In the measurement panel, choose “Aperture on the image”, measure “Pixels with a flag set”, pick the flag “in the optimal aperture, summed into the light curve”, and measure.\n\nThe light curve is the sum of those pixels, and so of every star whose light falls on them.',
+    'Which pixels did the pipeline add up to make this light curve? Open HD 209458’s aperture image: each pixel carries flags that record how the pipeline used it. With the measurement panel, find out how many pixels it kept.\n\nThe light curve is the sum of those pixels, and so of every star whose light falls on them.',
   'gd.exo-star.aperture.ok':
     '{value} pixels. The tool also gives their area on the sky: the light of every star inside it is in this light curve.',
+  'gd.exo-star.aperture.no':
+    'Not yet. The measurement panel has an aperture tool that works on an image, and one of its modes counts the pixels that have a given flag set. The list of flags says what each one means: pick the one that records the pixels the pipeline summed.',
   'gd.exo-star.predict-share.title': 'Predict: two stars, one aperture',
   'gd.exo-star.predict-share.text':
-    'Kepler-13 is a pair of stars about 1.2 arcseconds apart in the TESS Input Catalog, much closer together than the width of one TESS pixel, and nearly equally bright. Both fall in one aperture.\n\nPredict: how much of the light in Kepler-13’s aperture belongs to the brighter star, A?',
+    'Kepler-13 is a pair of stars about 1.2 arcseconds apart in the TESS Input Catalog, much closer together than the width of one TESS pixel. Both fall in one aperture.\n\nPredict: how much of the light in Kepler-13’s aperture belongs to the brighter star, A?',
   'gd.exo-star.predict-share.opt.all':
     'All of it: the pipeline records only its target',
   'gd.exo-star.predict-share.opt.most': 'Most of it, over 80 percent',
@@ -107,7 +140,7 @@ export const EN_EXOPLANET = {
   'gd.exo-star.share.ok':
     '{value}: barely more than half. B gives almost as much light as A.',
   'gd.exo-star.share.no':
-    'Not quite. B gives 10^(−0.4 × 0.2546) times A’s light, so A’s share is 1 ÷ (1 + that).',
+    'Not quite. Check two things: that you turned a difference of magnitudes into a ratio of light (the fainter star gives less light, not more), and that your share is A’s light over the pair’s, not B’s over A’s.',
   'gd.exo-star.open-k13.title': 'Open Kepler-13’s light curve',
   'gd.exo-star.open-k13.text':
     'Open Kepler-13’s TESS light curve from sector 14, observed in July and August 2019, as it was collected: SAP flux, the sum of the aperture’s pixels before any correction. It is not built into Gravitas: the button installs it from the catalog into this browser, where it stays for offline use, and opens it.',
@@ -117,7 +150,7 @@ export const EN_EXOPLANET = {
   'gd.exo-star.crowdsap.text':
     'SPOC, the pipeline that made this light curve, estimates how much of the aperture’s light is the target’s, from the catalog’s stars and a model of how each star’s light spreads over the pixels. It records that fraction as CROWDSAP.\n\nWhat is CROWDSAP for Kepler-13? The reduction that begins “crowding:” gives it.',
   'gd.exo-star.crowdsap.ok':
-    '{value}. The pipeline gives Kepler-13A only about 55 percent of the light in the aperture.',
+    '{value}. The pipeline gives Kepler-13A only about 55 percent of the light in the aperture. A TESS pixel is about 21 arcseconds across and an aperture like the one you measured is tens of arcseconds across, while the two stars are 1.2 arcseconds apart: wherever the aperture is drawn, both are in it.',
   'gd.exo-star.crowdsap.no':
     'That is not what the details say. Find the reduction that begins “crowding:”; the number follows CROWDSAP.',
   'gd.exo-star.why-not-equal.title': 'Why the two numbers differ',
@@ -135,23 +168,25 @@ export const EN_EXOPLANET = {
     'Look at what each number counts: the magnitudes count all of both stars’ light, and CROWDSAP only what falls inside the aperture.',
   'gd.exo-star.wrap.title': 'Clean and crowded',
   'gd.exo-star.wrap.text':
-    'HD 209458’s aperture holds almost nothing but HD 209458; Kepler-13’s holds little more than half Kepler-13A. The pipeline’s corrected light curve, PDCSAP flux, subtracts the other stars’ share of the light using CROWDSAP; the collected SAP flux keeps it. So in a crowded aperture a transit in SAP flux is shallower, by the share of the light that is not its host’s. Investigation 4 measures by how much.',
+    'HD 209458’s aperture holds almost nothing but HD 209458; Kepler-13’s holds little more than half Kepler-13A. The panel shows what you predicted for A’s share beside the share the catalog gives and the pipeline’s CROWDSAP.\n\nThe pipeline’s corrected light curve, PDCSAP flux, subtracts the other stars’ share of the light using CROWDSAP; the collected SAP flux keeps it. So in a crowded aperture a transit in SAP flux is shallower, by the share of the light that is not its host’s. Investigation 4 measures by how much.',
   'gd.exo-find.title': '2. Find the transit',
   'gd.exo-find.summary': 'A box search, a period, an epoch and a fold.',
   'gd.exo-find.intro.title': 'A dip that repeats',
   'gd.exo-find.intro.text':
-    'A transiting planet dims its star by the same amount, for the same time, once every orbit. A box search looks for exactly that: for each trial period it folds the light curve, finds the best box-shaped dip, and keeps the period whose dip stands out most.\n\nThe light curve is HD 209458’s: 28 days of it.',
-  'gd.exo-find.predict-count.title': 'Predict: how many transits?',
-  'gd.exo-find.predict-count.text':
-    'HD 209458 b was found in 1999 from its star’s wobble, which gave an orbit of about three and a half days. Predict: how many of its transits could sector 56’s 28 days hold?',
-  'gd.exo-find.predict-count.opt.one': 'One or two',
-  'gd.exo-find.predict-count.opt.three': 'About three',
-  'gd.exo-find.predict-count.opt.seven': 'Seven or eight',
-  'gd.exo-find.predict-count.opt.twenty': 'Twenty or more',
+    'A transiting planet dims its star by the same amount, for the same time, once every orbit. A box search looks for exactly that: for each trial period it folds the light curve, finds the best box-shaped dip, and keeps the period whose dip stands out most.\n\nThe light curve is HD 209458’s, from one TESS sector. You will estimate what is in it by eye, search it, and then test the period the search gives.',
+  'gd.exo-find.predict-by-eye.title': 'Predict by eye: how many transits?',
+  'gd.exo-find.predict-by-eye.text':
+    'Open HD 209458’s light curve and look along it, before any search. Predict: how many transits does this sector hold?',
+  'gd.exo-find.predict-by-eye.opt.one': 'One or two',
+  'gd.exo-find.predict-by-eye.opt.three': 'About three',
+  'gd.exo-find.predict-by-eye.opt.seven': 'Seven or eight',
+  'gd.exo-find.predict-by-eye.opt.twenty': 'Twenty or more',
   'gd.exo-find.search.title': 'Search for it',
   'gd.exo-find.search.text':
-    'In the measurement panel, choose “Transit search (box least squares)” and measure with its default settings. It reports the best period, an epoch (a time of mid-transit), the box’s duration and depth, and how far the best peak stands above the rest of the search (SDE).',
+    'In the measurement panel, run the transit search (box least squares) on the light curve. The settings are yours to choose: the range of trial periods to search and the box durations to try. It reports the best period, an epoch (a time of mid-transit), the box’s duration and depth, and how far the best peak stands above the rest of the search (SDE).\n\nThe search can only find a period inside the range it is given.',
   'gd.exo-find.search.ok': 'Found: a period of {value} days.',
+  'gd.exo-find.search.no':
+    'The search peaked somewhere other than the dip’s own period. Two groups of settings decide where it peaks: the range of trial periods (can the dip’s period be found inside it?) and the box durations (does a box fit the dip’s length?). Revisit one of them and search again.',
   'gd.exo-find.period.title': 'The period',
   'gd.exo-find.period.text':
     'What period did the box search find, in days? Copy it from its result.',
@@ -170,6 +205,28 @@ export const EN_EXOPLANET = {
     'Fold the light curve on the search’s period and epoch: its result has a button, “Fold at this period”, that does it. Folding lays every orbit on top of the first, so each transit falls at phase zero.',
   'gd.exo-find.fold.ok':
     'Folded at {value} days: the transits lie at phase zero, one on top of another.',
+  'gd.exo-find.fold-half.title': 'Fold at half the period',
+  'gd.exo-find.fold-half.text':
+    'Fold the light curve again, this time at half the period your search found, with the same epoch: the “Change what you are looking at” panel has a fold that takes a period and an epoch. Then compare the new fold with your first.',
+  'gd.exo-find.fold-half.ok':
+    'Folded at {value} days. Compare it with the fold at the search’s period: where did the transits go?',
+  'gd.exo-find.why-half.title': 'Why every other transit?',
+  'gd.exo-find.why-half.text':
+    'In the half-period fold, the dips sit at phase zero, but only every other cycle of the fold holds one. What explains that?',
+  'gd.exo-find.why-half.opt.fault': 'The instrument failed on alternate orbits',
+  'gd.exo-find.why-half.opt.two':
+    'Two planets orbit the star, each making its own dip',
+  'gd.exo-find.why-half.opt.half':
+    'Half the period is too short: the transits are one period apart, so they land in every other cycle of the fold',
+  'gd.exo-find.why-half.ok':
+    'Yes. The transits are one period apart, so a fold at half the period puts them in every other cycle and leaves the cycles between empty. A search whose range excludes the true period can peak at such a harmonic of it, so a fold is how to tell.',
+  'gd.exo-find.why-half.no':
+    'An instrument fault or a second planet would not line up with exactly half of the period you found. Look at which cycles of the half-period fold hold a dip, and how far apart in time the dips are.',
+  'gd.exo-find.fold-twice.title': 'Fold at twice the period',
+  'gd.exo-find.fold-twice.text':
+    'Fold once more, now at twice the period your search found, with the same epoch, from the same panel. Compare where the transits fall with the two folds before it.',
+  'gd.exo-find.fold-twice.ok':
+    'Folded at {value} days: each cycle holds two transits, half a cycle apart. A fold at any whole multiple of the period still stacks the transits, so only the shortest period that stacks every one of them is the orbit.',
   'gd.exo-find.no-error.title': 'Where an uncertainty comes from',
   'gd.exo-find.no-error.text':
     'The box search gave a period, but no uncertainty for it. Where does a period’s uncertainty come from?',
@@ -183,7 +240,7 @@ export const EN_EXOPLANET = {
     'The spacing of the trial periods says how finely the search looked, not how well the data pin the period down.',
   'gd.exo-find.wrap.title': 'Found, not yet measured',
   'gd.exo-find.wrap.text':
-    'A period, an epoch and a depth from a search: enough to say where the transits are, not yet what made them. A box has a depth; a planet has a size. Investigation 3 fits a model that knows the difference.',
+    'A period, an epoch and a depth from a search: enough to say where the transits are, not yet what made them. The panel shows what you estimated by eye beside the transits in your own fold; the folds at half and twice the period showed how a search can land on a harmonic. A box has a depth; a planet has a size. Investigation 3 fits a model that knows the difference.',
   'gd.exo-fit.title': '3. Fit the transit',
   'gd.exo-fit.summary':
     'The radius ratio, what the data cannot separate, and the planet’s radius.',

@@ -6,6 +6,11 @@
 // =============================================================================
 
 export const ES_EXOPLANET = {
+  // Said by the runner where a step follows a prediction (`after`) or replaces
+  // an earlier one (`retired`): the suite that uses them carries the words.
+  'gd.beside': 'Elegiste «{chose}»; tu resultado es {value}.',
+  'gd.earlier':
+    'Respondido en una versión anterior, que preguntaba: {was} Tu respuesta fue «{answer}».',
   'gd.target.hd209458': 'la curva de luz de HD 209458',
   'gd.target.hd209458-aperture': 'la imagen de la apertura de HD 209458',
   'gd.target.kepler13-sap': 'la curva de luz recogida (SAP) de Kepler-13',
@@ -13,6 +18,7 @@ export const ES_EXOPLANET = {
     'la curva de luz corregida (PDCSAP) de Kepler-13',
   'gd.show.crowdHd': 'HD 209458: CROWDSAP',
   'gd.show.crowdK13': 'Kepler-13: CROWDSAP',
+  'gd.show.yourShare': 'Tu predicción de la parte de A en la luz',
   'gd.show.shareA':
     'La parte de Kepler-13A en la luz del par, según el catálogo',
   'gd.show.radiusA': 'Un radio publicado de HD 209458',
@@ -34,7 +40,8 @@ export const ES_EXOPLANET = {
   'gd.show.primary': 'El tránsito: profundidad',
   'gd.show.secondary': 'Media órbita después: profundidad',
   'gd.show.epoch': 'Época de la caja más profunda',
-  'gd.show.count': 'Tránsitos en la curva de luz',
+  'gd.show.count': 'Tránsitos en la curva de luz, con el periodo de tu pliegue',
+  'gd.show.yourCount': 'Tu estimación de los tránsitos, a ojo',
   'gd.show.simStar': 'La estrella de la simulación: radio',
   'gd.show.simPlanet': 'El planeta de la simulación: radio',
   'gd.show.rsunRjup': 'Radios de Júpiter en un radio solar',
@@ -65,7 +72,7 @@ export const ES_EXOPLANET = {
   'gd.show.how.secondary':
     'Calculado en esta página: la misma profundidad, medida media órbita después del tránsito en lugar de en él.',
   'gd.show.how.count':
-    'Calculado en esta página: las órbitas en las que la curva de luz tiene puntos dentro de la mitad central del tránsito.',
+    'Calculado en esta página: las órbitas en las que la curva de luz tiene puntos dentro de la mitad central del tránsito, con el periodo del pliegue que hiciste (el periodo adoptado si todavía no has plegado).',
   'gd.show.how.simulation':
     'El HD 209458 de la simulación (js/data/exoplanetSystems.js) y los radios nominales del Sol y de Júpiter de la IAU.',
   'gd.exo-star.title': '1. ¿De quién es la luz?',
@@ -81,19 +88,46 @@ export const ES_EXOPLANET = {
     'Abierta. La lista de reducciones de sus detalles es la historia de la curva de luz.',
   'gd.exo-star.quality.title': 'Lo que quitaron las marcas de calidad',
   'gd.exo-star.quality.text':
-    'TESS marca en una columna QUALITY las cadencias en las que no confía: las tomadas mientras la nave descargaba sus ruedas de reacción, o mientras la luz dispersa inundaba la cámara, entre otras. Este paquete descarta cada cadencia marcada antes de promediar el resto en intervalos de 20 minutos.\n\n¿Cuántas cadencias descartó la máscara QUALITY? Lo dice la reducción que empieza por «QUALITY:».',
+    'TESS marca en una columna QUALITY las cadencias en las que no confía: las tomadas mientras la nave descargaba sus ruedas de reacción, o mientras la luz dispersa inundaba la cámara, entre otras. Este paquete descarta cada cadencia marcada antes de promediar el resto en puntos de 20 minutos.\n\nAntes de fiarte de la curva de luz, averigua cuánto se tiró. ¿Cuántas cadencias descartó la máscara QUALITY? Lo dice la reducción que empieza por «QUALITY:».',
   'gd.exo-star.quality.ok':
     '{value} cadencias. El conjunto de datos descarta cada cadencia marcada en lugar de decidir qué marcas son inofensivas, y dice cuántas.',
   'gd.exo-star.quality.no':
     'Eso no es lo que dicen las reducciones. Busca la que empieza por «QUALITY:» en los detalles de la observación.',
+  'gd.exo-star.quality-share.title': '¿Qué parte se tiró?',
+  'gd.exo-star.quality-share.text':
+    'El sector dura unos 28 días de cadencias de 2 minutos, y cada punto de la curva de luz es el promedio de diez de ellas. Con tu cuenta, ¿más o menos qué parte de las cadencias del sector quitaron las marcas QUALITY?',
+  'gd.exo-star.quality-share.opt.tiny': 'Menos del 2 por ciento',
+  'gd.exo-star.quality-share.opt.few': 'Entre el 2 y el 10 por ciento',
+  'gd.exo-star.quality-share.opt.third': 'Entre el 10 y el 50 por ciento',
+  'gd.exo-star.quality-share.opt.most': 'Más de la mitad',
+  'gd.exo-star.quality-share.ok':
+    'Un 6 por ciento de las cadencias del sector. La mayor parte de la curva de luz está intacta, y las cadencias marcadas son huecos en ella.',
+  'gd.exo-star.quality-share.no':
+    'Esa no es la parte. Revisa entre qué dividiste: el sector guarda unos 28 días de cadencias de 2 minutos, y cada punto de la curva de luz ya es un promedio de diez de ellas.',
+  'gd.exo-star.quality-fake.title':
+    '¿Podrían las cadencias marcadas falsear una caída?',
+  'gd.exo-star.quality-fake.text':
+    'Mira los tránsitos de la curva de luz de HD 209458: caídas de más del uno por ciento. ¿Podría haber hecho aparecer una caída tan profunda, donde no la había, el descartar las cadencias marcadas?',
+  'gd.exo-star.quality-fake.opt.gap':
+    'No: una cadencia descartada deja un hueco, y las cadencias que quedan conservan su propio brillo',
+  'gd.exo-star.quality-fake.opt.lower':
+    'Sí: al promediar menos cadencias, el brillo sale más bajo',
+  'gd.exo-star.quality-fake.opt.brightest':
+    'Solo si las cadencias marcadas fueran las más brillantes, y entonces en una cantidad parecida a la profundidad de un tránsito',
+  'gd.exo-star.quality-fake.ok':
+    'No. Descartar una cadencia quita una medida, no cambia ninguna. Aunque las marcas se hubieran llevado solo las cadencias más brillantes, la media se movería una parte minúscula de la profundidad de un tránsito, porque los puntos se dispersan mucho menos de lo que profunda es la caída. Un hueco puede esconder un tránsito, pero no puede crear uno.',
+  'gd.exo-star.quality-fake.no':
+    'Piensa qué le hace descartar una cadencia a las cadencias que se quedan. Luego compara cuánto se dispersan los puntos alrededor de la línea de base con lo profundos que son los tránsitos.',
   'gd.exo-star.aperture.title': 'Los píxeles que se sumaron',
   'gd.exo-star.aperture.text':
-    'Abre la imagen de la apertura de HD 209458: las marcas de cada píxel dicen cómo lo usó el procesado. En el panel de medidas, elige «Apertura sobre la imagen», mide «Píxeles con una marca activada», elige la marca «in the optimal aperture, summed into the light curve» (valor 2) y mide.\n\nLa curva de luz es la suma de esos píxeles, y por tanto de cada estrella cuya luz cae en ellos.',
+    '¿Qué píxeles sumó el procesado para hacer esta curva de luz? Abre la imagen de la apertura de HD 209458: cada píxel lleva marcas que registran cómo lo usó el procesado. Con el panel de medidas, averigua cuántos píxeles conservó.\n\nLa curva de luz es la suma de esos píxeles, y por tanto de cada estrella cuya luz cae en ellos.',
   'gd.exo-star.aperture.ok':
     '{value} píxeles. La herramienta también da su área en el cielo: la luz de cada estrella dentro de ella está en esta curva de luz.',
+  'gd.exo-star.aperture.no':
+    'Todavía no. El panel de medidas tiene una herramienta de apertura que trabaja sobre una imagen, y uno de sus modos cuenta los píxeles que tienen activada una marca. La lista de marcas dice qué significa cada una: elige la que registra los píxeles que sumó el procesado.',
   'gd.exo-star.predict-share.title': 'Predice: dos estrellas, una apertura',
   'gd.exo-star.predict-share.text':
-    'Kepler-13 es un par de estrellas separadas unos 1,2 segundos de arco en el TESS Input Catalog, mucho más cerca que el ancho de un píxel de TESS, y casi igual de brillantes. Las dos caen en una misma apertura.\n\nPredice: ¿qué parte de la luz de la apertura de Kepler-13 es de la estrella más brillante, A?',
+    'Kepler-13 es un par de estrellas separadas unos 1,2 segundos de arco en el TESS Input Catalog, mucho más cerca que el ancho de un píxel de TESS. Las dos caen en una misma apertura.\n\nPredice: ¿qué parte de la luz de la apertura de Kepler-13 es de la estrella más brillante, A?',
   'gd.exo-star.predict-share.opt.all':
     'Toda: el procesado solo registra su objetivo',
   'gd.exo-star.predict-share.opt.most': 'Casi toda, más del 80 por ciento',
@@ -105,7 +139,7 @@ export const ES_EXOPLANET = {
   'gd.exo-star.share.ok':
     '{value}: apenas más de la mitad. B da casi tanta luz como A.',
   'gd.exo-star.share.no':
-    'No exactamente. B da 10^(−0,4 × 0,2546) veces la luz de A, así que la parte de A es 1 ÷ (1 + eso).',
+    'No exactamente. Revisa dos cosas: que hayas convertido una diferencia de magnitudes en un cociente de luz (la estrella más débil da menos luz, no más), y que tu parte sea la luz de A entre la del par, no la de B entre la de A.',
   'gd.exo-star.open-k13.title': 'Abre la curva de luz de Kepler-13',
   'gd.exo-star.open-k13.text':
     'Abre la curva de luz de TESS de Kepler-13 del sector 14, observada en julio y agosto de 2019, tal como se recogió: el flujo SAP, la suma de los píxeles de la apertura antes de cualquier corrección. No viene con Gravitas: el botón la instala desde el catálogo en este navegador, donde se queda para usarla sin conexión, y la abre.',
@@ -116,7 +150,7 @@ export const ES_EXOPLANET = {
   'gd.exo-star.crowdsap.text':
     'SPOC, el procesado que hizo esta curva de luz, estima qué parte de la luz de la apertura es del objetivo, a partir de las estrellas del catálogo y de un modelo de cómo se reparte la luz de cada una sobre los píxeles. Guarda esa fracción como CROWDSAP.\n\n¿Cuánto vale CROWDSAP para Kepler-13? Lo da la reducción que empieza por «crowding:».',
   'gd.exo-star.crowdsap.ok':
-    '{value}. El procesado solo atribuye a Kepler-13A cerca del 55 por ciento de la luz de la apertura.',
+    '{value}. El procesado solo atribuye a Kepler-13A cerca del 55 por ciento de la luz de la apertura. Un píxel de TESS mide unos 21 segundos de arco y una apertura como la que mediste mide decenas de segundos de arco, mientras que las dos estrellas están a 1,2 segundos de arco: se dibuje donde se dibuje la apertura, están las dos dentro.',
   'gd.exo-star.crowdsap.no':
     'Eso no es lo que dicen los detalles. Busca la reducción que empieza por «crowding:»; el número va después de CROWDSAP.',
   'gd.exo-star.why-not-equal.title': 'Por qué difieren los dos números',
@@ -134,24 +168,26 @@ export const ES_EXOPLANET = {
     'Fíjate en qué cuenta cada número: las magnitudes, toda la luz de las dos estrellas; CROWDSAP, solo la que cae dentro de la apertura.',
   'gd.exo-star.wrap.title': 'Limpia y contaminada',
   'gd.exo-star.wrap.text':
-    'La apertura de HD 209458 no guarda casi nada más que HD 209458; la de Kepler-13 guarda poco más de la mitad de Kepler-13A. La curva de luz corregida del procesado, el flujo PDCSAP, resta la parte de la luz de las otras estrellas usando CROWDSAP; el flujo recogido SAP la conserva. Así que en una apertura contaminada un tránsito es menos profundo en el flujo SAP, en la parte de la luz que no es de su estrella. La investigación 4 mide cuánto.',
+    'La apertura de HD 209458 no guarda casi nada más que HD 209458; la de Kepler-13 guarda poco más de la mitad de Kepler-13A. El panel muestra lo que predijiste para la parte de A junto a la parte que da el catálogo y al CROWDSAP del procesado.\n\nLa curva de luz corregida del procesado, el flujo PDCSAP, resta la parte de la luz de las otras estrellas usando CROWDSAP; el flujo recogido SAP la conserva. Así que en una apertura contaminada un tránsito es menos profundo en el flujo SAP, en la parte de la luz que no es de su estrella. La investigación 4 mide cuánto.',
   'gd.exo-find.title': '2. Encuentra el tránsito',
   'gd.exo-find.summary':
     'Una búsqueda de caja, un periodo, una época y un plegado.',
   'gd.exo-find.intro.title': 'Una caída que se repite',
   'gd.exo-find.intro.text':
-    'Un planeta en tránsito atenúa su estrella en la misma cantidad, durante el mismo tiempo, una vez en cada órbita. Una búsqueda de caja busca justo eso: para cada periodo de prueba pliega la curva de luz, encuentra la mejor caída con forma de caja y se queda con el periodo cuya caída más destaca.\n\nLa curva de luz es la de HD 209458: 28 días de ella.',
-  'gd.exo-find.predict-count.title': 'Predice: ¿cuántos tránsitos?',
-  'gd.exo-find.predict-count.text':
-    'HD 209458 b se descubrió en 1999 por el bamboleo de su estrella, que dio una órbita de unos tres días y medio. Predice: ¿cuántos de sus tránsitos caben en los 28 días del sector 56?',
-  'gd.exo-find.predict-count.opt.one': 'Uno o dos',
-  'gd.exo-find.predict-count.opt.three': 'Unos tres',
-  'gd.exo-find.predict-count.opt.seven': 'Siete u ocho',
-  'gd.exo-find.predict-count.opt.twenty': 'Veinte o más',
+    'Un planeta en tránsito atenúa su estrella en la misma cantidad, durante el mismo tiempo, una vez en cada órbita. Una búsqueda de caja busca justo eso: para cada periodo de prueba pliega la curva de luz, encuentra la mejor caída con forma de caja y se queda con el periodo cuya caída más destaca.\n\nLa curva de luz es la de HD 209458, de un sector de TESS. Estimarás a ojo lo que hay en ella, la buscarás y luego pondrás a prueba el periodo que dé la búsqueda.',
+  'gd.exo-find.predict-by-eye.title': 'Predice a ojo: ¿cuántos tránsitos?',
+  'gd.exo-find.predict-by-eye.text':
+    'Abre la curva de luz de HD 209458 y recórrela con la vista, antes de cualquier búsqueda. Predice: ¿cuántos tránsitos tiene este sector?',
+  'gd.exo-find.predict-by-eye.opt.one': 'Uno o dos',
+  'gd.exo-find.predict-by-eye.opt.three': 'Unos tres',
+  'gd.exo-find.predict-by-eye.opt.seven': 'Siete u ocho',
+  'gd.exo-find.predict-by-eye.opt.twenty': 'Veinte o más',
   'gd.exo-find.search.title': 'Búscalo',
   'gd.exo-find.search.text':
-    'En el panel de medidas, elige «Búsqueda de tránsitos (mínimos cuadrados de caja)» y mide con sus ajustes predeterminados. Da el mejor periodo, una época (un instante de centro de tránsito), la duración y la profundidad de la caja, y cuánto destaca el mejor pico sobre el resto de la búsqueda (SDE).',
+    'En el panel de medidas, ejecuta la búsqueda de tránsitos (mínimos cuadrados de caja) sobre la curva de luz. Los ajustes los eliges tú: el intervalo de periodos de prueba que se recorre y las duraciones de caja que se prueban. Da el mejor periodo, una época (un instante de centro de tránsito), la duración y la profundidad de la caja, y cuánto destaca el mejor pico sobre el resto de la búsqueda (SDE).\n\nLa búsqueda solo puede encontrar un periodo que esté dentro del intervalo que se le da.',
   'gd.exo-find.search.ok': 'Encontrado: un periodo de {value} días.',
+  'gd.exo-find.search.no':
+    'La búsqueda tuvo su pico en un sitio que no es el periodo de la propia caída. Dos grupos de ajustes deciden dónde está el pico: el intervalo de periodos de prueba (¿cabe dentro el periodo de la caída?) y las duraciones de caja (¿encaja una caja con la duración de la caída?). Revisa uno de ellos y busca de nuevo.',
   'gd.exo-find.period.title': 'El periodo',
   'gd.exo-find.period.text':
     '¿Qué periodo encontró la búsqueda de caja, en días? Cópialo de su resultado.',
@@ -170,6 +206,28 @@ export const ES_EXOPLANET = {
     'Pliega la curva de luz con el periodo y la época de la búsqueda: su resultado tiene un botón, «Plegar con este periodo», que lo hace. Plegar pone cada órbita encima de la primera, así que cada tránsito cae en la fase cero.',
   'gd.exo-find.fold.ok':
     'Plegada con {value} días: los tránsitos quedan en la fase cero, uno encima de otro.',
+  'gd.exo-find.fold-half.title': 'Pliega con la mitad del periodo',
+  'gd.exo-find.fold-half.text':
+    'Pliega la curva de luz otra vez, ahora con la mitad del periodo que encontró tu búsqueda y la misma época: el panel «Cambiar lo que estás viendo» tiene un plegado que pide un periodo y una época. Luego compara el nuevo plegado con el primero.',
+  'gd.exo-find.fold-half.ok':
+    'Plegada con {value} días. Compárala con el plegado con el periodo de la búsqueda: ¿adónde fueron los tránsitos?',
+  'gd.exo-find.why-half.title': '¿Por qué uno de cada dos tránsitos?',
+  'gd.exo-find.why-half.text':
+    'En el plegado con la mitad del periodo, las caídas están en la fase cero, pero solo uno de cada dos ciclos del plegado tiene una. ¿Qué lo explica?',
+  'gd.exo-find.why-half.opt.fault': 'El instrumento falló en órbitas alternas',
+  'gd.exo-find.why-half.opt.two':
+    'Dos planetas orbitan la estrella, cada uno con su propia caída',
+  'gd.exo-find.why-half.opt.half':
+    'La mitad del periodo es demasiado corta: los tránsitos están separados un periodo entero, así que caen en uno de cada dos ciclos del plegado',
+  'gd.exo-find.why-half.ok':
+    'Sí. Los tránsitos están separados un periodo, así que un plegado con la mitad del periodo los pone en uno de cada dos ciclos y deja vacíos los ciclos intermedios. Una búsqueda cuyo intervalo deje fuera el periodo verdadero puede tener su pico en un armónico así, y un plegado sirve para distinguirlo.',
+  'gd.exo-find.why-half.no':
+    'Un fallo del instrumento o un segundo planeta no se alinearían con exactamente la mitad del periodo que encontraste. Mira qué ciclos del plegado con la mitad del periodo tienen una caída, y cuánto distan en el tiempo las caídas.',
+  'gd.exo-find.fold-twice.title': 'Pliega con el doble del periodo',
+  'gd.exo-find.fold-twice.text':
+    'Pliega una vez más, ahora con el doble del periodo que encontró tu búsqueda y la misma época, desde el mismo panel. Compara dónde caen los tránsitos con los dos plegados anteriores.',
+  'gd.exo-find.fold-twice.ok':
+    'Plegada con {value} días: cada ciclo tiene dos tránsitos, separados medio ciclo. Un plegado con cualquier múltiplo entero del periodo sigue apilando los tránsitos, así que solo el periodo más corto que los apila todos es la órbita.',
   'gd.exo-find.no-error.title': 'De dónde sale una incertidumbre',
   'gd.exo-find.no-error.text':
     'La búsqueda de caja dio un periodo, pero ninguna incertidumbre. ¿De dónde sale la incertidumbre de un periodo?',
@@ -184,7 +242,7 @@ export const ES_EXOPLANET = {
     'El espaciado de los periodos de prueba dice lo fino que miró la búsqueda, no lo bien que fijan los datos el periodo.',
   'gd.exo-find.wrap.title': 'Encontrado, todavía no medido',
   'gd.exo-find.wrap.text':
-    'Un periodo, una época y una profundidad de una búsqueda: basta para decir dónde están los tránsitos, no todavía qué los produjo. Una caja tiene una profundidad; un planeta tiene un tamaño. La investigación 3 ajusta un modelo que distingue las dos cosas.',
+    'Un periodo, una época y una profundidad de una búsqueda: basta para decir dónde están los tránsitos, no todavía qué los produjo. El panel muestra lo que estimaste a ojo junto a los tránsitos de tu propio plegado; los plegados con la mitad y con el doble del periodo mostraron cómo una búsqueda puede caer en un armónico. Una caja tiene una profundidad; un planeta tiene un tamaño. La investigación 3 ajusta un modelo que distingue las dos cosas.',
   'gd.exo-fit.title': '3. Ajusta el tránsito',
   'gd.exo-fit.summary':
     'El cociente de radios, lo que los datos no pueden separar y el radio del planeta.',

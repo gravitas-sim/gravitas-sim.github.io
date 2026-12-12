@@ -406,15 +406,15 @@ async function walkGuide(page, testInfo, ctx) {
   });
   const title = page.locator('#gdStepTitle');
   await expect(title).toBeVisible({ timeout: 30_000 });
-  await expect(title).toContainText(/1\D+9/);
-  R.row('open the link', 'PASS', `guide ${GUIDE}, step 1 of 9`);
+  await expect(title).toContainText(/1\D+11/);
+  R.row('open the link', 'PASS', `guide ${GUIDE}, step 1 of 11`);
 
   if (keyboard) {
     const n = await tabTo(page, '#gdNext');
     R.row('Tab from the top of the page reaches Next', 'PASS', `${n} presses`);
   }
   await press(page, page.locator('#gdNext'), keyboard);
-  await expect(title).toContainText(/2\D+9/);
+  await expect(title).toContainText(/2\D+11/);
   R.row(
     'find the first action',
     'PASS',
@@ -473,19 +473,19 @@ async function walkGuide(page, testInfo, ctx) {
   const cardLink = page.locator(`a[href*="guide=${GUIDE}"]`).first();
   await expect(cardLink).toBeVisible({ timeout: 30_000 });
   await press(page, cardLink, keyboard);
-  await expect(title).toContainText(/3\D+9/, { timeout: 30_000 });
+  await expect(title).toContainText(/3\D+11/, { timeout: 30_000 });
   R.row(
     'return from the Library',
     'PASS',
-    'the guide card opens the guide at step 3 of 9'
+    'the guide card opens the guide at step 3 of 11'
   );
 
   await page.goto('/my-work/', { waitUntil: 'domcontentloaded' });
   const resume = page.locator(`#mwLessons a[href*="guide=${GUIDE}"]`).first();
   await expect(resume).toBeVisible({ timeout: 30_000 });
   await press(page, resume, keyboard);
-  await expect(title).toContainText(/3\D+9/, { timeout: 30_000 });
-  R.row('return from My work', 'PASS', 'Resume opens the guide at step 3 of 9');
+  await expect(title).toContainText(/3\D+11/, { timeout: 30_000 });
+  R.row('return from My work', 'PASS', 'Resume opens the guide at step 3 of 11');
 
   // To the end, the notebook entry (the guide's report) and the file it has.
   await press(page, page.locator('#gdReveal'), keyboard).catch(() => {});

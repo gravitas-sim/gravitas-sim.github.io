@@ -2592,7 +2592,7 @@
       ],
       "shadows": ["js/i18n/es.exoplanet.js"],
       "instrument_files": [],
-      "depths": { "core": 8 },
+      "depths": { "core": 11 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-exoplanet", "position": 1 }],
       "courses": [],
@@ -2600,23 +2600,85 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "period still asks the reader to retype the search’s period; the guide has no capture of the K1 form."
+        },
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "The retired map’s release label ‘3.1’ is a placeholder, as for exo-fit."
+        },
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "The transit count is shown beside the estimate in the wrap panel, not as a notebook quantity."
+        },
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "A wrong choice at why-half gets one authored message for the instrument fault and the second planet together."
+        },
+        {
+          "ref": "D-R4-330-09",
+          "owner": 413,
+          "note": "The guide is loaded on first use and not installed; it needs one online visit offline (data-budget ceiling)."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader estimates the transit count by eye, chooses the search’s range of periods and finds what a range that leaves the dip’s period out does (the peak lands on half or twice it), then folds at half and twice the period to see why: a run a paragraph could describe but not let the reader get wrong.",
+        "Q2": "Each step opens on its goal; search says the settings are the reader’s and its miss names the group of settings to revisit; the folds say which period to use and what to compare.",
+        "Q3": "The estimate, the count in the wrap panel (taken at the period of the reader’s own fold), the search’s period and the folds all name the transits of one sector; the SDE and the folded plot are the instrument’s own.",
+        "Q4": "predict-by-eye decides how many; search which range and durations (a range that leaves the dip out peaks at half or twice the period and is refused in words); why-half which explanation fits a fold whose every other cycle is empty, with an instrument fault and a second planet as the wrong turns.",
+        "Q5": "why-half and the fold at twice the period (advanced) ask the reader to rule out competing explanations of a harmonic; no-error (advanced) asks where a period’s uncertainty comes from; period and minutes-off still ask for a copied or computed number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: its steps carry no field hint, placeholder or pre-filled answer, and its panels print no expected value in an empty box (source searched).",
+        "L2": "HOLDS: the box search panel opens with its own computed defaults and no search run; the check reads the reader’s own result from any settings.",
+        "L3": "HOLDS: neither the introduction nor predict-by-eye states the period or the span of the sector; the count comes after the estimate.",
+        "L4": "HOLDS: search.no names two groups of settings and no period; fold-half.ok does not say what the fold shows; why-half.ok explains only after the choice.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T2: the estimate returns beside the count in the wrap panel.",
+        "T3: the search’s range and durations and the fold’s period are changed one group at a time and the miss says which group.",
+        "T5: authored misses for search and why-half."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired prediction with a successor): the reader estimates by eye before any period is said, sets the search’s range, and tests the period with folds at half and twice it.",
+      "step_revisions": [
+        {
+          "sid": "predict-by-eye",
+          "from": "predict-count",
+          "change": "REVISED: asked by eye with the light curve open, the period and the span no longer said."
+        },
+        {
+          "sid": "search",
+          "from": null,
+          "change": "REWORDED: the reader sets the range and durations; any settings that give the peak pass; the miss names the group."
+        },
+        {
+          "sid": "fold-half",
+          "from": null,
+          "change": "INSERTED: a fold at half the period."
+        },
+        {
+          "sid": "why-half",
+          "from": null,
+          "change": "INSERTED: why a half-period fold leaves every other cycle empty."
+        },
+        {
+          "sid": "fold-twice",
+          "from": null,
+          "change": "INSERTED (advanced): a fold at twice the period."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "d27ed101ef5b40157b9ca26aaf6131c277ef77426aa349504a59b53ca53090bd"
     },
     {
       "id": "investigation:exo-fit",
@@ -2700,7 +2762,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 675,
-      "hash": "98af80135dd1aa0dec1d49d3849077706420f2b25ad0fd9d9cbeeb3b1e4ec03e"
+      "hash": "3b2d7658e066fb3b229e7dfc405d5826687ce72be50f31298eaf3cea25d00aff"
     },
     {
       "id": "investigation:exo-planet",
@@ -2750,7 +2812,7 @@
       ],
       "shadows": ["js/i18n/es.exoplanet.js"],
       "instrument_files": [],
-      "depths": { "core": 10 },
+      "depths": { "core": 12 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-exoplanet", "position": 0 }],
       "courses": [],
@@ -2758,23 +2820,80 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "share still asks for arithmetic on the two printed magnitudes; the guide has no capture of the K1 form, so the T1 fallback is not available here."
+        },
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "quality-share is graded from the pack record, not the reader’s typed count, so a mistyped count cannot mark the next answer wrong."
+        },
+        {
+          "ref": "D-R4-413-04",
+          "owner": 413,
+          "note": "A wrong choice gets one authored message per step, not one per option."
+        },
+        {
+          "ref": "D-R4-330-09",
+          "owner": 413,
+          "note": "The guide is loaded on first use and not installed; it needs one online visit offline (data-budget ceiling)."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader finds how much of the sector the quality flags threw away and whether that could fake a transit, which pixels the pipeline kept, and (against a prediction) whose light fills a crowded aperture: the pixel flags and the pipeline’s own record, which a paragraph could state but not let the reader open.",
+        "Q2": "Each step names its goal first; aperture asks which pixels were summed and locates the control only on a miss; quality-share says what a point of the light curve is (ten 2-minute cadences) and how long the sector is.",
+        "Q3": "The count, the share of cadences, the points of the light curve and the 2-minute cadences are tied in the text; the share panel, the share answer and CROWDSAP use the same catalog magnitudes and the pipeline’s record, and crowdsap.ok sets the 21-arcsecond pixel beside the 1.2-arcsecond pair.",
+        "Q4": "quality-share decides what share was removed (dividing by the light curve’s points is refused in words), quality-fake whether a gap can make a dip, and aperture which flag records the summed pixels (a wrong flag is a miss with a hint that names no value).",
+        "Q5": "quality-fake and why-not-equal (advanced) ask the reader to rule out a competing explanation from what each number counts; share and crowdsap still ask for a computed or copied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: its steps carry no field hint, placeholder or pre-filled answer, and its panels print no expected value in an empty box (source searched).",
+        "L2": "HOLDS: the aperture image opens with no measurement made, and the measurement panel opens on its own defaults, not on the flag the step asks the reader to find.",
+        "L3": "HOLDS: predict-share no longer says the two stars are nearly equally bright; no earlier body, summary or objective states A’s share before the prediction.",
+        "L4": "HOLDS: no step states a result before the step that measures it; the aperture hint names no value and share.no no longer prints the arithmetic; quality-share.ok and quality-fake.ok speak only after the choice.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T1: share is arithmetic on printed numbers and kept (open item).",
+        "T2: predict-share returns beside the share the reader worked out (the share step, the notebook note and the wrap panel).",
+        "T5: authored misses for aperture, quality-share, quality-fake and share (the units slip, without the arithmetic)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The reader now chooses what the check used to dictate (which pixels, how much was removed) and sees the prediction beside the result; quality is kept and two decisions follow it.",
+      "step_revisions": [
+        {
+          "sid": "quality-share",
+          "from": null,
+          "change": "INSERTED: a choice on what share of the sector’s cadences the flags removed, graded from the pack record."
+        },
+        {
+          "sid": "quality-fake",
+          "from": null,
+          "change": "INSERTED: a choice on whether dropped cadences could fake a dip as deep as the transits."
+        },
+        {
+          "sid": "aperture",
+          "from": null,
+          "change": "REWORDED: the goal first; the control located on a miss (the check is unchanged)."
+        },
+        {
+          "sid": "predict-share",
+          "from": null,
+          "change": "REWORDED: the body no longer says the stars are nearly equally bright."
+        },
+        {
+          "sid": "share",
+          "from": null,
+          "change": "REWORDED: the prediction is read back beside the result; the miss names the units slip and stops short of the arithmetic."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "28a774e2cda8965073b5a1f17ae3d299dc2a55dcec1d8bc452d1873cd8031b02"
     },
     {
       "id": "investigation:extending-an-experiment",
