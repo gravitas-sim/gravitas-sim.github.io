@@ -500,8 +500,9 @@ export function createOrbitPanel(root, lab) {
       );
     }
     await lab.replace(next);
-    ui.loaded = false;
     say(tr('o.applied', { body: names()[ui.body] }));
+    // The fields are drawn again from the orbit as it is now, so the next edit
+    // starts from it and "Load the current elements" has fields to fill.
     root.querySelector('#l3o-fields').replaceChildren();
     update();
   }

@@ -349,6 +349,11 @@ test.describe('the 3-D lab’s guided investigations', () => {
     await page.locator('#l3o-load').click();
     await page.locator('#l3o-apply').click();
     await expect(say(page)).toContainText('too close to it');
+    // The editor clears its fields when its own Apply has finished (or says
+    // nothing changed, if the run had not moved); load again after that.
+    await expect(page.locator('#l3o-say')).toContainText(
+      /Applied|Nothing was changed/
+    );
     // ... and a value of the reader's own is taken.
     await page.locator('#l3o-load').click();
     await page.locator('#l3o-fields input').first().fill('2.5');
