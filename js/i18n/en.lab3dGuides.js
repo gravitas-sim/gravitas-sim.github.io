@@ -72,7 +72,7 @@ export const EN_LAB3DGUIDES = {
   'gd.target.tilt-0': 'Investigation: a planet in the reference plane',
   'gd.target.tilt-02': 'Investigation: the same orbit tilted 0.2°',
   'gd.target.tilt-05': 'Investigation: the same orbit tilted 0.5°',
-  'gd.target.same-tilt': 'Investigation: two planets, both inclined 10°',
+  'gd.target.same-tilt': 'Investigation: two tilted planets',
 
   // --- l3-planes
   'gd.l3-planes.title': 'An orbit’s plane',
@@ -192,7 +192,7 @@ export const EN_LAB3DGUIDES = {
     'Seen from here, the orbit is edge-on: once an orbit, the planet passes straight in front of the star.',
   'gd.l3-eclipse.predict.title': 'Predict: tilt it by half a degree',
   'gd.l3-eclipse.predict.text':
-    'Tilt the same orbit by 0.5° about the x axis, and keep the observer where they are. Will the planet still pass in front of the star?',
+    'Tilt the same orbit by 0.5° about the x axis, and keep the observer where they are. Think about what has to be true of the planet’s position at conjunction for it to cross the star’s disc. Will the planet still pass in front of the star?',
   'gd.l3-eclipse.predict.opt.yes': 'Yes',
   'gd.l3-eclipse.predict.opt.no': 'No',
   'gd.l3-eclipse.open-tilted.title': 'Open the tilted orbit',
@@ -202,20 +202,20 @@ export const EN_LAB3DGUIDES = {
     'The tilted orbit is open, with the orbit instrument on the planet.',
   'gd.l3-eclipse.impact.title': 'How close does it pass?',
   'gd.l3-eclipse.impact.text':
-    'At conjunction the planet is the orbit’s radius a away, raised out of the observer’s line by a × sin(i). Work out that separation in star radii, a × sin(i) ÷ 0.005, from the a and i the instrument reads.',
+    'At conjunction the planet is the orbit’s radius a away, raised out of the observer’s line by a × sin(i). Work out that separation in star radii: divide it by the star’s radius, given in the introduction, using the a and i the instrument reads. Before you check, ask what limits this reading: the digits the instrument shows, or the lab’s tolerance for the step, 0.02 star radii. You will need that for your closing reflection.',
   'gd.l3-eclipse.impact.ok':
     'Right: about 1.75 star radii. Astronomers call this the impact parameter.',
   'gd.l3-eclipse.impact.no':
-    'Check the arithmetic: a = 1 and i = 0.5°, so a sin i is about 0.0087; divide by the star’s radius, 0.005.',
+    'Not quite. Check the units: the instrument shows i in degrees, which your calculator may need in radians. Then divide by the star’s radius, not the orbit’s or the planet’s.',
   'gd.l3-eclipse.eclipses.title': 'Does it eclipse?',
   'gd.l3-eclipse.eclipses.text':
-    'An eclipse needs the separation below the star’s radius plus the planet’s: 1.1 star radii here. Does this orbit eclipse its star, seen from the observer?',
+    'Does this orbit eclipse its star, seen from the observer? Compare your separation with what an eclipse needs: the star’s radius plus the planet’s, both in star radii.',
   'gd.l3-eclipse.eclipses.opt.yes': 'Yes',
   'gd.l3-eclipse.eclipses.opt.no': 'No',
   'gd.l3-eclipse.eclipses.ok':
-    'Right: at 1.75 star radii the planet passes above the star. Half a degree was enough to lose the eclipse, which is why most planets never transit as seen from Earth.',
+    'Right. An eclipse needs the separation below the star’s radius plus the planet’s, 1.1 star radii here, and at 1.75 the planet passes above the star. Half a degree was enough to lose the eclipse, which is why most planets never transit as seen from Earth.',
   'gd.l3-eclipse.eclipses.no':
-    'Compare your separation with 1.1 star radii. More than that, and the planet misses.',
+    'Compare your separation with the star’s radius plus the planet’s, in star radii. If the separation is more than that, the planet misses.',
   'gd.l3-eclipse.enlarged.title': 'Watch it pass, drawn larger',
   'gd.l3-eclipse.enlarged.text':
     'The lab draws the bodies at ten times their radius, and plays at a quarter speed. Watch the planet come round in front of the star, and read the sky separation as it passes.',
@@ -235,19 +235,19 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-eclipse.open-slight.ok': 'The 0.2° orbit is open.',
   'gd.l3-eclipse.impact-slight.title': 'How close now?',
   'gd.l3-eclipse.impact-slight.text':
-    'Work out a × sin(i) ÷ 0.005 again, for this orbit.',
+    'Work out the same separation again, in star radii, for this orbit.',
   'gd.l3-eclipse.impact-slight.ok': 'Right: about 0.70 star radii.',
   'gd.l3-eclipse.impact-slight.no':
-    'Not quite. With i = 0.2°, a sin i is about 0.0035; divide by 0.005.',
+    'Not quite. Check the units again: i in degrees may need to be in radians. Then divide by the star’s radius.',
   'gd.l3-eclipse.eclipses-slight.title': 'Does this one eclipse?',
   'gd.l3-eclipse.eclipses-slight.text':
-    'Is 0.70 star radii below the 1.1 an eclipse needs?',
+    'Is your separation below what an eclipse needs?',
   'gd.l3-eclipse.eclipses-slight.opt.yes': 'Yes, it eclipses',
   'gd.l3-eclipse.eclipses-slight.opt.no': 'No',
   'gd.l3-eclipse.eclipses-slight.ok':
     'Right: it crosses the star’s disc, off center. The depth and length of such a transit tell an astronomer this number.',
   'gd.l3-eclipse.eclipses-slight.no':
-    'Compare again: 0.70 is less than 1.1, so the planet crosses the disc.',
+    'Compare again with the star’s radius plus the planet’s, in star radii: which is larger?',
   'gd.l3-eclipse.critical.title': 'The largest tilt that still eclipses',
   'gd.l3-eclipse.critical.text':
     'The orbit eclipses while a × sin(i) is below the two radii’s sum, 0.0055. What is the largest inclination, in degrees, that still gives an eclipse?',
@@ -261,6 +261,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-eclipse.limits.title': 'Where the model stops',
   'gd.l3-eclipse.limits.text':
     'The star and planet are spheres of fixed radius, used for contacts and drawing; the kernel does not model light, limb darkening or the finite time a transit takes. An eclipse here is geometry: the separation on the sky against the sum of the radii.',
+  'gd.l3-eclipse.reflect.title': 'Your reflection',
+  'gd.l3-eclipse.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe about the tilted orbits and the drawn sizes? What do you infer about how small a tilt can lose an eclipse, and why a drawn size cannot settle it? And how sure are you of each value you measured, and why: the digits the instrument shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-mutual
   'gd.l3-mutual.title': 'Two orbits’ planes',
@@ -269,9 +272,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-mutual.intro.title': 'The angle between two orbits',
   'gd.l3-mutual.intro.text':
     'Each orbit has its own plane. The angle between two planes is their mutual inclination, and it is what governs how the orbits disturb each other. The inclination alone measures each against the reference plane.',
-  'gd.l3-mutual.open.title': 'Two planets, both inclined',
+  'gd.l3-mutual.open.title': 'Two tilted planets',
   'gd.l3-mutual.open.text':
-    'Open “Investigation: two planets, both inclined 10°” and put the instrument “Orbit” on planet b.',
+    'Open “Investigation: two tilted planets” and put the instrument “Orbit” on planet b.',
   'gd.l3-mutual.open.ok':
     'The two planets are open, with the orbit instrument on planet b.',
   'gd.l3-mutual.inclination-b.title': 'Planet b’s inclination',
@@ -310,19 +313,14 @@ export const EN_LAB3DGUIDES = {
     'Right. Equal inclinations mean equal tilt from the reference plane, not the same plane: the direction of the tilt, the node, matters too.',
   'gd.l3-mutual.planes.no':
     'Look at the mutual inclination again. Two planes in which the orbits lie at 14° to each other are not one plane.',
-  'gd.l3-mutual.formula.title': 'The angle, from the elements',
-  'gd.l3-mutual.formula.text':
-    'The mutual inclination I follows from each orbit’s i and Ω: cos I = cos i₁ cos i₂ + sin i₁ sin i₂ cos(Ω₁ − Ω₂). Work it out from the orbits table’s values, in degrees.',
-  'gd.l3-mutual.formula.ok': 'Right: the formula and the instrument agree.',
-  'gd.l3-mutual.formula.no':
-    'Check the angles: i₁ = i₂ = 10°, and the nodes differ by 90°, so cos(Ω₁ − Ω₂) = 0.',
   'gd.l3-mutual.open-r3.title': 'A system like ours',
   'gd.l3-mutual.open-r3.text':
     'Open “A star and two planets”, a Jupiter and a Saturn, and measure between the inner and outer planet’s orbits.',
   'gd.l3-mutual.open-r3.ok':
     'The instrument is between the two planets’ orbits.',
   'gd.l3-mutual.mutual-r3.title': 'Their mutual inclination',
-  'gd.l3-mutual.mutual-r3.text': 'What is it, in degrees?',
+  'gd.l3-mutual.mutual-r3.text':
+    'What is it, in degrees? Before you check, ask what limits this reading: the digits the instrument shows, or the lab’s tolerance for the step, 0.02°. You will need that for your closing reflection.',
   'gd.l3-mutual.mutual-r3.ok':
     'Right: about 1.27°, near the real Jupiter and Saturn’s. The difference of their inclinations, 1.2°, is close, not equal.',
   'gd.l3-mutual.mutual-r3.no': 'Not quite. It is in the instrument’s reading.',
@@ -333,21 +331,33 @@ export const EN_LAB3DGUIDES = {
     'Right: about 0.00024, two parts in ten thousand.',
   'gd.l3-mutual.flat-error.no':
     'Convert I to radians first if your calculator needs it, then take 1 − cos I.',
-  'gd.l3-mutual.flat-enough.title': 'Is a flat model good enough here?',
-  'gd.l3-mutual.flat-enough.text':
-    'For the planets’ distances from the star and their periods, is a flat model of this system a good approximation?',
-  'gd.l3-mutual.flat-enough.opt.yes': 'Yes',
-  'gd.l3-mutual.flat-enough.opt.no': 'No',
-  'gd.l3-mutual.flat-enough.ok':
-    'Right. With a mutual inclination near 1°, a 2-D model errs by a few parts in ten thousand in distance, and this is why the 2-D sandbox can model the Solar System’s planets well.',
-  'gd.l3-mutual.flat-enough.no':
-    'Compare the error with the precision you need: two parts in ten thousand is below what most investigations measure.',
+  'gd.l3-mutual.flat-job.title': 'What is a flat model good enough for?',
+  'gd.l3-mutual.flat-job.text':
+    'You have measured how far apart the two planets’ planes are. A flat model of this system, with every orbit in one plane, is good enough for some jobs and not for others. Which job is it good enough for: sketching the orbits’ shapes and sizes, predicting whether a planet crosses its star’s disc as seen from outside, both, or neither?',
+  'gd.l3-mutual.flat-job.opt.sketch': 'Sketching the orbits’ shapes and sizes',
+  'gd.l3-mutual.flat-job.opt.transit':
+    'Predicting whether a planet crosses its star’s disc',
+  'gd.l3-mutual.flat-job.opt.both': 'Both jobs',
+  'gd.l3-mutual.flat-job.opt.neither': 'Neither job',
+  'gd.l3-mutual.flat-job.ok':
+    'Right: a sketch. With the planes only a degree or so apart, laying the outer orbit flat moves its distances by a tiny fraction, far below what a drawing shows. But a transit can be lost by half a degree of tilt, and a flat model has no tilt to lose, so it cannot say whether a planet crosses its star’s disc.',
+  'gd.l3-mutual.flat-job.no':
+    'Not quite. Compare how much a flat model shifts a distance with what a drawing can show, then think about which job depends on a tilt.',
+  'gd.l3-mutual.flat-job.no.transit':
+    'A transit is decided by how far the planet sits out of the observer’s line of sight, and a fraction of a degree of tilt can lose it. A flat model puts every orbit in one plane. Is that a job it can do?',
+  'gd.l3-mutual.flat-job.no.both':
+    'One of those two jobs depends on a tilt, and a flat model has none. Which one?',
+  'gd.l3-mutual.flat-job.no.neither':
+    'Look at your figures: a flat model moves a distance by only a tiny fraction. Is that too large an error for a drawing?',
   'gd.l3-mutual.flat.title': 'What a flat model keeps, and loses',
   'gd.l3-mutual.flat.text':
     'A 2-D model puts every orbit in one plane: its mutual inclinations are all zero. That is a good model of a nearly flat system like ours, and a wrong one wherever orbits are strongly inclined to each other, as the next investigation shows.',
   'gd.l3-mutual.limits.title': 'Where the model stops',
   'gd.l3-mutual.limits.text':
     'The planets here are light and far apart, so their orbits barely change over the time you watch. Over many orbits their planes precess about the total angular momentum; the osculating elements the instrument reads are those of the moment.',
+  'gd.l3-mutual.reflect.title': 'Your reflection',
+  'gd.l3-mutual.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe about two orbits with equal inclinations? What do you infer about what makes two orbits share a plane, and about when a flat model is good enough? And how sure are you of each value you measured, and why: the digits the instrument shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-kozai
   'gd.l3-kozai.title': 'A distant third body',
@@ -756,7 +766,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-seen.predict-centre.title':
     'Predict: is the star at the center of the apparent orbit?',
   'gd.l3-seen.predict-centre.text':
-    'The star sits at one focus of the true orbit, not at its center, because the orbit is eccentric (e = 0.5). In the apparent ellipse, projected onto the sky, will the star be at the center?',
+    'The orbit is eccentric. Seen projected onto the sky, will the star be at the center of the apparent ellipse?',
   'gd.l3-seen.predict-centre.opt.yes': 'Yes, at the center',
   'gd.l3-seen.predict-centre.opt.no': 'No, off center',
   'gd.l3-seen.major.title': 'The apparent ellipse: its long half',
@@ -774,7 +784,7 @@ export const EN_LAB3DGUIDES = {
     'Not quite. Read “Apparent semi-minor axis” in the sky table.',
   'gd.l3-seen.offset.title': 'How far off center is the star?',
   'gd.l3-seen.offset.text':
-    'How far is the star from the center of the apparent ellipse, in units of the true semi-major axis? The true offset is a × e, 0.5; projection shortens it.',
+    'How far is the star from the center of the apparent ellipse, in units of the true semi-major axis? Use the sky table and the sky figure. Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.01. You will need that for your closing reflection.',
   'gd.l3-seen.offset.ok':
     'Right: about 0.376. Projection keeps an ellipse’s center but not its foci, so the star is off center and, in general, not at a focus of the apparent ellipse either. Astronomers fit the apparent ellipse and the star’s place together to recover the true orbit.',
   'gd.l3-seen.offset.no':
@@ -789,32 +799,33 @@ export const EN_LAB3DGUIDES = {
     'Compare the offset with 0: if it is not 0, the star is off center.',
   'gd.l3-seen.open-eclipse.title': 'Open an eclipsing system',
   'gd.l3-seen.open-eclipse.text':
-    'Open “Investigation: an eccentric orbit, a quarter of a degree off”, still in the Kepler-only run mode, with the observer at azimuth −90 and elevation 0, and put the instrument “Orbit” on the planet. The planet’s orbit has e = 0.3 and is tilted a quarter of a degree from the reference plane, which this observer looks along, with its periapsis at the conjunction.',
+    'Open “Investigation: an eccentric orbit, a quarter of a degree off”, still in the Kepler-only run mode, with the observer at azimuth −90 and elevation 0, and put the instrument “Orbit” on the planet. The planet’s orbit is eccentric and tilted a quarter of a degree from the reference plane, which this observer looks along.',
   'gd.l3-seen.open-eclipse.ok':
     'The eclipsing system is open, with the observer set.',
   'gd.l3-seen.impact.title': 'How close does it pass the star?',
   'gd.l3-seen.impact.text':
-    'In the sky table, “Impact parameter, in star radii” is the planet’s closest approach to the star’s center on the sky. What does it read?',
+    'The impact parameter is how close the planet’s path on the sky comes to the star’s center, in star radii: zero is straight across the middle. In the sky table, “Impact parameter, in star radii” gives it. What does it read?',
   'gd.l3-seen.impact.ok':
     'Right: about 0.61 star radii. At the conjunction the planet is at periapsis, 0.7 of the semi-major axis from the star, so the same tilt takes it less far from the line of sight than on a circle.',
   'gd.l3-seen.impact.no':
     'Not quite. Read “Impact parameter, in star radii” in the sky table.',
   'gd.l3-seen.transits.title': 'Does it transit?',
   'gd.l3-seen.transits.text':
-    'A transit needs an impact parameter below 1.1, the star’s radius plus the planet’s, in star radii. Does the planet pass in front of the star?',
+    'A transit needs the impact parameter to be smaller than the star’s radius plus the planet’s, in star radii. Does the planet pass in front of the star?',
   'gd.l3-seen.transits.opt.yes': 'Yes',
   'gd.l3-seen.transits.opt.no': 'No',
   'gd.l3-seen.transits.ok':
-    'Right: 0.61 is below 1.1, and the table says it passes in front of the star.',
+    'Right: 0.61 is below 1.1, the star’s radius plus the planet’s, and the table says it passes in front of the star.',
   'gd.l3-seen.transits.no':
-    'Compare the impact parameter with 1.1, or read “Passes in front of the star”.',
+    'Compare the impact parameter with the star’s radius plus the planet’s, in star radii, or read “Passes in front of the star”.',
   'gd.l3-seen.predict-omega.title': 'Predict: turn the periapsis the other way',
   'gd.l3-seen.predict-omega.text':
-    'You are about to turn the long axis half way round, from ω = 270° to ω = 90°, keeping the tilt. The conjunction is then at apoapsis, 1.3 times as far from the star as the semi-major axis. Will the transit be kept?',
+    'You are about to turn the long axis half way round, from ω = 270° to ω = 90°, keeping the tilt. That changes where on its orbit the planet is at the conjunction, and nothing else. Will the transit be kept?',
   'gd.l3-seen.predict-omega.opt.kept': 'It is kept',
   'gd.l3-seen.predict-omega.opt.lost': 'It is lost',
   'gd.l3-seen.edit-omega.title': 'Turn the periapsis',
-  'gd.l3-seen.edit-omega.text': 'Type 90 in the field for ω and press Apply.',
+  'gd.l3-seen.edit-omega.text':
+    'Turn the long axis half way round to see what it does: type 90 in the field for ω and press Apply.',
   'gd.l3-seen.edit-omega.ok': 'The periapsis is now at ω = 90°.',
   'gd.l3-seen.impact-after.title': 'How close does it pass now?',
   'gd.l3-seen.impact-after.text':
@@ -848,6 +859,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-seen.limits.title': 'Where the model stops',
   'gd.l3-seen.limits.text':
     'The apparent orbit is computed from the two-body orbit as a geometric projection: no light travel time, no stellar aberration, no proper motion and no limb darkening. The bodies are spheres of fixed radius used for contact only. The sky here is a direction chosen by hand; a real observer’s direction is itself a measurement with an uncertainty.',
+  'gd.l3-seen.reflect.title': 'Your reflection',
+  'gd.l3-seen.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe about the apparent orbit and the transit when the observer or the long axis changed? What do you infer about why an orbit looks different from different directions, and why a transit can come and go? And how sure are you of each value you measured, and why: the digits the table shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- l3-tilts
   'gd.l3-tilts.title': 'Mutual inclinations',

@@ -415,7 +415,14 @@ describe('the instructor documents', () => {
 // --- The reader's own edits, predictions shown back, and the reflection
 
 const guide = id => GUIDES.find(g => g.id === id);
-const REVISED = ['l3-planes', 'l3-elements', 'l3-frames'];
+const REVISED = [
+  'l3-planes',
+  'l3-elements',
+  'l3-frames',
+  'l3-eclipse',
+  'l3-mutual',
+  'l3-seen',
+];
 
 describe('a value of the reader’s own', () => {
   const lab = (a, G = 1) => ({
@@ -691,7 +698,7 @@ describe('a guide saved before this version still opens', () => {
   const reports = read('report-1.1.0.json');
 
   test('the curriculum is one minor on, and the major is the saved one', () => {
-    expect(CURRICULUM_VERSION).toBe('1.2.0');
+    expect(CURRICULUM_VERSION).toBe('1.3.0');
     for (const r of Object.values(saved)) expect(r.curriculum).toBe('1.1.0');
   });
 
@@ -740,10 +747,12 @@ describe('a guide saved before this version still opens', () => {
         expect(row).toMatchObject({
           kind: 'earlier',
           to: was.to,
-          release: '1.2.0',
+          release: was.release,
           was: was.was,
         });
-        expect(live.has(row.to)).toBe(true);
+        // A dropped step has no successor; a re-tasked one names a live step.
+        if (was.to) expect(live.has(row.to)).toBe(true);
+        else expect(row.to).toBeNull();
         const a = saved[key].answers[row.step];
         expect(row.typed ?? row.choice).toBe(a.typed ?? a.choice ?? null);
         expect(row.passed).toBe(Boolean(a.passed));
@@ -772,7 +781,7 @@ describe('a guide saved before this version still opens', () => {
       const g = guide(id);
       for (const [old, r] of Object.entries(g.retired ?? {})) {
         expect(g.steps.some(s => s.id === old)).toBe(false);
-        expect(g.steps.some(s => s.id === r.to)).toBe(true);
+        if (r.to) expect(g.steps.some(s => s.id === r.to)).toBe(true);
         expect(typeof r.release).toBe('string');
         expect(r.was.en).toBeTruthy();
         expect(r.was.es).toBeTruthy();
@@ -843,5 +852,225 @@ describe('a guide saved before this version still opens', () => {
       at: 0,
       earlier: { a: { typed: '1' } },
     });
+  });
+});
+
+// --- Seen from here, seen from outside, two orbits' planes: terms defined, clues withheld
+
+describe('the seen, eclipse and mutual guides ask before they tell', () => {
+  const words = (g, s, part) => [
+    EN_LAB3DGUIDES[`gd.${g}.${s}.${part}`],
+    ES_LAB3DGUIDES[`gd.${g}.${s}.${part}`],
+  ];
+  // What a reader sees before they act on a step: its title, its task, and
+  // (for a choice) its options. `.ok` and `.no` come after the act.
+  const beforeAct = (g, s) =>
+    guide(g)
+      .steps.find(q => q.id === s)
+      .options?.map(o => words(g, s, `opt.${o}`))
+      .flat()
+      .concat(words(g, s, 'title'), words(g, s, 'text')) ??
+    words(g, s, 'title').concat(words(g, s, 'text'));
+  const allBefore = id =>
+    guide(id)
+      .steps.flatMap(s => beforeAct(id, s.id))
+      .filter(Boolean);
+
+  test('no task text gives the clue before the reader acts', () => {
+    for (const t of allBefore('l3-seen')) {
+      expect(t).not.toMatch(/1[.,]3 (times|veces)/);
+      expect(t).not.toMatch(/\b0[.,]5\b/);
+    }
+    // The threshold is in the answer to the reader's own comparison, not in
+    // the text that asks for it, on the steps that ask whether it is crossed.
+    for (const [g, s] of [
+      ['l3-seen', 'transits'],
+      ['l3-eclipse', 'eclipses'],
+      ['l3-eclipse', 'eclipses-slight'],
+      ['l3-eclipse', 'impact'],
+      ['l3-eclipse', 'impact-slight'],
+    ])
+      for (const t of beforeAct(g, s)) expect(t).not.toMatch(/1[.,]1\b/);
+    for (const [g, s] of [
+      ['l3-eclipse', 'impact'],
+      ['l3-eclipse', 'impact-slight'],
+    ])
+      for (const t of words(g, s, 'no')) expect(t).not.toMatch(/\d[.,]\d/);
+    for (const t of allBefore('l3-mutual'))
+      expect(t).not.toMatch(/\b10\s*°|inclined 10|inclinados 10/);
+    expect(EN_LAB3DGUIDES['gd.target.same-tilt']).not.toMatch(/\d/);
+    expect(ES_LAB3DGUIDES['gd.target.same-tilt']).not.toMatch(/\d/);
+    // The result a step returns is still said, after the act.
+    expect(EN_LAB3DGUIDES['gd.l3-eclipse.eclipses.ok']).toMatch(/1\.1/);
+    expect(ES_LAB3DGUIDES['gd.l3-eclipse.eclipses.ok']).toMatch(/1,1/);
+  });
+
+  test('the impact parameter is defined where l3-seen first uses it', () => {
+    const first = guide('l3-seen').steps.findIndex(s =>
+      /impact|impacto/i.test(`${words('l3-seen', s.id, 'text').join(' ')}`)
+    );
+    expect(guide('l3-seen').steps[first].id).toBe('impact');
+    expect(EN_LAB3DGUIDES['gd.l3-seen.impact.text']).toMatch(
+      /impact parameter is how close/
+    );
+    expect(ES_LAB3DGUIDES['gd.l3-seen.impact.text']).toMatch(
+      /parámetro de impacto es lo cerca/
+    );
+  });
+
+  test('l3-eclipse keeps every step id, adds only its closing reflection, and grades as it did', () => {
+    expect(guide('l3-eclipse').retired).toBeUndefined();
+    expect(guide('l3-eclipse').steps.map(s => s.id)).toEqual([
+      'intro',
+      'open-flat',
+      'predict',
+      'open-tilted',
+      'impact',
+      'eclipses',
+      'enlarged',
+      'appears',
+      'open-slight',
+      'impact-slight',
+      'eclipses-slight',
+      'critical',
+      'flat',
+      'limits',
+      'reflect',
+    ]);
+    expect(
+      guide('l3-eclipse').steps.find(s => s.id === 'eclipses')
+    ).toMatchObject({
+      correct: { answer: 'eclipse05' },
+      answers: 'predict',
+      options: ['yes', 'no'],
+    });
+    expect(
+      guide('l3-eclipse').steps.find(s => s.id === 'impact')
+    ).toMatchObject({
+      kind: 'answer',
+      expect: { answer: 'impact05', tolerance: 0.02, unit: 'starRadii' },
+    });
+  });
+
+  test('l3-mutual drops its duplicate step and re-asks the flat model as a job', () => {
+    const g = guide('l3-mutual');
+    const ids = g.steps.map(s => s.id);
+    expect(ids).not.toContain('formula');
+    expect(ids).not.toContain('flat-enough');
+    expect(Object.keys(g.retired).sort()).toEqual(['flat-enough', 'formula']);
+    expect(g.retired.formula.to).toBeUndefined();
+    expect(g.retired['flat-enough'].to).toBe('flat-job');
+    // The check that stays is the one the dropped step repeated.
+    expect(g.steps.find(s => s.id === 'mutual').expect.answer).toBe(
+      'mutualSameTilt'
+    );
+    expect(g.steps.find(s => s.id === 'mutual').answers).toBe('predict');
+    // Every choice has an authored message for the plausible wrong turns.
+    const job = g.steps.find(s => s.id === 'flat-job');
+    expect(job.options).toEqual(['sketch', 'transit', 'both', 'neither']);
+    for (const o of ['transit', 'both', 'neither'])
+      for (const cat of [EN_LAB3DGUIDES, ES_LAB3DGUIDES])
+        expect(cat[`gd.l3-mutual.flat-job.no.${o}`]).toBeTruthy();
+  });
+
+  test('the flat job is graded from the reader’s own figure', () => {
+    // R3's own mutual inclination, as the lab reads it: a figure near 2e-4.
+    const flat = err => ({ now: () => null, __err: err });
+    const real = ANSWERS.flatError;
+    try {
+      ANSWERS.flatError = () => 0.00024;
+      expect(CORRECT.flatJob(flat())).toBe('sketch');
+      ANSWERS.flatError = () => 0.02;
+      expect(CORRECT.flatJob(flat())).toBe('neither');
+      ANSWERS.flatError = () => null;
+      expect(CORRECT.flatJob(flat())).toBeNull();
+    } finally {
+      ANSWERS.flatError = real;
+    }
+  });
+
+  test.each(['l3-seen', 'l3-eclipse', 'l3-mutual'])(
+    '%s: its measuring step asks what limits the reading, in both languages',
+    id => {
+      const step = {
+        'l3-seen': 'offset',
+        'l3-eclipse': 'impact',
+        'l3-mutual': 'mutual-r3',
+      }[id];
+      expect(guide(id).steps.find(s => s.id === step).kind).toBe('answer');
+      expect(EN_LAB3DGUIDES[`gd.${id}.${step}.text`]).toMatch(
+        /what limits this reading/
+      );
+      expect(ES_LAB3DGUIDES[`gd.${id}.${step}.text`]).toMatch(
+        /qué limita esta lectura/
+      );
+      // The closing reflection says it is not marked, in both.
+      expect(EN_LAB3DGUIDES[`gd.${id}.reflect.text`]).toMatch(
+        /nobody marks it/
+      );
+      expect(ES_LAB3DGUIDES[`gd.${id}.reflect.text`]).toMatch(
+        /nadie lo califica/
+      );
+    }
+  );
+
+  test('a wrong turn with its own message says it, and any other says the step’s', async () => {
+    document.body.innerHTML = '<section id="l3-guide"></section>';
+    localStorage.clear();
+    const state = {
+      system: 'R3',
+      ids: ['star', 'inner', 'outer'],
+      mode: 'nbody',
+    };
+    const lab = {
+      language: () => 'en',
+      addSystems: () => {},
+      onChange: () => {},
+      read: () => state,
+      mode: () => state.mode,
+      setMode: async () => {},
+      open: async () => {},
+      set: () => {},
+      exact: () => null,
+      exactSystem: () => null,
+      G: () => 1,
+      origin: () => null,
+      observer: () => ({ az: -90, el: 0 }),
+      now: () => null,
+      play: () => {},
+    };
+    const root = document.getElementById('l3-guide');
+    const panel = createGuidePanel(root, lab);
+    const real = CORRECT.flatJob;
+    try {
+      CORRECT.flatJob = () => 'sketch';
+      const at = stepsOn(guide('l3-mutual'), 'intro').findIndex(
+        s => s.id === 'flat-job'
+      );
+      localStorage.setItem(
+        'gravitas_lab3d_guide_l3-mutual_intro',
+        JSON.stringify({
+          curriculum: CURRICULUM_VERSION,
+          answers: {},
+          records: {},
+          at,
+        })
+      );
+      await panel.show({ id: 'l3-mutual', path: 'intro' });
+      const pick = v => {
+        root.querySelector(`input[value="${v}"]`).click();
+        root.querySelector('#l3-guide-choose').click();
+        return root.querySelector('#l3-guide-say').textContent;
+      };
+      expect(pick('transit')).toBe(
+        EN_LAB3DGUIDES['gd.l3-mutual.flat-job.no.transit']
+      );
+      expect(pick('both')).toBe(
+        EN_LAB3DGUIDES['gd.l3-mutual.flat-job.no.both']
+      );
+      expect(pick('sketch')).toBe(EN_LAB3DGUIDES['gd.l3-mutual.flat-job.ok']);
+    } finally {
+      CORRECT.flatJob = real;
+    }
   });
 });

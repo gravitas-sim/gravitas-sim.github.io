@@ -71,7 +71,7 @@ export const ES_LAB3DGUIDES = {
   'gd.target.tilt-0': 'Investigación: un planeta en el plano de referencia',
   'gd.target.tilt-02': 'Investigación: la misma órbita inclinada 0,2°',
   'gd.target.tilt-05': 'Investigación: la misma órbita inclinada 0,5°',
-  'gd.target.same-tilt': 'Investigación: dos planetas, ambos inclinados 10°',
+  'gd.target.same-tilt': 'Investigación: dos planetas inclinados',
 
   // --- l3-planes
   'gd.l3-planes.title': 'El plano de una órbita',
@@ -194,7 +194,7 @@ export const ES_LAB3DGUIDES = {
     'Visto desde aquí, la órbita está de canto: una vez por órbita, el planeta pasa justo por delante de la estrella.',
   'gd.l3-eclipse.predict.title': 'Predice: inclínala medio grado',
   'gd.l3-eclipse.predict.text':
-    'Inclina la misma órbita 0,5° alrededor del eje x, y deja al observador donde está. ¿Seguirá pasando el planeta por delante de la estrella?',
+    'Inclina la misma órbita 0,5° alrededor del eje x, y deja al observador donde está. Piensa qué debe cumplirse en la posición del planeta en la conjunción para que cruce el disco de la estrella. ¿Seguirá pasando el planeta por delante de la estrella?',
   'gd.l3-eclipse.predict.opt.yes': 'Sí',
   'gd.l3-eclipse.predict.opt.no': 'No',
   'gd.l3-eclipse.open-tilted.title': 'Abre la órbita inclinada',
@@ -204,20 +204,20 @@ export const ES_LAB3DGUIDES = {
     'La órbita inclinada está abierta, con el instrumento de órbita sobre el planeta.',
   'gd.l3-eclipse.impact.title': '¿A qué distancia pasa?',
   'gd.l3-eclipse.impact.text':
-    'En la conjunción el planeta está a la distancia a del radio de la órbita, elevado sobre la línea del observador a × sen(i). Calcula esa separación en radios de la estrella, a × sen(i) ÷ 0,005, a partir de la a y la i que lee el instrumento.',
+    'En la conjunción el planeta está a la distancia a del radio de la órbita, elevado sobre la línea del observador a × sen(i). Calcula esa separación en radios de la estrella: divídela entre el radio de la estrella, que da la introducción, con la a y la i que lee el instrumento. Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,02 radios de la estrella. La necesitarás para tu reflexión final.',
   'gd.l3-eclipse.impact.ok':
     'Correcto: unos 1,75 radios de la estrella. Los astrónomos lo llaman parámetro de impacto.',
   'gd.l3-eclipse.impact.no':
-    'Revisa la cuenta: a = 1 e i = 0,5°, así que a sen i es unos 0,0087; divide entre el radio de la estrella, 0,005.',
+    'No del todo. Revisa las unidades: el instrumento muestra i en grados, que tu calculadora puede necesitar en radianes. Después divide entre el radio de la estrella, no el de la órbita ni el del planeta.',
   'gd.l3-eclipse.eclipses.title': '¿Hay eclipse?',
   'gd.l3-eclipse.eclipses.text':
-    'Un eclipse necesita que la separación sea menor que el radio de la estrella más el del planeta: aquí, 1,1 radios de la estrella. ¿Eclipsa esta órbita a su estrella, vista desde el observador?',
+    '¿Eclipsa esta órbita a su estrella, vista desde el observador? Compara tu separación con lo que necesita un eclipse: el radio de la estrella más el del planeta, ambos en radios de la estrella.',
   'gd.l3-eclipse.eclipses.opt.yes': 'Sí',
   'gd.l3-eclipse.eclipses.opt.no': 'No',
   'gd.l3-eclipse.eclipses.ok':
-    'Correcto: a 1,75 radios de la estrella, el planeta pasa por encima de ella. Medio grado bastó para perder el eclipse, y por eso la mayoría de los planetas nunca transitan vistos desde la Tierra.',
+    'Correcto. Un eclipse necesita una separación menor que el radio de la estrella más el del planeta, aquí 1,1 radios de la estrella, y a 1,75 el planeta pasa por encima de la estrella. Medio grado bastó para perder el eclipse, y por eso la mayoría de los planetas nunca transitan vistos desde la Tierra.',
   'gd.l3-eclipse.eclipses.no':
-    'Compara tu separación con 1,1 radios de la estrella. Si es mayor, el planeta no la toca.',
+    'Compara tu separación con el radio de la estrella más el del planeta, en radios de la estrella. Si la separación es mayor, el planeta no la toca.',
   'gd.l3-eclipse.enlarged.title': 'Míralo pasar, dibujado más grande',
   'gd.l3-eclipse.enlarged.text':
     'El laboratorio dibuja los cuerpos a diez veces su radio y reproduce a un cuarto de velocidad. Mira cómo el planeta da la vuelta por delante de la estrella, y lee la separación en el cielo mientras pasa.',
@@ -237,20 +237,20 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-eclipse.open-slight.ok': 'La órbita de 0,2° está abierta.',
   'gd.l3-eclipse.impact-slight.title': '¿A qué distancia ahora?',
   'gd.l3-eclipse.impact-slight.text':
-    'Calcula de nuevo a × sen(i) ÷ 0,005 para esta órbita.',
+    'Calcula de nuevo la misma separación, en radios de la estrella, para esta órbita.',
   'gd.l3-eclipse.impact-slight.ok':
     'Correcto: unos 0,70 radios de la estrella.',
   'gd.l3-eclipse.impact-slight.no':
-    'No del todo. Con i = 0,2°, a sen i es unos 0,0035; divide entre 0,005.',
+    'No del todo. Revisa de nuevo las unidades: la i en grados puede necesitar pasarse a radianes. Después divide entre el radio de la estrella.',
   'gd.l3-eclipse.eclipses-slight.title': '¿Eclipsa esta?',
   'gd.l3-eclipse.eclipses-slight.text':
-    '¿Es 0,70 radios de la estrella menor que el 1,1 que necesita un eclipse?',
+    '¿Está tu separación por debajo de lo que necesita un eclipse?',
   'gd.l3-eclipse.eclipses-slight.opt.yes': 'Sí, hay eclipse',
   'gd.l3-eclipse.eclipses-slight.opt.no': 'No',
   'gd.l3-eclipse.eclipses-slight.ok':
     'Correcto: cruza el disco de la estrella, fuera del centro. La profundidad y la duración de un tránsito así le dan a un astrónomo este número.',
   'gd.l3-eclipse.eclipses-slight.no':
-    'Compara de nuevo: 0,70 es menor que 1,1, así que el planeta cruza el disco.',
+    'Compara de nuevo con el radio de la estrella más el del planeta, en radios de la estrella: ¿cuál es mayor?',
   'gd.l3-eclipse.critical.title': 'La mayor inclinación que aún eclipsa',
   'gd.l3-eclipse.critical.text':
     'La órbita eclipsa mientras a × sen(i) sea menor que la suma de los dos radios, 0,0055. ¿Cuál es la mayor inclinación, en grados, que todavía da un eclipse?',
@@ -265,6 +265,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-eclipse.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-eclipse.limits.text':
     'La estrella y el planeta son esferas de radio fijo, usadas para los contactos y el dibujo; el núcleo no modela la luz, el oscurecimiento hacia el borde ni el tiempo finito que dura un tránsito. Aquí un eclipse es geometría: la separación en el cielo frente a la suma de los radios.',
+  'gd.l3-eclipse.reflect.title': 'Tu reflexión',
+  'gd.l3-eclipse.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste sobre las órbitas inclinadas y los tamaños dibujados? ¿Qué deduces sobre lo pequeña que puede ser una inclinación que haga perder un eclipse, y por qué un tamaño dibujado no lo decide? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-mutual
   'gd.l3-mutual.title': 'Los planos de dos órbitas',
@@ -273,9 +276,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-mutual.intro.title': 'El ángulo entre dos órbitas',
   'gd.l3-mutual.intro.text':
     'Cada órbita tiene su propio plano. El ángulo entre dos planos es su inclinación mutua, y es lo que determina cómo se perturban las órbitas entre sí. La inclinación por sí sola mide cada una respecto del plano de referencia.',
-  'gd.l3-mutual.open.title': 'Dos planetas, ambos inclinados',
+  'gd.l3-mutual.open.title': 'Dos planetas inclinados',
   'gd.l3-mutual.open.text':
-    'Abre «Investigación: dos planetas, ambos inclinados 10°» y pon el instrumento «Órbita» sobre el planeta b.',
+    'Abre «Investigación: dos planetas inclinados» y pon el instrumento «Órbita» sobre el planeta b.',
   'gd.l3-mutual.open.ok':
     'Los dos planetas están abiertos, con el instrumento de órbita sobre el planeta b.',
   'gd.l3-mutual.inclination-b.title': 'La inclinación del planeta b',
@@ -315,19 +318,14 @@ export const ES_LAB3DGUIDES = {
     'Correcto. Inclinaciones iguales significan la misma inclinación respecto del plano de referencia, no el mismo plano: también importa la dirección de la inclinación, el nodo.',
   'gd.l3-mutual.planes.no':
     'Vuelve a mirar la inclinación mutua. Dos planos en los que las órbitas forman 14° entre sí no son un solo plano.',
-  'gd.l3-mutual.formula.title': 'El ángulo, a partir de los elementos',
-  'gd.l3-mutual.formula.text':
-    'La inclinación mutua I se obtiene de la i y la Ω de cada órbita: cos I = cos i₁ cos i₂ + sen i₁ sen i₂ cos(Ω₁ − Ω₂). Calcúlala con los valores de la tabla de órbitas, en grados.',
-  'gd.l3-mutual.formula.ok': 'Correcto: la fórmula y el instrumento coinciden.',
-  'gd.l3-mutual.formula.no':
-    'Revisa los ángulos: i₁ = i₂ = 10°, y los nodos difieren en 90°, así que cos(Ω₁ − Ω₂) = 0.',
   'gd.l3-mutual.open-r3.title': 'Un sistema como el nuestro',
   'gd.l3-mutual.open-r3.text':
     'Abre «Una estrella y dos planetas», un Júpiter y un Saturno, y mide entre las órbitas del planeta interior y del exterior.',
   'gd.l3-mutual.open-r3.ok':
     'El instrumento está entre las órbitas de los dos planetas.',
   'gd.l3-mutual.mutual-r3.title': 'Su inclinación mutua',
-  'gd.l3-mutual.mutual-r3.text': '¿Cuánto vale, en grados?',
+  'gd.l3-mutual.mutual-r3.text':
+    '¿Cuánto vale, en grados? Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,02°. La necesitarás para tu reflexión final.',
   'gd.l3-mutual.mutual-r3.ok':
     'Correcto: unos 1,27°, cerca de la de los verdaderos Júpiter y Saturno. La diferencia de sus inclinaciones, 1,2°, se acerca, pero no es igual.',
   'gd.l3-mutual.mutual-r3.no':
@@ -339,21 +337,34 @@ export const ES_LAB3DGUIDES = {
     'Correcto: unos 0,00024, dos partes en diez mil.',
   'gd.l3-mutual.flat-error.no':
     'Pasa I a radianes antes si tu calculadora lo necesita, y luego calcula 1 − cos I.',
-  'gd.l3-mutual.flat-enough.title': '¿Basta aquí un modelo plano?',
-  'gd.l3-mutual.flat-enough.text':
-    'Para las distancias de los planetas a la estrella y sus períodos, ¿es un modelo plano de este sistema una buena aproximación?',
-  'gd.l3-mutual.flat-enough.opt.yes': 'Sí',
-  'gd.l3-mutual.flat-enough.opt.no': 'No',
-  'gd.l3-mutual.flat-enough.ok':
-    'Correcto. Con una inclinación mutua de cerca de 1°, un modelo 2-D se equivoca en unas pocas partes en diez mil en la distancia, y por eso el sandbox 2-D puede modelar bien los planetas del Sistema Solar.',
-  'gd.l3-mutual.flat-enough.no':
-    'Compara el error con la precisión que necesitas: dos partes en diez mil está por debajo de lo que miden la mayoría de las investigaciones.',
+  'gd.l3-mutual.flat-job.title': '¿Para qué basta un modelo plano?',
+  'gd.l3-mutual.flat-job.text':
+    'Has medido a qué distancia angular están los planos de los dos planetas. Un modelo plano de este sistema, con todas las órbitas en un solo plano, basta para unas tareas y no para otras. ¿Para cuál basta: dibujar la forma y el tamaño de las órbitas, predecir si un planeta cruza el disco de su estrella visto desde fuera, las dos, o ninguna?',
+  'gd.l3-mutual.flat-job.opt.sketch':
+    'Dibujar la forma y el tamaño de las órbitas',
+  'gd.l3-mutual.flat-job.opt.transit':
+    'Predecir si un planeta cruza el disco de su estrella',
+  'gd.l3-mutual.flat-job.opt.both': 'Las dos tareas',
+  'gd.l3-mutual.flat-job.opt.neither': 'Ninguna de las dos',
+  'gd.l3-mutual.flat-job.ok':
+    'Correcto: un dibujo. Con los planos a solo un grado o así, poner la órbita exterior plana mueve sus distancias una fracción diminuta, muy por debajo de lo que muestra un dibujo. Pero un tránsito puede perderse con medio grado de inclinación, y un modelo plano no tiene inclinación que perder, así que no puede decir si un planeta cruza el disco de su estrella.',
+  'gd.l3-mutual.flat-job.no':
+    'No del todo. Compara cuánto desplaza una distancia un modelo plano con lo que puede mostrar un dibujo, y piensa cuál de las tareas depende de una inclinación.',
+  'gd.l3-mutual.flat-job.no.transit':
+    'Un tránsito lo decide lo lejos que está el planeta de la línea de visión del observador, y una fracción de grado de inclinación puede hacerlo desaparecer. Un modelo plano pone todas las órbitas en un plano. ¿Es una tarea que pueda hacer?',
+  'gd.l3-mutual.flat-job.no.both':
+    'Una de esas dos tareas depende de una inclinación, y un modelo plano no la tiene. ¿Cuál?',
+  'gd.l3-mutual.flat-job.no.neither':
+    'Mira tus cifras: un modelo plano mueve una distancia solo una fracción diminuta. ¿Es demasiado error para un dibujo?',
   'gd.l3-mutual.flat.title': 'Lo que un modelo plano conserva, y lo que pierde',
   'gd.l3-mutual.flat.text':
     'Un modelo 2-D pone todas las órbitas en un plano: todas sus inclinaciones mutuas son cero. Es un buen modelo de un sistema casi plano como el nuestro, y uno equivocado allí donde las órbitas están muy inclinadas entre sí, como muestra la siguiente investigación.',
   'gd.l3-mutual.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-mutual.limits.text':
     'Los planetas de aquí son ligeros y están lejos entre sí, así que sus órbitas apenas cambian durante el tiempo que miras. A lo largo de muchas órbitas sus planos precesan alrededor del momento angular total; los elementos osculadores que lee el instrumento son los del momento.',
+  'gd.l3-mutual.reflect.title': 'Tu reflexión',
+  'gd.l3-mutual.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste sobre dos órbitas con la misma inclinación? ¿Qué deduces sobre qué hace que dos órbitas compartan un plano, y sobre cuándo basta un modelo plano? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-kozai
   'gd.l3-kozai.title': 'Un tercer cuerpo lejano',
@@ -776,7 +787,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-seen.predict-centre.title':
     'Predice: ¿está la estrella en el centro de la órbita aparente?',
   'gd.l3-seen.predict-centre.text':
-    'La estrella está en un foco de la órbita verdadera, no en su centro, porque la órbita es excéntrica (e = 0,5). En la elipse aparente, proyectada sobre el cielo, ¿estará la estrella en el centro?',
+    'La órbita es excéntrica. Vista proyectada sobre el cielo, ¿estará la estrella en el centro de la elipse aparente?',
   'gd.l3-seen.predict-centre.opt.yes': 'Sí, en el centro',
   'gd.l3-seen.predict-centre.opt.no': 'No, descentrada',
   'gd.l3-seen.major.title': 'La elipse aparente: su mitad larga',
@@ -793,7 +804,7 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Lee «Semieje menor aparente» en la tabla del cielo.',
   'gd.l3-seen.offset.title': '¿Cuánto se aparta del centro la estrella?',
   'gd.l3-seen.offset.text':
-    '¿A qué distancia está la estrella del centro de la elipse aparente, en unidades del semieje mayor verdadero? El desplazamiento verdadero es a × e, 0,5; la proyección lo acorta.',
+    '¿A qué distancia está la estrella del centro de la elipse aparente, en unidades del semieje mayor verdadero? Usa la tabla del cielo y la figura del cielo. Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,01. La necesitarás para tu reflexión final.',
   'gd.l3-seen.offset.ok':
     'Correcto: unos 0,376. La proyección conserva el centro de una elipse pero no sus focos, así que la estrella está descentrada y, en general, tampoco en un foco de la elipse aparente. Los astrónomos ajustan juntas la elipse aparente y la posición de la estrella para recuperar la órbita verdadera.',
   'gd.l3-seen.offset.no':
@@ -809,32 +820,33 @@ export const ES_LAB3DGUIDES = {
     'Compara el desplazamiento con 0: si no es 0, la estrella está descentrada.',
   'gd.l3-seen.open-eclipse.title': 'Abre un sistema con eclipses',
   'gd.l3-seen.open-eclipse.text':
-    'Abre «Investigación: una órbita excéntrica, a un cuarto de grado», todavía en el modo de ejecución solo Kepler, con el observador en acimut −90 y elevación 0, y pon el instrumento «Órbita» sobre el planeta. La órbita del planeta tiene e = 0,3 y está inclinada un cuarto de grado respecto del plano de referencia, que este observador mira de lado, con el periapsis en la conjunción.',
+    'Abre «Investigación: una órbita excéntrica, a un cuarto de grado», todavía en el modo de ejecución solo Kepler, con el observador en acimut −90 y elevación 0, y pon el instrumento «Órbita» sobre el planeta. La órbita del planeta es excéntrica y está inclinada un cuarto de grado respecto del plano de referencia, que este observador mira de lado.',
   'gd.l3-seen.open-eclipse.ok':
     'El sistema con eclipses está abierto, con el observador fijado.',
   'gd.l3-seen.impact.title': '¿A qué distancia pasa de la estrella?',
   'gd.l3-seen.impact.text':
-    'En la tabla del cielo, «Parámetro de impacto, en radios de la estrella» es el acercamiento máximo del planeta al centro de la estrella en el cielo. ¿Qué lee?',
+    'El parámetro de impacto es lo cerca que pasa la trayectoria del planeta, en el cielo, del centro de la estrella, en radios de la estrella: cero es cruzar justo por el medio. En la tabla del cielo, «Parámetro de impacto, en radios de la estrella» lo da. ¿Qué lee?',
   'gd.l3-seen.impact.ok':
     'Correcto: unos 0,61 radios de la estrella. En la conjunción el planeta está en el periapsis, a 0,7 del semieje mayor de la estrella, así que la misma inclinación lo aparta menos de la línea de visión que en un círculo.',
   'gd.l3-seen.impact.no':
     'No del todo. Lee «Parámetro de impacto, en radios de la estrella» en la tabla del cielo.',
   'gd.l3-seen.transits.title': '¿Hay tránsito?',
   'gd.l3-seen.transits.text':
-    'Un tránsito necesita un parámetro de impacto menor que 1,1, el radio de la estrella más el del planeta, en radios de la estrella. ¿Pasa el planeta por delante de la estrella?',
+    'Un tránsito necesita que el parámetro de impacto sea menor que el radio de la estrella más el del planeta, en radios de la estrella. ¿Pasa el planeta por delante de la estrella?',
   'gd.l3-seen.transits.opt.yes': 'Sí',
   'gd.l3-seen.transits.opt.no': 'No',
   'gd.l3-seen.transits.ok':
-    'Correcto: 0,61 es menor que 1,1, y la tabla dice que pasa por delante de la estrella.',
+    'Correcto: 0,61 es menor que 1,1, el radio de la estrella más el del planeta, y la tabla dice que pasa por delante de la estrella.',
   'gd.l3-seen.transits.no':
-    'Compara el parámetro de impacto con 1,1, o lee «Pasa por delante de la estrella».',
+    'Compara el parámetro de impacto con el radio de la estrella más el del planeta, en radios de la estrella, o lee «Pasa por delante de la estrella».',
   'gd.l3-seen.predict-omega.title': 'Predice: gira el periapsis al otro lado',
   'gd.l3-seen.predict-omega.text':
-    'Vas a girar el eje largo media vuelta, de ω = 270° a ω = 90°, dejando la inclinación. La conjunción queda entonces en el apoapsis, 1,3 veces más lejos de la estrella que el semieje mayor. ¿Se conservará el tránsito?',
+    'Vas a girar el eje largo media vuelta, de ω = 270° a ω = 90°, dejando la inclinación. Eso cambia el punto de su órbita en que está el planeta en la conjunción, y nada más. ¿Se conservará el tránsito?',
   'gd.l3-seen.predict-omega.opt.kept': 'Se conserva',
   'gd.l3-seen.predict-omega.opt.lost': 'Se pierde',
   'gd.l3-seen.edit-omega.title': 'Gira el periapsis',
-  'gd.l3-seen.edit-omega.text': 'Escribe 90 en el campo de ω y pulsa Aplicar.',
+  'gd.l3-seen.edit-omega.text':
+    'Gira el eje largo media vuelta para ver qué hace: escribe 90 en el campo de ω y pulsa Aplicar.',
   'gd.l3-seen.edit-omega.ok': 'El periapsis está ahora en ω = 90°.',
   'gd.l3-seen.impact-after.title': '¿A qué distancia pasa ahora?',
   'gd.l3-seen.impact-after.text':
@@ -868,6 +880,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-seen.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-seen.limits.text':
     'La órbita aparente se calcula a partir de la órbita de dos cuerpos como una proyección geométrica: sin tiempo de viaje de la luz, sin aberración estelar, sin movimiento propio y sin oscurecimiento del borde. Los cuerpos son esferas de radio fijo usadas solo para el contacto. El cielo aquí es una dirección elegida a mano; la dirección de un observador real es en sí misma una medición con una incertidumbre.',
+  'gd.l3-seen.reflect.title': 'Tu reflexión',
+  'gd.l3-seen.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste sobre la órbita aparente y el tránsito cuando cambiaron el observador o el eje largo? ¿Qué deduces sobre por qué una órbita se ve distinta desde distintas direcciones, y por qué un tránsito puede aparecer y desaparecer? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra la tabla, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-tilts
   'gd.l3-tilts.title': 'Inclinaciones mutuas',

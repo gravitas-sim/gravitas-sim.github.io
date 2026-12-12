@@ -662,7 +662,15 @@ export function createGuidePanel(root, lab) {
       if (right === null) return say(tr('g3.missing'));
       a.passed = picked === right;
       save();
-      say(words(guide, s, a.passed ? 'ok' : 'no'));
+      // A wrong turn may have its own message (`no.<option>`), else the step's.
+      const own = `gd.${guide.id}.${s.id}.no.${picked}`;
+      say(
+        a.passed
+          ? words(guide, s, 'ok')
+          : tr(own) !== own
+            ? tr(own)
+            : words(guide, s, 'no')
+      );
     });
   }
 

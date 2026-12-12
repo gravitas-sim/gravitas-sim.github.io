@@ -39,14 +39,22 @@
 // A step's `answers` names an earlier prediction whose choice the step shows
 // beside its own task. A guide's `retired` map is the task-change contract's
 // (a revised step takes a new id; the old id keeps its saved answer, shown as
-// an earlier version). The data of l3-planes, l3-elements and l3-frames is in
-// ./data.js. The runner is js/lab3d/view/guidePanel.js;
+// an earlier version). The data of l3-planes, l3-elements, l3-frames, l3-eclipse,
+// l3-mutual and l3-seen is in ./data.js. The runner is js/lab3d/view/guidePanel.js;
 // tests/lab3dGuides.test.js checks every step against these rules and every
 // answer against a reference run.
 // =============================================================================
 
 import { fromElements } from '../elements.js';
-import { ANSWER_UNIT, ELEMENTS, FRAMES, PLANES } from './data.js';
+import {
+  ANSWER_UNIT,
+  ECLIPSE,
+  ELEMENTS,
+  FRAMES,
+  MUTUAL,
+  PLANES,
+  SEEN,
+} from './data.js';
 import { FORMAT, gravityOf } from '../state.js';
 import {
   apparentEllipse,
@@ -61,7 +69,7 @@ import {
   transitOf,
 } from '../view/instruments.js';
 
-export const CURRICULUM_VERSION = '1.2.0';
+export const CURRICULUM_VERSION = '1.3.0';
 
 /**
  * The run modes a step may declare (js/lab3d/runModes.js): the physical mode
@@ -829,6 +837,14 @@ export const CORRECT = {
     if (b === null) return null;
     return b * STAR_RADIUS < 10 * (STAR_RADIUS + PLANET_RADIUS) ? 'yes' : 'no';
   },
+  // l3-mutual: what a flat model of R3 is good enough for, from the figure the
+  // reader worked out for how much it shortens a distance (1 - cos I): a
+  // drawing keeps a part in a thousand; a transit depends on a tilt, which a
+  // flat model does not have.
+  flatJob: c => {
+    const err = ANSWERS.flatError(c);
+    return err === null ? null : err < 1e-3 ? 'sketch' : 'neither';
+  },
   // l3-elements: the power that takes the reader's own a (against a = 1) to
   // their period, from the pair they made; null until a is off 1 by a fifth,
   // where the powers cannot be told apart.
@@ -939,239 +955,8 @@ export const CORRECT = {
  */
 export const GUIDES = [
   PLANES,
-  {
-    id: 'l3-eclipse',
-    mode: 'nbody',
-    minutes: { intro: 25, advanced: 35 },
-    // The depths it can be read at (DEPTH.md): the introductory path is the
-    // core, the advanced path is the advanced depth.
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['exoplanets', 'observing', 'orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open-flat',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'tilt-0',
-          set: { preset: 'side', tool: 'sky', a: 'star', b: 'planet' },
-        },
-        check: {
-          kind: 'tool',
-          target: 'tilt-0',
-          tool: 'sky',
-          a: 'star',
-          b: 'planet',
-        },
-      },
-      {
-        id: 'predict',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: null,
-      },
-      {
-        id: 'open-tilted',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'tilt-05',
-          set: { preset: 'side', tool: 'elements', a: 'planet' },
-        },
-        check: {
-          kind: 'tool',
-          target: 'tilt-05',
-          tool: 'elements',
-          a: 'planet',
-        },
-      },
-      {
-        id: 'impact',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'impact05', tolerance: 0.02, unit: 'starRadii' },
-      },
-      {
-        id: 'eclipses',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: { answer: 'eclipse05' },
-        answers: 'predict',
-      },
-      {
-        id: 'enlarged',
-        kind: 'do',
-        path: 'both',
-        go: {
-          set: {
-            size: 'radius10',
-            tool: 'sky',
-            a: 'star',
-            b: 'planet',
-            speed: '0.25',
-          },
-          play: true,
-        },
-        check: { kind: 'played', target: 'tilt-05', body: 'planet', orbits: 1 },
-      },
-      {
-        id: 'appears',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: { answer: 'appearsToCross' },
-      },
-      {
-        id: 'open-slight',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'tilt-02',
-          set: { preset: 'side', tool: 'elements', a: 'planet' },
-        },
-        check: {
-          kind: 'tool',
-          target: 'tilt-02',
-          tool: 'elements',
-          a: 'planet',
-        },
-      },
-      {
-        id: 'impact-slight',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'impact02', tolerance: 0.02, unit: 'starRadii' },
-      },
-      {
-        id: 'eclipses-slight',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: { answer: 'eclipse02' },
-      },
-      {
-        id: 'critical',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'critical', tolerance: 0.005, unit: 'deg' },
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
-  {
-    id: 'l3-mutual',
-    mode: 'nbody',
-    minutes: { intro: 20, advanced: 30 },
-    // The depths it can be read at (DEPTH.md): the introductory path is the
-    // core, the advanced path is the advanced depth.
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['exoplanets', 'orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'same-tilt',
-          set: { preset: 'oblique', tool: 'elements', a: 'b' },
-        },
-        check: { kind: 'tool', target: 'same-tilt', tool: 'elements', a: 'b' },
-      },
-      {
-        id: 'inclination-b',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'inclinationB', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'inclination-c',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'inclinationC', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'predict',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'different'],
-        correct: null,
-      },
-      {
-        id: 'between',
-        kind: 'do',
-        path: 'both',
-        go: { set: { tool: 'between', a: 'b', b: 'c' } },
-        check: {
-          kind: 'tool',
-          target: 'same-tilt',
-          tool: 'between',
-          a: 'b',
-          b: 'c',
-        },
-      },
-      {
-        id: 'mutual',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'mutualSameTilt', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'planes',
-        kind: 'choose',
-        path: 'both',
-        options: ['same', 'different'],
-        correct: 'different',
-        answers: 'predict',
-      },
-      {
-        id: 'formula',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'mutualSameTilt', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'open-r3',
-        kind: 'do',
-        path: 'both',
-        go: { open: 'R3', set: { tool: 'between', a: 'inner', b: 'outer' } },
-        check: {
-          kind: 'tool',
-          target: 'R3',
-          tool: 'between',
-          a: 'inner',
-          b: 'outer',
-        },
-      },
-      {
-        id: 'mutual-r3',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'mutualR3', tolerance: 0.02, unit: 'deg' },
-      },
-      {
-        id: 'flat-error',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'flatError', tolerance: 0.00002, unit: 'fraction' },
-      },
-      {
-        id: 'flat-enough',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: 'yes',
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
+  ECLIPSE,
+  MUTUAL,
   {
     id: 'l3-kozai',
     mode: 'nbody',
@@ -1293,189 +1078,7 @@ export const GUIDES = [
   // --- Curriculum II (Prompt 271) ---------------------------------------------------
   ELEMENTS,
   FRAMES,
-  {
-    id: 'l3-seen',
-    mode: 'kepler',
-    minutes: { intro: 30, advanced: 40 },
-    depths: ['core', 'advanced'],
-    level: 'intro',
-    tags: ['exoplanets', 'observing', 'orbits'],
-    steps: [
-      { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open-binary',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'seen-binary',
-          set: { tool: 'elements', a: 'companion', plane: 'system' },
-          panel: true,
-        },
-        check: {
-          kind: 'tool',
-          target: 'seen-binary',
-          tool: 'elements',
-          a: 'companion',
-        },
-      },
-      {
-        id: 'observe',
-        kind: 'do',
-        path: 'both',
-        go: { observer: { az: -90, el: 0 }, set: { plane: 'sky' } },
-        check: { kind: 'plane', target: 'seen-binary', plane: 'sky' },
-      },
-      {
-        id: 'i-sky',
-        kind: 'answer',
-        path: 'both',
-        expect: { answer: 'skyIncl', tolerance: 0.1, unit: 'deg' },
-      },
-      {
-        id: 'predict-centre',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: null,
-      },
-      {
-        id: 'major',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'apparentMajor',
-          tolerance: 0.01,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      {
-        id: 'minor',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'apparentMinor',
-          tolerance: 0.01,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      {
-        id: 'offset',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'centerOffset',
-          tolerance: 0.01,
-          unit: ANSWER_UNIT.none,
-        },
-      },
-      {
-        id: 'centre',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: { answer: 'primaryCentred' },
-        answers: 'predict-centre',
-      },
-      {
-        id: 'open-eclipse',
-        kind: 'do',
-        path: 'both',
-        go: {
-          open: 'seen-eclipse',
-          set: { tool: 'elements', a: 'planet', plane: 'system' },
-          observer: { az: -90, el: 0 },
-        },
-        check: {
-          kind: 'tool',
-          target: 'seen-eclipse',
-          tool: 'elements',
-          a: 'planet',
-        },
-      },
-      {
-        id: 'impact',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'impactStar',
-          tolerance: 0.02,
-          unit: ANSWER_UNIT.starRadii,
-        },
-      },
-      {
-        id: 'transits',
-        kind: 'choose',
-        path: 'both',
-        options: ['yes', 'no'],
-        correct: { answer: 'transits' },
-      },
-      {
-        id: 'predict-omega',
-        kind: 'choose',
-        path: 'both',
-        options: ['kept', 'lost'],
-        correct: null,
-      },
-      {
-        id: 'edit-omega',
-        kind: 'do',
-        path: 'both',
-        go: { edit: { planet: { omega: 90 } } },
-        check: {
-          kind: 'elements',
-          target: 'seen-eclipse',
-          body: 'planet',
-          quantity: 'omega',
-          value: 90,
-          tolerance: 0.5,
-        },
-      },
-      {
-        id: 'impact-after',
-        kind: 'answer',
-        path: 'both',
-        expect: {
-          answer: 'impactStar',
-          tolerance: 0.02,
-          unit: ANSWER_UNIT.starRadii,
-        },
-      },
-      {
-        id: 'outcome',
-        kind: 'choose',
-        path: 'both',
-        options: ['kept', 'lost'],
-        correct: { answer: 'transitLost' },
-        answers: 'predict-omega',
-      },
-      {
-        id: 'restore',
-        kind: 'do',
-        path: 'advanced',
-        go: { edit: { planet: { omega: 270 } } },
-        check: {
-          kind: 'elements',
-          target: 'seen-eclipse',
-          body: 'planet',
-          quantity: 'omega',
-          value: 270,
-          tolerance: 0.5,
-        },
-      },
-      {
-        id: 'chord',
-        kind: 'answer',
-        path: 'advanced',
-        expect: {
-          answer: 'chordStar',
-          tolerance: 0.02,
-          unit: ANSWER_UNIT.starRadii,
-        },
-      },
-      { id: 'flat', kind: 'read', path: 'both' },
-      { id: 'limits', kind: 'read', path: 'both' },
-    ],
-  },
+  SEEN,
   {
     id: 'l3-tilts',
     mode: 'kepler',
