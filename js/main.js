@@ -551,7 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mod.initScenarioBrowser({
           onScenarioSelected: async key => {
             const { loadScenarioByKey } = await import('./ui.js');
-            loadScenarioByKey(key, { record: true });
+            return loadScenarioByKey(key, { record: true });
           },
         });
         return mod;
