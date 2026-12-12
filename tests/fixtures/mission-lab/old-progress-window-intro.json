@@ -1,0 +1,7 @@
+{
+  "at": 4,
+  "predict": { "input": "yes", "passed": true },
+  "open": { "input": null, "passed": true },
+  "best": { "input": null, "passed": true, "shown": true },
+  "c3": { "input": "9.27", "passed": true }
+}

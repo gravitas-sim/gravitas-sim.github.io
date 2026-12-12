@@ -1,0 +1,7 @@
+{
+  "at": 4,
+  "predict": { "input": "climb", "passed": true },
+  "dv": { "input": "57.2", "passed": true },
+  "wait": { "input": "171", "passed": true },
+  "compare": { "input": "turn", "passed": true }
+}

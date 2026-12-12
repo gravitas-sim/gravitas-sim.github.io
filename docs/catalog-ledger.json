@@ -5625,27 +5625,53 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R10-274-04",
+          "ref": "D-R4-420-03",
           "owner": 420,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "note": "The numeric answers still answer a wrong number with one generic message; no misconception is authored for them. Kept open, no byte room on the lab route."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student runs the direct flight with the planets and the start point changed one at a time and finds what makes the miss; the effect cannot be read from a paragraph.",
+        "Q2": "The diagnosis step says which two runs to make and to compare, and the feedback after it gives the student's own two figures.",
+        "Q3": "The table rows, the step words, the key and the report call the miss, the planets and the starting point by the same words.",
+        "Q4": "Which runs to make and which of the two moved the arrival more: a student who makes only one is told which run is missing.",
+        "Q5": "The advanced path keeps the late correction and the choice 'when to correct'; it stays analytical."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the lab opens with all four planets ticked and the depot-orbit start, the state the first flight asks for, and the test step asks for the opposite.",
+        "L3": "HOLDS: the prediction of the miss comes before the flight.",
+        "L4": "HOLDS after revision: 'arrives within meters' is no longer in the test step; it follows the diagnosis.",
+        "L5": "HOLDS: no accessible description or report preview states an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: the miss is read from the table and its precision is the answer's tolerance.",
+        "T2: the prediction returns beside the measured miss, in the step and in the report.",
+        "T3: the student changes one thing at a time, which the diagnosis step says.",
+        "T4: the late correction is the second case.",
+        "T5: open, see open_items."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only, no new step. 'Within meters' moves from the test step to after the diagnosis; the diagnosis is graded from the student's own tick and untick runs (Venus, Mars and Jupiter from the Earth's center against no planets from the depot orbit) and the stored reference-case fact is the test's cross-check; the miss step asks what limits the reading and is shown beside the prediction; the explanation keeps its place, still unmarked, and carries a rubric for the later keys prompt. The correct-day answers stay graded from the plan. A direct flight with the Earth ticked from its center did not finish in a 100-second test; the diagnosis step therefore names Venus, Mars and Jupiter. Register D-R4-420-01 to -03.",
+      "step_revisions": [
+        {
+          "sid": "test",
+          "change": "REWORD: the result is no longer stated before the diagnosis."
+        },
+        {
+          "sid": "diagnose",
+          "change": "REWORD: graded from the student's own runs; the evidence changes, the task and the saved answer's meaning do not."
+        },
+        { "sid": "miss", "change": "REWORD: asks what limits the reading." },
+        {
+          "sid": "explain",
+          "change": "REWORD: asks what limits the miss that was read, and carries a rubric."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "54857c9dec863bb4cdc15cac701d2e8fb6219826c7b97bc1ecec462bc9fdfcbf"
     },
     {
       "id": "investigation:ml-orbit",
@@ -5668,27 +5694,60 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R10-274-04",
+          "ref": "D-R4-420-03",
           "owner": 420,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "note": "The numeric answers (dv, wait, waitAgain) still answer a wrong number with one generic message; no misconception is authored for them. Kept open, no byte room on the lab route."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student sets the depot altitude and finds that the climb and the 5-degree plane change swap places (they cross near 1,500 km with this parking orbit); a paragraph could not show the answer flipping.",
+        "Q2": "The steps name the table and the row to read; the prediction is shown again beside the result and the plan computed last is the one graded, which the step says.",
+        "Q3": "The table rows, the step words, the answer key and the report call the same two costs 'the rendezvous, both burns' and 'turning the plane by 5 degrees', both in m/s, at the plan's own altitude.",
+        "Q4": "Which depot altitudes to run, and where to stop: two nearby altitudes never meet the crossing, and the comparison is then read at the plan the student left; the choice can be made badly and the answer after it says where the two costs are equal.",
+        "Q5": "The advanced path keeps the lead step (the student's own lead passes, 'Show me' is the old patch) and asks the wait again; it stays analytical, no arithmetic on supplied numbers."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS after revision: the lead step passed on the opening plan at some altitudes (1,200 km already waits under ten minutes); it now needs a lead the student changed.",
+        "L3": "HOLDS: the prediction comes before the choice of altitude, and the comparison step does not state which cost is larger.",
+        "L4": "HOLDS after revision: the lead step no longer says what the table's row holds, only which row to read; the crossing altitude is said only after the answer.",
+        "L5": "HOLDS: no accessible description or report preview states an answer before the step is passed."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: the burns are read from named table rows, and the arithmetic is not asked of the student.",
+        "T2: the prediction returns beside the result, in the step and in the report; no explanation is asked of it, the closing reflection takes it.",
+        "T3: the student changes one thing, the depot altitude; the step says the comparison is of the plan computed last.",
+        "T4: the second altitude is the transfer; no further case is added.",
+        "T5: open, see open_items."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "FOCUSED: the depot's altitude was fixed and the answer sat in the table; now the student chooses the depot altitude (the plane angle is a fixed 5-degree comparison, the lab has no input for it), runs at least two, and the comparison is graded from the plan computed last, with the crossing altitude named after the answer. The prediction is shown beside the result and carried in the report. One closing explanation is added, the uncertainty is asked inside the rendezvous-cost step, and the lead step names the row to look at and no longer passes before the student has changed the lead. Deferred: nothing. Register D-R4-420-01 to -03.",
+      "step_revisions": [
+        {
+          "sid": "compare",
+          "change": "REVISE: retired, successor compareAt (two depot altitudes run, graded from the plan computed last)."
+        },
+        {
+          "sid": "dv",
+          "change": "REWORD: the student chooses the depot altitude; the uncertainty of the reading is asked in one sentence."
+        },
+        {
+          "sid": "wait",
+          "change": "REWORD: the closing sentence no longer assumes the depot is the higher orbit."
+        },
+        {
+          "sid": "phase",
+          "change": "REWORD: names the row to read, and passes only when the lead was changed from the opening one."
+        },
+        {
+          "sid": "explain",
+          "change": "INSERT: the one closing explanation, recorded and never marked."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "9542033439f2285bcbe524343e32c2713f9ff96efeea6312b994090a442afa06"
     },
     {
       "id": "investigation:ml-window",
@@ -5711,27 +5770,58 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R10-274-04",
+          "ref": "D-R4-420-03",
           "owner": 420,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "note": "The numeric answers (c3, vinf, declination) still answer a wrong number with one generic message; no misconception is authored for them. Kept open, no byte room on the lab route."
+        },
+        {
+          "ref": "D-R4-420-02",
+          "owner": 420,
+          "note": "The lab page has no keyboard grid (js/mission/windowGrid.js belongs to /mission/); the student chooses the date in the plan's own fields, and the grid is not added to the lab, which would add a module and a control."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student picks a day and a flight time and reads the price of the choice against the cheapest cell; the colours of the window show a landscape that a paragraph could only describe.",
+        "Q2": "The step names the table rows to add and the window row to take away; the window is drawn first (a step before) and the answer is read against it, stale or outside windows are said in words.",
+        "Q3": "Window, candidates table, patched-conic table and the step name the same totals in m/s and km/s; the plan's own burns equal the window cell's total.",
+        "Q4": "Which date and which flight time: a date near the opening plan costs a few m/s, a date a fortnight earlier more than a hundred; the choice can be made badly.",
+        "Q5": "The advanced path keeps arrival speed and declination, read at the student's own cell; it stays analytical."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS after revision: the plan opens one day of flight away from the cheapest cell, so the choice step does not open on its answer; the opening date and flight time are refused as a choice in words.",
+        "L3": "HOLDS: the prediction 'Cheap and fast?' comes first; 'A faster trip' names it and does not state the result.",
+        "L4": "HOLDS after revision: 'Use this' on the cheapest cell is no longer the instruction; it is the 'Show me' route.",
+        "L5": "HOLDS: no accessible description or report preview states an answer; the canvas description names the cheapest cell, as the window itself does before the step."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: the plan's burns and the window's cheapest total are read from named tables; the subtraction is the student's decision-free arithmetic, kept because the window offers no per-cell readout on this page.",
+        "T2: the prediction returns beside the result, in the step and in the report.",
+        "T3: one choice, the date and flight time, with the depot and arrival altitudes held; a stale window is refused in words.",
+        "T4: no second case; the lesson is one window.",
+        "T5: open, see open_items."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "FOCUSED: 'Use this' on the cheapest cell prescribed the answer. Now the student chooses a departure date and a flight time in the plan, other than the opening ones, and reads what the chosen cell costs over the window's cheapest (computed from the window state); 'Show me' takes the cheapest cell. 'Cheap and fast?' is settled by name and shown beside the student's prediction, and one closing explanation is added. The uncertainty of the readout (the window's one-day and two-day steps) is asked in one sentence inside the choice step. Register D-R4-420-01 to -03.",
+      "step_revisions": [
+        {
+          "sid": "best",
+          "change": "REVISE: retired, successor pick (the student chooses a cell; the answer is its extra cost over the cheapest, 'Show me' takes the cheapest cell)."
+        },
+        { "sid": "c3", "change": "REWORD: read at the student's own cell." },
+        {
+          "sid": "fast",
+          "change": "REWORD: names the prediction 'Cheap and fast?' it settles."
+        },
+        {
+          "sid": "explain",
+          "change": "INSERT: the one closing explanation, recorded and never marked."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "2fb72bdb51b3b94c12a52e0fd8e5ea4fbf5512d20b3a6d94d6fef35cbcc74011"
     },
     {
       "id": "investigation:moons-of-the-giants",

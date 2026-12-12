@@ -16,7 +16,7 @@ export const ES_MISSIONLABGUIDES = {
     'Encuéntrate con un depósito de propelente 100 km por encima de la órbita de estacionamiento: el encuentro de Hohmann, la espera hasta la geometría justa y cómo se compara un cambio de plano con un cambio de altura.',
   'gd.ml-orbit.intro.title': 'Un depósito que alcanzar',
   'gd.ml-orbit.intro.body':
-    'El lanzamiento deja la nave en una órbita circular de 300 km con el propelente justo para llegar a un depósito que gira a 400 km, donde llena los tanques para Marte. Un encuentro es una transferencia de Hohmann cronometrada para que el depósito llegue al otro lado de la transferencia a la vez que la nave. El primer recuadro del plan tiene estos números.',
+    'El lanzamiento deja la nave en una órbita circular de 300 km con el propelente justo para llegar a un depósito que gira a 400 km, donde llena los tanques para Marte. Un encuentro es una transferencia de Hohmann cronometrada para que el depósito llegue al otro lado de la transferencia a la vez que la nave. El primer recuadro del plan tiene estos números, y la altitud del depósito la puedes cambiar tú, de 150 a 2000 km.',
   'gd.ml-orbit.intro.ok': '',
   'gd.ml-orbit.predict.title': '¿Altura o plano?',
   'gd.ml-orbit.predict.body':
@@ -27,25 +27,25 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-orbit.predict.ok': 'Anotado. Los pasos siguientes lo miden.',
   'gd.ml-orbit.dv.title': 'Lo que cuesta el encuentro',
   'gd.ml-orbit.dv.body':
-    'Calcula la misión. ¿Cuánto cuestan juntos los dos impulsos del encuentro, en m/s? Lo da la tabla «En órbita terrestre».',
+    'Elige una altitud para el depósito en el plan y calcula la misión. ¿Cuánto cuestan juntos los dos impulsos del encuentro, en m/s? Lee la fila «El encuentro, ambos impulsos» de la tabla «En órbita terrestre». Luego di en una frase qué limita lo bien que puedes leer ese número; lo escribirás en el último paso.',
   'gd.ml-orbit.dv.ok':
-    'Correcto: {value} m/s, dos impulsos de más o menos la mitad cada uno. Subir un poco en órbita baja es barato.',
+    'Correcto: {value} m/s, dos impulsos de más o menos la mitad cada uno.',
   'gd.ml-orbit.wait.title': 'La espera',
   'gd.ml-orbit.wait.body':
     'El depósito debe ir por delante de la nave el ángulo justo cuando empieza la transferencia. ¿Cuánto espera la nave en la órbita de estacionamiento antes del primer impulso, en minutos?',
   'gd.ml-orbit.wait.ok':
-    'Correcto: {value} minutos. La órbita más baja es más rápida, así que la nave le gana terreno al depósito hasta que el ángulo llega.',
-  'gd.ml-orbit.compare.title': 'Altura o plano: medido',
-  'gd.ml-orbit.compare.body':
-    'La misma tabla dice cuánto costaría girar 5 grados el plano de la órbita del depósito. ¿Qué cuesta más?',
-  'gd.ml-orbit.compare.opt.climb': 'La subida al depósito',
-  'gd.ml-orbit.compare.opt.turn': 'Girar el plano 5 grados',
-  'gd.ml-orbit.compare.opt.same': 'Más o menos lo mismo',
-  'gd.ml-orbit.compare.ok':
-    'Correcto. Un cambio de plano hace girar toda la velocidad orbital, 7,7 km/s en órbita baja: 5 grados de ella son 2 v sen(2,5°). Una subida pequeña cuesta una fracción de eso; solo una muy grande cuesta más. Por eso un centro de lanzamiento elige el plano de sus órbitas.',
+    'Correcto: {value} minutos. Las dos órbitas tienen periodos distintos, así que la nave le gana terreno al depósito, o se queda atrás, hasta que el ángulo llega.',
+  'gd.ml-orbit.compareAt.title': 'Altura o plano: tus ejecuciones',
+  'gd.ml-orbit.compareAt.body':
+    'Calcula la misión con dos altitudes distintas del depósito. Luego, para el plan que calculaste en último lugar, lee «El encuentro, ambos impulsos» frente a «Girar el plano de la órbita del depósito 5 grados costaría» en la tabla «En órbita terrestre». ¿Qué cuesta más?',
+  'gd.ml-orbit.compareAt.opt.climb': 'La subida al depósito',
+  'gd.ml-orbit.compareAt.opt.turn': 'Girar el plano 5 grados',
+  'gd.ml-orbit.compareAt.opt.same': 'Más o menos lo mismo',
+  'gd.ml-orbit.compareAt.ok':
+    'Correcto. A {alt} km la subida cuesta {climb} m/s y girar el plano 5 grados cuesta {turn} m/s. Un cambio de plano hace girar toda la velocidad orbital, unos 7,7 km/s en órbita baja: 5 grados de ella son 2 v sen(2,5°), y casi no cambia con la altura. Una subida cuesta más cuanto más alto el depósito, y con esta órbita de estacionamiento las dos cuestan lo mismo cerca de {cross} km.',
   'gd.ml-orbit.phase.title': 'Sin esperar',
   'gd.ml-orbit.phase.body':
-    'Cambia en el plan el adelanto del depósito para que la espera sea de menos de 10 minutos, y vuelve a calcular. El adelanto que necesita la transferencia está en la tabla.',
+    'Cambia en el plan el adelanto del depósito para que la espera sea de menos de 10 minutos, y vuelve a calcular. La fila «Adelanto del depósito que necesita la transferencia» de la tabla «En órbita terrestre» es la que hay que mirar; prueba un adelanto propio.',
   'gd.ml-orbit.phase.ok':
     'Hecho: el depósito parte ahora justo por delante de donde lo necesita la transferencia.',
   'gd.ml-orbit.waitAgain.title': 'La espera ahora',
@@ -55,6 +55,10 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-orbit.limits.body':
     'Aquí la Tierra es un punto. Su abultamiento ecuatorial gira el plano de una órbita baja varios grados al día, y la tenue atmósfera a 300 km hace bajar una órbita por rozamiento; ambas cosas importan en un encuentro real, y ninguna está en el modelo. Los impulsos son instantáneos. El encuentro en sí lo vuela el núcleo en 3-D validado en los casos de referencia (S2), y las dos naves se encuentran con un error de una parte en un billón.',
   'gd.ml-orbit.limits.ok': '',
+  'gd.ml-orbit.explain.title': 'Con tus palabras',
+  'gd.ml-orbit.explain.body':
+    '¿Qué cuesta más aquí, subir al depósito o girar el plano 5 grados, y cómo dependió de la altitud que elegiste? Di qué limita el coste que leíste en la tabla, y una cosa que este modelo deja fuera.',
+  'gd.ml-orbit.explain.ok': 'Anotado para tu profesor.',
 
   'gd.ml-window.title': 'Rumbo a Marte: la ventana de lanzamiento',
   'gd.ml-window.summary':
@@ -74,11 +78,11 @@ export const ES_MISSIONLABGUIDES = {
     'Calcula la ventana en la sección «La ventana de lanzamiento de 2026»: unas 19 000 transferencias de Lambert, en el Worker.',
   'gd.ml-window.open.ok':
     'Hecho: la ventana está dibujada, y debajo aparecen cuatro candidatas.',
-  'gd.ml-window.best.title': 'El día más barato',
-  'gd.ml-window.best.body':
-    'Haz de la celda más barata el plan: pulsa «Usar esta» junto a «La más barata en delta-v». La fecha de salida y el tiempo de vuelo cambian, y la misión se vuelve a calcular.',
-  'gd.ml-window.best.ok':
-    'Hecho: el plan sale ahora el día más barato de la ventana.',
+  'gd.ml-window.pick.title': 'Tu día de salida',
+  'gd.ml-window.pick.body':
+    'Elige en el plan una fecha de salida y un tiempo de vuelo distintos de los que trae al abrirse, y calcula la misión. ¿Cuánto cuesta tu elección por encima de la celda más barata, en m/s? Suma el «Impulso de salida» y el «Impulso de captura» de la tabla «El diseño por cónicas empalmadas», y resta «Ambos impulsos» de la fila «La más barata en delta-v» de la lista de la ventana. Luego di en una frase qué limita lo fino que la ventana te deja elegir o leer esto.',
+  'gd.ml-window.pick.ok':
+    'Correcto: {value} m/s más que la celda más barata. Cada celda de la ventana es un viaje que se podría volar; el extra es lo que cuestan tu día y tu tiempo de vuelo.',
   'gd.ml-window.c3.title': 'C3',
   'gd.ml-window.c3.body':
     '¿Cuál es el C3 de la salida, en km²/s²? Es el cuadrado de la velocidad de exceso que debe dar la salida, y con él se clasifican los lanzadores.',
@@ -86,7 +90,7 @@ export const ES_MISSIONLABGUIDES = {
     'Correcto: {value} km²/s². Los círculos modelo de la página de diagnóstico dan el mismo C3 en cada oportunidad; el real depende de en qué punto de sus órbitas excéntricas e inclinadas estén los planetas.',
   'gd.ml-window.fast.title': 'Un viaje más rápido',
   'gd.ml-window.fast.body':
-    'Mira la ventana hacia los 200 días de vuelo. Comparado con la transferencia más barata, el viaje de 200 días más barato cuesta…',
+    'Volvamos a «¿Barato y rápido?». Mira la ventana hacia los 200 días de vuelo. Comparado con la transferencia más barata, el viaje de 200 días más barato cuesta…',
   'gd.ml-window.fast.opt.more': 'más',
   'gd.ml-window.fast.opt.about': 'más o menos lo mismo',
   'gd.ml-window.fast.opt.less': 'menos',
@@ -105,6 +109,10 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-window.limits.body':
     'Cada celda es una transferencia de dos cuerpos entre los centros de los planetas, con el impulso de una cónica empalmada en cada extremo: la parte siguiente la vuela directamente y ve lo que eso deja fuera. Las posiciones son las del JPL, ajustadas con unos pocos km de error (la tabla está en MISSION_LAB.md). La ventana muestra una oportunidad; el paquete abarca de 2025 a 2045.',
   'gd.ml-window.limits.ok': '',
+  'gd.ml-window.explain.title': 'Con tus palabras',
+  'gd.ml-window.explain.body':
+    '¿Cuánto costó tu elección de día, y por qué el día más barato no siempre es el que hay que elegir? Di qué limita los números que leíste en la ventana, y una cosa que una misión real tendría en cuenta y la ventana deja fuera.',
+  'gd.ml-window.explain.ok': 'Anotado para tu profesor.',
 
   'gd.ml-cruise.title':
     'En el camino: la cónica empalmada frente al vuelo directo',
@@ -128,17 +136,17 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-cruise.fly.ok': 'Hecho.',
   'gd.ml-cruise.miss.title': 'El error',
   'gd.ml-cruise.miss.body':
-    '¿A qué distancia de Marte está la nave en la llegada prevista, en millones de km?',
+    '¿A qué distancia de Marte está la nave en la llegada prevista, en millones de km? Luego di en una frase qué limita lo bien que puedes leer esa distancia; la usarás en tu explicación.',
   'gd.ml-cruise.miss.ok':
     'Correcto: {value} millones de km, varias veces la distancia a la Luna, aunque cada pieza del diseño era exacta.',
   'gd.ml-cruise.test.title': 'Prueba el propio diseño',
   'gd.ml-cruise.test.body':
     'Desmarca todos los planetas y parte del centro de la Tierra, como hace la elipse de la cónica empalmada. Calcula.',
   'gd.ml-cruise.test.ok':
-    'Hecho: con el Sol solo y desde el centro de la Tierra, la nave llega a unos metros. La elipse era correcta; el error viene de otra cosa.',
+    'Hecho. Ahora lee «Distancia a Marte en la llegada prevista» y compárala con tu primer vuelo.',
   'gd.ml-cruise.diagnose.title': 'Por qué falla',
   'gd.ml-cruise.diagnose.body':
-    'Vuelve a marcar los planetas uno a uno y prueba ambos puntos de partida. ¿Qué causa la mayor parte del error?',
+    'Calcula una vez con Venus, Marte y Júpiter marcados y la Tierra sin marcar, partiendo del centro de la Tierra, y otra sin ningún planeta marcado, partiendo de la órbita del depósito. ¿Cuál de las dos mueve más la llegada? ¿Qué causa la mayor parte del error?',
   'gd.ml-cruise.diagnose.opt.integration': 'El error de la integración',
   'gd.ml-cruise.diagnose.opt.planets':
     'La atracción de Venus, Marte y Júpiter en el camino',
@@ -146,11 +154,13 @@ export const ES_MISSIONLABGUIDES = {
     'La atracción de la Tierra sobre una nave que sale de una órbita real, que la cónica empalmada termina en su esfera de influencia',
   'gd.ml-cruise.diagnose.opt.mars': 'La atracción de Marte al llegar',
   'gd.ml-cruise.diagnose.ok':
-    'Correcto. Desde el centro de la Tierra, los otros planetas mueven la llegada menos de 100 000 km. Saliendo de una órbita real, la Tierra sigue atrayendo tras la esfera de influencia y el Sol atrae dentro de ella, y la llegada se mueve millones.',
+    'Correcto. Desde el centro de la Tierra Venus, Marte y Júpiter movieron tu llegada {planets} km, y partir de la órbita del depósito la movió {start} km. La Tierra sigue atrayendo tras acabar la esfera de influencia de la cónica empalmada, y el Sol atrae dentro de ella. Con el Sol solo, desde el centro de la Tierra, la nave llega a unos metros: la elipse era correcta.',
   'gd.ml-cruise.explain.title': 'Explícalo',
   'gd.ml-cruise.explain.body':
-    'Con tus palabras: ¿por qué la nave de la cónica empalmada falla Marte, y por qué los diseñadores de misiones siguen partiendo de una cónica empalmada?',
+    'Con tus palabras: ¿por qué la nave de la cónica empalmada falla Marte, y por qué los diseñadores de misiones siguen partiendo de una cónica empalmada? Di qué limita el error que leíste.',
   'gd.ml-cruise.explain.ok': 'Anotado para tu profesor.',
+  'gd.ml-cruise.explain.rubric':
+    'Para el profesor, sin calificar: una respuesta completa nombra dos cosas. La cónica empalmada termina la atracción de la Tierra en la esfera de influencia y empieza allí la del Sol, mientras que una salida real siente ambas, así que la llegada se mueve millones de km; y los diseñadores siguen partiendo de ella porque es exacta en su propio modelo, barata de explorar y el punto de partida del vuelo integrado. Una buena respuesta dice también qué limita el error leído: las cifras mostradas.',
   'gd.ml-cruise.correct.title': 'Corrige la trayectoria',
   'gd.ml-cruise.correct.body':
     'Marca «Corregir la trayectoria» el día 30, con los cuatro planetas marcados y la salida desde la órbita del depósito, y calcula. La corrección vuelve a apuntar una y otra vez hasta que la nave llega a menos de 100 km.',

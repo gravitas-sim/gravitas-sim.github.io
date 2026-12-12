@@ -36,8 +36,10 @@ import {
   departurePeriapsis,
   planProblems,
   propellant,
+  statesFrom,
   G0,
 } from '../js/mission/solar.js';
+import { computeWindow } from '../js/mission/window.js';
 import { handle, labWindowProblems } from '../js/mission/labCore.js';
 import { LAB_CASES } from '../js/mission/labReferences.js';
 import { runCase } from '../js/mission/references.js';
@@ -48,9 +50,16 @@ import {
   evaluate,
   parseAnswer,
   answerReadings,
+  crossAltitude,
+  diagnosis,
+  extraCost,
+  noteRun,
   stepsOn,
+  turnCost,
   wordCount,
 } from '../js/mission/lab/curriculum.js';
+import { reportOf } from '../js/mission/lab/guidePanel.js';
+import { valid } from './jsonSchemaSubset.js';
 import {
   MISSION_LAB_KEY,
   MISSION_LAB_SUITE,
@@ -411,9 +420,13 @@ describe('the guides', () => {
     expect(evaluate(dv, state, String(right + 5)).passed).toBe(false);
     expect(evaluate(dv, state, 'fifty').passed).toBe(false);
     expect(evaluate(dv, { ...state, mission: null }, '57').passed).toBe(false);
-    const compare = orbit.steps.find(s => s.id === 'compare');
-    expect(correctOption(compare, state)).toBe('turn');
-    expect(evaluate(compare, state, 'climb').passed).toBe(false);
+    const compare = orbit.steps.find(s => s.id === 'compareAt');
+    const two = noteRun(noteRun([], state), {
+      ...state,
+      plan: { ...state.plan, depot: { ...state.plan.depot, altitude: 500 } },
+    });
+    expect(correctOption(compare, state, two)).toBe('turn');
+    expect(evaluate(compare, state, 'climb', two).passed).toBe(false);
     const predict = orbit.steps.find(s => s.id === 'predict');
     expect(evaluate(predict, state, 'climb').passed).toBe(true);
     expect(evaluate(predict, state, 'nonsense').passed).toBe(false);
@@ -469,6 +482,325 @@ describe('the guides', () => {
     expect(key.startsWith('%PDF')).toBe(true);
     expect(guide).toContain('Explain \\(recorded\\)');
     expect(key).toContain('Written;');
+  });
+});
+
+describe('the guides read the reader’s own choices', () => {
+  const [orbit, win, cruise] = GUIDES;
+  const step = (g, id) => g.steps.find(s => s.id === id);
+  const at = (patch, from = DEFAULT_PLAN) => {
+    const plan = { ...clone(from), ...clone(patch) };
+    return { plan, mission: computeMission(eph, plan), window: null };
+  };
+
+  test('a different depot altitude is graded from the reader’s own plan, once two are run', () => {
+    const compare = step(orbit, 'compareAt');
+    const low = at({});
+    const high = at({ depot: { altitude: 1800, phaseDeg: 17 } });
+    let runs = noteRun([], low);
+    // One altitude is not a comparison.
+    expect(evaluate(compare, low, 'turn', runs)).toEqual({
+      passed: false,
+      blocked: 'twoAltitudes',
+    });
+    runs = noteRun(runs, high);
+    expect(correctOption(compare, high, runs)).toBe('climb');
+    expect(evaluate(compare, high, 'climb', runs).passed).toBe(true);
+    expect(evaluate(compare, high, 'turn', runs).passed).toBe(false);
+    // The same two runs, the reader back at the first plan: graded there.
+    expect(evaluate(compare, low, 'turn', runs).passed).toBe(true);
+    expect(evaluate(compare, low, 'climb', runs).passed).toBe(false);
+    // The words name the altitude's own costs and the crossing.
+    const words = compare.extra(high);
+    expect(words.alt).toBe(1800);
+    expect(words.climb).toBe(Math.round(high.mission.rendezvous.total * 1000));
+    expect(words.turn).toBe(Math.round(turnCost(high)));
+    expect(words.cross).toBe(Math.round(crossAltitude(300)));
+  });
+
+  test('the climb crosses the 5-degree turn where the model says it does', () => {
+    const cross = crossAltitude(300);
+    expect(cross).toBeGreaterThan(1400);
+    expect(cross).toBeLessThan(1700);
+    const cost = altitude => {
+      const s = at({ depot: { altitude, phaseDeg: 17 } });
+      return [s.mission.rendezvous.total * 1000, turnCost(s)];
+    };
+    const [c1, t1] = cost(Math.floor(cross) - 20);
+    const [c2, t2] = cost(Math.ceil(cross) + 20);
+    expect(c1).toBeLessThan(t1);
+    expect(c2).toBeGreaterThan(t2);
+  });
+
+  test('"No waiting" needs a lead the reader changed, and the reader’s own lead passes', () => {
+    const phase = step(orbit, 'phase');
+    const s = at({ depot: { altitude: 1200, phaseDeg: 17 } });
+    // At 1200 km the opening lead already waits under ten minutes: not done.
+    expect(s.mission.rendezvous.wait).toBeLessThan(600);
+    expect(phase.check(s)).toBe(false);
+    const own = at({ depot: { altitude: 1200, phaseDeg: 16 } });
+    expect(phase.check(own)).toBe(true);
+    // And "Show me" still gets there from any altitude.
+    const shown = at({ depot: { ...s.plan.depot, ...phase.go(s).depot } });
+    expect(phase.check(shown)).toBe(true);
+  });
+
+  describe('the window', () => {
+    const window = computeWindow(
+      { ...DEFAULT_WINDOW, fromAltitude: 400, toAltitude: 400 },
+      { states: statesFrom(eph) }
+    );
+    const pick = step(win, 'pick');
+    const on = (date, tofDays) => ({
+      ...at({ depart: { date, tofDays } }),
+      window,
+    });
+
+    test('a different date is graded from the reader’s own plan', () => {
+      const s = on('2026-10-20', 300);
+      const row =
+        (window.options.departSteps, 49 * window.options.tofSteps + 75);
+      expect(window.cellStatus[row]).toBe(0);
+      // The cell of that date and flight time is the plan's own total.
+      const extra = (window.total[row] - window.best.total) * 1000;
+      expect(extra).toBeGreaterThan(100);
+      expect(extraCost(s)).toBeCloseTo(extra, 6);
+      expect(evaluate(pick, s, String(extra.toFixed(1))).passed).toBe(true);
+      expect(evaluate(pick, s, '0').passed).toBe(false);
+      // A decimal comma, as the lab writes it in Spanish.
+      expect(evaluate(pick, s, extra.toFixed(1).replace('.', ',')).passed).toBe(
+        true
+      );
+    });
+
+    test('the opening plan, a stale window and a date outside it are not read', () => {
+      expect(evaluate(pick, on('2026-11-01', 309), '0').blocked).toBe(
+        'pickOther'
+      );
+      expect(
+        evaluate(pick, { ...on('2026-10-20', 300), window: null }, '1').blocked
+      ).toBe('drawWindow');
+      const stale = on('2026-10-20', 300);
+      stale.plan.depot.altitude = 800;
+      stale.mission = computeMission(eph, stale.plan);
+      expect(evaluate(pick, stale, '1').blocked).toBe('windowStale');
+      expect(evaluate(pick, on('2027-06-01', 300), '1').blocked).toBe(
+        'insideWindow'
+      );
+      expect(evaluate(pick, on('2026-10-20', 420), '1').blocked).toBe(
+        'insideWindow'
+      );
+    });
+
+    test('"Show me" takes the cheapest cell, as "Use this" does, and its extra is nothing', () => {
+      const s = on('2026-10-20', 300);
+      const plan = { ...s.plan, ...pick.go(s) };
+      const shown = { ...s, plan, mission: computeMission(eph, plan) };
+      expect(plan.depart).toEqual({ date: '2026-11-01', tofDays: 310 });
+      expect(Math.abs(extraCost(shown))).toBeLessThan(1e-6);
+      expect(evaluate(pick, shown, '0').passed).toBe(true);
+    });
+
+    test('"cheap and fast?" is settled by the window, and names the prediction', () => {
+      const fast = step(win, 'fast');
+      const s = on('2026-11-01', 310);
+      expect(fast.resolves.step).toBe('predict');
+      expect(fast.resolves.settle(s)).toBe('no');
+      expect(
+        win.steps.find(x => x.id === fast.resolves.step).options
+      ).toContain('no');
+    });
+  });
+
+  describe('the cruise', () => {
+    const flown = (bodies, start) => at({ direct: { bodies, start } });
+    const diagnose = step(cruise, 'diagnose');
+    const ALL = ['venus', 'earth', 'mars', 'jupiter'];
+
+    test('the diagnosis follows the reader’s tick and untick runs', () => {
+      let runs = [];
+      for (const s of [flown(ALL, 'periapsis'), flown([], 'center')])
+        runs = noteRun(runs, s);
+      // Not before the two runs that tell them apart.
+      expect(diagnose.needs(null, runs)).toBe('tryBoth');
+      expect(diagnose.needs(null, noteRun([], flown(ALL, 'periapsis')))).toBe(
+        'runTest'
+      );
+      runs = noteRun(runs, flown(['venus', 'mars', 'jupiter'], 'center'));
+      runs = noteRun(runs, flown([], 'periapsis'));
+      const d = diagnosis(runs);
+      expect(d.option).toBe('earth');
+      // The reference case D1 is the cross-check: the planets move the
+      // arrival by under 2e5 km, the Earth's pull by over 1e6 km.
+      expect(d.byPlanets).toBeLessThan(2e5);
+      expect(d.byStart).toBeGreaterThan(1e6);
+      const state = flown(ALL, 'periapsis');
+      expect(evaluate(diagnose, state, 'earth', runs).passed).toBe(true);
+      expect(evaluate(diagnose, state, 'planets', runs).passed).toBe(false);
+      expect(evaluate(diagnose, state, 'earth', []).blocked).toBe('runTest');
+    });
+
+    test('and says what the reader’s runs showed, not a stored fact', () => {
+      const base = { alt: 400, at: 'd', fixed: false };
+      const runs = [
+        { ...base, bodies: '', start: 'center', miss: 0 },
+        {
+          ...base,
+          bodies: 'jupiter mars venus',
+          start: 'center',
+          miss: 900000,
+        },
+        { ...base, bodies: '', start: 'periapsis', miss: 50000 },
+      ];
+      expect(diagnosis(runs).option).toBe('planets');
+      expect(diagnose.extra(null, runs)).toEqual({
+        planets: 900000,
+        start: 50000,
+      });
+    });
+
+    test('"within meters" waits for the diagnosis, and the miss settles its prediction', () => {
+      expect(EN_MISSIONLABGUIDES['gd.ml-cruise.test.ok']).not.toMatch(/meters/);
+      expect(EN_MISSIONLABGUIDES['gd.ml-cruise.diagnose.ok']).toMatch(
+        /within meters/
+      );
+      const miss = step(cruise, 'miss');
+      expect(miss.resolves.settle(flown(ALL, 'periapsis'))).toBe('km1e6');
+      expect(cruise.steps.filter(s => s.kind === 'explain')).toHaveLength(1);
+    });
+  });
+
+  test('every mission guide has exactly one written reflection', () => {
+    for (const g of GUIDES)
+      expect(g.steps.filter(s => s.kind === 'explain')).toHaveLength(1);
+    expect(step(orbit, 'explain').minWords).toBe(25);
+    expect(step(win, 'explain').minWords).toBe(25);
+    expect(EN_MISSIONLABGUIDES['gd.ml-cruise.explain.rubric']).toBeTruthy();
+    expect(ES_MISSIONLABGUIDES['gd.ml-cruise.explain.rubric']).toBeTruthy();
+  });
+
+  test('every retired step names a live successor, and says what it asked in both languages', () => {
+    for (const g of GUIDES)
+      for (const [id, r] of Object.entries(g.retired ?? {})) {
+        expect(g.steps.some(s => s.id === id)).toBe(false);
+        expect(g.steps.some(s => s.id === r.to)).toBe(true);
+        expect(r.release).toMatch(/^\d+\.\d+/);
+        expect(r.was.en.trim()).toBeTruthy();
+        expect(r.was.es.trim()).toBeTruthy();
+      }
+    expect(Object.keys(orbit.retired)).toEqual(['compare']);
+    expect(Object.keys(win.retired)).toEqual(['best']);
+  });
+});
+
+describe('the report', () => {
+  const fixture = name =>
+    JSON.parse(readFileSync(`tests/fixtures/mission-lab/${name}.json`, 'utf8'));
+  const schema = JSON.parse(
+    readFileSync('sdk/schemas/mission-lab-report-1.schema.json', 'utf8')
+  );
+  const state = {
+    plan: clone(DEFAULT_PLAN),
+    mission: computeMission(eph, clone(DEFAULT_PLAN)),
+    window: computeWindow(
+      { ...DEFAULT_WINDOW, fromAltitude: 400, toAltitude: 400 },
+      { states: statesFrom(eph) }
+    ),
+  };
+  const progress = {
+    'ml-orbit': fixture('old-progress-orbit-intro'),
+    'ml-window': fixture('old-progress-window-intro'),
+  };
+  const make = (extra = {}) =>
+    reportOf({
+      state,
+      path: 'intro',
+      language: 'en',
+      name: 'A. Student',
+      progressOf: g => ({ ...(progress[g.id] ?? {}), ...(extra[g.id] ?? {}) }),
+    });
+
+  test('an old report still validates, and stays format version 1', () => {
+    const old = fixture('old-report-1');
+    expect(valid(schema, old)).toBe(true);
+    expect(old.formatVersion).toBe(1);
+    expect(make().formatVersion).toBe(1);
+    expect(valid(schema, make())).toBe(true);
+    // Every field an old reader knew is still where it was.
+    const fresh = make();
+    for (const k of ['format', 'notFor', 'language', 'name', 'plan'])
+      expect(fresh[k]).toEqual(k === 'name' ? 'A. Student' : fresh[k]);
+    expect(Object.keys(old.guides[0].steps[0]).sort()).toEqual([
+      'input',
+      'kind',
+      'passed',
+      'shown',
+      'step',
+    ]);
+  });
+
+  test('old saved answers keep their old ids and their old meaning', () => {
+    const r = make();
+    const orbit = r.guides.find(g => g.guide === 'ml-orbit');
+    expect(orbit.earlier).toEqual([
+      {
+        step: 'compare',
+        kind: 'earlier',
+        input: 'turn',
+        passed: true,
+        shown: false,
+        to: 'compareAt',
+        release: '3.4',
+        was: GUIDES[0].retired.compare.was,
+      },
+    ]);
+    const win = r.guides.find(g => g.guide === 'ml-window');
+    expect(win.earlier[0]).toMatchObject({
+      step: 'best',
+      to: 'pick',
+      shown: true,
+    });
+    // The new step under its new id starts unanswered: nothing is re-marked.
+    expect(orbit.steps.find(s => s.step === 'compareAt')).toMatchObject({
+      input: null,
+      passed: false,
+    });
+    expect(orbit.steps.some(s => s.step === 'compare')).toBe(false);
+    // The guide with nothing retired in its saved record has no `earlier`.
+    expect(r.guides.find(g => g.guide === 'ml-cruise').earlier).toBeUndefined();
+  });
+
+  test('a step that settles a prediction shows the choice beside the result', () => {
+    const r = make();
+    const row = (g, id) =>
+      r.guides.find(x => x.guide === g).steps.find(s => s.step === id);
+    expect(row('ml-orbit', 'compareAt')).toMatchObject({
+      predicted: { step: 'predict', choice: 'climb' },
+      measured: { choice: 'turn' },
+    });
+    expect(row('ml-window', 'fast')).toMatchObject({
+      predicted: { step: 'predict', choice: 'yes' },
+      measured: { choice: 'no' },
+    });
+    const miss = row('ml-cruise', 'miss');
+    expect(miss.predicted).toEqual({ step: 'predict', choice: null });
+    expect(miss.measured).toBeUndefined();
+    const made = make({
+      'ml-cruise': { predict: { input: 'km1e5', passed: true } },
+    });
+    expect(
+      made.guides
+        .find(g => g.guide === 'ml-cruise')
+        .steps.find(s => s.step === 'miss')
+    ).toMatchObject({
+      predicted: { choice: 'km1e5' },
+      measured: { choice: 'km1e6', value: state.mission.direct.missKm / 1e6 },
+    });
+  });
+
+  test('the report has no clock, and the same answers make the same bytes', () => {
+    expect(JSON.stringify(make())).toBe(JSON.stringify(make()));
+    expect(JSON.stringify(make())).not.toMatch(/20\d\d-\d\d-\d\dT/);
   });
 });
 
