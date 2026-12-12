@@ -31,12 +31,12 @@
       .res-grid.is-compact { gap: var(--space-2, 0.5rem); }
       .is-compact .res-card.is-investigation { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: var(--space-2, 0.5rem) var(--space-4, 1rem); padding: var(--space-3, 0.75rem) var(--space-4, 1rem); }
       .is-compact .res-card .res-sub { margin: 0; }
-      .is-compact .res-card .res-meta { margin-top: var(--space-2, 0.5rem) !important; }
       .is-compact .res-actions { flex-direction: row; flex-wrap: wrap; align-items: center; }
       .is-compact .res-actions > .ui-button { align-self: auto; flex: 0 1 auto; }
       .is-compact .res-more { flex: 1 1 18rem; margin-top: 0; }
       .is-compact .res-more[open] { flex-basis: 100%; }
-      .is-compact .res-card > .res-meta { grid-column: 1 / -1; margin-top: 0 !important; }
+      .res-stamp { margin: 0; font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: 0.06em; text-transform: uppercase; }
+      .is-compact .res-card > .res-stamp { grid-column: 1 / -1; }
       @media (max-width: 900px) {
         .is-compact .res-card.is-investigation { grid-template-columns: minmax(0, 1fr); }
       }

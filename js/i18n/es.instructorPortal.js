@@ -31,18 +31,18 @@ export const ES_INSTRUCTORPORTAL = {
     'Todas las investigaciones lado a lado: tema, duración, dificultad, dónde encajan en un curso, requisitos previos y objetivos.',
   'ipo.gen.exoplanet.name': 'Guía docente del Observatorio de exoplanetas',
   'ipo.gen.exoplanet.text':
-    'Las cinco investigaciones guiadas con curvas de luz reales de TESS en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
+    'Las investigaciones guiadas con curvas de luz reales de TESS en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
   'ipo.gen.exoplanetKey.name':
     'Clave de respuestas del Observatorio de exoplanetas',
   'ipo.gen.exoplanetKey.text':
-    'Cada paso de las cinco investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
+    'Cada paso de las investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
   'ipo.gen.populations.name': 'Guía docente: las estrellas y sus poblaciones',
   'ipo.gen.populations.text':
-    'Las cinco investigaciones guiadas con datos reales de SDSS, SEGUE y TESS y modelos MIST en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
+    'Las investigaciones guiadas con datos reales de SDSS, SEGUE y TESS y modelos MIST en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
   'ipo.gen.populationsKey.name':
     'Clave de respuestas: las estrellas y sus poblaciones',
   'ipo.gen.populationsKey.text':
-    'Cada paso de las cinco investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
+    'Cada paso de las investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
   'ipo.teaching.name': 'Enseñar con Gravitas',
   'ipo.teaching.text':
     'El ciclo de enseñanza, seis demostraciones que se pueden ejecutar en la propia página y cinco formas de usarlo en un curso. Pública y traducida: es la página que conviene enviar a un colega, a un departamento o a un comité curricular.',
