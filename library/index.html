@@ -275,6 +275,31 @@
         min-height: 44px;
         box-sizing: border-box;
       }
+      /* A sequence folds the Find card behind its own heading: one button,
+         closed, so the path begins the page (js/libraryPage.js foldFind). */
+      #libFind .lib-find-toggle {
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        width: 100%;
+        text-align: start;
+      }
+      .lib-find-toggle::after {
+        content: '';
+        flex: none;
+        width: 0.5em;
+        height: 0.5em;
+        margin-inline-end: var(--space-1);
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-25%) rotate(45deg);
+      }
+      .lib-find-toggle[aria-expanded='true']::after {
+        transform: translateY(25%) rotate(-135deg);
+      }
+      #libFind.is-folded > h2 {
+        margin-bottom: 0;
+      }
       .lib-find-actions {
         display: flex;
         flex-wrap: wrap;
@@ -451,7 +476,20 @@ try {
       </section>
 
       <section class="ui-card" id="libFind" aria-labelledby="libFindTitle">
-        <h2 id="libFindTitle" data-i18n="lib.find.title">Find something</h2>
+        <h2 id="libFindTitle">
+          <span id="libFindName" data-i18n="lib.find.title">Find something</span>
+          <button
+            type="button"
+            class="ui-link lib-find-toggle"
+            id="libFindToggle"
+            aria-expanded="false"
+            aria-controls="libFindBody"
+            hidden
+          >
+            <span data-i18n="lib.find.title">Find something</span>
+          </button>
+        </h2>
+        <div id="libFindBody">
         <div class="ui-grid is-end lib-find">
           <label class="ui-field">
             <span data-i18n="lib.search">Search</span>
@@ -536,6 +574,7 @@ try {
             </label>
           </div>
         </details>
+        </div>
       </section>
 
       <p id="libCount" class="ui-hint" role="status" aria-live="polite"></p>

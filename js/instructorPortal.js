@@ -17,16 +17,10 @@
 // the manifest from an authenticated endpoint instead; nothing else changes.
 // =============================================================================
 
-// The manifest, not the lessons: this page lists titles, durations and step
-// counts, and pulling in 225KB of lesson text to render a filter and ten cards
-// would be the same mistake the student-facing browser used to make.
 import { MANIFEST as INVESTIGATIONS } from './data/investigations/registry.js';
-import { ACTIVITIES } from './data/activities.js';
-import { activityTeachingFor } from './data/activityTeaching.js';
-import { activityHash } from './activities/activityBridge.js';
-import { EN_TEACHING } from './i18n/en.teaching.js';
-import { INSTRUCTOR_CONTENT } from './data/instructorContent.js';
 import { KEY_INSTRUCTOR_KEY } from './names.js';
+import { renderDashboard } from './instructorPortalView.js';
+import { t, loadLanguage } from './instructorPortalText.js';
 
 /** Where the encrypted bundle lives. */
 const PAYLOAD_URL = '/instructors/materials.enc.json';
@@ -168,8 +162,6 @@ function fileUrl(file) {
   return file._url;
 }
 
-const byId = id => manifest?.files.find(f => f.id === id) ?? null;
-
 /** Hand a decrypted document to the browser. */
 function download(file) {
   const a = document.createElement('a');
@@ -178,7 +170,7 @@ function download(file) {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  announce(`${file.name} downloaded.`);
+  announce(t('ipo.status.downloaded', { name: file.name }));
 }
 
 // --- Download all, as a ZIP ---------------------------------------------------
@@ -301,7 +293,7 @@ function downloadAll() {
   // machine, and a button that does nothing visible for that long reads as
   // broken. Said out loud as well as shown, because the person most likely to
   // be unsure is the one who cannot see the cursor change.
-  announce(`Preparing ${manifest.files.length} documents…`);
+  announce(t('ipo.status.preparing', { n: manifest.files.length }));
   const entries = manifest.files.map(f => ({
     path: f.investigation ? `${folderFor(f.investigation)}/${f.name}` : f.name,
     bytes: b64ToBytes(f.bytes),
@@ -314,463 +306,15 @@ function downloadAll() {
   document.body.appendChild(a);
   a.click();
   a.remove();
-  announce(`All ${manifest.files.length} documents downloaded as a ZIP.`);
+  announce(t('ipo.status.zipDone', { n: manifest.files.length }));
 }
 
-// --- Dashboard ----------------------------------------------------------------
-
-const GENERAL = [
-  {
-    id: 'adopters-guide',
-    name: 'Adopter’s Guide',
-    text: 'What Gravitas is, who it is for, how to assign it, what is graded automatically, technical requirements and accessibility.',
-  },
-  {
-    id: 'curriculum-map',
-    name: 'Curriculum Map',
-    text: 'Every investigation side by side: topic, timing, difficulty, where it fits in a course, prerequisites and objectives.',
-  },
-  {
-    id: 'exoplanet-observatory-guide',
-    name: 'Exoplanet Observatory Guide',
-    text: 'The five guided investigations with real TESS light curves in /observatory/: curriculum map, data and licenses, teaching notes and assignment sheets.',
-  },
-  {
-    id: 'exoplanet-observatory-key',
-    name: 'Exoplanet Observatory Answer Key',
-    text: 'Every step of the five investigations, answered from a reference run on the same data.',
-  },
-  {
-    id: 'populations-observatory-guide',
-    name: 'Stellar Populations Guide',
-    text: 'The five guided investigations with real SDSS, SEGUE and TESS data and MIST models in /observatory/: curriculum map, data and licenses, teaching notes and assignment sheets.',
-  },
-  {
-    id: 'populations-observatory-key',
-    name: 'Stellar Populations Answer Key',
-    text: 'Every step of the five investigations, answered from a reference run on the same data.',
-  },
-];
-
-/** Approximate minutes, for the duration filter. */
-function minutesOf(duration) {
-  const nums = String(duration).match(/\d+/g)?.map(Number) ?? [];
-  return nums.length ? nums[nums.length - 1] : 0;
-}
-
-let activeFilter = 'all';
-let searchTerm = '';
+// --- Status -------------------------------------------------------------------
 
 /** A message for the polite status line, or '' to clear it. */
 function announce(message) {
   const el = $('downloadStatus');
   if (el) el.textContent = message;
-}
-
-/**
- * The eight activity documents, one card per activity and one row per format.
- *
- * They were only ever reachable through the 54-document ZIP. An instructor
- * planning one period wants one guide and one worksheet, and had to download
- * every answer key in the catalog to get them.
- */
-function renderActivities() {
-  const list = $('activityResources');
-  if (!list) return;
-  list.innerHTML = '';
-  let documents = 0;
-
-  for (const activity of ACTIVITIES) {
-    const lesson = INVESTIGATIONS.find(i => i.id === activity.lesson);
-    const title = EN_TEACHING[activity.titleId] || activity.id;
-    const guide = byId(`activity-${activity.id}-guide`);
-
-    const card = document.createElement('article');
-    card.className = 'res-card is-investigation';
-
-    const meta = document.createElement('div');
-    meta.innerHTML = `
-      <h3>${title}</h3>
-      <p class="res-sub">${EN_TEACHING[activity.forId] || ''}</p>
-      <p class="res-meta">
-        <span>Classroom activity</span>
-        <span>${activity.formats.length} format${activity.formats.length === 1 ? '' : 's'}</span>
-        <span>Built from ${lesson ? lesson.title : activity.lesson}</span>
-        <span>${activity.scenario || 'No fixed scenario'}</span>
-      </p>`;
-    card.append(meta);
-
-    if (guide) {
-      const actions = document.createElement('div');
-      actions.className = 'res-actions';
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ui-button';
-      btn.textContent = `${title}: Activity Guide, all formats (PDF)`;
-      btn.addEventListener('click', () => download(guide));
-      actions.append(btn);
-      card.append(actions);
-      documents++;
-    }
-
-    const formats = document.createElement('ul');
-    formats.className = 'res-formats';
-    for (const format of activity.formats) {
-      const teaching = activityTeachingFor(activity.id, format.id);
-      const sheet = byId(`activity-${activity.id}-${format.id}-worksheet`);
-      const name = EN_TEACHING[format.nameId] || format.id;
-
-      const row = document.createElement('li');
-      row.className = 'res-format';
-      row.innerHTML = `
-        <p class="res-format-name">${name}</p>
-        <p class="res-meta">
-          <span>~${format.minutes} min (estimate)</span>
-          <span>${format.steps.length} step${format.steps.length === 1 ? '' : 's'}</span>
-          <span>${EN_TEACHING[format.forId] || ''}</span>
-        </p>
-        <p class="res-format-purpose">${EN_TEACHING[format.introId] || ''}</p>`;
-
-      const rowActions = document.createElement('div');
-      rowActions.className = 'res-actions';
-      if (sheet) {
-        const w = document.createElement('button');
-        w.type = 'button';
-        w.className = 'ui-button';
-        w.textContent = `${name}: Student Worksheet (PDF)`;
-        w.addEventListener('click', () => download(sheet));
-        rowActions.append(w);
-        documents++;
-      } else {
-        // The demonstration is projected and answered aloud, so it has no
-        // worksheet. Saying so beats an absent button nobody can ask about.
-        const none = document.createElement('p');
-        none.className = 'res-none';
-        none.textContent =
-          'No worksheet: this format is projected and answered aloud.';
-        rowActions.append(none);
-      }
-      for (const f of manifest.files.filter(
-        f =>
-          f.kind === 'key' &&
-          f.activity === activity.id &&
-          f.format === format.id
-      )) {
-        const k = document.createElement('button');
-        k.type = 'button';
-        k.className = 'ui-button is-quiet';
-        k.textContent = `${name}: Answer Key${f.locale === 'es' ? ' (es)' : ''} (PDF)`;
-        k.addEventListener('click', () => download(f));
-        rowActions.append(k);
-        documents++;
-      }
-      const open = document.createElement('a');
-      open.className = 'ui-button is-quiet';
-      open.href = `/${teaching ? activityHash(activity.id, format.id) : ''}`;
-      open.textContent = `Open ${name} in Gravitas`;
-      rowActions.append(open);
-      row.append(rowActions);
-      formats.append(row);
-    }
-    card.append(formats);
-    list.append(card);
-  }
-
-  const el = $('activityCount');
-  if (el) {
-    el.textContent = `${ACTIVITIES.length} activities, ${documents} documents`;
-  }
-}
-
-function renderDashboard() {
-  const general = $('generalResources');
-  general.innerHTML = '';
-  for (const g of GENERAL) {
-    const file = byId(g.id);
-    if (!file) continue;
-    const card = document.createElement('article');
-    card.className = 'res-card';
-    card.innerHTML = `
-      <h3>${g.name}</h3>
-      <p>${g.text}</p>`;
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ui-button';
-    btn.textContent = `Download ${g.name} (PDF)`;
-    btn.addEventListener('click', () => download(file));
-    card.append(btn);
-    general.append(card);
-  }
-
-  const teachingCard = document.createElement('article');
-  teachingCard.className = 'res-card';
-  teachingCard.innerHTML = `
-    <h3>Teaching with Gravitas</h3>
-    <p>The instructional cycle, six demonstrations you can run in the page, and
-       five course-use patterns. Public and translated: this is the page to send
-       a colleague, a department or a curriculum committee.</p>
-    <a class="ui-button" href="/teaching/">Open the showcase page</a>`;
-  general.append(teachingCard);
-
-  const modelCard = document.createElement('article');
-  modelCard.className = 'res-card';
-  modelCard.innerHTML = `
-    <h3>Gravitas Model &amp; Limitations</h3>
-    <p>What the simulation calculates, what it approximates and what it visualizes.
-       Public: link it to students or colleagues freely.</p>
-    <a class="ui-button" href="/model/">Read the model page</a>`;
-  general.append(modelCard);
-
-  const zipCard = document.createElement('article');
-  zipCard.className = 'res-card';
-  zipCard.innerHTML = `
-    <h3>Everything, in one archive</h3>
-    <p>All ${manifest.files.length} documents as a ZIP, with each investigation’s guide
-       and answer key in its own folder.</p>`;
-  const zipBtn = document.createElement('button');
-  zipBtn.type = 'button';
-  zipBtn.className = 'ui-button';
-  zipBtn.textContent = 'Download all instructor materials (ZIP)';
-  zipBtn.addEventListener('click', downloadAll);
-  zipCard.append(zipBtn);
-  general.append(zipCard);
-
-  renderActivities();
-  renderInvestigations();
-
-  const search = $('resourceSearch');
-  if (search && !search.dataset.wired) {
-    search.dataset.wired = 'yes';
-    search.addEventListener('input', () => {
-      searchTerm = search.value.trim().toLowerCase();
-      renderInvestigations();
-    });
-  }
-  $('materialsVersion').textContent =
-    `Materials updated ${manifest.version} — ${manifest.files.length} documents, ` +
-    `generated ${manifest.generated}`;
-}
-
-function renderInvestigations() {
-  const list = $('investigationResources');
-  list.innerHTML = '';
-  let shown = 0;
-
-  for (const inv of INVESTIGATIONS) {
-    const c = INSTRUCTOR_CONTENT[inv.id];
-    if (!c) continue;
-    const mins = minutesOf(inv.duration);
-    if (activeFilter === 'short' && mins > 45) continue;
-    if (activeFilter === 'long' && mins <= 45) continue;
-    if (
-      activeFilter !== 'all' &&
-      activeFilter !== 'short' &&
-      activeFilter !== 'long' &&
-      c.topic !== activeFilter
-    ) {
-      continue;
-    }
-    if (searchTerm) {
-      const haystack =
-        `${inv.title} ${inv.subtitle} ${c.topic} ${c.difficulty}`.toLowerCase();
-      if (!haystack.includes(searchTerm)) continue;
-    }
-    shown++;
-
-    const card = document.createElement('article');
-    card.className = 'res-card is-investigation';
-    const meta = document.createElement('div');
-    meta.innerHTML = `
-      <h3>${inv.title}</h3>
-      <p class="res-sub">${inv.subtitle}</p>
-      <p class="res-meta">
-        <span>${c.topic}</span>
-        <span>${inv.duration}</span>
-        <span>${inv.stepCount} steps</span>
-        <span>${c.difficulty}</span>
-      </p>`;
-    card.append(meta);
-
-    const actions = document.createElement('div');
-    actions.className = 'res-actions';
-    for (const [suffix, label] of [
-      ['guide', 'Instructor Guide'],
-      ['key', 'Answer Key'],
-    ]) {
-      const file = byId(`${inv.id}-${suffix}`);
-      if (!file) continue;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ui-button';
-      // Named in full rather than "Download", so a screen reader user hears
-      // which document each of ten identical buttons actually is.
-      btn.textContent = `${inv.title}: ${label} (PDF)`;
-      btn.addEventListener('click', () => download(file));
-      actions.append(btn);
-    }
-    // The generated Spanish structured notes (Prompt 170) sit beside the guide
-    // and the key, where an instructor who reads Spanish looks first. The label
-    // says what they are: generated, and not the guide.
-    const notes = byId(`${inv.id}-notes-es`);
-    if (notes) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ui-button';
-      btn.textContent = `${inv.title}: Spanish structured notes, generated (PDF)`;
-      btn.addEventListener('click', () => download(notes));
-      actions.append(btn);
-    }
-    // Spanish and per-depth documents (Prompt 79), each labelled with what it is.
-    const extras = manifest.files.filter(
-      f =>
-        f.investigation === inv.id &&
-        f.kind !== 'worksheet' &&
-        f.kind !== 'notes' &&
-        !f.activity &&
-        !(f.locale === 'en' && f.variant === 'full')
-    );
-    const more = document.createElement('details');
-    more.className = 'res-more';
-    const summary = document.createElement('summary');
-    summary.textContent = `More documents: Spanish, and a key for each depth (${extras.length})`;
-    more.append(summary);
-    for (const f of extras) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ui-button is-quiet';
-      const st =
-        f.status && f.status.total
-          ? ` — ${Math.round((100 * f.status.done) / f.status.total)}% in Spanish`
-          : '';
-      btn.textContent = `${f.label || f.name}${f.locale === 'es' ? ' (es)' : ''}${st} (PDF)`;
-      btn.addEventListener('click', () => download(f));
-      more.append(btn);
-    }
-    const stamp = document.createElement('p');
-    stamp.className = 'res-meta';
-    const first = byId(`${inv.id}-guide`);
-    stamp.textContent = `Generated ${manifest.generated}${first?.lessonVersion ? `, investigation version ${first.lessonVersion}` : ''}`;
-    const preview = document.createElement('a');
-    preview.className = 'ui-button is-quiet';
-    preview.href = `/#investigation=${encodeURIComponent(inv.id)}`;
-    preview.textContent = 'Open the investigation';
-    actions.append(preview);
-    const adoption = document.createElement('a');
-    adoption.className = 'ui-button is-quiet';
-    adoption.href = `/teaching/investigation/${encodeURIComponent(inv.id)}/`;
-    adoption.textContent = 'Adoption page';
-    actions.append(adoption);
-    card.append(actions);
-    if (extras.length) card.append(more);
-    card.append(stamp);
-    list.append(card);
-  }
-
-  $('noMatches').hidden = shown > 0;
-  const count = $('investigationCount');
-  if (count) {
-    count.textContent =
-      shown === INVESTIGATIONS.length
-        ? `${INVESTIGATIONS.length} investigations, ${manifest.files.filter(f => f.investigation && !f.activity).length} documents`
-        : `${shown} of ${INVESTIGATIONS.length} shown`;
-  }
-}
-
-/**
- * Three duration buttons, and a select for the topics.
- *
- * Every topic used to be its own pill. There are twenty-two investigations and
- * very nearly as many distinct topics, so the filter row rendered as
- * twenty-five buttons - four lines of them above the list on a laptop, and a
- * wall on a phone. A row of pills is a good control for three or four choices
- * and a bad one for twenty-two; a select is the same capability in one line,
- * with the platform's own keyboard handling and its own long-list behavior.
- */
-function buildFilters() {
-  const topics = [
-    ...new Set(
-      INVESTIGATIONS.map(i => INSTRUCTOR_CONTENT[i.id]?.topic).filter(Boolean)
-    ),
-  ].sort((a, b) => a.localeCompare(b));
-
-  const box = $('resourceFilters');
-  box.innerHTML = '';
-
-  /** How many investigations a filter would leave showing. */
-  const countFor = id => {
-    if (id === 'all') return INVESTIGATIONS.length;
-    return INVESTIGATIONS.filter(inv => {
-      const c = INSTRUCTOR_CONTENT[inv.id];
-      if (!c) return false;
-      if (id === 'short') return minutesOf(inv.duration) <= 45;
-      if (id === 'long') return minutesOf(inv.duration) > 45;
-      return c.topic === id;
-    }).length;
-  };
-
-  const buttons = [
-    { id: 'all', label: 'All' },
-    { id: 'short', label: '45 min or less' },
-    { id: 'long', label: 'Over 45 min' },
-  ];
-  const paint = () => {
-    box
-      .querySelectorAll('.res-filter')
-      .forEach(el =>
-        el.setAttribute(
-          'aria-pressed',
-          String(el.dataset.filter === activeFilter)
-        )
-      );
-    const sel = $('topicFilter');
-    if (sel)
-      sel.value = buttons.some(b => b.id === activeFilter) ? '' : activeFilter;
-  };
-
-  for (const o of buttons) {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'res-filter';
-    b.dataset.filter = o.id;
-    // The count is part of the label, so a filter that would show nothing says
-    // so before it is pressed rather than after.
-    b.textContent = `${o.label} (${countFor(o.id)})`;
-    b.setAttribute('aria-pressed', String(activeFilter === o.id));
-    b.addEventListener('click', () => {
-      activeFilter = o.id;
-      paint();
-      renderInvestigations();
-    });
-    box.append(b);
-  }
-
-  const wrap = document.createElement('div');
-  wrap.className = 'res-topic';
-  const label = document.createElement('label');
-  label.className = 'res-topic-label';
-  label.htmlFor = 'topicFilter';
-  label.textContent = 'Topic';
-  const select = document.createElement('select');
-  select.id = 'topicFilter';
-  select.className = 'res-topic-select';
-  const any = document.createElement('option');
-  any.value = '';
-  any.textContent = `Any topic (${INVESTIGATIONS.length})`;
-  select.append(any);
-  for (const t of topics) {
-    const o = document.createElement('option');
-    o.value = t;
-    o.textContent = `${t} (${countFor(t)})`;
-    select.append(o);
-  }
-  select.addEventListener('change', () => {
-    activeFilter = select.value || 'all';
-    paint();
-    renderInvestigations();
-  });
-  wrap.append(label, select);
-  box.append(wrap);
-  paint();
 }
 
 // --- Screens ------------------------------------------------------------------
@@ -779,10 +323,9 @@ function showDashboard(data) {
   manifest = data;
   $('loginScreen').hidden = true;
   $('dashboard').hidden = false;
-  buildFilters();
-  renderDashboard();
+  renderDashboard({ manifest, download, downloadAll });
   $('logoutBtn').hidden = false;
-  document.title = 'Instructor Resources | Gravitas';
+  document.title = t('ipo.doc.title');
 }
 
 function showLogin(message) {
@@ -818,24 +361,20 @@ async function submitPassword(event) {
   const phrase = input.value.trim();
   const button = $('loginSubmit');
   if (!phrase.trim()) {
-    showLogin('Enter the instructor passphrase to continue.');
+    showLogin(t('ipo.login.empty'));
     return;
   }
   button.disabled = true;
   const previous = button.textContent;
   // Key derivation is deliberately slow, so the button has to say something.
-  button.textContent = 'Unlocking…';
+  button.textContent = t('ipo.login.busy');
   $('loginError').hidden = true;
   try {
     const data = await unlock(phrase);
     showDashboard(data);
   } catch (err) {
     const network = String(err?.message || '').startsWith('payload');
-    showLogin(
-      network
-        ? 'The materials could not be downloaded. Check your connection and try again.'
-        : 'That passphrase did not unlock the materials. Check for stray spaces, then try again.'
-    );
+    showLogin(network ? t('ipo.login.network') : t('ipo.login.wrong'));
     input.select();
   } finally {
     button.disabled = false;
@@ -845,6 +384,7 @@ async function submitPassword(event) {
 
 /** Wire the page up. */
 export async function initInstructorPortal() {
+  await loadLanguage();
   $('loginForm').addEventListener('submit', submitPassword);
   $('logoutBtn').addEventListener('click', logout);
 

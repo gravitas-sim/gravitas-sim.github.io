@@ -344,6 +344,73 @@ describe('the index and its filters', () => {
     expect(document.getElementById('adEmpty').hidden).toBe(true);
   });
 
+  describe('the disclosure that holds the filters', () => {
+    const box = () => document.getElementById('adFiltersBox');
+    const words = () => document.getElementById('adSet').textContent;
+    afterEach(() => {
+      delete globalThis.matchMedia;
+    });
+
+    test('stands before the form and the table, and is shut below 768 px', () => {
+      setup();
+      expect(box().tagName).toBe('DETAILS');
+      expect(box().querySelector('form#adFilters')).not.toBeNull();
+      expect(box().firstElementChild.tagName).toBe('SUMMARY');
+      expect(box().open).toBe(false);
+      expect(words()).toBe('(none set)');
+    });
+
+    test('is open from 768 px up', () => {
+      globalThis.matchMedia = q => ({ matches: q === '(min-width: 768px)' });
+      setup();
+      expect(box().open).toBe(true);
+    });
+
+    test('opens when the address carries a filter, at any width', () => {
+      history.replaceState(null, '', '/teaching/find/?level=intro&chapter=3');
+      const find = built.pages.find(
+        p => p.file === 'teaching/find/index.html'
+      ).html;
+      document.body.innerHTML = find.slice(
+        find.indexOf('<main'),
+        find.indexOf('</main>')
+      );
+      mountFind(document);
+      expect(box().open).toBe(true);
+      expect(words()).toBe('(2 set)');
+      history.replaceState(null, '', '/teaching/find/');
+    });
+
+    test('an address with a value no filter holds leaves it shut', () => {
+      history.replaceState(null, '', '/teaching/find/?level=nonsense');
+      const find = built.pages.find(
+        p => p.file === 'teaching/find/index.html'
+      ).html;
+      document.body.innerHTML = find.slice(
+        find.indexOf('<main'),
+        find.indexOf('</main>')
+      );
+      mountFind(document);
+      expect(box().open).toBe(false);
+      history.replaceState(null, '', '/teaching/find/');
+    });
+
+    test('its summary names how many filters are set, in both languages', () => {
+      setup();
+      choose('level', 'beginner');
+      expect(words()).toBe('(1 set)');
+      choose('course', 'upper');
+      expect(words()).toBe('(2 set)');
+      document.documentElement.lang = 'es';
+      const refresh = mountFind(document);
+      refresh();
+      expect(words()).toBe('(2 activos)');
+      document.getElementById('adClear').click();
+      expect(words()).toBe('(ninguno activo)');
+      document.documentElement.lang = 'en';
+    });
+  });
+
   test('every filter has a choice that finds something', () => {
     for (const key of [
       'level',
@@ -535,5 +602,17 @@ describe('the opening and the order of every generated page', () => {
     );
     expect(h2Ids(page('adopt'))).toHaveLength(9);
     expect(main(page('adopt'))).toContain('<nav class="ad-toc"');
+    // The guide opens with its first action, then the contents row (the order
+    // of the Teach page), the row kept as a wrapped row of links.
+    const guide = main(page('adopt'));
+    expect(at(guide, 'id="minimal-h"')).toBeLessThan(
+      at(guide, 'class="ad-toc"')
+    );
+    expect(at(guide, 'class="ad-toc"')).toBeLessThan(at(guide, 'id="what-h"'));
+    expect(guide).not.toMatch(/<details/);
+    const links = guide.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/)[0];
+    expect([...links.matchAll(/href="#([^"]+)-h"/g)].map(x => x[1])).toEqual(
+      h2Ids(page('adopt'))
+    );
   });
 });

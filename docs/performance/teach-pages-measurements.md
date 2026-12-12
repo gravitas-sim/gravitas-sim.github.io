@@ -111,3 +111,16 @@ node node_modules/.bin/playwright test e2e/pageFamilyWalks.spec.js --project=chr
 ```
 
 `figures.json` holds the 120 cells with their medians and spreads; `walks.json` the 24 new walks' annotations. The two trees older than the tip are checked out and removed by the script.
+
+## The instructor materials, once unlocked: built, not measured
+
+Alternative B of D-R4-412-82 is built (D-R4-412M-07): the strings of `js/instructorPortal.js` are in `js/i18n/en.instructorPortal.js` and `es.instructorPortal.js`, the drawing is in `js/instructorPortalView.js`, the view opens with a contents row of three links, and the investigations are compact rows. **Nothing here is a measurement of the unlocked view**: the passphrase was not used and no gated document was opened or built. The figures below come from a synthetic bundle (1,346 placeholder entries, a throwaway passphrase made for the check, the real page and code), Chromium 1243 on one Linux machine with service workers blocked, before (v4 `16bf22aaf`) and after, one pass each.
+
+| Width, language | Page length (viewport heights) | One investigation's row (px) | Investigation list (px) |
+|---|---|---|---|
+| 1366, en | 68.5 to 60.3 | 355 to 174 | 50,329 to 43,638 |
+| 375, en | 134.6 to 109.0 | 594 to 434 | 101,188 to 80,123 |
+| 1366, es | 68.5 to 60.9 | 355 to 188 | 50,329 to 43,749 |
+| 375, es | 134.8 to 117.4 | 594 to 486 | 101,188 to 86,363 |
+
+Tab presses from the top: the first general document 14 to 17, the first investigation document 54 to 57, the search 49 to 52 by Tab alone and 16 to the third contents link, Enter and one Tab by the link. Axe found nothing on the sign-in or the drawn view at 1280 px in both languages; nothing overflowed or was under 44 px high at 320, 390, 640, 768 and 1440 px in both. The owner who holds the passphrase measures the real view with `tools/surface-measure.mjs` and walks it, both languages, before the ledger row is closed.

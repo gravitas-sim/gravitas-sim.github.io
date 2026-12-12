@@ -437,6 +437,19 @@ in register row D-R4-412L-02. A name in a 3-D system address that the lab does
 not have (`?system=R9`) is said in the lab's notice, and a reference system
 opens (D-R4-412L-01).
 
+**The diagnostics pages and the verdict (D-R4-412K-01 to -04).**
+A page that is run and then read for a verdict puts the verdict first: a count
+line, then the checks, then what was measured; nothing else moves, and the run
+control, its Tab order and every table keep their places. `/lab3d/` is Run, then
+"Against the reference" (a line that says how many checks pass, then the table),
+then "Results" (what the run measured, warnings and events), then the plots and
+the speed table. `/mission/` keeps the composition it had: the six calculators are the page's
+task and stay first, and the reference cases follow them (the verdict-first
+order was measured, moved Compute the transfer about 1,850 px down at 1366, and
+was declined, D-R4-412K-04). The "not for" alerts and the links between
+each page and its lab are unchanged. This replaces the paragraph above where it
+says the two pages keep the composition they had.
+
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
 clock, the seed and the pause. This table is the source: the names and hints in
@@ -579,6 +592,26 @@ contents row's own decision chose a wrapped row against a disclosure). A
 disclosure that holds the filters must open when the address carries a filter.
 Until one is chosen the rows stay deferred.
 
+**Find and the adopter's guide, as chosen** (register rows D-R4-412T-01 to -09;
+maintainer decision of 2026-12-11, decided by recommendation; this paragraph
+follows the one above and settles what it left open). *Find:* the nine filters
+stand in one native `details` (`details.ui-disclosure.ad-filters`, its summary
+"Filters" followed by how many are set) before the table. `js/teach/find.js`
+leaves it shut below 768 px and opens it from 768 px up, so the finder is as it
+was on a wide screen and a phone's first screen holds the first found
+investigation (696 px, seven Tab presses, against 1,064 px and fifteen). It also
+opens at any width when the address carries a filter, because a shared view
+(`route:teaching-find-filters`) depends on the filter being visible. The
+summary keeps a 26 px minimum height, the filters keep their order, and the
+count line and the table stand after the disclosure. *The guide:* Start here
+comes first and the contents row follows it, the order the Teach page already
+uses (the first action, then the contents); the row stays a wrapped row of
+links, not a disclosure (the contents-row decision of D-R4-490-01 stands). The
+first step's link is at 545 px at 1366 and 818 px at 375, which is 6 px below a
+phone's first screen. Long ledes (D-R4-412-72, 16 of 584 investigation cells at
+375) are left as they are; shortening the summaries is editorial work in the
+Library data and is not done here.
+
 **The frame of the Teach pages (Prompt 491).** One rule: a page read from top
 to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
 page falls under it:
@@ -641,6 +674,20 @@ with its own strings in English only. Its composition is not recorded here and
 it cannot be walked without the passphrase, so the frame and the public part
 stand and the redesign waits for a decision (D-R4-412-82: a contents row of
 three links is recommended, then compact rows).
+
+**The instructor materials once unlocked are built to that recommendation, and
+the row stays deferred until the passphrase holder has measured it
+(D-R4-412M-07).** The view opens with a contents row of three links after the
+lede (general resources, classroom activities, investigation materials with
+search), as the evidence kit and the generated pages do; then the three parts in
+their order. The investigations are compact rows: title and subtitle with the
+facts on the left; the guide, the key and the Spanish notes, the two links and
+the disclosure of further documents on the right. A document button draws the
+kind of document and keeps its full name for a screen reader. Every word the
+script draws is in `js/i18n/en.instructorPortal.js` and `es.instructorPortal.js`;
+what the bundle and the data carry stays English and is marked `lang="en"` in
+the Spanish page. Measured on a synthetic bundle only; the measurement and the
+walk of the real unlocked view are not run (D-R4-412M-08).
 
 ### Entry page for starting (Home)
 
@@ -1411,6 +1458,21 @@ offers anything else.
   view sits in the Library's frame: its title is in the first screen and its
   first step starts at 687 px (1366) and 1,025 px (375), under the Find card;
   where that card goes in a sequence view is not decided here (D-R4-412-62).
+- The Find card in a sequence view (maintainer decision of 2026-12-11, decided
+  by the recommendation of D-R4-412-62, which this settles; register rows
+  D-R4-412S-01 to -09). A page that arrives on a sequence (`?sequence=`) folds
+  the Library's Find card behind its own heading as a disclosure: one button in
+  the heading (the link-button component, `aria-expanded`, closed), one Tab stop, so the path's title, its
+  line and its first card begin the page. The reader opens it for the search,
+  the filters and Browse everything, and it stays open while a sequence is
+  chosen. Every other Library view, and a sequence chosen from the card's own
+  menu, keep the card open as it was. Measured (the sky sequence, three passes
+  identical): the title and the line are wholly in the first screen at 1366 x
+  800 and 375 x 812 in both languages (the line was below it at 375), and the
+  first step starts at 536 px and 701 px (687 and 1,025 before), reached in 13
+  and 7 Tab presses (20 and 14 before). The first card is 485 and 431 px high
+  and is not wholly in the first screen at either width; no alternative
+  measured puts it there at 375.
 
 ## Reference page, for finding
 

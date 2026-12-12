@@ -56,6 +56,7 @@ export const ES_LAB3D = {
   'lab3d.checks.heading': 'Frente a la referencia',
   'lab3d.checks.caption':
     'Cada medida frente a la tolerancia que fijó la puerta de validación',
+  'lab3d.checks.count': 'Comprobaciones que pasan: {pass} de {n}.',
   'lab3d.checks.what': 'Medida',
   'lab3d.checks.value': 'Valor',
   'lab3d.checks.tolerance': 'Tolerancia',

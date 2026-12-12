@@ -1449,6 +1449,78 @@ for (const vp of VIEWPORTS) {
         expect(seen.some(s => !/^(Done|Hecho)/.test(s))).toBe(true);
         await expect(page.locator('#ml-results tr').first()).toBeVisible();
       });
+
+      test('Run on the 3-D diagnostics page puts the count of checks above the checks, and the checks above what was measured', async ({
+        page,
+      }) => {
+        await openReady(page, '/lab3d/', locale);
+        note('to Run', await tabTo(page, '#lb-go'));
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#lb-status')).toHaveText(
+          /^(Finished|Terminado)/,
+          { timeout: 60_000 }
+        );
+        const count = page.locator('#lb-count');
+        await expect(count).toHaveText(
+          /^(Checks passed: (\d+) of \2\.|Comprobaciones que pasan: (\d+) de \3\.)$/
+        );
+        // The order the reader meets them in: the count, the checks, what
+        // was measured; and Run is still before all three.
+        const order = await page.evaluate(() => {
+          const at = id => document.getElementById(id);
+          const before = (a, b) =>
+            !!(
+              at(a).compareDocumentPosition(at(b)) &
+              window.Node.DOCUMENT_POSITION_FOLLOWING
+            );
+          return {
+            runCount: before('lb-go', 'lb-count'),
+            countChecks: before('lb-count', 'lb-checks'),
+            checksResults: before('lb-checks', 'lb-results'),
+          };
+        });
+        expect(order).toEqual({
+          runCount: true,
+          countChecks: true,
+          checksResults: true,
+        });
+        const y = await count.evaluate(e =>
+          Math.round(e.getBoundingClientRect().top + window.scrollY)
+        );
+        note('count line at y', y, 'position');
+      });
+
+      test('the mission diagnostics page keeps its calculators first, and the reference cases run to a count above the table', async ({
+        page,
+      }) => {
+        await openReady(page, '/mission/', locale);
+        // The calculators are the page's task and stay before the reference
+        // cases: a verdict-first order was measured and declined.
+        const order = await page.evaluate(() => {
+          const go = document.getElementById('mn-check-go');
+          const first = document.getElementById('mn-transfer-go');
+          return !!(
+            first.compareDocumentPosition(go) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        });
+        expect(order).toBe(true);
+        await page.locator('#mn-check-go').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#mn-check-status')).toHaveText(
+          /^(Finished|Terminado): \d+ (measures|medidas), 0 (failed|fallidas)/,
+          { timeout: 120_000 }
+        );
+        const after = await page.evaluate(() => {
+          const status = document.getElementById('mn-check-status');
+          const table = document.querySelector('#mn-check-out table');
+          return !!(
+            status.compareDocumentPosition(table) &
+            window.Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        });
+        expect(after).toBe(true);
+      });
     });
 
     // ---- the reference pages ------------------------------------------------
@@ -1620,14 +1692,39 @@ for (const vp of VIEWPORTS) {
         // The sequence's own group opens with its title, the line of how many
         // are finished and which is next, and the first step.
         const group = '#libResults .lib-group';
-        await noteFirstScreen(page, [
-          ['sequence title', `${group} > h2`],
-          ['progress line', `${group} > .lib-seqline`],
-          ['first step', `${group} ol > li a.lib-link`],
-        ]);
+        // The path begins the page: the Find card is folded behind its own
+        // heading, so the title and the line are wholly in the first screen and
+        // the first step starts in it (the step is a whole card, taller than
+        // what is left, so it is not asked to end there).
+        expect(
+          await noteFirstScreen(page, [
+            ['sequence title', `${group} > h2`],
+            ['progress line', `${group} > .lib-seqline`],
+          ])
+        ).toEqual([]);
+        const firstStep = await page.evaluate(sel => {
+          const r = document.querySelector(sel).getBoundingClientRect();
+          return { top: Math.round(r.top), vh: window.innerHeight };
+        }, `${group} ol > li a.lib-link`);
+        note(
+          'first step',
+          `starts at ${firstStep.top} px of ${firstStep.vh}`,
+          'first-screen'
+        );
+        expect(firstStep.top).toBeLessThan(firstStep.vh);
+        // The Find card is one closed button, one Tab stop, and the search is
+        // behind it.
+        await expect(page.locator('#libFindToggle')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+        await expect(page.locator('#libSearch')).toBeHidden();
+        const toFind = await tabTo(page, '#libFindToggle');
+        note('to the Find button', toFind);
         note(
           'to the first step',
-          await tabTo(page, '#libResults .lib-group ol > li a.lib-link')
+          toFind +
+            (await tabTo(page, '#libResults .lib-group ol > li a.lib-link'))
         );
         await page.keyboard.press('Enter');
         await page.waitForURL(u => !u.pathname.startsWith('/library'));

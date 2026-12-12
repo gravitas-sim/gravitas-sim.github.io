@@ -41,7 +41,7 @@
       },
       "instructors": {
         "kb": 2827.4,
-        "requests": 50
+        "requests": 53
       },
       "figure": {
         "kb": 2401.4,
@@ -60,7 +60,7 @@
         "requests": 13
       },
       "library": {
-        "kb": 104.3,
+        "kb": 105.6,
         "requests": 12
       },
       "my-work": {
@@ -84,7 +84,7 @@
         "requests": 21
       },
       "lab3d": {
-        "kb": 90.8,
+        "kb": 91.2,
         "requests": 11
       },
       "lab3d-lab": {
@@ -108,7 +108,7 @@
         "requests": 2
       },
       "teach-find": {
-        "kb": 14.2,
+        "kb": 15.0,
         "requests": 3
       },
       "teach-kit": {
@@ -186,7 +186,7 @@
         "requests": 2
       },
       "library": {
-        "kb": 39.2,
+        "kb": 39.7,
         "requests": 2
       },
       "my-work": {
@@ -210,7 +210,7 @@
         "requests": 4
       },
       "lab3d": {
-        "kb": 31.6,
+        "kb": 31.7,
         "requests": 2
       },
       "lab3d-lab": {
@@ -234,7 +234,7 @@
         "requests": 2
       },
       "teach-find": {
-        "kb": 2.9,
+        "kb": 3.1,
         "requests": 3
       },
       "teach-kit": {

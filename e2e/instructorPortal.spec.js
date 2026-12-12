@@ -357,6 +357,39 @@ test.describe('the instructor portal, signed in', () => {
       expect(shown).toBeLessThan(LESSONS);
     });
 
+    test('three links open the three parts, and the third is one Tab from the search', async ({
+      page,
+    }) => {
+      const links = page.locator('.portal-contents a');
+      await expect(links).toHaveCount(3);
+      const hrefs = await links.evaluateAll(els =>
+        els.map(e => e.getAttribute('href'))
+      );
+      expect(hrefs).toEqual([
+        '#generalHeading',
+        '#activitiesHeading',
+        '#investigationsHeading',
+      ]);
+      for (const href of hrefs) await expect(page.locator(href)).toHaveCount(1);
+      // By keyboard: Enter on the third link, then one Tab, is the search.
+      await links.nth(2).focus();
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#resourceSearch')).toBeFocused();
+    });
+
+    test('the investigations are rows, and each is named in full', async ({
+      page,
+    }) => {
+      const first = page.locator('#investigationResources .res-card').first();
+      const title = await first.locator('h3').innerText();
+      // The row draws the kind of document; the name a screen reader hears
+      // still begins with the investigation's title.
+      const guide = first.locator('.res-actions > button.ui-button').first();
+      await expect(guide).toHaveText(`${title}: Instructor Guide (PDF)`);
+      await expect(guide.locator('.gs-vh')).toHaveText(`${title}: `);
+    });
+
     test('the version line names the catalog it is describing', async ({
       page,
     }) => {
@@ -374,7 +407,7 @@ test.describe('the portal in a Spanish browser', () => {
     bundle = fixtureBundle();
   });
 
-  test('opens with the passphrase (the dashboard itself is English), and lists the Spanish notes for every investigation', async ({
+  test('opens with the passphrase, draws the dashboard in Spanish, and lists the Spanish notes for every investigation', async ({
     page,
   }) => {
     await page.route('**/instructors/materials.enc.json*', route =>
@@ -394,9 +427,23 @@ test.describe('the portal in a Spanish browser', () => {
     await expect(page.locator('#dashboard')).toBeVisible();
     await expect(
       page.locator('#investigationResources .res-actions > button.ui-button', {
-        hasText: 'Spanish structured notes, generated',
+        hasText: 'Notas estructuradas en español, generadas',
       })
     ).toHaveCount(LESSONS);
+    // What the script draws is in the page's language: the counts, the search,
+    // the filters and the title of the document.
+    await expect(page.locator('#investigationCount')).toHaveText(
+      new RegExp(`^${LESSONS} investigaciones, \\d+ documentos$`)
+    );
+    await expect(page.locator('#resourceSearch')).toHaveAttribute(
+      'placeholder',
+      'Título, tema o asunto'
+    );
+    await expect(page.locator('#resourceFilters')).toHaveAttribute(
+      'aria-label',
+      'Filtrar investigaciones'
+    );
+    await expect(page).toHaveTitle('Recursos para docentes | Gravitas');
   });
 });
 
