@@ -86,33 +86,29 @@ const captureWorld = () => {
   return c;
 };
 /**
- * Run fn, which rebuilds (and so empties the stack), keeping the stack. Where
- * fn returns a promise (a build that had to fetch its scenario kits first,
- * js/world/kits.js) the stack is put back once that settles, for the rebuild
- * it waits for is the one that empties it.
- * @returns {*} fn's result
+ * Run fn, which rebuilds (and so empties the stack), keeping the stack; where
+ * fn returns a promise (a build waiting for its kits, js/world/kits.js) the
+ * stack is put back when that settles, for the rebuild is what empties it.
  */
 const keepingStack = fn => {
   const held = [undoStack.slice(), redoStack.slice()];
-  const putBack = () => {
+  const back = v => {
     undoStack.splice(0, Infinity, ...held[0]);
     redoStack.splice(0, Infinity, ...held[1]);
+    return v;
   };
   let out;
   try {
     out = fn();
-  } catch (err) {
-    putBack();
-    throw err;
+  } finally {
+    if (!out?.then) back();
   }
-  if (!out?.then) return (putBack(), out);
-  return out.then(
-    v => (putBack(), v),
-    err => {
-      putBack();
-      throw err;
-    }
-  );
+  return out?.then
+    ? out.then(back, err => {
+        back();
+        throw err;
+      })
+    : out;
 };
 
 function push(entry) {
@@ -174,9 +170,9 @@ export function recordPlacement(obj) {
  */
 export function recordWorld(kind, fn) {
   const before = captureWorld();
-  const entered = replaced => {
-    // false: nothing happened; null: a build that did not happen (superseded, or its kits did not arrive).
-    if (replaced === false || replaced === null) return false;
+  // false: nothing happened; null: a build that did not (superseded, or its kits did not arrive).
+  const entered = done => {
+    if (done === false || done === null) return false;
     push({ k: 'world', kind, state: before });
     return true;
   };

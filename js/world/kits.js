@@ -2,15 +2,13 @@
 // World kits: the modules the world build reads for only some scenarios
 // -----------------------------------------------------------------------------
 // Eight modules (the binary and gravity-assist laboratories, the ring and
-// Roche-pass systems, the Solar System's comets, the slingshot star, HD 209458,
-// TRAPPIST-1, the resonant systems) that every lesson fetched with its first
-// world. The build stays synchronous and seeded, so what it needs is fetched
-// first, from the scenario's declared geometry and preset (kitsFor), by
-// whoever is about to build (initialize_simulation, js/world.js). A hint that
-// misses costs a failed build and a round trip, never a wrong world: kit()
-// throws KitMissing, guard() puts back what the build had read and builds
-// again from the same seed. Headless callers that build directly call
-// `await loadAllKits()` once.
+// Roche-pass systems, comets, the slingshot star, HD 209458, TRAPPIST-1, the
+// resonant systems). The build stays synchronous and seeded, so whoever is
+// about to build (initialize_simulation, js/world.js) fetches what it needs
+// first, from the scenario's geometry and preset (kitsFor). A hint that misses
+// costs a failed build and a round trip, never a wrong world: kit() throws
+// KitMissing, guard() puts back what the build had read and builds again from
+// the same seed. Headless callers `await loadAllKits()` once.
 // =============================================================================
 
 /**

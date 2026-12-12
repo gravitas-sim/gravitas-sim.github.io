@@ -1,25 +1,20 @@
 // =============================================================================
 // The lesson engine's answer modules, fetched at first use
 // -----------------------------------------------------------------------------
-// Four groups the engine (investigations.js, stepView.js, the widget registry)
-// used to import statically and none of which runs before a first answer:
-//
-//   answer      the marking (answerCheck.js): a numeric Check, a saved numeric
-//               answer on screen, a lesson with a `when` step, the report, and
-//               what a choice press announces
+// Four groups none of which runs before a first answer:
+//   answer      the marking (answerCheck.js)
 //   assignment  an assignment link's steps and key (assignments/assignment.js,
 //               investigations/progressBackup.js)
 //   hole        black-hole facts in SI (blackHolePhysics.js), for the lessons
 //               LESSON_PARTS names
 //   platform    the package resolver (platform/resolver.js and what it
 //               imports), for a packaged lesson
-//
 // One cached fetch each. The functions below keep the names and arguments of
 // the modules they stand for and are synchronous: the part is awaited at the
-// door (a press, a lesson opening, a depth change, the finish dialog) and the
-// engine reads it afterwards. Reaching one before its door has run is a bug in
-// the door, so it throws and says which. Still static, because they run in the
-// render of every step: answerParse.js, answerFeedback.js, catalog.generated.js.
+// door (a press, a lesson opening, a depth change, the finish dialog) and read
+// afterwards. Reaching one before its door has run is a bug in the door, so it
+// throws and says which. Still static, because they run in the render of every
+// step: answerParse.js, answerFeedback.js, catalog.generated.js.
 // =============================================================================
 
 import { loadFailed } from '../notify.js';

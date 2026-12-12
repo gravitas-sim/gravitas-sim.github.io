@@ -1,6 +1,4 @@
-// The settings rows of the two scale-model scenarios (Ring Gap and Roche Pass); G carries the distance.
-// The scenario table lists them from start-up, so they live apart from the scenario kits
-// (js/world/kits.js), which a page that only lists scenarios must not fetch.
+// Settings of the two scale-model scenarios; G carries the distance.
 const EMPTY = {
   num_black_holes: 0,
   num_stars: 0,

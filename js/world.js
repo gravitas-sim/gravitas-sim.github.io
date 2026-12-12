@@ -411,10 +411,10 @@ const backToOpened = () =>
 
 // A named action that replaces the world leaves one full-state Undo entry
 // (js/controls.js keeps the stack) and says once that hand-made changes went.
-const recordWorld = optionalCommand('recordWorld', (kind, fn) => {
-  const out = fn();
-  return out?.then ? out.then(v => v !== null && v !== false) : out !== false;
-});
+const recordWorld = optionalCommand(
+  'recordWorld',
+  (kind, fn) => fn() !== false
+);
 const sayHistory = optionalCommand('sayHistory', () => {});
 // The words that say a saved world opened, while the replacement is running.
 // They arrive a moment later (js/worldShare.js is fetched when needed), and so
