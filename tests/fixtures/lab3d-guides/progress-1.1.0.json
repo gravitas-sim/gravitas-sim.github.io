@@ -1,0 +1,284 @@
+{
+  "l3-planes_intro": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "predict-shape": {
+        "choice": "narrower"
+      },
+      "open": {
+        "passed": true
+      },
+      "play": {
+        "passed": true
+      },
+      "orbit-tool": {
+        "passed": true
+      },
+      "edge-on": {
+        "passed": true
+      },
+      "shape": {
+        "choice": "narrower",
+        "passed": true
+      },
+      "inclination": {
+        "typed": "40",
+        "passed": true,
+        "expected": 40
+      },
+      "node": {
+        "typed": "30,0",
+        "passed": true,
+        "expected": 30
+      },
+      "edge-shape": {
+        "choice": "line",
+        "passed": true
+      }
+    },
+    "records": {},
+    "at": 8
+  },
+  "l3-elements_advanced": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open": {
+        "passed": true
+      },
+      "panel": {
+        "passed": true
+      },
+      "edit-a": {
+        "passed": true
+      },
+      "edit-e": {
+        "passed": true
+      },
+      "edit-i": {
+        "passed": true
+      },
+      "observe": {
+        "passed": true
+      },
+      "before-node": {
+        "passed": true
+      },
+      "edit-node": {
+        "passed": true
+      },
+      "after-node": {
+        "passed": true
+      },
+      "edit-flat": {
+        "passed": true
+      },
+      "edit-m": {
+        "passed": true
+      },
+      "kept-m": {
+        "passed": true
+      },
+      "predict-a": {
+        "choice": "x283"
+      },
+      "period": {
+        "typed": "17.77",
+        "passed": true,
+        "expected": 17.7715
+      },
+      "ratio": {
+        "choice": "x283",
+        "passed": true
+      },
+      "periapsis": {
+        "typed": "0,6",
+        "passed": true,
+        "expected": 0.6
+      },
+      "height": {
+        "typed": "0.5",
+        "passed": false
+      },
+      "node-tilt": {
+        "typed": "50",
+        "shown": true,
+        "expected": 51.3178
+      },
+      "predict-flat": {
+        "choice": "zero"
+      },
+      "flat-omega": {
+        "typed": "170",
+        "passed": true,
+        "expected": 170
+      },
+      "flat-node": {
+        "choice": "zero",
+        "passed": true
+      },
+      "distance": {
+        "typed": "2.77",
+        "passed": true,
+        "expected": 2.77
+      }
+    },
+    "records": {
+      "before-node": {
+        "t": 0,
+        "m": [
+          1,
+          0.000001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "alive": [
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "planet"
+        ],
+        "system": "el-start",
+        "G": 1,
+        "mode": "kepler",
+        "units": "code"
+      },
+      "after-node": {
+        "t": 0,
+        "m": [
+          1,
+          0.000001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "alive": [
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "planet"
+        ],
+        "system": "el-start",
+        "G": 1,
+        "mode": "kepler",
+        "units": "code"
+      },
+      "kept-m": {
+        "t": 1.5,
+        "m": [
+          1,
+          0.000001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "alive": [
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "planet"
+        ],
+        "system": "el-start",
+        "G": 1,
+        "mode": "kepler",
+        "units": "code"
+      }
+    },
+    "at": 19
+  },
+  "l3-frames_intro": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open": {
+        "passed": true
+      },
+      "plane-eq": {
+        "passed": true
+      },
+      "plane-inv": {
+        "passed": true
+      },
+      "i-system": {
+        "typed": "8",
+        "passed": true,
+        "expected": 8
+      },
+      "predict-eq": {
+        "choice": "larger"
+      },
+      "i-eq": {
+        "typed": "30",
+        "passed": true,
+        "expected": 29.9863
+      },
+      "larger": {
+        "choice": "larger",
+        "passed": true
+      },
+      "changed": {
+        "choice": "three",
+        "passed": true
+      },
+      "i-b-inv": {
+        "typed": "13.3",
+        "passed": true,
+        "expected": 13.2733
+      },
+      "i-c-inv": {
+        "typed": "0.2",
+        "passed": false
+      },
+      "closer": {
+        "choice": "c",
+        "passed": true
+      }
+    },
+    "records": {},
+    "at": 9
+  }
+}

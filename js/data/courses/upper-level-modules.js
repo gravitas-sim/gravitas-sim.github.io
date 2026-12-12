@@ -217,7 +217,7 @@ export const UPPER_LEVEL_MODULES = {
           path: 'intro',
           guide: 'l3-planes',
           depth: 'core',
-          minutes: 20,
+          minutes: 23,
           title: {
             en: 'An orbit’s plane',
             es: 'El plano de una órbita',
@@ -277,7 +277,7 @@ export const UPPER_LEVEL_MODULES = {
           path: 'intro',
           guide: 'l3-elements',
           depth: 'core',
-          minutes: 30,
+          minutes: 35,
           title: {
             en: 'The language of orbits',
             es: 'El lenguaje de las órbitas',
@@ -292,7 +292,7 @@ export const UPPER_LEVEL_MODULES = {
           path: 'intro',
           guide: 'l3-frames',
           depth: 'core',
-          minutes: 25,
+          minutes: 29,
           title: {
             en: 'Changing frames',
             es: 'Cambiar de marco',

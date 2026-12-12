@@ -4,7 +4,7 @@
 // it changes when they do and only when they do - which is what makes the old
 // cache safe to delete on activate and safe to keep otherwise.
 //
-// Split three ways, and the split is what install enforces. The 1054 core
+// Split three ways, and the split is what install enforces. The 1063 core
 // entries are the shell, the modules, the stylesheets and the self-hosted
 // fonts and libraries: if any one of them cannot be fetched the install fails
 // and this version never activates, because a half-cached build is the mixed
@@ -401,6 +401,15 @@ self.__GRAVITAS_PRECACHE_CORE = [
   './js/data/investigations/why-the-bright-ones-win.js',
   './js/data/irreversible.js',
   './js/data/lab3dAnswerKey.js',
+  './js/data/lab3dKey/l3-eclipse.js',
+  './js/data/lab3dKey/l3-elements.js',
+  './js/data/lab3dKey/l3-frames.js',
+  './js/data/lab3dKey/l3-kozai.js',
+  './js/data/lab3dKey/l3-mutual.js',
+  './js/data/lab3dKey/l3-planes.js',
+  './js/data/lab3dKey/l3-resonant.js',
+  './js/data/lab3dKey/l3-seen.js',
+  './js/data/lab3dKey/l3-tilts.js',
   './js/data/missionLabKey.js',
   './js/data/ngc3198Synthetic.js',
   './js/data/objectNames.js',
@@ -1349,6 +1358,7 @@ self.__GRAVITAS_PRECACHE_IDLE = [
   './js/lab3d/evidence.js',
   './js/lab3d/experiment.js',
   './js/lab3d/guides/curriculum.js',
+  './js/lab3d/guides/data.js',
   './js/lab3d/i18n.js',
   './js/lab3d/kernel.js',
   './js/lab3d/link.js',
@@ -1988,6 +1998,15 @@ self.__GRAVITAS_PRECACHE = [
   './js/data/investigations/why-the-bright-ones-win.js',
   './js/data/irreversible.js',
   './js/data/lab3dAnswerKey.js',
+  './js/data/lab3dKey/l3-eclipse.js',
+  './js/data/lab3dKey/l3-elements.js',
+  './js/data/lab3dKey/l3-frames.js',
+  './js/data/lab3dKey/l3-kozai.js',
+  './js/data/lab3dKey/l3-mutual.js',
+  './js/data/lab3dKey/l3-planes.js',
+  './js/data/lab3dKey/l3-resonant.js',
+  './js/data/lab3dKey/l3-seen.js',
+  './js/data/lab3dKey/l3-tilts.js',
   './js/data/missionLabKey.js',
   './js/data/ngc3198Synthetic.js',
   './js/data/objectNames.js',
@@ -2489,6 +2508,7 @@ self.__GRAVITAS_PRECACHE = [
   './js/lab3d/evidence.js',
   './js/lab3d/experiment.js',
   './js/lab3d/guides/curriculum.js',
+  './js/lab3d/guides/data.js',
   './js/lab3d/i18n.js',
   './js/lab3d/kernel.js',
   './js/lab3d/link.js',

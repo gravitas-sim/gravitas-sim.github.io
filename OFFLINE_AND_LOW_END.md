@@ -102,7 +102,7 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 
 | Surface | Files | Gzip |
 | --- | ---: | ---: |
-| 3-D lab | 46 | ~200 KB |
+| 3-D lab | 47 | ~210 KB |
 | data tables | 33 | ~260 KB |
 | activity builder | 6 | ~20 KB |
 | instructor modules | 39 | ~370 KB |

@@ -18,6 +18,7 @@ const NOTES = {
     'Students often read the face-on picture as the orbit and the tilted picture as a distortion. The first choice step is there to surface that: the orbit is the same, and the view from above is a projection that shrinks distances across the line of nodes by cos i.',
     'The elements are read from positions and velocities, not from the drawing. Ask why the frame change on the advanced path leaves them alone: they describe the secondary relative to the primary, which every frame agrees about.',
     'Inclination alone does not place a plane: two orbits can share an inclination and still differ in where they cross the reference plane. The third investigation builds on this.',
+    'Curriculum 1.2.0 changed this guide: students estimate the tilt in a band from the 3-D view before reading it, and the reading is set beside their estimate; the guide ends in one written reflection that the report carries and nobody marks. The step that asked for the inclination took a new id, so a report saved before shows that answer under “earlier”. It now takes about 23 minutes on the introductory path and 33 on the advanced one (20 and 30 before); these are estimates, not timed.',
   ],
   'l3-eclipse': [
     'The key relation is one line: at conjunction the planet passes a sin i from the star on the sky, and there is an eclipse only when that is below the two radii’s sum. Half a degree of tilt is enough to lose it for a Sun-like star at 1 AU.',
@@ -28,6 +29,15 @@ const NOTES = {
     'Equal inclinations are not a shared plane: the two planets here are both at 10 degrees, with nodes 90 degrees apart, and their orbits are 14.1 degrees apart. Students who predict “the same plane” are reasoning from one number where two are needed.',
     'The formula on the advanced path, cos I = cos i1 cos i2 + sin i1 sin i2 cos(dOmega), is spherical trigonometry; the instrument computes the same angle from the two orbits’ angular momentum vectors.',
     'The second system is a Jupiter and a Saturn with the real pair’s inclinations and nodes: a mutual inclination near 1.3 degrees, and a flat model wrong by two parts in ten thousand. This is the honest case for the 2-D sandbox.',
+  ],
+  'l3-elements': [
+    'From curriculum 1.2.0 students change each element to a value of their own, inside the editor’s range and off the start by a margin, and every answer follows that value: the key’s numbers are those of the values “Do it for me” applies, and the page checks each student against their own orbit. Only the flattening, i = 0, names its value.',
+    'The power that takes a student’s own size to their own period is found from their own pair: they predict a relation among four, then divide their two periods and their two sizes. It is Kepler’s third law, T² ∝ a³, and it is said only after they have compared their pair. An edit that is the starting value, or too close to it, is refused with the step’s own message.',
+    'The guide ends in one written reflection, which is recorded in the report and never marked; the uncertainty of each measured value is asked in the measuring step and written there. Twelve steps took new ids, so a report saved before lists those answers under “earlier” with what the old step asked. It now takes about 35 minutes (introductory) and 45 (advanced), 30 and 40 before; estimates, not timed.',
+  ],
+  'l3-frames': [
+    'The guide asks which planet’s orbit will lie nearer the invariable plane before either inclination from that plane is read, from the masses the introduction gives; the later question shows the student’s choice. A student who reasons from the planets’ tilts and not their masses will pick the light one; the readings then show why mass decides.',
+    'The guide ends in one written reflection, which is recorded in the report and never marked; the uncertainty of a reading is asked in the measuring step and written there. It now takes about 29 minutes (introductory) and 39 (advanced), 25 and 35 before; estimates, not timed.',
   ],
   'l3-kozai': [
     'The cycle takes about 29,000 time units to its first peak, some 12 seconds at x256 on a typical machine. On a slow device the clock says the kernel is behind; let it run, or have students work in pairs on one machine.',
@@ -78,7 +88,7 @@ export const DOCS = {
   pathNote:
     'The advanced path is the introductory one with steps added: the same systems, the same checks and the same answers, and more of them. A student can move on without passing a step, and after a wrong answer can ask to see the right one; the progress list, and the report, say which steps were passed and which were shown.',
   handIn:
-    'At the last step, “Save the report as a file” writes the student’s answers, which steps were checked and which were shown, as a small JSON file: the same answers always make the same file. Collect it with the answers written out above.',
+    'At the last step, “Save the report as a file” writes the student’s answers, which steps were checked and which were shown, as a small JSON file: the same answers always make the same file. A guide that ends in a written reflection puts the typed text in the file, recorded and never marked. Collect it with the answers written out above.',
   keyNote:
     'Instructor copy. These answers were worked out by tools/lab3d-guides-key.mjs, which plays each guide as a student would, through the lab’s own systems, tick and answer functions, and keeps the moments a student would keep. The page checks each student against their own lab, not against this key: a student who kept a different moment is checked against what that moment shows. Predictions are recorded and never marked.',
   notes: NOTES,

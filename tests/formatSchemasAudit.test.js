@@ -1436,7 +1436,7 @@ add(
 const guideReport = {
   format: 'gravitas.lab3d-guide-report',
   formatVersion: 1,
-  curriculum: '1.1.0',
+  curriculum: '1.2.0',
   guide: 'kepler',
   path: 'intro',
   locale: 'en',
@@ -1452,6 +1452,28 @@ const guideReport = {
     },
     { step: 'b', kind: 'choose', choice: 1, prediction: true },
     { step: 'c', kind: 'do', passed: true, recorded: { system: {}, t: 1 } },
+    { step: 'd', kind: 'explain', typed: 'What I set and saw.', passed: false },
+    {
+      step: 'e',
+      kind: 'answer',
+      typed: '4',
+      passed: true,
+      shown: false,
+      expected: 4,
+      predicted: 'mid',
+    },
+  ],
+  earlier: [
+    {
+      step: 'old',
+      kind: 'earlier',
+      typed: '2',
+      choice: null,
+      passed: true,
+      to: 'c',
+      release: '1.2.0',
+      was: { en: 'Read it.', es: 'Leerlo.' },
+    },
   ],
 };
 const missionReport = {
