@@ -485,7 +485,11 @@ async function walkGuide(page, testInfo, ctx) {
   await expect(resume).toBeVisible({ timeout: 30_000 });
   await press(page, resume, keyboard);
   await expect(title).toContainText(/3\D+11/, { timeout: 30_000 });
-  R.row('return from My work', 'PASS', 'Resume opens the guide at step 3 of 11');
+  R.row(
+    'return from My work',
+    'PASS',
+    'Resume opens the guide at step 3 of 11'
+  );
 
   // To the end, the notebook entry (the guide's report) and the file it has.
   await press(page, page.locator('#gdReveal'), keyboard).catch(() => {});
