@@ -16,8 +16,9 @@
 // scenarioId() below reads either: each id is its old name lower-cased, with
 // apostrophes dropped and every other run of spaces and punctuation one
 // hyphen, so that rule is the alias map, and tests/scenarioIds.test.js holds it
-// to all 59 old names. js/scenarios.js keeps the same rule for the engine,
-// which never loads this module (it brings the English catalog with it).
+// to all 59 old names (the catalog had 59 scenarios then; it has 61 now, and the
+// Library lists 69 scenario entries: these 61 and the eight 3-D lab systems). js/scenarios.js keeps the same
+// rule for the engine, which never loads this module (it brings the English catalog with it).
 //
 // The prose lives in js/i18n/en.js, which keeps the rule this file has always
 // had - exactly one copy of a scenario's title and summary in the application -

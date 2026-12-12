@@ -826,6 +826,16 @@ export const IDLE_TIER = [
     /^(js\/(sandboxSeries|sandboxSeriesPanel|exportHeader)\.js|js\/i18n\/(en|es)\.plotTime\.js)$/,
   ],
   [
+    // What to try on each Explore card and the titles of the investigations a
+    // card links to, in both languages, with the map of which investigation
+    // starts from which scenario: fetched with the gallery on its first
+    // press (js/scenarioBrowser.js, which imports them guarded), so no first
+    // visit needs them. Until the idle install finishes an offline first visit
+    // shows the cards as before, without the line and the links.
+    'scenario card words',
+    /^(js\/i18n\/(en|es)\.scenario(Try|Link)\.js|js\/data\/scenarioLessons\.js)$/,
+  ],
+  [
     'data tables',
     /^((cosmology|gaia|variables)\/.*\.json$|js\/data\/(observations|radiation)\/)/,
   ],

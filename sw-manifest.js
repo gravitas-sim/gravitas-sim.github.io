@@ -10,7 +10,7 @@
 // and this version never activates, because a half-cached build is the mixed
 // revision the whole arrangement exists to prevent. The 133 optional
 // entries are pictures and small pages; a missing one is reported and does not
-// cost the reader the version. The 235 idle entries are installed after
+// cost the reader the version. The 240 idle entries are installed after
 // activation, on idle, by a message from the page (D-PERF-02, change 2): the
 // instructor modules, three.js, the 3-D lab, the mission lab, the Sky Lab, the
 // Library and the data tables. A missing one costs that surface its offline
@@ -1254,6 +1254,7 @@ self.__GRAVITAS_PRECACHE_IDLE = [
   './js/data/radiation/extinction.js',
   './js/data/radiation/gaiaBandpasses.js',
   './js/data/radiation/lines.js',
+  './js/data/scenarioLessons.js',
   './js/data/sky/brightStars.js',
   './js/data/sky/constellations.js',
   './js/dataKinds/contract.js',
@@ -1276,6 +1277,8 @@ self.__GRAVITAS_PRECACHE_IDLE = [
   './js/i18n/en.missionLab.js',
   './js/i18n/en.missionLabGuides.js',
   './js/i18n/en.plotTime.js',
+  './js/i18n/en.scenarioLink.js',
+  './js/i18n/en.scenarioTry.js',
   './js/i18n/en.scene.js',
   './js/i18n/en.sizes.js',
   './js/i18n/en.smalllook.js',
@@ -1295,6 +1298,8 @@ self.__GRAVITAS_PRECACHE_IDLE = [
   './js/i18n/es.missionLab.js',
   './js/i18n/es.missionLabGuides.js',
   './js/i18n/es.plotTime.js',
+  './js/i18n/es.scenarioLink.js',
+  './js/i18n/es.scenarioTry.js',
   './js/i18n/es.scene.js',
   './js/i18n/es.sizes.js',
   './js/i18n/es.smalllook.js',
@@ -2012,6 +2017,7 @@ self.__GRAVITAS_PRECACHE = [
   './js/data/retiredInvestigations.js',
   './js/data/retiredInvestigationWords.js',
   './js/data/scenarioInfo.js',
+  './js/data/scenarioLessons.js',
   './js/data/scenarioTags.js',
   './js/data/sequenceAliases.js',
   './js/data/settingKeys.js',
@@ -2227,6 +2233,8 @@ self.__GRAVITAS_PRECACHE = [
   './js/i18n/en.reset.js',
   './js/i18n/en.rest.js',
   './js/i18n/en.reveal.js',
+  './js/i18n/en.scenarioLink.js',
+  './js/i18n/en.scenarioTry.js',
   './js/i18n/en.scene.js',
   './js/i18n/en.settingsHelp.js',
   './js/i18n/en.sizes.js',
@@ -2310,6 +2318,8 @@ self.__GRAVITAS_PRECACHE = [
   './js/i18n/es.reset.js',
   './js/i18n/es.rest.js',
   './js/i18n/es.reveal.js',
+  './js/i18n/es.scenarioLink.js',
+  './js/i18n/es.scenarioTry.js',
   './js/i18n/es.scene.js',
   './js/i18n/es.settingsHelp.js',
   './js/i18n/es.sizes.js',

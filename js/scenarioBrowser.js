@@ -23,9 +23,72 @@ import {
   tagLabelLocalized as tagLabel,
   tagDescription,
 } from './i18n/scenario.js';
-import { t, onLocaleChange } from './i18n/index.js';
+import {
+  t,
+  onLocaleChange,
+  registerMessages,
+  hasMessage,
+  registerMessagesLater,
+} from './i18n/index.js';
 import { mountFragment } from './i18n/deferredMessages.js';
 import { EV_ESCAPE } from './names.js';
+
+// What to try on each settled card and the investigations it links to. Kept
+// out of the start-up catalogs (at their line ceilings) and out of the
+// first-visit install (they are idle-tier files, tools/build-service-worker.mjs),
+// so the imports are dynamic and guarded: with them missing the cards show as
+// they did before, without the line and the links.
+/** Scenario id -> investigations, fetched with the words; empty until then. */
+let lessonMap = {};
+
+const loadCardWords = () => {
+  import('./data/scenarioLessons.js')
+    .then(a => {
+      lessonMap = a.SCENARIO_LESSONS;
+      if (els.grid) renderResults();
+    })
+    .catch(err => console.warn('[gallery] no card links:', err));
+  import('./i18n/en.scenarioTry.js')
+    .then(a => registerMessages('en', a.EN_SCENARIOTRY))
+    .catch(err => console.warn('[i18n] no card instructions:', err));
+  import('./i18n/en.scenarioLink.js')
+    .then(a => registerMessages('en', a.EN_SCENARIOLINK))
+    .catch(err => console.warn('[i18n] no card links:', err));
+};
+registerMessagesLater('es', () =>
+  import('./i18n/es.scenarioTry.js').then(a => a.ES_SCENARIOTRY)
+);
+registerMessagesLater('es', () =>
+  import('./i18n/es.scenarioLink.js').then(a => a.ES_SCENARIOLINK)
+);
+
+/** At most this many investigation links on one card. */
+const MAX_LINKS = 2;
+
+/**
+ * The instruction for a card, or '' for a card that has none (a scenario whose
+ * own correction is still open keeps the card it has).
+ *
+ * @param {string} key - Scenario id
+ * @returns {string} What to try and watch, in the reader's language
+ */
+export const scenarioTry = key => {
+  const id = `scenario.${key}.try`;
+  // Asked first, so a card with none (or none yet) does not log a missing id.
+  return hasMessage(id) ? t(id) : '';
+};
+
+/**
+ * The investigations a card links, in the order shown.
+ *
+ * @param {string} key - Scenario id
+ * @returns {Array<{id: string, title: string}>} Up to two investigations
+ */
+export const scenarioLessonLinks = key =>
+  (lessonMap[key] || [])
+    .filter(id => hasMessage(`scenarioTry.title.${id}`))
+    .slice(0, MAX_LINKS)
+    .map(id => ({ id, title: t(`scenarioTry.title.${id}`) }));
 
 /**
  * The scenario gallery, inserted at its host in index.html by initScenarioBrowser() before
@@ -303,19 +366,43 @@ export function wireThumbnailFallbacks(root) {
 function cardHtml(entry) {
   const { key, info, tags } = entry;
   const title = scenarioTitle(key) || key;
+  const tryText = scenarioTry(key);
+  // A card with no instruction keeps the card it had: no links either.
+  const links = tryText ? scenarioLessonLinks(key) : [];
   // The whole card is the control, so the accessible name has to carry
   // everything a sighted user gets from scanning it.
-  const label = `${title}. ${tags.map(tagLabel).join(', ')}.`;
-  return `
+  const label = `${title}. ${tags.map(tagLabel).join(', ')}.${
+    tryText ? ` ${t('scenarioTry.label')}: ${tryText}` : ''
+  }`;
+  const card = `
     <button type="button" class="sc-card" data-scenario="${escape(key)}"
             aria-label="${escape(label)}" title="${escape(scenarioSummary(key) || title)}">
       ${scenarioShotHtml(info, title)}
       <span class="sc-card-body">
         <span class="sc-card-title">${escape(title)}</span>
         <span class="sc-card-summary">${escape(scenarioSummary(key) || '')}</span>
+        ${
+          tryText
+            ? `<span class="sc-card-try"><span class="sc-card-try-label">${escape(
+                t('scenarioTry.label')
+              )}:</span> ${escape(tryText)}</span>`
+            : ''
+        }
         ${cardTags(tags)}
       </span>
     </button>`;
+  if (!links.length) return card;
+  // A link cannot sit inside the button, so it goes under the card in a
+  // wrapper that is the grid cell. It opens the investigation, not the scenario.
+  const anchors = links
+    .map(
+      l => `<a class="sc-card-link" href="/#investigation=${escape(l.id)}"
+         aria-label="${escape(
+           t('scenarioTry.lesson.label', { scenario: title, title: l.title })
+         )}">${escape(t('scenarioTry.lesson', { title: l.title }))}</a>`
+    )
+    .join('');
+  return `<div class="sc-item">${card}<span class="sc-card-links">${anchors}</span></div>`;
 }
 
 function chipsHtml() {
@@ -424,6 +511,7 @@ export const isScenarioBrowserOpen = () =>
 export function initScenarioBrowser({ onScenarioSelected } = {}) {
   mountFragment('scenario-list', SCENARIO_LIST_MARKUP);
   onSelect = onScenarioSelected;
+  loadCardWords();
   els = {
     modal: document.getElementById('scenarioListModal'),
     content: document.getElementById('scenarioListContent'),
@@ -464,6 +552,11 @@ export function initScenarioBrowser({ onScenarioSelected } = {}) {
   });
 
   els.grid.addEventListener('click', e => {
+    // An investigation link leaves the gallery open behind a lesson otherwise.
+    if (e.target.closest('.sc-card-link')) {
+      closeScenarioBrowser();
+      return;
+    }
     const card = e.target.closest('[data-scenario]');
     if (card) choose(card.dataset.scenario);
   });
