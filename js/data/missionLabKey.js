@@ -38,7 +38,7 @@ export const MISSION_LAB_KEY = [
   {
     guide: 'ml-orbit',
     path: 'intro',
-    step: 'compare',
+    step: 'compareAt',
     kind: 'choose',
     expected: 'turn',
   },
@@ -47,6 +47,13 @@ export const MISSION_LAB_KEY = [
     path: 'intro',
     step: 'limits',
     kind: 'read',
+    expected: null,
+  },
+  {
+    guide: 'ml-orbit',
+    path: 'intro',
+    step: 'explain',
+    kind: 'explain',
     expected: null,
   },
   {
@@ -73,9 +80,11 @@ export const MISSION_LAB_KEY = [
   {
     guide: 'ml-window',
     path: 'intro',
-    step: 'best',
-    kind: 'do',
-    expected: null,
+    step: 'pick',
+    kind: 'answer',
+    expected: 0,
+    tolerance: 1,
+    unit: 'm/s',
   },
   {
     guide: 'ml-window',
@@ -98,6 +107,13 @@ export const MISSION_LAB_KEY = [
     path: 'intro',
     step: 'limits',
     kind: 'read',
+    expected: null,
+  },
+  {
+    guide: 'ml-window',
+    path: 'intro',
+    step: 'explain',
+    kind: 'explain',
     expected: null,
   },
   {
@@ -218,7 +234,7 @@ export const MISSION_LAB_KEY = [
   {
     guide: 'ml-orbit',
     path: 'advanced',
-    step: 'compare',
+    step: 'compareAt',
     kind: 'choose',
     expected: 'turn',
   },
@@ -246,6 +262,13 @@ export const MISSION_LAB_KEY = [
     expected: null,
   },
   {
+    guide: 'ml-orbit',
+    path: 'advanced',
+    step: 'explain',
+    kind: 'explain',
+    expected: null,
+  },
+  {
     guide: 'ml-window',
     path: 'advanced',
     step: 'intro',
@@ -269,9 +292,11 @@ export const MISSION_LAB_KEY = [
   {
     guide: 'ml-window',
     path: 'advanced',
-    step: 'best',
-    kind: 'do',
-    expected: null,
+    step: 'pick',
+    kind: 'answer',
+    expected: 0,
+    tolerance: 1,
+    unit: 'm/s',
   },
   {
     guide: 'ml-window',
@@ -312,6 +337,13 @@ export const MISSION_LAB_KEY = [
     path: 'advanced',
     step: 'limits',
     kind: 'read',
+    expected: null,
+  },
+  {
+    guide: 'ml-window',
+    path: 'advanced',
+    step: 'explain',
+    kind: 'explain',
     expected: null,
   },
   {
@@ -458,7 +490,7 @@ export const MISSION_LAB_SUITE = {
           unit: 'min',
         },
         {
-          id: 'compare',
+          id: 'compareAt',
           kind: 'choose',
           path: 'both',
           options: ['climb', 'turn', 'same'],
@@ -478,6 +510,11 @@ export const MISSION_LAB_SUITE = {
         {
           id: 'limits',
           kind: 'read',
+          path: 'both',
+        },
+        {
+          id: 'explain',
+          kind: 'explain',
           path: 'both',
         },
       ],
@@ -508,9 +545,10 @@ export const MISSION_LAB_SUITE = {
           path: 'both',
         },
         {
-          id: 'best',
-          kind: 'do',
+          id: 'pick',
+          kind: 'answer',
           path: 'both',
+          unit: 'm/s',
         },
         {
           id: 'c3',
@@ -540,6 +578,11 @@ export const MISSION_LAB_SUITE = {
         {
           id: 'limits',
           kind: 'read',
+          path: 'both',
+        },
+        {
+          id: 'explain',
+          kind: 'explain',
           path: 'both',
         },
       ],
@@ -585,7 +628,7 @@ export const MISSION_LAB_SUITE = {
           kind: 'choose',
           path: 'both',
           options: ['integration', 'planets', 'earth', 'mars'],
-          correct: 'earth',
+          correct: 'computed',
         },
         {
           id: 'explain',

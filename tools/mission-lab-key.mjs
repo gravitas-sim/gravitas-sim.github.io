@@ -28,6 +28,7 @@ import {
   GUIDES,
   TARGETS,
   correctOption,
+  noteRun,
   stepsOn,
 } from '../js/mission/lab/curriculum.js';
 
@@ -57,10 +58,24 @@ function apply(state, patch) {
 export function referenceRun(path) {
   const state = { plan: clone(DEFAULT_PLAN), mission: null, window: null };
   state.mission = computeMission(eph, state.plan);
+  let runs = noteRun([], state);
   const rows = [];
   for (const g of GUIDES) {
     for (const s of stepsOn(g, path)) {
-      if (s.kind === 'do') apply(state, s.go(state));
+      // What a reader tries before this step, then returns from.
+      if (s.try) {
+        const back = clone(state.plan);
+        for (const patch of s.try(state)) {
+          apply(state, patch);
+          runs = noteRun(runs, state);
+        }
+        apply(state, back);
+        runs = noteRun(runs, state);
+      }
+      if (s.kind === 'do' || (s.kind === 'answer' && s.go)) {
+        apply(state, s.go(state));
+        runs = noteRun(runs, state);
+      }
       const row = {
         guide: g.id,
         path,
@@ -73,7 +88,7 @@ export function referenceRun(path) {
         row.tolerance = s.tolerance;
         row.unit = s.unit;
       }
-      if (s.kind === 'choose') row.expected = correctOption(s, state);
+      if (s.kind === 'choose') row.expected = correctOption(s, state, runs);
       if (s.kind === 'do') row.passed = !!s.check(state);
       rows.push(row);
     }

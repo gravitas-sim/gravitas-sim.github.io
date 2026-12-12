@@ -23,13 +23,28 @@
 //   explain   a written explanation of at least `minWords` words, recorded
 //             for the instructor and never marked
 //
+// A step may also carry:
+//
+//   needs     (state, runs) => a key for what the reader must do first, or
+//             null; the runs are the reader's own (noteRun)
+//   resolves  {step, settle}: the step names the prediction it settles, and
+//             `settle` says which of that prediction's options the evidence
+//             supports, so the panel and the report show them side by side
+//   go        on an `answer`, what "Show me" does before it reads the answer
+//   try       state => plan patches the reference run tries first and then
+//             undoes (tools/mission-lab-key.mjs)
+//
+// A guide's `retired` map (the task-change contract) names a step id that
+// was revised under a new one: the old id keeps its saved answer.
+//
 // A state is {plan, mission, window}: the plan, the Worker's answer for it
 // (computeMission), and the last transfer window.
 // =============================================================================
 
 import { BODIES } from '../bodies.js';
-import { planeChange } from '../transfers.js';
+import { hohmann, planeChange } from '../transfers.js';
 import { dateOfJd, jdOfDate, JD_J2000 } from '../ephemeris.js';
+import { DEFAULT_PLAN } from './defaults.js';
 
 const DEG = Math.PI / 180;
 
@@ -84,6 +99,121 @@ export function fastestNear(w, days = 200, halfWidth = 10) {
   return best;
 }
 
+/** The cheapest cell's departure and flight time, as the plan names them. */
+const cheapestCell = w => {
+  const b = bestOf(w);
+  return { depart: { date: b.date, tofDays: b.tofDays } };
+};
+
+/**
+ * What the reader's chosen cell costs over the window's cheapest, m/s: the
+ * plan's own burns (departure and capture) against the window's minimum.
+ */
+export const extraCost = s =>
+  Math.round(
+    (s.mission.patched.departDv +
+      s.mission.patched.captureDv -
+      s.window.best.total) *
+      1e9
+  ) / 1e6;
+
+/** Why the window cannot be read against the plan, or null. */
+function windowBlock(s) {
+  const w = s.window;
+  if (!w?.best) return 'drawWindow';
+  const o = w.options;
+  if (
+    o.fromAltitude !== s.plan.depot.altitude ||
+    o.toAltitude !== s.plan.arrive.periapsisAltitude
+  )
+    return 'windowStale';
+  const day = jdOfDate(s.plan.depart.date) - JD_J2000 - o.departStart;
+  const tof = s.plan.depart.tofDays;
+  if (
+    !(day >= -0.5 && day <= o.departSpan + 0.5) ||
+    !(tof >= o.tofMin && tof <= o.tofMax)
+  )
+    return 'insideWindow';
+  const d = DEFAULT_PLAN.depart;
+  if (s.plan.depart.date === d.date && tof === d.tofDays) return 'pickOther';
+  return null;
+}
+
+/**
+ * The runs the reader has made, one entry for each plan and direct-flight
+ * setting that was computed (newest last): what the steps that compare the
+ * reader's own runs read. `miss` is the direct flight's miss, in km.
+ */
+export function noteRun(runs, s) {
+  const m = s.mission;
+  if (!m?.ok) return runs;
+  const run = {
+    alt: s.plan.depot.altitude,
+    at: `${s.plan.depart.date}/${s.plan.depart.tofDays}`,
+    bodies: [...m.direct.bodies].sort().join(' '),
+    start: m.direct.start,
+    fixed: !!s.plan.correct,
+    miss: Math.round(m.direct.missKm),
+  };
+  const same = r =>
+    r.alt === run.alt &&
+    r.at === run.at &&
+    r.bodies === run.bodies &&
+    r.start === run.start &&
+    r.fixed === run.fixed;
+  const last = runs[runs.length - 1];
+  if (last && same(last) && last.miss === run.miss) return runs;
+  return [...runs.filter(r => !same(r)), run].slice(-24);
+}
+
+/**
+ * The reader's own tick and untick runs, read for the miss: the Sun alone
+ * from the Earth's center is the base; planets ticked from the center, and
+ * the depot orbit with no planets, each move the arrival by some distance.
+ * The larger of the two is what makes most of the miss. (Reference case D1
+ * measures the same thing: the planets move it by under 2e5 km from the
+ * center, the Earth's pull on a real departure by over 1e6 km.)
+ */
+export function diagnosis(runs) {
+  const base = [...runs]
+    .reverse()
+    .find(r => r.bodies === '' && r.start === 'center' && !r.fixed);
+  if (!base) return { block: 'runTest' };
+  const same = runs.filter(
+    r => r.alt === base.alt && r.at === base.at && !r.fixed
+  );
+  const planets = same.filter(r => r.start === 'center' && r.bodies !== '');
+  const start = same.filter(r => r.start === 'periapsis' && r.bodies === '');
+  if (!planets.length || !start.length) return { block: 'tryBoth' };
+  const far = list => Math.max(...list.map(r => Math.abs(r.miss - base.miss)));
+  const [byPlanets, byStart] = [far(planets), far(start)];
+  return {
+    option: byStart >= byPlanets ? 'earth' : 'planets',
+    byPlanets,
+    byStart,
+  };
+}
+
+/** The depot altitude at which the climb costs what the 5-degree turn does, km; null if none in range. */
+export function crossAltitude(parkingKm = 300) {
+  const { GM, radius } = BODIES.earth;
+  const gap = a => {
+    const r = radius + a;
+    return (
+      hohmann(GM, radius + parkingKm, r).total * 1000 -
+      planeChange(Math.sqrt(GM / r), 5 * DEG) * 1000
+    );
+  };
+  let [lo, hi] = [parkingKm + 1, 2000];
+  if (!(gap(lo) < 0 && gap(hi) > 0)) return null;
+  for (let i = 0; i < 40; i++) {
+    const mid = (lo + hi) / 2;
+    if (gap(mid) < 0) lo = mid;
+    else hi = mid;
+  }
+  return (lo + hi) / 2;
+}
+
 export const GUIDES = [
   {
     id: 'ml-orbit',
@@ -92,6 +222,17 @@ export const GUIDES = [
     depths: ['core', 'advanced'],
     level: 'intro',
     tags: ['orbits', 'spaceflight'],
+    // Revised under the task-change contract: the old id keeps its saved answer.
+    retired: {
+      compare: {
+        to: 'compareAt',
+        release: '3.4',
+        was: {
+          en: 'Which costs more: the climb to the depot, or turning the plane by 5 degrees? (the default plan, one run)',
+          es: '¿Qué cuesta más: la subida al depósito o girar el plano 5 grados? (el plan por defecto, una sola ejecución)',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -118,23 +259,42 @@ export const GUIDES = [
         answer: s => s.mission.rendezvous.wait / 60,
       },
       {
-        id: 'compare',
+        id: 'compareAt',
         kind: 'choose',
         path: 'both',
         options: ['climb', 'turn', 'same'],
         correct: 'computed',
+        // The reader's own plan, as it was last computed.
         correctOf: s =>
           turnCost(s) > s.mission.rendezvous.total * 1000 * 1.1
             ? 'turn'
             : turnCost(s) * 1.1 < s.mission.rendezvous.total * 1000
               ? 'climb'
               : 'same',
+        needs: (_s, runs) =>
+          new Set(runs.map(r => r.alt)).size >= 2 ? null : 'twoAltitudes',
+        resolves: {
+          step: 'predict',
+          settle: s =>
+            turnCost(s) > s.mission.rendezvous.total * 1000 ? 'turn' : 'climb',
+        },
+        extra: s => ({
+          alt: s.plan.depot.altitude,
+          climb: Math.round(s.mission.rendezvous.total * 1000),
+          turn: Math.round(turnCost(s)),
+          cross: Math.round(crossAltitude(s.plan.parking.altitude) ?? NaN),
+        }),
+        // The reference run tries a high depot first, then returns.
+        try: s => [{ depot: { ...s.plan.depot, altitude: 1800 } }],
       },
       {
         id: 'phase',
         kind: 'do',
         path: 'advanced',
-        check: s => s.mission?.ok && s.mission.rendezvous.wait < 600,
+        check: s =>
+          s.mission?.ok &&
+          s.mission.rendezvous.wait < 600 &&
+          s.plan.depot.phaseDeg !== DEFAULT_PLAN.depot.phaseDeg,
         go: s => ({
           depot: {
             ...s.plan.depot,
@@ -153,6 +313,7 @@ export const GUIDES = [
         answer: s => s.mission.rendezvous.wait / 60,
       },
       { id: 'limits', kind: 'read', path: 'both' },
+      { id: 'explain', kind: 'explain', path: 'both', minWords: 25 },
     ],
   },
   {
@@ -162,6 +323,16 @@ export const GUIDES = [
     depths: ['core', 'advanced'],
     level: 'intro',
     tags: ['orbits', 'spaceflight'],
+    retired: {
+      best: {
+        to: 'pick',
+        release: '3.4',
+        was: {
+          en: 'Make the cheapest cell the plan with “Use this” beside “Cheapest in delta-v”.',
+          es: 'Hacer del dato más barato el plan con «Usar este» junto a «El más barato en delta-v».',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -182,24 +353,15 @@ export const GUIDES = [
         go: () => ({ window: { ...DEFAULT_WINDOW } }),
       },
       {
-        id: 'best',
-        kind: 'do',
+        id: 'pick',
+        kind: 'answer',
         path: 'both',
-        check: s => {
-          const b = bestOf(s.window);
-          return (
-            !!b &&
-            s.mission?.ok &&
-            s.plan.depart.date === b.date &&
-            s.plan.depart.tofDays === b.tofDays
-          );
-        },
-        go: s => ({
-          depart: {
-            date: bestOf(s.window).date,
-            tofDays: bestOf(s.window).tofDays,
-          },
-        }),
+        unit: 'm/s',
+        tolerance: 1,
+        needs: windowBlock,
+        answer: extraCost,
+        // "Show me": the plan takes the window's cheapest cell, as "Use this" does.
+        go: s => cheapestCell(s.window),
       },
       {
         id: 'c3',
@@ -220,6 +382,12 @@ export const GUIDES = [
           const b = s.window.best.total;
           return f > b * 1.02 ? 'more' : f < b * 0.98 ? 'less' : 'about';
         },
+        // "Cheap and fast?" is yes only where the faster trip costs no more.
+        resolves: {
+          step: 'predict',
+          settle: s =>
+            fastestNear(s.window) > s.window.best.total * 1.02 ? 'no' : 'yes',
+        },
       },
       {
         id: 'vinf',
@@ -238,6 +406,7 @@ export const GUIDES = [
         answer: s => s.mission.patched.declination / DEG,
       },
       { id: 'limits', kind: 'read', path: 'both' },
+      { id: 'explain', kind: 'explain', path: 'both', minWords: 25 },
     ],
   },
   {
@@ -273,6 +442,19 @@ export const GUIDES = [
         unit: 'million km',
         tolerance: 0.05,
         answer: s => s.mission.direct.missKm / 1e6,
+        resolves: {
+          step: 'predict',
+          settle: s => {
+            const km = s.mission.direct.missKm;
+            return km < 3000
+              ? 'km1e3'
+              : km < 30000
+                ? 'km1e4'
+                : km < 300000
+                  ? 'km1e5'
+                  : 'km1e6';
+          },
+        },
       },
       {
         id: 'test',
@@ -290,10 +472,21 @@ export const GUIDES = [
         kind: 'choose',
         path: 'both',
         options: ['integration', 'planets', 'earth', 'mars'],
-        // The lab's own measurement (reference case D1): from the Earth's
-        // center the other planets move the arrival by under 2e5 km, and the
-        // Earth's pull on a real departure by over 1e6 km.
-        correct: 'earth',
+        // Graded from the reader's own tick and untick runs (diagnosis);
+        // reference case D1 (planets under 2e5 km, the Earth's pull over
+        // 1e6 km) is the cross-check in tests/missionLab.test.js.
+        correct: 'computed',
+        correctOf: (_s, runs) => diagnosis(runs).option,
+        extra: (_s, runs) => {
+          const d = diagnosis(runs);
+          return { planets: d.byPlanets, start: d.byStart };
+        },
+        needs: (_s, runs) => diagnosis(runs).block ?? null,
+        // The reference run makes the two runs a reader would.
+        try: () => [
+          { direct: { bodies: ['venus', 'mars', 'jupiter'], start: 'center' } },
+          { direct: { bodies: [], start: 'periapsis' } },
+        ],
       },
       { id: 'explain', kind: 'explain', path: 'both', minWords: 25 },
       {
@@ -418,22 +611,26 @@ export const wordCount = text =>
   (String(text ?? '').match(/[\p{L}\p{N}]+/gu) || []).length;
 
 /** The right option of a choose step for this state; null for a prediction. */
-export function correctOption(step, state) {
-  if (step.correct === 'computed') return step.correctOf(state);
+export function correctOption(step, state, runs = []) {
+  if (step.correct === 'computed') return step.correctOf(state, runs);
   return step.correct ?? null;
 }
 
 /**
- * Whether a step is passed, for a reader's input and state.
- * @returns {{passed: boolean, expected?: number|string}}
+ * Whether a step is passed, for a reader's input, state and own runs.
+ * @returns {{passed: boolean, expected?: number|string, blocked?: string}}
  */
-export function evaluate(step, state, input) {
+export function evaluate(step, state, input, runs = []) {
   if (step.kind === 'read') return { passed: true };
   if (step.kind === 'do') return { passed: !!step.check(state) };
   if (step.kind === 'explain')
     return { passed: wordCount(input) >= step.minWords };
+  if (state.mission?.ok && step.needs) {
+    const blocked = step.needs(state, runs);
+    if (blocked) return { passed: false, blocked };
+  }
   if (step.kind === 'choose') {
-    const right = correctOption(step, state);
+    const right = correctOption(step, state, runs);
     if (right === null)
       return {
         passed: typeof input === 'string' && step.options.includes(input),

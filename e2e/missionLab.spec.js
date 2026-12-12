@@ -96,7 +96,7 @@ test.describe('the mission lab', () => {
     page,
   }) => {
     await openLab(page, { query: '?guide=ml-orbit&path=advanced' });
-    await expect(step(page)).toContainText('Step 1 of 8');
+    await expect(step(page)).toContainText('Step 1 of 9');
     // A read step has words and buttons, and nothing else.
     await expect(step(page)).not.toContainText('null');
     await expect(step(page).locator('input, textarea')).toHaveCount(0);
@@ -122,9 +122,23 @@ test.describe('the mission lab', () => {
     await expect(feedback(page)).toContainText('Right: 57.2013 m/s');
     await next(page);
     await next(page);
+    // One altitude is not a comparison: a second depot altitude is chosen.
     await page.getByLabel('Turning the plane by 5 degrees').check();
     await step(page).getByRole('button', { name: 'Check' }).click();
-    await expect(feedback(page)).toContainText('Right. A plane change swings');
+    await expect(feedback(page)).toContainText(
+      'Compute the mission at a second depot altitude first'
+    );
+    await page.locator('#ml-depot').fill('1800');
+    await compute(page);
+    await page.locator('#ml-depot').fill('400');
+    await compute(page);
+    await page.getByLabel('Turning the plane by 5 degrees').check();
+    await step(page).getByRole('button', { name: 'Check' }).click();
+    await expect(feedback(page)).toContainText('Right. At 400 km the climb');
+    // The prediction made earlier is shown beside what the lab shows.
+    await expect(page.locator('#ml-step .ml-predicted')).toHaveText(
+      'You predicted: Climbing 100 km. Your lab shows: Turning the plane by 5 degrees.'
+    );
     await next(page);
     // The "do" step: not done yet, then done by hand in the editor.
     await step(page)
@@ -168,14 +182,28 @@ test.describe('the mission lab', () => {
     await expect(page.locator('#ml-tof')).toHaveValue('310');
     await expect(page.locator('#ml-status')).toHaveText('Done.');
     await expect(row(page, 'Departure C3')).toHaveText('9.2663 km²/s²');
-    // The guide sees it done.
+    // The opening plan is not a choice; the reader's own date is.
     for (let k = 0; k < 3; k++) await next(page);
-    await step(page)
-      .getByRole('button', { name: 'Check that it is done' })
-      .click();
-    await expect(feedback(page)).toContainText(
-      'Done: the plan now leaves on the window’s cheapest day.'
+    // A wrong answer, then "Show me": it takes the cheapest cell, as "Use this" does.
+    await page.getByLabel('Your answer (m/s)').fill('5');
+    await step(page).getByRole('button', { name: 'Check' }).click();
+    await expect(feedback(page)).toHaveText(
+      'Not quite. Look again at the tables, or ask to be shown.'
     );
+    await step(page).getByRole('button', { name: 'Show me' }).click();
+    await expect(feedback(page)).toHaveText('The answer: 0 m/s.');
+    await expect(page.locator('#ml-tof')).toHaveValue('310');
+    // The reader's own date is graded from the reader's own plan.
+    await page.locator('#ml-date').fill('2026-10-20');
+    await page.locator('#ml-tof').fill('300');
+    await compute(page);
+    const { mission, window: w } = await lab(page);
+    const extra =
+      (mission.patched.departDv + mission.patched.captureDv - w.best.total) *
+      1000;
+    await page.getByLabel('Your answer (m/s)').fill(extra.toFixed(1));
+    await step(page).getByRole('button', { name: 'Check' }).click();
+    await expect(feedback(page)).toContainText('Right: 127.596 m/s more');
   });
 
   test('the cruise guide: the miss, its diagnosis, an explanation, a correction and the report', async ({
@@ -204,15 +232,30 @@ test.describe('the mission lab', () => {
     await step(page)
       .getByRole('button', { name: 'Check that it is done' })
       .click();
-    await expect(feedback(page)).toContainText('arrives within meters');
+    await expect(feedback(page)).toContainText('Done. Now read');
+    await expect(feedback(page)).not.toContainText('within meters');
     await next(page);
+    // The diagnosis is read from the reader's own runs: not before them.
+    await page
+      .getByLabel(/The Earth’s pull on a spacecraft leaving from a real orbit/)
+      .check();
+    await step(page).getByRole('button', { name: 'Check' }).click();
+    await expect(feedback(page)).toContainText('Compute once with Venus, Mars');
+    for (const b of ['Venus', 'Mars', 'Jupiter'])
+      await page.locator('#ml-bodies').getByLabel(b, { exact: true }).check();
+    await compute(page);
+    for (const b of ['Venus', 'Mars', 'Jupiter'])
+      await page.locator('#ml-bodies').getByLabel(b, { exact: true }).uncheck();
+    await page.locator('input[name="ml-start"][value="periapsis"]').check();
+    await compute(page);
     await page
       .getByLabel(/The Earth’s pull on a spacecraft leaving from a real orbit/)
       .check();
     await step(page).getByRole('button', { name: 'Check' }).click();
     await expect(feedback(page)).toContainText(
-      'Right. From the Earth’s center'
+      'Right. From the Earth’s center Venus, Mars and Jupiter moved your arrival by'
     );
+    await expect(feedback(page)).toContainText('arrives within meters');
     await next(page);
     await page
       .getByLabel('Your explanation (at least 25 words)')
@@ -253,6 +296,10 @@ test.describe('the mission lab', () => {
     expect(cruise.steps.find(s => s.step === 'correct')).toMatchObject({
       passed: true,
       shown: true,
+    });
+    expect(cruise.steps.find(s => s.step === 'miss').predicted).toEqual({
+      step: 'predict',
+      choice: null,
     });
     expect(report.results.correctionDvKmS).toBeCloseTo(dv / 1000, 9);
     expect(JSON.stringify(report)).not.toMatch(/20\d\d-\d\d-\d\dT/);
