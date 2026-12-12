@@ -255,7 +255,7 @@ export const INTRO_ASTRONOMY = {
           needs: ['a-universe-of-stars'],
           studentNote: {
             en: "A real spectrum of a star like the Sun, from the Sloan Digital Sky Survey. Task: find the wavelength where it is brightest and estimate the star's temperature from it. Question: how sure are you of the peak, and what would a wrong peak do to your temperature?",
-            es: 'Un espectro real de una estrella parecida al Sol, del Sloan Digital Sky Survey. Tarea: busca la longitud de onda donde es más brillante y estima con ella la temperatura de la estrella. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
+            es: 'Un espectro real de una estrella parecida al Sol, del Sloan Digital Sky Survey. Qué hacer: busca la longitud de onda donde es más brillante y estima con ella la temperatura de la estrella. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
             esOf: '75403ead',
           },
         },
@@ -338,7 +338,7 @@ export const INTRO_ASTRONOMY = {
           needs: ['a-first-transit'],
           studentNote: {
             en: 'The same planet, observed by TESS in 2022. Task: find a transit in the data and measure its depth yourself. Question: does your depth agree with the one you read in A first transit, and if not, why?',
-            es: 'El mismo planeta, observado por TESS en 2022. Tarea: busca un tránsito en los datos y mide tú su profundidad. Pregunta: ¿coincide tu profundidad con la que leíste en Un primer tránsito y, si no, por qué?',
+            es: 'El mismo planeta, observado por TESS en 2022. Qué hacer: busca un tránsito en los datos y mide tú su profundidad. Pregunta: ¿coincide tu profundidad con la que leíste en Un primer tránsito y, si no, por qué?',
             esOf: 'ae1cad76',
           },
         },

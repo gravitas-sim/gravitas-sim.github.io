@@ -356,7 +356,7 @@ export const ASTRONOMY_SEMESTER = {
           needs: ['what-a-spectrum-is-made-of'],
           studentNote: {
             en: 'A real spectrum of a star like the Sun. Task: find where it is brightest and estimate the temperature. Question: how sure are you of the peak, and what would a wrong peak do to your temperature?',
-            es: 'Un espectro real de una estrella parecida al Sol. Tarea: busca dónde es más brillante y estima la temperatura. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
+            es: 'Un espectro real de una estrella parecida al Sol. Qué hacer: busca dónde es más brillante y estima la temperatura. Pregunta: ¿qué tan seguro estás del máximo y qué efecto tendría un máximo equivocado en tu temperatura?',
             esOf: '72897af3',
           },
         },
@@ -569,7 +569,7 @@ export const ASTRONOMY_SEMESTER = {
           needs: ['transit-photometry'],
           studentNote: {
             en: 'The same planet, observed by TESS. Task: find a transit and measure its depth yourself. Question: how much of the dip can you trust, given how far the points scatter around it?',
-            es: 'El mismo planeta, observado por TESS. Tarea: busca un tránsito y mide tú su profundidad. Pregunta: ¿cuánto de la caída es fiable, dado cuánto se dispersan los puntos a su alrededor?',
+            es: 'El mismo planeta, observado por TESS. Qué hacer: busca un tránsito y mide tú su profundidad. Pregunta: ¿cuánto de la caída es fiable, dado cuánto se dispersan los puntos a su alrededor?',
             esOf: '67cfb661',
           },
         },

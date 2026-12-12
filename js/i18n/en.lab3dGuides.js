@@ -63,7 +63,7 @@ export const EN_LAB3DGUIDES = {
     'Saved, at {have} words. Write at least {n} words to finish this step; nobody marks it.',
   'g3.earlierHeading': 'Answered in an earlier version',
   'g3.earlierTo': 'now asked in “{step}”',
-  'g3.earlierGone': 'this step is no longer in the guide',
+  'g3.earlierGone': 'this step is no longer in the investigation',
 
   // --- The systems the guides bring
   'gd.target.R1': 'An inclined Kepler orbit (R1)',

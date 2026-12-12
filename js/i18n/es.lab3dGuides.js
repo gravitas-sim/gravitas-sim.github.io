@@ -62,7 +62,7 @@ export const ES_LAB3DGUIDES = {
     'Guardada, con {have} palabras. Escribe al menos {n} palabras para terminar este paso; nadie lo califica.',
   'g3.earlierHeading': 'Respondido en una versión anterior',
   'g3.earlierTo': 'ahora se pregunta en «{step}»',
-  'g3.earlierGone': 'este paso ya no está en la guía',
+  'g3.earlierGone': 'este paso ya no está en la investigación',
 
   // --- Los sistemas que traen las guías
   'gd.target.R1': 'Una órbita de Kepler inclinada (R1)',
