@@ -186,7 +186,9 @@ describe('the upper-level package', () => {
       const item = items[items.length - 1];
       expect(item.id).toBe(id);
       expect(item.kind).toBe('reading');
-      expect(item.objectives).toEqual([]);
+      // A reading serves one objective of the course (D-R4-425-02).
+      expect(item.objectives).toHaveLength(1);
+      expect(pack.objectives.map(o => o.id)).toContain(item.objectives[0]);
       expect(item.access).toBe('open');
       expect(item.license).toBe('CC BY 4.0');
       expect(item.cite.url).toMatch(/^https:\/\//);

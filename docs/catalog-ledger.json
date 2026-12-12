@@ -946,10 +946,7 @@
       "depths": null,
       "languages": ["en", "es"],
       "sequences": [],
-      "courses": [
-        { "id": "stellar-astrophysics", "position": 3 },
-        { "id": "upper-level-modules", "position": 1 }
-      ],
+      "courses": [],
       "owner": 382,
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
@@ -1031,7 +1028,8 @@
       "courses": [
         { "id": "intro-astronomy", "position": 2 },
         { "id": "astronomy-semester", "position": 4 },
-        { "id": "stellar-astrophysics", "position": 1 }
+        { "id": "stellar-astrophysics", "position": 1 },
+        { "id": "upper-level-modules", "position": 1 }
       ],
       "owner": 359,
       "audit": "STRONG",
@@ -7161,7 +7159,7 @@
       "depths": null,
       "languages": ["en", "es"],
       "sequences": [],
-      "courses": [{ "id": "stellar-astrophysics", "position": 3 }],
+      "courses": [],
       "owner": 381,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
@@ -7550,7 +7548,7 @@
       "depths": null,
       "languages": ["en", "es"],
       "sequences": [],
-      "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
+      "courses": [],
       "owner": 382,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
@@ -8109,10 +8107,7 @@
       "depths": null,
       "languages": ["en", "es"],
       "sequences": [],
-      "courses": [
-        { "id": "stellar-astrophysics", "position": 0 },
-        { "id": "upper-level-modules", "position": 1 }
-      ],
+      "courses": [],
       "owner": 382,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
