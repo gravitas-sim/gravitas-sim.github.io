@@ -13,9 +13,9 @@ export const EN_SCENARIOTRY = {
   'scenario.jupiter-trojans.try':
     'Turn on Show Trails in Settings and use Fast. Compare the paths of the bodies near L4, L5 and L3 with the position of Jupiter.',
   'scenario.spiral-galaxy.try':
-    'Open Rotation Curve and read its slope. Then select a star near the centre and one far out, and compare their speeds.',
+    'Open Rotation Curve and read its slope. Then select a star near the center and one far out, and compare their speeds.',
   'scenario.milky-way-rotation.try':
-    'Open Rotation Curve, then compare the speed of a star near the centre with one far out. Switch the halo off and watch what the disc does.',
+    'Open Rotation Curve, then compare the speed of a star near the center with one far out. Switch the halo off and watch what the disc does.',
   'scenario.coma-cluster.try':
     'Select a galaxy and read its speed, then select several more. Open Rotation Curve and compare the spread of speeds with the visible mass.',
   'scenario.gravity-assist-lab.try':
@@ -47,7 +47,7 @@ export const EN_SCENARIOTRY = {
   'scenario.stellar-graveyard.try':
     'Use Fast and count how many bodies are left after about 10 seconds of play. Select a body close to a black hole and watch its path.',
   'scenario.galactic-center.try':
-    'Use Fast and watch the jet and the stars near the hole. Select a star near the centre and one far away, and compare their speeds.',
+    'Use Fast and watch the jet and the stars near the hole. Select a star near the center and one far away, and compare their speeds.',
   'scenario.supernova-remnant.try':
     'Select the neutron star and then a piece of debris, and compare their speeds. Use Fast and watch which planets the debris reaches.',
   'scenario.compact-object-zoo.try':
