@@ -33,9 +33,9 @@ export const ACTIVITY_TEACHING = Object.freeze({
     access:
       'Keyboard: Tab reaches the canvas, the inspector, the tool controls and Next; space runs and pauses; the preset buttons are reachable by Tab and fired by Enter, which is the way back to any value a step staged. Touch: bodies are large enough to tap and no step requires a drag. Reduced motion: the orbit animates because the motion is the subject, but every number the activity asks for can be read while paused, so a student can step instead of watch. Sound is not used anywhere in this activity.',
     worksheet:
-      'There is no worksheet for this format; it is a front-of-room demonstration. The guided and lab formats carry one, and the three screens here are the first three of the guided sheet if you want to hand something out afterwards.',
+      'There is no worksheet for this format; it is a front-of-room demonstration. The guided and lab formats carry one, and its steps are all in the guided sheet if you want to hand something out afterwards.',
     setup:
-      'Open the link before the class arrives and leave it on the prediction step. It opens paused, so nothing moves until you let it.',
+      'Open the link before the class arrives and leave it on the opening screen; one press of Next reaches the prediction. It opens paused, so nothing moves until you let it.',
     beats: Object.freeze([
       Object.freeze({
         at: '0:00',
@@ -111,25 +111,25 @@ export const ACTIVITY_TEACHING = Object.freeze({
     reset:
       '"Restart experiment" rebuilds the world without touching written answers, which is the button to point at when somebody has changed the orbit. Progress is saved per browser under this activity alone, so a demonstration you ran earlier will not show up as their work.',
     observe:
-      "On the live canvas: the shape of the orbit changes as the eccentricity control moves, and the planet's pace around it changes with it. Students should be reading the inspector's speed row, not judging the pace by eye - the readout is the evidence and the animation is the reason to believe it.",
+      "On the live canvas: the eccentricity slider redraws an ellipse in its own panel and leaves the orbit on the canvas alone, while the eccentric planet's pace around that fixed orbit changes continuously. Students should be reading the inspector's speed row, not judging the pace by eye - the readout is the evidence and the animation is the reason to believe it.",
     access:
       'Keyboard: Tab reaches the canvas, the inspector, the tool controls and Next; space runs and pauses; the preset buttons are reachable by Tab and fired by Enter, which is the way back to any value a step staged. Touch: bodies are large enough to tap and no step requires a drag. Reduced motion: the orbit animates because the motion is the subject, but every number the activity asks for can be read while paused, so a student can step instead of watch. Sound is not used anywhere in this activity.',
     worksheet:
-      'Six boxes, one per screen and in screen order: the shape chosen, the prediction, what the run looked like, the equal-area observation, the two speeds with their ratio, and the written explanation. Only the two measurement boxes need the simulation open.',
+      'The sheet follows the steps in the order they run: the prediction, the two speeds at the extremes with the ratio the sheet works out, and the written explanation. The equal-area wedges come last and are observed, not written up. Only the measurement boxes need the simulation open.',
     setup:
       'Students open the link themselves. No account and no setup; progress saves in their own browser under this activity alone, so a demonstration you ran earlier will not appear as their work.',
     beats: Object.freeze([
       Object.freeze({
         at: '0:00',
-        what: 'Shape the orbit and predict.',
+        what: 'See how the slider shapes an ellipse, then predict.',
         ask: 'Before you run anything: where will it be fastest, and why do you think so?',
         note: 'The prediction is recorded. Students who change their mind later can see what they first thought, which is the point of asking.',
       }),
       Object.freeze({
         at: '5:00',
-        what: 'Watch, then open the equal-area slices.',
-        ask: 'Which wedge took longest to sweep?',
-        note: 'None of them: they all took the same time. Expect this to be the surprising one.',
+        what: 'Watch it run, with the eccentric planet selected.',
+        ask: 'Watch the speed figure rather than the dot. When is it largest?',
+        note: 'Two laps. The first is a surprise and the second is an observation.',
       }),
       Object.freeze({
         at: '9:00',
@@ -142,6 +142,12 @@ export const ACTIVITY_TEACHING = Object.freeze({
         what: 'Explain, in writing.',
         ask: 'What is conserved, and why does gravity not change it?',
         note: 'Angular momentum, because gravity is a central force and exerts no torque about the star. An energy argument earns credit too.',
+      }),
+      Object.freeze({
+        at: '16:00',
+        what: 'Open the equal-area slices, last.',
+        ask: 'Which wedge took longest to sweep?',
+        note: 'None of them: they all took the same time. It is the same statement as the explanation, drawn. The slider transfer in the closing is for discussion; the simulation does not measure it.',
       }),
     ]),
     expected:
@@ -190,15 +196,15 @@ export const ACTIVITY_TEACHING = Object.freeze({
 
   'orbital-speed/lab': Object.freeze({
     prepare:
-      'A full period, student devices, and the expectation that pairs will work at different speeds. Worth deciding in advance where you will call time - screen 9 is a complete outcome and screen 10 is the extension. Open the link once beforehand so the scenario is cached.',
+      'A full period, student devices, and the expectation that pairs will work at different speeds. Worth deciding in advance where you will call time: the written explanation is a complete outcome, and the equal-area wedges and the last question are the extension. Open the link once beforehand so the scenario is cached.',
     reset:
-      '"Restart experiment" is the safe button throughout: same seed, same world, written answers untouched. The lab measures two orbits, so a mid-session reset does not invalidate earlier measurements - they were taken from the same reproducible world.',
+      '"Restart experiment" is the safe button throughout: same seed, same world, written answers untouched. The lab measures one orbit, the eccentric planet\u2019s, so a mid-session reset does not invalidate earlier measurements - they were taken from the same reproducible world.',
     observe:
-      "On the live canvas across the session: where the star actually sits in the ellipse (not the center), what occupies the other focus (nothing), the two orbits being measured off the inspector, and the speed changing around the eccentric one. The lab's last screen is where Kepler's version stops working, and that is a reading rather than a measurement.",
+      "On the live canvas across the session: where the star actually sits in the ellipse (not the center), what occupies the other focus (nothing), the empty focus found with the orbit geometry panel and the two distances read off the inspector, and the speed changing around the eccentric orbit. The lab's last screen is where Kepler's version stops working, and that is a reading rather than a measurement.",
     access:
       'Keyboard: Tab reaches the canvas, the inspector, the tool controls and Next; space runs and pauses; the preset buttons are reachable by Tab and fired by Enter, which is the way back to any value a step staged. Touch: bodies are large enough to tap and no step requires a drag. Reduced motion: the orbit animates because the motion is the subject, but every number the activity asks for can be read while paused, so a student can step instead of watch. Sound is not used anywhere in this activity.',
     worksheet:
-      'Ten boxes in screen order, grouped into three: the geometry of the ellipse (screens 1-4), the speed measurements (screens 5-9), and the closing reading (screen 10). The sheet marks which boxes need the simulation open - the geometry and the measurements - and which can be finished away from it.',
+      'The sheet follows the steps in the order they run, in three groups: the geometry of the ellipse (where the star sits and the two distances and the separation read for the empty focus), the speed measurements (the prediction, the two speeds and the written explanation), and the closing question. The sheet marks which boxes need the simulation open - the geometry and the measurements - and which can be finished away from it.',
     setup:
       'A full period. Students work through it themselves; the last two steps change to a different system, so warn them the screen is meant to change.',
     beats: Object.freeze([
@@ -210,25 +216,25 @@ export const ACTIVITY_TEACHING = Object.freeze({
       }),
       Object.freeze({
         at: '10:00',
-        what: 'The controlled comparison: two orbiters, same star, same semi-major axis.',
-        ask: 'What is different between these two orbits, and what is the same?',
-        note: 'Eccentricity differs; the star, the size of the orbit and therefore the period do not. This is the step that makes the later comparison a controlled one rather than an anecdote.',
+        what: 'The shape of an ellipse: the eccentricity slider.',
+        ask: 'What does the slider change, and what does it leave alone?',
+        note: 'The size, a, stays fixed and only the shape moves, so the foci slide apart. The slider draws its own ellipse; the measurements that follow are on the orbit in the scene.',
       }),
       Object.freeze({
         at: '20:00',
-        what: 'Predict, watch, slice, and measure at both extremes.',
+        what: 'Predict, watch, and measure at both extremes.',
         ask: 'How precise is that speed, really?',
         note: 'The tool interpolates the event time and stops at the first step after it, so the reading is a short way past the extreme. The activity says so; ask students what that does to their ratio and in which direction.',
       }),
       Object.freeze({
         at: '38:00',
-        what: 'Explain, then transfer.',
+        what: 'Explain, see the equal areas, then transfer.',
         ask: 'Where does "the planet orbits the star" stop being the right description?',
         note: 'When the two masses are comparable, both bodies orbit a common center and neither is stationary. The final step moves to a system where that matters.',
       }),
     ]),
     expected:
-      'A conclusion that cites the measured ratio, names angular momentum, and states the controlled variable. The transfer answer should recognize that the reasoning assumed one body was effectively fixed.',
+      'A conclusion that cites the measured ratio and names angular momentum. The transfer answer should recognize that the reasoning assumed one body was effectively fixed.',
     misconceptions: Object.freeze([
       Object.freeze({
         claim: 'It speeds up because gravity is stronger when it is closer.',
@@ -246,12 +252,12 @@ export const ACTIVITY_TEACHING = Object.freeze({
       Object.freeze({
         band: 'Secure',
         looks:
-          'Conclusion supported by their own numbers, control stated explicitly, precision discussed, and the transfer answered in terms of the assumption that fails.',
+          'Conclusion supported by their own numbers, precision discussed, and the transfer answered in terms of the assumption that fails.',
       }),
       Object.freeze({
         band: 'Developing',
         looks:
-          'Measurements and conclusion sound; control or precision left implicit; transfer answered by analogy rather than by naming the assumption.',
+          'Measurements and conclusion sound; precision left implicit; transfer answered by analogy rather than by naming the assumption.',
       }),
       Object.freeze({
         band: 'Not yet',
@@ -274,7 +280,7 @@ export const ACTIVITY_TEACHING = Object.freeze({
     prepare:
       'Nothing to install and nothing to log into. Open the link once yourself before the session so the scenario is cached; after that it works offline. Five minutes is the whole budget, so decide in advance whether you are running it from the front or setting it as a link.',
     setup:
-      'The link opens Kepler\u2019s 2nd Law with the eccentric planet already selected, paused, on the prediction. Leave it paused: screen 1 of the route is a prediction and it is meant to be committed to before anything moves.',
+      'The link opens Kepler\u2019s 2nd Law paused, on an opening screen that names the three questions. One press of Next reaches the prediction. Leave it paused until then: the prediction is meant to be committed to before anything moves.',
     reset:
       '"Restart experiment" rebuilds the world from the same seed and leaves written answers alone, so it is the safe button. "Home" re-centers the camera without touching the run. If the planet has been dragged, restart rather than trying to put it back by eye - the orbit is what is being measured.',
     observe:
@@ -282,25 +288,25 @@ export const ACTIVITY_TEACHING = Object.freeze({
     beats: Object.freeze([
       Object.freeze({
         at: '0:00',
-        what: 'Screen 8, still. The orbit is drawn and nothing is moving.',
+        what: 'The prediction, still. The orbit is drawn and nothing is moving.',
         ask: 'Where on this path is it moving fastest?',
-        note: 'Take the prediction before releasing anything. It is recorded, and screen 12 comes back to it.',
+        note: 'Take the prediction before releasing anything. It is recorded, and the written explanation at the end comes back to it.',
       }),
       Object.freeze({
-        at: '1:00',
-        what: 'Screen 9. Let it run, with the eccentric planet selected so the live speed is on screen.',
+        at: '2:00',
+        what: 'Watch it happen. Let it run, with the eccentric planet selected so the live speed is on screen.',
         ask: 'Watch the speed figure rather than the dot. When is it largest?',
         note: 'Two laps. The first is a surprise and the second is an observation.',
       }),
       Object.freeze({
-        at: '2:30',
-        what: 'Screen 11. Read the speed at both extremes.',
+        at: '4:00',
+        what: 'Fast and slow, in numbers. Read the speed and the distance at both extremes.',
         ask: 'How many times faster is it at its closest than at its farthest?',
-        note: 'This is the stopping point if the bell is close: a measured ratio is a complete outcome, and screen 12 can be set as written homework.',
+        note: 'This is the stopping point if the bell is close: a measured ratio is a complete outcome, and the written explanation can be set as homework.',
       }),
       Object.freeze({
-        at: '4:00',
-        what: 'Screen 12. Close on the explanation.',
+        at: '8:00',
+        what: 'Why the speed changes. Close on the explanation.',
         ask: 'What is staying constant while the speed changes?',
         note: 'Angular momentum. Accept "it trades distance for speed" as the idea and supply the name.',
       }),
@@ -343,52 +349,58 @@ export const ACTIVITY_TEACHING = Object.freeze({
       Object.freeze({
         problem:
           'Somebody dragged the planet and the orbit is a different shape.',
-        fix: 'Restart experiment. The route is about one orbit\u2019s shape, so a changed one makes screen 11 measure something else.',
+        fix: 'Restart experiment. The route is about one orbit\u2019s shape, so a changed one makes the measuring step read something else.',
       }),
     ]),
     access:
       'Keyboard: Tab reaches the canvas, the inspector and Next in that order; space runs and pauses; the speed readout is read out as text, not only drawn. Touch: the planet is a large enough target to tap, and nothing here needs a drag. Reduced motion: the orbit still animates, because the motion IS the subject - but every number the route asks for is also readable while paused, so a student who prefers it can step rather than watch. Sound is not used.',
     worksheet:
-      'Four boxes, one per screen, in the order they appear: the prediction (screen 8), what was seen (screen 9), the two speeds and their ratio (screen 11), and the explanation (screen 12). The measurement box is the only one that needs the simulation open; the rest can be finished away from it.',
+      'The boxes follow the steps in the order they run: the prediction, the two speeds and two distances with the ratio the sheet works out, and the explanation. Watching the run asks for no answer. The measurement box is the only one that needs the simulation open; the rest can be finished away from it.',
   }),
 
   'binary-planets/route': Object.freeze({
     prepare:
-      'Open it once beforehand so the Binary Planet Lab scenario is cached. Worth knowing before you start: the answer is that the planet leaves, and it leaves within the twenty periods the route runs - so this is a five-minute activity with a real result in it rather than a demonstration of a graph.',
+      'Open it once beforehand so the Binary Planet Lab scenario is cached. Worth knowing before you start: the answer is that the planet leaves, and it leaves within the twenty periods the route runs - so this is a short activity with a real result in it rather than a demonstration of a graph.',
     setup:
-      'The link opens the Binary Planet Lab on the prediction screen, with the planet at 0.30 of the binary separation and the world paused. The seed is fixed, so every student who runs it sees the same departure.',
+      'The link opens the Binary Planet Lab with the planet at its starting radius, 0.15 of the binary separation, on the step that runs it as it stands. The seed is fixed, so every student sees the same baseline and, at 0.30, the same departure.',
     reset:
-      '"Restart experiment" rebuilds the pair and the planet from the same seed, which is what makes the timing comparable between students. Written answers survive it. Do not reset between screens 9 and 10 - the departure time measured on screen 10 is the one from the run watched on screen 9.',
+      '"Restart experiment" rebuilds the pair and the planet from the same seed, which is what makes the timing comparable between students. Written answers survive it. Do not reset between the 0.30 run and the step that reads it - the departure time read is the one from the run just watched.',
     observe:
       'On the live canvas: two stars circling each other, and a planet that holds an orbit for several binary periods, wobbles, and then leaves. The moment of departure is visible as the path straightening out. The energy readout crossing zero is the evidence; the picture is what makes a student believe the number.',
     beats: Object.freeze([
       Object.freeze({
         at: '0:00',
-        what: 'Screen 8, paused. The geometry is on screen and the planet is at 0.30 separations.',
-        ask: 'Over twenty binary periods, does this orbit survive?',
-        note: 'Commit before running. Most rooms say it survives, which is why running it is worth the four minutes.',
+        what: 'Run it as it stands, at 0.15 of the separation. About half a minute.',
+        ask: 'Does the planet\u2019s band hold its shape over twenty periods?',
+        note: 'It does. This is the baseline the prediction is made against, so let everyone see it hold before moving anything.',
       }),
       Object.freeze({
-        at: '1:00',
-        what: 'Screen 9. Run it and let it go.',
+        at: '1:30',
+        what: 'Move it out. The planet will start at 0.30 separations.',
+        ask: 'Over twenty binary periods, does this orbit survive?',
+        note: 'Commit before running. The baseline just stayed put, so staying put is the tempting answer.',
+      }),
+      Object.freeze({
+        at: '2:30',
+        what: 'Run it at 0.30 and let it go.',
         ask: 'Watch the planet rather than the stars. When does its path stop closing?',
         note: 'Do not narrate the departure before it happens. The surprise is the teaching.',
       }),
       Object.freeze({
-        at: '3:00',
-        what: 'Screen 10. Read the time and the energy at departure.',
-        ask: 'At what point did the energy go positive, and is that the same moment it looked like it left?',
-        note: 'Natural stopping point. If the bell goes here, screen 11 is a good written exit ticket.',
+        at: '4:30',
+        what: 'When did it leave? Read the binary periods completed and the close encounters with Star B.',
+        ask: 'How many periods did it last, and how many passes did it take?',
+        note: 'Natural stopping point. If the bell goes here, the last question is a good exit ticket.',
       }),
       Object.freeze({
-        at: '4:00',
-        what: 'Screen 11. Close on what "ejected" means.',
+        at: '6:00',
+        what: 'Close on what "ejected" means.',
         ask: 'Why is positive energy on its own not enough to say it has gone?',
         note: 'Because a planet can be briefly positive and come back while it is still close to both stars. Leaving means positive energy AND far enough out that the pair acts as one mass.',
       }),
     ]),
     expected:
-      'The prediction is usually wrong, and the good answer says so. Look for a departure time read off the run rather than guessed, and for an answer to screen 11 that distinguishes a momentary positive energy from an escape.',
+      'The prediction is usually wrong, and the good answer says so. Look for a departure time read off the run rather than guessed, and for the right reason in the last question: a momentary positive energy is not an escape.',
     misconceptions: Object.freeze([
       Object.freeze({
         claim: 'It left because it drifted too close to one of the stars.',
@@ -398,14 +410,14 @@ export const ACTIVITY_TEACHING = Object.freeze({
       Object.freeze({
         claim: 'Positive energy means it has escaped.',
         response:
-          'This is what screen 11 exists for. Positive energy is necessary and not sufficient - the two-body energy is only meaningful once the planet is far enough out that the binary looks like one mass.',
+          'This is what the last question exists for. Positive energy is necessary and not sufficient - the two-body energy is only meaningful once the planet is far enough out that the binary looks like one mass.',
       }),
     ]),
     rubric: Object.freeze([
       Object.freeze({
         band: 'Secure',
         looks:
-          'Records their prediction honestly, reads the departure time off the run, and says why positive energy alone does not settle it.',
+          'Records their prediction honestly, reads the departure time off the run, and picks the reason positive energy alone does not settle it.',
       }),
       Object.freeze({
         band: 'Developing',
@@ -431,12 +443,12 @@ export const ACTIVITY_TEACHING = Object.freeze({
     access:
       'Keyboard: space runs and pauses, and the departure can be found by stepping rather than by watching in real time. Touch: the planet is small once it is far out - tap it before running, while it is still near the pair, and the selection follows it. Reduced motion: run at a reduced speed and read the energy row, which updates as text. Nothing here depends on color alone; the departure is a change in path shape and a sign change in a number.',
     worksheet:
-      'Four boxes matching the four screens: the prediction at 0.30 separations, what the run looked like, the departure time with the energy at that moment, and the written answer about what ejection means. The middle two need the simulation; the last does not.',
+      'The boxes follow the steps in the order they run: the prediction at 0.30 separations, the binary periods completed and the close encounters with Star B, and a choice about what ejection means. Only the middle one needs the simulation open.',
   }),
 
   'star-sizes/route': Object.freeze({
     prepare:
-      'This is the one activity with no fixed scenario to load: each step builds or selects its own stellar model, so there is no world to reset and nothing cached to check beyond the page itself. Four minutes, and it is arithmetic rather than a simulation run - useful when the projector is the only machine in the room.',
+      'This is the one activity with no fixed scenario to load: each step builds or selects its own stellar model, so there is no world to reset and nothing cached to check beyond the page itself. About six minutes (an estimate, not timed), and it is arithmetic rather than a simulation run - useful when the projector is the only machine in the room.',
     setup:
       'No scenario is loaded and none should be. The link opens the comparison instrument on the prediction screen with two stars already staged at the same surface temperature. If the canvas behind the panel is empty, that is correct: this activity lives in the instrument, not in the sandbox.',
     reset:
@@ -446,19 +458,25 @@ export const ACTIVITY_TEACHING = Object.freeze({
     beats: Object.freeze([
       Object.freeze({
         at: '0:00',
-        what: 'Screen 5. Two stars, same temperature, one 300 times brighter.',
+        what: 'Which is bigger? Two stars, same temperature, one 300 times brighter.',
         ask: 'How many times bigger is its radius?',
         note: 'Take the prediction. "300 times" is the common answer and it is the one the activity is for.',
       }),
       Object.freeze({
         at: '1:00',
-        what: 'Screen 6. Measure the ratio in the instrument.',
+        what: 'Measure it. Read both radii in the instrument and save the comparison.',
         ask: 'What did you get, and how does it compare with what you said?',
         note: 'About 17, because luminosity goes as radius squared at fixed temperature and the square root of 300 is 17.3. Let them find the square root rather than supplying it.',
       }),
       Object.freeze({
         at: '2:30',
-        what: 'Screen 10. Move sideways along one luminosity, 3,000 K to 30,000 K.',
+        what: 'The diagram, and its backwards axis. Put the cursor near 10,000 K and 100 solar luminosities.',
+        ask: 'Which way is hotter, and where did the cursor actually land?',
+        note: 'Hotter is to the left. The step records where the student really put it and warns when they went the wrong way, so let it do that.',
+      }),
+      Object.freeze({
+        at: '4:00',
+        what: 'Sideways at one luminosity. Move from 3,000 K to 30,000 K.',
         ask: 'If the brightness is held and the temperature goes up tenfold, what happens to the size?',
         note: 'It falls, by a hundred. This is the same relation read in the other direction, and it is the check that the first answer was understood rather than recalled.',
       }),
@@ -475,7 +493,7 @@ export const ACTIVITY_TEACHING = Object.freeze({
       Object.freeze({
         claim: 'A hotter star is always a bigger star.',
         response:
-          'Screen 10 is the counterexample: hold the luminosity and raise the temperature, and the star has to shrink. Temperature and size are independent axes, which is what makes the diagram worth plotting.',
+          'The sideways step is the counterexample: hold the luminosity and raise the temperature, and the star has to shrink. Temperature and size are independent axes, which is what makes the diagram worth plotting.',
       }),
     ]),
     rubric: Object.freeze([
@@ -510,7 +528,7 @@ export const ACTIVITY_TEACHING = Object.freeze({
     access:
       'Keyboard: every control in the instrument is a slider or a button in the tab order, and the preset buttons are reachable by Tab and activated by Enter - which is also the way back to a staged value. Touch: the sliders are draggable but the presets make dragging optional, which matters on a phone. Reduced motion: nothing here animates; the activity is static by nature. The radius ratio is printed as a number as well as drawn, so the comparison does not depend on judging two discs by eye.',
     worksheet:
-      'Three boxes, matching the three screens: the predicted ratio, the measured ratio with the arithmetic that connects them, and the direction of the sideways move with a reason. There is no scenario box on this worksheet, because there is no scenario - the sheet says so rather than leaving a blank.',
+      'The boxes follow the steps in the order they run: the predicted ratio, the two radii with the ratio and a sentence on why, the temperature and luminosity where the cursor landed, and a choice for the sideways move. There is no scenario box on this worksheet, because there is no scenario - the sheet says so rather than leaving a blank.',
   }),
 });
 

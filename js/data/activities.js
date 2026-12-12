@@ -59,6 +59,15 @@
  * beneath the answer. Without it the report does not, and the answer key
  * prints the note whatever it says (Prompt 172, F-8).
  *
+ * None of the three sets it, and each is a recorded choice rather than an
+ * omission. The one written answer with a note in orbital-speed
+ * (`why-the-speed-changes`) carries a rubric that states the answer, so
+ * printing it under the student's own sentence would hand the key to anyone
+ * who reads the report. binary-planets has no written answer in its five
+ * resolved steps. star-sizes has one text field (`why`), which carries a hint
+ * and no note. Set it for an activity only when the note states criteria and
+ * not the answer.
+ *
  * Every format needs a matching entry in js/data/activityTeaching.js. Three of
  * the six went without one for a while, and the generated guide for those
  * formats simply had no teaching section in it; `npm run activities:check`
@@ -136,16 +145,18 @@ export const ACTIVITIES = Object.freeze([
       }),
 
       Object.freeze({
-        // The short route offered on /teaching/. Four steps, one of each kind:
-        // a prediction that is held until the experiment settles it, the run
-        // that settles it, the measurement with its two armed events, and a
-        // written explanation. It is the smallest thing that is still the
-        // whole cycle rather than a demonstration of one.
+        // The short route offered on /teaching/. Four chosen steps, one of each
+        // kind: a prediction that is held until the experiment settles it, the
+        // run that settles it, the measurement with its two armed events, and a
+        // written explanation. The resolver puts the lesson's opening screen in
+        // front (it builds the world), so five run. It is the smallest thing
+        // that is still the whole cycle rather than a demonstration of one, and
+        // it is a proper subset of the guided format and of the lab.
         id: 'route',
         assignmentId: 'act-orbital-speed-route',
         nameId: 'teach.activity.format.route',
         forId: 'teach.activity.orbital-speed.route.for',
-        minutes: 5,
+        minutes: 10,
         introId: 'teach.activity.orbital-speed.route.intro',
         closingId: 'teach.activity.orbital-speed.route.closing',
         context: 'individual',
@@ -168,8 +179,15 @@ export const ACTIVITIES = Object.freeze([
         closingId: 'teach.activity.orbital-speed.guided.closing',
         context: 'individual',
         /**
-         * Shape the orbit, predict, watch, see the areas, measure the two
-         * extremes with the event tool, explain.
+         * The route, plus the eccentricity slider and the equal-area wedges:
+         * see the shape, predict, watch, measure the two extremes with the
+         * event tool, explain, then see the areas. The lesson holds the wedges
+         * back until after the explanation, so the resolver puts them last.
+         *
+         * The slider draws the shape of an ellipse in a panel of its own. It
+         * does not change the orbit the event tool measures, so no step here
+         * re-measures at another eccentricity; the closing's transfer is a
+         * question to answer, not a second reading.
          *
          * `fast-and-slow-in-numbers` carries its own `pauseAt` configuration
          * and its own fields, so the measurement is attached rather than
@@ -191,20 +209,27 @@ export const ACTIVITIES = Object.freeze([
         assignmentId: 'act-orbital-speed-lab',
         nameId: 'teach.activity.format.lab',
         forId: 'teach.activity.orbital-speed.lab.for',
-        minutes: 50,
+        minutes: 45,
         introId: 'teach.activity.orbital-speed.lab.intro',
         closingId: 'teach.activity.orbital-speed.lab.closing',
         context: 'lab',
         /**
-         * The whole first-and-second-law arc, plus the transfer step at the
-         * end of the lesson that asks where this reasoning stops working.
+         * The guided format, plus where the star sits and the empty focus
+         * (the first law), and the transfer step at the end of the lesson that
+         * asks where this reasoning stops working. It leaves out Kepler's third
+         * law: no period is measured, and the lesson's controlled run (the
+         * star-mass comparison) is not here, because its opening refers back
+         * to the four planets the third-law steps have students measure.
          *
          * `find-the-foci` takes the eccentric orbiter's two distances and finds
          * its empty focus with the orbit geometry panel.
          * `where-kepler-s-version-breaks` is the transfer - a comparable-mass
          * pair, where "the planet orbits the star" stops being the right
-         * description - and it brings its own setup with it, which the
-         * resolver adds and reports rather than leaving the step stranded.
+         * description. `what-newton-added` (the resolver adds it, because it
+         * builds the TRAPPIST-1 world) states the Newton form of the third law
+         * in words and symbols and says when the correction matters, which is
+         * what the transfer asks about; the three third-law measuring steps
+         * are not needed to answer it.
          */
         steps: Object.freeze([
           'where-is-the-star',
@@ -258,11 +283,17 @@ export const ACTIVITIES = Object.freeze([
         // trials - which is the whole budget of a short route before anybody
         // has read anything. Two runs of the same binary, about half a minute
         // each, is the same argument at a size that fits.
+        //
+        // The authored list is four steps and five run. The first run, at the
+        // starting radius of 0.15, is the baseline the prediction is made
+        // against: `run-the-default` carries the lesson's scenario setup, so the
+        // resolver puts it in front of `move-it-out` and nothing here has to
+        // name it. tests/activities.test.js pins that.
         id: 'route',
         assignmentId: 'act-binary-planets-route',
         nameId: 'teach.activity.format.route',
         forId: 'teach.activity.binary-planets.route.for',
-        minutes: 5,
+        minutes: 7,
         introId: 'teach.activity.binary-planets.route.intro',
         closingId: 'teach.activity.binary-planets.route.closing',
         context: 'individual',
@@ -311,13 +342,17 @@ export const ACTIVITIES = Object.freeze([
         assignmentId: 'act-star-sizes-route',
         nameId: 'teach.activity.format.route',
         forId: 'teach.activity.star-sizes.route.for',
-        minutes: 4,
+        minutes: 6,
         introId: 'teach.activity.star-sizes.route.intro',
         closingId: 'teach.activity.star-sizes.route.closing',
         context: 'individual',
         steps: Object.freeze([
           'predict-which-is-bigger',
           'measure-the-radius-ratio',
+          // The diagram the sideways step reads. Without it the format moved
+          // the cursor along an axis nobody had been shown, backwards
+          // temperature scale included.
+          'the-two-axes',
           'sideways-at-one-luminosity',
         ]),
         lecture: false,
