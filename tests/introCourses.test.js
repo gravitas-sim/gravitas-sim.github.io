@@ -123,7 +123,7 @@ describe.each(IDS)('%s', id => {
       x => x.item.kind === 'dataset'
     )) {
       expect(item.studentNote.en).toMatch(/Task: .+\. Question: .+\?$/);
-      expect(item.studentNote.es).toMatch(/Tarea: .+\. Pregunta: ¿.+\?$/);
+      expect(item.studentNote.es).toMatch(/Qué hacer: .+\. Pregunta: ¿.+\?$/);
     }
   });
 
