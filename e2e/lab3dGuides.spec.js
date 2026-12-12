@@ -369,6 +369,27 @@ test.describe('the 3-D lab’s guided investigations', () => {
     );
   });
 
+  test('the frames guide asks which orbit is nearer the invariable plane before any reading, and shows the choice back', async ({
+    page,
+  }) => {
+    await openGuide(page, 'l3-frames');
+    await page.locator('#l3-guide nav summary').click();
+    await page.locator('nav button[data-at="8"]').click();
+    await expect(title(page)).toHaveText(
+      'Predict: which orbit is nearer the invariable plane'
+    );
+    await expect(page.locator('#l3-guide')).not.toContainText('13.3');
+    await choose(page, 'b');
+    await expect(say(page)).toContainText('Recorded');
+    await page.locator('nav button[data-at="12"]').click();
+    await expect(title(page)).toHaveText(
+      'Which orbit lies nearer the invariable plane?'
+    );
+    await expect(page.locator('#l3-guide-prior')).toHaveText(
+      'Your prediction: Planet b, the light one'
+    );
+  });
+
   test('a closing reflection is typed, saved and carried by the report', async ({
     page,
   }) => {

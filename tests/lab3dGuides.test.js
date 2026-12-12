@@ -207,7 +207,7 @@ describe('the answer key', () => {
 
   test('its orbit is R1’s, as built', () => {
     const ref = REFERENCES.find(r => r.id === 'R1').make().context.el;
-    expect(key('l3-planes', 'inclination').expected).toBeCloseTo(
+    expect(key('l3-planes', 'tilt-reading').expected).toBeCloseTo(
       ref.i / DEG,
       4
     );

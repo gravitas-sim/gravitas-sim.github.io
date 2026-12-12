@@ -69,12 +69,12 @@ export const serializePack = doc =>
 // the advanced path is the advanced depth.
 /** The guide ids, with the minutes each of the guide's two paths takes. */
 export const GUIDES_3D = Object.freeze({
-  'l3-planes': Object.freeze({ intro: 20, advanced: 30 }),
+  'l3-planes': Object.freeze({ intro: 23, advanced: 33 }),
   'l3-eclipse': Object.freeze({ intro: 25, advanced: 35 }),
   'l3-mutual': Object.freeze({ intro: 20, advanced: 30 }),
   'l3-kozai': Object.freeze({ intro: 25, advanced: 35 }),
-  'l3-elements': Object.freeze({ intro: 30, advanced: 40 }),
-  'l3-frames': Object.freeze({ intro: 25, advanced: 35 }),
+  'l3-elements': Object.freeze({ intro: 35, advanced: 45 }),
+  'l3-frames': Object.freeze({ intro: 29, advanced: 39 }),
   'l3-seen': Object.freeze({ intro: 30, advanced: 40 }),
   'l3-tilts': Object.freeze({ intro: 30, advanced: 40 }),
   'l3-resonant': Object.freeze({ intro: 30, advanced: 40 }),
