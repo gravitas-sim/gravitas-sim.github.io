@@ -4781,7 +4781,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7d734e0d92efb5431cda8374da143fefc04c5a424c2d8ee19431e8fcd5228363"
+      "hash": "e1cf71d3f26f8fabb09efc78b6298ea9c4dab6f7f8c9f2fd5f7c32cd42b3b870"
     },
     {
       "id": "investigation:l3-frames",
@@ -4851,7 +4851,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9f15e519b074d0ed2bf1cfa1b2b77a3cc028a2449902231ee0342e39bb4ba75e"
+      "hash": "a02709d5a51382252aef6f01cc62f79615ab0f010c1da20d85f44273124163f6"
     },
     {
       "id": "investigation:l3-kozai",
@@ -5009,7 +5009,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d5358574cdaab7d728d1c83a8cd48207332907ec91c31ffc0f4b5615a7fc04c7"
+      "hash": "b9b39e6125a03f62caa9db08bbd7bce743e6bf9f1e96f917b3086cdcd5953be2"
     },
     {
       "id": "investigation:l3-resonant",
