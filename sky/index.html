@@ -26,6 +26,21 @@
         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
         align-items: end;
       }
+      /* The place comes first and the step buttons follow it, then the date, the
+         time and the coordinates, so the buttons stay on the first screen on a
+         phone, where touch targets are taller (SKY_LAB.md). */
+      .sky-one {
+        display: block;
+        max-width: 24rem;
+      }
+      @media (max-width: 30rem) {
+        .sky-controls:not(.sky-one) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .sky-toc ol {
+        columns: 1;
+      }
       .sky-controls label {
         display: flex;
         flex-direction: column;
@@ -205,17 +220,8 @@ try {
 
       <section class="ui-card" aria-labelledby="skyWhereH">
         <h2 id="skyWhereH"><span class="gs-en">Where and when</span><span class="gs-es" lang="es">Dónde y cuándo</span></h2>
-        <div class="sky-controls">
+        <div class="sky-controls sky-one">
           <label><span class="gs-en">Place</span><span class="gs-es" lang="es">Lugar</span><select id="skySite" class="ui-select"></select></label>
-          <label><span class="gs-en">Latitude (degrees north)</span><span class="gs-es" lang="es">Latitud (grados norte)</span><input id="skyLat" class="ui-input" type="number" step="0.01" min="-90" max="90" /></label>
-          <label><span class="gs-en">Longitude (degrees east)</span><span class="gs-es" lang="es">Longitud (grados este)</span><input id="skyLon" class="ui-input" type="number" step="0.01" min="-180" max="180" /></label>
-          <label><span class="gs-en">Date (UTC)</span><span class="gs-es" lang="es">Fecha (UTC)</span><input id="skyDate" class="ui-input" type="date" min="1900-01-01" max="2100-12-31" /></label>
-          <label><span class="gs-en">Time (UTC)</span><span class="gs-es" lang="es">Hora (UTC)</span><input id="skyTime" class="ui-input" type="time" /></label>
-        </div>
-        <div class="sky-row">
-          <button type="button" class="ui-button" id="skyGeo"><span class="gs-en">Use my location</span><span class="gs-es" lang="es">Usar mi ubicación</span></button>
-          <button type="button" class="ui-button" id="skyNow"><span class="gs-en">Set to now</span><span class="gs-es" lang="es">Poner la hora actual</span></button>
-          <span id="skyGeoNote" class="ui-hint" role="status"></span>
         </div>
         <div class="sky-row">
           <button type="button" class="ui-button" id="skyBack1d"><span class="gs-en">Back 1 day</span><span class="gs-es" lang="es">Atrás 1 día</span></button>
@@ -225,8 +231,29 @@ try {
           <button type="button" class="ui-button" id="skyPlay" aria-pressed="false"><span class="gs-en">Play</span><span class="gs-es" lang="es">Reproducir</span></button>
           <span id="skyReduced" class="ui-hint" hidden><span class="gs-en">Your device asks for less motion, so the sky does not play; use the step buttons.</span><span class="gs-es" lang="es">Tu dispositivo pide menos movimiento, así que el cielo no se reproduce; usa los botones de paso.</span></span>
         </div>
+        <div class="sky-controls">
+          <label><span class="gs-en">Date (UTC)</span><span class="gs-es" lang="es">Fecha (UTC)</span><input id="skyDate" class="ui-input" type="date" min="1900-01-01" max="2100-12-31" /></label>
+          <label><span class="gs-en">Time (UTC)</span><span class="gs-es" lang="es">Hora (UTC)</span><input id="skyTime" class="ui-input" type="time" /></label>
+          <label><span class="gs-en">Latitude (degrees north)</span><span class="gs-es" lang="es">Latitud (grados norte)</span><input id="skyLat" class="ui-input" type="number" step="0.01" min="-90" max="90" /></label>
+          <label><span class="gs-en">Longitude (degrees east)</span><span class="gs-es" lang="es">Longitud (grados este)</span><input id="skyLon" class="ui-input" type="number" step="0.01" min="-180" max="180" /></label>
+        </div>
+        <div class="sky-row">
+          <button type="button" class="ui-button" id="skyGeo"><span class="gs-en">Use my location</span><span class="gs-es" lang="es">Usar mi ubicación</span></button>
+          <button type="button" class="ui-button" id="skyNow"><span class="gs-en">Set to now</span><span class="gs-es" lang="es">Poner la hora actual</span></button>
+          <span id="skyGeoNote" class="ui-hint" role="status"></span>
+        </div>
         <p class="ui-hint"><span class="gs-en">"Use my location" asks your browser once, uses the answer on this page only, and does not send or save it. The time is UTC; civil time and universal time are treated as the same (they differ by under a second).</span><span class="gs-es" lang="es">"Usar mi ubicación" se la pide una vez a tu navegador, usa la respuesta solo en esta página y no la envía ni la guarda. La hora es UTC; el tiempo civil y el universal se tratan como el mismo (difieren menos de un segundo).</span></p>
       </section>
+
+      <nav class="doc-toc sky-toc" aria-labelledby="skyTocH">
+        <h2 id="skyTocH"><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></h2>
+        <ol>
+          <li><a href="#skyViewsH"><span class="gs-en">The sky</span><span class="gs-es" lang="es">El cielo</span></a></li>
+          <li><a href="#skyTableH"><span class="gs-en">Above the horizon now</span><span class="gs-es" lang="es">Sobre el horizonte ahora</span></a></li>
+          <li><a href="#skyInstruments"><span class="gs-en">Instruments</span><span class="gs-es" lang="es">Instrumentos</span></a></li>
+          <li><a href="#skyAboutH"><span class="gs-en">How far to trust these numbers</span><span class="gs-es" lang="es">Cuánto fiarse de estos números</span></a></li>
+        </ol>
+      </nav>
 
       <section class="ui-card" aria-labelledby="skyViewsH">
         <h2 id="skyViewsH"><span class="gs-en">The sky</span><span class="gs-es" lang="es">El cielo</span></h2>

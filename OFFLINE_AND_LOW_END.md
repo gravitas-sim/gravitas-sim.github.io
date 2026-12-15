@@ -57,7 +57,7 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 | Stylesheets | 10 | 530 KB |
 | Fonts | 6 | 100 KB |
 | Panel markup | 10 | 80 KB |
-| Pages | 12 | 360 KB |
+| Pages | 12 | 370 KB |
 | Other | 16 | 900 KB |
 | **Total** | **1438** | **20.8 MB** |
 

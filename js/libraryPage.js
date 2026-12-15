@@ -627,7 +627,8 @@ function startHtml() {
     s =>
       `<li><a href="?topic=${escape(s.id)}">${escape(pick(s.label))}</a> <span class="ui-note">${s.count}</span></li>`
   );
-  return `<section class="lib-start" aria-labelledby="libStartTitle"><h2 id="libStartTitle">${escape(t('lib.start.title'))}</h2><p class="ui-note">${escape(t('lib.start.note'))}</p><div class="lib-start-grid">${groups}</div></section>
+  return `<nav class="lib-toc" aria-label="${escape(t('lib.toc'))}"><ul class="lib-links"><li><a href="#libStartTitle">${escape(t('lib.start.title'))}</a></li><li><a href="#libPathTitle">${escape(t('lib.pathways.title'))}</a></li><li><a href="#libTopicsTitle">${escape(t('lib.topics.title'))}</a></li></ul></nav>
+<section class="lib-start" aria-labelledby="libStartTitle"><h2 id="libStartTitle">${escape(t('lib.start.title'))}</h2><p class="ui-note">${escape(t('lib.start.note'))}</p><div class="lib-start-grid">${groups}</div></section>
 <section class="lib-pathways" aria-labelledby="libPathTitle"><h2 id="libPathTitle">${escape(t('lib.pathways.title'))}</h2><p class="ui-note">${escape(t('lib.pathways.note'))}</p><ul class="lib-links">${seqs.join('')}${courses.join('')}</ul></section>
 <section class="lib-topics" aria-labelledby="libTopicsTitle"><h2 id="libTopicsTitle">${escape(t('lib.topics.title'))}</h2><p class="ui-note">${escape(t('lib.topics.note'))}</p><ul class="lib-links">${topics.join('')}</ul></section>`;
 }

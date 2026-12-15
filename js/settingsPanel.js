@@ -988,12 +988,14 @@ const showIndivBHMassMenu = async () => {
     itemDiv.className = 'bh-mass-item';
 
     const label = document.createElement('label');
+    label.htmlFor = `bhMass${i}`;
     label.textContent = t('settings.bhMass.item', { n: i + 1 });
 
     const controlDiv = document.createElement('div');
     controlDiv.className = 'bh-mass-control';
 
     const slider = document.createElement('input');
+    slider.id = `bhMass${i}`;
     slider.type = 'range';
     slider.min = 0.1;
     slider.max = 1000;
