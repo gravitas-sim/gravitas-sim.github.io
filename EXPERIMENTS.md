@@ -157,6 +157,21 @@ imports it, and the page never loads the engine itself; only its Workers do.
   timeout, or run trials that would all stop at the sample cap. The page lists
   the reasons, and Run stays off. The plan is cached per manifest, so an
   unchanged form is not priced twice.
+- **The first run.** Each of the four laboratories opens on a one-sentence
+  question and an experiment that is already set up (`js/experiments/firstRun.js`):
+  the setting, the values, the length, one seed and one measurement, inside the
+  laboratory's own range. Choosing a laboratory, pressing "Use the first run" and
+  opening `/experiments/?lab=<scenario id>` all set it the same way. The
+  question and a look-for line are in the catalogue pair, and the Library
+  summary of each laboratory is its question. The measurements are the run-long
+  averages the page has always offered: the outcome of a pass (survived,
+  ejected, the deflection) is read by the lessons' own sweeps, not here.
+- **What do you expect?** An optional line before Run. What was written when the
+  run started is kept in the downloaded result (`expectation`) and nowhere else:
+  not in the manifest or its hash, the CSV or My work.
+- **The guided sweep.** The heliocentric gravity assist carries four short steps
+  on the page: predict, sweep the impact parameter, repeat at the finest step,
+  and choose what the two tables show.
 - **The form.** A scenario and a setting to vary, from one value to another,
   evenly or at random (a seeded `distribution`); for a laboratory with two
   settings, a second one, making a grid; seeds; the simulated time; the
@@ -388,6 +403,14 @@ The classes these amount to:
     it counts, in the planned world, over the time the real clock gives it.
     No rate is asserted, because a loaded machine's true rate can be a
     fiftieth of a quiet one's.
+- `tests/experimentFirstRun.test.js`, in clean Node realms:
+  - each first run inside its laboratory's range, a valid manifest of one seed;
+  - every trial of each measured, and the experiment priced on both device
+    profiles from their fallback figures, so the verdict does not depend on
+    this machine's speed;
+  - what each look-for line says the first run shows, and that halving the
+    heliocentric step leaves its table alone;
+  - the address, and the question and look-for line in both languages.
 - `e2e/experimentRunner.spec.js` (9 tests), against the sources and `dist/`:
   - every trial in its own Worker, all closed, in order;
   - the same numbers twice;

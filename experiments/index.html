@@ -126,6 +126,7 @@ try {
 <link rel="modulepreload" href="/js/rng.js" />
 <link rel="modulepreload" href="/js/csv.js" />
 <link rel="modulepreload" href="/js/experiments/experimentManifest.js" />
+<link rel="modulepreload" href="/js/experiments/firstRun.js" />
 <link rel="modulepreload" href="/js/experiments/i18n.js" />
 <link rel="modulepreload" href="/js/experiments/metrics.js" />
 <link rel="modulepreload" href="/js/experiments/scheduler.js" />
@@ -160,6 +161,23 @@ try {
         several seeds, and read what changed.
       </p>
 
+      <details id="xpGuide" class="ui-disclosure" hidden>
+        <summary data-i18n="exp.guide.title">Guided sweep: does a star change a flyby?</summary>
+        <ol>
+          <li data-i18n="exp.guide.s1"></li>
+          <li data-i18n="exp.guide.s2"></li>
+          <li data-i18n="exp.guide.s3"></li>
+        </ol>
+        <fieldset class="ui-fieldset">
+          <legend data-i18n="exp.guide.q">What do you conclude from the two tables?</legend>
+          <label class="ui-choice"><input type="radio" name="xpGuideOption" value="1" /> <span data-i18n="exp.guide.o1"></span></label>
+          <label class="ui-choice"><input type="radio" name="xpGuideOption" value="2" /> <span data-i18n="exp.guide.o2"></span></label>
+          <label class="ui-choice"><input type="radio" name="xpGuideOption" value="3" /> <span data-i18n="exp.guide.o3"></span></label>
+          <label class="ui-choice"><input type="radio" name="xpGuideOption" value="4" /> <span data-i18n="exp.guide.o4"></span></label>
+        </fieldset>
+        <p id="xpGuideFeedback" class="ui-status" role="status" aria-live="polite"></p>
+      </details>
+
       <form id="xpForm" autocomplete="off" novalidate>
         <fieldset class="ui-fieldset">
           <legend data-i18n="exp.what.title">What to run</legend>
@@ -172,6 +190,11 @@ try {
               <span data-i18n="exp.what.param">Setting to vary</span>
               <select class="ui-select" id="xpParam"></select>
             </label>
+          </div>
+          <p id="xpQuestion" class="ui-note"></p>
+          <p id="xpLook" class="ui-hint"></p>
+          <div class="ui-toolbar">
+            <button id="xpFirstRun" class="ui-button" type="button" aria-describedby="xpLook" data-i18n="exp.first.use">Use the first run</button>
           </div>
         </fieldset>
 
@@ -299,6 +322,21 @@ try {
             </label>
           </fieldset>
 
+          <fieldset class="ui-fieldset">
+            <legend data-i18n="exp.expect.title">Before you run</legend>
+            <label class="ui-field">
+              <span data-i18n="exp.expect.label">What do you expect? (optional)</span>
+              <input
+                class="ui-input"
+                id="xpExpect"
+                type="text"
+                maxlength="280"
+                aria-describedby="xpExpectHint"
+              />
+            </label>
+            <p id="xpExpectHint" class="ui-hint" data-i18n="exp.expect.hint"></p>
+          </fieldset>
+
           <p id="xpDevice" class="ui-hint"></p>
           <p id="xpEstimate" class="ui-status" role="status" aria-live="polite"></p>
           <ul id="xpRefusals" class="ui-alert is-error" hidden></ul>
@@ -323,8 +361,8 @@ try {
       </section>
 
       <p id="xpResultsEmpty" class="ui-state is-empty" data-i18n="exp.results.empty">
-        No results yet. Choose a scenario and a parameter above, then press Run;
-        the plot, the table and the downloads appear here.
+        No results yet. A first run is set up above: press Run, or change it
+        first. The plot, the table and the downloads appear here.
       </p>
 
       <section id="xpResults" hidden aria-labelledby="xpResultsTitle">

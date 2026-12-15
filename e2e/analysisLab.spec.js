@@ -31,6 +31,12 @@ async function openRunner(page) {
     /trials of \d+ bodies/,
     { timeout: 30_000 }
   );
+  // The page opens on a first run of one seed. The analysis is read from two
+  // seeds per value, as the page used to open: eight values, sixteen trials.
+  await page.locator('#xpSeeds').fill('2');
+  await expect(page.locator('#xpEstimate')).toContainText('16 trials of', {
+    timeout: 30_000,
+  });
 }
 
 /** Run what the form describes, once its price says it is the form's. */
@@ -200,6 +206,10 @@ test.describe('the analysis laboratory', () => {
     );
     await openRunner(page);
     await page.locator('#xpScenario').selectOption('gravity-assist-lab');
+    // The first run spans both sides of the planet, which a count of three
+    // would put on zero; the grid is read over one side.
+    await page.locator('#xpFrom').fill('8');
+    await page.locator('#xpTo').fill('400');
     await page.locator('#xpParam2').selectOption({ index: 1 });
     await page.locator('#xpCount').fill('3');
     await page.locator('#xpCount2').fill('3');

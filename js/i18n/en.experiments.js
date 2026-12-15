@@ -40,6 +40,53 @@ export const EN_EXPERIMENTS = {
   'exp.measure.title': 'What to measure',
   'exp.measure.metric': 'Measurement',
 
+  'exp.question.binary-planet-lab':
+    'How far from Star A can a planet start and still stay with it?',
+  'exp.question.circumbinary-planet-lab':
+    'How far outside the pair of stars must a planet start to keep orbiting both?',
+  'exp.question.gravity-assist-lab':
+    'How much does a probe’s speed depend on which side of a planet it passes, and how close?',
+  'exp.question.gravity-assist-heliocentric':
+    'Does a close pass still change a probe’s speed when a star pulls on it as well?',
+  'exp.look.binary-planet-lab':
+    'The first run: eight starting orbits from 0.05 to 0.4 star separations, one seed. Read the mean distance from Star A, and look for values far above the rest: those planets did not stay.',
+  'exp.look.circumbinary-planet-lab':
+    'The first run: seven starting orbits from 2 to 5 star separations, one seed, about two orbits each. Read the mean distance from Star A against the starting orbit, and look for values that leave the steady line.',
+  'exp.look.gravity-assist-lab':
+    'The first run: eight impact parameters from −90 to 90, one seed; the sign is the side of the planet the probe passes. Read the probe’s mean speed over the whole run, which is an average and not its speed after the pass.',
+  'exp.look.gravity-assist-heliocentric':
+    'The first run: seven impact parameters from 10 to 40 on one side, one seed. Read the probe’s mean speed over the whole run, measured with the star at rest, which is an average and not its speed after the pass.',
+  'exp.first.use': 'Use the first run',
+  'exp.expect.title': 'Before you run',
+  'exp.expect.label': 'What do you expect? (optional)',
+  'exp.expect.hint':
+    'A sentence about what you think the table will show. It is kept in the result file you download, and nowhere else.',
+
+  'exp.guide.title': 'Guided sweep: does a star change a flyby?',
+  'exp.guide.s1':
+    'Predict. In “What do you expect?”, write whether the planet’s effect on the probe’s speed grows as the pass gets tighter (a smaller impact parameter) when a star pulls too.',
+  'exp.guide.s2':
+    'Sweep. Press “Use the first run”, then Run. It flies seven passes, with impact parameters from 10 to 40, and records the probe’s mean speed over each.',
+  'exp.guide.s3':
+    'Check the step. Set “Integration step” to 1/120 s and press Run again. Compare the two tables value by value.',
+  'exp.guide.q': 'What do you conclude from the two tables?',
+  'exp.guide.o1':
+    'The mean speeds barely moved when the step was halved, so numerical error from the step size is unlikely to explain how they depend on the pass.',
+  'exp.guide.o2':
+    'The mean speeds moved a lot when the step was halved, so the pattern is numerical.',
+  'exp.guide.o3':
+    'The step cannot matter, because the engine does not integrate in steps.',
+  'exp.guide.o4':
+    'The two tables match, so the impact parameter has no effect on the probe.',
+  'exp.guide.f1':
+    'Yes. A numerical error would shrink with a smaller step, and these did not move. The residual the gravity-assist investigation measures in the heliocentric flyby behaves the same way: it is a real effect of the star’s pull on a planet that is itself going round a corner, not a step-size error. This page does not measure the deflection, so that residual is read in the investigation.',
+  'exp.guide.f2':
+    'Look again: compare the two tables row by row. If they agree to several figures, halving the step did not change the result.',
+  'exp.guide.f3':
+    'The engine does integrate in steps; the Integration step setting is its size.',
+  'exp.guide.f4':
+    'Compare down one table, not across the two: each table does change with the impact parameter. The two tables are for two step sizes.',
+
   'exp.scenario.binary-planet-lab': 'Binary Planet Lab',
   'exp.scenario.circumbinary-planet-lab': 'Circumbinary Planet Lab',
   'exp.scenario.gravity-assist-lab': 'Gravity Assist Lab',
@@ -106,7 +153,7 @@ export const EN_EXPERIMENTS = {
 
   'exp.results.title': 'Results',
   'exp.results.empty':
-    'No results yet. Choose a scenario and a parameter above, then press Run; the plot, the table and the downloads appear here.',
+    'No results yet. A first run is set up above: press Run, or change it first. The plot, the table and the downloads appear here.',
   'exp.plot.label':
     '{metric} against {param}: {ok} trials with a measurement, {failed} without. The table below has the same numbers.',
   'exp.plot.log': '(log scale)',

@@ -138,6 +138,24 @@
       ]
     },
     {
+      "id": "route:experiments-lab",
+      "kind": "route-family",
+      "locator": {
+        "param": "lab",
+        "params": ["lab"],
+        "via": "URLSearchParams",
+        "readers": ["js/experiments/firstRun.js"]
+      },
+      "purpose": "Open the experiment runner on one laboratory, with its question and its first run set up.",
+      "audience": "student arriving from a lesson or the Library",
+      "primary_action": "Run the first run (#xpRun)",
+      "job": "workspace",
+      "template": null,
+      "owner": 494,
+      "supporting": [422],
+      "note": ""
+    },
+    {
       "id": "page:sky-lab",
       "kind": "page",
       "locator": {
