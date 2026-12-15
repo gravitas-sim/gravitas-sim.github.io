@@ -359,7 +359,7 @@ export const ES_OPENING = {
 
   'inv.seq.gravity.title': 'Gravedad y órbitas',
   'inv.seq.gravity.blurb':
-    'De la forma de una órbita a moverse entre dos, y luego un tercer cuerpo, los agujeros negros y las ondas gravitacionales, y al final una comparación de integradores en Python. Empieza con las leyes de Kepler: todo lo demás vuelve a ellas.',
+    'De la forma de una órbita a moverse entre dos, y luego un tercer cuerpo, los agujeros negros y las ondas gravitacionales, y luego integradores en Python. Empieza con las leyes de Kepler: todo lo demás vuelve a ellas.',
   'inv.seq.gravity.keplers-laws':
     'Las tres leyes, medidas en lugar de recitadas. Todo lo que viene después remite a la elipse y a la relación período–tamaño que encuentras aquí.',
   'inv.seq.gravity.retrograde-motion':
@@ -388,7 +388,7 @@ export const ES_OPENING = {
     'El mismo instrumento llevado mucho más lejos: medir una fuente a partir de su señal, y comparar un modelo con lo que dos detectores registraron de verdad. Mucho más fácil si has hecho la primera, pero no depende de ella.',
   'inv.seq.light.title': 'Luz y estrellas',
   'inv.seq.light.blurb':
-    'Lo que lleva la luz de las estrellas: color y temperatura, líneas espectrales y movimiento, y luego qué son las estrellas, cómo se pesan, cómo funcionan por dentro y cómo terminan. Las trece primeras son el camino, y las tres primeras duran de 15 a 25 minutos; las cinco de «En profundidad» van más lejos: binarias eclipsantes, masas y radios, rotación, erupciones y explosiones. Las estrellas variables que miden distancias están en Galaxias y el universo, que las empieza con el latido de una estrella. Cada investigación dice lo que deja fuera.',
+    'Lo que lleva la luz de las estrellas: color y temperatura, líneas espectrales y movimiento, y luego qué son las estrellas, cómo se pesan, cómo funcionan por dentro y cómo terminan. Las trece primeras son el camino, y las tres primeras duran de 15 a 25 minutos; las cinco de «En profundidad» van más lejos: binarias eclipsantes, masas y radios, rotación, erupciones y explosiones. Las variables que miden distancias están en Galaxias y el universo. Cada investigación dice lo que deja fuera.',
   'inv.seq.light.color-and-temperature':
     'Empieza aquí: por qué una estrella caliente es azul y una fría roja, y cómo leer una temperatura en un color.',
   'inv.seq.light.what-a-spectrum-is-made-of':
@@ -417,7 +417,7 @@ export const ES_OPENING = {
     'Datos reales de un cúmulo real: qué estrellas pertenecen a él, según sus movimientos. Usa el diagrama y la idea de población.',
   'inv.seq.planets.title': 'Planetas y exoplanetas',
   'inv.seq.planets.blurb':
-    'Los dos métodos que han encontrado casi todos los planetas conocidos, usados juntos en una estrella desconocida, y luego si algún lugar es habitable, la luz que refleja un planeta y qué hacen dos estrellas a un planeta. Los mundos del sistema solar en que se apoya (Venus, el efecto invernadero, las mareas) están en Planetas y el Sol. Investigaciones largas: planea dos sesiones o deja parte para casa. Mejor después de Gravedad y órbitas y de Planetas y el Sol; las fases de un planeta siguen a las fases de la Luna de El cielo.',
+    'Los dos métodos que han encontrado casi todos los planetas conocidos, usados juntos en una estrella desconocida, y luego si algún lugar es habitable, la luz que refleja un planeta y qué hacen dos estrellas a un planeta. Sus mundos del sistema solar están en Planetas y el Sol. Investigaciones largas: planea dos sesiones o deja parte para casa. Mejor tras Gravedad y órbitas, Planetas y el Sol y El cielo.',
   'inv.seq.planets.transit-photometry':
     'Profundidad, duración y ruido, a partir de una curva de luz que mides tú. El vocabulario que usa el resto del recorrido.',
   'inv.seq.planets.radial-velocity':
@@ -457,13 +457,13 @@ export const ES_OPENING = {
   'inv.seq.planets.the-clock-that-drifts':
     'Mide cuándo transita un planeta y lee la onda que un segundo planeta escribe en los instantes. Necesita antes la fotometría de tránsitos.',
   'inv.seq.gravity.integrators-in-practice':
-    'Cuatro integradores comparados por la energía que pierden en un sistema real, en Python. Solo en línea: necesita la página de cálculo y conexión, y descarga unos 19 MB la primera vez.',
+    'Cuatro integradores comparados por la energía que pierden en un sistema real, en Python. Solo en línea; descarga unos 19 MB la primera vez.',
   'inv.seq.planets.phases-and-albedo': 'Una curva de fase y un albedo.',
   'inv.seq.planets.binary-star-planets':
     'Estabilidad, resonancia y caos a la vez, decidiendo dónde puede sobrevivir un planeta alrededor de dos estrellas.',
   'inv.seq.solar.title': 'Planetas y el Sol',
   'inv.seq.solar.blurb':
-    'El sistema solar como unidad: su escala, luego los mundos y sus atmósferas, los cráteres, las lunas, los anillos y las mareas, los cuerpos pequeños, los cometas y el Sol, y después las mismas investigaciones en las profundidades de especialidad y superior. Investigaciones cortas; las de curso general van primero. La investigación de la zona habitable está en Planetas y exoplanetas, después de las investigaciones de tránsitos que usa. Aún no están aquí, con los motivos en el paquete de curso: cómo se comparan los mundos por dentro, marcar una superficie de Marte, el clima espacial y el ciclo de manchas solares, y las edades absolutas de los cráteres. Mejor tras Gravedad y órbitas.',
+    'El sistema solar como unidad: su escala, luego los mundos y sus atmósferas, los cráteres, las lunas, los anillos y las mareas, los cuerpos pequeños, los cometas y el Sol, y después las mismas investigaciones en las profundidades de especialidad y superior. Investigaciones cortas; las de curso general van primero. La zona habitable está en Planetas y exoplanetas. Aún no están aquí, con los motivos en el paquete de curso: cómo se comparan los mundos por dentro, marcar una superficie de Marte, el clima espacial y el ciclo de manchas solares, y las edades absolutas de los cráteres. Mejor tras Gravedad y órbitas.',
   'inv.seq.solar.the-scale-of-the-solar-system':
     'Distancias verdaderas, tiempo de la luz y una maqueta: los tamaños y los espacios entre ellos.',
   'inv.seq.solar.why-venus-is-hot':
@@ -537,7 +537,7 @@ export const ES_OPENING = {
     'La última vista: las galaxias en el espacio y lo que dice su agrupamiento. Necesita la expansión, no el ajuste.',
   'inv.seq.observing.title': 'Observar y medir',
   'inv.seq.observing.blurb':
-    'Cómo aprender algo cierto con un telescopio: qué afirman una medición y su incertidumbre, elegir objetivos, programar una sesión, medir espectros y curvas de luz y preguntar qué deja fuera un sondeo. Las investigaciones de programación van después de los dos métodos de planetas que usan, y pesar Júpiter después de la órbita binaria en que se apoya. Usa la profundidad cuantitativa donde la hay. Mejor después de El cielo y de Luz y estrellas.',
+    'Cómo aprender algo cierto con un telescopio: qué afirman una medición y su incertidumbre, elegir objetivos, programar una sesión, medir espectros y curvas de luz y preguntar qué deja fuera un sondeo. La programación va tras los métodos de planetas que usa. Usa la profundidad cuantitativa donde la hay. Mejor después de El cielo y de Luz y estrellas.',
   'inv.seq.observing.what-is-a-measurement':
     'Empieza aquí: marca una estrella sintética una y otra vez, y lee la media, su error estándar y lo que compran más marcas.',
   'inv.seq.observing.what-does-plus-minus-claim':
@@ -616,7 +616,7 @@ export const ES_OPENING = {
     'Por qué una estrella se ve más débil cerca del horizonte, y cómo una noche de patrones da magnitudes.',
   'inv.seq.instruments.title': 'Observación e instrumentos',
   'inv.seq.instruments.blurb':
-    'La unidad de observación de principio a fin: el telescopio y lo que resuelve, el detector y las imágenes que hace, la exposición, el cielo detrás de la estrella, las coordenadas y el tiempo, la calibración hasta una magnitud, los espectros, la cadencia y el diseño de sondeos, luego una noche trazada del plan al informe y la cadena entera como un solo cálculo. Primero las investigaciones cortas; las de conexión y la final, al final. Planear una campaña para un planeta está en Observar y medir. Mejor después de El cielo.',
+    'La unidad de observación de principio a fin: el telescopio y lo que resuelve, el detector y las imágenes que hace, la exposición, el cielo detrás de la estrella, las coordenadas y el tiempo, la calibración hasta una magnitud, los espectros, la cadencia y el diseño de sondeos, luego una noche trazada del plan al informe y la cadena entera como un solo cálculo. Primero las investigaciones cortas; las de conexión y la final, al final. Planear una campaña de planetas está en Observar y medir. Mejor después de El cielo.',
   'inv.seq.instruments.what-a-ccd-records':
     'Imágenes de sesgo, oscuridad y campo plano: lo que hay que quitar a la luz de una estrella antes de que sea una medida.',
   'inv.seq.instruments.what-a-telescope-resolves':

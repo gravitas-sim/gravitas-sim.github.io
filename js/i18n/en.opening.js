@@ -370,7 +370,7 @@ export const EN_OPENING = {
 
   'inv.seq.gravity.title': 'Gravity and orbits',
   'inv.seq.gravity.blurb':
-    'From the shape of an orbit to moving between two of them, then a third body, black holes and gravitational waves, and last a Python comparison of integrators. Start with Kepler’s Laws; everything after refers back to them.',
+    'From the shape of an orbit to moving between two of them, then a third body, black holes and gravitational waves, then integrators in Python. Start with Kepler’s Laws; everything after refers back to them.',
   'inv.seq.gravity.keplers-laws':
     'The three laws, measured rather than recited. Everything after this refers back to the ellipse and the period–size relation you find here.',
   'inv.seq.gravity.retrograde-motion':
@@ -400,7 +400,7 @@ export const EN_OPENING = {
 
   'inv.seq.light.title': 'Light and stars',
   'inv.seq.light.blurb':
-    'What starlight carries: color and temperature, spectral lines and motion, then what the stars are, how they are weighed, how they work inside and how they end. The first thirteen are the path, and the first three take 15 to 25 minutes each; the five under "In depth" go further: eclipsing binaries, masses and radii, rotation, flares and explosions. The variable stars that measure distance are in Galaxies and the universe, which starts them with the beat of a star. Each investigation says what it leaves out.',
+    'What starlight carries: color and temperature, spectral lines and motion, then what the stars are, how they are weighed, how they work inside and how they end. The first thirteen are the path, and the first three take 15 to 25 minutes each; the five under "In depth" go further: eclipsing binaries, masses and radii, rotation, flares and explosions. The variable stars that measure distance are in Galaxies and the universe. Each investigation says what it leaves out.',
   'inv.seq.light.color-and-temperature':
     'Start here: why a hot star is blue and a cool one red, and how to read a temperature from a color.',
   'inv.seq.light.what-a-spectrum-is-made-of':
@@ -430,7 +430,7 @@ export const EN_OPENING = {
 
   'inv.seq.planets.title': 'Planets and exoplanets',
   'inv.seq.planets.blurb':
-    'The two methods that have found nearly every known planet, then using them together on an unknown star, then whether anywhere is habitable, the light a planet reflects and what two stars do to a planet. The Solar System worlds it leans on (Venus, the greenhouse, tides) are in Planets and the Sun. Longer investigations: plan on two sittings, or set part of one as homework. Better after Gravity and orbits and Planets and the Sun; the phases of a planet follow the Moon’s phases in The sky.',
+    'The two methods that have found nearly every known planet, then using them together on an unknown star, then whether anywhere is habitable, the light a planet reflects and what two stars do to a planet. Its Solar System worlds are in Planets and the Sun. Longer investigations: plan on two sittings, or set part of one as homework. Better after Gravity and orbits, Planets and the Sun, and The sky.',
   'inv.seq.planets.transit-photometry':
     'Depth, duration and noise, from a light curve you measure yourself. The vocabulary the rest of the sequence uses.',
   'inv.seq.planets.radial-velocity':
@@ -473,11 +473,11 @@ export const EN_OPENING = {
   'inv.seq.planets.the-clock-that-drifts':
     'Measure when a planet transits and read the wave a second planet writes in the times. Needs transit photometry first.',
   'inv.seq.gravity.integrators-in-practice':
-    'Four integrators compared by the energy they lose on a real system, in Python. Online only: it needs the compute page and a connection, and downloads about 19 MB the first time.',
+    'Four integrators compared by the energy they lose on a real system, in Python. Online only; downloads about 19 MB the first time.',
 
   'inv.seq.solar.title': 'Planets and the Sun',
   'inv.seq.solar.blurb':
-    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. The habitable-zone investigation is in Planets and exoplanets, after the transit investigations it uses. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
+    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. The habitable zone is in Planets and exoplanets. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
   'inv.seq.solar.the-scale-of-the-solar-system':
     'True distances, light time and a scale model: the sizes and the spaces between them.',
   'inv.seq.solar.why-venus-is-hot':
@@ -553,7 +553,7 @@ export const EN_OPENING = {
 
   'inv.seq.observing.title': 'Observing and measuring',
   'inv.seq.observing.blurb':
-    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. The scheduling investigations come after the two planet methods they use, and weighing Jupiter after the binary orbit it builds on. Uses the quantitative depth where there is one. Better after The sky and Light and stars.',
+    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. Scheduling follows the planet methods it uses. Uses the quantitative depth where there is one. Better after The sky and Light and stars.',
   'inv.seq.observing.what-is-a-measurement':
     'Start here: mark one synthetic star again and again, and read the mean, its standard error and what more marks buy.',
   'inv.seq.observing.what-does-plus-minus-claim':
@@ -632,7 +632,7 @@ export const EN_OPENING = {
     'Why a star looks fainter low in the sky, and how a night of standards makes magnitudes.',
   'inv.seq.instruments.title': 'Observing and instruments',
   'inv.seq.instruments.blurb':
-    'The observing unit end to end: the telescope and what it resolves, the detector and the frames it makes, exposure, the sky behind the star, coordinates and time, calibration to a magnitude, spectra, cadence and survey design, then one night traced from plan to report and the whole chain as a single calculation. Short investigations first; the connecting and capstone ones last. Planning a run for a planet is in Observing and measuring. Better after The sky.',
+    'The observing unit end to end: the telescope and what it resolves, the detector and the frames it makes, exposure, the sky behind the star, coordinates and time, calibration to a magnitude, spectra, cadence and survey design, then one night traced from plan to report and the whole chain as a single calculation. Short investigations first; the connecting and capstone ones last. Planning a planet run is in Observing and measuring. Better after The sky.',
   'inv.seq.instruments.what-a-ccd-records':
     'Bias, dark and flat frames: what a star’s light needs taken out before it is a measurement.',
   'inv.seq.instruments.what-a-telescope-resolves':
