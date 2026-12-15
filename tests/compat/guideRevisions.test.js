@@ -279,6 +279,96 @@ describe('a 3.0 progress record, opened now', () => {
   }, 30_000);
 });
 
+describe('exo-dilution and exo-planet, reworded in place', () => {
+  const gold = fixture('exo-dilution-planet-steps-v3.json').guides;
+
+  test.each(Object.keys(gold))(
+    '%s: every step of 3.0 is kept with its kind, path, options and right option, and nothing is retired, so no saved answer changes its meaning',
+    id => {
+      const g = G.GUIDES.find(x => x.id === id);
+      expect(g.retired ?? {}).toEqual({});
+      expect(g.steps.map(s => s.id)).toEqual(gold[id].steps.map(s => s.id));
+      for (const o of gold[id].steps) {
+        const s = g.steps.find(x => x.id === o.id);
+        expect({ id: o.id, kind: s.kind, path: s.path }).toEqual({
+          id: o.id,
+          kind: o.kind,
+          path: o.path,
+        });
+        if (o.options)
+          expect({ id: o.id, options: s.options }).toEqual({
+            id: o.id,
+            options: o.options,
+          });
+        if (o.correct !== undefined)
+          expect({ id: o.id, correct: s.correct }).toEqual({
+            id: o.id,
+            correct: o.correct,
+          });
+      }
+      // Reworded, not re-timed.
+      expect(g.minutes).toEqual(gold[id].minutes);
+    }
+  );
+
+  const OLD = {
+    'exo-dilution': {
+      v: '1.0.0',
+      path: 'intro',
+      at: 4,
+      record: {
+        'open-sap': { passed: true, value: null },
+        'open-pdcsap': { passed: true, value: null },
+        'predict-ratio': { choice: 'crowdsap', ok: null },
+        ratio: { value: 0.55, ok: true, shown: false },
+      },
+    },
+    'exo-planet': {
+      v: '1.0.0',
+      path: 'intro',
+      at: 3,
+      record: {
+        'predict-binary': { choice: 'all', ok: null },
+        open: { passed: true, value: null },
+        'odd-even': { choice: 'equal', ok: true },
+      },
+    },
+  };
+
+  test.each(['en', 'es'])(
+    'a 3.0 record of each opens whole in %s, with a saved prediction read in its new words',
+    async lang => {
+      for (const [id, old] of Object.entries(OLD)) {
+        globalThis.localStorage.setItem(
+          KEY_GUIDES,
+          JSON.stringify({ [id]: old })
+        );
+        const { root, main, panel } = await mount({ lang });
+        open(root, id, 'intro');
+        const snap = panel.snapshot();
+        expect(snap.record).toEqual(old.record);
+        expect(snap.earlier).toEqual({});
+        expect(snap.at).toBe(old.at);
+        // The saved choice is still an option of its step, and says what it
+        // said (shallower, or any of them) without a rule in it.
+        const [step, saved] = Object.entries(old.record).find(
+          ([, r]) => r.choice
+        );
+        const guide = G.GUIDES.find(g => g.id === id);
+        expect(guide.steps.find(s => s.id === step).options).toContain(
+          saved.choice
+        );
+        expect(
+          WORDS[lang][`gd.${id}.${step}.opt.${saved.choice}`]
+        ).toBeTruthy();
+        main.remove();
+        globalThis.localStorage.removeItem(KEY_GUIDES);
+      }
+    },
+    30_000
+  );
+});
+
 describe('a 3.0 notebook entry, read now', () => {
   /** The entry the 3.0 runner wrote for exo-find: its steps by their old ids. */
   const oldEntry = async () => {

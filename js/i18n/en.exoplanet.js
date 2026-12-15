@@ -22,6 +22,7 @@ export const EN_EXOPLANET = {
   'gd.show.crowdHd': 'HD 209458: CROWDSAP',
   'gd.show.crowdK13': 'Kepler-13: CROWDSAP',
   'gd.show.yourShare': 'Your prediction for A’s share of the light',
+  'gd.show.yourFit': 'Your fit, the other star’s light put in: k',
   'gd.show.shareA': 'Kepler-13A’s share of the pair’s light, from the catalog',
   'gd.show.radiusA': 'A published radius of HD 209458',
   'gd.show.radiusB': 'Another published radius of HD 209458',
@@ -38,10 +39,14 @@ export const EN_EXOPLANET = {
   'gd.show.even': 'Even-numbered transits: depth',
   'gd.show.apart': 'Their difference, in units of its uncertainty',
   'gd.show.significance': 'The depth, in units of its uncertainty',
-  'gd.show.sigmas': '{value} (it takes {limit} to count)',
   'gd.show.primary': 'The transit: depth',
   'gd.show.secondary': 'Half an orbit later: depth',
   'gd.show.epoch': 'Epoch of the deepest box',
+  'gd.show.yourSign': 'What you predicted would give a binary away',
+  'gd.show.vettedOdd':
+    'Odd against even depth, in units of the uncertainty of their difference',
+  'gd.show.vettedSecondary':
+    'Dip half an orbit later, in units of its uncertainty',
   'gd.show.count': 'Transits in the light curve, at the period of your fold',
   'gd.show.yourCount': 'Your estimate of the transits, by eye',
   'gd.show.simStar': 'The simulation’s star: radius',
@@ -70,9 +75,11 @@ export const EN_EXOPLANET = {
   'gd.show.how.published':
     'NASA Exoplanet Archive, Planetary Systems table, retrieved 2026-09-26: each analysis’s radius ratio, the star’s radius (solar radii) and the planet’s (Jupiter radii).',
   'gd.show.how.oddEven':
-    'Computed in this page: the depth of the odd-numbered and of the even-numbered transits, each measured as the depths are in Investigation 4.',
+    'Computed in this page, because the Observatory’s measurement tools have no step for it: the depth of the odd-numbered and of the even-numbered transits, each measured as the depths are in Investigation 4.',
   'gd.show.how.secondary':
-    'Computed in this page: the same depth, measured half an orbit after the transit instead of at it.',
+    'Computed in this page, because the Observatory’s measurement tools have no step for it: the same depth, measured half an orbit after the transit instead of at it.',
+  'gd.show.how.vetted':
+    'Computed in this page, as in the two steps before: the odd and even depths’ difference and the depth half an orbit later, each in units of its own uncertainty. Your prediction is the one you made at the start.',
   'gd.show.how.count':
     'Computed in this page: the orbits in which the light curve has points inside the middle half of the transit, at the period of the fold you made (the adopted period if you have not folded yet).',
   'gd.show.how.simulation':
@@ -341,31 +348,31 @@ export const EN_EXOPLANET = {
     'The light curve decided k and the transit’s shape, and decided a/R* and b only together; what you left free, and the stretch of data you used, were your choices, and the fit records them. The planet’s radius took one more number, the star’s, from a published source you chose and carried with its uncertainty. The fit panel names every parameter as fitted, fixed or derived: that list is the honest statement of what the data decided.',
   'gd.exo-dilution.title': '4. A star that is not alone',
   'gd.exo-dilution.summary':
-    'Kepler-13: a companion’s light hides much of the transit, and the light curve cannot say whose planet it is.',
+    'Kepler-13: two stars in one aperture, and what the second one’s light does to a transit and to the planet’s size.',
   'gd.exo-dilution.intro.title': 'Two stars, one transit',
   'gd.exo-dilution.intro.text':
-    'Kepler-13 is the pair from Investigation 1: two nearly equal stars, 1.2 arcseconds apart, in one TESS aperture. A planet transits one of them every 1.76 days. Here you measure how much the other star’s light hides of the transit, what that does to the planet’s size, and what the light curve alone cannot tell you.',
+    'Kepler-13 is the pair from Investigation 1: two nearly equal stars, 1.2 arcseconds apart, in one TESS aperture. A planet transits one of them every 1.76 days. Here you measure what the other star’s light does to the transit and to the planet’s size, and then ask whose planet it is.',
   'gd.exo-dilution.open-sap.title': 'Open the collected light curve',
   'gd.exo-dilution.open-sap.text':
     'Open Kepler-13’s SAP light curve: the aperture’s light as it was collected, every star’s in it.',
   'gd.exo-dilution.open-sap.ok': 'Open.',
   'gd.exo-dilution.open-pdcsap.title': 'Open the corrected light curve',
   'gd.exo-dilution.open-pdcsap.text':
-    'Now open the PDCSAP light curve of the same sector: the same cadences, with the pipeline’s corrections, one of which subtracts the other stars’ share of the light on the assumption that the light that matters is the target’s, A’s.',
+    'Now open the PDCSAP light curve of the same sector: the same cadences, with the pipeline’s corrections applied.',
   'gd.exo-dilution.open-pdcsap.ok': 'Open. Compare the transit in each.',
-  'gd.exo-dilution.predict-ratio.title': 'Predict: how much shallower?',
+  'gd.exo-dilution.predict-ratio.title': 'Predict: the two depths',
   'gd.exo-dilution.predict-ratio.text':
     'Predict: how does the transit’s depth in the collected (SAP) light compare with its depth in the corrected (PDCSAP) light?',
-  'gd.exo-dilution.predict-ratio.opt.same':
-    'The same: correcting the light cannot change a dip',
+  'gd.exo-dilution.predict-ratio.opt.same': 'The same depth in both',
   'gd.exo-dilution.predict-ratio.opt.crowdsap':
-    'Shallower, by about the factor CROWDSAP',
-  'gd.exo-dilution.predict-ratio.opt.double': 'Twice as deep',
+    'Shallower in the collected (SAP) light',
+  'gd.exo-dilution.predict-ratio.opt.double':
+    'Deeper in the collected (SAP) light',
   'gd.exo-dilution.ratio.title': 'Both depths, measured alike',
   'gd.exo-dilution.ratio.text':
     'This page measures each transit’s depth the same way: the mean flux over the middle half of the transit against the mean well away from it, at the period 1.763588 days (Esteves et al. 2015) and the epoch where the dip is deepest. What is the SAP depth divided by the PDCSAP depth?',
   'gd.exo-dilution.ratio.ok':
-    '{value}: close to CROWDSAP, 0.549. PDCSAP flux is SAP flux with the other stars’ share of the light taken out, which deepens the dip by 1 ÷ CROWDSAP.',
+    'The catalog puts 0.549 of the aperture’s light on A. Keep it and your ratio in view: the next steps use both.',
   'gd.exo-dilution.ratio.no':
     'Divide the SAP depth by the PDCSAP depth, both from the panel above.',
   'gd.exo-dilution.fit-raw.title': 'Fit the collected light',
@@ -379,10 +386,10 @@ export const EN_EXOPLANET = {
   'gd.exo-dilution.raw-ratio.no': 'Copy k from the fit’s results table.',
   'gd.exo-dilution.dilute.title': 'How much light is not the host’s?',
   'gd.exo-dilution.dilute.text':
-    'The fit panel’s “other stars’ share of the light” is the fraction of the aperture’s light that is not the host star’s: the model fills the transit in by that fraction. If the host is A, what is it, from CROWDSAP?',
+    'The PDCSAP light curve has the other stars’ share of the light taken out of the data; the fit panel’s “other stars’ share of the light” puts the same share into the model instead: the fraction of the aperture’s light that is not the host star’s, by which the model fills the transit in. If the host is A, what is that share? CROWDSAP is the share that is A’s; Investigation 1 shows where the dataset’s record keeps it.',
   'gd.exo-dilution.dilute.ok': '{value}: one minus CROWDSAP.',
   'gd.exo-dilution.dilute.no':
-    'It is the share that is not A’s: one minus CROWDSAP.',
+    'CROWDSAP is the share of the aperture’s light that is A’s. The fit panel asks for the other share, the part that is not A’s.',
   'gd.exo-dilution.fit-diluted.title': 'Fit it again, diluted',
   'gd.exo-dilution.fit-diluted.text':
     'Enter that share in the fit panel and fit the SAP light curve again.',
@@ -407,7 +414,7 @@ export const EN_EXOPLANET = {
     'What in the light curve could tell A’s transit from B’s, when both stars fall inside one pixel?',
   'gd.exo-dilution.vet-tests.title': 'Do the light-curve tests pass?',
   'gd.exo-dilution.vet-tests.text':
-    'Two tests a light curve can run on its own: do odd and even transits have the same depth, and is there a dip half an orbit after the transit? The panel shows the second on this curve. Run both the way the vetting panel does (a depth is a box in the middle of the transit against a baseline around it, errors widened for red noise). A test that the data are too noisy to decide is inconclusive, not a pass.\n\nOn the SAP curve, what do the two tests say together?',
+    'Two tests a light curve can run on its own: do odd and even transits have the same depth, and is there a dip half an orbit after the transit? A depth here is a box in the middle of the transit against a baseline around it, with errors widened for red noise. A test that the data are too noisy to decide is inconclusive, not a pass.\n\nThe panel shows the second test on this curve; the page has worked out both, and this answer is graded against its numbers, not against a measurement of yours. On the SAP curve, what do the two tests say together?',
   'gd.exo-dilution.vet-tests.opt.pass': 'Both pass',
   'gd.exo-dilution.vet-tests.opt.fail': 'At least one fails',
   'gd.exo-dilution.vet-tests.opt.inconclusive': 'At least one cannot decide',
@@ -417,14 +424,14 @@ export const EN_EXOPLANET = {
     'Compare the odd and even depths against their combined error, and the dip at phase one half against its own error. A planet’s secondary is far too small to see here.',
   'gd.exo-dilution.vet-upper.title': 'What a missing secondary allows',
   'gd.exo-dilution.vet-upper.text':
-    'No secondary was seen, so the data only bound it: a dip deeper than three standard errors would have shown. Take three times the error of the depth at phase one half, as a fraction of the flux.',
+    'No secondary was seen, so the data only bound it: a dip deeper than three standard errors would have shown. Take three times the error of the depth at phase one half in the panel, as a fraction of the flux. It is graded against the page’s own figure for that error, not a measurement of yours.',
   'gd.exo-dilution.vet-upper.ok':
     '{value}: a secondary shallower than this could hide in the noise. An upper limit is the honest form of “not seen”.',
   'gd.exo-dilution.vet-upper.no':
     'Multiply the error beside the secondary depth by three, and give it as a fraction of the flux (not in parts per million).',
   'gd.exo-dilution.vet-blind.title': 'What the passes leave open',
   'gd.exo-dilution.vet-blind.text':
-    'Both tests passed. What does that settle about the diluted transit?',
+    'Both tests passed, on the page’s numbers. What does that settle about the diluted transit?',
   'gd.exo-dilution.vet-blind.opt.planet': 'It is a planet of star A',
   'gd.exo-dilution.vet-blind.opt.blend': 'It is a blend, so not a planet',
   'gd.exo-dilution.vet-blind.opt.open':
@@ -438,10 +445,10 @@ export const EN_EXOPLANET = {
     'One planet has published radius ratios from 0.065 to 0.087 and radii from 1.41 to 2.30 Jupiter radii. Your fits show where much of that range comes from: whose light is taken out, and whose star’s radius multiplies k. An undiluted fit to the collected light gives a ratio close to the smallest published one. When a result depends on a choice the data cannot make, the choice belongs in the result.',
   'gd.exo-planet.title': '5. Is it a planet?',
   'gd.exo-planet.summary':
-    'Odd and even transits, half an orbit later, the simulation’s version, and what a transit cannot weigh.',
+    'What would give a binary away, two tests on a real light curve, the simulation’s version, and what a transit cannot weigh.',
   'gd.exo-planet.intro.title': 'A dip is not yet a planet',
   'gd.exo-planet.intro.text':
-    'Two stars eclipsing each other can make a dip that repeats, and so can such a pair whose light is blended with a brighter star’s. Before calling a dip a planet, astronomers test it with the light curve itself: are the odd and even transits alike, and is there a second dip half an orbit later? Then they ask what the light curve cannot tell them.',
+    'Two stars eclipsing each other can make a dip that repeats, and so can such a pair whose light is blended with a brighter star’s. Before calling a dip a planet, astronomers test it with the light curve itself, and then ask what the light curve cannot tell them. Here you predict what would give a binary away, run the tests on HD 209458’s light curve and read the numbers yourself. The simulation step near the end sets Gravitas’s HD 209458 beside the k you fitted in Investigation 3, so do that investigation first.',
   'gd.exo-planet.predict-binary.title': 'Predict: what gives a binary away?',
   'gd.exo-planet.predict-binary.text':
     'Predict: which of these would show that a dip comes from two stars eclipsing each other, not from a planet?',
@@ -458,23 +465,23 @@ export const EN_EXOPLANET = {
   'gd.exo-planet.open.ok': 'Open.',
   'gd.exo-planet.odd-even.title': 'Odd and even',
   'gd.exo-planet.odd-even.text':
-    'Two unequal stars eclipsing each other, looked at with half their real period, alternate a deep dip and a shallow one. This page measures the odd-numbered transits and the even-numbered ones separately. Do they differ by more than three times the uncertainty of their difference?',
+    'Two unequal stars eclipsing each other, looked at with half their real period, alternate a deep dip and a shallow one. The Observatory’s measurement tools have no step for this, so this page measures the odd-numbered transits and the even-numbered ones separately, as a box in the middle of each transit against the light around it, and shows you the result. Read the two depths with their uncertainties, and the line “Their difference, in units of its uncertainty”. Do the two depths differ by more than three times the uncertainty of their difference?',
   'gd.exo-planet.odd-even.opt.equal':
     'No: odd and even are alike within their uncertainties',
   'gd.exo-planet.odd-even.opt.different': 'Yes: they differ',
   'gd.exo-planet.odd-even.ok':
     'That is what the data say. Alike within their uncertainties is no sign of two unequal stars; different would be one.',
   'gd.exo-planet.odd-even.no':
-    'Compare their difference, in units of its uncertainty, with 3.',
+    'Two depths that are not equal are not yet different transits: a gap counts only against its own uncertainty, the panel’s line “Their difference, in units of its uncertainty”. Check, too, that you set the odd depth against the even depth and against nothing else.',
   'gd.exo-planet.secondary.title': 'Half an orbit later',
   'gd.exo-planet.secondary.text':
-    'Half an orbit after a transit, the planet passes behind its star. An eclipsing companion star would pass behind too, and its own share of the light would vanish. This page measures the depth half an orbit after the transit. Is there a dip there of more than three times its uncertainty?',
+    'Half an orbit after a transit, the planet passes behind its star. An eclipsing companion star would pass behind too, and its own share of the light would vanish. The Observatory’s measurement tools have no step for this either, so this page measures the depth half an orbit after the transit, with the same box, and shows you the result. Read the depth and its uncertainty. Is there a dip there of more than three times its uncertainty?',
   'gd.exo-planet.secondary.opt.none': 'No',
   'gd.exo-planet.secondary.opt.dip': 'Yes',
   'gd.exo-planet.secondary.ok':
     'That is what the data say. A companion star’s eclipse would usually show here; a planet’s own light is far fainter than a star’s.',
   'gd.exo-planet.secondary.no':
-    'Compare the depth, in units of its uncertainty, with 3.',
+    'A depth counts only against its own uncertainty: the panel gives the depth with its uncertainty beside it, and the line “The depth, in units of its uncertainty”. A depth that is not zero is not yet a dip.',
   'gd.exo-planet.blend.title': 'A star in the background?',
   'gd.exo-planet.blend.text':
     'A faint eclipsing binary in the same aperture could make a dip too, diluted by HD 209458’s light. SPOC’s CROWDSAP for this light curve is 0.99778908: that share of the aperture’s light is HD 209458’s, by the catalog, and the rest is every other cataloged star’s.\n\nWhat is the deepest dip those other stars could make, if all their light vanished at once? Give it as a fraction of the light.',
@@ -486,15 +493,18 @@ export const EN_EXOPLANET = {
   'gd.exo-planet.simulation.text':
     'Gravitas’s transit investigation and its Transit Lab simulate HD 209458 with a star 1.155 solar radii across and a planet 1.38 Jupiter radii across: rounded values from the literature. What radius ratio k does the simulation use? A solar radius is 9.7312 Jupiter radii.',
   'gd.exo-planet.simulation.ok':
-    '{value}. Set it beside the k your fit found in Investigation 3: the simulation is built from published values, your fit from this light curve, and they need not agree to the last digit.',
-  'gd.exo-planet.simulation.no': 'Divide 1.38 by 1.155 × 9.7312.',
+    '{value}. The simulation is built from rounded published values; the k your own fit found in Investigation 3 comes from this light curve. They need not agree to the last digit.',
+  'gd.exo-planet.simulation.no':
+    'The radius ratio is the planet’s radius divided by the star’s, both in the same unit.',
   'gd.exo-planet.mass.title': 'What a transit cannot weigh',
   'gd.exo-planet.mass.text':
     'The light curve gave HD 209458 b’s size. What would it take to find its mass, and with it its density?',
-  'gd.exo-planet.mass.opt.transit': 'A longer light curve',
+  'gd.exo-planet.mass.opt.transit':
+    'A longer light curve: more transits, observed over more weeks',
   'gd.exo-planet.mass.opt.rv':
-    'The star’s radial velocity: its wobble toward and away from us as the planet orbits',
-  'gd.exo-planet.mass.opt.depth': 'A more precise transit depth',
+    'The star’s radial velocity: its motion toward and away from us',
+  'gd.exo-planet.mass.opt.depth':
+    'A more precise depth: a smaller uncertainty on the dip’s depth',
   'gd.exo-planet.mass.ok':
     'Yes. A transit gives a size; the star’s motion gives a mass (so, for planets pulling on one another, can the timing of their transits). Stassun et al. (2017) give HD 209458 b 0.73 ± 0.04 Jupiter masses, from radial velocities. No radial velocities of a transiting star ship with Gravitas yet, so here the planet’s density stays unmeasured; the radial-velocity investigation works with a simulated survey instead.',
   'gd.exo-planet.mass.no':
