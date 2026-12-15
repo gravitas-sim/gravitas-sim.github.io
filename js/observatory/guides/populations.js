@@ -287,6 +287,12 @@ export function halfRange(values) {
   return (at(0.99) - at(0.01)) / 2;
 }
 
+/** The spread, largest less smallest, of a quantity across the reader's runs. */
+function spread(c, name) {
+  const v = RUNS.map(id => c.quantity(id, name));
+  return v.some(x => x === null) ? null : Math.max(...v) - Math.min(...v);
+}
+
 /**
  * The expected answer to an `answer` step (core.js answerContext says what
  * `c` holds). Null means it cannot be worked out yet.
@@ -330,11 +336,10 @@ export const ANSWERS = {
     const logg = column(c.observation('segue'), 'logg');
     return rows && logg ? rows.filter(i => logg[i] < GIANT).length : null;
   },
-  ageMid: c => c.quantity('fit-mid', 'age'),
-  dmMid: c => c.quantity('fit-mid', 'dm'),
-  dmSolar: c => c.quantity('fit-solar', 'dm'),
-  ageMap: c => c.quantity('fit-map', 'age'),
-  distanceSolar: c => c.quantity('fit-solar', 'distance'),
+  ageFirst: c => c.quantity('run-first', 'age'),
+  dmFirst: c => c.quantity('run-first', 'dm'),
+  ageRange: c => spread(c, 'age'),
+  distanceSpread: c => spread(c, 'distance'),
   period: c => c.quantity('period', 'period'),
   amplitude: c => c.quantity('period', 'amplitude'),
   candleDistance: () => {
@@ -372,13 +377,23 @@ export const CORRECT = {
       .join('')}m`;
     return step.options.includes(key) ? key : null;
   },
-  // Of the two fits, the one with the smaller statistic.
-  betterFit: c => {
-    const mid = c.quantity('fit-mid', 'statistic');
-    const solar = c.quantity('fit-solar', 'statistic');
-    if (mid === null || solar === null) return null;
-    return mid <= solar ? 'metal-poor' : 'solar';
+  // Of the reader's runs, the metallicity of the one with the smallest
+  // statistic, as the option that names it.
+  closest: c => {
+    const r = RUNS.map(id => [
+      c.quantity(id, 'statistic'),
+      c.quantity(id, 'model.where.feh'),
+    ]);
+    if (r.some(([s, f]) => s === null || f === null)) return null;
+    const [, feh] = r.reduce((a, b) => (b[0] < a[0] ? b : a));
+    return (
+      { '-0.5': 'poorest', '-0.25': 'metal-poor', 0: 'solar' }[feh] ?? null
+    );
   },
+  // The shape of the folded curve is read once the reader has described the
+  // light curve's flux (SU Dra's rises faster than it falls).
+  riseFall: c =>
+    c.quantity('describe-flux', 'max') === null ? null : 'fast-rise',
   // The candle's distance within two standard errors of the parallax's
   // (the error of 1 / parallax, to first order).
   parallax: () => {
@@ -390,6 +405,29 @@ export const CORRECT = {
       : 'disagree';
   },
 };
+
+// The comparisons a reader may make in pop-age: a metallicity the model has
+// (the isochrone pack's [Fe/H] column) with a reddening fitted over a range,
+// or fixed at the dust map's E(g - r) (ADOPTED.dustMap), and the age of the
+// closest isochrone inside the grid. Anything else is `offList`.
+const MODEL_FEH = [-0.5, -0.25, 0];
+const RUN = {
+  kind: 'measured',
+  target: 'segue',
+  tool: 'curve',
+  params: MODEL_FEH.flatMap(feh => [
+    { y: 'g', 'model.where.feh': feh, 'E.0': 0, 'E.1': [0.1, 1] },
+    {
+      y: 'g',
+      'model.where.feh': feh,
+      'E.0': ADOPTED.dustMap.egr,
+      'E.1': ADOPTED.dustMap.egr,
+    },
+  ]),
+  quantity: 'logAge',
+  within: [9, 9.6],
+};
+const RUNS = ['run-first', 'run-second', 'run-third'];
 
 /**
  * The five guides. A `do` step's `check` says what the workspace must hold;
@@ -775,9 +813,87 @@ export const GUIDES = [
   },
   {
     id: 'pop-age',
-    minutes: { intro: 25, advanced: 40 },
+    minutes: { intro: 30, advanced: 42 },
     level: 'intro',
     tags: ['stars', 'stellar-evolution'],
+    // Steps revised under the task-change contract (CONTRIBUTING_CONTENT.md):
+    // the reader now chooses the metallicity and the reddening, so each step
+    // that prescribed a comparison, or read one, has a successor; the old id
+    // keeps its saved answer, shown as an earlier version.
+    retired: {
+      'fit-mid': {
+        to: 'run-first',
+        release: '3.1',
+        was: {
+          en: 'Compare the members with the isochrones at the model metallicity −0.25, the other settings as they come, and measure.',
+          es: 'Comparar los miembros con las isócronas con la metalicidad del modelo −0,25, los demás ajustes como vienen, y medir.',
+        },
+      },
+      'age-mid': {
+        to: 'age-first',
+        release: '3.1',
+        was: {
+          en: 'Say what age the comparison at [Fe/H] −0.25 gave, in Gyr.',
+          es: 'Decir qué edad dio la comparación con [Fe/H] −0,25, en Ga.',
+        },
+      },
+      'dm-mid': {
+        to: 'dm-first',
+        release: '3.1',
+        was: {
+          en: 'Say what distance modulus the comparison at [Fe/H] −0.25 gave.',
+          es: 'Decir qué módulo de distancia dio la comparación con [Fe/H] −0,25.',
+        },
+      },
+      'fit-solar': {
+        to: 'run-second',
+        release: '3.1',
+        was: {
+          en: 'Measure again with the model metallicity 0, the Sun’s, nearer APOGEE’s value.',
+          es: 'Medir otra vez con la metalicidad del modelo 0, la del Sol, más cerca del valor de APOGEE.',
+        },
+      },
+      'dm-solar': {
+        to: 'dm-first',
+        release: '3.1',
+        was: {
+          en: 'Say what distance modulus the comparison at [Fe/H] 0 gave.',
+          es: 'Decir qué módulo de distancia dio la comparación con [Fe/H] 0.',
+        },
+      },
+      better: {
+        to: 'closest',
+        release: '3.1',
+        was: {
+          en: 'Say which of your two comparisons, at [Fe/H] −0.25 or 0, lay closer to the members by the statistic.',
+          es: 'Decir cuál de tus dos comparaciones, con [Fe/H] −0,25 o 0, quedaba más cerca de los miembros según el estadístico.',
+        },
+      },
+      'fit-map': {
+        to: 'run-third',
+        release: '3.1',
+        was: {
+          en: 'Measure at [Fe/H] −0.25 with the reddening fixed at the dust map’s 0.042.',
+          es: 'Medir con [Fe/H] −0,25 y el enrojecimiento fijo en 0,042 del mapa de polvo.',
+        },
+      },
+      'age-map': {
+        to: 'range',
+        release: '3.1',
+        was: {
+          en: 'Say what age the comparison with the dust map’s reddening gave, in Gyr.',
+          es: 'Decir qué edad dio la comparación con el enrojecimiento del mapa de polvo, en Ga.',
+        },
+      },
+      distance: {
+        to: 'distance-spread',
+        release: '3.1',
+        was: {
+          en: 'Say what distance, in parsecs, your comparison at [Fe/H] 0 gave.',
+          es: 'Decir qué distancia, en parsecs, dio tu comparación con [Fe/H] 0.',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -829,84 +945,72 @@ export const GUIDES = [
         },
       },
       {
-        id: 'fit-mid',
+        id: 'predict-age',
+        kind: 'choose',
+        path: 'both',
+        options: ['older', 'younger', 'same'],
+        correct: null,
+      },
+      // The three comparisons are the reader's: any metallicity the model has
+      // and either reddening the sources give, each different from the last.
+      {
+        id: 'run-first',
         kind: 'do',
         path: 'both',
         go: { panel: 'measure' },
-        check: {
-          kind: 'measured',
-          target: 'segue',
-          tool: 'curve',
-          params: { 'model.where.feh': -0.25, y: 'g', 'E.0': 0 },
-          quantity: 'logAge',
-          within: [9, 9.6],
-        },
+        show: 'dustMap',
+        no: 'why',
+        check: RUN,
       },
       {
-        id: 'age-mid',
+        id: 'age-first',
         kind: 'answer',
         path: 'both',
-        expect: { answer: 'ageMid', tolerance: 0.05 },
+        expect: { answer: 'ageFirst', tolerance: 0.05 },
       },
       {
-        id: 'dm-mid',
+        id: 'dm-first',
         kind: 'answer',
         path: 'both',
-        expect: { answer: 'dmMid', tolerance: 0.01 },
+        expect: { answer: 'dmFirst', tolerance: 0.01 },
       },
       {
-        id: 'fit-solar',
+        id: 'run-second',
         kind: 'do',
         path: 'both',
         go: { panel: 'measure' },
+        show: 'dustMap',
+        no: 'why',
+        noFrom: 'run-first',
+        check: { ...RUN, apart: { of: ['run-first'], by: 'statistic' } },
+      },
+      {
+        id: 'run-third',
+        kind: 'do',
+        path: 'both',
+        go: { panel: 'measure' },
+        show: 'dustMap',
+        no: 'why',
+        noFrom: 'run-first',
         check: {
-          kind: 'measured',
-          target: 'segue',
-          tool: 'curve',
-          params: { 'model.where.feh': 0, y: 'g', 'E.0': 0 },
-          quantity: 'logAge',
-          within: [9, 9.6],
+          ...RUN,
+          apart: { of: ['run-first', 'run-second'], by: 'statistic' },
         },
       },
       {
-        id: 'dm-solar',
+        id: 'range',
         kind: 'answer',
         path: 'both',
-        expect: { answer: 'dmSolar', tolerance: 0.01 },
+        show: 'fits',
+        expect: { answer: 'ageRange', tolerance: 0.05 },
       },
       {
-        id: 'better',
+        id: 'closest',
         kind: 'choose',
         path: 'both',
         show: 'fits',
-        options: ['metal-poor', 'solar'],
-        correct: { answer: 'betterFit' },
-      },
-      {
-        id: 'fit-map',
-        kind: 'do',
-        path: 'advanced',
-        go: { panel: 'measure' },
-        show: 'dustMap',
-        check: {
-          kind: 'measured',
-          target: 'segue',
-          tool: 'curve',
-          params: {
-            'model.where.feh': -0.25,
-            y: 'g',
-            'E.0': 0.042,
-            'E.1': 0.042,
-          },
-          quantity: 'logAge',
-          within: [9, 9.6],
-        },
-      },
-      {
-        id: 'age-map',
-        kind: 'answer',
-        path: 'advanced',
-        expect: { answer: 'ageMap', tolerance: 0.05 },
+        options: ['poorest', 'metal-poor', 'solar'],
+        correct: { answer: 'closest' },
       },
       {
         id: 'decided',
@@ -917,10 +1021,10 @@ export const GUIDES = [
         correct: 'model',
       },
       {
-        id: 'distance',
+        id: 'distance-spread',
         kind: 'answer',
         path: 'advanced',
-        expect: { answer: 'distanceSolar', tolerance: 10 },
+        expect: { answer: 'distanceSpread', tolerance: 10 },
       },
       // Prompt 219: the cluster fit, for the majors and upper depths. They
       // add steps to the advanced path and touch no earlier one, so the
@@ -958,7 +1062,7 @@ export const GUIDES = [
   },
   {
     id: 'pop-variable',
-    minutes: { intro: 15, advanced: 25 },
+    minutes: { intro: 17, advanced: 27 },
     level: 'intro',
     tags: ['observing', 'stars'],
     steps: [
@@ -1007,6 +1111,28 @@ export const GUIDES = [
         kind: 'answer',
         path: 'both',
         expect: { answer: 'amplitude', tolerance: 0.005 },
+      },
+      {
+        id: 'describe-flux',
+        kind: 'do',
+        path: 'both',
+        go: { panel: 'measure' },
+        check: {
+          kind: 'measured',
+          target: 'su-dra',
+          tool: 'describe',
+          params: { column: 'flux' },
+          quantity: 'max',
+          within: [1.3, 1.6],
+        },
+      },
+      {
+        id: 'rise-fall',
+        kind: 'choose',
+        path: 'both',
+        show: 'flux',
+        options: ['equal', 'fast-rise', 'fast-fall'],
+        correct: { answer: 'riseFall' },
       },
       {
         id: 'shape',
@@ -1266,22 +1392,33 @@ export const SHOWS = {
     ],
   },
   fits: {
-    rows: (c, step, h) =>
-      [
-        ['fit-mid', -0.25, h.t('gd.show.fit.mid', { feh: h.fmt(-0.25) })],
-        ['fit-solar', 0, h.t('gd.show.fit.solar', { feh: h.fmt(0) })],
-        ['fit-map', -0.25, h.t('gd.show.fit.map', { feh: h.fmt(-0.25) })],
-      ]
-        .filter(([id]) => c.quantity(id, 'logAge') !== null)
-        .map(([id, , label]) => [
-          label,
+    rows: (c, step, h) => [
+      [h.t('gd.show.yourAge'), h.chose('predict-age') ?? '—'],
+      ...RUNS.filter(id => c.quantity(id, 'logAge') !== null).map((id, i) => {
+        const e = c.quantity(id, 'reddening');
+        const held = c.quantity(id, 'E.0') === c.quantity(id, 'E.1');
+        return [
+          h.t(held ? 'gd.show.fit.held' : 'gd.show.fit.free', {
+            n: i + 1,
+            feh: h.fmt(c.quantity(id, 'model.where.feh')),
+            e: h.fmt(e),
+          }),
           h.t('gd.show.fitValue', {
             age: h.fmt(c.quantity(id, 'age')),
             dm: h.fmt(c.quantity(id, 'dm')),
-            e: h.fmt(c.quantity(id, 'reddening')),
+            e: h.fmt(e),
             s: h.fmt(c.quantity(id, 'statistic')),
           }),
-        ]),
+        ];
+      }),
+      // The published values, after the reader has chosen.
+      [h.t('gd.show.fehLee'), withUnit(h, ADOPTED.lee2008.feh, 'dex')],
+      [h.t('gd.show.fehHigh'), withUnit(h, ADOPTED.webda.feh, 'dex')],
+      [
+        h.t('gd.show.fehApogee'),
+        `${h.fmt(ADOPTED.apogee.feh)} ± ${h.fmt(ADOPTED.apogee.sigma)} dex`,
+      ],
+    ],
   },
   dustMap: {
     rows: (c, step, h) => [
@@ -1319,6 +1456,18 @@ export const SHOWS = {
         ],
       ];
     },
+  },
+  flux: {
+    rows: (c, step, h) =>
+      [
+        ['gd.show.fluxMin', 'min'],
+        ['gd.show.fluxMax', 'max'],
+        ['gd.show.fluxMedian', 'median'],
+        ['gd.show.fluxMean', 'mean'],
+      ].map(([label, q]) => [
+        h.t(label),
+        withUnit(h, c.quantity('describe-flux', q), ''),
+      ]),
   },
   shape: {
     needs: step => [step.target],
