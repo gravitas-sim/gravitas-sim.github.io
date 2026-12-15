@@ -129,9 +129,11 @@ export const TEACH_LEDGER = {
   'plan-an-exposure': { decision: true },
   'planet-or-not': { decision: true },
   'planning-a-transit-campaign': { decision: true },
+  'pop-age': { decision: true },
   'pop-cmd': { decision: true },
   'pop-members': { decision: true },
   'pop-spectra': { decision: true },
+  'pop-variable': { decision: true },
   'power-law-gravity': { decision: true },
   'propose-an-observation': { decision: true },
   'radial-velocity': {

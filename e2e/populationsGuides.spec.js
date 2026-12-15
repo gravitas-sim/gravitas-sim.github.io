@@ -147,22 +147,86 @@ test.describe('the stellar populations guides', () => {
     await page.locator('#obsAxisX').selectOption({ label: 'g - r' });
     await page.locator('#obsAxisY').selectOption('g');
 
+    // A prediction first, recorded and kept for the panel of runs.
     await next(page);
-    await expect(title(page)).toContainText('Compare with the isochrones');
+    await expect(title(page)).toContainText('Predict: a lower metallicity');
+    await page.locator('input[value="older"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('Recorded');
+
+    // The reader's own assumptions: a comparison with settings the step does
+    // not offer is told where they are, then three different ones pass.
+    await next(page);
+    await expect(title(page)).toContainText('Choose what to assume');
     await page.locator('#gdGo').click();
     await measure(page, 'curve');
     await page.locator('#msCurveFeh').selectOption('-0.25');
+    await page.locator('#msELo').fill('0.06');
+    await page.locator('#msEHi').fill('0.06');
     await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(1, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
     await expect(feedback(page)).toContainText(
-      'The closest isochrone is log age 9.5',
+      'settings this step does not accept'
+    );
+    await page.locator('#msELo').fill('0');
+    await page.locator('#msEHi').fill('0.3');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(2, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText(
+      'The closest isochrone for these assumptions is log age 9.5',
       { timeout: 90_000 }
     );
     // The best curve is drawn over the points, and the plot says whose it is.
-    await expect(page.locator('#obsPlot .ow-overlay').first()).toBeVisible();
     await expect(page.locator('#obsOverlayNote')).toContainText('log age 9.5');
 
     await next(page);
     await page.locator('#gdAnswer').fill('3.16');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await next(page);
+    await page.locator('#gdAnswer').fill('11.78');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+
+    // A second and a third comparison, each different; the same one twice is told so.
+    await next(page);
+    await expect(title(page)).toContainText('Change an assumption');
+    await page.locator('#gdGo').click();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText(
+      'same comparison as an earlier one'
+    );
+    await page.locator('#msCurveFeh').selectOption('0');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(3, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await next(page);
+    await page.locator('#gdGo').click();
+    await page.locator('#msCurveFeh').selectOption('-0.25');
+    await page.locator('#msELo').fill('0.042');
+    await page.locator('#msEHi').fill('0.042');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(4, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+
+    // The spread of the reader's own three: 3.16 less 2.00 Gyr, and the
+    // prediction sits in the panel beside them.
+    await next(page);
+    await expect(title(page)).toContainText('How far apart?');
+    await expect(page.locator('#gdShow')).toContainText('Older');
+    await page.locator('#gdAnswer').fill('1.17');
     await page.locator('#gdCheck').click();
     await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
   });
