@@ -793,7 +793,7 @@ const GRAVITY_ASSIST = {
              widest passes and then between the two closest ones.
              \n\nTo fly more passes, on either side of the planet, open
              <strong>Gravity Assist Lab</strong> on the Experiments page,
-             /experiments/?lab=gravity-assist-lab. It asks: How much does a
+             /experiments/. It asks: How much does a
              probe’s speed depend on which side of a planet it passes, and how
              close?`,
       prompt:

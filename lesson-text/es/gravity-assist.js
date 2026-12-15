@@ -417,7 +417,7 @@ export default {
              \n\nPara hacer más pasos, de cualquiera de los dos lados del
              planeta, abre el <strong>Laboratorio de asistencia
              gravitatoria</strong> en la página Experimentos,
-             /experiments/?lab=gravity-assist-lab. Pregunta: ¿Cuánto depende la
+             /experiments/. Pregunta: ¿Cuánto depende la
              rapidez de una sonda del lado por el que pasa de un planeta y de
              lo cerca que pasa?`,
       prompt:

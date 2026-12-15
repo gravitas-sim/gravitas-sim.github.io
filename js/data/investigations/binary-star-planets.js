@@ -655,7 +655,7 @@ Watch what it reports as it goes. Each trial ends with an
                 facts about five radii.
                 \n\nTo try more radii and more seeds, open <strong>Binary
                 Planet Lab</strong> on the Experiments page,
-                /experiments/?lab=binary-planet-lab. It asks: How far from
+                /experiments/. It asks: How far from
                 Star A can a planet start and still stay with it?`,
       tip: 'The third option is not the reason: an outcome is a category, and categories are perfectly plottable. What they are not is interpolatable.',
     },
