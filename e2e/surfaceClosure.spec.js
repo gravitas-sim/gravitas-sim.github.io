@@ -21,7 +21,7 @@
 //   GRAVITAS_SURFACE_ONLY=a,b  a few dialogs while editing
 // =============================================================================
 
-/* global innerWidth, innerHeight, scrollY */
+/* global innerWidth, innerHeight, scrollY, requestAnimationFrame */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures.js';
@@ -359,7 +359,28 @@ for (const [width, height] of SIZES)
           const dlg = page.locator(d.root);
           await expect(dlg).toBeVisible();
           // Let the dialog's own focus move and layout settle.
-          await page.waitForTimeout(400);
+          await page.evaluate(
+            () =>
+              new Promise(r =>
+                requestAnimationFrame(() => requestAnimationFrame(r))
+              )
+          );
+          // Focus moves into a dialog as it opens: wait for it, not for a time.
+          if (!d.nonModal)
+            await expect
+              .poll(() =>
+                page.evaluate(
+                  root =>
+                    Boolean(
+                      document.activeElement?.closest('[role=dialog],dialog') ??
+                      document
+                        .querySelector(root)
+                        ?.contains(document.activeElement)
+                    ),
+                  d.root
+                )
+              )
+              .toBe(true);
           const m = await page.evaluate(inspect, d.root);
           expect(m.focusInside, `focus is inside (on ${m.focusOn})`).toBe(true);
           if (d.nonModal)
@@ -555,7 +576,12 @@ for (const [width, height] of SIZES)
           page.evaluate(() => document.body.getAttribute('data-presentation'))
         )
         .toBe('lecture');
-      await page.waitForTimeout(400);
+      await page.evaluate(
+        () =>
+          new Promise(r =>
+            requestAnimationFrame(() => requestAnimationFrame(r))
+          )
+      );
       const rows = await page.evaluate(contrast);
       const low = rows.filter(c => c.ratio < c.need);
       expect(low, 'text under its contrast minimum').toEqual([]);

@@ -22,7 +22,7 @@
 // through the same record the dialogs use (GRAVITAS_SURFACE_WRITE=1).
 // =============================================================================
 
-/* global innerWidth, innerHeight, scrollY, MutationObserver */
+/* global innerWidth, innerHeight, scrollY, MutationObserver, requestAnimationFrame */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
 
@@ -99,7 +99,13 @@ for (const [width, height] of SIZES)
             timeout: 40_000,
           });
           await expect(page.locator(r.run)).toBeVisible();
-          await page.waitForTimeout(1500);
+          // Two frames: the layout has settled when the page has drawn twice.
+          await page.evaluate(
+            () =>
+              new Promise(r =>
+                requestAnimationFrame(() => requestAnimationFrame(r))
+              )
+          );
 
           // --- Placed ----------------------------------------------------------
           const placed = await page.evaluate(
@@ -167,25 +173,34 @@ for (const [width, height] of SIZES)
           });
           await runLoc.focus();
           await page.keyboard.press('Enter');
-          await page.waitForTimeout(1500);
-          const runAfter = await runLoc.evaluate(e => ({
-            pressed: e.getAttribute('aria-pressed'),
-            text: e.textContent.trim(),
-          }));
-          const statusAfter = await page.evaluate(
-            () =>
-              document.querySelector('#ml-status, #l3-clock')?.textContent ?? ''
-          );
-          const writes = await page.evaluate(() => window.__writes);
-          const ran =
-            writes > 0 ||
-            runAfter.pressed !== runBefore.pressed ||
-            runAfter.text !== runBefore.text ||
-            statusAfter !== statusBefore;
-          expect(
-            ran,
-            'the run control answered a keypress with the guide open'
-          ).toBe(true);
+          // The answer is a change of state, a write to the status line or a new status;
+          // wait for one rather than for a fixed time.
+          const answered = async () => {
+            const after = await runLoc.evaluate(e => ({
+              pressed: e.getAttribute('aria-pressed'),
+              text: e.textContent.trim(),
+            }));
+            const statusAfter = await page.evaluate(
+              () =>
+                document.querySelector('#ml-status, #l3-clock')?.textContent ??
+                ''
+            );
+            const writes = await page.evaluate(() => window.__writes);
+            return (
+              writes > 0 ||
+              after.pressed !== runBefore.pressed ||
+              after.text !== runBefore.text ||
+              statusAfter !== statusBefore
+            );
+          };
+          await expect
+            .poll(answered, {
+              message:
+                'the run control answered a keypress with the guide open',
+              timeout: 10_000,
+            })
+            .toBe(true);
+          const ran = true;
           const focusAfterRun = await page.evaluate(focusName);
 
           if (WRITE) {
