@@ -64,15 +64,16 @@ test.describe('the experiment runner', () => {
     });
     await openRunner(page);
     await page.locator('#xpRun').click();
-    await expect(page.locator('#xpStatus')).toContainText(
-      'Finished: 16 of 16',
-      { timeout: 60_000 }
-    );
+    await expect(page.locator('#xpStatus')).toContainText('Finished: 8 of 8', {
+      timeout: 60_000,
+    });
 
+    // The page opens on the first run of its first laboratory: eight values,
+    // one seed.
     const table = await rows(page);
-    expect(table).toHaveLength(16);
+    expect(table).toHaveLength(8);
     expect(table.map(r => r.split('|')[0])).toEqual(
-      Array.from({ length: 16 }, (_, i) => String(i + 1))
+      Array.from({ length: 8 }, (_, i) => String(i + 1))
     );
     expect(table.every(r => r.split('|')[3] === 'measured')).toBe(true);
     // One realm to price the experiment and one per trial, every one of them
@@ -81,7 +82,7 @@ test.describe('the experiment runner', () => {
       .poll(
         () => workers.filter(w => /experimentWorker\.js/.test(w.url)).length
       )
-      .toBe(17);
+      .toBe(9);
     await expect
       .poll(() => workers.every(w => w.closed), { timeout: 10_000 })
       .toBe(true);
@@ -97,7 +98,7 @@ test.describe('the experiment runner', () => {
     await expect(page.locator('#xpPlot')).toContainText('(log scale)');
     // PLOT_COMPONENT.md, D5: a point for every trial, the means as a line, a
     // log axis marked in powers of ten.
-    await expect(page.locator('#xpPlot .ow-points .ow-pt')).toHaveCount(16);
+    await expect(page.locator('#xpPlot .ow-points .ow-pt')).toHaveCount(8);
     await expect(page.locator('#xpPlot .ow-overlay')).toHaveCount(1);
     await expect(page.locator('#xpPlot .xp-fail')).toHaveCount(0);
     expect(
@@ -109,7 +110,7 @@ test.describe('the experiment runner', () => {
     ).toBe(true);
     await expect(page.locator('#xpPlot')).toHaveAttribute(
       'aria-label',
-      /16 trials with a measurement, 0 without/
+      /8 trials with a measurement, 0 without/
     );
   });
 
@@ -192,12 +193,15 @@ test.describe('the experiment runner', () => {
     await expect(page.locator('#xpEstimate')).toContainText(
       'timed on this device'
     );
-    // The heliocentric assist advances a quarter of a unit a frame: at the
-    // default 10,000 units, every trial would reach the 5,000-sample cap,
-    // be cut short and be left out of every average.
+    // The heliocentric assist advances a quarter of a unit a frame: at 10,000
+    // units, every trial would reach the 5,000-sample cap, be cut short and
+    // be left out of every average. Its first run is short enough to fit, so
+    // the length is raised to the old default to see the refusal.
     await page
       .locator('#xpScenario')
       .selectOption('gravity-assist-heliocentric');
+    await expect(page.locator('#xpRefusals')).toBeHidden({ timeout: 30_000 });
+    await page.locator('#xpDuration').fill('10000');
     await expect(page.locator('#xpRefusals')).toContainText(
       'after 1249 of its 10000 units of time',
       { timeout: 30_000 }
@@ -228,7 +232,7 @@ test.describe('the experiment runner', () => {
       status: 'complete',
     });
     expect(saved.engine.fingerprint).toMatch(/^[0-9a-f]{8}$/);
-    expect(saved.trials).toHaveLength(16);
+    expect(saved.trials).toHaveLength(8);
 
     await page.locator('#xpCheckInput').fill(JSON.stringify(saved));
     await page.locator('#xpCheckBtn').click();
@@ -243,6 +247,133 @@ test.describe('the experiment runner', () => {
     );
   });
 
+  test('opens each laboratory on its question and a first run that is priced', async ({
+    page,
+  }) => {
+    const labs = {
+      'binary-planet-lab': /How far from Star A can a planet start/,
+      'circumbinary-planet-lab': /How far outside the pair of stars/,
+      'gravity-assist-lab': /which side of a planet it passes/,
+      'gravity-assist-heliocentric': /when a star pulls on it as well/,
+    };
+    for (const [lab, question] of Object.entries(labs)) {
+      // The address names the laboratory, as a link from a lesson or the
+      // Library does.
+      await page.goto(`/experiments/?lab=${lab}`, {
+        waitUntil: 'domcontentloaded',
+      });
+      await expect(page.locator('#xpScenario')).toHaveValue(lab);
+      await expect(page.locator('#xpQuestion')).toHaveText(question);
+      await expect(page.locator('#xpLook')).toContainText('first run');
+      await expect(page.locator('#xpEstimate')).toContainText(
+        /\d+ trials of \d+ bodies/,
+        { timeout: 30_000 }
+      );
+      await expect(page.locator('#xpRefusals')).toBeHidden();
+      await expect(page.locator('#xpRun')).toBeEnabled();
+      await expect(page.locator('#xpSeeds')).toHaveValue('1');
+      // Only the heliocentric laboratory carries a guided sweep.
+      if (lab === 'gravity-assist-heliocentric')
+        await expect(page.locator('#xpGuide')).toBeVisible();
+      else await expect(page.locator('#xpGuide')).toBeHidden();
+    }
+    // Choosing a laboratory sets its first run; the button sets it again.
+    await page.locator('#xpScenario').selectOption('circumbinary-planet-lab');
+    await expect(page.locator('#xpFrom')).toHaveValue('2');
+    await page.locator('#xpFrom').fill('3');
+    await page.locator('#xpFirstRun').click();
+    await expect(page.locator('#xpFrom')).toHaveValue('2');
+    await expect(page.locator('#xpQuestion')).toContainText('outside the pair');
+  });
+
+  test('the heliocentric guided sweep: predict, sweep, check the step, choose', async ({
+    page,
+  }) => {
+    await page.goto('/experiments/?lab=gravity-assist-heliocentric', {
+      waitUntil: 'domcontentloaded',
+    });
+    await expect(page.locator('#xpEstimate')).toContainText(/\d+ trials/, {
+      timeout: 30_000,
+    });
+    await page.locator('#xpGuide > summary').click();
+    await page
+      .locator('#xpExpect')
+      .fill('It grows: a tighter pass should change the speed more.');
+    await page.locator('#xpRun').click();
+    await expect(page.locator('#xpStatus')).toContainText('Finished: 7 of 7', {
+      timeout: 60_000,
+    });
+    const coarse = await rows(page);
+    // The check at the finest step is still priced and runs.
+    await page.locator('#xpStep').selectOption('120');
+    await expect(page.locator('#xpRefusals')).toBeHidden({ timeout: 30_000 });
+    await expect(page.locator('#xpRun')).toBeEnabled({ timeout: 30_000 });
+    await page.locator('#xpRun').click();
+    await expect(page.locator('#xpStatus')).toContainText('Finished: 7 of 7', {
+      timeout: 60_000,
+    });
+    const fine = await rows(page);
+    expect(fine).toHaveLength(coarse.length);
+    // The choice answers from what the two tables show, and a wrong one says
+    // where to look again.
+    await page.locator('input[name="xpGuideOption"][value="2"]').check();
+    await expect(page.locator('#xpGuideFeedback')).toContainText(
+      'compare the two tables row by row'
+    );
+    await page.locator('input[name="xpGuideOption"][value="1"]').check();
+    await expect(page.locator('#xpGuideFeedback')).toContainText(
+      'does not measure the deflection'
+    );
+  });
+
+  test('what the reader expected is kept in the downloaded result, and nowhere else', async ({
+    page,
+  }) => {
+    await openRunner(page);
+    const said = 'The planet leaves somewhere past 0.3 separations.';
+    await page.locator('#xpExpect').fill(`  ${said}  `);
+    await page.locator('#xpRun').click();
+    await expect(page.locator('#xpStatus')).toContainText('Finished', {
+      timeout: 60_000,
+    });
+    const [json] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#xpDownloadJson').click(),
+    ]);
+    const saved = JSON.parse(readFileSync(await json.path(), 'utf8'));
+    expect(saved.expectation).toBe(said);
+    // Not in the experiment's identity, so the same experiment keeps its hash
+    // and an unchanged result still checks as reproducible.
+    expect(JSON.stringify(saved.manifest)).not.toContain('0.3 separations.');
+    await page.locator('#xpCheckInput').fill(JSON.stringify(saved));
+    await page.locator('#xpCheckBtn').click();
+    await expect(page.locator('#xpCheckOut')).toContainText(
+      'Reproducible here',
+      { timeout: 30_000 }
+    );
+    const [csv] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#xpDownloadCsv').click(),
+    ]);
+    expect(readFileSync(await csv.path(), 'utf8')).not.toContain(said);
+    // A run without one carries no such field.
+    await page.locator('#xpExpect').fill('');
+    await page.locator('#xpRun').click();
+    await expect(page.locator('#xpStatus')).toContainText('Finished', {
+      timeout: 60_000,
+    });
+    const [again] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#xpDownloadJson').click(),
+    ]);
+    expect(
+      Object.hasOwn(
+        JSON.parse(readFileSync(await again.path(), 'utf8')),
+        'expectation'
+      )
+    ).toBe(false);
+  });
+
   test('speaks Spanish when asked', async ({ page }) => {
     await openRunner(page);
     await page.locator('[data-gs-lang]').selectOption('es');
@@ -251,10 +382,9 @@ test.describe('the experiment runner', () => {
       timeout: 30_000,
     });
     await page.locator('#xpRun').click();
-    await expect(page.locator('#xpStatus')).toContainText(
-      'Terminado: 16 de 16',
-      { timeout: 60_000 }
-    );
+    await expect(page.locator('#xpStatus')).toContainText('Terminado: 8 de 8', {
+      timeout: 60_000,
+    });
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
   });
 
