@@ -2563,23 +2563,86 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "raw-ratio still asks the reader to retype k from the fit's results table, and dilute is arithmetic on the printed CROWDSAP; the guide has no capture of the K1 form, so the T1 fallback is not available here."
+        },
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "The offered enrichment 'which analysis does yours resemble' is not built; the reader's diluted k is shown beside the published values and the comparison is left to the reader."
+        },
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "vet-tests, vet-upper and vet-blind are graded against the page's own numbers and say so; the guide shows only the secondary-eclipse panel, so the odd/even half of vet-tests has no panel of its own."
+        },
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "A wrong choice gets one authored message per step, not one per option."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader puts the companion's light into the fit by hand and watches k move from the raw to the diluted value, then sets it beside the published range: a dependence a paragraph could state but not let the reader move.",
+        "Q2": "Each step names the control it uses; the ratio step says what the page measured and how; the vetting steps say the page worked the numbers out and that the answer is graded against them.",
+        "Q3": "The depths, the ratio, the share of light that is not the host's and the fit's setting are one quantity set under four names, tied in dilute.text; the published values and the reader's k are in the same table.",
+        "Q4": "The reader decides what the fit's dilution is and which star hosts the planet; whether the light curve can say is a choice that can be made badly (naming A or B).",
+        "Q5": "if-b and the vetting steps ask what a model choice does to the radius and what a passed test leaves open, rather than more arithmetic on supplied numbers."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: fit-raw says the dilution is left at 0 and asks for k; the fit panel's dilution is not opened at the value fit-diluted asks for.",
+        "L3": "HOLDS: no earlier body, title, summary or objective says which way the corrected light curve moves the depth (the intro, open-pdcsap and the prediction's title no longer do), and the options say shallower, deeper or the same without CROWDSAP or a factor.",
+        "L4": "HOLDS: ratio.ok gives the catalog's 0.549 after the attempt and not the rule; dilute.no names the quantity and not the arithmetic; the summary and intro no longer say the light curve cannot name the host.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "task_rule_items": [
+        "T1: raw-ratio retypes a printed k and dilute is arithmetic on a printed share (open, no K1 capture in the guide).",
+        "T2: the prediction of the two depths returns beside the reader's own ratio in the ratio message.",
+        "T5: the miss messages name the quantity or the slip and give no value.",
+        "T7: vet-tests, vet-upper and vet-blind say they are graded against the page's numbers, not a measurement of the reader's."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Leak fixes and polish: the options, the ratio message, the miss message, the intro, the summary and one step title no longer give a value or the rule before the attempt; the prediction returns; the diluted k is shown beside the published values; the vetting steps say what they are graded against.",
+      "step_revisions": [
+        {
+          "sid": "predict-ratio",
+          "from": null,
+          "change": "REWORDED: the options say shallower, deeper or the same and name no factor; the title does not say which way."
+        },
+        {
+          "sid": "ratio",
+          "from": null,
+          "change": "REWORDED: the message gives the catalog's value and the reader's ratio beside the prediction, without the rule."
+        },
+        {
+          "sid": "dilute",
+          "from": null,
+          "change": "REWORDED: the text says what the PDCSAP correction and the fit's setting have in common; the miss names the quantity."
+        },
+        {
+          "sid": "which-star",
+          "from": null,
+          "change": "REWORDED (panel): the reader's own diluted k is the first row beside the published values."
+        },
+        {
+          "sid": "vet-tests",
+          "from": null,
+          "change": "REWORDED: says the page worked out both tests and grades against them."
+        },
+        {
+          "sid": "vet-upper",
+          "from": null,
+          "change": "REWORDED: says it is graded against the page's figure."
+        }
+      ],
+      "walk": "NOT VERIFIED",
+      "pr": 976,
+      "hash": "6a8b9c43620792d6e6c6e7d232eec32237149725f1e7344208bbc0f4e504e570"
     },
     {
       "id": "investigation:exo-find",
@@ -2678,7 +2741,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d27ed101ef5b40157b9ca26aaf6131c277ef77426aa349504a59b53ca53090bd"
+      "hash": "0700fb3e25f8bd4b69d5a2cd325cdcc922149372000034a40b1ea7457082734c"
     },
     {
       "id": "investigation:exo-fit",
@@ -2762,7 +2825,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 675,
-      "hash": "3b2d7658e066fb3b229e7dfc405d5826687ce72be50f31298eaf3cea25d00aff"
+      "hash": "72f1558f37b717badcd0d3e0c23cf0cdf17839375ab927c6dc4f81f59479220b"
     },
     {
       "id": "investigation:exo-planet",
@@ -2783,23 +2846,81 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-414-02",
+          "owner": 414,
+          "note": "The Observatory has no vetting tool, and no check kind reads a vetting result, so there is no `do` step for the odd/even and secondary tests: they stay choices read from the page's panels (Q4 is the comparison with the threshold). A fold at twice the period is the proposed next step."
+        },
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "simulation and blend are arithmetic on printed constants (T1); blend is the kept closing quantitative step."
+        },
+        {
+          "ref": "D-R4-414-03",
+          "owner": 414,
+          "note": "A wrong choice gets one authored message per step, not one per option."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader predicts what gives a binary away, then reads the two tests on a real light curve: odd and even depths and the depth half an orbit later, each against its own uncertainty. The tests are computed by the page, so the discovery is the comparison, not the measurement.",
+        "Q2": "The steps say the page measures the depths (the Observatory has no tool for them), what the box is, which panel line to compare, and that the fit of Investigation 3 comes first.",
+        "Q3": "The panels, the two steps and the closing panel use the same depths, uncertainties and the same three-sigma rule; the panels no longer print the threshold, the question states it.",
+        "Q4": "The reader decides whether a gap is larger than its uncertainty, and the wrong turns (a gap read without its error, a depth that is not zero read as a dip) are answered in words.",
+        "Q5": "mass asks which measurement answers a question the transit cannot; the closing quantitative step on the advanced path rules out cataloged neighbours."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the light curve opens with no measurement made and no fold.",
+        "L3": "HOLDS: neither the intro nor the summary names the odd-even or the secondary test before the prediction.",
+        "L4": "HOLDS: no step states a result before the step that measures it; the misses name the slip and give no value; the mass options are of one length.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "task_rule_items": [
+        "T1: simulation and blend are arithmetic on printed constants (open).",
+        "T2: the prediction returns in the closing panel beside the two sigma values the tests gave.",
+        "T5: authored misses for odd-even and secondary name the slips and give no value.",
+        "T7: the steps say the page computed the depths and that the Observatory has no tool for them."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The intro and summary no longer name the two tests before the prediction; the prediction returns; the panels print no threshold; the misses name the slips; the mass options are of one length; the prerequisite is on the intro. No `do` step was built because no check can see a vetting result.",
+      "step_revisions": [
+        {
+          "sid": "intro",
+          "from": null,
+          "change": "REWORDED: states the prerequisite and no longer names the two tests."
+        },
+        {
+          "sid": "odd-even",
+          "from": null,
+          "change": "REWORDED: says the page measures the depths and which line to compare; the miss names the slips."
+        },
+        {
+          "sid": "secondary",
+          "from": null,
+          "change": "REWORDED: as odd-even."
+        },
+        {
+          "sid": "simulation",
+          "from": null,
+          "change": "REWORDED: the message no longer tells the reader to set it beside a value they may not have; the miss names the quantity."
+        },
+        {
+          "sid": "mass",
+          "from": null,
+          "change": "REWORDED: the options are of one length and one kind of detail."
+        },
+        {
+          "sid": "wrap",
+          "from": null,
+          "change": "REWORDED (panel): shows the prediction beside what the two tests found."
+        }
+      ],
+      "walk": "NOT VERIFIED",
+      "pr": 976,
+      "hash": "ec430dcf83266536372c75b6e90ea1054a1675e4bd9c34192961b768a9abf87c"
     },
     {
       "id": "investigation:exo-star",
@@ -2893,7 +3014,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "28a774e2cda8965073b5a1f17ae3d299dc2a55dcec1d8bc452d1873cd8031b02"
+      "hash": "51e1a74b55eb440ea2d593c13825a46305a427269fc1e30bbf42659ee1e6e706"
     },
     {
       "id": "investigation:extending-an-experiment",
