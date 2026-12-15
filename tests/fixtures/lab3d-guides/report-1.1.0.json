@@ -670,5 +670,275 @@
         "kind": "read"
       }
     ]
+  },
+  "l3-tilts_intro": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-tilts",
+    "path": "intro",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "predict",
+        "kind": "choose",
+        "choice": "more",
+        "prediction": true
+      },
+      {
+        "step": "mutual",
+        "kind": "answer",
+        "typed": "31.1",
+        "passed": true,
+        "shown": false,
+        "expected": 31.1
+      },
+      {
+        "step": "compare",
+        "kind": "choose",
+        "choice": "more",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "plane-inv",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-b",
+        "kind": "answer",
+        "typed": "30.6",
+        "passed": true,
+        "shown": false,
+        "expected": 30.6
+      },
+      {
+        "step": "i-c",
+        "kind": "answer",
+        "typed": "0.55",
+        "passed": true,
+        "shown": false,
+        "expected": 0.55
+      },
+      {
+        "step": "sum",
+        "kind": "answer",
+        "typed": "31.1",
+        "passed": true,
+        "shown": false,
+        "expected": 31.1
+      },
+      {
+        "step": "closer",
+        "kind": "choose",
+        "choice": "c",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "open-r6",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "start",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "R6",
+          "t": 0
+        }
+      },
+      {
+        "step": "mutual-0",
+        "kind": "answer",
+        "typed": "65",
+        "passed": true,
+        "shown": false,
+        "expected": 65
+      },
+      {
+        "step": "peak",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "R6",
+          "t": 28800
+        }
+      },
+      {
+        "step": "mutual-peak",
+        "kind": "answer",
+        "typed": "39.4",
+        "passed": true,
+        "shown": false,
+        "expected": 39.4
+      },
+      {
+        "step": "kept",
+        "kind": "choose",
+        "choice": "same",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  },
+  "l3-tilts_advanced": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-tilts",
+    "path": "advanced",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "predict",
+        "kind": "choose",
+        "choice": "more",
+        "prediction": true
+      },
+      {
+        "step": "mutual",
+        "kind": "answer",
+        "typed": "31.1",
+        "passed": true,
+        "shown": false,
+        "expected": 31.1
+      },
+      {
+        "step": "compare",
+        "kind": "choose",
+        "choice": "more",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "plane-inv",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-b",
+        "kind": "answer",
+        "typed": "30.6",
+        "passed": true,
+        "shown": false,
+        "expected": 30.6
+      },
+      {
+        "step": "i-c",
+        "kind": "answer",
+        "typed": "0.55",
+        "passed": true,
+        "shown": false,
+        "expected": 0.55
+      },
+      {
+        "step": "sum",
+        "kind": "answer",
+        "typed": "31.1",
+        "passed": true,
+        "shown": false,
+        "expected": 31.1
+      },
+      {
+        "step": "closer",
+        "kind": "choose",
+        "choice": "c",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "open-r6",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "start",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "R6",
+          "t": 0
+        }
+      },
+      {
+        "step": "mutual-0",
+        "kind": "answer",
+        "typed": "65",
+        "passed": true,
+        "shown": false,
+        "expected": 65
+      },
+      {
+        "step": "peak",
+        "kind": "do",
+        "passed": true,
+        "recorded": {
+          "system": "R6",
+          "t": 28800
+        }
+      },
+      {
+        "step": "mutual-peak",
+        "kind": "answer",
+        "typed": "39.4",
+        "passed": true,
+        "shown": false,
+        "expected": 39.4
+      },
+      {
+        "step": "kept",
+        "kind": "choose",
+        "choice": "same",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "predicted",
+        "kind": "answer",
+        "typed": "0.84",
+        "passed": true,
+        "shown": false,
+        "expected": 0.838
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
   }
 }
