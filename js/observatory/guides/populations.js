@@ -1397,12 +1397,15 @@ export const SHOWS = {
       ...RUNS.filter(id => c.quantity(id, 'logAge') !== null).map((id, i) => {
         const e = c.quantity(id, 'reddening');
         const held = c.quantity(id, 'E.0') === c.quantity(id, 'E.1');
+        const feh = c.quantity(id, 'model.where.feh');
         return [
-          h.t(held ? 'gd.show.fit.held' : 'gd.show.fit.free', {
-            n: i + 1,
-            feh: h.fmt(c.quantity(id, 'model.where.feh')),
-            e: h.fmt(e),
-          }),
+          held
+            ? h.t('gd.show.fit.held', {
+                n: i + 1,
+                feh: h.fmt(feh),
+                e: h.fmt(e),
+              })
+            : h.t('gd.show.fit.free', { n: i + 1, feh: h.fmt(feh) }),
           h.t('gd.show.fitValue', {
             age: h.fmt(c.quantity(id, 'age')),
             dm: h.fmt(c.quantity(id, 'dm')),
@@ -1458,16 +1461,15 @@ export const SHOWS = {
     },
   },
   flux: {
-    rows: (c, step, h) =>
-      [
-        ['gd.show.fluxMin', 'min'],
-        ['gd.show.fluxMax', 'max'],
-        ['gd.show.fluxMedian', 'median'],
-        ['gd.show.fluxMean', 'mean'],
-      ].map(([label, q]) => [
-        h.t(label),
-        withUnit(h, c.quantity('describe-flux', q), ''),
-      ]),
+    rows: (c, step, h) => {
+      const v = q => withUnit(h, c.quantity('describe-flux', q), '');
+      return [
+        [h.t('gd.show.fluxMin'), v('min')],
+        [h.t('gd.show.fluxMax'), v('max')],
+        [h.t('gd.show.fluxMedian'), v('median')],
+        [h.t('gd.show.fluxMean'), v('mean')],
+      ];
+    },
   },
   shape: {
     needs: step => [step.target],

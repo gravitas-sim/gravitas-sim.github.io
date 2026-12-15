@@ -175,11 +175,15 @@ export function evaluateCheck(check, w, targets) {
     if (!mine.length)
       return {
         ok: false,
+        // Only a check with a list of settings, or one `apart`, says more
+        // than that there is no such measurement.
         why: !ours.length
           ? 'noMeasurement'
           : listed.length
             ? 'sameRun'
-            : 'offList',
+            : Array.isArray(check.params)
+              ? 'offList'
+              : 'noMeasurement',
       };
     const n = mine.at(-1);
     const v = n.quantities.find(q => q.id === check.quantity)?.value;
