@@ -10,11 +10,6 @@
 // =============================================================================
 
 export const EN_EXOPLANET = {
-  // Said by the runner where a step follows a prediction (`after`) or replaces
-  // an earlier one (`retired`): the suite that uses them carries the words.
-  'gd.beside': 'You chose “{chose}”; your result is {value}.',
-  'gd.earlier':
-    'Answered in an earlier version, which asked: {was} Your answer was “{answer}”.',
   'gd.target.hd209458': 'HD 209458’s light curve',
   'gd.target.hd209458-aperture': 'HD 209458’s aperture image',
   'gd.target.kepler13-sap': 'Kepler-13’s collected (SAP) light curve',

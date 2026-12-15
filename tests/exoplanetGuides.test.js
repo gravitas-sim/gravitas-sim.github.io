@@ -196,7 +196,7 @@ describe('the guides as data', () => {
     }
   });
 
-  test('`after` points at an earlier prediction of the same guide, on every path; `no` is a measured step with its own miss message; no other suite uses either name', async () => {
+  test('`after` points at an earlier prediction of the same guide, on every path; `no` is a measured step with its own miss message', () => {
     let links = 0;
     for (const g of G.GUIDES) {
       for (const p of G.PATHS) {
@@ -224,11 +224,8 @@ describe('the guides as data', () => {
     // exo-star links its two prediction readbacks, exo-find its one, exo-dilution
     // its one (the depths) and exo-planet its one (the wrap panel).
     expect(links).toBe(2 * 2 + 2 + 2 + 2);
-    // The names collide with nothing: no other suite's step has them.
-    const { GUIDES: others } =
-      await import('../js/observatory/guides/populations.js');
-    for (const g of others)
-      for (const s of g.steps) expect(Object.keys(s)).not.toContain('after');
+    // The populations suite uses `after` too: tests/populationsGuides.test.js
+    // holds its links to the same rule.
   });
 
   test('the advanced path is the introductory one with steps added, in order', () => {
@@ -406,16 +403,10 @@ describe('the guides as data', () => {
       ].map(m => m[1]);
     const runner = ids('js/observatory/guidePanel.js');
     expect(runner.length).toBeGreaterThan(20);
-    // Two are the words of a step that follows a prediction or replaces an
-    // earlier one: the suite that uses `after` or `retired` carries them.
-    const SUITE_WORDS = ['gd.beside', 'gd.earlier'];
-    expect(
-      runner.filter(id => !(id in EN_RUNNER) && !SUITE_WORDS.includes(id))
-    ).toEqual([]);
-    for (const id of SUITE_WORDS) {
-      expect(EN_EXOPLANET).toHaveProperty([id]);
-      expect(ES_EXOPLANET).toHaveProperty([id]);
-    }
+    // The words of a step that follows a prediction or replaces an earlier
+    // one are the runner's own, shared by both suites.
+    expect(runner.filter(id => !(id in EN_RUNNER))).toEqual([]);
+    expect(runner.filter(id => !(id in ES_RUNNER))).toEqual([]);
     // The suite's panels are drawn with the runner's translator, `h.t`.
     const suite = ids('js/observatory/guides/exoplanet.js');
     expect(suite.length).toBeGreaterThan(20);

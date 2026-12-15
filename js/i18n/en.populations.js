@@ -25,6 +25,13 @@ export const EN_POPULATIONS = {
   'gd.show.ew': '{value} ± {error} Å',
   'gd.show.pipelineStar': '{type}; {teff} K; log g {logg}; [Fe/H] {feh}',
   'gd.show.sunGravity': 'The Sun’s log g, for comparison',
+  'gd.show.yourStrongest': 'Your prediction: the strongest line',
+  'gd.show.yourOrder': 'Your order, strongest first',
+  'gd.show.measuredOrder': 'The order measured here, strongest first',
+  'gd.show.haloTemplate':
+    'The A star: its best-matching template (not measured)',
+  'gd.show.yourVelocity':
+    'The A star’s velocity along the line of sight, from your measurement',
   'gd.show.within': 'Stars in this table within {r} arcmin of the center',
   'gd.show.halfRadius': 'Half of the cluster’s members, by Gaia, lie within',
   'gd.show.halfRadiusValue': '{r} arcmin, of {n} members ({ref})',
@@ -65,9 +72,11 @@ export const EN_POPULATIONS = {
   'gd.show.periodRatio': 'The orbital period over the one found',
 
   'gd.show.how.halpha':
-    'Computed in this page for all four spectra, exactly as the line tool measures with its H-alpha preset: a straight continuum through the windows either side of the line, and the area the line takes out of it. The errors come from the scatter in the continuum windows: these spectra carry no error per sample.',
+    'Computed in this page for all four spectra, exactly as the line tool measures with its H-alpha preset: a straight continuum through the windows either side of the line, and the area the line takes out of it. The errors come from the scatter in the continuum windows: these spectra carry no error per sample. Your prediction and your order are the ones you chose.',
   'gd.show.how.pipeline':
     'Not measured here. SDSS’s pipeline compares each spectrum with the ELODIE library of stars whose parameters are known, and these are the catalogued type and parameters of the best match (SDSS DR18’s SpecObj table): a nearest template, no better than the library, which holds few metal-poor stars. The Sun’s gravity is from its nominal mass and radius.',
+  'gd.show.how.halo':
+    'Not all measured here: the template’s type, temperature, gravity and [Fe/H] are the best match SDSS’s pipeline found in a library of stars (SDSS DR18’s SpecObj table), no better than the library; the velocity is the one your H-alpha measurement gave.',
   'gd.show.how.core':
     'Counted in this page, from the center your distance column was made with (or the adopted one): this table’s stars within each radius. The half-member radius is Cantat-Gaudin et al.’s, from Gaia’s positions, proper motions and parallaxes, which do not suffer from SDSS’s crowding.',
   'gd.show.how.rings':
@@ -100,7 +109,7 @@ export const EN_POPULATIONS = {
     'Hydrogen and a molecular band, temperature, and a star whose type does not say how luminous it is.',
   'gd.pop-spectra.intro.title': 'Four stars, four spectra',
   'gd.pop-spectra.intro.text':
-    'A star’s spectrum is its light spread out by wavelength. The dark lines in it are light absorbed in the star’s atmosphere, and which lines are strong depends above all on how hot that atmosphere is. A spectral type, A, G, K or M, records that.\n\nYou will measure two features in four SDSS spectra, one star of each type, all observed in 2008: the hydrogen line H-alpha, and a band of titanium oxide molecules. Then you will meet a star its type does not describe.',
+    'A star’s spectrum is its light spread out by wavelength. The dark lines in it are light absorbed in the star’s atmosphere, and which lines are strong depends above all on how hot that atmosphere is. A spectral type, A, G, K or M, records that.\n\nYou will measure the hydrogen line H-alpha in three of four SDSS spectra, one star of each type, all observed in 2008, and a band of titanium oxide molecules in the fourth. You will put the four in order before the page does. Then you will meet a star its type does not describe.',
   'gd.pop-spectra.predict-lines.title': 'Predict: the strongest hydrogen line',
   'gd.pop-spectra.predict-lines.text':
     'H-alpha is absorbed by hydrogen atoms whose electron is already in the second energy level. In a cool atmosphere few are; in a very hot one most of the hydrogen is ionized. Which of the four stars will absorb the most H-alpha?',
@@ -122,22 +131,39 @@ export const EN_POPULATIONS = {
   'gd.pop-spectra.ew.text':
     'What is the A star’s H-alpha equivalent width, in Å?',
   'gd.pop-spectra.ew.ok':
-    '{value} Å: a strong line. The next step sets it beside the other three.',
+    '{value} Å. Next you measure the G and K stars the same way.',
   'gd.pop-spectra.ew.no':
     'That is not what your measurement gave: the equivalent width is the first quantity in its result.',
-  'gd.pop-spectra.rank.title': 'The four side by side',
-  'gd.pop-spectra.rank.text':
-    'The panel measures H-alpha in all four spectra the same way. The line weakens from A to G to K to M. What sets that order, above all?',
-  'gd.pop-spectra.rank.opt.temperature': 'How hot each star’s atmosphere is',
-  'gd.pop-spectra.rank.opt.composition': 'How much hydrogen each star has',
-  'gd.pop-spectra.rank.opt.distance': 'How far away each star is',
-  'gd.pop-spectra.rank.ok':
+  'gd.pop-spectra.open-g.title': 'Open the G star’s spectrum',
+  'gd.pop-spectra.open-g.text':
+    'Open the SDSS spectrum of the G star, the Sun’s type.',
+  'gd.pop-spectra.open-g.ok': 'Open.',
+  'gd.pop-spectra.halpha-g.title': 'Measure H-alpha in the G star',
+  'gd.pop-spectra.halpha-g.text':
+    'Measure H-alpha as before: choose “Spectral line: continuum, equivalent width, center” and the H-alpha preset, then measure. Note the equivalent width.',
+  'gd.pop-spectra.halpha-g.ok': 'An equivalent width of {value} Å.',
+  'gd.pop-spectra.open-k.title': 'Open the K star’s spectrum',
+  'gd.pop-spectra.open-k.text': 'Open the SDSS spectrum of the K star.',
+  'gd.pop-spectra.open-k.ok': 'Open.',
+  'gd.pop-spectra.halpha-k.title': 'Measure H-alpha in the K star',
+  'gd.pop-spectra.halpha-k.text':
+    'Measure H-alpha again the same way, and note the equivalent width.',
+  'gd.pop-spectra.halpha-k.ok': 'An equivalent width of {value} Å.',
+  'gd.pop-spectra.rank-driver.title': 'The four side by side',
+  'gd.pop-spectra.rank-driver.text':
+    'The panel measures H-alpha in all four spectra the same way, and sets the result beside your prediction and your order. Whether or not it agrees, what sets the order of the four, above all?',
+  'gd.pop-spectra.rank-driver.opt.temperature':
+    'How hot each star’s atmosphere is',
+  'gd.pop-spectra.rank-driver.opt.composition':
+    'How much hydrogen each star has',
+  'gd.pop-spectra.rank-driver.opt.distance': 'How far away each star is',
+  'gd.pop-spectra.rank-driver.ok':
     'Temperature. Stars of every type are mostly hydrogen; what changes is how many of its atoms are excited enough to absorb H-alpha. (The M star’s line is also partly filled in by light its chromosphere emits, as an M dwarf’s often is.)',
-  'gd.pop-spectra.rank.no':
+  'gd.pop-spectra.rank-driver.no':
     'Not that. Stars are mostly hydrogen whatever their type, and an equivalent width is a ratio to the star’s own continuum, so its distance divides out. What else differs from star to star?',
   'gd.pop-spectra.open-m.title': 'Open the M star’s spectrum',
   'gd.pop-spectra.open-m.text':
-    'Now open the M star’s spectrum. Beyond 7000 Å its continuum is broken into steps: bands of titanium oxide, molecules that survive only in a cool atmosphere.',
+    'Now open the M star’s spectrum. Beyond 7000 Å its continuum is broken into steps: bands of titanium oxide, molecules that survive only in a cool atmosphere. You will not measure its H-alpha; the band is what you will use to place it among the four.',
   'gd.pop-spectra.open-m.ok': 'Open.',
   'gd.pop-spectra.tio5.title': 'Measure a molecular band',
   'gd.pop-spectra.tio5.text':
@@ -150,6 +176,17 @@ export const EN_POPULATIONS = {
     '{value}: the band takes about a third of the light. The A, G and K stars’ TiO5 is between 0.94 and 0.98, hardly a band at all: measure one if you like.',
   'gd.pop-spectra.tio5-value.no':
     'That is not what your measurement gave: the index is the first quantity in its result.',
+  'gd.pop-spectra.rank-order.title': 'Put the four in order',
+  'gd.pop-spectra.rank-order.text':
+    'You have an H-alpha equivalent width for the A, G and K stars, and a TiO5 index for the M star, whose H-alpha you did not measure. Before the page compares them, put the four stars in order of H-alpha strength, strongest first. For the M star, use what its band says about its atmosphere.',
+  'gd.pop-spectra.rank-order.opt.agkm': 'A, G, K, M',
+  'gd.pop-spectra.rank-order.opt.gakm': 'G, A, K, M',
+  'gd.pop-spectra.rank-order.opt.mkga': 'M, K, G, A',
+  'gd.pop-spectra.rank-order.opt.same': 'All four about equally strong',
+  'gd.pop-spectra.rank-order.ok':
+    'That is the order your own measurements give. The next step sets it beside the page’s panel and your prediction.',
+  'gd.pop-spectra.rank-order.no':
+    'Not that order. Put the three stars you measured in order of their equivalent widths, largest first, then decide where the M star’s band puts it. A larger equivalent width is a stronger line.',
   'gd.pop-spectra.velocity.title': 'How fast?',
   'gd.pop-spectra.velocity.text':
     'The line tool compared H-alpha’s measured center with its rest wavelength, 6564.60 Å in vacuum. What velocity along the line of sight does that give the A star, in km/s? Negative is toward us.',
@@ -157,27 +194,39 @@ export const EN_POPULATIONS = {
     '{value} km/s. The Sun and the stars around it circle the Galaxy together, and their velocities relative to one another are mostly a few tens of km/s. This star’s is several times that.',
   'gd.pop-spectra.velocity.no':
     'That is not what your measurement gave: the velocity is among the quantities in its result, with its uncertainty.',
-  'gd.pop-spectra.gravity.title': 'A type is not a luminosity',
-  'gd.pop-spectra.gravity.text':
-    'The panel lists what SDSS’s pipeline found each star most like: the catalogued type, temperature, surface gravity (log g, in cgs units) and [Fe/H] of the best-matching star in a library of known stars. The G, K and M stars’ gravities are near the Sun’s: they are dwarfs, on the main sequence. The A star’s is ten times smaller, although the type of its match, A1V, calls it a dwarf too.\n\nAt a given mass, the gravity at a star’s surface falls as the square of its radius. What does the A star’s low gravity say?',
-  'gd.pop-spectra.gravity.opt.dwarf':
+  'gd.pop-spectra.gravity-size.title': 'A star’s type and its gravity',
+  'gd.pop-spectra.gravity-size.text':
+    'The panel lists what SDSS’s pipeline found each star most like: the type, temperature, surface gravity (log g, in cgs units) and [Fe/H] of the best-matching star in a library of known stars. These are that template’s values, not measurements made here. Compare the A star’s log g with the other three and with the Sun’s, then read its type.\n\nAt a given mass, the gravity at a star’s surface falls as the square of its radius. What does the A star’s gravity say about it?',
+  'gd.pop-spectra.gravity-size.opt.dwarf':
     'It is a main-sequence A star, as its type says',
-  'gd.pop-spectra.gravity.opt.larger':
+  'gd.pop-spectra.gravity-size.opt.larger':
     'It is larger, and so more luminous, than a main-sequence star of its temperature',
-  'gd.pop-spectra.gravity.opt.cannot': 'Gravity says nothing about size',
-  'gd.pop-spectra.gravity.ok':
+  'gd.pop-spectra.gravity-size.opt.cannot': 'Gravity says nothing about size',
+  'gd.pop-spectra.gravity-size.ok':
     'Larger. A tenth of the gravity at a similar mass is about three times the radius, and at the same temperature about ten times the light. A type is read from how a spectrum looks, and gives the temperature; two stars of one type can differ in luminosity by more than two types do.',
-  'gd.pop-spectra.gravity.no':
-    'Look at the gravities again. A surface gravity is GM / R², so a star with a tenth of another’s gravity, and a similar mass, is about three times its size.',
-  'gd.pop-spectra.halo.title': 'Where is it from?',
-  'gd.pop-spectra.halo.text':
-    'Put the A star’s numbers together: a low gravity, a metallicity about a fiftieth of the Sun’s ([Fe/H] −1.67, the pipeline’s), and a velocity of about 240 km/s toward us. Stars born in the Galaxy’s disk are richer in metals and move with its rotation. Where is this star from?',
-  'gd.pop-spectra.halo.opt.disk': 'The Galaxy’s disk, like the Sun',
-  'gd.pop-spectra.halo.opt.halo': 'The Galaxy’s halo: an old star',
-  'gd.pop-spectra.halo.opt.cannot': 'Nothing can be said',
-  'gd.pop-spectra.halo.ok':
+  'gd.pop-spectra.gravity-size.no':
+    'Look at the gravities again, the A star’s beside the others’ and the Sun’s. A surface gravity is GM / R², so at a similar mass a star with a lower gravity is larger than one with a higher gravity.',
+  'gd.pop-spectra.halo-clues.title': 'What would you need?',
+  'gd.pop-spectra.halo-clues.text':
+    'Where in the Galaxy a star was born is not written in its spectral type. Of the things a spectrum and its pipeline can give you about this A star, which would you want before deciding whether it belongs to the Galaxy’s disk or to its halo?',
+  'gd.pop-spectra.halo-clues.opt.temperature':
+    'Its temperature, which its type already gives',
+  'gd.pop-spectra.halo-clues.opt.metals-motion':
+    'How rich it is in metals, and how it moves',
+  'gd.pop-spectra.halo-clues.opt.brightness': 'How bright it looks in the sky',
+  'gd.pop-spectra.halo-clues.ok':
+    'Its metals and its motion. Stars born in the Galaxy’s disk are richer in metals and move with the disk’s rotation; the halo’s stars are poorer in metals and move on other orbits. A temperature does not separate them, since stars of both are hot or cool, and how bright a star looks depends on its distance.',
+  'gd.pop-spectra.halo-clues.no':
+    'Think about what differs between a disk star and a halo star of the same temperature. A type gives the temperature, and how bright a star looks depends on how far away it is.',
+  'gd.pop-spectra.halo-where.title': 'Where is it from?',
+  'gd.pop-spectra.halo-where.text':
+    'The panel sets the A star’s template values, which are not measurements, beside the velocity you measured. Decide where in the Galaxy this star is from.',
+  'gd.pop-spectra.halo-where.opt.disk': 'The Galaxy’s disk, like the Sun',
+  'gd.pop-spectra.halo-where.opt.halo': 'The Galaxy’s halo: an old star',
+  'gd.pop-spectra.halo-where.opt.cannot': 'Nothing can be said',
+  'gd.pop-spectra.halo-where.ok':
     'The halo, most probably. Metal-poor, fast and of low gravity, it is what the halo’s old stars look like when they burn helium in their cores, on the horizontal branch, where a star of less than the Sun’s mass can be as hot as an A star. One star’s numbers make that likely, not certain.',
-  'gd.pop-spectra.halo.no':
+  'gd.pop-spectra.halo-where.no':
     'Its metallicity is a fiftieth of the Sun’s and its velocity several times a disk star’s: both point away from the disk.',
   'gd.pop-spectra.wrap.title': 'What a spectrum says',
   'gd.pop-spectra.wrap.text':
@@ -198,7 +247,7 @@ export const EN_POPULATIONS = {
     'Open. It opens as a map of the sky: RA across, Dec up.',
   'gd.pop-cmd.color.title': 'Make a color',
   'gd.pop-cmd.color.text':
-    'A color is a difference of two magnitudes: g − r is larger for a redder, cooler star. In “Change what you are looking at”, make a new column from g, minus the column r, and add it. Then plot g up and your new column across. A magnitude axis runs bright at the top.',
+    'A color is a difference of two magnitudes: g − r is larger for a redder, cooler star. In “Change what you are looking at”, make a new column from g, minus the column r, and add it. You can plot it against g to see the stars by color and brightness; a magnitude axis runs bright at the top.',
   'gd.pop-cmd.color.ok':
     'Your color is a new column, its errors the two magnitudes’ in quadrature, and the change is in the list: the saved file records it.',
   'gd.pop-cmd.predict-core.title': 'Predict: the center',
@@ -247,7 +296,7 @@ export const EN_POPULATIONS = {
     'Describe the column g: its smallest value is the brightest star.',
   'gd.pop-cmd.why-bright.title': 'Where are the giants?',
   'gd.pop-cmd.why-bright.text':
-    'SDSS’s camera saturates near g = 14: a brighter star fills its pixels past what they can count. Of the stars the dataset dropped as not clean, its details say how many were brighter than g = 14.5. What happened to the cluster’s brightest giants?',
+    'The dataset’s details list the reductions made to it, among them what was done with stars it could not measure cleanly. Find what they say of the stars brighter than g = 14.5. What happened to the cluster’s brightest giants?',
   'gd.pop-cmd.why-bright.opt.none': 'The cluster has none',
   'gd.pop-cmd.why-bright.opt.saturated': 'They saturated, and were dropped',
   'gd.pop-cmd.why-bright.opt.far': 'They are too far away to see',
@@ -286,9 +335,30 @@ export const EN_POPULATIONS = {
   'gd.pop-members.predict-rv.opt.two': 'A narrow peak on a broad spread',
   'gd.pop-members.crop.title': 'Choose members by velocity',
   'gd.pop-members.crop.text':
-    'The cluster’s stars pile up in a narrow column of velocity, near 75 km/s. Crop the velocity to that column: in “Change what you are looking at”, keep from about 65 to about 85 km/s (the ends are yours: the lower between 55 and 72, the upper between 78 and 95), and crop. The stars left are your members.',
+    'Most stars in this table belong to the field and move every which way; the cluster’s stars share a velocity. Look along the velocity axis: where do the stars pile up, and where does the field take over? In “Change what you are looking at”, crop the velocity to a window of your own, a lower end and an upper end. The stars left are your members, and every answer from here on is worked out from your window.',
   'gd.pop-members.crop.ok':
     'Cropped. The other stars are gone from the view and kept in the data: the crop can be undone.',
+  'gd.pop-members.crop.no.noChange':
+    'There is no crop of the velocity yet. In “Change what you are looking at”, choose a crop of the column rv and give it a lower and an upper end.',
+  'gd.pop-members.crop.no.cropNarrow':
+    'Your window cuts into the cluster’s column: stars that belong to it are left out. Undo that crop, then crop to a wider window that holds the whole column.',
+  'gd.pop-members.crop.no.cropWide':
+    'Your window reaches into the field’s wings: stars that are not the cluster’s are let in. Undo that crop, then crop to a narrower window, closer to the column.',
+  'gd.pop-members.crop.no.cropShifted':
+    'One end of your window cuts into the cluster’s column and the other lets in the field’s wings. Undo that crop, then crop to a window moved along the velocity axis rather than only widened or narrowed.',
+  'gd.pop-members.window-why.title': 'Why this window?',
+  'gd.pop-members.window-why.text':
+    'You chose both ends of your window. What guided you?',
+  'gd.pop-members.window-why.opt.edges':
+    'To take the whole column and stop where the field’s stars take over',
+  'gd.pop-members.window-why.opt.wide':
+    'To lose no member, so as wide as the data allow',
+  'gd.pop-members.window-why.opt.narrow':
+    'To let in no field star, so as narrow as the peak allows',
+  'gd.pop-members.window-why.ok':
+    'Each end is a trade. A wider window loses fewer members and lets in more field stars; a narrower one does the opposite. A window that holds the whole column and stops where the field takes over keeps the most members for the fewest field stars.',
+  'gd.pop-members.window-why.no':
+    'Each of those goes too far one way: as wide as the data allow takes in the field’s wings, which are not the cluster’s, and as narrow as the peak allows cuts members out. What tells you where the column stops?',
   'gd.pop-members.members.title': 'How many?',
   'gd.pop-members.members.text': 'How many stars did your crop keep?',
   'gd.pop-members.members.ok': '{value} members, chosen by velocity alone.',
@@ -298,7 +368,7 @@ export const EN_POPULATIONS = {
   'gd.pop-members.rv.text':
     'What is your members’ median velocity, in km/s? In the measurement panel, “Describe a column” gives it for the column rv. The panel sets the published value beside it.',
   'gd.pop-members.rv.ok':
-    '{value} km/s, within a few km/s of the published velocity, from other members and an earlier version of the same pipeline.',
+    'Within a few km/s of the published velocity, from other members and an earlier version of the same pipeline.',
   'gd.pop-members.rv.no':
     'Describe the column rv, with your crop in place: its median is the answer.',
   'gd.pop-members.field.title': 'Who is in the window by chance?',

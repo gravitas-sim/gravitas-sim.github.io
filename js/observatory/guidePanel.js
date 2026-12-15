@@ -216,7 +216,7 @@ export function mountGuidePanel(root, ctx) {
       say(
         false,
         step.no
-          ? words.step(step, 'no')
+          ? words.step(step, step.no === 'why' ? `no.${r.why}` : 'no')
           : t(`gd.check.${r.why}`, {
               target: words.target(step.check.target),
               value: fmt(r.vars?.value),

@@ -25,6 +25,13 @@ export const ES_POPULATIONS = {
   'gd.show.ew': '{value} ± {error} Å',
   'gd.show.pipelineStar': '{type}; {teff} K; log g {logg}; [Fe/H] {feh}',
   'gd.show.sunGravity': 'El log g del Sol, para comparar',
+  'gd.show.yourStrongest': 'Tu predicción: la línea más intensa',
+  'gd.show.yourOrder': 'Tu orden, de la más intensa a la menos',
+  'gd.show.measuredOrder': 'El orden medido aquí, de la más intensa a la menos',
+  'gd.show.haloTemplate':
+    'La estrella A: la plantilla que mejor coincide (no medida)',
+  'gd.show.yourVelocity':
+    'Velocidad de la estrella A a lo largo de la línea de visión, según tu medida',
   'gd.show.within': 'Estrellas de esta tabla a menos de {r} arcmin del centro',
   'gd.show.halfRadius':
     'La mitad de los miembros del cúmulo, según Gaia, están a menos de',
@@ -68,9 +75,11 @@ export const ES_POPULATIONS = {
   'gd.show.periodRatio': 'El periodo orbital entre el encontrado',
 
   'gd.show.how.halpha':
-    'Calculado en esta página para los cuatro espectros, exactamente como mide la herramienta de líneas con su ajuste de H-alfa: un continuo recto por las ventanas a cada lado de la línea, y el área que la línea le quita. Los errores salen de la dispersión de las ventanas del continuo: estos espectros no traen un error por muestra.',
+    'Calculado en esta página para los cuatro espectros, exactamente como mide la herramienta de líneas con su ajuste de H-alfa: un continuo recto por las ventanas a cada lado de la línea, y el área que la línea le quita. Los errores salen de la dispersión de las ventanas del continuo: estos espectros no traen un error por muestra. Tu predicción y tu orden son los que elegiste.',
   'gd.show.how.pipeline':
     'No se mide aquí. El procesado de SDSS compara cada espectro con la biblioteca ELODIE de estrellas de parámetros conocidos, y estos son el tipo catalogado y los parámetros de la que mejor coincide (la tabla SpecObj de SDSS DR18): la plantilla más cercana, no mejor que la biblioteca, que tiene pocas estrellas pobres en metales. La gravedad del Sol sale de su masa y su radio nominales.',
+  'gd.show.how.halo':
+    'No todo está medido aquí: el tipo, la temperatura, la gravedad y el [Fe/H] de la plantilla son la mejor coincidencia que halló el procesado de SDSS en una biblioteca de estrellas (la tabla SpecObj de SDSS DR18), sin ser mejores que la biblioteca; la velocidad es la que dio tu medida de H-alfa.',
   'gd.show.how.core':
     'Contado en esta página, desde el centro con el que hiciste la columna de distancia (o el adoptado): las estrellas de esta tabla dentro de cada radio. El radio de la mitad de los miembros es el de Cantat-Gaudin et al., a partir de las posiciones, movimientos propios y paralajes de Gaia, que no sufren el apiñamiento de SDSS.',
   'gd.show.how.rings':
@@ -103,7 +112,7 @@ export const ES_POPULATIONS = {
     'El hidrógeno y una banda molecular, la temperatura, y una estrella cuyo tipo no dice cuán luminosa es.',
   'gd.pop-spectra.intro.title': 'Cuatro estrellas, cuatro espectros',
   'gd.pop-spectra.intro.text':
-    'El espectro de una estrella es su luz separada por longitudes de onda. Sus líneas oscuras son luz absorbida en la atmósfera de la estrella, y qué líneas son intensas depende sobre todo de lo caliente que esté esa atmósfera. Eso es lo que recoge un tipo espectral, A, G, K o M.\n\nVas a medir dos rasgos en cuatro espectros de SDSS, una estrella de cada tipo, todos observados en 2008: la línea de hidrógeno H-alfa y una banda de moléculas de óxido de titanio. Después conocerás una estrella a la que su tipo no describe.',
+    'El espectro de una estrella es su luz separada por longitudes de onda. Sus líneas oscuras son luz absorbida en la atmósfera de la estrella, y qué líneas son intensas depende sobre todo de lo caliente que esté esa atmósfera. Eso es lo que recoge un tipo espectral, A, G, K o M.\n\nVas a medir la línea de hidrógeno H-alfa en tres de cuatro espectros de SDSS, una estrella de cada tipo, todos observados en 2008, y una banda de moléculas de óxido de titanio en el cuarto. Pondrás las cuatro en orden antes de que lo haga la página. Después conocerás una estrella a la que su tipo no describe.',
   'gd.pop-spectra.predict-lines.title':
     'Predice: la línea de hidrógeno más intensa',
   'gd.pop-spectra.predict-lines.text':
@@ -126,23 +135,40 @@ export const ES_POPULATIONS = {
   'gd.pop-spectra.ew.text':
     '¿Cuál es la anchura equivalente de H-alfa de la estrella A, en Å?',
   'gd.pop-spectra.ew.ok':
-    '{value} Å: una línea intensa. El paso siguiente la pone junto a las otras tres.',
+    '{value} Å. A continuación mides las estrellas G y K de la misma manera.',
   'gd.pop-spectra.ew.no':
     'Eso no es lo que dio tu medida: la anchura equivalente es la primera cantidad de su resultado.',
-  'gd.pop-spectra.rank.title': 'Las cuatro juntas',
-  'gd.pop-spectra.rank.text':
-    'El panel mide H-alfa en los cuatro espectros de la misma manera. La línea se debilita de A a G, a K y a M. ¿Qué fija ese orden, sobre todo?',
-  'gd.pop-spectra.rank.opt.temperature':
+  'gd.pop-spectra.open-g.title': 'Abre el espectro de la estrella G',
+  'gd.pop-spectra.open-g.text':
+    'Abre el espectro de SDSS de la estrella G, el tipo del Sol.',
+  'gd.pop-spectra.open-g.ok': 'Abierto.',
+  'gd.pop-spectra.halpha-g.title': 'Mide H-alfa en la estrella G',
+  'gd.pop-spectra.halpha-g.text':
+    'Mide H-alfa como antes: elige «Línea espectral: continuo, anchura equivalente, centro» y el ajuste de H-alfa, y mide. Anota la anchura equivalente.',
+  'gd.pop-spectra.halpha-g.ok': 'Una anchura equivalente de {value} Å.',
+  'gd.pop-spectra.open-k.title': 'Abre el espectro de la estrella K',
+  'gd.pop-spectra.open-k.text': 'Abre el espectro de SDSS de la estrella K.',
+  'gd.pop-spectra.open-k.ok': 'Abierto.',
+  'gd.pop-spectra.halpha-k.title': 'Mide H-alfa en la estrella K',
+  'gd.pop-spectra.halpha-k.text':
+    'Mide H-alfa otra vez de la misma manera y anota la anchura equivalente.',
+  'gd.pop-spectra.halpha-k.ok': 'Una anchura equivalente de {value} Å.',
+  'gd.pop-spectra.rank-driver.title': 'Las cuatro juntas',
+  'gd.pop-spectra.rank-driver.text':
+    'El panel mide H-alfa en los cuatro espectros de la misma manera y pone el resultado junto a tu predicción y a tu orden. Coincida o no, ¿qué fija el orden de las cuatro, sobre todo?',
+  'gd.pop-spectra.rank-driver.opt.temperature':
     'Lo caliente que está la atmósfera de cada estrella',
-  'gd.pop-spectra.rank.opt.composition': 'Cuánto hidrógeno tiene cada estrella',
-  'gd.pop-spectra.rank.opt.distance': 'A qué distancia está cada estrella',
-  'gd.pop-spectra.rank.ok':
+  'gd.pop-spectra.rank-driver.opt.composition':
+    'Cuánto hidrógeno tiene cada estrella',
+  'gd.pop-spectra.rank-driver.opt.distance':
+    'A qué distancia está cada estrella',
+  'gd.pop-spectra.rank-driver.ok':
     'La temperatura. Las estrellas de todos los tipos son sobre todo hidrógeno; lo que cambia es cuántos de sus átomos están lo bastante excitados para absorber H-alfa. (La línea de la estrella M, además, la rellena en parte la luz que emite su cromosfera, como suele pasar en una enana M.)',
-  'gd.pop-spectra.rank.no':
+  'gd.pop-spectra.rank-driver.no':
     'Eso no. Las estrellas son sobre todo hidrógeno sea cual sea su tipo, y una anchura equivalente es un cociente con el continuo de la propia estrella, así que su distancia se cancela. ¿Qué más cambia de una estrella a otra?',
   'gd.pop-spectra.open-m.title': 'Abre el espectro de la estrella M',
   'gd.pop-spectra.open-m.text':
-    'Ahora abre el espectro de la estrella M. Más allá de 7000 Å su continuo se rompe en escalones: bandas de óxido de titanio, moléculas que solo sobreviven en una atmósfera fría.',
+    'Ahora abre el espectro de la estrella M. Más allá de 7000 Å su continuo se rompe en escalones: bandas de óxido de titanio, moléculas que solo sobreviven en una atmósfera fría. No medirás su H-alfa; la banda es lo que usarás para colocarla entre las cuatro.',
   'gd.pop-spectra.open-m.ok': 'Abierto.',
   'gd.pop-spectra.tio5.title': 'Mide una banda molecular',
   'gd.pop-spectra.tio5.text':
@@ -155,6 +181,17 @@ export const ES_POPULATIONS = {
     '{value}: la banda se lleva cerca de un tercio de la luz. El TiO5 de las estrellas A, G y K está entre 0,94 y 0,98, casi sin banda: mide uno si quieres.',
   'gd.pop-spectra.tio5-value.no':
     'Eso no es lo que dio tu medida: el índice es la primera cantidad de su resultado.',
+  'gd.pop-spectra.rank-order.title': 'Pon las cuatro en orden',
+  'gd.pop-spectra.rank-order.text':
+    'Tienes una anchura equivalente de H-alfa de las estrellas A, G y K, y un índice TiO5 de la estrella M, de la que no mediste H-alfa. Antes de que la página las compare, pon las cuatro estrellas en orden de intensidad de H-alfa, de la más intensa a la menos. Para la estrella M, usa lo que dice su banda sobre su atmósfera.',
+  'gd.pop-spectra.rank-order.opt.agkm': 'A, G, K, M',
+  'gd.pop-spectra.rank-order.opt.gakm': 'G, A, K, M',
+  'gd.pop-spectra.rank-order.opt.mkga': 'M, K, G, A',
+  'gd.pop-spectra.rank-order.opt.same': 'Las cuatro, casi igual de intensas',
+  'gd.pop-spectra.rank-order.ok':
+    'Ese es el orden que dan tus propias medidas. El paso siguiente lo pone junto al panel de la página y a tu predicción.',
+  'gd.pop-spectra.rank-order.no':
+    'Ese orden no. Pon en orden las tres estrellas que mediste según su anchura equivalente, de mayor a menor, y decide dónde la coloca la banda de la estrella M. Una anchura equivalente mayor es una línea más intensa.',
   'gd.pop-spectra.velocity.title': '¿Cuán rápida?',
   'gd.pop-spectra.velocity.text':
     'La herramienta de líneas comparó el centro medido de H-alfa con su longitud de onda en reposo, 6564,60 Å en el vacío. ¿Qué velocidad a lo largo de la línea de visión da eso a la estrella A, en km/s? Negativa es hacia nosotros.',
@@ -162,27 +199,42 @@ export const ES_POPULATIONS = {
     '{value} km/s. El Sol y las estrellas que lo rodean giran juntos alrededor de la Galaxia, y sus velocidades unas respecto de otras son casi siempre de unas decenas de km/s. La de esta estrella es varias veces mayor.',
   'gd.pop-spectra.velocity.no':
     'Eso no es lo que dio tu medida: la velocidad está entre las cantidades de su resultado, con su incertidumbre.',
-  'gd.pop-spectra.gravity.title': 'Un tipo no es una luminosidad',
-  'gd.pop-spectra.gravity.text':
-    'El panel da aquello a lo que el procesado de SDSS encontró más parecida cada estrella: el tipo catalogado, la temperatura, la gravedad superficial (log g, en unidades cgs) y el [Fe/H] de la estrella de una biblioteca de estrellas conocidas que mejor coincide. Las gravedades de las estrellas G, K y M están cerca de la del Sol: son enanas, de la secuencia principal. La de la estrella A es diez veces menor, aunque el tipo de su pareja, A1V, también la llame enana.\n\nPara una masa dada, la gravedad en la superficie de una estrella disminuye con el cuadrado de su radio. ¿Qué dice la gravedad baja de la estrella A?',
-  'gd.pop-spectra.gravity.opt.dwarf':
+  'gd.pop-spectra.gravity-size.title': 'El tipo de una estrella y su gravedad',
+  'gd.pop-spectra.gravity-size.text':
+    'El panel da aquello a lo que el procesado de SDSS encontró más parecida cada estrella: el tipo, la temperatura, la gravedad superficial (log g, en unidades cgs) y el [Fe/H] de la estrella de una biblioteca de estrellas conocidas que mejor coincide. Son los valores de esa plantilla, no medidas hechas aquí. Compara el log g de la estrella A con el de las otras tres y con el del Sol, y lee después su tipo.\n\nPara una masa dada, la gravedad en la superficie de una estrella disminuye con el cuadrado de su radio. ¿Qué dice la gravedad de la estrella A sobre ella?',
+  'gd.pop-spectra.gravity-size.opt.dwarf':
     'Es una estrella A de la secuencia principal, como dice su tipo',
-  'gd.pop-spectra.gravity.opt.larger':
+  'gd.pop-spectra.gravity-size.opt.larger':
     'Es más grande, y por tanto más luminosa, que una estrella de la secuencia principal de su temperatura',
-  'gd.pop-spectra.gravity.opt.cannot': 'La gravedad no dice nada del tamaño',
-  'gd.pop-spectra.gravity.ok':
+  'gd.pop-spectra.gravity-size.opt.cannot':
+    'La gravedad no dice nada del tamaño',
+  'gd.pop-spectra.gravity-size.ok':
     'Más grande. Una décima parte de la gravedad con una masa parecida es unas tres veces el radio y, a la misma temperatura, unas diez veces la luz. Un tipo se lee en el aspecto de un espectro y da la temperatura; dos estrellas de un mismo tipo pueden diferir en luminosidad más que dos tipos distintos.',
-  'gd.pop-spectra.gravity.no':
-    'Mira otra vez las gravedades. Una gravedad superficial es GM / R², así que una estrella con la décima parte de la gravedad de otra, y una masa parecida, tiene unas tres veces su tamaño.',
-  'gd.pop-spectra.halo.title': '¿De dónde viene?',
-  'gd.pop-spectra.halo.text':
-    'Junta los números de la estrella A: una gravedad baja, una metalicidad de una cincuentava parte de la del Sol ([Fe/H] −1,67, según el procesado) y una velocidad de unos 240 km/s hacia nosotros. Las estrellas nacidas en el disco de la Galaxia son más ricas en metales y se mueven con su rotación. ¿De dónde es esta estrella?',
-  'gd.pop-spectra.halo.opt.disk': 'Del disco de la Galaxia, como el Sol',
-  'gd.pop-spectra.halo.opt.halo': 'Del halo de la Galaxia: una estrella vieja',
-  'gd.pop-spectra.halo.opt.cannot': 'No se puede decir nada',
-  'gd.pop-spectra.halo.ok':
+  'gd.pop-spectra.gravity-size.no':
+    'Mira otra vez las gravedades, la de la estrella A junto a las de las otras y a la del Sol. Una gravedad superficial es GM / R², así que, con una masa parecida, una estrella de gravedad menor es más grande que una de gravedad mayor.',
+  'gd.pop-spectra.halo-clues.title': '¿Qué necesitarías?',
+  'gd.pop-spectra.halo-clues.text':
+    'De dónde nació una estrella no está escrito en su tipo espectral. De lo que un espectro y su procesado pueden darte sobre esta estrella A, ¿qué querrías tener antes de decidir si es del disco de la Galaxia o de su halo?',
+  'gd.pop-spectra.halo-clues.opt.temperature':
+    'Su temperatura, que su tipo ya da',
+  'gd.pop-spectra.halo-clues.opt.metals-motion':
+    'Cuán rica es en metales y cómo se mueve',
+  'gd.pop-spectra.halo-clues.opt.brightness':
+    'Cuán brillante se ve en el cielo',
+  'gd.pop-spectra.halo-clues.ok':
+    'Sus metales y su movimiento. Las estrellas nacidas en el disco de la Galaxia son más ricas en metales y se mueven con la rotación del disco; las del halo son más pobres en metales y se mueven en otras órbitas. La temperatura no las separa, porque las hay calientes y frías en ambos, y cuán brillante se ve una estrella depende de su distancia.',
+  'gd.pop-spectra.halo-clues.no':
+    'Piensa en qué cambia entre una estrella del disco y una del halo de la misma temperatura. Un tipo da la temperatura, y cuán brillante se ve una estrella depende de lo lejos que esté.',
+  'gd.pop-spectra.halo-where.title': '¿De dónde viene?',
+  'gd.pop-spectra.halo-where.text':
+    'El panel pone los valores de plantilla de la estrella A, que no son medidas, junto a la velocidad que mediste. Decide de dónde es esta estrella en la Galaxia.',
+  'gd.pop-spectra.halo-where.opt.disk': 'Del disco de la Galaxia, como el Sol',
+  'gd.pop-spectra.halo-where.opt.halo':
+    'Del halo de la Galaxia: una estrella vieja',
+  'gd.pop-spectra.halo-where.opt.cannot': 'No se puede decir nada',
+  'gd.pop-spectra.halo-where.ok':
     'Del halo, lo más probable. Pobre en metales, rápida y de gravedad baja, es el aspecto que tienen las estrellas viejas del halo cuando queman helio en su núcleo, en la rama horizontal, donde una estrella de menos masa que el Sol puede ser tan caliente como una estrella A. Los números de una sola estrella lo hacen probable, no seguro.',
-  'gd.pop-spectra.halo.no':
+  'gd.pop-spectra.halo-where.no':
     'Su metalicidad es una cincuentava parte de la del Sol y su velocidad varias veces la de una estrella del disco: las dos apuntan lejos del disco.',
   'gd.pop-spectra.wrap.title': 'Lo que dice un espectro',
   'gd.pop-spectra.wrap.text':
@@ -203,7 +255,7 @@ export const ES_POPULATIONS = {
     'Abierta. Se abre como un mapa del cielo: AR en horizontal, Dec en vertical.',
   'gd.pop-cmd.color.title': 'Haz un color',
   'gd.pop-cmd.color.text':
-    'Un color es una diferencia de dos magnitudes: g − r es mayor para una estrella más roja y más fría. En «Cambiar lo que estás viendo», haz una columna nueva a partir de g, menos la columna r, y añádela. Después representa g en vertical y tu columna nueva en horizontal. Un eje de magnitudes pone lo brillante arriba.',
+    'Un color es una diferencia de dos magnitudes: g − r es mayor para una estrella más roja y más fría. En «Cambiar lo que estás viendo», haz una columna nueva a partir de g, menos la columna r, y añádela. Puedes representarla frente a g para ver las estrellas por color y brillo; un eje de magnitudes pone lo brillante arriba.',
   'gd.pop-cmd.color.ok':
     'Tu color es una columna nueva, con los errores de las dos magnitudes sumados en cuadratura, y el cambio está en la lista: el archivo guardado lo recoge.',
   'gd.pop-cmd.predict-core.title': 'Predice: el centro',
@@ -252,7 +304,7 @@ export const ES_POPULATIONS = {
     'Describe la columna g: su valor menor es la estrella más brillante.',
   'gd.pop-cmd.why-bright.title': '¿Dónde están las gigantes?',
   'gd.pop-cmd.why-bright.text':
-    'La cámara de SDSS se satura cerca de g = 14: una estrella más brillante llena sus píxeles más allá de lo que pueden contar. De las estrellas que el conjunto de datos descartó por no limpias, sus detalles dicen cuántas eran más brillantes que g = 14,5. ¿Qué les pasó a las gigantes más brillantes del cúmulo?',
+    'Los detalles del conjunto de datos enumeran las reducciones que se le hicieron, entre ellas lo que se hizo con las estrellas que no pudo medir con limpieza. Busca qué dicen de las estrellas más brillantes que g = 14,5. ¿Qué les pasó a las gigantes más brillantes del cúmulo?',
   'gd.pop-cmd.why-bright.opt.none': 'El cúmulo no tiene',
   'gd.pop-cmd.why-bright.opt.saturated': 'Se saturaron y se descartaron',
   'gd.pop-cmd.why-bright.opt.far': 'Están demasiado lejos para verlas',
@@ -292,9 +344,30 @@ export const ES_POPULATIONS = {
     'Un pico estrecho sobre una dispersión amplia',
   'gd.pop-members.crop.title': 'Elige miembros por la velocidad',
   'gd.pop-members.crop.text':
-    'Las estrellas del cúmulo se amontonan en una columna estrecha de velocidad, cerca de 75 km/s. Recorta la velocidad a esa columna: en «Cambiar lo que estás viendo», quédate desde unos 65 hasta unos 85 km/s (los extremos los eliges tú: el inferior entre 55 y 72, el superior entre 78 y 95) y recorta. Las estrellas que quedan son tus miembros.',
+    'La mayoría de las estrellas de esta tabla son del campo y se mueven en todas direcciones; las del cúmulo comparten una velocidad. Mira a lo largo del eje de velocidades: ¿dónde se amontonan las estrellas y dónde toma el relevo el campo? En «Cambiar lo que estás viendo», recorta la velocidad a una ventana tuya, con un extremo inferior y uno superior. Las estrellas que quedan son tus miembros, y cada respuesta desde aquí se calcula con tu ventana.',
   'gd.pop-members.crop.ok':
     'Recortado. Las demás estrellas desaparecen de la vista y se quedan en los datos: el recorte se puede deshacer.',
+  'gd.pop-members.crop.no.noChange':
+    'Todavía no hay un recorte de la velocidad. En «Cambiar lo que estás viendo», elige un recorte de la columna rv y dale un extremo inferior y uno superior.',
+  'gd.pop-members.crop.no.cropNarrow':
+    'Tu ventana corta la columna del cúmulo: deja fuera estrellas que le pertenecen. Deshaz ese recorte y recorta a una ventana más ancha que contenga la columna entera.',
+  'gd.pop-members.crop.no.cropWide':
+    'Tu ventana llega a las alas del campo: deja entrar estrellas que no son del cúmulo. Deshaz ese recorte y recorta a una ventana más estrecha, más cerca de la columna.',
+  'gd.pop-members.crop.no.cropShifted':
+    'Un extremo de tu ventana corta la columna del cúmulo y el otro deja entrar las alas del campo. Deshaz ese recorte y recorta a una ventana desplazada a lo largo del eje de velocidades, en lugar de solo ensanchada o estrechada.',
+  'gd.pop-members.window-why.title': '¿Por qué esta ventana?',
+  'gd.pop-members.window-why.text':
+    'Elegiste los dos extremos de tu ventana. ¿Qué te guio?',
+  'gd.pop-members.window-why.opt.edges':
+    'Tomar la columna entera y parar donde toman el relevo las estrellas del campo',
+  'gd.pop-members.window-why.opt.wide':
+    'No perder ningún miembro, así que lo más ancha que permitan los datos',
+  'gd.pop-members.window-why.opt.narrow':
+    'No dejar entrar ninguna estrella del campo, así que lo más estrecha que permita el pico',
+  'gd.pop-members.window-why.ok':
+    'Cada extremo es un equilibrio. Una ventana más ancha pierde menos miembros y deja entrar más estrellas del campo; una más estrecha, lo contrario. Una ventana que contiene la columna entera y para donde toma el relevo el campo conserva más miembros con menos estrellas del campo.',
+  'gd.pop-members.window-why.no':
+    'Cada una de esas se pasa por un lado: lo más ancha que permitan los datos recoge las alas del campo, que no son del cúmulo, y lo más estrecha que permita el pico deja miembros fuera. ¿Qué te dice dónde acaba la columna?',
   'gd.pop-members.members.title': '¿Cuántos?',
   'gd.pop-members.members.text': '¿Cuántas estrellas dejó tu recorte?',
   'gd.pop-members.members.ok':
@@ -305,7 +378,7 @@ export const ES_POPULATIONS = {
   'gd.pop-members.rv.text':
     '¿Cuál es la velocidad mediana de tus miembros, en km/s? En el panel de medidas, «Describir una columna» la da para la columna rv. El panel pone el valor publicado a su lado.',
   'gd.pop-members.rv.ok':
-    '{value} km/s, a pocos km/s de la velocidad publicada, con otros miembros y una versión anterior del mismo procesado.',
+    'A pocos km/s de la velocidad publicada, con otros miembros y una versión anterior del mismo procesado.',
   'gd.pop-members.rv.no':
     'Describe la columna rv con tu recorte puesto: su mediana es la respuesta.',
   'gd.pop-members.field.title': '¿Quién está en la ventana por azar?',

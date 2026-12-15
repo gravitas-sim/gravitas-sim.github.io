@@ -7139,23 +7139,54 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "Offered enrichment, not built here: reading the main-sequence turnoff off the diagram; pop-age (416) puts that reading at its start."
+        },
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "The workspace history does not record plot axes, so a plot of g against the new color cannot be checked; the instruction is a hint."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader makes a color and a distance column and finds what the survey left out of the diagram: the crowded core, the saturated giants, the faint limit and the field’s share; the dataset’s own reductions and the table’s counts, which a paragraph could state but not let the reader count.",
+        "Q2": "Each step names the column or the count it asks for and the tool that gives it; color no longer asks for a plot the workspace cannot check.",
+        "Q3": "The counts, the rings, the magnitudes and the reductions are the table’s own; core.ok and why-core.no set Gaia’s half-radius beside them after the reader’s answer.",
+        "Q4": "The reader decides what a color is made of, which center to measure from, which radius to count within, and why each part of the diagram is missing or not the cluster’s.",
+        "Q5": "Advanced faint asks for a dropped count the reader reads from the reductions; why-core and why-bright ask the reader to rule out the cluster having no core or no giants."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no step carries a placeholder or pre-filled answer and the panels print no expected value in an empty box (source searched).",
+        "L2": "HOLDS: the photometry opens as a map with no change made.",
+        "L3": "HOLDS: predict-core says nothing of the density at the center before the prediction.",
+        "L4": "HOLDS: why-bright no longer says the camera saturates or where; the reduction that says so is found by the reader (the saturation limit is in the answer, after the choice).",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T5: authored misses for core, field, bright and the three whys (kept).",
+        "T7: Gaia’s half-radius is published and said so, after the reader’s answer."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. The color step no longer asks for a plot the workspace history cannot check; why-bright no longer hands over the saturation limit before the reader finds the reduction.",
+      "step_revisions": [
+        {
+          "sid": "color",
+          "from": null,
+          "change": "REWORDED: the unchecked instruction to plot g against the new column is now an optional hint; the check (a derived g − r) is unchanged."
+        },
+        {
+          "sid": "why-bright",
+          "from": null,
+          "change": "REWORDED: the saturation limit is no longer said before the choice; the reader finds the reduction (the check and options are unchanged)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "70d3393489e1992095d31ef73ffb0d1f54ffb78127df223c8673a273deb99dc9"
     },
     {
       "id": "investigation:pop-members",
@@ -7168,7 +7199,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 11 },
+      "depths": { "core": 12 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 2 }],
       "courses": [],
@@ -7176,23 +7207,60 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "The workspace has no velocity histogram, so the window is chosen on the scatter’s velocity axis; no claim of a histogram is made."
+        },
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "A second crop is applied on top of the first in the workspace; the misses say to undo first."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader chooses the cluster’s velocity window from the velocities of the stars in the field, and every later answer (the members, their median, the field in the window, their metallicity and giants) follows that window: the real SEGUE table and the reader’s own cut, which a paragraph could not let the reader move.",
+        "Q2": "crop says what the stars share, what to look at and which control crops; the three misses say which way a window missed and what to do (undo, then crop again) without a number; window-why asks the reason after the cut.",
+        "Q3": "The window, the members, the median, the neighbors’ counts and the published value use the same velocity column and the reader’s crop; the check windows ([55, 72] and [78, 95] km/s) are unchanged.",
+        "Q4": "crop: where the cluster’s column starts and stops (a wrong window is told it cuts the column or lets in the wings); window-why: the reason for the window.",
+        "Q5": "Advanced field and giants: the field stars a window must hold by chance and the giants among the members, from the reader’s own crop; feh-why asks why three pipelines disagree."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: crop no longer carries a window or a center in its text, and the panels print no expected value in an empty box.",
+        "L2": "HOLDS: the SEGUE table opens uncropped.",
+        "L3": "HOLDS: predict-rv comes before the window and no earlier body states the peak’s position.",
+        "L4": "HOLDS: no miss gives a number; the three directions say cut, let in, or both.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T2: predict-rv returns beside the reader’s members’ median in rv.ok.",
+        "T4/T5: authored misses for the three directions of a missed window and for window-why.",
+        "T7: the published values are named as published, after the reader’s own."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The reader now chooses the velocity window from the stars’ velocities and says why, with the direction of a miss told in words; every answer still follows the reader’s own crop.",
+      "step_revisions": [
+        {
+          "sid": "crop",
+          "from": null,
+          "change": "REWORDED: no window or velocity is said; a window outside the check windows is told which way it missed (the check windows are unchanged)."
+        },
+        {
+          "sid": "window-why",
+          "from": null,
+          "change": "INSERTED: the reason for the window, with an authored miss for too wide and too narrow."
+        },
+        {
+          "sid": "rv",
+          "from": null,
+          "change": "REWORDED: the prediction of predict-rv is read back beside the median."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "76296b711c339867c6f3e12cfc219033feb53626b2c35ef5c5ee802197b648eb"
     },
     {
       "id": "investigation:pop-spectra",
@@ -7205,7 +7273,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 13 },
+      "depths": { "core": 19 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 0 }],
       "courses": [],
@@ -7213,23 +7281,96 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "predict-lines still states the rule before the prediction (L3); the step was kept as it was."
+        },
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "ew retypes a width the step already printed (T1); no capture of the K1 form here."
+        },
+        {
+          "ref": "D-R4-415P-02",
+          "owner": 415,
+          "note": "The M star’s place in the order rests on its band (TiO5 below 0.9) and not on an H-alpha measurement: its width is within its error of zero."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader measures H-alpha in three of the four spectra and a molecular band in the fourth, puts the four in order before the page’s panel shows them, and decides what sets the order, what a template’s gravity says about a star and what would settle where it is from: real spectra and a pipeline’s library match, which a paragraph could state but not let the reader repeat.",
+        "Q2": "Each measuring step names the spectrum, the control and the preset; rank-order says what the reader holds (three widths and a band) and that the M star is placed by its band; the template panels say in the step and in their notes that the values are a library’s best match and not measurements.",
+        "Q3": "The panel, the ranking and the later steps use the same four stars, the same equivalent width and the same TiO5 index; the template’s log g and [Fe/H] are called the template’s wherever they are shown (the pipeline panel, the halo panel and their notes).",
+        "Q4": "halpha-g and halpha-k: the measurement itself; rank-order: where the M star goes, by its band, and whether the line is strongest where the star is hottest (a wrong order is a miss that names no star); halo-clues: which measurements would separate the disk from the halo; halo-where: the decision, with the template’s values and the reader’s own velocity.",
+        "Q5": "Advanced: velocity stays a measurement; halo-clues and halo-where ask what would settle a star’s origin and weigh a template’s values beside a measured velocity, and the answer says one star’s numbers make it likely, not certain."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: each spectrum opens with no measurement made and the measurement panel on its own defaults; the halo panel shows the velocity only from the reader’s own measurement.",
+        "L3": "OPEN for predict-lines, which still states the governing rule (cool atmospheres have few excited atoms, very hot ones ionize most) before the prediction and was kept as it was; rank-order states no direction and the old rank text that said the line weakens from A to M is gone.",
+        "L4": "HOLDS: rank-order.no names no star; gravity-size no longer says the gravity is a tenth of the others’; halo-where no longer gives the velocity or what a disk star is like (halo-clues.ok says it, after the choice).",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: halpha-g and halpha-k capture the reader’s own measurement; ew still asks the reader to retype the A star’s width (kept, open item).",
+        "T2: predict-lines returns beside the reader’s order and the measured one in the rank-driver panel.",
+        "T5: authored misses for rank-order, gravity-size, halo-clues and halo-where; a miss in rank-order gives no star.",
+        "T7: template values are named as templates in the step, the panel and its note."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps with successors): the reader measures H-alpha in three stars, puts all four in order before the page does, names the clues a star’s origin needs and then decides, instead of reading the order and the premise from the page.",
+      "step_revisions": [
+        {
+          "sid": "halpha-g",
+          "from": null,
+          "change": "INSERTED: H-alpha in the G star by the line tool’s preset, checked on the equivalent width."
+        },
+        {
+          "sid": "halpha-k",
+          "from": null,
+          "change": "INSERTED: H-alpha in the K star the same way."
+        },
+        {
+          "sid": "open-g",
+          "from": null,
+          "change": "INSERTED: open the G star’s spectrum."
+        },
+        {
+          "sid": "open-k",
+          "from": null,
+          "change": "INSERTED: open the K star’s spectrum."
+        },
+        {
+          "sid": "rank-order",
+          "from": null,
+          "change": "INSERTED: the reader orders the four by H-alpha strength before the panel, the M star by its TiO5 band; graded from the reader’s own widths."
+        },
+        {
+          "sid": "rank-driver",
+          "from": "rank",
+          "change": "REVISED: the panel is shown here, beside the reader’s prediction and order; the step asks what sets the order, not told the order."
+        },
+        {
+          "sid": "gravity-size",
+          "from": "gravity",
+          "change": "REVISED: the premise (a tenth of the others’ gravity) and the dwarfs’ gravities are no longer said; the reader compares the template’s values."
+        },
+        {
+          "sid": "halo-clues",
+          "from": null,
+          "change": "INSERTED (advanced): which measurements would separate the disk from the halo."
+        },
+        {
+          "sid": "halo-where",
+          "from": "halo",
+          "change": "REVISED (advanced): the velocity and the disk’s traits are no longer given; the panel shows the template’s values and the reader’s own velocity."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "c1ab4c9691284c5a799cec3670bce2bfbda2076b5363b718cb4184f2a6d4af42"
     },
     {
       "id": "investigation:pop-variable",
