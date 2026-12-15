@@ -64,6 +64,7 @@ export const EN_LAB3DGUIDES = {
   'g3.earlierHeading': 'Answered in an earlier version',
   'g3.earlierTo': 'now asked in “{step}”',
   'g3.earlierGone': 'this step is no longer in the investigation',
+  'g3.pointer': 'Open “{guide}”',
 
   // --- The systems the guides bring
   'gd.target.R1': 'An inclined Kepler orbit (R1)',
@@ -362,10 +363,10 @@ export const EN_LAB3DGUIDES = {
   // --- l3-kozai
   'gd.l3-kozai.title': 'A distant third body',
   'gd.l3-kozai.summary':
-    'A hierarchical triple: a far, heavy companion slowly trades an inclined orbit’s tilt for eccentricity, the Kozai-Lidov cycle, while one combination of the two holds.',
+    'A hierarchical triple: a far, heavy companion pulls on an inclined inner orbit. What do the orbit’s eccentricity and tilt do over thousands of orbits, and what stays the same?',
   'gd.l3-kozai.intro.title': 'A triple in two tiers',
   'gd.l3-kozai.intro.text':
-    'A test particle orbits a star at a distance of 1. Twenty times farther out, a second star of the same mass orbits the pair in the reference plane. The particle’s orbit starts nearly circular and inclined 65° to the outer orbit. The system is hierarchical: an inner orbit and an outer one.',
+    'A test particle orbits a star at a distance of 1. Twenty times farther out, a second star of the same mass orbits the pair in the reference plane. The particle’s orbit starts nearly circular. This is the kernel’s validated reference case, R6, of a hierarchical triple: an inner orbit and an outer one. How far the particle’s orbit is tilted from the outer star’s is the first thing you will read.',
   'gd.l3-kozai.open.title': 'Open the triple',
   'gd.l3-kozai.open.text':
     'Open “Kozai-Lidov cycles”, keep the star centered, and put the instrument “Orbit” on the particle.',
@@ -394,11 +395,11 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-kozai.predict.opt.escapes': 'Grow until the particle escapes',
   'gd.l3-kozai.peak.title': 'Play, and keep the largest eccentricity',
   'gd.l3-kozai.peak.text':
-    'Play at ×256 and watch e in the orbits table. When it is at its largest, pause and press “Keep this moment”. Near the peak it changes slowly, so a moment close to it is enough.',
+    'Play at ×256 and watch e in the orbits table; the first peak comes after about 12 seconds. When it is at its largest, pause and press “Keep this moment”. Near the peak it changes slowly, so a moment close to it is enough.',
   'gd.l3-kozai.peak.ok': 'The moment is kept, with e well above its start.',
   'gd.l3-kozai.e-peak.title': 'The largest eccentricity',
   'gd.l3-kozai.e-peak.text':
-    'What is the particle’s eccentricity at the moment you kept?',
+    'What is the particle’s eccentricity at the moment you kept? Before you check, ask what limits this reading: the digits the table shows, or the lab’s tolerance for the step, 0.002. You will need that for your closing reflection.',
   'gd.l3-kozai.e-peak.ok':
     'Right. It rose from 0.01 to over 0.8: the orbit became a long, thin ellipse.',
   'gd.l3-kozai.e-peak.no':
@@ -459,6 +460,9 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-kozai.limits.title': 'Where the model stops',
   'gd.l3-kozai.limits.text':
     'The particle is massless and the stars are points. The kernel integrates the full three-body problem, so it includes the higher-order effects the formula leaves out. It has no general relativity, whose precession would damp these cycles for a tight inner orbit, and no tides. The lab samples the inner orbit coarsely here, 40 ticks an orbit, which changes the picture but not the numbers.',
+  'gd.l3-kozai.reflect.title': 'Your reflection',
+  'gd.l3-kozai.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe the particle’s eccentricity and inclination do over the run? What do you infer about what the outer star’s pull can change in the particle’s orbit and what it cannot? And how sure are you of each value you measured, and why: the digits the table shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 
   // --- Run modes, as the runner names them (Prompt 271)
   'g3.modeLine': 'This step runs in the {mode} run mode.',
@@ -866,10 +870,10 @@ export const EN_LAB3DGUIDES = {
   // --- l3-tilts
   'gd.l3-tilts.title': 'Mutual inclinations',
   'gd.l3-tilts.summary':
-    'The angle between two orbits’ planes is not the difference of their tilts. Measure it, find where it goes in the invariable plane, and see what it does to a triple. Run modes: Kepler-only for the geometry, N-body for the cycle.',
+    'Two orbits’ planes make an angle of their own, apart from each one’s tilt. Measure it, find where it goes in the invariable plane, and read it again in a triple whose orbits change. Run modes: Kepler-only for the geometry, N-body for the cycle.',
   'gd.l3-tilts.intro.title': 'The angle between two planes',
   'gd.l3-tilts.intro.text':
-    'Two orbits tilted by 10° and 25° from the reference plane could differ by as little as 15° or as much as 35°, depending on where their nodes are. The mutual inclination is the angle between their normals, and it is the angle that governs how the orbits disturb each other. The first part of this investigation measures it in the Kepler-only run mode, because that is only geometry. The last part watches a triple star cycle, which needs the N-body run mode: a Kepler-only run holds every orbit fixed, so it cannot show one.',
+    'Each orbit’s tilt is measured from the reference plane. The angle between the two orbits themselves is a separate quantity: the mutual inclination, the angle between their normals, which is what governs how the orbits disturb each other. The first part of this investigation measures it for two planets, tilted by 10° and 25°, in the Kepler-only run mode, because that is only geometry. The last part reads the same angle in a triple whose orbits change, which needs the N-body run mode: a Kepler-only run holds every orbit fixed. What that cycle keeps, and the peak the theory predicts for it, are worked in the Kozai investigation, which this one ends by pointing to.',
   'gd.l3-tilts.open.title': 'Open the two planets',
   'gd.l3-tilts.open.text':
     'Choose “Kepler-only” under “Run mode”. Open “Investigation: two planets, tilted 10° and 25°”, choose the instrument “Between two orbits”, with planet b and planet c, and “The system’s own axes” under “Reference plane”. Planet b is light, planet c has a thousandth of the star’s mass.',
@@ -948,48 +952,39 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-tilts.peak.ok': 'The peak moment is kept.',
   'gd.l3-tilts.mutual-peak.title': 'The angle at the peak',
   'gd.l3-tilts.mutual-peak.text':
-    'Read the angle between the two orbits at the moment you kept, in degrees.',
+    'Read the angle between the two orbits at the moment you kept, in degrees. Before you check, ask what limits this reading: the digits the instrument shows, or the lab’s tolerance for the step, 0.2°. You will need that for your closing reflection.',
   'gd.l3-tilts.mutual-peak.ok':
     'Right: about 39.4°. As the eccentricity rises the mutual inclination falls to the critical angle: the cycle trades tilt for eccentricity.',
   'gd.l3-tilts.mutual-peak.no':
     'Not quite. Read the angle between the two orbits at the kept peak moment.',
-  'gd.l3-tilts.kept.title': 'What is kept?',
-  'gd.l3-tilts.kept.text':
-    'Work out √(1 − e²) × cos i for the particle at the start and at the peak, with e and i from its orbit about the star, measured from the reference plane. Is it the same at the two moments, to within a few hundredths, or different?',
-  'gd.l3-tilts.kept.opt.same': 'The same',
-  'gd.l3-tilts.kept.opt.different': 'Different',
-  'gd.l3-tilts.kept.ok':
-    'Right: the same. The eccentricity went up and the inclination went down so that the product did not change.',
-  'gd.l3-tilts.kept.no':
-    'Compare the values the lab reads at the two kept moments.',
-  'gd.l3-tilts.predicted.title': 'The peak, predicted',
-  'gd.l3-tilts.predicted.text':
-    'The lowest-order theory gives the peak eccentricity from the starting inclination alone, √(1 − (5/3) cos² i₀). Work it out with the particle’s starting inclination, from the reference plane.',
-  'gd.l3-tilts.predicted.ok':
-    'Right: about 0.84. The N-body peak is close to it, which is a check on both.',
-  'gd.l3-tilts.predicted.no':
-    'Not quite. Take the starting inclination of the particle’s orbit from the perturber’s plane, then 1 − 5/3 × cos² of it, then the square root.',
   'gd.l3-tilts.flat.title': 'What a flat model keeps, and loses',
   'gd.l3-tilts.flat.text':
     'A flat model has a mutual inclination of 0 for every pair. A pair of orbits that share a plane cannot have a Kozai-Lidov cycle and, to the model, a pair of orbits that differ by 31° is the same as a pair that differ by nothing. It is right for a planetary system whose orbits are nearly coplanar, and wrong for any whose are not.',
   'gd.l3-tilts.limits.title': 'Where the model stops',
   'gd.l3-tilts.limits.text':
     'The mutual inclination is the angle between osculating orbits at one moment; in an N-body run it changes as they exchange angular momentum. In a Kepler-only run it never changes, which is why the cycle is not a Kepler-only task. The reference triple has a massless particle and point stars.',
+  'gd.l3-tilts.reflect.title': 'Your reflection',
+  'gd.l3-tilts.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe about the angle between two orbits compared with the difference of their tilts, and about that angle in the triple at the start and at the peak? What do you infer about when the difference of two tilts gives the angle between their orbits, and when it does not? And how sure are you of each value you measured, and why: the digits the instrument shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
+  'gd.l3-tilts.to-kozai.title': 'Where the cycle is worked through',
+  'gd.l3-tilts.to-kozai.text':
+    'This investigation used the cycle only to read the angle between two orbits. The quantity the cycle keeps, and the peak the lowest-order theory predicts, are worked through in “A distant third body”. Open it from the link below.',
 
   // --- l3-resonant
   'gd.l3-resonant.title': 'Resonant pairs',
   'gd.l3-resonant.summary':
-    'Two planets whose periods are in the ratio 2 to 1: an angle that swings back and forth for hundreds of orbits, which only a run where the planets pull on each other can show.',
+    'Two planets whose periods are in the ratio 2 to 1: what the angle that ties their orbits together does over hundreds of orbits, which only a run where the planets pull on each other can show.',
   'gd.l3-resonant.intro.title': 'Two periods, a simple ratio',
   'gd.l3-resonant.intro.text':
-    'Planets whose periods are in a ratio of small whole numbers meet at the same places again and again, and the pulls add up. The resonant argument φ = 2λ(outer) − λ(inner) − ϖ(inner) combines their mean longitudes λ and the inner planet’s longitude of periapsis ϖ. If it circulates, going round the whole circle, the pair is not locked; if it librates, swinging back and forth about a value, it is. Two planets of 3 × 10⁻⁴ of the star’s mass sit near the 2:1 ratio. The run is N-body: libration is the effect of the planets’ pull on each other, and it takes a window of 600 orbits of the inner planet, 24,000 ticks, to watch more than five swings.',
+    'Planets whose periods are in a ratio of small whole numbers meet at the same places again and again, and the pulls add up. The resonant argument φ = 2λ(outer) − λ(inner) − ϖ(inner) combines their mean longitudes λ and the inner planet’s longitude of periapsis ϖ. If it circulates, going round the whole circle, the pair is not locked; if it librates, swinging back and forth about a value, it is. Two planets of 3 × 10⁻⁴ of the star’s mass sit near the 2:1 ratio. The run is N-body: libration is the effect of the planets’ pull on each other, and it takes a window of 600 orbits of the inner planet, 24,000 ticks, to see which the pair does.',
   'gd.l3-resonant.predict.title':
     'Predict: what will the resonant argument do?',
   'gd.l3-resonant.predict.text':
-    'The planets start with the angle at 0. Over the next 600 orbits of the inner planet, will it librate, circulate, or stay at 0?',
-  'gd.l3-resonant.predict.opt.librates': 'It will swing back and forth about 0',
+    'Over the next 600 orbits of the inner planet, what will the resonant argument do? It may swing back and forth about one value, go round the whole circle, or hardly change.',
+  'gd.l3-resonant.predict.opt.librates':
+    'It will swing back and forth about one value',
   'gd.l3-resonant.predict.opt.circulates': 'It will go round the whole circle',
-  'gd.l3-resonant.predict.opt.still': 'It will stay near 0',
+  'gd.l3-resonant.predict.opt.still': 'It will hardly change',
   'gd.l3-resonant.open.title': 'Open the pair',
   'gd.l3-resonant.open.text':
     'Choose “N-body” under “Run mode”. Open “Investigation: two planets near a 2:1 resonance”, put the instrument “Orbit” on planet c and keep “The system’s own axes”.',
@@ -1008,7 +1003,7 @@ export const EN_LAB3DGUIDES = {
     'Not quite. Divide the period of planet c by planet b’s, from the orbit instrument.',
   'gd.l3-resonant.window.title': 'Play the window',
   'gd.l3-resonant.window.text':
-    'Set the speed to ×256 and play until planet b has gone round 600 times. This is the window: more than five libration periods, enough to see both extremes more than once.',
+    'Set the speed to ×256 and play until planet b has gone round 600 times. This is the window: long enough to catch the angle at its extremes more than once, if it has any.',
   'gd.l3-resonant.window.ok': 'The window of 600 orbits has been played.',
   'gd.l3-resonant.phi-hi.title': 'Keep the high point',
   'gd.l3-resonant.phi-hi.text':
@@ -1020,7 +1015,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-resonant.phi-lo.ok': 'The low point is kept.',
   'gd.l3-resonant.amplitude.title': 'How far does it swing?',
   'gd.l3-resonant.amplitude.text':
-    'Half the difference between the high and the low point is the libration amplitude. What is it, in radians?',
+    'Half the difference between the high and the low point is the libration amplitude. What is it, in radians? Before you check, ask what limits this reading: the two moments you happened to keep, or the lab’s tolerance for the step, 0.05 rad. You will need that for your closing reflection.',
   'gd.l3-resonant.amplitude.ok':
     'Right: it swings by about 0.55 rad at the most, about 31°, and two moments you happen to catch can give a little less. The angle never comes near π: the pair is locked.',
   'gd.l3-resonant.amplitude.no':
@@ -1034,9 +1029,10 @@ export const EN_LAB3DGUIDES = {
     'Not quite. Take the time between the two kept moments, double it, and divide by the inner planet’s period.',
   'gd.l3-resonant.outcome.title': 'Which prediction was right?',
   'gd.l3-resonant.outcome.text': 'What did the resonant argument do?',
-  'gd.l3-resonant.outcome.opt.librates': 'It swung back and forth about 0',
+  'gd.l3-resonant.outcome.opt.librates':
+    'It swung back and forth about one value',
   'gd.l3-resonant.outcome.opt.circulates': 'It went round the whole circle',
-  'gd.l3-resonant.outcome.opt.still': 'It stayed near 0',
+  'gd.l3-resonant.outcome.opt.still': 'It hardly changed',
   'gd.l3-resonant.outcome.ok':
     'Right: it librated, with an amplitude of about 0.55 rad and a period of about 112 orbits. The pair is in the 2:1 resonance.',
   'gd.l3-resonant.outcome.no':
@@ -1078,4 +1074,7 @@ export const EN_LAB3DGUIDES = {
   'gd.l3-resonant.limits.title': 'Where the model stops',
   'gd.l3-resonant.limits.text':
     'The libration here is a property of the integrated motion of two masses of 3 × 10⁻⁴ about a star, and the window is the time that run needs, 600 orbits: another mass ratio or eccentricity has another window. The resonant argument is built from osculating elements, so it carries their short-period wiggle. The kernel has no tides, relativity or gas, which shape real resonant pairs.',
+  'gd.l3-resonant.reflect.title': 'Your reflection',
+  'gd.l3-resonant.reflect.text':
+    'Write a few sentences in your own words. What did you set or choose in this lab, and what did you observe the resonant argument do in the N-body run mode and in the Kepler-only run mode? What do you infer about why only one of them can show a libration, and about what the two moments you chose can and cannot tell you about the size and the period of the swing? And how sure are you of each value you measured, and why: the digits the instrument shows, the tolerance a step allows, or something else? Your instructor reads this in your report; nobody marks it.',
 };

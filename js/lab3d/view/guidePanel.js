@@ -423,6 +423,20 @@ export function createGuidePanel(root, lab) {
         text: words(guide, s, 'title'),
       }),
       el('p', { text: words(guide, s, 'text') }),
+      // A read step may point at another investigation: a plain link, which
+      // opens it on its introductory path.
+      s.to
+        ? el(
+            'p',
+            {},
+            el('a', {
+              class: 'ui-link',
+              id: 'l3-guide-to',
+              href: `?guide=${s.to}&path=intro`,
+              text: tr('g3.pointer', { guide: tr(`gd.${s.to}.title`) }),
+            })
+          )
+        : null,
       prior
         ? el('p', {
             class: 'ui-note',
