@@ -404,6 +404,7 @@ function renderContents(shown) {
   box.hidden = shown.length < 2;
   if (box.hidden) return;
   $('catTocSummary').textContent = t('cat.toc', { shown: shown.length });
+  $('catTocNav').setAttribute('aria-label', t('cat.toc.label'));
   $('catTocList').replaceChildren(
     ...shown.map(e =>
       el(

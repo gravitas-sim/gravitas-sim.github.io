@@ -28,12 +28,13 @@
       }
       /* The place comes first and the step buttons follow it, then the date, the
          time and the coordinates, so the buttons stay on the first screen on a
-         phone, where touch targets are taller (SKY_LAB.md). */
+         phone, where touch targets are taller (SKY_LAB.md). 767px is the phone tier's edge
+         on the breakpoint scale (DESIGN_SYSTEM.md, Breakpoints). */
       .sky-one {
         display: block;
         max-width: 24rem;
       }
-      @media (max-width: 30rem) {
+      @media (max-width: 767px) {
         .sky-controls:not(.sky-one) {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }

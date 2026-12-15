@@ -28,6 +28,8 @@
 //   GRAVITAS_LESSON_SIZE=1366x800    one window (default 1366x800; 375x812 is
 //                                    the phone)
 //   GRAVITAS_LESSON_ONLY=a,b         a few lessons while editing
+//   GRAVITAS_LESSON_FULL=1           walk the ending in Spanish for every lesson
+//                                    (by default only where a question is stated)
 // =============================================================================
 
 /* global innerWidth, innerHeight */
@@ -202,6 +204,11 @@ for (const lang of LANGS)
           (await page.evaluate(onScreen)).objects,
           'a scene medium has its scene'
         ).toBeGreaterThan(0);
+
+      // The finish dialog's words are the same in both languages except where the lesson
+      // states a question, so Spanish walks it only there (GRAVITAS_LESSON_FULL=1 walks all).
+      if (lang === 'es' && !f.question && !process.env.GRAVITAS_LESSON_FULL)
+        return;
 
       // --- Ends --------------------------------------------------------------
       await page.evaluate(

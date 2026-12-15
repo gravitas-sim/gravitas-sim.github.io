@@ -33,6 +33,7 @@ export const EN_CATALOG = {
   'cat.filter.type.built-in': 'Built into Gravitas',
   'cat.filter.type.installed': 'Installed here',
   'cat.count': '{shown} of {total} shown.',
+  'cat.toc.label': 'On this page',
   'cat.toc': 'On this page: {shown} entries',
   'cat.none': 'Nothing matches. Clear the search and pick Everything.',
   'cat.type.data-pack': 'Dataset package',
