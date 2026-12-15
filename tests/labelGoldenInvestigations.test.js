@@ -44,7 +44,7 @@ beforeAll(async () => {
 const UNREACHED = {
   'js/observatory/fitPanel.js:755':
     'the seconds a fit took, read from the clock when the run ends',
-  'js/observatory/guidePanel.js:332':
+  'js/observatory/guidePanel.js:344':
     'a rounding inside the guide panel, which needs a mounted observation',
   'js/observatory/measurePanel.js:491':
     'a rounding inside the measure panel, which needs a mounted pipeline',
