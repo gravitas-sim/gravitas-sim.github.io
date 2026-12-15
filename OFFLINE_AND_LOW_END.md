@@ -108,7 +108,7 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 | instructor modules | 39 | ~370 KB |
 | mission lab | 41 | ~240 KB |
 | scenario card words | 5 | ~10 KB |
-| Sky Lab | 22 | ~180 KB |
+| Sky Lab | 22 | ~170 KB |
 | image measurement | 9 | ~40 KB |
 | lesson canvas | 18 | ~30 KB |
 | sandbox plot | 5 | ~20 KB |
