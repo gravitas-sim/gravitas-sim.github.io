@@ -295,7 +295,7 @@ export const ES_LAB3DGUIDES = {
     'No del todo. La fila del planeta c en la tabla de órbitas la tiene.',
   'gd.l3-mutual.predict.title': 'Predice: ¿un plano o dos?',
   'gd.l3-mutual.predict.text':
-    'Las dos órbitas están inclinadas 10° respecto del plano de referencia. ¿Están en el mismo plano?',
+    'Las dos órbitas tienen la misma inclinación respecto del plano de referencia, como leíste. ¿Están en el mismo plano?',
   'gd.l3-mutual.predict.opt.same': 'Sí, en el mismo plano',
   'gd.l3-mutual.predict.opt.different': 'No, en planos distintos',
   'gd.l3-mutual.between.title': 'Mide el ángulo entre ellas',
@@ -339,21 +339,21 @@ export const ES_LAB3DGUIDES = {
     'Pasa I a radianes antes si tu calculadora lo necesita, y luego calcula 1 − cos I.',
   'gd.l3-mutual.flat-job.title': '¿Para qué basta un modelo plano?',
   'gd.l3-mutual.flat-job.text':
-    'Has medido a qué distancia angular están los planos de los dos planetas. Un modelo plano de este sistema, con todas las órbitas en un solo plano, basta para unas tareas y no para otras. ¿Para cuál basta: dibujar la forma y el tamaño de las órbitas, predecir si un planeta cruza el disco de su estrella visto desde fuera, las dos, o ninguna?',
+    'Has medido a qué distancia angular están los planos de los dos planetas. Un modelo plano de este sistema, con todas las órbitas en un solo plano, basta para unos usos y no para otros. ¿Para cuál basta: dibujar la forma y el tamaño de las órbitas, predecir si un planeta cruza el disco de su estrella visto desde fuera, para los dos, o para ninguno?',
   'gd.l3-mutual.flat-job.opt.sketch':
     'Dibujar la forma y el tamaño de las órbitas',
   'gd.l3-mutual.flat-job.opt.transit':
     'Predecir si un planeta cruza el disco de su estrella',
-  'gd.l3-mutual.flat-job.opt.both': 'Las dos tareas',
-  'gd.l3-mutual.flat-job.opt.neither': 'Ninguna de las dos',
+  'gd.l3-mutual.flat-job.opt.both': 'Los dos usos',
+  'gd.l3-mutual.flat-job.opt.neither': 'Ninguno de los dos',
   'gd.l3-mutual.flat-job.ok':
     'Correcto: un dibujo. Con los planos a solo un grado o así, poner la órbita exterior plana mueve sus distancias una fracción diminuta, muy por debajo de lo que muestra un dibujo. Pero un tránsito puede perderse con medio grado de inclinación, y un modelo plano no tiene inclinación que perder, así que no puede decir si un planeta cruza el disco de su estrella.',
   'gd.l3-mutual.flat-job.no':
-    'No del todo. Compara cuánto desplaza una distancia un modelo plano con lo que puede mostrar un dibujo, y piensa cuál de las tareas depende de una inclinación.',
+    'No del todo. Compara cuánto desplaza una distancia un modelo plano con lo que puede mostrar un dibujo, y piensa cuál de los usos depende de una inclinación.',
   'gd.l3-mutual.flat-job.no.transit':
-    'Un tránsito lo decide lo lejos que está el planeta de la línea de visión del observador, y una fracción de grado de inclinación puede hacerlo desaparecer. Un modelo plano pone todas las órbitas en un plano. ¿Es una tarea que pueda hacer?',
+    'Un tránsito lo decide lo lejos que está el planeta de la línea de visión del observador, y una fracción de grado de inclinación puede hacerlo desaparecer. Un modelo plano pone todas las órbitas en un plano. ¿Es un uso que pueda cubrir?',
   'gd.l3-mutual.flat-job.no.both':
-    'Una de esas dos tareas depende de una inclinación, y un modelo plano no la tiene. ¿Cuál?',
+    'Uno de esos dos usos depende de una inclinación, y un modelo plano no la tiene. ¿Cuál?',
   'gd.l3-mutual.flat-job.no.neither':
     'Mira tus cifras: un modelo plano mueve una distancia solo una fracción diminuta. ¿Es demasiado error para un dibujo?',
   'gd.l3-mutual.flat.title': 'Lo que un modelo plano conserva, y lo que pierde',

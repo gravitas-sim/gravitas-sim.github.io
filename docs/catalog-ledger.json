@@ -4644,7 +4644,7 @@
       ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 14 },
+      "depths": { "core": 15 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 4 }],
       "courses": [],
@@ -4652,29 +4652,47 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student sees the planet cross the star's disc only in the drawn-larger picture, and not in the true geometry; a paragraph cannot show the discs overlap while the true ones do not.",
+        "Q2": "Each step names the instrument and the two orbits it opens; the quantity to compute is named and the star's radius is given in the introduction.",
+        "Q3": "The scene, the orbit instrument and the prose use the orbit radius, the inclination and the star radii; the drawn size is said to be enlarged.",
+        "Q4": "The student predicts whether the tilted planet still passes in front, computes the separation, and says whether it eclipses; a wrong turn is a wrong comparison with the sum of the radii.",
+        "Q5": "The advanced path asks for the largest tilt that still eclipses, an inference from the geometry."
+      },
+      "leak": {
+        "L1": "HOLDS: no step shows an expected value in a field.",
+        "L2": "HOLDS: each orbit opens as the step names.",
+        "L3": "FIXED: the prediction asks what must be true of the planet's position at conjunction before the threshold is stated; the threshold, 1.1 star radii, appears only in the confirmation after the student's answer.",
+        "L4": "FIXED: the wrong-answer messages of the two separation steps point at the units and the star's radius with no numbers, and the eclipse messages no longer state 1.1.",
+        "L5": "HOLDS: no accessible description reveals a held answer."
+      },
+      "task_rule_items": [
+        "T1: the separation is computed by the student from the a and i the instrument reads; no capture form is used (K1 not used).",
+        "T2: the prediction comes back beside the eclipse answer through the link.",
+        "T4: the second, smaller tilt is the transfer case.",
+        "T5: wrong turns of the choice steps keep their authored messages; the numeric steps keep pointers to a column or a unit, with no authored misconception (open)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG, leak fixes and polish only: the text gave the formula and the 1.1 threshold and the wrong-answer message gave the numbers before the student had decided. Now the threshold is stated after the student's own comparison, the wrong-answer messages point at units, and the guide closes with one written reflection and asks what limits the separation reading. Step ids are unchanged; the drawn-larger discs that overlap when the true ones do not are kept. Stepped through in a locally served headless Chromium at 1366 and 375 wide in both languages (no page overflow; axe clean on the closing step); no phone, screen reader or fluent Spanish reader was used.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 418,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "predict, impact, impact-slight, eclipses, eclipses-slight",
+          "change": "REWORD: the threshold and the numbers in the wrong-answer messages are withheld until after the student's answer."
+        },
+        {
+          "sid": "impact",
+          "change": "REWORD: the step asks what limits the reading."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "4f2cd34dc02c8f75d8061eb92d21c4074ab28da591618ddb34a52495c1336b20"
     },
     {
       "id": "investigation:l3-elements",
@@ -4781,7 +4799,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e1cf71d3f26f8fabb09efc78b6298ea9c4dab6f7f8c9f2fd5f7c32cd42b3b870"
+      "hash": "11e2abecd0e5517bd4d72a4aa8d752590c374ebf3f6fb885f3ed740cac343bf8"
     },
     {
       "id": "investigation:l3-frames",
@@ -4851,7 +4869,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a02709d5a51382252aef6f01cc62f79615ab0f010c1da20d85f44273124163f6"
+      "hash": "5ce458644f3a76297942659dfef9942bc7b67f74ffab497accbef31ed46909a4"
     },
     {
       "id": "investigation:l3-kozai",
@@ -4917,29 +4935,59 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student measures the angle between two planes that have equal inclinations and sees it is not zero; a paragraph cannot show two tilts in different directions.",
+        "Q2": "Each step names the instrument and the two orbits; the target's title no longer gives the inclinations.",
+        "Q3": "The instrument, the orbits table and the prose all name inclination, node and mutual inclination in degrees.",
+        "Q4": "The student reads both inclinations, predicts one plane or two, measures, and then decides what job a flat model is good enough for from their own figure; a wrong job is a wrong turn with its own message.",
+        "Q5": "The advanced path adds the error of a flat model as a fraction, a model limit the student produced."
+      },
+      "leak": {
+        "L1": "HOLDS: no step shows an expected value in a field.",
+        "L2": "HOLDS: each system opens as the step names.",
+        "L3": "FIXED: the target's title no longer names the inclinations, and the plane prediction says the inclinations are equal as the student read them, without the value.",
+        "L4": "HOLDS: the confirmations come after the answers.",
+        "L5": "HOLDS: no accessible description reveals a held answer."
+      },
+      "task_rule_items": [
+        "T1: the duplicate step that graded the same number twice is dropped.",
+        "T2: the plane prediction comes back beside the mutual inclination and beside the plane answer.",
+        "T4: the Jupiter and Saturn system is the second case.",
+        "T5: each wrong option of the flat-model job has its own authored message."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the target's title gave both inclinations, the formula step graded the same number as the measured one, and the flat-model step was a yes or no after the arithmetic. Now the title names two tilted planets with no values, the duplicate step is retired with no successor, the flat-model question asks what job it is good enough for with a message for each wrong turn graded from the student's own figure, the prediction returns beside the measurement, and the guide closes with one written reflection. The uncertainty is asked in the mutual-inclination reading of the second system, which both paths measure. Stepped through in a locally served headless Chromium at 1366 and 375 wide in both languages (no page overflow; axe clean on the closing step); no phone, screen reader or fluent Spanish reader was used.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 418,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "formula",
+          "change": "RETIRE: dropped with no successor; the step graded the same number as mutual."
+        },
+        {
+          "sid": "flat-enough",
+          "change": "REVISE: retired, successor flat-job (what job a flat model is good enough for, graded from the student's own figure)."
+        },
+        {
+          "sid": "mutual",
+          "change": "REWORD: the earlier prediction is shown beside the reading."
+        },
+        {
+          "sid": "mutual-r3",
+          "change": "REWORD: the step asks what limits the reading."
+        },
+        {
+          "sid": "open, predict",
+          "change": "REWORD: the inclinations are no longer given in the title or the prediction."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "377f1cfadfafd2cb6c686945d0c862188194a5458bf3f9276f524c504d3f14bc"
     },
     {
       "id": "investigation:l3-planes",
@@ -5009,7 +5057,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b9b39e6125a03f62caa9db08bbd7bce743e6bf9f1e96f917b3086cdcd5953be2"
+      "hash": "a1a56ea90a0b055fc14faacb4f08ec9797beb9b35e660109df70be73c0ffaf94"
     },
     {
       "id": "investigation:l3-resonant",
@@ -5067,7 +5115,7 @@
       ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 20 },
+      "depths": { "core": 21 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 3 }],
       "courses": [],
@@ -5075,29 +5123,51 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student sees one orbit from a chosen direction: the apparent ellipse, the star off centre in it, and a transit that comes and goes when the long axis turns; a paragraph cannot show the same orbit from two sides.",
+        "Q2": "The first use of the impact parameter is defined in the step that reads it; each step names the table or figure to read and what to record.",
+        "Q3": "The sky table, the figure and the prose use the same quantities (apparent semi-axes in units of the true semi-major axis, the impact parameter in star radii).",
+        "Q4": "The student predicts whether the star is at the centre and whether the transit survives turning the long axis before the lab shows either; a wrong prediction is shown beside the result.",
+        "Q5": "The advanced path adds restoring the orbit and reading the chord; no deeper step is arithmetic on supplied numbers."
+      },
+      "leak": {
+        "L1": "HOLDS: no step carries a placeholder or a default that shows an expected value.",
+        "L2": "HOLDS: the orbit opens as the step names; no instrument opens in the state a later step asks the student to reach.",
+        "L3": "FIXED: the centre prediction no longer states that the star sits at a focus or the eccentricity, and the omega prediction no longer states that the conjunction is at apoapsis or how far; the transit rule names the sum of the radii and the number appears only after the answer.",
+        "L4": "FIXED: the offset step no longer states the true offset; the first rung of a wrong answer points at a table, not a value.",
+        "L5": "HOLDS: the view description leaves the orbit numbers out while a step holds an answer back."
+      },
+      "task_rule_items": [
+        "T1: the readings are typed from the sky table with their tolerance named; no capture form is used here (K1 not used).",
+        "T2: the centre and transit predictions come back beside the result (the earlier choice is shown above the step and the report records it).",
+        "T4: no second case; recorded as not available.",
+        "T5: wrong turns of the choice steps keep their authored messages; the numeric steps keep pointers to a column or a unit, with no authored misconception (open)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the guide gave the clue before the student worked it out (1.3 times as far, the true offset, the 1.1 threshold) and used the impact parameter before defining it. Now the term is defined in the step that first reads it, the clues are withheld and the numbers come after the answer, the offset step asks what limits the reading, and the guide closes with one written reflection. Kernel, reference system and tolerances are as they were. Stepped through in a locally served headless Chromium at 1366 and 375 wide in both languages (no page overflow; axe clean on the closing step); no phone, screen reader or fluent Spanish reader was used.",
+      "step_revisions": [
         {
-          "ref": "D-R10-274-04",
-          "owner": 418,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
+          "sid": "impact",
+          "change": "REWORD: the impact parameter is defined in one sentence where it is first used."
+        },
+        {
+          "sid": "predict-centre, predict-omega, edit-omega, transits, open-eclipse",
+          "change": "REWORD: the focus, the eccentricity, the apoapsis distance and the 1.1 threshold are no longer stated before the answer."
+        },
+        {
+          "sid": "offset",
+          "change": "REWORD: the true offset is no longer stated; the step asks what limits the reading."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "c862a98cc9db441eef1ae3a862391b1b43474578512b79df96cb36cd375476d7"
     },
     {
       "id": "investigation:l3-tilts",

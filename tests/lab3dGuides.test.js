@@ -746,7 +746,7 @@ describe('a guide saved before this version still opens', () => {
         const was = g.retired[row.step];
         expect(row).toMatchObject({
           kind: 'earlier',
-          to: was.to,
+          to: was.to ?? null,
           release: was.release,
           was: was.was,
         });

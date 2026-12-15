@@ -291,7 +291,7 @@ export const EN_LAB3DGUIDES = {
     'Not quite. Planet c’s row of the orbits table has it.',
   'gd.l3-mutual.predict.title': 'Predict: one plane or two?',
   'gd.l3-mutual.predict.text':
-    'Both orbits are inclined 10° to the reference plane. Are they in the same plane?',
+    'Both orbits have the same inclination to the reference plane, as you read. Are they in the same plane?',
   'gd.l3-mutual.predict.opt.same': 'Yes, the same plane',
   'gd.l3-mutual.predict.opt.different': 'No, different planes',
   'gd.l3-mutual.between.title': 'Measure the angle between them',

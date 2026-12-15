@@ -24,6 +24,7 @@
 export const ANSWER_UNIT = Object.freeze({
   none: 'none',
   starRadii: 'starRadii',
+  fraction: 'fraction',
 });
 
 export const PLANES = {
@@ -601,7 +602,11 @@ export const ECLIPSE = {
       id: 'impact',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'impact05', tolerance: 0.02, unit: 'starRadii' },
+      expect: {
+        answer: 'impact05',
+        tolerance: 0.02,
+        unit: ANSWER_UNIT.starRadii,
+      },
     },
     {
       id: 'eclipses',
@@ -653,7 +658,11 @@ export const ECLIPSE = {
       id: 'impact-slight',
       kind: 'answer',
       path: 'both',
-      expect: { answer: 'impact02', tolerance: 0.02, unit: 'starRadii' },
+      expect: {
+        answer: 'impact02',
+        tolerance: 0.02,
+        unit: ANSWER_UNIT.starRadii,
+      },
     },
     {
       id: 'eclipses-slight',
@@ -785,7 +794,11 @@ export const MUTUAL = {
       id: 'flat-error',
       kind: 'answer',
       path: 'advanced',
-      expect: { answer: 'flatError', tolerance: 0.00002, unit: 'fraction' },
+      expect: {
+        answer: 'flatError',
+        tolerance: 0.00002,
+        unit: ANSWER_UNIT.fraction,
+      },
     },
     {
       id: 'flat-job',
