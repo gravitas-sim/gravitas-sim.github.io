@@ -370,7 +370,7 @@ It reports what the browser downloads at start-up separately from what is deferr
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->222<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->558<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->10255<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1045<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->10256<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1045<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->780<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
