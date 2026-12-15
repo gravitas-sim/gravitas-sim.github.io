@@ -331,7 +331,7 @@ export const SEQUENCES = [
         'core',
         ['radial-velocity', 'detect-this-planet'],
       ],
-      ['twelve-nights', 'core', ['detect-this-planet', 'design-the-schedule']],
+      ['twelve-nights', 'core'],
       ['why-the-period-is-wrong', 'core'],
       ['two-stars-eclipsing', 'core'],
       ['weighing-the-stars-for-real', 'core'],
