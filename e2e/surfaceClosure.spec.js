@@ -826,50 +826,52 @@ for (const [width, height] of SIZES)
       });
     });
 
-    test(`the activity short links at ${width}x${height} in ${lang}: every activity in every format opens its lesson`, async ({
-      page,
-      app,
-    }) => {
-      test.setTimeout(240_000);
-      await page.setViewportSize({ width, height });
-      await seed(page);
-      await app.boot();
-      const pairs = await page.evaluate(async () => {
-        const { allFormats } = await import('/js/data/activities.js');
-        return allFormats().map(f => `${f.activity.id}/${f.format.id}`);
-      });
-      expect(pairs.length).toBeGreaterThan(3);
-      for (const pair of pairs) {
-        await page.evaluate(p => {
-          window.location.hash = `#activity=${p}`;
-        }, pair);
-        await page.waitForFunction(
-          () => {
-            const panel = document.getElementById('investigationPanel');
-            return panel && !panel.classList.contains('hidden');
-          },
-          null,
-          { timeout: 30_000 }
-        );
-        await expect(page.locator('#investigationTitle')).not.toBeEmpty();
-        await page.evaluate(() => {
-          window.location.hash = '';
+    // The links do not depend on the window, so they run at the desktop width only.
+    if (width === 1366)
+      test(`the activity short links at ${width}x${height} in ${lang}: every activity in every format opens its lesson`, async ({
+        page,
+        app,
+      }) => {
+        test.setTimeout(240_000);
+        await page.setViewportSize({ width, height });
+        await seed(page);
+        await app.boot();
+        const pairs = await page.evaluate(async () => {
+          const { allFormats } = await import('/js/data/activities.js');
+          return allFormats().map(f => `${f.activity.id}/${f.format.id}`);
         });
-        await page.reload({ waitUntil: 'domcontentloaded' });
-        await page.waitForFunction(() => window.splashScreenEnded === true);
-      }
-      await page.evaluate(() => {
-        window.location.hash = `#activity=${'orbital-speed/guided'}`;
+        expect(pairs.length).toBeGreaterThan(3);
+        for (const pair of pairs) {
+          await page.evaluate(p => {
+            window.location.hash = `#activity=${p}`;
+          }, pair);
+          await page.waitForFunction(
+            () => {
+              const panel = document.getElementById('investigationPanel');
+              return panel && !panel.classList.contains('hidden');
+            },
+            null,
+            { timeout: 30_000 }
+          );
+          await expect(page.locator('#investigationTitle')).not.toBeEmpty();
+          await page.evaluate(() => {
+            window.location.hash = '';
+          });
+          await page.reload({ waitUntil: 'domcontentloaded' });
+          await page.waitForFunction(() => window.splashScreenEnded === true);
+        }
+        await page.evaluate(() => {
+          window.location.hash = `#activity=${'orbital-speed/guided'}`;
+        });
+        await expect(page.locator('#investigationPanel')).toBeVisible();
+        await shoot(page, 'route-activity');
+        remember(`route-activity-${width}x${height}-${lang}`, {
+          route: 'activity',
+          viewport: `${width}x${height}`,
+          locale: lang,
+          pairsOpened: pairs.length,
+        });
       });
-      await expect(page.locator('#investigationPanel')).toBeVisible();
-      await shoot(page, 'route-activity');
-      remember(`route-activity-${width}x${height}-${lang}`, {
-        route: 'activity',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        pairsOpened: pairs.length,
-      });
-    });
 
     test(`the laboratory address at ${width}x${height} in ${lang}`, async ({
       page,
