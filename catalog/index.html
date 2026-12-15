@@ -126,8 +126,6 @@ try {
         Data, courses and instruments for Gravitas, each reviewed before it
         was listed.
       </p>
-      <p id="catStorage" class="ui-hint"></p>
-
       <section class="ui-card" aria-labelledby="catFindTitle">
         <h2 id="catFindTitle" data-i18n="cat.filter.title">Find</h2>
         <div class="ui-grid is-end" style="--ui-grid-min: 14rem">
@@ -148,7 +146,14 @@ try {
         </div>
       </section>
 
+      <p id="catStorage" class="ui-hint"></p>
       <p id="catCount" class="ui-hint" aria-live="polite"></p>
+      <details id="catToc" class="ui-card" hidden>
+        <summary id="catTocSummary"></summary>
+        <nav aria-labelledby="catTocSummary">
+          <ol id="catTocList"></ol>
+        </nav>
+      </details>
       <div id="catLoad"></div>
       <ul id="catList" class="cw-list"></ul>
       <section

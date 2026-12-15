@@ -178,7 +178,7 @@ function matches(e, q, type) {
 function providesText(p) {
   const out = [];
   for (const [what, list] of Object.entries(p || {})) {
-    const ids = (list || []).map(x => x.id ?? x.locale ?? x).join(', ');
+    const ids = (list || []).map(x => x.id ?? x.locale ?? x.path ?? x).join(', ');
     const key = `cat.provides.${what}`;
     out.push(
       ['dataPacks', 'courses', 'widgetFamilies', 'investigations'].includes(
@@ -396,6 +396,26 @@ function entryItem(e) {
   );
 }
 
+/** The contents list: one link to each entry shown, closed until opened. */
+function renderContents(shown) {
+  const box = $('catToc');
+  box.hidden = shown.length < 2;
+  if (box.hidden) return;
+  $('catTocSummary').textContent = t('cat.toc', { shown: shown.length });
+  $('catTocList').replaceChildren(
+    ...shown.map(e =>
+      el(
+        'li',
+        {},
+        el('a', {
+          href: `#cat-${e.id.replace(/[^A-Za-z0-9_-]/g, '-')}`,
+          text: pick(e.title),
+        })
+      )
+    )
+  );
+}
+
 function render() {
   const c = state.catalog;
   if (!c) return;
@@ -406,6 +426,7 @@ function render() {
   // "Contributed by" row (Prompt 166 retired the separate section: 165's
   // verdict, SURFACE_RETIREMENT_GATE.md); the intro says how to submit one.
   $('catList').replaceChildren(...shown.map(entryItem));
+  renderContents(shown);
   const total = c.entries.filter(listed).length;
   $('catCount').textContent = shown.length
     ? t('cat.count', { shown: shown.length, total })
