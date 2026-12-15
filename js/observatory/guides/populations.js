@@ -347,8 +347,31 @@ export const ANSWERS = {
   },
 };
 
+// A TiO5 index this far below 1 is a band: molecules that survive only in a
+// cool atmosphere (the guide's TiO5 step says what the index is).
+const DEEP_BAND = 0.9;
+
 /** The option a data-dependent choice accepts, from the same context. */
 export const CORRECT = {
+  // The four stars by H-alpha strength, strongest first, as letters: the A, G
+  // and K stars by the reader's own equivalent widths, and the M star last when
+  // the reader's TiO5 index shows a band (a cool atmosphere has few hydrogen
+  // atoms excited enough to absorb), which no measurement of its H-alpha does
+  // as well: its width is within its error of zero.
+  halphaOrder: (c, step) => {
+    const ew = ['a', 'g', 'k'].map(x => [
+      x,
+      c.quantity(x === 'a' ? 'halpha' : `halpha-${x}`, 'ew'),
+    ]);
+    const band = c.quantity('tio5', 'index');
+    if (ew.some(([, v]) => v === null) || band === null || band >= DEEP_BAND)
+      return null;
+    const key = `${ew
+      .sort((p, q) => q[1] - p[1])
+      .map(([x]) => x)
+      .join('')}m`;
+    return step.options.includes(key) ? key : null;
+  },
   // Of the two fits, the one with the smaller statistic.
   betterFit: c => {
     const mid = c.quantity('fit-mid', 'statistic');
@@ -380,9 +403,38 @@ export const CORRECT = {
 export const GUIDES = [
   {
     id: 'pop-spectra',
-    minutes: { intro: 15, advanced: 20 },
+    minutes: { intro: 22, advanced: 29 },
     level: 'intro',
     tags: ['observing', 'stars'],
+    // Steps revised under the task-change contract (CONTRIBUTING_CONTENT.md):
+    // the old id keeps its saved answer, shown as an earlier version. Each
+    // successor keeps the old options, so the saved choice still reads.
+    retired: {
+      rank: {
+        to: 'rank-driver',
+        release: '3.1',
+        was: {
+          en: 'With the page’s four H-alpha strengths in front of you, say what sets their order.',
+          es: 'Con las cuatro intensidades de H-alfa que mostraba la página, decir qué fija su orden.',
+        },
+      },
+      gravity: {
+        to: 'gravity-size',
+        release: '3.1',
+        was: {
+          en: 'Told that the A star’s gravity is a tenth of the others’, say what that gravity says about the star.',
+          es: 'Sabiendo que la gravedad de la estrella A es una décima de la de las otras, decir qué dice esa gravedad de la estrella.',
+        },
+      },
+      halo: {
+        to: 'halo-where',
+        release: '3.1',
+        was: {
+          en: 'Given the A star’s gravity, metallicity and velocity of about 240 km/s toward us, say where in the Galaxy it is from.',
+          es: 'Dadas la gravedad, la metalicidad y una velocidad de unos 240 km/s hacia nosotros de la estrella A, decir de dónde viene en la Galaxia.',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -419,13 +471,49 @@ export const GUIDES = [
         path: 'both',
         expect: { answer: 'halphaEw', tolerance: 0.1 },
       },
+      // The G and K stars the same way, by hand, so that the reader holds three
+      // equivalent widths before the M star's band and the ranking.
       {
-        id: 'rank',
-        kind: 'choose',
+        id: 'open-g',
+        kind: 'do',
         path: 'both',
-        show: 'halpha',
-        options: ['temperature', 'composition', 'distance'],
-        correct: 'temperature',
+        go: { open: 'sdss-g' },
+        check: { kind: 'opened', target: 'sdss-g' },
+      },
+      {
+        id: 'halpha-g',
+        kind: 'do',
+        path: 'both',
+        go: { panel: 'measure' },
+        check: {
+          kind: 'measured',
+          target: 'sdss-g',
+          tool: 'line',
+          params: { rest: 6564.6 },
+          quantity: 'ew',
+          within: [2, 4.5],
+        },
+      },
+      {
+        id: 'open-k',
+        kind: 'do',
+        path: 'both',
+        go: { open: 'sdss-k' },
+        check: { kind: 'opened', target: 'sdss-k' },
+      },
+      {
+        id: 'halpha-k',
+        kind: 'do',
+        path: 'both',
+        go: { panel: 'measure' },
+        check: {
+          kind: 'measured',
+          target: 'sdss-k',
+          tool: 'line',
+          params: { rest: 6564.6 },
+          quantity: 'ew',
+          within: [0.8, 2.3],
+        },
       },
       {
         id: 'open-m',
@@ -454,6 +542,23 @@ export const GUIDES = [
         path: 'both',
         expect: { answer: 'tio5', tolerance: 0.005 },
       },
+      // The reader orders the four before the panel shows them: the measured
+      // three by their own widths, the M star by what its band says.
+      {
+        id: 'rank-order',
+        kind: 'choose',
+        path: 'both',
+        options: ['agkm', 'gakm', 'mkga', 'same'],
+        correct: { answer: 'halphaOrder' },
+      },
+      {
+        id: 'rank-driver',
+        kind: 'choose',
+        path: 'both',
+        show: 'halpha',
+        options: ['temperature', 'composition', 'distance'],
+        correct: 'temperature',
+      },
       {
         id: 'velocity',
         kind: 'answer',
@@ -461,7 +566,7 @@ export const GUIDES = [
         expect: { answer: 'halphaVelocity', tolerance: 5 },
       },
       {
-        id: 'gravity',
+        id: 'gravity-size',
         kind: 'choose',
         path: 'both',
         show: 'pipeline',
@@ -469,9 +574,17 @@ export const GUIDES = [
         correct: 'larger',
       },
       {
-        id: 'halo',
+        id: 'halo-clues',
         kind: 'choose',
         path: 'advanced',
+        options: ['temperature', 'metals-motion', 'brightness'],
+        correct: 'metals-motion',
+      },
+      {
+        id: 'halo-where',
+        kind: 'choose',
+        path: 'advanced',
+        show: 'halo',
         options: ['disk', 'halo', 'cannot'],
         correct: 'halo',
       },
@@ -571,7 +684,7 @@ export const GUIDES = [
   },
   {
     id: 'pop-members',
-    minutes: { intro: 20, advanced: 30 },
+    minutes: { intro: 22, advanced: 32 },
     level: 'intro',
     tags: ['observing', 'stars'],
     steps: [
@@ -594,6 +707,9 @@ export const GUIDES = [
         id: 'crop',
         kind: 'do',
         path: 'both',
+        // A crop outside the ends' ranges is told which way it missed
+        // (core.js cropWhy), never by a number.
+        no: 'why',
         check: {
           kind: 'changed',
           target: 'segue',
@@ -602,6 +718,13 @@ export const GUIDES = [
           min: [55, 72],
           max: [78, 95],
         },
+      },
+      {
+        id: 'window-why',
+        kind: 'choose',
+        path: 'both',
+        options: ['edges', 'wide', 'narrow'],
+        correct: 'edges',
       },
       {
         id: 'members',
@@ -614,6 +737,7 @@ export const GUIDES = [
         kind: 'answer',
         uses: ['describe'],
         path: 'both',
+        after: 'predict-rv',
         show: 'rv',
         expect: { answer: 'memberRv', tolerance: 0.1 },
       },
@@ -965,18 +1089,58 @@ const withUnit = (h, v, unit) =>
  * `rows` its label and value pairs.
  */
 export const SHOWS = {
+  // All four measured the same way, set beside what the reader predicted and
+  // the order they put the four in.
   halpha: {
     needs: SPECTRA.map(x => `sdss-${x}`),
-    rows: (c, step, h) =>
-      SPECTRA.map(x => {
+    rows: (c, step, h) => {
+      const ews = SPECTRA.map(x => {
         const o = c.observation(`sdss-${x}`);
-        if (!o) return [h.target(`sdss-${x}`), h.t('gd.show.notOpened')];
-        const r = halphaOf(o);
-        return [
-          h.target(`sdss-${x}`),
-          h.t('gd.show.ew', { value: h.fmt(r.ew), error: h.fmt(r.ewError) }),
-        ];
-      }),
+        return o ? halphaOf(o) : null;
+      });
+      const order = SPECTRA.map((x, i) => [x, ews[i]?.ew])
+        .filter(([, v]) => Number.isFinite(v))
+        .sort((p, q) => q[1] - p[1])
+        .map(([x]) => x.toUpperCase());
+      return [
+        [h.t('gd.show.yourStrongest'), h.chose('predict-lines') ?? '—'],
+        [h.t('gd.show.yourOrder'), h.chose('rank-order') ?? '—'],
+        [
+          h.t('gd.show.measuredOrder'),
+          order.length === SPECTRA.length ? order.join(', ') : '—',
+        ],
+        ...SPECTRA.map((x, i) => {
+          const r = ews[i];
+          if (!r) return [h.target(`sdss-${x}`), h.t('gd.show.notOpened')];
+          return [
+            h.target(`sdss-${x}`),
+            h.t('gd.show.ew', { value: h.fmt(r.ew), error: h.fmt(r.ewError) }),
+          ];
+        }),
+      ];
+    },
+  },
+  // The A star's template values (not measured), and the velocity the reader
+  // measured: nothing the reader has not read from their own measurement.
+  halo: {
+    rows: (c, step, h) => {
+      const s = ADOPTED.pipeline.stars.a;
+      return [
+        [
+          h.t('gd.show.haloTemplate'),
+          h.t('gd.show.pipelineStar', {
+            type: s.type,
+            teff: s.teff,
+            logg: h.fmt(s.logg),
+            feh: h.fmt(s.feh),
+          }),
+        ],
+        [
+          h.t('gd.show.yourVelocity'),
+          withUnit(h, c.quantity('halpha', 'velocity'), 'km/s'),
+        ],
+      ];
+    },
   },
   pipeline: {
     rows: (c, step, h) =>

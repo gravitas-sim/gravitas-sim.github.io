@@ -6,11 +6,6 @@
 // =============================================================================
 
 export const ES_EXOPLANET = {
-  // Said by the runner where a step follows a prediction (`after`) or replaces
-  // an earlier one (`retired`): the suite that uses them carries the words.
-  'gd.beside': 'Elegiste «{chose}»; tu resultado es {value}.',
-  'gd.earlier':
-    'Respondido en una versión anterior, que preguntaba: {was} Tu respuesta fue «{answer}».',
   'gd.target.hd209458': 'la curva de luz de HD 209458',
   'gd.target.hd209458-aperture': 'la imagen de la apertura de HD 209458',
   'gd.target.kepler13-sap': 'la curva de luz recogida (SAP) de Kepler-13',

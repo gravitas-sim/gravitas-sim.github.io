@@ -55,6 +55,7 @@ const KINDS = ['read', 'do', 'answer', 'choose'];
 const CHECKS = ['opened', 'measured', 'folded', 'changed'];
 const SHOWS = [
   'halpha',
+  'halo',
   'pipeline',
   'core',
   'rings',
@@ -451,6 +452,267 @@ describe('the reference run against the literature', () => {
 });
 
 // --- The runner -----------------------------------------------------------------------
+
+// --- The measured spectra, the ranking and the reader's own window ----------------------
+
+describe('the reader decides: the spectra, their order and the velocity window', () => {
+  let run;
+  beforeAll(async () => {
+    run = { observations: await R.openTargets(G.TARGETS) };
+  }, 120_000);
+  const guide = id => G.GUIDES.find(g => g.id === id);
+  const step = (g, id) => guide(g).steps.find(s => s.id === id);
+  // A workspace holding what the reader's own work left, as evaluateCheck reads it.
+  const node = (observation, ew) => ({
+    tool: 'line',
+    status: 'current',
+    input: { observation: G.TARGETS[observation].observation },
+    params: { rest: 6564.6 },
+    quantities: [{ id: 'ew', value: ew }],
+  });
+  // The answer context after steps passed with these quantities.
+  const after = (done, observations = {}) =>
+    C.answerContext({
+      evidence: id => done[id],
+      observation: t => observations[t],
+    });
+  const measured = (ew, band = 0.66) => ({
+    halpha: { quantities: [{ id: 'ew', value: ew.a }] },
+    'halpha-g': { quantities: [{ id: 'ew', value: ew.g }] },
+    'halpha-k': { quantities: [{ id: 'ew', value: ew.k }] },
+    tio5: { quantities: [{ id: 'index', value: band }] },
+  });
+
+  test('`after` points at an earlier prediction of its own guide, on every path, in this suite too', () => {
+    let links = 0;
+    for (const g of G.GUIDES)
+      for (const p of G.PATHS) {
+        const list = G.stepsOn(g, p);
+        list.forEach((s, i) => {
+          if (!s.after) return;
+          links++;
+          const at = list.findIndex(x => x.id === s.after);
+          expect({ step: s.id, before: at >= 0 && at < i }).toEqual({
+            step: s.id,
+            before: true,
+          });
+          expect(list[at].kind).toBe('choose');
+          expect(list[at].correct).toBeNull();
+          // A choice's `.ok` is not given a value to say beside the prediction.
+          expect(s.kind).toBe('answer');
+        });
+      }
+    // pop-members' rv, on both paths.
+    expect(links).toBe(2);
+    for (const k of ['gd.beside', 'gd.earlier']) {
+      expect(EN_RUNNER).toHaveProperty([k]);
+      expect(ES_RUNNER).toHaveProperty([k]);
+    }
+  });
+
+  test('pop-spectra: the reader measures H-alpha in the A, G and K stars by hand, on the same preset', () => {
+    const list = G.stepsOn(guide('pop-spectra'), 'intro');
+    const ids = list.map(s => s.id);
+    for (const x of ['a', 'g', 'k']) {
+      const id = x === 'a' ? 'halpha' : `halpha-${x}`;
+      const s = list.find(y => y.id === id);
+      expect(s.kind).toBe('do');
+      expect(s.check).toMatchObject({
+        kind: 'measured',
+        target: `sdss-${x}`,
+        tool: 'line',
+        params: { rest: 6564.6 },
+        quantity: 'ew',
+      });
+      // The spectrum is opened before it is measured.
+      expect(ids.indexOf(`open-${x}`)).toBeLessThan(ids.indexOf(id));
+    }
+    // The ranking comes after every measurement it rests on, the panel after it.
+    for (const id of ['halpha', 'halpha-g', 'halpha-k', 'tio5'])
+      expect(ids.indexOf(id)).toBeLessThan(ids.indexOf('rank-order'));
+    expect(ids.indexOf('rank-order')).toBeLessThan(ids.indexOf('rank-driver'));
+    // Only the step after the ranking shows the page's own four.
+    expect(list.filter(s => s.show === 'halpha').map(s => s.id)).toEqual([
+      'rank-driver',
+    ]);
+    // The reader's measurements pass; a measurement of another star does not.
+    const w = {
+      source: { id: G.TARGETS['sdss-g'].observation },
+      changes: [],
+      fits: [],
+      nodes: [node('sdss-g', 3.07)],
+    };
+    expect(
+      C.evaluateCheck(step('pop-spectra', 'halpha-g').check, w, G.TARGETS).ok
+    ).toBe(true);
+    expect(
+      C.evaluateCheck(step('pop-spectra', 'halpha-k').check, w, G.TARGETS)
+    ).toMatchObject({ ok: false, why: 'noMeasurement' });
+    expect(
+      C.evaluateCheck(
+        step('pop-spectra', 'halpha-g').check,
+        { ...w, nodes: [node('sdss-g', 12)] },
+        G.TARGETS
+      )
+    ).toMatchObject({ ok: false, why: 'outside' });
+  });
+
+  test('the ranking is graded from the reader’s own widths and the M star’s band, and the page’s panel confirms it', () => {
+    const rank = step('pop-spectra', 'rank-order');
+    const want = done => C.correctOption(G.SUITE, after(done), rank);
+    // The reader's measurements (the reference run's, near enough).
+    expect(want(measured({ a: 7.0, g: 3.1, k: 1.5 }))).toBe('agkm');
+    // Whatever order the reader's own widths give is the answer, not the page's.
+    expect(want(measured({ a: 4.1, g: 4.4, k: 1.5 }))).toBe('gakm');
+    // No band, no place for the M star: not worked out (the runner says so).
+    expect(want(measured({ a: 7, g: 3.1, k: 1.5 }, 0.96))).toBeUndefined();
+    // A measurement the reader has not made yet is not worked out either.
+    expect(want({})).toBeUndefined();
+    // The page's panel orders the four itself, from the spectra, and says what
+    // the reader chose before it (the prediction and the ranking).
+    const rows = G.SHOWS.halpha.rows(
+      C.answerContext({
+        evidence: () => null,
+        observation: t => run.observations[t],
+      }),
+      {},
+      {
+        t: k => k,
+        fmt: v => String(v),
+        target: id => id,
+        chose: id =>
+          ({ 'predict-lines': 'A star', 'rank-order': 'A, G, K, M' })[id],
+      }
+    );
+    expect(Object.fromEntries(rows)).toMatchObject({
+      'gd.show.yourStrongest': 'A star',
+      'gd.show.yourOrder': 'A, G, K, M',
+      'gd.show.measuredOrder': 'A, G, K, M',
+    });
+  });
+
+  test('the halo step shows the template values as templates and the velocity from the reader’s measurement only', () => {
+    const h = {
+      t: (k, v) => (v ? `${k} ${JSON.stringify(v)}` : k),
+      fmt: v => String(v),
+    };
+    const rows = done =>
+      Object.fromEntries(G.SHOWS.halo.rows(after(done), {}, h));
+    expect(rows({})['gd.show.yourVelocity']).toBe('—');
+    expect(
+      rows({ halpha: { quantities: [{ id: 'velocity', value: -240.5 }] } })[
+        'gd.show.yourVelocity'
+      ]
+    ).toBe('-240.5 km/s');
+    expect(rows({})['gd.show.haloTemplate']).toContain('A1V');
+  });
+
+  test('no step hands over the premise it asks about before the reader acts', () => {
+    const words = (lang, key) =>
+      (lang === 'en' ? EN_POPULATIONS : ES_POPULATIONS)[key];
+    for (const lang of ['en', 'es']) {
+      // The gravity and halo steps no longer say how much lower the gravity is,
+      // how fast the star moves or what the disk's stars are like.
+      const body = [
+        words(lang, 'gd.pop-spectra.gravity-size.text'),
+        words(lang, 'gd.pop-spectra.halo-where.text'),
+        words(lang, 'gd.pop-spectra.halo-clues.text'),
+        words(lang, 'gd.pop-spectra.rank-order.text'),
+        words(lang, 'gd.pop-spectra.rank-driver.text'),
+      ].join('\n');
+      expect(body).not.toMatch(
+        /\b240\b|1[,.]67|diez veces|ten times|tenth|décima/i
+      );
+      expect(body).not.toMatch(/disk.*metal|disco.*metal/i);
+      // The window's ends and the velocity it centers on are not said in the
+      // crop step, in either language.
+      expect(words(lang, 'gd.pop-members.crop.text')).not.toMatch(
+        /\d|\b(?:65|75|85)\b/
+      );
+    }
+    // pop-cmd: the color step no longer asks for a plot it cannot check, and
+    // the why-bright step no longer says that the camera saturates.
+    for (const lang of ['en', 'es']) {
+      expect(words(lang, 'gd.pop-cmd.why-bright.text')).not.toMatch(
+        /saturat|satura\b|se satura/i
+      );
+      expect(words(lang, 'gd.pop-cmd.color.text')).not.toMatch(
+        /plot g up|g en vertical/i
+      );
+    }
+  });
+
+  test('pop-members: a window outside the ends’ ranges is told which way it missed, never a number; one inside passes', () => {
+    const crop = step('pop-members', 'crop');
+    expect(crop.no).toBe('why');
+    const w = (min, max) => ({
+      source: { id: G.TARGETS.segue.observation },
+      changes: [{ op: 'crop', column: 'rv', min, max }],
+      nodes: [],
+      fits: [],
+    });
+    const why = (min, max) =>
+      C.evaluateCheck(crop.check, w(min, max), G.TARGETS);
+    // Inside the check windows as written ([55, 72] and [78, 95]), the whole range.
+    for (const [min, max] of [
+      [55, 78],
+      [72, 95],
+      [65, 85],
+      [60, 90],
+    ])
+      expect(why(min, max).ok).toBe(true);
+    expect(why(73, 90)).toMatchObject({ ok: false, why: 'cropNarrow' });
+    expect(why(65, 77)).toMatchObject({ ok: false, why: 'cropNarrow' });
+    expect(why(50, 90)).toMatchObject({ ok: false, why: 'cropWide' });
+    expect(why(65, 100)).toMatchObject({ ok: false, why: 'cropWide' });
+    expect(why(76, 100)).toMatchObject({ ok: false, why: 'cropShifted' });
+    expect(
+      C.evaluateCheck(crop.check, { ...w(0, 0), changes: [] }, G.TARGETS)
+    ).toMatchObject({ ok: false, why: 'noChange' });
+    // The latest crop of the column is the one that is read.
+    expect(
+      C.evaluateCheck(
+        crop.check,
+        {
+          ...w(0, 0),
+          changes: [
+            { op: 'crop', column: 'rv', min: 40, max: 120 },
+            { op: 'crop', column: 'rv', min: 74, max: 90 },
+          ],
+        },
+        G.TARGETS
+      ).why
+    ).toBe('cropNarrow');
+    // Each message exists in both languages, carries no digit, and so no value.
+    for (const k of ['noChange', 'cropNarrow', 'cropWide', 'cropShifted']) {
+      for (const lang of [EN_POPULATIONS, ES_POPULATIONS])
+        expect(lang[`gd.pop-members.crop.no.${k}`]).toEqual(
+          expect.stringMatching(/^[^\d]+$/)
+        );
+    }
+  });
+
+  test('pop-members: every answer is worked out from the reader’s own crop, as the filter tool keeps it', () => {
+    const seg = run.observations.segue;
+    const of = (min, max) =>
+      after({ crop: { op: 'crop', column: 'rv', min, max } }, { segue: seg });
+    const narrow = of(70, 80);
+    const wide = of(60, 90);
+    const n = G.ANSWERS.memberCount(narrow);
+    const m = G.ANSWERS.memberCount(wide);
+    expect(n).toBeGreaterThan(20);
+    expect(m).toBeGreaterThan(n);
+    // The median velocity of the stars kept, from the column itself.
+    const rv = seg.columns.find(c => c.id === 'rv').values;
+    const kept = Array.from(rv).filter(v => v >= 70 && v <= 80);
+    expect(n).toBe(kept.length);
+    expect(Math.abs(G.ANSWERS.memberRv(narrow) - 75)).toBeLessThan(5);
+    // The field counted beside the window follows the window.
+    expect(G.ANSWERS.fieldInWindow(narrow)).not.toBe(
+      G.ANSWERS.fieldInWindow(wide)
+    );
+  });
+});
 
 describe('the runner', () => {
   test('a guide of the second suite walked in the page: a change checked, a count answered', async () => {

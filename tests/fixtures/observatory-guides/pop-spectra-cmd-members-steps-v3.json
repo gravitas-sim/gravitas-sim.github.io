@@ -1,0 +1,227 @@
+{
+  "note": "The steps of pop-spectra, pop-cmd and pop-members as the 3.0 build shipped them (js/observatory/guides/populations.js before the revision): id, kind, path, options, correct. tests/compat/populationsRevisions.test.js holds the current guides to them.",
+  "guides": {
+    "pop-spectra": {
+      "minutes": {
+        "intro": 15,
+        "advanced": 20
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "predict-lines",
+          "kind": "choose",
+          "path": "both",
+          "options": ["a", "g", "k", "m"],
+          "correct": null
+        },
+        {
+          "id": "open-a",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "halpha",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "ew",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "rank",
+          "kind": "choose",
+          "path": "both",
+          "options": ["temperature", "composition", "distance"],
+          "correct": "temperature"
+        },
+        {
+          "id": "open-m",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "tio5",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "tio5-value",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "velocity",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "gravity",
+          "kind": "choose",
+          "path": "both",
+          "options": ["dwarf", "larger", "cannot"],
+          "correct": "larger"
+        },
+        {
+          "id": "halo",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["disk", "halo", "cannot"],
+          "correct": "halo"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    },
+    "pop-cmd": {
+      "minutes": {
+        "intro": 20,
+        "advanced": 30
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "color",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "predict-core",
+          "kind": "choose",
+          "path": "both",
+          "options": ["most", "even", "fewest"],
+          "correct": null
+        },
+        {
+          "id": "radius",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "core",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "why-core",
+          "kind": "choose",
+          "path": "both",
+          "options": ["none", "crowding", "dust"],
+          "correct": "crowding"
+        },
+        {
+          "id": "field",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "bright",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "why-bright",
+          "kind": "choose",
+          "path": "both",
+          "options": ["none", "saturated", "far"],
+          "correct": "saturated"
+        },
+        {
+          "id": "faint",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    },
+    "pop-members": {
+      "minutes": {
+        "intro": 20,
+        "advanced": 30
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "predict-rv",
+          "kind": "choose",
+          "path": "both",
+          "options": ["one", "spread", "two"],
+          "correct": null
+        },
+        {
+          "id": "crop",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "members",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "rv",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "field",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "feh",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "feh-why",
+          "kind": "choose",
+          "path": "both",
+          "options": ["segue", "apogee", "systematics"],
+          "correct": "systematics"
+        },
+        {
+          "id": "giants",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    }
+  }
+}

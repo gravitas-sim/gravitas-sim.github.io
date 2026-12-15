@@ -182,10 +182,27 @@ export function evaluateCheck(check, w, targets) {
     const found = [...(w.changes || [])]
       .reverse()
       .find(c => c.op === check.op && changeMatches(c, check));
-    if (!found) return { ok: false, why: 'noChange' };
+    if (!found) return { ok: false, why: cropWhy(w.changes, check) };
     return { ok: true, evidence: found, value: null };
   }
   return { ok: false, why: 'unknown' };
+}
+
+/**
+ * Why a crop check was missed: no crop of the column (`noChange`), or the
+ * latest one that cuts into the range an end may take (`cropNarrow`), lets
+ * more in than the ranges allow (`cropWide`) or does both (`cropShifted`).
+ * Never a number: a reader finds the ends from the data.
+ */
+function cropWhy(changes, check) {
+  if (check.op !== 'crop') return 'noChange';
+  const c = [...(changes || [])]
+    .reverse()
+    .find(x => x.op === 'crop' && x.column === check.column);
+  if (!c) return 'noChange';
+  const cuts = c.min > check.min[1] || c.max < check.max[0];
+  const lets = c.min < check.min[0] || c.max > check.max[1];
+  return cuts && lets ? 'cropShifted' : cuts ? 'cropNarrow' : 'cropWide';
 }
 
 /**
