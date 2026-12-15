@@ -61,12 +61,10 @@ describe('the shipped course packs', () => {
       const facts = await courseFacts(pack, {
         load: lid => loadInvestigation(lid, 'en'),
       });
-      // The course item for Populations I and II, which moved into Two Clusters, Two Ages, is
-      // reviewed (status "retired") until the course prompt withdraws it (maintainer decision, 2026-11-28).
+      // No item names an investigation that moved into another: the courses
+      // were revised when the consolidated ones left (maintainer decision, 2026-11-28).
       const bad = auditCourse(pack, facts).filter(
-        f =>
-          !['guide', 'licenseNotStated'].includes(f.code) &&
-          !(f.code === 'review' && f.vars?.status === 'retired')
+        f => !['guide', 'licenseNotStated'].includes(f.code)
       );
       expect(bad).toEqual([]);
       for (const x of textsOf(pack))

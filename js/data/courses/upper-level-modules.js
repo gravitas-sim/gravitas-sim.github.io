@@ -13,7 +13,7 @@ export const UPPER_LEVEL_MODULES = {
   format: ID_COURSE_PACK,
   formatVersion: 2,
   id: 'upper-level-modules',
-  version: '1.7.0',
+  version: '2.0.0',
   gravitas: '1.0.0',
   locales: ['en', 'es'],
   pinning: 'compatible',
@@ -24,9 +24,9 @@ export const UPPER_LEVEL_MODULES = {
     esOf: '84609b2b',
   },
   summary: {
-    en: 'Eight stand-alone units for upper-level courses: celestial mechanics, stellar astrophysics, galactic dynamics, exoplanet science, time-domain astronomy, cosmology, the statistics of surveys and computation. Each unit has its own objectives, runs at the advanced depth where an investigation offers one, and can be set alone or in any order after its prerequisite. The celestial mechanics unit takes four of the 3-D lab’s investigations and the mission lab’s three as optional items.',
-    es: 'Ocho unidades independientes para cursos de nivel superior: mecánica celeste, astrofísica estelar, dinámica galáctica, ciencia de exoplanetas, astronomía del dominio temporal, cosmología, estadística de sondeos y cálculo. Cada unidad tiene sus propios objetivos, se hace en la profundidad avanzada donde la investigación la ofrece y puede asignarse sola o en cualquier orden tras su requisito. La unidad de mecánica celeste toma cuatro investigaciones del laboratorio 3D y las tres del laboratorio de misiones como elementos opcionales.',
-    esOf: '1cdd587a',
+    en: 'Eight stand-alone units for upper-level courses: celestial mechanics, stellar astrophysics, galactic dynamics, exoplanet science, time-domain astronomy, cosmology, the statistics of surveys and computation. Each unit has its own objectives, runs at the advanced depth where an investigation offers one, and can be set alone or in any order after its prerequisite. The celestial mechanics unit takes four of the 3-D lab’s investigations and the mission lab’s three as optional items. Times are estimates, not timed with a class.',
+    es: 'Ocho unidades independientes para cursos de nivel superior: mecánica celeste, astrofísica estelar, dinámica galáctica, ciencia de exoplanetas, astronomía del dominio temporal, cosmología, estadística de sondeos y cálculo. Cada unidad tiene sus propios objetivos, se hace en la profundidad avanzada donde la investigación la ofrece y puede asignarse sola o en cualquier orden tras su requisito. La unidad de mecánica celeste toma cuatro investigaciones del laboratorio 3D y las tres del laboratorio de misiones como elementos opcionales. Los tiempos son estimaciones, no medidos con una clase.',
+    esOf: '8ea7f23e',
   },
   audience: {
     en: 'Upper-level astronomy or physics majors with calculus and a first course in mechanics, who have read an introductory astronomy text such as OpenStax Astronomy 2e: the units assume its chapters on orbits, light, stars, galaxies and the Solar System as background.',
@@ -195,7 +195,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['mechanics'],
           needs: ['hohmann-transfer', 'when-orbits-lock'],
           pin: {
-            fp: 'ebd60a87',
+            fp: 'bc2160c2',
             n: 20,
           },
         },
@@ -396,11 +396,11 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'reading',
           path: 'advanced',
           minutes: 60,
-          objectives: [],
+          objectives: ['mechanics'],
           title: {
-            en: 'Astronomy 2e, chapter 3: Orbits and Gravity',
-            es: 'Astronomy 2e, capítulo 3: Órbitas y gravedad (en inglés)',
-            esOf: '58a3b8aa',
+            en: 'Reading: Astronomy 2e, chapter 3: Orbits and Gravity',
+            es: 'Lectura: Astronomy 2e, capítulo 3: Órbitas y gravedad (en inglés)',
+            esOf: '77b7fdf6',
           },
           cite: {
             authors:
@@ -412,14 +412,14 @@ export const UPPER_LEVEL_MODULES = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Gravitas has no investigation yet for choosing a launch window over a whole grid of departure and arrival dates, for a mission’s full budget of velocity changes, for a rendezvous or a gravity assist flown on the real ephemeris, or for measuring how far and how slowly a resonant angle swings, how orbits precess over long times, or how long a Kozai-Lidov cycle takes. The methods that would carry them did not pass all of their tests, so none is offered. The launch window and Resonant pairs above are the investigations that exist; sections 3.5 and 3.6 of this chapter are the reading for spacecraft and for more than two bodies.',
-            es: 'Gravitas aún no tiene una investigación para elegir una ventana de lanzamiento sobre toda una malla de fechas de salida y de llegada, para el presupuesto completo de cambios de velocidad de una misión, para un encuentro o una asistencia gravitatoria volados con las efemérides reales, ni para medir cuánto y con qué lentitud oscila un ángulo resonante, cómo precesan las órbitas a lo largo de mucho tiempo o cuánto dura un ciclo de Kozai-Lidov. Los métodos que servirían para ello no pasaron todas sus pruebas, así que no se ofrece ninguna. Arriba, La ventana de lanzamiento y Pares resonantes son las investigaciones que existen; las secciones 3.5 y 3.6 de este capítulo son la lectura sobre las naves espaciales y sobre más de dos cuerpos.',
-            esOf: '6b60a03b',
+            en: 'This chapter covers orbits and gravity; sections 3.5 and 3.6 cover spacecraft and more than two bodies. The investigations above already cover part of it: The launch window finds the cheapest day to leave for Mars on JPL’s ephemeris and reads its C3 and arrival speed, Meeting the depot flies a rendezvous in Earth orbit, Resonant pairs measures how far and how long a resonant angle swings, and A distant third body follows the largest eccentricity of a Kozai-Lidov cycle. Gravitas also has a method for a mission’s window and budget on the real ephemeris, but it stops short of a full investigation, so no investigation totals a mission’s whole budget of velocity changes from launch to capture or times a Kozai-Lidov cycle. That is what this reading adds.',
+            es: 'Este capítulo trata de las órbitas y la gravedad; las secciones 3.5 y 3.6 tratan de las naves espaciales y de más de dos cuerpos. Las investigaciones de arriba ya cubren una parte: La ventana de lanzamiento halla el día más barato para salir hacia Marte con las efemérides de JPL y lee su C3 y su velocidad de llegada, El encuentro con el depósito vuela un encuentro en órbita terrestre, Pares resonantes mide cuánto y durante cuánto tiempo oscila un ángulo resonante, y Un tercer cuerpo lejano sigue la mayor excentricidad de un ciclo de Kozai-Lidov. Gravitas también tiene un método de ventana y presupuesto de una misión sobre las efemérides reales, pero se queda corto de una investigación completa, así que ninguna investigación suma el presupuesto completo de cambios de velocidad de una misión, del lanzamiento a la captura, ni mide cuánto dura un ciclo de Kozai-Lidov. Eso es lo que añade esta lectura.',
+            esOf: 'a267fecb',
           },
           teacherNote: {
-            en: 'Why each is missing, as recorded: the mission lab’s window-and-budget method (a grid of departure and arrival dates and a ledger of velocity changes) agrees with an independent solver cell for cell, but its cheapest date falls outside the bound committed beforehand around the Hohmann date, and its checks against a published mission summary and against an independent package were not run, so its verdict was C and no panel or investigation is built on it; the investigations on when to leave, what it costs, rendezvous, gravity assist and viewing geometry wait for it. The resonance method (the libration period and amplitude of a resonant angle, slow precession rates) returned C as well: several checks failed, most at the step sizes committed beforehand and others on a defect in the independent reference’s own estimator, the libration of the real Galilean moons is smaller than the short-period terms in the measured angle, and the Kozai-Lidov timescale had no independent reference, so the deeper levels of When Orbits Lock and the investigations on secular motion and on the measured Kozai-Lidov cycle are not built. The mission lab’s investigations and the 3-D lab’s investigations above are what exists; the Library lists them in order as the sequence Spaceflight and the three-dimensional sky.',
-            es: 'Por qué falta cada una, según el registro: el método de ventana y presupuesto del laboratorio de misiones (una malla de fechas de salida y de llegada y un libro de cambios de velocidad) coincide celda a celda con un solucionador independiente, pero su fecha más barata cae fuera del margen fijado de antemano en torno a la fecha de Hohmann, y sus comprobaciones frente a un resumen publicado de una misión y frente a un paquete independiente no se ejecutaron, así que su veredicto fue C y no se construye ningún panel ni investigación sobre él; las investigaciones sobre cuándo salir, cuánto cuesta, el encuentro, la asistencia gravitatoria y la geometría de observación lo esperan. El método de resonancias (el período y la amplitud de libración de un ángulo resonante, las tasas de precesión lenta) también devolvió C: varias comprobaciones fallaron, la mayoría con los pasos fijados de antemano y otras por un defecto del estimador de la propia referencia independiente, la libración de las lunas galileanas reales es menor que los términos de período corto del ángulo medido, y la escala de tiempo de Kozai-Lidov no tuvo referencia independiente, así que no se construyen los niveles más profundos de Cuando las órbitas se enganchan ni las investigaciones sobre el movimiento secular y sobre el ciclo de Kozai-Lidov medido. Arriba, las investigaciones del laboratorio de misiones y las del laboratorio 3D son lo que existe; la Biblioteca las ordena en la secuencia El vuelo espacial y el cielo en tres dimensiones.',
-            esOf: 'f990b701',
+            en: 'An optional reading, not an investigation. The method for a mission’s window and budget on the real ephemeris, with its grid of departure and arrival dates and its ledger of velocity changes, is not offered to students as an investigation. The 3-D lab’s and the mission lab’s investigations above are what is offered; the Library lists them in order as the sequence Spaceflight and the three-dimensional sky.',
+            es: 'Una lectura opcional, no una investigación. El método de ventana y presupuesto de una misión sobre las efemérides reales, con su malla de fechas de salida y de llegada y su registro de cambios de velocidad, no se ofrece a los estudiantes como una investigación. Las investigaciones del laboratorio 3D y del laboratorio de misiones de arriba son lo que se ofrece; la Biblioteca las enumera en orden como la secuencia El vuelo espacial y el cielo en tres dimensiones.',
+            esOf: '1d36b50f',
           },
         },
       ],
@@ -450,8 +450,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['stellar'],
           needs: ['lives-of-stars'],
           pin: {
-            fp: 'be2999dd',
-            n: 9,
+            fp: '70d52819',
+            n: 12,
           },
         },
         {
@@ -462,8 +462,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['stellar'],
           needs: ['inside-a-star'],
           pin: {
-            fp: 'e277b2b4',
-            n: 10,
+            fp: 'd1a9c0df',
+            n: 15,
           },
         },
         {
@@ -474,20 +474,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['stellar'],
           needs: ['inside-a-star'],
           pin: {
-            fp: 'bc570fde',
-            n: 9,
-          },
-        },
-        {
-          id: 'a-stars-life-in-numbers',
-          kind: 'lesson',
-          lesson: 'a-stars-life-in-numbers',
-          depth: 'advanced',
-          objectives: ['stellar'],
-          needs: ['lives-of-stars'],
-          pin: {
-            fp: '7b5ba5a2',
-            n: 6,
+            fp: 'f1a9525f',
+            n: 11,
           },
         },
         {
@@ -497,8 +485,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'core',
           objectives: ['stellar'],
           pin: {
-            fp: '7be525cf',
-            n: 11,
+            fp: '6facc345',
+            n: 13,
           },
         },
         {
@@ -528,13 +516,12 @@ export const UPPER_LEVEL_MODULES = {
         {
           id: 'spectra-tell-temperature-and-gravity',
           kind: 'lesson',
-          lesson: 'spectra-tell-temperature-and-gravity',
-          depth: 'advanced',
+          lesson: 'a-universe-of-stars',
           objectives: ['stellar'],
           needs: ['what-a-spectrum-is-made-of'],
           pin: {
-            fp: 'e9290483',
-            n: 6,
+            fp: 'b0b1e010',
+            n: 37,
           },
         },
         {
@@ -544,8 +531,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'core',
           objectives: ['stellar'],
           pin: {
-            fp: '8c0289af',
-            n: 7,
+            fp: '0012f3e9',
+            n: 8,
           },
         },
         {
@@ -556,7 +543,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['stellar'],
           needs: ['from-star-to-remnant'],
           pin: {
-            fp: 'fdb2ac9c',
+            fp: 'cf97b811',
             n: 6,
           },
         },
@@ -565,8 +552,13 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'dataset',
           path: 'advanced',
           minutes: 30,
-          objectives: [],
+          objectives: ['stellar'],
           dataset: 'mist-isochrones',
+          studentNote: {
+            en: 'MIST isochrones in the SDSS bands: a model, not an observation. Task: draw the isochrones for one metallicity at several ages, with the guided investigation “4. Ages from models” in the Observatory. Question: how far does the main-sequence turnoff move as the age changes, and how can a change in metallicity be told from a change in age?',
+            es: 'Isócronas de MIST en las bandas de SDSS: un modelo, no una observación. Qué hacer: dibuja las isócronas de una metalicidad a varias edades, con la investigación guiada “4. Edades a partir de modelos” del Observatorio. Pregunta: ¿cuánto se mueve el punto de salida de la secuencia principal al cambiar la edad y cómo se distingue un cambio de metalicidad de un cambio de edad?',
+            esOf: '20449850',
+          },
         },
       ],
     },
@@ -585,8 +577,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['galactic'],
           pin: {
-            fp: '07937a42',
-            n: 10,
+            fp: '87b1aa67',
+            n: 12,
           },
         },
         {
@@ -597,8 +589,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['galactic'],
           needs: ['the-suns-motion'],
           pin: {
-            fp: '7b5244c3',
-            n: 12,
+            fp: 'f0f19913',
+            n: 14,
           },
         },
         {
@@ -621,8 +613,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['astrometry'],
           needs: ['how-far-and-how-sure'],
           pin: {
-            fp: '92378a26',
-            n: 8,
+            fp: '1dd2d3cb',
+            n: 9,
           },
         },
         {
@@ -632,8 +624,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['galactic'],
           pin: {
-            fp: 'af2cdbff',
-            n: 33,
+            fp: '57feb9f5',
+            n: 31,
           },
         },
         {
@@ -642,8 +634,8 @@ export const UPPER_LEVEL_MODULES = {
           lesson: 'bending-light',
           objectives: ['galactic'],
           pin: {
-            fp: 'ea95adb8',
-            n: 8,
+            fp: 'bb4d4211',
+            n: 11,
           },
         },
         {
@@ -654,8 +646,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['galactic'],
           needs: ['bending-light'],
           pin: {
-            fp: 'fbcb7c5a',
-            n: 9,
+            fp: '718b93dd',
+            n: 10,
           },
         },
         {
@@ -663,8 +655,13 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'dataset',
           path: 'advanced',
           minutes: 30,
-          objectives: [],
+          objectives: ['galactic'],
           dataset: 'milky-way-rotation-curve',
+          studentNote: {
+            en: 'The Milky Way’s rotation curve (Bhattacharjee and others, 2014), in three sets that assume different distances and speeds for the Sun. Task: plot the circular speed against the distance from the Galactic center for one set, as in the investigation The Rotating Disk. Question: does the curve stay flat or fall beyond 25 kpc, and does the answer change with the set you chose?',
+            es: 'La curva de rotación de la Vía Láctea (Bhattacharjee y otros, 2014), en tres conjuntos que suponen distintas distancias y velocidades del Sol. Qué hacer: representa la velocidad circular frente a la distancia al centro galáctico para un conjunto, como en la investigación El disco que gira. Pregunta: ¿la curva se mantiene plana o desciende más allá de 25 kpc, y cambia la respuesta con el conjunto que elegiste?',
+            esOf: '2077e403',
+          },
           teacherNote: {
             en: 'This dataset has no stated license; credit the makers in anything you share.',
             es: 'Este conjunto de datos no declara licencia; reconoce a sus autores en todo lo que compartas.',
@@ -676,11 +673,11 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'reading',
           path: 'advanced',
           minutes: 60,
-          objectives: [],
+          objectives: ['galactic'],
           title: {
-            en: 'Astronomy 2e, chapter 25: The Milky Way Galaxy',
-            es: 'Astronomy 2e, capítulo 25: La Vía Láctea (en inglés)',
-            esOf: '7d9741fc',
+            en: 'Reading: Astronomy 2e, chapter 25: The Milky Way Galaxy',
+            es: 'Lectura: Astronomy 2e, capítulo 25: La Vía Láctea (en inglés)',
+            esOf: '584fac78',
           },
           cite: {
             authors:
@@ -692,14 +689,14 @@ export const UPPER_LEVEL_MODULES = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Gravitas has no investigation yet for the Galaxy’s center and spiral arms, its stellar populations and history, a satellite falling in, or mapping with 21-cm lines. The methods that would carry some of them did not pass their tests or are held back, so none is offered; this chapter is the reading for the whole Galaxy.',
-            es: 'Gravitas aún no tiene una investigación sobre el centro y los brazos espirales de la Galaxia, sus poblaciones estelares y su historia, un satélite que cae, ni sobre el mapeo con las líneas de 21 cm. Los métodos que servirían para algunos no pasaron sus pruebas o se mantienen en reserva, así que no se ofrece ninguno; este capítulo es la lectura para la Galaxia entera.',
-            esOf: 'a9e3e116',
+            en: 'This chapter covers the Galaxy as a whole: its center and spiral arms, its stellar populations and history, a satellite falling in, and mapping with 21-cm lines. Look for how each is learned from motions and light. The investigations in this unit cover the Sun’s motion, the rotation curve, the mass it implies and lensing; Gravitas has no investigation on the other topics, so this chapter is the reading for the whole Galaxy.',
+            es: 'Este capítulo trata de la Galaxia como un todo: su centro y sus brazos espirales, sus poblaciones estelares y su historia, un satélite que cae y el mapeo con las líneas de 21 cm. Fíjate en cómo se conoce cada uno por los movimientos y la luz. Las investigaciones de esta unidad cubren el movimiento del Sol, la curva de rotación, la masa que implica y las lentes; Gravitas no tiene una investigación sobre los demás temas, así que este capítulo es la lectura para la Galaxia entera.',
+            esOf: '9c9eef4a',
           },
           teacherNote: {
-            en: 'Why each is missing, as recorded: moving groups were tried in one moving-cluster comparison, whose gate returned verdict C and whose follow-up returned C again, and its Part B was not run, so no moving-cluster distance and no panel are offered; the four kinematic methods (Oort constants, velocity dispersions by metallicity, the Toomre diagram, the solar-motion drift) each got verdict C at their gate; the rotation-curve decomposition has a kernel with failing legs and no panel; a satellite falling in waits on the dynamics gate, which returned C, and the analytic cluster investigation is not built; 21-cm has a kernel and no authentic data; the center, the arms and the Galaxy’s history have no catalog or cited map fetched under a recorded rights decision.',
-            es: 'Por qué falta cada uno, según el registro: los grupos en movimiento se probaron en una comparación de cúmulo en movimiento, cuya puerta devolvió el veredicto C y cuyo seguimiento devolvió C de nuevo, y su Parte B no se ejecutó, así que no se ofrece ninguna distancia por cúmulo en movimiento ni ningún panel; los cuatro métodos cinemáticos (constantes de Oort, dispersiones de velocidad por metalicidad, el diagrama de Toomre, la deriva del movimiento solar) recibieron el veredicto C en su puerta; la descomposición de la curva de rotación tiene un núcleo con tramos fallidos y ningún panel; un satélite que cae espera a la puerta de dinámica, que devolvió C, y la investigación analítica del cúmulo no está construida; los 21 cm tienen un núcleo y ningún dato auténtico; el centro, los brazos y la historia de la Galaxia no tienen un catálogo ni un mapa citado obtenidos con una decisión de derechos registrada.',
-            esOf: '588e744a',
+            en: 'An optional reading. The investigations above cover the Sun’s motion, the rotation curve and its mass model, the distance and selection of Gaia stars, and lensing; the center, the arms, the Galaxy’s history, moving groups, a satellite falling in and 21-cm mapping are not offered as investigations.',
+            es: 'Una lectura opcional. Las investigaciones de arriba cubren el movimiento del Sol, la curva de rotación y su modelo de masa, la distancia y la selección de las estrellas de Gaia, y las lentes; el centro, los brazos, la historia de la Galaxia, los grupos en movimiento, un satélite que cae y el mapeo en 21 cm no se ofrecen como investigaciones.',
+            esOf: 'ad85decf',
           },
         },
       ],
@@ -719,8 +716,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['exo'],
           pin: {
-            fp: '8908fdd2',
-            n: 29,
+            fp: '6a329d4d',
+            n: 30,
           },
         },
         {
@@ -730,8 +727,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['transit-photometry'],
           pin: {
-            fp: '480cbfeb',
-            n: 38,
+            fp: '306a4df0',
+            n: 39,
           },
         },
         {
@@ -787,7 +784,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['radial-velocity'],
           pin: {
-            fp: '72cd32da',
+            fp: 'c95ec763',
             n: 7,
           },
         },
@@ -799,7 +796,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['transit-photometry'],
           pin: {
-            fp: 'd8fb5b49',
+            fp: '25a16783',
             n: 7,
           },
         },
@@ -811,8 +808,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['how-many-earths'],
           pin: {
-            fp: 'bfccdc44',
-            n: 7,
+            fp: '4aa9925d',
+            n: 8,
           },
         },
         {
@@ -835,7 +832,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['design-the-schedule'],
           pin: {
-            fp: '3dd8daeb',
+            fp: '2ef5a82f',
             n: 6,
           },
         },
@@ -847,8 +844,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['what-is-it-made-of', 'planet-or-not'],
           pin: {
-            fp: '00298dc1',
-            n: 6,
+            fp: 'aefa6dbb',
+            n: 8,
           },
         },
       ],
@@ -868,7 +865,7 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['time'],
           pin: {
-            fp: 'c665c968',
+            fp: '6ec8728d',
             n: 13,
           },
         },
@@ -892,8 +889,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['time'],
           needs: ['the-beat-of-a-star'],
           pin: {
-            fp: '4cb80430',
-            n: 8,
+            fp: 'e2d18519',
+            n: 9,
           },
         },
         {
@@ -904,8 +901,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['time'],
           needs: ['leavitts-law'],
           pin: {
-            fp: '363c7fb8',
-            n: 8,
+            fp: '94df1734',
+            n: 9,
           },
         },
       ],
@@ -925,8 +922,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['cosmo'],
           pin: {
-            fp: '9c3f4cde',
-            n: 9,
+            fp: 'e8a6a658',
+            n: 10,
           },
         },
         {
@@ -937,7 +934,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['cosmo'],
           needs: ['the-expanding-universe'],
           pin: {
-            fp: 'a8ab6d5a',
+            fp: '848361e2',
             n: 7,
           },
         },
@@ -949,8 +946,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['cosmo'],
           needs: ['standard-candles'],
           pin: {
-            fp: '58414b63',
-            n: 9,
+            fp: 'c3b1fe35',
+            n: 11,
           },
         },
         {
@@ -961,8 +958,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['cosmo'],
           needs: ['the-expanding-universe'],
           pin: {
-            fp: 'ee81ac4a',
-            n: 9,
+            fp: 'f51c21a4',
+            n: 10,
           },
         },
         {
@@ -970,11 +967,11 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'reading',
           path: 'advanced',
           minutes: 90,
-          objectives: [],
+          objectives: ['cosmo'],
           title: {
-            en: 'Astronomy 2e, chapters 20, 26, 27 and 28',
-            es: 'Astronomy 2e, capítulos 20, 26, 27 y 28 (en inglés)',
-            esOf: '272ecf1e',
+            en: 'Reading: Astronomy 2e, chapters 20, 26, 27 and 28',
+            es: 'Lectura: Astronomy 2e, capítulos 20, 26, 27 y 28 (en inglés)',
+            esOf: '19de4dca',
           },
           cite: {
             authors:
@@ -986,14 +983,14 @@ export const UPPER_LEVEL_MODULES = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Gravitas has no investigation yet for the gas and dust between the stars, for a galaxy’s colour and its stars, for dust in a galaxy, for the Local Group, for the shapes of galaxies, for clusters of galaxies, or for active galactic nuclei. The methods that would carry some of them did not pass their tests, or wait for data that has not been supplied, so none is offered; these chapters are the reading for what lies between the stars and for the galaxies themselves.',
-            es: 'Gravitas aún no tiene una investigación sobre el gas y el polvo entre las estrellas, el color de una galaxia y sus estrellas, el polvo en una galaxia, el Grupo Local, las formas de las galaxias, los cúmulos de galaxias ni los núcleos activos de galaxias. Los métodos que servirían para algunos no pasaron sus pruebas o esperan datos que no se han aportado, así que no se ofrece ninguno; estos capítulos son la lectura para lo que hay entre las estrellas y para las propias galaxias.',
-            esOf: '47297899',
+            en: 'These chapters cover the gas and dust between the stars, a galaxy’s color and its stars, the Local Group, the shapes of galaxies, clusters of galaxies and active galactic nuclei. Look for what each tells about how galaxies form and change. The investigations in the cosmology unit cover the expansion of the universe and where galaxies live; Gravitas has no investigation on the topics of these chapters, so they are the reading for what lies between the stars and for the galaxies themselves.',
+            es: 'Estos capítulos tratan del gas y el polvo entre las estrellas, el color de una galaxia y sus estrellas, el Grupo Local, las formas de las galaxias, los cúmulos de galaxias y los núcleos activos de galaxias. Fíjate en lo que dice cada uno de cómo se forman y cambian las galaxias. Las investigaciones de la unidad de cosmología cubren la expansión del universo y dónde viven las galaxias; Gravitas no tiene una investigación sobre los temas de estos capítulos, así que son la lectura para lo que hay entre las estrellas y para las propias galaxias.',
+            esOf: '61c7dc90',
           },
           teacherNote: {
-            en: 'Why each is missing, as recorded: the interstellar-medium line tools (identifying lines, equivalent widths, the Balmer decrement) pass their synthetic tests but have no viewer, no authentic spectrum and no atomic data for plasma diagnostics, so nothing is built on them; the galaxy-spectra tools (a redshift from lines or by correlation, the 4000-angstrom break) have legs that fail, among them a mismatched template that can read as a good redshift, and no galaxy spectra were supplied; the galaxy-morphology tools have failing legs and no image was supplied; the cluster dispersion and mass tools have failing legs and no cluster table was supplied; the mass inside an Einstein radius passes its tests but nothing is built on it, and the time-delay gate returned C; the active-galactic-nucleus tools have failing legs and their luminosity-function gate never ran for want of a catalogue; the Local Group has no table of distances and motions fetched under a recorded rights decision; large-scale structure stays at the counts of Where Galaxies Live because no two-point statistic exists yet. The Expanding Universe, Standard Candles, The Shape of Expansion and Where Galaxies Live above, and the galactic dynamics unit, are the investigations that do exist.',
-            es: 'Por qué falta cada uno, según el registro: las herramientas de líneas del medio interestelar (identificar líneas, anchos equivalentes, el decremento de Balmer) pasan sus pruebas sintéticas pero no tienen visor, espectro auténtico ni datos atómicos para diagnósticos de plasma, así que nada se construye sobre ellas; las herramientas de espectros de galaxias (un corrimiento al rojo por líneas o por correlación, el salto de 4000 angstroms) tienen tramos que fallan, entre ellos una plantilla equivocada que puede leerse como un buen corrimiento, y no se aportaron espectros de galaxias; las herramientas de morfología de galaxias tienen tramos fallidos y no se aportó ninguna imagen; las herramientas de dispersión y masa de cúmulos tienen tramos fallidos y no se aportó ninguna tabla de cúmulos; la masa dentro de un radio de Einstein pasa sus pruebas pero nada se construye sobre ella, y la puerta de los retardos devolvió C; las herramientas de núcleos activos tienen tramos fallidos y su puerta de la función de luminosidad nunca se ejecutó por falta de un catálogo; el Grupo Local no tiene una tabla de distancias y movimientos obtenida con una decisión de derechos registrada; la estructura a gran escala se queda en los recuentos de Dónde viven las galaxias porque aún no existe un estadístico de dos puntos. Arriba, El universo en expansión, Candelas estándar, La forma de la expansión y Dónde viven las galaxias, y la unidad de dinámica galáctica son las investigaciones que sí existen.',
-            esOf: '0b20a16b',
+            en: 'An optional reading. The Expanding Universe, Standard Candles, The Shape of Expansion and Where Galaxies Live above, and the galactic dynamics unit, are the investigations that exist for galaxies; the gas between the stars, a galaxy’s color and dust, the Local Group, the shapes of galaxies, clusters of galaxies and active galactic nuclei are not offered as investigations.',
+            es: 'Una lectura opcional. El universo en expansión, Candelas estándar, La forma de la expansión y Dónde viven las galaxias de arriba, y la unidad de dinámica galáctica, son las investigaciones que existen sobre galaxias; el gas entre las estrellas, el color y el polvo de una galaxia, el Grupo Local, las formas de las galaxias, los cúmulos de galaxias y los núcleos activos de galaxias no se ofrecen como investigaciones.',
+            esOf: '06cdd960',
           },
         },
       ],
@@ -1013,8 +1010,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['claims'],
           pin: {
-            fp: '94a8b464',
-            n: 12,
+            fp: '80030fee',
+            n: 13,
           },
         },
         {
@@ -1037,18 +1034,18 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['claims'],
           needs: ['what-does-plus-minus-claim'],
           pin: {
-            fp: '2805600e',
-            n: 13,
+            fp: '4aede553',
+            n: 14,
           },
           studentNote: {
-            en: 'These three investigations are the whole measurement and inference path Gravitas offers so far: marks and their spread, what an interval claims, and when a method must say it cannot tell. There is no investigation yet for choosing between models, for limits mixed with detections, for matching two catalogues, for measuring clustering, for fitting a population, or for running a random experiment many times. The methods that would carry them did not pass all of their tests, so none is offered; your course’s statistics text is the reading for them.',
-            es: 'Estas tres investigaciones son todo el recorrido de medición e inferencia que Gravitas ofrece por ahora: las marcas y su dispersión, lo que afirma un intervalo y cuándo un método debe decir que no puede distinguir. Aún no hay una investigación para elegir entre modelos, para límites mezclados con detecciones, para cruzar dos catálogos, para medir el agrupamiento, para ajustar una población ni para repetir muchas veces un experimento aleatorio. Los métodos que las sostendrían no pasaron todas sus pruebas, así que no se ofrece ninguno; el texto de estadística de tu curso es la lectura para ellos.',
-            esOf: 'c82fd9c9',
+            en: 'These three investigations are the measurement and inference path Gravitas offers: marks and their spread, what an interval claims, and when a method must say it cannot tell. Gravitas has no investigation on choosing between models, on limits mixed with detections, on matching two catalogues, on measuring clustering, on fitting a population or on running a random experiment many times; your course’s statistics text is the reading for those.',
+            es: 'Estas tres investigaciones son el recorrido de medición e inferencia que ofrece Gravitas: las marcas y su dispersión, lo que afirma un intervalo y cuándo un método debe decir que no puede distinguir. Gravitas no tiene una investigación sobre elegir entre modelos, sobre límites mezclados con detecciones, sobre cruzar dos catálogos, sobre medir el agrupamiento, sobre ajustar una población ni sobre repetir muchas veces un experimento aleatorio; el texto de estadística de tu curso es la lectura para esos temas.',
+            esOf: '4eb6a4b8',
           },
           teacherNote: {
-            en: 'Why each is missing, as recorded: choosing between models by a test that is valid for the pair (the nested F-test, a simulation-calibrated significance for a searched signal, the information criteria) passes its synthetic checks and fails its one authentic-data check, a Cepheid’s period, so nothing is built on it; the estimator for upper limits mixed with detections passes its tests, but the estimator for truncated samples does not, and neither is offered; the cross-match of two catalogues with their epochs had two failing checks, each followed by a corrected check that passes, and its clustering gate returned the slice for synthetic samples only; fitting a population with its selection passes without each object’s uncertainty and fails one check with it; random experiments that replay exactly fail one check, on the scenario’s own settings, and pass on the lab’s. The three investigations here are what exists: the marks and the standard error, what an interval claims and how often it holds, and a fit that must say it cannot tell. Each missing investigation would carry the same discipline (a prediction first, a known truth, a stated limit) into one of these methods; none is built on a method that failed a test.',
-            es: 'Por qué falta cada una, según el registro: elegir entre modelos con una prueba válida para el par (la prueba F anidada, una significancia calibrada por simulación para una señal buscada, los criterios de información) pasa sus comprobaciones sintéticas y falla su única comprobación con datos auténticos, el período de una cefeida, así que nada se construye sobre ella; el estimador para límites superiores mezclados con detecciones pasa sus pruebas, pero el estimador para muestras truncadas no, y no se ofrece ninguno; el cruce de dos catálogos con sus épocas tuvo dos comprobaciones fallidas, cada una seguida de una comprobación corregida que pasa, y su puerta de agrupamiento devolvió solo la parte para muestras sintéticas; el ajuste de una población con su selección pasa sin la incertidumbre de cada objeto y falla una comprobación con ella; los experimentos aleatorios que se repiten exactamente fallan una comprobación, con los ajustes propios del escenario, y pasan con los del laboratorio. Las tres investigaciones de aquí son lo que existe: las marcas y el error estándar, lo que afirma un intervalo y con qué frecuencia se cumple, y un ajuste que debe decir que no puede distinguir. Cada investigación que falta llevaría la misma disciplina (una predicción primero, una verdad conocida, un límite declarado) a uno de estos métodos; ninguna se construye sobre un método que falló una prueba.',
-            esOf: 'b7a634b0',
+            en: 'The three investigations here are what is offered: the marks and the standard error, what an interval claims and how often it holds, and a fit that must say it cannot tell. Each topic named above would carry the same discipline (a prediction first, a known truth, a stated limit) into another method; none is offered as an investigation, so assign your statistics text for them.',
+            es: 'Las tres investigaciones de aquí son lo que se ofrece: las marcas y el error estándar, lo que afirma un intervalo y con qué frecuencia se cumple, y un ajuste que debe decir que no puede distinguir. Cada tema nombrado arriba llevaría la misma disciplina (una predicción primero, una verdad conocida, un límite declarado) a otro método; ninguno se ofrece como investigación, así que asigna para ellos tu texto de estadística.',
+            esOf: '89d0bc60',
           },
         },
         {
@@ -1058,8 +1055,8 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'advanced',
           objectives: ['surveys'],
           pin: {
-            fp: '4c7a4e9e',
-            n: 10,
+            fp: 'e320af99',
+            n: 13,
           },
         },
         {
@@ -1070,7 +1067,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['surveys'],
           needs: ['who-gets-counted'],
           pin: {
-            fp: 'c0751033',
+            fp: 'b60267ae',
             n: 10,
           },
         },
@@ -1091,8 +1088,13 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'dataset',
           path: 'advanced',
           minutes: 30,
-          objectives: [],
+          objectives: ['surveys'],
           dataset: 'gaia-solar-neighbourhood',
+          studentNote: {
+            en: 'Gaia DR3 stars within 1 kpc of the Sun that have a measured radial velocity. Task: count the stars at each brightness (G) and each distance, then compare with The Sun’s Motion, which uses these stars to find the Sun’s velocity. Question: which stars does the need for a measured radial velocity leave out, and could that change the velocity you find?',
+            es: 'Estrellas de Gaia DR3 a menos de 1 kpc del Sol con velocidad radial medida. Qué hacer: cuenta las estrellas en cada brillo (G) y cada distancia, y compáralas con El movimiento del Sol, que usa estas estrellas para hallar la velocidad del Sol. Pregunta: ¿qué estrellas deja fuera la necesidad de una velocidad radial medida y podría cambiar eso la velocidad que hallas?',
+            esOf: '59c5cae0',
+          },
         },
       ],
     },
@@ -1112,7 +1114,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['compute'],
           needs: ['orbital-energy'],
           pin: {
-            fp: 'ce2d5c20',
+            fp: 'd50cacb0',
             n: 10,
           },
         },
@@ -1123,7 +1125,7 @@ export const UPPER_LEVEL_MODULES = {
           depth: 'core',
           objectives: ['compute'],
           pin: {
-            fp: 'ac95b855',
+            fp: 'f42cf8f4',
             n: 8,
           },
         },
@@ -1168,11 +1170,11 @@ export const UPPER_LEVEL_MODULES = {
           kind: 'reading',
           path: 'advanced',
           minutes: 30,
-          objectives: [],
+          objectives: ['compute'],
           title: {
-            en: 'How Gravitas Models the Universe: gravity and motion, and the conservation check',
-            es: 'Cómo modela Gravitas el universo: gravedad y movimiento, y la comprobación de conservación',
-            esOf: '007f0846',
+            en: 'Reading: How Gravitas Models the Universe: gravity and motion, and the conservation check',
+            es: 'Lectura: Cómo modela Gravitas el universo: gravedad y movimiento, y la comprobación de conservación',
+            esOf: '7102cb8a',
           },
           cite: {
             authors: 'Carl Ziegler',
@@ -1183,14 +1185,14 @@ export const UPPER_LEVEL_MODULES = {
           license: 'CC BY 4.0',
           access: 'open',
           studentNote: {
-            en: 'Gravitas has no investigation of its own yet, outside the compute page, for the error of one integration step and how it grows, for a step that adapts, for how fast two nearby runs of a chaotic system separate, for a spectrum computed from a sampled series, or for the error of an interpolation. The page that states how Gravitas integrates and what it checks is the reading: its sections on gravity and motion and on the conservation check, and the validation page it links to.',
-            es: 'Gravitas aún no tiene una investigación propia, fuera de la página de cálculo, sobre el error de un paso de integración y cómo crece, sobre un paso que se adapta, sobre la rapidez con que se separan dos ejecuciones cercanas de un sistema caótico, sobre un espectro calculado a partir de una serie muestreada ni sobre el error de una interpolación. La lectura es la página que dice cómo integra Gravitas y qué comprueba: sus secciones sobre gravedad y movimiento y sobre la comprobación de conservación, y la página de validación a la que enlaza.',
-            esOf: '0da004be',
+            en: 'This page covers how Gravitas integrates gravity and motion and what it checks as it does. Look for how a smaller step buys accuracy and costs time. The investigations in this unit are reviewed notebooks on the compute page: integrators compared by the energy each one loses, a larger experiment, a refit of a transit, two periodograms and a posterior sample. Gravitas has no investigation in the application itself on the error of one integration step, a step that adapts, or the error of an interpolation, so this page, with its sections on gravity and motion and on the conservation check and the page on testing the model that it links to, is the reading. How fast two nearby runs of a chaotic system separate is the subject of The Butterfly Effect in Space, in the celestial mechanics unit.',
+            es: 'Esta página trata de cómo integra Gravitas la gravedad y el movimiento y de lo que comprueba mientras lo hace. Fíjate en cómo un paso menor compra exactitud y cuesta tiempo. Las investigaciones de esta unidad son cuadernos revisados de la página de cálculo: integradores comparados por la energía que pierde cada uno, un experimento mayor, un reajuste de un tránsito, dos periodogramas y una muestra posterior. Gravitas no tiene una investigación en la propia aplicación sobre el error de un paso de integración, un paso que se adapta o el error de una interpolación, así que esta página, con sus secciones sobre gravedad y movimiento y sobre la comprobación de conservación, y la página sobre las pruebas del modelo a la que enlaza, es la lectura. Con qué rapidez se separan dos ejecuciones cercanas de un sistema caótico es el tema de El efecto mariposa en el espacio, en la unidad de mecánica celeste.',
+            esOf: '19074fd2',
           },
           teacherNote: {
-            en: 'Why each is missing, as recorded: the numerical-methods investigations planned for the application itself were not built. Most need an instrument that does not exist yet (among them an explicit Euler step with a ledger of its drift, a record of an adaptive integrator’s steps, an ensemble panel, a transform of a short series and an error panel for interpolation), each of which must be validated before an investigation uses it, and all of them need instructor material that the instructor bundle has no room for until its limit is raised. The gate on the compute page returned C, so no notebook was added and nothing new links to the page; the investigations above are unchanged and still need a connection.',
-            es: 'Por qué falta cada una, según el registro: las investigaciones de métodos numéricos previstas para la propia aplicación no se construyeron. La mayoría necesita un instrumento que aún no existe (entre ellos un paso de Euler explícito con un libro de su deriva, un registro de los pasos de un integrador adaptativo, un panel de conjuntos, una transformada de una serie corta y un panel de error para la interpolación), cada uno de los cuales debe validarse antes de que una investigación lo use, y todas necesitan material para docentes para el que el paquete de docentes no tiene sitio hasta que se eleve su límite. La puerta de la página de cálculo devolvió C, así que no se añadió ningún cuaderno y nada nuevo enlaza a la página; las investigaciones de arriba no cambian y siguen necesitando conexión.',
-            esOf: '7837e05d',
+            en: 'An optional reading. The computation unit’s investigations all run on the compute page, which is online only; this reading is the page that states how Gravitas integrates and what it checks. The investigations that would isolate the error of one step, an adaptive step or the error of an interpolation are not offered.',
+            es: 'Una lectura opcional. Todas las investigaciones de la unidad de cálculo se hacen en la página de cálculo, que solo funciona con conexión; esta lectura es la página que dice cómo integra Gravitas y qué comprueba. Las investigaciones que aislarían el error de un paso, un paso que se adapta o el error de una interpolación no se ofrecen.',
+            esOf: 'a6a10f59',
           },
         },
       ],
