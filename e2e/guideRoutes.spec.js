@@ -22,7 +22,7 @@
 // through the same record the dialogs use (GRAVITAS_SURFACE_WRITE=1).
 // =============================================================================
 
-/* global innerWidth, innerHeight, scrollY */
+/* global innerWidth, innerHeight, scrollY, MutationObserver */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { test, expect } from './fixtures.js';
 
@@ -154,6 +154,17 @@ for (const [width, height] of SIZES)
             () =>
               document.querySelector('#ml-status, #l3-clock')?.textContent ?? ''
           );
+          // A recompute may give the same words, so count the writes to the status line too.
+          await page.evaluate(() => {
+            window.__writes = 0;
+            const t = document.querySelector('#ml-status, #l3-clock');
+            if (t)
+              new MutationObserver(() => window.__writes++).observe(t, {
+                childList: true,
+                characterData: true,
+                subtree: true,
+              });
+          });
           await runLoc.focus();
           await page.keyboard.press('Enter');
           await page.waitForTimeout(1500);
@@ -165,7 +176,9 @@ for (const [width, height] of SIZES)
             () =>
               document.querySelector('#ml-status, #l3-clock')?.textContent ?? ''
           );
+          const writes = await page.evaluate(() => window.__writes);
           const ran =
+            writes > 0 ||
             runAfter.pressed !== runBefore.pressed ||
             runAfter.text !== runBefore.text ||
             statusAfter !== statusBefore;
