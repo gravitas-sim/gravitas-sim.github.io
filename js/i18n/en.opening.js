@@ -477,7 +477,7 @@ export const EN_OPENING = {
 
   'inv.seq.solar.title': 'Planets and the Sun',
   'inv.seq.solar.blurb':
-    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. The habitable-zone investigation is in Planets and exoplanets, after the transit lessons it uses. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
+    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. The habitable-zone investigation is in Planets and exoplanets, after the transit investigations it uses. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
   'inv.seq.solar.the-scale-of-the-solar-system':
     'True distances, light time and a scale model: the sizes and the spaces between them.',
   'inv.seq.solar.why-venus-is-hot':
@@ -553,7 +553,7 @@ export const EN_OPENING = {
 
   'inv.seq.observing.title': 'Observing and measuring',
   'inv.seq.observing.blurb':
-    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. The scheduling lessons come after the two planet methods they use, and weighing Jupiter after the binary orbit it builds on. Uses the quantitative depth where there is one. Better after The sky and Light and stars.',
+    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. The scheduling investigations come after the two planet methods they use, and weighing Jupiter after the binary orbit it builds on. Uses the quantitative depth where there is one. Better after The sky and Light and stars.',
   'inv.seq.observing.what-is-a-measurement':
     'Start here: mark one synthetic star again and again, and read the mean, its standard error and what more marks buy.',
   'inv.seq.observing.what-does-plus-minus-claim':
