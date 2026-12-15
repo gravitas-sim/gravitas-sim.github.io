@@ -833,8 +833,7 @@ export function renderView(ledger, inventory) {
             '| Id | Decider | Register row |',
             '| --- | --- | --- |',
             ...deferred.map(
-              r =>
-                `| \`${r.id}\` | ${cell(r.decider)} | ${cell(r.decision)} |`
+              r => `| \`${r.id}\` | ${cell(r.decider)} | ${cell(r.decision)} |`
             ),
           ]
         : ['No row is deferred.'];

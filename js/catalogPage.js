@@ -178,7 +178,9 @@ function matches(e, q, type) {
 function providesText(p) {
   const out = [];
   for (const [what, list] of Object.entries(p || {})) {
-    const ids = (list || []).map(x => x.id ?? x.locale ?? x.path ?? x).join(', ');
+    const ids = (list || [])
+      .map(x => x.id ?? x.locale ?? x.path ?? x)
+      .join(', ');
     const key = `cat.provides.${what}`;
     out.push(
       ['dataPacks', 'courses', 'widgetFamilies', 'investigations'].includes(

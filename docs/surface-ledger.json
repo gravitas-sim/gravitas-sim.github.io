@@ -1,6 +1,6 @@
 {
   "format": "gravitas.surface-ledger/1",
-  "about": "One row per published surface of the product (Roadmap IV, Appendix E): every page, generated family, route parameter, dialog, mode and shared region. Whether a page is in the sitemap or the offline tour, its walk row, outline record, gate id and destination are read from their own files and are in the Markdown view, not here. The definition columns come from tools/surface-ledger-seed.json; disposition, redesign, reason, sitemap_reason and decision are written by the prompt that closes the row. A row is OPEN until its owner closes it; DEFERRED with redesign FOUNDATIONS ONLY needs a decision row of the register.",
+  "about": "One row per published surface of the product (Roadmap IV, Appendix E): every page, generated family, route parameter, dialog, mode and shared region. Whether a page is in the sitemap or the offline tour, its walk row, outline record, gate id and destination are read from their own files and are in the Markdown view, not here. The definition columns come from tools/surface-ledger-seed.json; disposition, redesign, reason, sitemap_reason, decision, decider, evidence and measures are written by the prompt that closes the row. A row is OPEN until its owner closes it, and the check fails on an OPEN row: REVISED needs measures (before and after) and redesign LANDED, REVIEWED CLEAR needs evidence that resolves, DEFERRED needs a reason and a decider (and, with redesign FOUNDATIONS ONLY, a decision row of the register), NOT A SURFACE needs a reason.",
   "vocabularies": {
     "kinds": [
       "page",
@@ -50,16 +50,27 @@
       "primary_action": "Open the scenario browser and run a system (walk task)",
       "job": "workspace",
       "template": "application",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 483,
       "supporting": [
         447, 448, 449, 450, 451, 452, 467, 468, 469, 470, 471, 472, 473, 474,
         475, 476, 477, 478, 479, 480, 481
       ],
-      "reason": "",
+      "reason": "The sandbox's workspace hierarchy (three tiers: at hand, one step away, advanced) landed in 452 and was applied to every panel in 483, with the direction chosen in D-R4-DIRECTION-01. Measured by the workspace walk (docs/workspace-walkthrough.json, taken 2026-11-17 before and after the pilot): mouse, 1366 wide, reset 4 actions to 2 and speed 2 to 1; keyboard, reset 62 Tab presses to 33 and speed 38 to 31; touch, reset from a timeout to done in 4 and speed from 5 presses to 1 (still 'control not reachable' there, recorded). The page's first named control, Load Scenario, sits at y 121 (English) and 149 (Spanish) at 1366 with 16 Tab presses; at 375 it is inside the Menu drawer (one step away by design), so the measured state records 'covered where it sits' there, as the committed record has since 2026-11-14: that is the drawer, not a defect. The page is one screen high at both widths and has no sideways scroll. Read against the workspace identity (docs/surface-ledger.md, DESIGN_SYSTEM.md 'Workspace for doing'): the scene fills the first screen, the transport is at hand, nothing task-bearing is folded. Its dialogs and modes are closed on their own rows. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-DIRECTION-01",
+      "decider": "",
+      "evidence": [
+        "docs/workspace-walkthrough.json",
+        "e2e/sandboxWorkspace.spec.js",
+        "measured:page:sandbox#page",
+        "D-R4-483-01"
+      ],
+      "measures": {
+        "before": "workspace walk, 2026-11-17, before the pilot: mouse reset 4 actions, speed 2; keyboard reset 62 Tab presses, speed 38, load 16; touch reset timed out, speed 5 presses. Page 1 screen high, Load Scenario y 70 (1366, English, committed record).",
+        "after": "workspace walk, 2026-11-17, after the pilot: mouse reset 2, speed 1; keyboard reset 33, speed 31, load 17; touch reset done in 4, speed 1 press (control not reachable). This tree: page 1 screen high, Load Scenario y 121 (English) and 149 (Spanish) at 1366, 16 Tab presses; at 375 inside the Menu drawer. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader."
+      },
       "note": "",
       "measure": [
         {
@@ -80,14 +91,25 @@
       "primary_action": "Search the Library (#libSearch)",
       "job": "catalogue",
       "template": "ui-page is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 488,
       "supporting": [455],
-      "reason": "Stays OPEN on the sitemap: /library/ is not in sitemap.xml and the row records no decided reason; listing it changes sitemap.xml, which is not the ledger or the design record. Its views are closed on their own rows.",
-      "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. It is one of the five destinations.",
-      "decision": "",
-      "note": "The catalogue family's direction is chosen (register row D-R4-DIRECTION-02); this row stays OPEN on the sitemap, see its reason.",
+      "reason": "The Library follows the catalogue family's direction (D-R4-DIRECTION-02: browse as compact rows, topic sections and a start note, landed in 488). The row stayed open on the sitemap and on one structural rule. The rule (change a page only if its main control is below the first screen, a heading level is skipped, or a page over five viewport heights has no contents list) triggered on one leg: the start view is 2.7 and 5.9 viewport heights before at 1366 and 375 (6.0 in Spanish at 375) with no contents list, and the Topics section lies at y 4,072 of 4,692. The start view now opens with a three-link contents list (Where to start, Sequences and courses, Topics; `lib.toc`, both languages), 58 px at 375 and 29 px at 1366, and nothing else moves: the search box stays at y 333 (1366) and 393 (375), first screen at both widths, 10 and 4 Tab presses. No heading level is skipped (h1, then h2; h3 only under 'Where to start'). The sitemap now lists /library/ (D-R4-497-02). Read against the family: the start cards, the compact rows and the topic list are as the chosen direction records, and the new list is one row of links above them. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
+      "sitemap_reason": "",
+      "decision": "D-R4-DIRECTION-02",
+      "decider": "",
+      "evidence": [
+        "measured:page:library#page",
+        "e2e/homeLibraryWalk.spec.js",
+        "D-R4-488-01",
+        "sitemap.xml"
+      ],
+      "measures": {
+        "before": "page 1366x800 en: 2.7 screens, y 331, 10 Tab, contents no; page 1366x800 es: 2.8 screens, y 331, 10 Tab, contents no; page 375x812 en: 5.9 screens, y 393, 4 Tab, contents no; page 375x812 es: 6 screens, y 393, 4 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 2.7 screens, y 333, 10 Tab, contents yes; page 1366x800 es: 2.7 screens, y 333, 10 Tab, contents yes; page 375x812 en: 5.9 screens, y 393, 4 Tab, contents yes; page 375x812 es: 6.1 screens, y 393, 4 Tab, contents yes"
+      },
+      "note": "The catalogue family's direction is chosen (register row D-R4-DIRECTION-02); the Library is listed in the sitemap (D-R4-497-02).",
       "measure": [
         {
           "id": "page",
@@ -107,13 +129,23 @@
       "primary_action": "Search the catalog (#catSearch)",
       "job": "catalogue",
       "template": "ui-page",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 497,
       "supporting": [],
-      "reason": "",
-      "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not.",
-      "decision": "",
+      "reason": "The rule triggered on two legs: the page is 9.6 viewport heights at 375 (5.0 at 1366) with no contents list, and the search box (the page's first action) lay across the bottom of the first screen at 375 (top y 784, bottom 824 against an 812 px window; the measuring tool scrolled ten windows trying to bring it wholly into view). Changes: the line that says where installed packages are kept moves from above the Find card to under it, which brings the search wholly onto the first screen (y 686 to 724 in English, 710 to 748 in Spanish); a closed contents list (`catToc`, 'On this page: n entries') links to each entry shown and follows the filter; and the Provides line of the three built-in entries that provide routes printed '[object Object]' (it read the object, not its path): it now prints the path (a defect found by reading the capture). 455's catalogue pattern (compact rows) was weighed and does not fit: each entry carries size, licence, citations and an install control that a compact row would drop. A download size and the 'not yet used in a class' note stay visible. The sitemap now lists /catalog/ (D-R4-497-02). Direction: the catalogue family (D-R4-DIRECTION-02); the cards are 455's. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
+      "sitemap_reason": "",
+      "decision": "D-R4-DIRECTION-02",
+      "decider": "",
+      "evidence": [
+        "measured:page:catalog#page",
+        "e2e/catalog.spec.js",
+        "docs/captures/497/page-catalog-375x812-en.jpg"
+      ],
+      "measures": {
+        "before": "page 1366x800 en: 5 screens, y 485, 11 Tab, contents no; page 1366x800 es: 5 screens, y 485, 11 Tab, contents no; page 375x812 en: 9.2 screens, y 784, 11 Tab, contents no; page 375x812 es: 9.7 screens, y 809, 11 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 5.1 screens, y 467, 11 Tab, contents yes; page 1366x800 es: 5.1 screens, y 492, 11 Tab, contents yes; page 375x812 en: 9.7 screens, y 744, 11 Tab, contents yes; page 375x812 es: 9.8 screens, y 768, 11 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -141,6 +173,12 @@
       "reason": "An opened observation lists its panels by job in one index (look, measure, compare, bring in more) with each panel's state: open, closed, or not available for this observation and why (D-R4-493-01; direction chosen, D-R4-DIRECTION-01). Composition repaired in D-R4-412O-01 to -09: the guided investigations (one closed line) come first, then an opened observation (title, axis choice, plot, selection; provenance and 'What you are seeing' under the plot), then the launcher that opened it, in markup order, so reading order and focus order agree. Cost, on the closed page: Open moves from y 441 to 487 at 1366x800 and from 577 and 602 to 634 and 659 at 375x812 (English and Spanish), still in the first screen, with the same Tab presses (12 and 6) and the same page length (1.4, 1.4, 1.9 and 2.0 viewport heights). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
       "decision": "D-R4-412O-01",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.4 screens, y 439, 12 Tab, contents no; page 1366x800 es: 1.4 screens, y 439, 12 Tab, contents no; page 375x812 en: 1.9 screens, y 577, 6 Tab, contents no; page 375x812 es: 2 screens, y 602, 6 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1.4 screens, y 487, 12 Tab, contents yes; page 1366x800 es: 1.4 screens, y 487, 12 Tab, contents yes; page 375x812 en: 1.9 screens, y 634, 6 Tab, contents yes; page 375x812 es: 2 screens, y 659, 6 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -168,6 +206,12 @@
       "reason": "The four fieldsets sit two across at a desktop width in their own order, and What to measure, the price line and Run share the last cell, so Run follows the price line and is at y 836 (it was 1050) at 1366 in English: not in the first 800 px, one short scroll; the page keeps the four fieldsets in order and folds no input, and the price line stays a stated limit directly above Run. On a phone the fieldsets stack and Run is where it was (about 1930 px). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Run at y 836 at 1366 (English; 861 in Spanish) and 1,930 at 375 (2,070), 22 and 16 Tab presses, page 1.9 and 3.4 viewport heights; unchanged.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.9 screens, y 836, 22 Tab, contents no; page 1366x800 es: 1.9 screens, y 861, 22 Tab, contents no; page 375x812 en: 3.4 screens, y 1930, 16 Tab, contents no; page 375x812 es: 3.6 screens, y 2070, 16 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 2.2 screens, y 1078, 24 Tab, contents no; page 1366x800 es: 2.2 screens, y 1125, 24 Tab, contents no; page 375x812 en: 3.9 screens, y 2353, 18 Tab, contents no; page 375x812 es: 4.1 screens, y 2513, 18 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -193,13 +237,24 @@
       "primary_action": "Run the first run (#xpRun)",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 494,
       "supporting": [422],
-      "reason": "",
+      "reason": "/experiments/?lab=gravity-assist-heliocentric opened at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing): the address selects the laboratory, the run control is enabled once the first-run estimate is in, no sideways scroll. e2e/experimentRunner.spec.js opens all three laboratories by address and checks the question, the first-run line, the estimate, the refusals line and the seed. The page's composition is 494's (page:experiments, REVISED); this row only reads the address. Captures: docs/captures/497/route-experiments-lab-*.jpg. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/experimentRunner.spec.js",
+        "js/experiments/firstRun.js",
+        "docs/captures/497/route-experiments-lab-1366x800-en.jpg",
+        "docs/captures/497/route-experiments-lab-375x812-en.jpg",
+        "docs/captures/497/route-experiments-lab-1366x800-es.jpg",
+        "docs/captures/497/route-experiments-lab-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -212,13 +267,23 @@
       "primary_action": "Move the sky forward an hour (#skyFwd1h)",
       "job": "workspace",
       "template": "ui-page is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 497,
       "supporting": [],
-      "reason": "",
-      "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not.",
-      "decision": "",
+      "reason": "The rule triggered at 375: the page's first action, Forward 1 hour, was at y 1,099 (1.4 screens) and the page is 5.9 screens with no contents list (3.5 screens, control at y 537, at 1366). Changes inside the one card: the place comes first, the step buttons follow it, then the date, the time and the latitude and longitude (two across on a phone), then 'Use my location' and 'Set to now'; and a contents list follows the card (the sky, the table, the instruments, how far to trust the numbers). In the measuring tool (touch emulation, where controls are taller) Forward 1 hour is now at y 723 at 375 (English; 702 in Spanish), wholly on the first screen, and at y 490 at 1366; the page is 6 screens at 375 with a contents list. A first arrangement (date and time before the step buttons) left the button across the bottom of the first screen on touch and was replaced after the measurement. Nothing is hidden and every control keeps its id, its name and its label; the heading inside the Instruments summary is kept as it is (axe and the outline test do not object, e2e/accessibility.spec.js and e2e/a11ySweepII.spec.js). The sitemap now lists /sky/ (D-R4-497-02). Read against the workspace family: place and the step buttons are the doing controls and are at hand; the sky, the table and the instruments follow in tiers. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
+      "sitemap_reason": "",
+      "decision": "D-R4-DIRECTION-01",
+      "decider": "",
+      "evidence": [
+        "measured:page:sky-lab#page",
+        "e2e/sky.spec.js",
+        "e2e/a11ySweepII.spec.js"
+      ],
+      "measures": {
+        "before": "page 1366x800 en: 3.5 screens, y 537, 26 Tab, contents no; page 1366x800 es: 3.6 screens, y 537, 26 Tab, contents no; page 375x812 en: 5.8 screens, y 1079, 14 Tab, contents no; page 375x812 es: 6.1 screens, y 1079, 14 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 3.9 screens, y 490, 14 Tab, contents yes; page 1366x800 es: 4 screens, y 490, 14 Tab, contents yes; page 375x812 en: 6 screens, y 723, 8 Tab, contents yes; page 375x812 es: 6.2 screens, y 702, 8 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -239,13 +304,21 @@
       "primary_action": "Start the notebook (#cpStart)",
       "job": "workspace",
       "template": "ui-page is-wide",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
-      "sitemap_reason": "The page is deliberately unlinked from the menu (D-COMPUTE-03: a 9 to 19 MB online-only download, reached by address); that decision does not mention the sitemap, so the omission is consistent with it and not stated by it.",
-      "decision": "",
+      "reason": "Measured: 2.2 and 4.1 viewport heights at 1366 and 375 (2.3 and 4.3 in Spanish), under the five-screen rule; one h1 and h2 headings numbered 1, 2, 3 with no level skipped. The notebook chooser (step 1) is at y 543 at 1366 (first screen) and 890 at 375, and Start the runtime (step 2) at y 1,071 and 2,059. The rule's first leg (main control below the first screen) is met at both widths, and the page states why: the opt-in notice (nothing loads until the button is pressed) comes first, the steps are numbered 1 choose, 2 start, 3 result, and the cost line (about 18.9 MB, online only) stands directly above Start the runtime. That size notice is a limit and stays as it is; the long paragraph before the chooser is the page's 'what this is' text and is not moved. Read against the workspace family (a numbered flow, the notice and its limit at the control, the result and the capsule below). Judgment call, recorded: at 375 the chooser is 78 px under the first screen and Start two and a half screens down; if the maintainer wants it nearer, the lever is the paragraph and not the notice. /compute/ linking and retirement stay deferred to the maintainer (D-R4-497-04). Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
+      "sitemap_reason": "The page is deliberately unlinked from the menu (D-COMPUTE-03: a 9 to 19 MB online-only download, reached by address), and whether to link it or retire it stays the maintainer's decision (D-R4-497-04); listing it in the sitemap would be a way of linking it, so it stays out until that decision.",
+      "decision": "D-COMPUTE-03",
+      "decider": "",
+      "evidence": [
+        "measured:page:compute#page",
+        "COMPUTE.md",
+        "e2e/compute.spec.js",
+        "D-R4-497-04"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -273,6 +346,13 @@
       "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages. Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the page is 2.6 viewport heights at 1366 and 3.9 to 4.0 at 375; the named control, the play controls choice, is 19 Tab presses and 1,147 px away at 1366 (one scroll) and 13 presses and 1,353 px (1,425 in Spanish) at 375, and every figure is identical before and after the authoring change; the page holds no check model and gains none, and its 72rem width stays as recorded (D-R4-492-03). Walked by keyboard at both widths in both languages: Tab reaches the choice, Space turns it off and the embed markup says controls=none; axe finds nothing on the page. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "docs/performance/authoring-checks.md",
+        "D-R4-412-90",
+        "measured:page:figure-builder#page"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -300,6 +380,12 @@
       "reason": "Play, Step and Restart are under the title, the three panel buttons one step away, and the language bar, note, intro and the link to the kernel's diagnostics (with a sentence on what is there) are below the view. Play is at y 202 at 1366 and 322 at 375 (it was 560 and 1540). The view pad, canvas keys and the embedded figure are unchanged. Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Play at y 202 at 1366 and 322 at 375 in both languages, 9 Tab presses at both widths, no scroll; page 2.9 and 4.4 viewport heights (Spanish 3.0 and 4.6); unchanged.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 2.9 screens, y 202, 9 Tab, contents no; page 1366x800 es: 3 screens, y 202, 9 Tab, contents no; page 375x812 en: 4.4 screens, y 322, 9 Tab, contents no; page 375x812 es: 4.6 screens, y 322, 9 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 2.9 screens, y 202, 9 Tab, contents no; page 1366x800 es: 3 screens, y 202, 9 Tab, contents no; page 375x812 en: 4.4 screens, y 322, 9 Tab, contents no; page 375x812 es: 4.7 screens, y 322, 9 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -327,6 +413,12 @@
       "reason": "The page puts the verdict first (arrangement B of D-R4-412L-02, decided by recommendation, D-R4-412K-01): Run, then the checks under a line that counts the ones that pass, then what the run measured. One new sentence, in English and Spanish; nothing else moves, and the run control keeps its place, its Tab order (16 presses) and every table. After a run on R5 the first check verdict is at y 727 at 1366 (it was 1,043) and 1,186 at 375 (1,611); the count line is at 630 and 1,024. Before a run the page is as it was: Run at y 487 at 1366 and 924 at 375 (Spanish 973), 16 Tab presses, 1.4 and 2.1 viewport heights (Spanish 1.5 and 2.2). Walk: Run, then the count above the checks and the checks above what was measured, 4 of 4 (both widths, both languages). Measured on d2c8e74 (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical; v4 at 16bf22aa measured the same way). Found and not repaired: the two path plots stay empty or a single line for R3 and R5, because the reference problems' own run options record no positions for R3 and one sample for R5 (js/lab3d/references.js, which is not touched).",
       "sitemap_reason": "",
       "decision": "D-R4-412K-01",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.4 screens, y 487, 16 Tab, contents no; page 1366x800 es: 1.5 screens, y 487, 16 Tab, contents no; page 375x812 en: 2.1 screens, y 924, 16 Tab, contents no; page 375x812 es: 2.2 screens, y 973, 16 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1.4 screens, y 487, 16 Tab, contents no; page 1366x800 es: 1.5 screens, y 487, 16 Tab, contents no; page 375x812 en: 2.1 screens, y 924, 16 Tab, contents no; page 375x812 es: 2.2 screens, y 973, 16 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -354,6 +446,12 @@
       "reason": "Compute the mission, Save the plan and Evidence are under the title, then the not-for alert (unchanged), the intro, the language bar, the note and the link row with a sentence pointing to the core's diagnostics. The plan's fieldsets sit two across in their order, no panel added or removed. Compute is at y 202 at 1366 and 371 at 375 (it was 1640 and 2648). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Compute at y 202 at 1366 and 371 at 375 (Spanish 421), 9 Tab presses at both widths, no scroll; page 9.1 and 12.5 viewport heights (Spanish 9.5 and 13.4); unchanged.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 9.1 screens, y 202, 9 Tab, contents no; page 1366x800 es: 9.5 screens, y 202, 9 Tab, contents no; page 375x812 en: 12.5 screens, y 371, 9 Tab, contents no; page 375x812 es: 13.4 screens, y 421, 9 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 9.1 screens, y 202, 9 Tab, contents no; page 1366x800 es: 9.5 screens, y 202, 9 Tab, contents no; page 375x812 en: 12.6 screens, y 371, 9 Tab, contents no; page 375x812 es: 13.4 screens, y 421, 9 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -381,6 +479,9 @@
       "reason": "The foundations landed (a sentence at the top says what the page checks and links to the mission lab; the lab links back; the not-for alert is unchanged; Compute at y 726 at 1366 and 1,497 at 375 in English, 19 Tab presses, page 4.2 and 8.1 viewport heights). Recomposing the page is not built: the page holds six calculators and one set of 51 reference checks at its foot, and which of them is the page's first action is a choice of direction that DESIGN_SYSTEM.md does not record; three arrangements were measured after the checks ran and the choice is recorded in D-R4-412L-02 with a recommendation (the reference checks first, B, which also moves the named primary action). As built the first check verdict is at y 2,765 at 1366 (3.5 screens) and 5,313 at 375 (6.5 screens). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). The odd figure of the walks' note (Spanish at 1366, 5 scrolls for a control at y 776) is the tool's: the control spans 776 to 812 and straddles the bottom of the 800 px window, and the tool scrolls whole windows until the control is wholly in view, which it never is after the first; the control is reached by Tab and the page's own focus scroll. The page is not at fault. The verdict-first arrangement (the reference cases above the six calculators) was built and measured and declined (D-R4-412K-04): it moves Compute the transfer, the page's task, from y 726 to 2,572 at 1366 and 1,422 to 5,727 at 375.",
       "sitemap_reason": "",
       "decision": "D-R4-412K-04",
+      "decider": "maintainer",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -408,6 +509,12 @@
       "reason": "The course home with no course open offers the example course, a course file and the course-package builder, the controls of an open course above them (D-R4-489-01, direction chosen; D-R4-412-60). Measured 2026-12-11, local headless Chromium, three passes identical (conditions in D-R4-412-60), viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 1.0, 1.0, 1.2, 1.4; the example course link, the row's primary action, at 432, 432, 676 and 777 px, 15 Tab presses from the top at both widths in both languages. Walk: a student opens the example course from this page and continues, 4 of 4 pass, 15 and 9 Tab presses. Open item, recorded and unchanged: with no course open the controls for an open course (Show, notes for instructors, Print) stand above the example link, as DESIGN_SYSTEM.md records, and there are two Open a course file buttons.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1 screens, no named control, contents no; page 1366x800 es: 1 screens, no named control, contents no; page 375x812 en: 1.2 screens, no named control, contents no; page 375x812 es: 1.4 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1 screens, y 432, 15 Tab, contents no; page 1366x800 es: 1 screens, y 432, 15 Tab, contents no; page 375x812 en: 1.2 screens, y 676, 15 Tab, contents no; page 375x812 es: 1.4 screens, y 777, 15 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -435,6 +542,12 @@
       "reason": "The first action is in the first screen at 1280 and 390 px (it was at 1020 and 1944 px of page); lesson readings, assignment links and earlier-version answers are rows from the progress records; the import is off with a stated reason while it cannot succeed. Composition recorded in DESIGN_SYSTEM.md (My work).",
       "sitemap_reason": "A private page of one visitor's own saved work: there is nothing on it for a search engine to list.",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 5.4 screens, y 997, 12 Tab, contents no; page 1366x800 es: 5.4 screens, y 997, 12 Tab, contents no; page 375x812 en: 7.3 screens, y 1962, 6 Tab, contents no; page 375x812 es: 7.7 screens, y 2215, 6 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 4.3 screens, y 2659, 13 Tab, contents no; page 1366x800 es: 4.4 screens, y 2723, 13 Tab, contents no; page 375x812 en: 6.4 screens, y 3422, 7 Tab, contents no; page 375x812 es: 6.7 screens, y 3532, 7 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -462,6 +575,12 @@
       "reason": "Quick start is step 1 and \"Why and how it works\" step 2 in the body and in the contents list; no heading added or removed. Measured with tools/surface-measure.mjs on the tree before this change and on the tip (local, headless Chromium, three passes, spread 0; docs/performance/teach-pages-measurements.md): the first control of the quick start is 44 Tab presses from the top against 50 at 1366 and 38 against 44 at 375, in both languages, and 2,611 px down against 6,542 at 1366 and 5,293 against 13,377 at 375 in English; the page is 28.9 and 52.0 viewport heights long in English before and after, and the first action (the first built-in course) is 10 Tab presses at 1366 and 4 at 375 in all three trees. The by-hand figures of D-R4-491-03 are reproduced to the digit (D-R4-412-80).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 28.8 screens, no named control, contents yes; page 1366x800 es: 30.4 screens, no named control, contents yes; page 375x812 en: 51.2 screens, no named control, contents yes; page 375x812 es: 54.1 screens, no named control, contents yes; quickstart 1366x800 en: not measured; quickstart 1366x800 es: not measured; quickstart 375x812 en: not measured; quickstart 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 29.8 screens, y 445, 10 Tab, contents yes; page 1366x800 es: 31.7 screens, y 445, 10 Tab, contents yes; page 375x812 en: 53.6 screens, y 498, 4 Tab, contents yes; page 375x812 es: 56.5 screens, y 526, 4 Tab, contents yes; quickstart 1366x800 en: 29.8 screens, y 2611, 44 Tab, contents yes; quickstart 1366x800 es: 31.7 screens, y 2718, 44 Tab, contents yes; quickstart 375x812 en: 53.6 screens, y 5293, 38 Tab, contents yes; quickstart 375x812 es: 56.5 screens, y 5527, 38 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -496,6 +615,12 @@
       "reason": "Alternative C at 375 only, decided by the maintainer on 2026-12-11 by recommendation (D-R4-412-70 recommended it; D-R4-412T-01 to -09 record the build). The nine filters stand in a native details before the table (js/teach/find.js leaves it shut below 768 px, opens it from 768 px up and opens it whenever the address carries a filter; its summary says how many filters are set). Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158, service workers blocked), before then after: the first found investigation at 375 is at 1,064 px with 15 Tab presses (Spanish 1,097, 15) then 696 px with 7 (Spanish 729, 7), on the first screen; at 1366 it is 691 px with 21 then 745 px with 22 (the summary line is 54 px and one Tab stop, the filters open as before); the page 10.6 then 10.1 viewport heights at 375 (Spanish 11.3 then 10.8) and 9.6 then 9.7 at 1366; the filtered address needs 16 then 17 Tab presses at 375 and 22 then 23 at 1366, Level to Clear 9 as before. The walks (20, all passing, none changed), the sweep over the 149 investigation and activity pages (596 cells, every figure as before) and axe (596 runs and 32 runs on Find and the guide, 0 violations) were run again. Cost: teach-find 14.2 to 15 KB in the sources and 2.8 to 3.1 KB in the build against ceilings of 14.2 and 2.9 (not changed here). Not run: a phone, a screen reader, a fluent Spanish reader (the summary's count words are new Spanish text), observed instructors.",
       "sitemap_reason": "",
       "decision": "D-R4-412T-01",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 9.6 screens, y 687, 21 Tab, contents no; page 1366x800 es: 9.6 screens, y 687, 21 Tab, contents no; page 375x812 en: 10.5 screens, y 1036, 15 Tab, contents no; page 375x812 es: 11.1 screens, y 1069, 15 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 9.7 screens, y 745, 22 Tab, contents no; page 1366x800 es: 9.7 screens, y 745, 22 Tab, contents no; page 375x812 en: 10.1 screens, y 696, 7 Tab, contents no; page 375x812 es: 10.8 screens, y 729, 7 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -523,6 +648,12 @@
       "reason": "Alternative B, decided by the maintainer on 2026-12-11 by recommendation (D-R4-412-71 recommended it; D-R4-412T-03 records the build): Start here comes first and the contents row follows it, the order the Teach page already uses, the row kept as a wrapped row of links (D-R4-490-01's contents-row decision stands). Measured on the browser (1366x800 and 375x812, English and Spanish, Chromium 158), before then after: the first step's link (to the Teach quick start) at 1366 is at 724 px with 21 Tab presses then 545 px with 12; at 375 it is at 1,280 px with 15 (Spanish 1,333, 15) then 818 px with 6 (Spanish 871, 6), 6 px below the first screen of 812 px in English; the first contents link moves from 411 px (12 Tab presses) to 978 px (14) at 1366 and from 451 px (6) to 1,772 px (8) at 375 (Spanish 479 then 1,949), and a section by its contents link takes 17 Tab presses at 1366 and 11 at 375 where it took 15 and 9; the page length is unchanged (6.1 and 12.9 viewport heights; Spanish 6.6 and 14.2). The text is the same 82 blocks in a new order; no sentence is lost; the walks pass unchanged; axe reports 0 violations. Not run: a phone, a screen reader, a fluent Spanish reader, observed instructors.",
       "sitemap_reason": "",
       "decision": "D-R4-412T-03",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 6.1 screens, y 404, 12 Tab, contents yes; page 1366x800 es: 6.4 screens, y 404, 12 Tab, contents yes; page 375x812 en: 12.4 screens, y 444, 6 Tab, contents yes; page 375x812 es: 13.6 screens, y 472, 6 Tab, contents yes; first-step 1366x800 en: not measured; first-step 1366x800 es: not measured; first-step 375x812 en: not measured; first-step 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 6.1 screens, y 978, 14 Tab, contents yes; page 1366x800 es: 6.6 screens, y 1028, 14 Tab, contents yes; page 375x812 en: 12.9 screens, y 1772, 8 Tab, contents yes; page 375x812 es: 14.2 screens, y 1949, 8 Tab, contents yes; first-step 1366x800 en: 6.1 screens, y 545, 12 Tab, contents yes; first-step 1366x800 es: 6.6 screens, y 545, 12 Tab, contents yes; first-step 375x812 en: 12.9 screens, y 818, 6 Tab, contents yes; first-step 375x812 es: 14.2 screens, y 871, 6 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -557,6 +688,12 @@
       "reason": "A labelled list of its 26 chapter anchors stands before the chapters; no heading was added or removed.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 9.6 screens, no named control, contents no; page 1366x800 es: 9.6 screens, no named control, contents no; page 375x812 en: 16.8 screens, no named control, contents no; page 375x812 es: 19.2 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 9.8 screens, no named control, contents yes; page 1366x800 es: 9.9 screens, no named control, contents yes; page 375x812 en: 17.8 screens, no named control, contents yes; page 375x812 es: 20.2 screens, no named control, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -584,6 +721,12 @@
       "reason": "No content change: the worked page under the Teach frame rule (ui-page).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.1 screens, y 741, 14 Tab, contents no; page 1366x800 es: 1.1 screens, y 763, 14 Tab, contents no; page 375x812 en: 1.7 screens, y 1151, 8 Tab, contents no; page 375x812 es: 1.8 screens, y 1284, 8 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1.1 screens, y 741, 14 Tab, contents no; page 1366x800 es: 1.1 screens, y 763, 14 Tab, contents no; page 375x812 en: 1.7 screens, y 1173, 8 Tab, contents no; page 375x812 es: 1.9 screens, y 1312, 8 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -611,6 +754,12 @@
       "reason": "No content change: read down, it keeps doc-main is-wide under the Teach frame rule; the portal heading order is another change.",
       "sitemap_reason": "Kept out of search on purpose: robots.txt disallows /instructors/ (its comment says there is no reason to index the page) and the page carries a robots noindex meta tag.",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.5 screens, y 644, 14 Tab, contents no; page 1366x800 es: 1.6 screens, y 644, 14 Tab, contents no; page 375x812 en: 2.7 screens, y 997, 14 Tab, contents no; page 375x812 es: 2.9 screens, y 997, 14 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1.6 screens, y 661, 14 Tab, contents no; page 1366x800 es: 1.7 screens, y 661, 14 Tab, contents no; page 375x812 en: 2.8 screens, y 1048, 14 Tab, contents no; page 375x812 es: 3 screens, y 1073, 14 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -638,6 +787,12 @@
       "reason": "No content change: the worked page under the Teach frame rule (ui-page). Measured with tools/surface-measure.mjs (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the control the row names (#includeWritten) is at 1,515 px at 1366 and 2,246 px at 375 in English, in the trees before and after the Teach frame, so that change did not move it; against the same instrument at bdd6a1af it is 1,378 and 1,958 px, and the move (+144 and +295 px at 6ae2e4445) is the class summary's statement of what it does not say, drawn before any report is read. The file chooser, where the work starts, is 11 Tab presses and 509 px at 1366 and 5 and 744 px at 375, unmoved. Recorded as a decision, not brought back (D-R4-412-84).",
       "sitemap_reason": "Kept out of search on purpose: it is under /instructors/, which robots.txt disallows, and the page carries a robots noindex meta tag.",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 3.5 screens, y 1357, 15 Tab, contents no; page 1366x800 es: 3.6 screens, y 1354, 15 Tab, contents no; page 375x812 en: 4.9 screens, y 1911, 9 Tab, contents no; page 375x812 es: 5.4 screens, y 2070, 9 Tab, contents no; files 1366x800 en: not measured; files 1366x800 es: not measured; files 375x812 en: not measured; files 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 3.8 screens, y 1515, 15 Tab, contents no; page 1366x800 es: 3.9 screens, y 1561, 15 Tab, contents no; page 375x812 en: 5.4 screens, y 2246, 9 Tab, contents no; page 375x812 es: 5.9 screens, y 2449, 9 Tab, contents no; files 1366x800 en: 3.8 screens, y 509, 11 Tab, contents no; files 1366x800 es: 3.9 screens, y 534, 11 Tab, contents no; files 375x812 en: 5.4 screens, y 744, 5 Tab, contents no; files 375x812 es: 5.9 screens, y 794, 5 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -672,6 +827,12 @@
       "reason": "Three task links and a contents list of its ten sections follow the lede and its note; the note and the ethics section stay in place. Measured with tools/surface-measure.mjs before and after (local, three passes, spread 0; docs/performance/teach-pages-measurements.md): the page is 15.2 to 15.6 viewport heights long at 1366 and 24.8 to 25.9 at 375 in English (not 0.5 at both: the by-hand figure of D-R4-491-02); Tab presses from the top to the first control of the first form, the concept assessment, the usability questionnaire and the export go 11 to 24, 17 to 30, 45 to 58 and 54 to 67, and by a task link or the contents, Enter and one Tab (walk, 4 widths and languages) are 10, 11, 19 and 12. The control the row names (#setting-0) goes 12 to 25 Tab presses and 1,925 to 2,270 px at 1366, 3,513 to 4,373 px at 375: the 13 links of the three tasks and the contents. Recorded as a decision, not brought back (D-R4-412-83).",
       "sitemap_reason": "The page carries a robots noindex meta tag, so it is kept out of search on purpose.",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 15 screens, y 1876, 12 Tab, contents no; page 1366x800 es: 15.4 screens, y 1901, 12 Tab, contents no; page 375x812 en: 23.8 screens, y 3463, 12 Tab, contents no; page 375x812 es: 26 screens, y 3587, 12 Tab, contents no; fidelity 1366x800 en: not measured; fidelity 1366x800 es: not measured; fidelity 375x812 en: not measured; fidelity 375x812 es: not measured; concept 1366x800 en: not measured; concept 1366x800 es: not measured; concept 375x812 en: not measured; concept 375x812 es: not measured; usability 1366x800 en: not measured; usability 1366x800 es: not measured; usability 375x812 en: not measured; usability 375x812 es: not measured; export 1366x800 en: not measured; export 1366x800 es: not measured; export 375x812 en: not measured; export 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 15.6 screens, y 2270, 25 Tab, contents yes; page 1366x800 es: 16 screens, y 2365, 25 Tab, contents yes; page 375x812 en: 25.9 screens, y 4373, 25 Tab, contents yes; page 375x812 es: 28.5 screens, y 4621, 25 Tab, contents yes; fidelity 1366x800 en: 15.6 screens, y 2155, 24 Tab, contents yes; fidelity 1366x800 es: 16 screens, y 2251, 24 Tab, contents yes; fidelity 375x812 en: 25.9 screens, y 4236, 24 Tab, contents yes; fidelity 375x812 es: 28.5 screens, y 4484, 24 Tab, contents yes; concept 1366x800 en: 15.6 screens, y 3657, 30 Tab, contents yes; concept 1366x800 es: 16 screens, y 3777, 30 Tab, contents yes; concept 375x812 en: 25.9 screens, y 6620, 30 Tab, contents yes; concept 375x812 es: 28.5 screens, y 7057, 30 Tab, contents yes; usability 1366x800 en: 15.6 screens, y 9497, 58 Tab, contents yes; usability 1366x800 es: 16 screens, y 9692, 58 Tab, contents yes; usability 375x812 en: 25.9 screens, y 16354, 58 Tab, contents yes; usability 375x812 es: 28.5 screens, y 17954, 58 Tab, contents yes; export 1366x800 en: 15.6 screens, y 10617, 67 Tab, contents yes; export 1366x800 es: 16 screens, y 10811, 67 Tab, contents yes; export 375x812 en: 25.9 screens, y 18296, 67 Tab, contents yes; export 375x812 es: 28.5 screens, y 20338, 67 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -727,6 +888,12 @@
       "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel: a mark and a word for pass, fail or pending, and the panel's own heading and summary, so no string is new (D-R4-492-01, -412-92). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high (43 px at 375 where its sentence wraps), at y 250 at 1366 and y 380 at 375 (429 in Spanish), 11 Tab presses from the top, wholly in the first window in all 18 cells of the input counts; the page is 4.6 to 4.7 viewport heights at 1366 in English (4.8 to 4.8 in Spanish) and 2.4 to 2.4 at 375 (2.5 to 2.6); Add a body is 71 to 72 Tab presses and 2,782 to 2,818 px (2,901 to 2,937 in Spanish) at 1366, and not drawn at 375 where the page is read-only (the state `checks-line` now measures the line there). Where the aside is stacked (800 by 900) the Checks heading was 4 PageDown presses away and the line shows the state in the first window. The aside's order did not change. The keyboard walk takes the reader from the line to the Checks heading at both widths in both languages, at 200 percent zoom (683 by 400) and with text spacing; the line is pending while the page checks (repaired, D-R4-412-91) and was below the first screen of a phone in Spanish (moved under the title, D-R4-412-92); axe finds nothing on the page in four themes and two languages. The page opens with its line failing (4 problems), the page's own account of its starting state. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 4.6 screens, y 2751, 71 Tab, contents no; page 1366x800 es: 4.8 screens, y 2868, 71 Tab, contents no; page 375x812 en: state error (primary action #st-body-add: the control is not re); page 375x812 es: state error (primary action #st-body-add: the control is not re); checks-line 1366x800 en: not measured; checks-line 1366x800 es: not measured; checks-line 375x812 en: not measured; checks-line 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 4.7 screens, y 2818, 72 Tab, contents no; page 1366x800 es: 4.8 screens, y 2937, 72 Tab, contents no; page 375x812 en: state error (primary action #st-body-add: the control is not re); page 375x812 es: state error (primary action #st-body-add: the control is not re); checks-line 1366x800 en: 4.7 screens, y 250, 11 Tab, contents no; checks-line 1366x800 es: 4.8 screens, y 250, 11 Tab, contents no; checks-line 375x812 en: 2.4 screens, y 380, 11 Tab, contents no; checks-line 375x812 es: 2.6 screens, y 429, 11 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -761,6 +928,12 @@
       "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel (D-R4-492-01, -412-92), and the aside is ordered by tier (D-R4-492-02). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high at y 250 at 1366 and 429 at 375, 11 Tab presses from the top; the page is 4.3 to 4.3 viewport heights (English; 4.4 to 4.4 in Spanish) at 1366 and 4.3 to 4.3 (4.5 to 4.5) at 375; Start a new investigation is 11 to 12 Tab presses and 316 to 354 px (341 to 379) at 1366, not drawn at 375 (read-only). Aside, English, px from its top: Preview 561 to 164 (in the first window at 1366, 0 PageDown), Changes 2,094 to 701, Translation 443 to 819, Estimates 164 to 937 (it was in the first window at 1366 and is not), Publish, Answer key and Report 118 further; PageDown presses to every panel in turn 18 to 18 at 375 and 39 to 40 at 800 (Preview 2 to 1, Changes 4 to 2, Translation 1 to 2, Estimates 1 to 2, Publish 2 to 3 at 375): two panels sooner, three later, none folded. D-R4-492-02's reversal condition (a panel that now needs more events) is met for Translation, Estimates and Publish, and the choice to keep or reverse is the maintainer's (D-R4-412-90). Walked by keyboard at both widths in both languages, at 200 percent zoom and with text spacing; the line is pending while the page checks (D-R4-412-91); axe finds nothing on the page. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 4.2 screens, y 315, 11 Tab, contents no; page 1366x800 es: 4.3 screens, y 315, 11 Tab, contents no; page 375x812 en: state error (primary action #cp-new: the control is not rendere); page 375x812 es: state error (primary action #cp-new: the control is not rendere); checks-line 1366x800 en: not measured; checks-line 1366x800 es: not measured; checks-line 375x812 en: not measured; checks-line 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 4.3 screens, y 354, 12 Tab, contents no; page 1366x800 es: 4.4 screens, y 379, 12 Tab, contents no; page 375x812 en: state error (primary action #cp-new: the control is not rendere); page 375x812 es: state error (primary action #cp-new: the control is not rendere); checks-line 1366x800 en: 4.3 screens, y 250, 11 Tab, contents no; checks-line 1366x800 es: 4.4 screens, y 250, 11 Tab, contents no; checks-line 375x812 en: 4.3 screens, y 429, 11 Tab, contents no; checks-line 375x812 es: 4.5 screens, y 429, 11 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -795,6 +968,12 @@
       "reason": "One line directly under the title says how the file's checks stand and links to the Checks panel (D-R4-492-01, -412-92), and the aside is ordered by tier (D-R4-492-02). Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the line is 22 px high at y 204 at 1366 and 265 at 375, 11 Tab presses from the top (5 at 375); the page is 5.1 to 5.1 viewport heights (5.1 to 5.2 in Spanish) at 1366 and 7.3 to 7.4 (7.7 to 7.7) at 375; Load the example course is 12 to 13 Tab presses and 292 to 330 px at 1366, not drawn at 375 (read-only). Aside, English, px from its top: Preview 3,750 to 164 (first control 124 to 71 Tab presses at 1366, 63 to 10 at 375; 7 to 1 PageDown at 375), Changes 4,448 to 861 (7 to 2), and the panels that moved down: Translation 646 to 979, Time 416 to 1,097, Pins and upgrades 164 to 1,327 (it was in the first window at 1366 and is not), What it depends on 764 to 1,580, Links 2,318 to 3,133; PageDown presses to every panel in turn 25 to 18 at 375 and 50 to 51 at 800: two panels sooner, four to five later, none folded. D-R4-492-02's reversal condition is met for the four that moved down, and the choice to keep or reverse is the maintainer's (D-R4-412-90). Walked by keyboard at both widths in both languages, at 200 percent zoom and with text spacing; the line is pending while the page checks (D-R4-412-91); axe finds nothing on the page. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 5.1 screens, y 292, 12 Tab, contents no; page 1366x800 es: 5.1 screens, y 292, 12 Tab, contents no; page 375x812 en: state error (primary action #cb-example: the control is not ren); page 375x812 es: state error (primary action #cb-example: the control is not ren); checks-line 1366x800 en: not measured; checks-line 1366x800 es: not measured; checks-line 375x812 en: not measured; checks-line 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 5.1 screens, y 330, 13 Tab, contents no; page 1366x800 es: 5.2 screens, y 330, 13 Tab, contents no; page 375x812 en: state error (primary action #cb-example: the control is not ren); page 375x812 es: state error (primary action #cb-example: the control is not ren); checks-line 1366x800 en: 5.1 screens, y 204, 11 Tab, contents no; checks-line 1366x800 es: 5.2 screens, y 204, 11 Tab, contents no; checks-line 375x812 en: 7.4 screens, y 265, 5 Tab, contents no; checks-line 375x812 es: 7.7 screens, y 265, 5 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -829,6 +1008,13 @@
       "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages. Measured on 2026-12-11 (local, headless Chromium 158 through the 1248 link, 4-vCPU Xeon, Node 22.23.5, software rendering, service worker blocked, three passes with no spread; before is c312c0f^, after is this tree; docs/performance/authoring-checks.md, D-R4-412-90): the page is 1.1 viewport heights at 1366 and 1.5 to 1.6 at 375, Open and check it is 12 Tab presses and 432 px (457 in Spanish) away at 1366 and 6 and 642 px at 375, and every figure is identical before and after the authoring change; the page holds no check model and gains none, and its 64rem width stays as recorded (D-R4-492-03). Walked by keyboard at both widths in both languages: Tab reaches the link box, a link typed there and Tab reach Open and check it, and Enter says in the status what a link that is not an investigation was; axe finds nothing on the page. Nothing is changed here. Not run: a valid link walked by keyboard (e2e/packKey.spec.js and e2e/remixDelivery.spec.js carry it by pointer), a real phone, a screen reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "docs/performance/authoring-checks.md",
+        "D-R4-412-90",
+        "measured:page:course-packages#page"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -849,14 +1035,25 @@
       "primary_action": "Follow the first task link (.doc-tasks a[href])",
       "job": "reference",
       "template": "doc-main",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVISED",
+      "redesign": "LANDED",
       "owner": 454,
       "supporting": [],
-      "reason": "",
+      "reason": "The reference family's direction is chosen as built on this page (D-R4-DIRECTION-03; the opening with three tasks, a contents list of every section, closed group disclosures at 375 and one internal order, D-R4-454-01), so the foundations of 454 are the landed redesign and the row is no longer waiting on a choice. Measured: the page is long by nature (130 and 221 viewport heights at 1366 and 375, 42,000 words, 49 h2 and 118 h3 with none skipped) and carries a contents list; the first task link is at y 544 at 1366 and 657 at 375, inside the first screen, with 11 and 5 Tab presses. The page was already in the sitemap. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
-      "note": "FOUNDATIONS ONLY: navigation landed (an opening with three tasks, a contents list of every section kept reachable, one internal order for the core sections); the reference family's direction is not chosen, so the row stays OPEN.",
+      "decision": "D-R4-DIRECTION-03",
+      "decider": "",
+      "evidence": [
+        "measured:page:model#page",
+        "tests/modelPageNavigation.test.js",
+        "D-R4-454-01",
+        "D-R4-DIRECTION-03"
+      ],
+      "measures": {
+        "before": "page 1366x800 en: 128 screens, y 545, 11 Tab, contents yes; page 1366x800 es: 136.5 screens, y 545, 11 Tab, contents yes; page 375x812 en: 214.9 screens, y 658, 5 Tab, contents yes; page 375x812 es: 228.4 screens, y 707, 5 Tab, contents yes Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 130.4 screens, y 544, 11 Tab, contents yes; page 1366x800 es: 140 screens, y 544, 11 Tab, contents yes; page 375x812 en: 220.7 screens, y 657, 5 Tab, contents yes; page 375x812 es: 235.1 screens, y 706, 5 Tab, contents yes"
+      },
+      "note": "The reference family's direction is chosen as built on this page (D-R4-DIRECTION-03).",
       "measure": [
         {
           "id": "page",
@@ -881,8 +1078,14 @@
       "owner": 495,
       "supporting": [454],
       "reason": "The page opens with a card of three tasks: the run button itself (its note, progress and result), the list of areas (a closed disclosure inside the task at 375, a link to the open two-column list in the contents from 768) and the limits, with the pass count and date read from the results. Keyboard events from the top of the page (tools/reference-page-facts.mjs, corrected; before the redesign, tip, repair): area 12, 13 and 11 at 375 and 17, 17 and 17 at 1366; limits 11, 8 and 8 and 17, 14 and 14; rerun 1, 6 and 0 and 0, 0 and 0. Tab presses to Run all checks (tools/surface-measure.mjs, three passes): 6, 8 and 5 at 375 and 12, 14 and 11 at 1366. Length in viewport heights: 99.2, 99.7 and 99.4 at 375 and 59.5, 60.8 and 60.7 at 1366; 75 more checks and one more area account for 6.6 and 6.5 of the 7.9 and 7.0 the checkpoint quotes and the first build of the card for the rest, so the length is recorded, not brought back. Walks (e2e/pageFamilyWalks.spec.js): 88 of 88 at both widths in both languages; axe, reflow at 320, forced colours and target size green for the page. Composition in DESIGN_SYSTEM.md (Reference page, for finding); register rows D-R4-DIRECTION-03, D-R4-495-01 and D-R4-412R-01 to -03; figures and conditions in docs/performance/reference-page-costs.md. NOT RUN: a phone, a screen reader, a fluent Spanish reader, 200 percent zoom and text spacing.",
-      "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. The page carries a canonical link to its own address.",
+      "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 52.9 screens, y 655, 12 Tab, contents yes; page 1366x800 es: 53 screens, y 655, 12 Tab, contents yes; page 375x812 en: 92.7 screens, y 1060, 6 Tab, contents yes; page 375x812 es: 93 screens, y 1085, 6 Tab, contents yes Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 60.7 screens, y 454, 11 Tab, contents yes; page 1366x800 es: 60.9 screens, y 482, 11 Tab, contents yes; page 375x812 en: 99.4 screens, y 572, 5 Tab, contents yes; page 375x812 es: 99.7 screens, y 597, 5 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -908,8 +1111,14 @@
       "owner": 495,
       "supporting": [454],
       "reason": "The page opens with one line naming what it holds (counts computed by its generator), a card of three tasks that are links, the first holding the seven topics, and a contents list of its five sections; every id is kept and the words that stay have ids. The card on the tip showed its own markup as text and had no link (tools/glossary.mjs escaped it); it is written with markup now, by the generator. Keyboard events from the top of the page (corrected tool; before the redesign, tip, repair): the entry Roche limit 9, 11 and 9 at 375 and 15, 17 and 15 at 1366; the words no longer used 16, 9 and 13 and 21, 15 and 19. Length in viewport heights: 21.3, 22.4 and 22.4 at 375 and 16.7, 17.5 and 17.5 at 1366, recorded as the price of the opening the direction asks for. Walks (e2e/pageFamilyWalks.spec.js): 88 of 88 at both widths in both languages; axe, reflow at 320, forced colours and target size green for the page. Composition in DESIGN_SYSTEM.md (Reference page, for finding); register rows D-R4-DIRECTION-03, D-R4-495-01 and D-R4-412R-01 to -03; figures and conditions in docs/performance/reference-page-costs.md. NOT RUN: a phone, a screen reader, a fluent Spanish reader, 200 percent zoom and text spacing.",
-      "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. The page carries a canonical link to its own address.",
+      "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 16.5 screens, no named control, contents yes; page 1366x800 es: 17.3 screens, no named control, contents yes; page 375x812 en: 20.9 screens, no named control, contents yes; page 375x812 es: 22 screens, no named control, contents yes Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 17.5 screens, no named control, contents yes; page 1366x800 es: 18.3 screens, no named control, contents yes; page 375x812 en: 22.4 screens, no named control, contents yes; page 375x812 es: 23.7 screens, no named control, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -937,6 +1146,9 @@
       "reason": "The manual review (item 7a) is deferred to the maintainer. The manual is hand-written LaTeX (manual/gravitas-user-manual.tex) with facts.tex, scenarios.tex and investigations.tex written by npm run manual, and no LaTeX engine is installed on the build host, so the PDF cannot be regenerated here. The stale statements D-R4-495-03 lists (the header menu in section 3.1, the first-visit front door, the sentences that name Library and My work) need the hand-written text corrected and the PDF regenerated. npm run manual:check passes: the PDF matches the application's generated facts. The page has no measured state: it is the browser's PDF viewer. Recorded as D-R4-495-03 says, which is PROPOSED; D-R4-412R-04 records this deferral and is PROPOSED too.",
       "sitemap_reason": "",
       "decision": "D-R4-495-03",
+      "decider": "maintainer",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -949,13 +1161,21 @@
       "primary_action": "Open the settings (#settingsBtn)",
       "job": "reference",
       "template": "own single-file layout",
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "Frozen by the owner's ruling (D-R10-51, recorded beside the gate's KEEP verdict in tools/surface-gate.json; tests/historyOriginal.test.js holds the page's bytes and its absence from the sitemap). Nothing is changed here: `git diff 7cfb52df -- history/original/` is empty. Measured so the record is complete: one screen high at both widths (119 words), no sideways scroll, its one control (the settings button) at y 15 and one Tab press, no h1 and no headings (a single-file page of its own: it is an archive of the original simulator, not a current surface). The page has no family: it is read for what it is, a record. Not run: a screen reader. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R10-51",
+      "decider": "",
+      "evidence": [
+        "D-R10-51",
+        "tools/surface-gate.json",
+        "tests/historyOriginal.test.js",
+        "measured:page:history-original#page"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -988,7 +1208,13 @@
       "reason": "One order for all 146 pages (the 4 that point to a moved investigation keep their single section): title, lede, Start and Preview, the facts, a labelled contents row, the hand-out and the instructor materials, then the long sections with the step outline before what is marked; the composition is recorded in DESIGN_SYSTEM.md (Instructor page for preparing and reviewing). All 146 pages were opened in a browser (1366x800 and 375x812, both languages, 584 cells): Start is wholly on the first screen on 146 of 146 at 1366 (bottom edge at most 580 px, 13 Tab presses) and on 141 of 146 in English and 135 of 146 in Spanish at 375 (7 Tab presses); the cells that miss are the pages with a long lede, whose Start bottom edge is 824 to 969 px of 812 (the Library summary is the lede; one runs to 641 px at 375 in Spanish), put to the maintainer in D-R4-412-72. The hand-out link is at 1,149 to 1,369 px (27 Tab presses) at 1366 and 2,053 px at the median at 375 (21 Tab presses) on the 120 pages that carry one. No page scrolls sideways, every contents link reaches a drawn heading, no id repeats, each page has one h1, no script or console error; axe with no rule off (wcag2a to wcag22aa and best-practice) reports 0 violations on all 149 pages at 1024 (English Midnight, Spanish Midnight, English Daylight) and at 375.",
       "sitemap_reason": "",
       "decision": "",
-      "note": "Each lesson batch (content prompts) also changes this surface without closing it.",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 5.3 screens, no named control, contents no; page 1366x800 es: 5.5 screens, no named control, contents no; page 375x812 en: 7.9 screens, no named control, contents no; page 375x812 es: 8.4 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 5.8 screens, y 321, 13 Tab, contents yes; page 1366x800 es: 6.1 screens, y 349, 13 Tab, contents yes; page 375x812 en: 8.9 screens, y 389, 7 Tab, contents yes; page 375x812 es: 9.4 screens, y 451, 7 Tab, contents yes"
+      },
+      "note": "The lesson family's redesign is deferred (D-R4-497-03); lesson batches change content on it without redesigning it.",
       "measure": [
         {
           "id": "page",
@@ -1020,6 +1246,12 @@
       "reason": "The start actions of each format sit directly under the lede, before the facts; the question and the formats keep their two headings. The 3 pages were opened in a browser (1366x800 and 375x812, both languages): the first format's Open it is wholly on the first screen on all 12 cells (bottom edge 546 to 574 px at 1366 and 633 to 666 px at 375; 14 Tab presses at 1366 and 8 at 375), the pages are 1.5 to 1.8 viewport heights at 1366 and 2.1 to 2.4 at 375, no sideways scroll, no script or console error, axe 0 violations at 1024 and 375; the keyboard walk from the page to the activity opening passes in both languages at both widths.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "page 1366x800 en: 1.6 screens, no named control, contents no; page 1366x800 es: 1.7 screens, no named control, contents no; page 375x812 en: 2.3 screens, no named control, contents no; page 375x812 es: 2.4 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "page 1366x800 en: 1.8 screens, y 540, 14 Tab, contents no; page 1366x800 es: 1.8 screens, y 540, 14 Tab, contents no; page 375x812 en: 2.3 screens, y 589, 8 Tab, contents no; page 375x812 es: 2.4 screens, y 594, 8 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1052,6 +1284,12 @@
       "reason": "A long list is drawn as compact rows (D-R4-488-01; direction chosen, D-R4-DIRECTION-02; DESIGN_SYSTEM.md, Library). Page length against the committed measurement from before the change (local, headless Chromium, viewport heights): 33.2 to 15.5 at 1366x800 and 129.1 to 54.2 at 375x812 in English, 34.9 to 17.9 and 130.9 to 56.8 in Spanish. Walked by keyboard at both widths in both languages (e2e/homeLibraryWalk.spec.js): Browse, then a row opens (2 Tab presses from Browse to the first row). Open item: the change recorded 46.0 at 375x812 in English and the re-run here gives 54.2.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "browse 1366x800 en: 33.2 screens, y 331, 10 Tab, contents no; browse 1366x800 es: 34.9 screens, y 331, 10 Tab, contents no; browse 375x812 en: 129.1 screens, y 393, 4 Tab, contents no; browse 375x812 es: 130.9 screens, y 393, 4 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "browse 1366x800 en: 15.5 screens, y 333, 10 Tab, contents no; browse 1366x800 es: 17.9 screens, y 333, 10 Tab, contents no; browse 375x812 en: 54.3 screens, y 393, 4 Tab, contents no; browse 375x812 es: 56.9 screens, y 393, 4 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1084,6 +1322,12 @@
       "reason": "A topic opens with its blurb, a picture and a list of its sections, and its one h1 is the topic's title (D-R4-488-01; direction chosen, D-R4-DIRECTION-02; DESIGN_SYSTEM.md, Library). Page length for Stars (local, viewport heights): 5.3 to 5.5 at 1366x800 and 8.2 to 8.8 at 375x812 in English, the section list added. Walked by keyboard at both widths in both languages (e2e/homeLibraryWalk.spec.js): from the start view to the topic, then a section link that moves to its heading (11 Tab presses to the section link at 1366, 5 at 375). Open item: the topics are the last section of the start view, 49 Tab presses from the top of it at 1366 and 43 at 375.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "topic 1366x800 en: 5.3 screens, no named control, contents no; topic 1366x800 es: 5.3 screens, no named control, contents no; topic 375x812 en: 8.2 screens, no named control, contents no; topic 375x812 es: 8.7 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "topic 1366x800 en: 5.5 screens, no named control, contents yes; topic 1366x800 es: 5.5 screens, no named control, contents yes; topic 375x812 en: 8.8 screens, no named control, contents yes; topic 375x812 es: 9.2 screens, no named control, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -1116,6 +1360,12 @@
       "reason": "The Find card folds behind its own heading while a page that arrived on a sequence (?sequence=) is open: one closed button, one Tab stop, so the path's title, its progress line and its first card begin the page, and the search, the filters and Browse everything open from it and stay open while the sequence is (D-R4-412S-01, built as the alternative D-R4-412-62 recommended; D-R4-489-01 had landed the numbering and the line). Measured 2026-12-11, three passes identical on both sides (conditions in D-R4-412-60), /library/?sequence=the-sky&group=sequence, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 3.3, 3.4, 5.6, 5.6 before and 3.1, 3.2, 5.2, 5.2 after; the first step link, the row's primary action, at 687, 687, 1025 and 1025 px before and 536, 536, 701 and 701 px after, Tab presses 20, 20, 14, 14 before and 13, 13, 7, 7 after; the sequence title at 552 and 804 px before and 401 and 479 after, the progress line at 652 and 990 before and 501 and 665 after, so the title and the line are wholly inside the first screen at both widths in both languages (the line was below it at 375) and the first step starts inside it (264 of 485 px visible at 1366, 111 of 431 at 375). Not met: the first step is a whole card, 485 and 431 px high, and ends at 1,021 and 1,132 px, so it is not wholly inside the first screen at either width (no alternative recorded in D-R4-412-62 puts it there at 375); a scroll of 221 and 320 px brings it wholly on screen. Walks: a sequence opens from the start view and its first step opens, with the title and line asserted wholly inside the first screen, the first step asserted to start inside it and the Find button reached in 10 and 4 Tab presses, 4 of 4 pass; six new browser tests of the fold, 6 of 6 pass. axe: 32 of 32 cells (folded and open, 1366 and 375, English and Spanish, four themes), no violation. The Find card on the start, browse, topic and item views is unchanged.",
       "sitemap_reason": "",
       "decision": "D-R4-412S-01",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "sequence 1366x800 en: 3 screens, no named control, contents no; sequence 1366x800 es: 3.1 screens, no named control, contents no; sequence 375x812 en: 5.3 screens, no named control, contents no; sequence 375x812 es: 5.3 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "sequence 1366x800 en: 3.1 screens, y 536, 13 Tab, contents no; sequence 1366x800 es: 3.2 screens, y 536, 13 Tab, contents no; sequence 375x812 en: 5.2 screens, y 701, 7 Tab, contents no; sequence 375x812 es: 5.3 screens, y 701, 7 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1148,6 +1398,12 @@
       "reason": "An item page shows its picture, facts, place in a path and one h1 (Prompts 455 and 488; direction chosen, D-R4-DIRECTION-02; DESIGN_SYSTEM.md, Library). Page length for Tides (local, viewport heights): 1.5 to 1.6 at 1366x800 and 2.3 to 2.4 at 375x812 in English. Walked by keyboard at both widths in both languages (e2e/homeLibraryWalk.spec.js): Open it is 11 Tab presses from the top at 1366 and 5 at 375, and opens the item.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "item 1366x800 en: 1.5 screens, no named control, contents no; item 1366x800 es: 1.5 screens, no named control, contents no; item 375x812 en: 2.3 screens, no named control, contents no; item 375x812 es: 2.4 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "item 1366x800 en: 1.6 screens, no named control, contents no; item 1366x800 es: 1.6 screens, no named control, contents no; item 375x812 en: 2.4 screens, no named control, contents no; item 375x812 es: 2.4 screens, no named control, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1173,14 +1429,22 @@
       "primary_action": "Work through the steps and finish with a report",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 497,
       "supporting": [334, 335, 456],
-      "reason": "",
+      "reason": "The lesson family has no chosen direction: DESIGN_SYSTEM.md 'Page families' says a family with no statement has none, and 456 piloted the composition (a stated question, a stated medium, an ending that returns to the question) on five lessons without a matched-capture choice by the maintainer; a family whose template was held reads DEFERRED, not REVIEWED CLEAR, and the redesign column reads FOUNDATIONS ONLY on the recorded deferral (D-R4-497-03, maintainer decision, 2026-12-12). The family is verified whole, though: e2e/lessonRoutes.spec.js opens every one of the 120 lessons of the manifest (the brief counts 124: four more are retired and open the lesson they moved into, with the notice) in English and in Spanish at 1366x800 and at 375x812 (248 tests at each width: 120 lessons and 4 retired links, each in two languages), and all 496 pass: each opens with the lesson's own title in the page's language and a first step with text, the document does not scroll sideways, the panel lies inside the window, the first step's scene is in the world (and its roles bound) or its instrument is on screen, a lesson that states a scene medium has its scene, and with the record on the last step Next opens the finish dialog, which takes focus on the name field, shows the lesson's question where it states one, and Escape leaves focus on a control that is still on the page. Nothing was changed for the lessons. Twelve lessons were read by hand across the batches and both depths at both widths (Kepler's Laws, Finding Planets by Their Shadows, Weighing the Stars, Measuring the Moon, Io's Fire, Two Clusters Two Ages, The Expanding Universe, The Missing Mass, When a Star Explodes, Planning a Transit Campaign; Listening to Spacetime and What If Gravity Were Not Inverse Square have no deeper steps and were read at the core only), English only: contact sheets of each lesson's first step and its first deeper step at 1366x800 and 375x812 (docs/captures/497/lessons/). What the reading found, each a named repair for the lesson panel's owner and not changed here (no lesson or guide text is changed): (1) at 375 the lesson title in the sheet's header is cut to eight to twelve characters in all twelve ('Weighing ...', 'Two Clust...', 'Finding Pl...'), so the header does not say which lesson it is; (2) the 'Your world is kept. It comes back when you close the investigation.' toast lies over the sheet's Back button and the end of the step text at 375, and over the last readout row of the instrument at 1366, for as long as it shows; (3) where the lesson's medium is an instrument with controls above its plot (Two Clusters, Planning a Transit Campaign, When a Star Explodes, Io's Fire at depth), at 375 the plot lies behind the sheet and the sliders are what is visible on opening; Hubble's law and the Moon picture are whole above the sheet; (4) at 1366, a lesson opened at a deeper depth shows the More disclosure open, with Help, Advanced version, Download and Restore a backup and Start over, which leaves the step text one or two lines of room (Measuring the Moon step 12, Two Clusters step 14, The Expanding Universe step 9, Planning step 6, When a Star Explodes step 7). Not hand-read: Spanish (read by the automated check only), a real phone, a screen reader. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
-      "note": "Each lesson batch (content prompts) also changes this surface without closing it.",
+      "decision": "D-R4-497-03",
+      "decider": "maintainer",
+      "evidence": [
+        "e2e/lessonRoutes.spec.js",
+        "docs/lesson-opening-and-ending.md",
+        "e2e/lessonEnding.spec.js",
+        "docs/captures/497/lessons"
+      ],
+      "measures": null,
+      "note": "The lesson family's redesign is deferred (D-R4-497-03); lesson batches change content on it without redesigning it.",
       "measure": []
     },
     {
@@ -1197,13 +1461,21 @@
       "primary_action": "Run the activity in the chosen format",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 497,
       "supporting": [421],
-      "reason": "",
+      "reason": "The lesson family has no chosen direction: DESIGN_SYSTEM.md 'Page families' says a family with no statement has none, and 456 piloted the composition (a stated question, a stated medium, an ending that returns to the question) on five lessons without a matched-capture choice by the maintainer; a family whose template was held reads DEFERRED, not REVIEWED CLEAR, and the redesign column reads FOUNDATIONS ONLY on the recorded deferral (D-R4-497-03, maintainer decision, 2026-12-12). The short links are verified: every activity in every format (orbital-speed, binary-planets and star-sizes in each of their formats; 0 links) opens its lesson in the panel at 1366x800 and 375x812 in English and Spanish (4 of 4 runs, all passing, e2e/surfaceClosure.spec.js); e2e/activities.spec.js holds the refusals (an unknown format or activity says so in the link notice and the landing page falls back to its list). The content is 421's. Capture: docs/captures/497/route-activity-*.jpg. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-497-03",
+      "decider": "maintainer",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/activities.spec.js",
+        "docs/captures/497/route-activity-1366x800-en.jpg",
+        "docs/captures/497/route-activity-375x812-en.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1225,13 +1497,23 @@
       "primary_action": "Name an assignment, pick a route, copy the student link",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 371,
       "supporting": [492],
-      "reason": "",
+      "reason": "The assignment builder (/?assign=keplers-laws) opened at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing, e2e/surfaceClosure.spec.js): the builder is on screen with the lesson's steps listed, no sideways scroll; naming the assignment, writing an introduction, choosing the steps (Select all) and building by keyboard (Enter on the build button) makes a link in the link field. e2e/assignment.spec.js holds the rest (prerequisite steps, marking, depth, the student link, the progress-free preview). Captures: docs/captures/497/route-assign-*.jpg. Read against the instructor family (D-R4-DIRECTION-01): the builder is a dialog-sized form over the sandbox with the result at its foot. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/assignment.spec.js",
+        "docs/captures/497/route-assign-1366x800-en.jpg",
+        "docs/captures/497/route-assign-375x812-en.jpg",
+        "docs/captures/497/route-assign-1366x800-es.jpg",
+        "docs/captures/497/route-assign-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1256,6 +1538,9 @@
       "reason": "Reviewed and walked by keyboard at 1366 by 800 and 375 by 812 in both languages (Tab reaches the step box in 3 presses at 1366 and 4 at 375, a typed number and Enter move the lesson, Next is 2 presses on). Defect found: at 1366 by 800, 1366 by 900 and 1024 by 768 the authoring bar is squeezed to 41 px of its 185 (its own top padding): it is a flex item with the default shrink in a lesson panel that is already more than full, so the step box is inside a band that scrolls; it is whole (186 px) at 1920 by 1080 and at 375. The same panel in the student view is clipped at its foot on this step at 1366 by 800 (the lesson's footer buttons begin 18 px below the panel's edge), which is the lesson panel's. Measured alternatives, by an injected rule: the bar with flex-shrink 0 is whole (186 px) and pushes the rest of the panel down 145 px; the bar with its facts and findings behind a disclosure is 75 px and needs a script change. The composition of the bar in the panel is not recorded in the design direction, so it is not chosen here: recommendation in D-R4-412-95. The bar's labels, facts and findings are English in both languages (the checker's messages are English); recorded, not changed. Captured in docs/captures/authoring-checks/states/.",
       "sitemap_reason": "",
       "decision": "D-R4-412-95",
+      "decider": "maintainer",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1273,13 +1558,20 @@
       "primary_action": "Force the low or full render tier",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "?quality=low or ?quality=full forces the tier for one page and stores nothing; js/quality.js reads it (applyTierRequest) on a page that does not render the simulation, and the one such page that reads it today is the Observatory's fit panel (js/observatory/fitPanel.js). The sandbox takes the tier from its setting (quality_tier). There is no surface of its own to measure or capture: the parameter changes a computation size, not a layout, and the reduced result says so (computeNote). tests/computeTier.test.js holds the two tiers' sizes and the request. A first attempt to read it on /experiments/ found the tier unchanged there, which is as designed (that page does not call applyTierRequest); it is recorded so nobody tests it there again. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "js/quality.js",
+        "tests/computeTier.test.js",
+        "js/observatory/fitPanel.js"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1304,6 +1596,12 @@
       "reason": "With ?guide=<id> the guide's own controls come before the launcher: its Start button (#gdStart, now the row's primary action, ledger state ready on it) is at y 912 before and 420 after at 1366x800 (inside the first screen; one scroll before, none after, 20 Tab presses before and 14 after, English and Spanish), and at 375x812 at y 1625 and 1670 before and 836 and 881 after (English, Spanish) with 2 scrolls before and 1 after and 14 Tab presses before and 8 after: still below the first screen at the phone's width by 24 and 69 px, which is the stated remaining cost (the suite and investigation choices above it are in the first screen, walk: suite at y 587 and 632). Page length unchanged (2.3, 2.3, 3.9 and 4.0 viewport heights); Open moves below the guide on this route (y 1199 at 1366). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
       "decision": "D-R4-412O-02",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "guide 1366x800 en: 2.3 screens, no named control, contents no; guide 1366x800 es: 2.3 screens, no named control, contents no; guide 375x812 en: 3.9 screens, no named control, contents no; guide 375x812 es: 4 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "guide 1366x800 en: 2.4 screens, y 420, 14 Tab, contents yes; guide 1366x800 es: 2.4 screens, y 420, 14 Tab, contents yes; guide 375x812 en: 4 screens, y 836, 8 Tab, contents yes; guide 375x812 es: 4.2 screens, y 881, 8 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -1336,6 +1634,12 @@
       "reason": "Opening a named observation (?open=<id>, or pressing Open) now shows the work first: focus is on the observation's title and the first measuring control, the axis choice (#obsAxisX), is one Tab press away and in the first screen (ledger state added: /observatory/?open=tess-light-curve, primary #obsAxisX), at y 1569 before and 464 after at 1366x800 (English and Spanish), and at y 2705 and 2754 before and 589 and 614 after at 375x812 (English, Spanish), scrolls to bring it into view 5 and 3 before, 0 after; page length 4.6, 4.6, 7.0 and 7.2 viewport heights before, 4.7, 4.7, 7.0 and 7.2 after; with every panel closed the control was at y 1330 and 2084 (tools/observatory-states.mjs) and the plot now starts at y 504 and 687 (712 in Spanish at 375). The tool's own Tab count for this state (51 and 45 before, 52 and 46 after) is not a count from the top of the page: the page moves focus to the observation's title when it opens, so the count starts there and wraps round the document; the keyboard figures are the walk's (e2e/pageFamilyWalks.spec.js): one Tab from the title to the axis choice, and 14 from the title to the Fit summary through the panel index (unchanged), 21 by Tab alone (20 before: the index gained one link). Conditions: node tools/surface-measure.mjs --only observatory --print, three passes with identical figures (spread 0), a 4-vCPU Intel Xeon container with 15 GiB, Linux 6.18, Node 22.23.5, Playwright 1.64.0, headless Chromium 158.0.8127.88 reached through links at the 1248 path, software rendering and no GPU, the default theme, service worker blocked, tools/static-server.mjs without compression, unthrottled, one-minute load 0.6 to 1.1; before is the same tool and the same ledger states on the base page (d896a149), measured the same way. Not a Mac, not a phone.",
       "sitemap_reason": "",
       "decision": "D-R4-412O-01",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "open 1366x800 en: not measured; open 1366x800 es: not measured; open 375x812 en: not measured; open 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "open 1366x800 en: 4.7 screens, y 464, 52 Tab, contents yes; open 1366x800 es: 4.7 screens, y 464, 52 Tab, contents yes; open 375x812 en: 7 screens, y 589, 46 Tab, contents yes; open 375x812 es: 7.2 screens, y 614, 46 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -1368,6 +1672,12 @@
       "reason": "Read in js/lab3dLab.js and js/figureBuilder.js, with the Library's eight routes (`/3d/?system=R1` to R8), by opening each of the eight at both widths: each opens the named system (the list shows it, the address keeps it, the system plays), Play at y 202 at 1366 and 322 at 375 and 9 Tab presses, the same as the page itself. One defect was found and repaired: any other value (R9, r3, R3 with a space) opened the default system and rewrote the address with no word to the reader. The lab now says which name it did not find and that it opened a reference system instead (the lab's own notice for a link it cannot read, `l3.status.badLink`, with the name as its reason; no string was added, so the Spanish is the catalogue's); an empty value is left as it was, and an embedded figure shows no notice. The measured state `system` is added to the row (`/3d/?system=R3`). Re-measured on d896a149 plus this change (Node 22.23.5, Playwright 1.64.0, headless Chromium 158, software rendering, 4 vCPU Linux container, local server, service worker blocked; three passes, identical). Two walks were added to e2e/pageFamilyWalks.spec.js (a named system opens and plays; a name the lab does not have is said and a reference system opens), eight tests at both widths in both languages. No renderer file, reference problem, guide or the address rewrite of an opened system changed.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "system 1366x800 en: not measured; system 1366x800 es: not measured; system 375x812 en: not measured; system 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "system 1366x800 en: 2.9 screens, y 202, 9 Tab, contents no; system 1366x800 es: 3 screens, y 202, 9 Tab, contents no; system 375x812 en: 4.5 screens, y 322, 9 Tab, contents no; system 375x812 es: 4.6 screens, y 322, 9 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1393,13 +1703,20 @@
       "primary_action": "Work through the 3-D guide",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 497,
       "supporting": [417, 418, 419, 494],
-      "reason": "",
+      "reason": "The lesson family has no chosen direction: DESIGN_SYSTEM.md 'Page families' says a family with no statement has none, and 456 piloted the composition (a stated question, a stated medium, an ending that returns to the question) on five lessons without a matched-capture choice by the maintainer; a family whose template was held reads DEFERRED, not REVIEWED CLEAR, and the redesign column reads FOUNDATIONS ONLY on the recorded deferral (D-R4-497-03, maintainer decision, 2026-12-12). Placement and keyboard, measured in e2e/guideRoutes.spec.js for all twelve guide routes at 1366x800 and 375x812 in English and Spanish (48 runs): the run control is on the first screen on every route (Play at y 202 at 1366 and 274 at 375 on /3d/; Compute at 202 and 323 (373 in Spanish) on /mission/lab/), nothing scrolls sideways, and Next then the run control, both by Enter, answer on every route. All nine /3d/?guide=<id> routes pass as 494 composed them: at 1366 the guide panel stands beside the view (the view's top at y 290, the guide's heading at 376 to 398) and the run group above both; at 375 the page scrolls to the guide on arrival (to y 601 to 644) and puts focus on its heading, the guide lies below the view and its legend and pad (heading at y 1,130 to 1,173 against Play at 274: a screen apart, as 494's record says, left for the guide prompts to weigh), and after Next focus is on the heading and after the run it is on Play. No guide fails; no guide text is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-497-03",
+      "decider": "maintainer",
+      "evidence": [
+        "e2e/guideRoutes.spec.js",
+        "e2e/lab3dGuides.spec.js",
+        "D-R4-494-01"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -1425,13 +1742,16 @@
       "primary_action": "Work through the mission guide",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 497,
       "supporting": [420, 494],
-      "reason": "",
+      "reason": "The lesson family has no chosen direction: DESIGN_SYSTEM.md 'Page families' says a family with no statement has none, and 456 piloted the composition (a stated question, a stated medium, an ending that returns to the question) on five lessons without a matched-capture choice by the maintainer; a family whose template was held reads DEFERRED, not REVIEWED CLEAR, and the redesign column reads FOUNDATIONS ONLY on the recorded deferral (D-R4-497-03, maintainer decision, 2026-12-12). Placement and keyboard, measured in e2e/guideRoutes.spec.js for all twelve guide routes at 1366x800 and 375x812 in English and Spanish (48 runs): the run control is on the first screen on every route (Play at y 202 at 1366 and 274 at 375 on /3d/; Compute at 202 and 323 (373 in Spanish) on /mission/lab/), nothing scrolls sideways, and Next then the run control, both by Enter, answer on every route. All three /mission/lab/?guide=<id> routes open and answer by keyboard, and two findings go to the owner of the mission lab's guide as named repairs (no guide text changed): (1) after Enter on the guide's Next, and after Enter on Compute, keyboard focus is on the page body on all three guides at both widths in both languages, so a keyboard reader loses their place (the 3-D guide puts focus on its heading); (2) at 375 the guide's heading is at y 8,957 (9,553 in Spanish) of a 12.2 screen page with the run control at 323, and the page neither scrolls to it nor moves focus there on arrival (the 3-D guide does both), so a phone reader who follows a guide link meets the lab, not the guide; at 1366 the guide heading is at y 629, inside the first screen. Neither is a text change; the repair is in js/missionLabPage.js and js/mission/lab/guidePanel.js. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-497-03",
+      "decider": "maintainer",
+      "evidence": ["e2e/guideRoutes.spec.js", "D-R4-494-01", "D-R4-420-01"],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -1464,6 +1784,12 @@
       "reason": "The course page opens with title, term, progress and Continue, then the units as a numbered navigation, then the controls (D-R4-489-01 and -02). The first screen holds: title, progress, Continue and the first unit link are wholly inside it for all six built-in courses at 1366 x 800 and 375 x 812 in English and Spanish (24 of 24 cells, asserted by e2e/pageFamilyWalks.spec.js), for the example course with progress seeded and for a staged draft (8 cells); the lowest first unit link ends at 360 px of 800 and 611 px of 812. Measured 2026-12-11, three passes identical (conditions in D-R4-412-60), the example course, viewport heights at 1366 en, 1366 es, 375 en, 375 es: page 4.4, 4.4, 6.4, 6.9; the first unit link, the row's primary action, at 316, 316, 575 and 625 px, 10 Tab presses. The units list's cost stands (D-R4-412-61). Walks: first unit 4 of 4 pass, the example course and Continue 4 of 4, the six-course first screen 4 of 4.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "course 1366x800 en: 3.9 screens, no named control, contents no; course 1366x800 es: 3.9 screens, no named control, contents no; course 375x812 en: 5.7 screens, no named control, contents no; course 375x812 es: 6.2 screens, no named control, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "course 1366x800 en: 4.4 screens, y 316, 10 Tab, contents no; course 1366x800 es: 4.5 screens, y 316, 10 Tab, contents no; course 375x812 en: 6.6 screens, y 575, 10 Tab, contents no; course 375x812 es: 7.1 screens, y 625, 10 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1496,6 +1822,9 @@
       "reason": "?draft=1 opens the pack the course-package builder staged in this browser as the course page, the same template as route:course, or says that nothing is staged and offers the controls (D-R4-412-60). Walks: a staged draft opens with title, progress, Continue and the first unit link wholly in the first screen (4 of 4 pass at both widths in both languages; Continue after 9 Tab presses, the first unit 1 more), and an empty draft says so and offers the controls (4 of 4 pass). The measurement tool cannot stage a draft, so no page length is recorded for this state; the figures of route:course are the template's.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1520,6 +1849,12 @@
       "reason": "An address that names a format, an activity, or one that is not there, now lands on it: the page brings into view and focuses the line that says what was not found, else the format asked for, else the activity, once when it opens, and leaves an address with a fragment to the browser (js/teachingPage.js, landOnActivity; css/teaching.css). Before, the format was 9,322 px down at 1366 (59 Tab presses) and 18,755 px at 375 (53) in English and the line 7,621 px down, with nothing at the top to show the address was read; now (walks by keyboard, 4 widths and languages, 24 of 24; e2e/pageFamilyWalks.spec.js) the card or the line is in the first screen (top at 16 to 17 px) and one Tab press reaches Start, which opens the lesson. axe: no violation on the four landings at both widths in both languages. The tool's figure for Tab presses from the top reads 246 and 240 after, because a browser keeps the landing as the start of sequential navigation; the page's length and the card's position are unchanged (docs/performance/teach-pages-measurements.md, D-R4-412-81).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "format 1366x800 en: not measured; format 1366x800 es: not measured; format 375x812 en: not measured; format 375x812 es: not measured Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "format 1366x800 en: 29.8 screens, y 9644, 246 Tab, contents yes; format 1366x800 es: 31.7 screens, y 10295, 246 Tab, contents yes; format 375x812 en: 53.6 screens, y 19523, 240 Tab, contents yes; format 375x812 es: 56.5 screens, y 20503, 240 Tab, contents yes"
+      },
       "note": "",
       "measure": [
         {
@@ -1554,6 +1889,12 @@
       "reason": "Reviewed at 1366x800 and 375x812 in both languages (local, headless Chromium): the introduction fits one screen, no sideways scroll, Skip is the first control once Home has focus (1 Tab press; 11 and 5 from the top of the page in the measurement). The walk by keyboard of a first-time student completes at both widths in both languages (e2e/homeLibraryWalk.spec.js). Nothing in this mode changed and nothing is changed here. Not run: a real phone, a screen reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/homeLibraryWalk.spec.js",
+        "measured:mode:home-introduction#introduction"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -1586,6 +1927,12 @@
       "reason": "Reviewed at 1366x800 and 375x812 in both languages (local, headless Chromium): the first item's Start link is on the first screen (238 px at 1366, 210 px at 375), no sideways scroll, 2 Tab presses from where focus starts (14 and 13 from the top of the page in the measurement). The walk by keyboard of a student in a class completes at both widths in both languages (e2e/homeLibraryWalk.spec.js). Nothing in this mode changed and nothing is changed here.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/homeLibraryWalk.spec.js",
+        "measured:mode:home-first-week#first-week"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -1623,13 +1970,25 @@
       "primary_action": "Interact with the figure; nothing else on screen",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [479],
-      "reason": "",
+      "reason": "Opened as /?embed=1 at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing, e2e/surfaceClosure.spec.js): the canvas fills the frame (full width, no vertical or sideways scroll), the open-in-full control is the one thing on screen besides the figure's own controls and is reached by Tab, and no text under its contrast minimum (WCAG 4.5:1, 3:1 for large text) among the controls and labels it shows. e2e/presentation.spec.js holds the rest (it fills its frame at the sizes the presentation tests use, the front door never appears inside an embed, the embed code restores the same state, a refused clipboard falls back to a selectable field, Spanish is spoken). The measured state records one screen, 1 h1, no h2, no named control. Captures: docs/captures/497/mode-embed-*.jpg. Read against the workspace identity: the figure and nothing else. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/presentation.spec.js",
+        "e2e/embedContract.spec.js",
+        "measured:mode:embed#embed",
+        "docs/captures/497/mode-embed-1366x800-en.jpg",
+        "docs/captures/497/mode-embed-375x812-en.jpg",
+        "docs/captures/497/mode-embed-1366x800-es.jpg",
+        "docs/captures/497/mode-embed-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
@@ -1654,13 +2013,24 @@
       "primary_action": "Drive the simulation from the keyboard at wall size",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "Entered by the V key at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing, e2e/surfaceClosure.spec.js): the Daylight theme is borrowed, no text of the controls and labels it shows is under its contrast minimum (lowest measured ratio None:1), there is no sideways scroll, and Escape leaves it. e2e/presentation.spec.js holds the keyboard paths css/presentation.css names (the arrow keys step a prepared sequence and are left alone when a control has the keyboard, Escape leaves and puts the theme back, settings stay reachable, the spotlight never reaches the simulation, readable and operable at 1024x768, Spanish follows a language change). The lecture sequence dialog is its own row. Captures: docs/captures/497/mode-lecture-*.jpg. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/presentation.spec.js",
+        "css/presentation.css",
+        "docs/captures/497/mode-lecture-1366x800-en.jpg",
+        "docs/captures/497/mode-lecture-375x812-en.jpg",
+        "docs/captures/497/mode-lecture-1366x800-es.jpg",
+        "docs/captures/497/mode-lecture-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1684,6 +2054,9 @@
       "reason": "The start view: start cards with picture, summary and facts, the note \"Up to two for each way in.\" and plain course links (Prompts 455 and 488; direction chosen, D-R4-DIRECTION-02; DESIGN_SYSTEM.md, Library). The row has no measured state of its own; the page row's, the same address with no query, was measured (local, viewport heights): 2.7 to 2.6 at 1366x800 and 5.9 to 5.8 at 375x812 in English. Walked by keyboard at both widths in both languages (e2e/homeLibraryWalk.spec.js): the first start card is 16 Tab presses from the top at 1366 and 10 at 375 and opens what it names; a search reaches a result and opens it. Open item: the topics are 49 and 43 Tab presses from the top.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1700,13 +2073,23 @@
       "primary_action": "Group items into a collection and make a link",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 488,
       "supporting": [],
-      "reason": "Stays OPEN: the row has no measured state, and no walk by keyboard of grouping items into a collection and making a link was run at both widths in both languages; e2e/collections.spec.js tests it by feature.",
+      "reason": "The walk the row lacked was run: by keyboard, at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing), focus the Save button on an item page and press Enter (it reads pressed), open the Library, find the item under Your collections, focus Remove and press Enter (the block goes). The block has no sideways scroll and no control under 24 px. The link a collection makes is the instructor kit's and is walked by the teaching-kit.collections state of e2e/a11ySweep.spec.js; e2e/collections.spec.js tests the feature (save, survive a reload, the thirty-item limit, travel by link, every control 24 px in both languages and themes). Capture: docs/captures/497/mode-library-collections-*.jpg. Read against the catalogue family (D-R4-DIRECTION-02): a short block under the page's title that is absent until something is saved. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/collections.spec.js",
+        "docs/captures/497/mode-library-collections-1366x800-en.jpg",
+        "docs/captures/497/mode-library-collections-375x812-en.jpg",
+        "docs/captures/497/mode-library-collections-1366x800-es.jpg",
+        "docs/captures/497/mode-library-collections-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1723,13 +2106,20 @@
       "primary_action": "Read the step, act, answer a prompt",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "DEFERRED",
+      "redesign": "FOUNDATIONS ONLY",
       "owner": 497,
       "supporting": [334, 335, 456],
-      "reason": "",
+      "reason": "The lesson family has no chosen direction: DESIGN_SYSTEM.md 'Page families' says a family with no statement has none, and 456 piloted the composition (a stated question, a stated medium, an ending that returns to the question) on five lessons without a matched-capture choice by the maintainer; a family whose template was held reads DEFERRED, not REVIEWED CLEAR, and the redesign column reads FOUNDATIONS ONLY on the recorded deferral (D-R4-497-03, maintainer decision, 2026-12-12). The panel is read through the same runs as the lesson routes (the panel is visible, titled, has a first step with text, and its Next opens the finish dialog on the last step, 496 of 496 passing) and the twelve hand reads. Twelve lessons were read by hand across the batches and both depths at both widths (Kepler's Laws, Finding Planets by Their Shadows, Weighing the Stars, Measuring the Moon, Io's Fire, Two Clusters Two Ages, The Expanding Universe, The Missing Mass, When a Star Explodes, Planning a Transit Campaign; Listening to Spacetime and What If Gravity Were Not Inverse Square have no deeper steps and were read at the core only), English only: contact sheets of each lesson's first step and its first deeper step at 1366x800 and 375x812 (docs/captures/497/lessons/). What the reading found, each a named repair for the lesson panel's owner and not changed here (no lesson or guide text is changed): (1) at 375 the lesson title in the sheet's header is cut to eight to twelve characters in all twelve ('Weighing ...', 'Two Clust...', 'Finding Pl...'), so the header does not say which lesson it is; (2) the 'Your world is kept. It comes back when you close the investigation.' toast lies over the sheet's Back button and the end of the step text at 375, and over the last readout row of the instrument at 1366, for as long as it shows; (3) where the lesson's medium is an instrument with controls above its plot (Two Clusters, Planning a Transit Campaign, When a Star Explodes, Io's Fire at depth), at 375 the plot lies behind the sheet and the sliders are what is visible on opening; Hubble's law and the Moon picture are whole above the sheet; (4) at 1366, a lesson opened at a deeper depth shows the More disclosure open, with Help, Advanced version, Download and Restore a backup and Start over, which leaves the step text one or two lines of room (Measuring the Moon step 12, Two Clusters step 14, The Expanding Universe step 9, Planning step 6, When a Star Explodes step 7). Not hand-read: Spanish (read by the automated check only), a real phone, a screen reader. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
-      "decision": "",
+      "decision": "D-R4-497-03",
+      "decider": "maintainer",
+      "evidence": [
+        "e2e/lessonRoutes.spec.js",
+        "e2e/lessonLayout.spec.js",
+        "docs/captures/497/lessons"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1749,6 +2139,9 @@
       "reason": "Settings sits with the Orbital System Builder at the end of the Scenario section (it was second); on a phone the drawer's closing rule is unchanged and held by the walkthrough (docs/workspace-states.md, Prompt 483). The sandbox page row stays OPEN: the scenario families of 469 to 474 are not closed.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1771,6 +2164,9 @@
       "reason": "Instrument panels the reader opens leave the upper half of a phone screen to the scene (astrometry 22 to 52 percent of the scene visible at 375 px, the rotation curve 35 to 52); placement in docs/workspace-states.md (Prompt 483).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1790,6 +2186,9 @@
       "reason": "The 17 disclosure panels keep their ids, order and content; each is now one link and one key from the panel index (Tab presses from Open to the Fit panel: 37 before D-R4-493-01, 14 to its index entry from the observation's title, then Enter and Enter; 21 by Tab alone, 20 before D-R4-412O-05 added the index's link to the launcher). Walk: e2e/pageFamilyWalks.spec.js, both widths, both languages.",
       "sitemap_reason": "",
       "decision": "D-R4-412O-05",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1809,6 +2208,9 @@
       "reason": "Sections reordered so the work comes before the transfer tools; one section added (Readings and earlier answers), read from existing records; Save and Your collections unchanged (maintainer decision, 2026-11-11).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1831,6 +2233,9 @@
       "reason": "The composition recorded in D-R4-412M-07 is built and its figures are NOT measured on the unlocked view: the code-built strings of js/instructorPortal.js are in the two catalogues (js/i18n/en.instructorPortal.js, es.instructorPortal.js) and the drawing is in js/instructorPortalView.js; the contents row of three links stands first (general resources, classroom activities, investigation materials, with search), then the investigations as compact rows. The row stays DEFERRED until the owner who holds the passphrase has measured and walked the real unlocked view (first screen at 1366 and 375, Tab presses to the first document and to the search, page length, one investigation by filter, both languages): that measurement and walk are NOT RUN here (no passphrase, no gated document). What was checked without it: unit tests of the catalogues and the view on a synthetic manifest, lint, the catalogue and freshness checks, and an indicative layout check on a synthetic bundle made for the purpose (placeholder entries; not the measurement). js/instructorPortal.js is not in the instructor bundle's source closure (tools/source-closure.mjs from tools/build-instructor-materials.js), so no rebuild of the bundle follows from this change.",
       "sitemap_reason": "",
       "decision": "D-R4-412M-07",
+      "decider": "the owner (the maintainer), who holds the passphrase; the unlocked view was never measured with real materials",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1854,6 +2259,12 @@
       "reason": "Direction chosen: alternative A, time and steps on a muted line under each start item's title (D-R4-DIRECTION-02; DESIGN_SYSTEM.md, Home). Measured at 1366x800 and 375x812 in both languages (local, headless Chromium): the first start link is on the first screen (501 and 531 px at 1366, 410 and 433 px at 375 in English and Spanish), no sideways scroll. Walked by keyboard at both widths in both languages (e2e/homeLibraryWalk.spec.js): a first-time student starts Kepler's Laws, a returning student continues, an instructor opens the course. Open item: after Skip, focus is on \"Open the sandbox\" (the third start item), so the first student item is 22 Tab presses away at 1366 and 16 at 375.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": {
+        "before": "home 1366x800 en: 1 screens, y 500, 24 Tab, contents no; home 1366x800 es: 1 screens, y 530, 24 Tab, contents no; home 375x812 en: 1 screens, y 408, 18 Tab, contents no; home 375x812 es: 1 screens, y 431, 18 Tab, contents no Conditions: node tools/surface-measure.mjs, headless Chromium 158 through the 1248 path link on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; before is the committed record at 7cfb52df (taken on 2026-11-14, or on the date its own row names), after is this tree. Not a Mac, not a phone.",
+        "after": "home 1366x800 en: 1 screens, y 501, 24 Tab, contents no; home 1366x800 es: 1 screens, y 531, 24 Tab, contents no; home 375x812 en: 1 screens, y 410, 18 Tab, contents no; home 375x812 es: 1 screens, y 433, 18 Tab, contents no"
+      },
       "note": "",
       "measure": [
         {
@@ -1878,13 +2289,24 @@
       "primary_action": "Enter exact numbers and place the body",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [477],
-      "reason": "",
+      "reason": "Precise placement . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/precise-placement-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Its fields are built per object type by js/precisePlacement.js; the 477 content is unchanged. Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/precise-placement-1366x800-en.jpg",
+        "docs/captures/497/precise-placement-375x812-en.jpg",
+        "docs/captures/497/precise-placement-1366x800-es.jpg",
+        "docs/captures/497/precise-placement-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1908,6 +2330,9 @@
       "reason": "The panel stays inside the screen on a phone (its right edge ran off at 375 px, English and Spanish); placement in docs/workspace-states.md (Prompt 483).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1924,13 +2349,24 @@
       "primary_action": "Choose a scenario to load (61 sandbox scenarios)",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [423],
-      "reason": "",
+      "reason": "The scenario browser . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/scenario-browser-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Its cards are 423's. Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/scenario-browser-1366x800-en.jpg",
+        "docs/captures/497/scenario-browser-375x812-en.jpg",
+        "docs/captures/497/scenario-browser-1366x800-es.jpg",
+        "docs/captures/497/scenario-browser-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1948,13 +2384,24 @@
       "primary_action": "Open an investigation from the browser (#investigationBrowserContent .inv-card)",
       "job": "catalogue",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "The investigation chooser . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/investigation-browser-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). The chooser holds about 20,500 words in the DOM (measured by 497's brief); opening it is one press and the first card is reached by Tab. Finding a lesson by topic and opening it is walked by e2e/investigationBrowser.spec.js. Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/investigation-browser-1366x800-en.jpg",
+        "docs/captures/497/investigation-browser-375x812-en.jpg",
+        "docs/captures/497/investigation-browser-1366x800-es.jpg",
+        "docs/captures/497/investigation-browser-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1971,13 +2418,24 @@
       "primary_action": "Choose scope and download files or a notebook",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [480],
-      "reason": "",
+      "reason": "The data export dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/data-export-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Its content is 480's. Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/data-export-1366x800-en.jpg",
+        "docs/captures/497/data-export-375x812-en.jpg",
+        "docs/captures/497/data-export-1366x800-es.jpg",
+        "docs/captures/497/data-export-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -1994,13 +2452,24 @@
       "primary_action": "Enter a name, download the report or copy the submission token",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 456,
       "supporting": [369],
-      "reason": "",
+      "reason": "The finish dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/investigation-finish-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). It returns to the lesson's question and the student's own work above the name field (456; e2e/lessonEnding.spec.js). Its composition belongs to the lesson family, whose direction is not chosen (D-R4-497-03); it is read here as a part of the sandbox workspace, as the brief asks. Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/investigation-finish-1366x800-en.jpg",
+        "docs/captures/497/investigation-finish-375x812-en.jpg",
+        "docs/captures/497/investigation-finish-1366x800-es.jpg",
+        "docs/captures/497/investigation-finish-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2018,13 +2487,24 @@
       "primary_action": "Download a backup first, or discard the answers and start over",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 456,
       "supporting": [],
-      "reason": "",
+      "reason": "The restart dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/investigation-restart-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Cancel takes focus first, so Escape and Enter both keep the work (e2e/classroomDefects.spec.js). Read as a part of the sandbox workspace; the lesson family's direction is not chosen (D-R4-497-03). Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/investigation-restart-1366x800-en.jpg",
+        "docs/captures/497/investigation-restart-375x812-en.jpg",
+        "docs/captures/497/investigation-restart-1366x800-es.jpg",
+        "docs/captures/497/investigation-restart-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2042,13 +2522,24 @@
       "primary_action": "Open the investigation on its own, reload the page or find it in the Library",
       "job": "lesson",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 456,
       "supporting": [],
-      "reason": "",
+      "reason": "The link-notice dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/link-notice-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Opened here by a link cut short; it names who can mend it and the one way on (e2e/classroomEntry.spec.js). Read as a part of the sandbox workspace; the lesson family's direction is not chosen (D-R4-497-03). Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/link-notice-1366x800-en.jpg",
+        "docs/captures/497/link-notice-375x812-en.jpg",
+        "docs/captures/497/link-notice-1366x800-es.jpg",
+        "docs/captures/497/link-notice-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2072,6 +2563,13 @@
       "reason": "Measured at 1366x800 and 375x812 in both languages (Prompt 483): the link and Copy come first, nothing lies over the scene or runs off the screen, no target is under 24 px; nothing to change.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "tools/interaction-contract.json",
+        "e2e/a11ySweepII.spec.js",
+        "D-R4-483-01"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2095,6 +2593,9 @@
       "reason": "A modal in fact: the page behind is inert while it is open (it pauses the world and covers most of the scene); the walk state runs in both languages (D-R4-483-02).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "Walk NOT RUN (state sandbox.settings in tools/interaction-contract.json): with Settings open, Tab stays inside the panel while 31 controls of the bar, rail and footer stay on screen and pressable, because the panel is aria-modal=\"false\" and the page behind it is not inert. The outline is recorded. The closing prompt decides between a modal panel and a reachable page behind it.",
       "measure": []
     },
@@ -2111,13 +2612,24 @@
       "primary_action": "Enter the masses and press Done",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 483,
       "supporting": [335],
-      "reason": "",
+      "reason": "The black hole masses dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/black-hole-masses-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). It opens over Settings, which becomes inert (e2e/settingsDialog.spec.js). Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/black-hole-masses-1366x800-en.jpg",
+        "docs/captures/497/black-hole-masses-375x812-en.jpg",
+        "docs/captures/497/black-hole-masses-1366x800-es.jpg",
+        "docs/captures/497/black-hole-masses-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2141,6 +2653,9 @@
       "reason": "A summary at hand, all properties one step away, the editor advanced; on a phone a sheet under half the screen, and the selected body is never under the card (D-R4-483-01).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2157,13 +2672,24 @@
       "primary_action": "Step through or close the tour",
       "job": "entry",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 487,
       "supporting": [],
-      "reason": "Stays OPEN: the sandbox's quick tour has no measured state and no walk of it was run.",
+      "reason": "The quick tour . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/tutorial-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/tutorial-1366x800-en.jpg",
+        "docs/captures/497/tutorial-375x812-en.jpg",
+        "docs/captures/497/tutorial-1366x800-es.jpg",
+        "docs/captures/497/tutorial-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2180,13 +2706,24 @@
       "primary_action": "Write or load the sequence",
       "job": "workspace",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 483,
       "supporting": [],
-      "reason": "",
+      "reason": "The lecture sequence dialog . Opened by its own control and walked by keyboard at 1366x800 and 375x812 in English and Spanish (0 of 4 runs recorded, all passing, e2e/surfaceClosure.spec.js): focus moves inside on open, the dialog is modal, it lies inside the window with no sideways scroll, none of its 0 controls (at most) is under 24 px, axe (WCAG 2.1 A and AA) finds nothing in it, Escape closes it and focus is back on . Captured open at all four combinations (docs/captures/497/lecture-sequence-*.jpg) and read against the workspace identity (a panel over the scene that never hides the thing it is about, one action named first). Opened inside Lecture Mode by keyboard (V, then the button). Nothing is changed here. The shared behaviour comes from js/dialog.js, which tests/dialogInventory.test.js holds every modal to. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tests/dialogInventory.test.js",
+        "js/dialog.js",
+        "docs/captures/497/lecture-sequence-1366x800-en.jpg",
+        "docs/captures/497/lecture-sequence-375x812-en.jpg",
+        "docs/captures/497/lecture-sequence-1366x800-es.jpg",
+        "docs/captures/497/lecture-sequence-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2211,6 +2748,9 @@
       "reason": "Behaviour unchanged: the Delete button stays off until a copy has been downloaded in this visit. Only the words changed (Delete from this device, and the count of saved answers and readings for an investigation).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["MY_WORK.md", "e2e/myWork.spec.js"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2235,6 +2775,12 @@
       "reason": "Reviewed in the course builder at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/pageFamilyWalks.spec.js",
+        "docs/captures/authoring-checks"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2259,6 +2805,12 @@
       "reason": "Reviewed in the scenario studio at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/pageFamilyWalks.spec.js",
+        "docs/captures/authoring-checks"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2283,6 +2835,12 @@
       "reason": "Reviewed in the composer at 1366 by 800 in both languages, where a file can be offered; a phone is read-only and offers none, so no conflict arises there. Walked by keyboard (e2e/pageFamilyWalks.spec.js): the dialog opens on Cancel, the choice that loses nothing; five Tab presses never reach the page behind it; Escape closes it with the draft unchanged; Shift+Tab to Keep both and Enter open the file as <id>-2 and keep the draft; axe finds no violation with the dialog open in either language. Captured in docs/captures/authoring-checks/states/. Nothing is changed here. Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/pageFamilyWalks.spec.js",
+        "docs/captures/authoring-checks"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2295,13 +2853,23 @@
       "primary_action": "Open source or cite",
       "job": "reference",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "Walked on a stamped page (/library/) at 1366x800 and 375x812 in English and Spanish (4 of 4 runs, all passing): the footer carries the validation page, the source, how to cite and the licence, lies inside the window, and no footer link fails the WCAG 2.5.8 target-size rule (a link under 24 px passes only where a 24 px circle on it meets no other target; the links are 18 to 20 px tall and spaced apart, so none meets another). Captures: docs/captures/497/region-footer-*.jpg. Written only by tools/shell.mjs; raw files (LICENSE, CITATION.cff) are the about and legal surfaces, there being no about or legal page. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tools/shell.mjs",
+        "CITATION.cff",
+        "LICENSE",
+        "docs/captures/497/region-footer-1366x800-en.jpg",
+        "docs/captures/497/region-footer-375x812-en.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2314,13 +2882,23 @@
       "primary_action": "Choose a destination",
       "job": "entry",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "Walked on a stamped page (/library/) at 1366x800 and 375x812 in English and Spanish (0 of 4 runs, all passing): five destinations, one marked current, none under 24 px, no sideways scroll; the first Tab stop is the skip link; at 375 the destinations sit behind the shell's Menu button. Captures: docs/captures/497/region-navigation-*.jpg. The navigation is the five destinations and nothing else (D-R10-37, D-R10-39), written only by tools/shell.mjs; tests/shell.test.js, tests/navigationChecks.test.js and e2e/navigation.spec.js hold it on every stamped page. Read against the entry family (Home): one row of five. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "tools/shell.mjs",
+        "tests/shell.test.js",
+        "e2e/navigation.spec.js",
+        "docs/captures/497/region-navigation-1366x800-en.jpg",
+        "docs/captures/497/region-navigation-375x812-en.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2333,13 +2911,22 @@
       "primary_action": "Read which pages are saved on this device",
       "job": "entry",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "Dropped the connection on a stamped page (/library/) at 1366x800 and 375x812 in English and Spanish (4 of 4 runs, all passing): the note appears once inside the window with a Dismiss button, Escape removes it, and it goes when the connection returns. e2e/offlineStates.spec.js holds it on nine pages (it names the pages saved on this device from the precache list, speaks Spanish, is shown again only after the next drop). Captures: docs/captures/497/region-offline-notice-*.jpg. Written only by tools/shell.mjs. Nothing is changed; the offline tour is not re-run because no stamped page's markup changed outside its body (the shell wrote 178 pages unchanged). Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/offlineStates.spec.js",
+        "tools/shell.mjs",
+        "docs/captures/497/region-offline-notice-1366x800-en.jpg",
+        "docs/captures/497/region-offline-notice-375x812-en.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2352,13 +2939,16 @@
       "primary_action": "none",
       "job": null,
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "NOT A SURFACE",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "compute-frame/index.html is the frame the Compute page runs a notebook in: it is published verbatim to its own origin under a policy of its own (tools/compute.mjs), nobody opens it as a page of this site, and tools/csp.mjs leaves it out of the pages it stamps.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["tools/csp.mjs"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2371,13 +2961,16 @@
       "primary_action": "none",
       "job": null,
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "NOT A SURFACE",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "spike/**/*.html are the three probe pages of the Lyapunov cloud experiment (spike/lyapunov): development probes that are not linked, not in the sitemap and, by tools/csp.mjs, not a page the site publishes.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["tools/csp.mjs"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2390,13 +2983,16 @@
       "primary_action": "none (markup fetched into index.html)",
       "job": null,
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "NOT A SURFACE",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "js/fragments/*.html (10 files) are panel markup fetched into index.html when a panel is first needed; each runs under index.html's policy and is not a page of its own (tools/csp.mjs), and the panels are closed on their own rows.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["tools/csp.mjs"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2409,13 +3005,16 @@
       "primary_action": "none",
       "job": null,
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "NOT A SURFACE",
+      "redesign": "NOT APPLICABLE",
       "owner": 497,
       "supporting": [],
-      "reason": "",
+      "reason": "docs, manual, sdk and extensions hold static files (generated records, the manual's sources, schemas, extension examples): files to download or read, not pages. The PDF manual is its own DEFERRED row (D-R4-412R-04).",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["tools/csp.mjs"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2444,6 +3043,9 @@
       "reason": "Reviewed at 1366 by 800 and 375 by 812 in both languages: ?open=<id> opens the saved draft the id names in the scenario studio, the composer and the course builder, and a name the browser does not hold opens the last draft saved (js/studioPage.js, js/composerPage.js, js/coursePage.js). Walked at both widths in both languages for each builder (e2e/pageFamilyWalks.spec.js): the draft is made in a window wide enough to edit and opened at the walk's width, a phone reading it. Nothing is changed here. The route has no measured state of its own (the tool seeds only the introduction keys). Not run: a real phone, a screen reader, a fluent Spanish reader, observed authors.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": ["e2e/pageFamilyWalks.spec.js", "js/studioPage.js"],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2468,6 +3070,9 @@
       "reason": "?add=<investigation> or ?activity=<fragment> on the course-package builder puts the named item in the draft with its pin recorded, and a name that is no investigation adds nothing (D-R4-412-60). Walks: ?add=keplers-laws leaves exactly that lesson in the draft, read from storage (4 of 4 pass at both widths in both languages; 20 Tab presses to the syllabus link at 1366 and 7 at 375), and an unknown name adds nothing (4 of 4 pass). The page is page:course-builder's (owner 492), whose length and checks are measured there; the builder is read-only on a phone and shows the added item in its changes list. The ?activity= form is not walked here; its link is checked in e2e/instructorFlow.spec.js.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2490,13 +3095,24 @@
       "primary_action": "Open the lesson under the roster",
       "job": "instructor",
       "template": null,
-      "disposition": "OPEN",
-      "redesign": null,
+      "disposition": "REVIEWED CLEAR",
+      "redesign": "NOT APPLICABLE",
       "owner": 371,
       "supporting": [492],
-      "reason": "",
+      "reason": "The roster code is a field of the builder (Class or roster code, optional); the same four runs type PHYS 101 into it and the link the builder makes carries roster=PHYS+101 in all four combinations. The code rides the link into every report and does not say which student made one; the builder says so under the field (assign.roster.help). The link opens the lesson under the roster (e2e/assignment.spec.js; e2e/instructorFlow.spec.js reads the roster off the link and the kit). Captures with the link made: docs/captures/497/route-assign-roster-*.jpg. Nothing is changed. Local, headless Chromium 158 (1248 path link), 4-vCPU Linux container, Node 22.23.5, software rendering, service worker blocked; not a phone, not a screen reader, no fluent Spanish reader.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "e2e/surfaceClosure.spec.js",
+        "e2e/assignment.spec.js",
+        "e2e/instructorFlow.spec.js",
+        "docs/captures/497/route-assign-roster-1366x800-en.jpg",
+        "docs/captures/497/route-assign-roster-375x812-en.jpg",
+        "docs/captures/497/route-assign-roster-1366x800-es.jpg",
+        "docs/captures/497/route-assign-roster-375x812-es.jpg"
+      ],
+      "measures": null,
       "note": "",
       "measure": []
     },
@@ -2521,6 +3137,12 @@
       "reason": "A walk by keyboard and a measurement of the filtered address /teaching/find/?level=intro&chapter=3 (1366x800 and 375x812, English and Spanish): the address sets both filters before anything is pressed, the count line reads the shown and total rows, every row left holds both choices, a change by keyboard moves the address and keeps the other filter, and Clear filters empties the address and returns focus to Level. The first found investigation is at 691 px with 22 Tab presses at 1366 (Clear filters is one more stop) and at 1,064 px with 16 at 375; the page is 2.4 viewport heights at 1366 and 3.1 at 375 (Spanish 3.3) with the choices applied. Nothing to change; if the filters move behind a disclosure (D-R4-412-70) the disclosure must open when the address carries a filter.",
       "sitemap_reason": "",
       "decision": "",
+      "decider": "",
+      "evidence": [
+        "measured:route:teaching-find-filters#filtered",
+        "D-R4-412T-01"
+      ],
+      "measures": null,
       "note": "",
       "measure": [
         {
