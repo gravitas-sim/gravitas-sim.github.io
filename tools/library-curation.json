@@ -387,7 +387,8 @@
     "exo-planet": {
       "mathematics": "arithmetic",
       "prerequisites": [
-        "investigation:exo-find"
+        "investigation:exo-find",
+        "investigation:exo-fit"
       ],
       "textbook": {
         "chapter": 21,
@@ -439,7 +440,9 @@
     },
     "pop-variable": {
       "mathematics": "logarithms",
-      "prerequisites": [],
+      "prerequisites": [
+        "investigation:pop-spectra"
+      ],
       "textbook": {
         "chapter": 19,
         "section": "19.3"
@@ -511,7 +514,8 @@
     "l3-seen": {
       "mathematics": "algebra",
       "prerequisites": [
-        "investigation:l3-frames"
+        "investigation:l3-frames",
+        "investigation:l3-eclipse"
       ],
       "textbook": {
         "chapter": 3,
@@ -728,8 +732,8 @@
           "es": "El vuelo espacial y el cielo en tres dimensiones"
         },
         "blurb": {
-          "en": "For majors and upper-level courses, after Gravity and orbits: orbits as they lie in space, then a flight between two of them. The 3-D lab’s investigations go from one orbit’s plane and its six elements, through a change of reference plane and what an observer sees, to tilted pairs, the Kozai-Lidov cycle and a resonant pair; the mission lab’s go from a rendezvous in Earth orbit to the launch window for Mars and the cruise. Each investigation names the ones it assumes and has a second, deeper path. A window chosen over a grid of dates, a full propellant budget and a measured libration have no investigation yet.",
-          "es": "Para cursos de especialidad y de nivel superior, después de Gravedad y órbitas: las órbitas tal como están en el espacio y luego un vuelo entre dos de ellas. Las investigaciones del laboratorio 3D van del plano de una órbita y sus seis elementos, pasando por un cambio de plano de referencia y lo que ve un observador, a los pares inclinados, el ciclo de Kozai-Lidov y un par resonante; las del laboratorio de misiones van de un encuentro en órbita terrestre a la ventana de lanzamiento hacia Marte y al crucero. Cada investigación nombra las que supone y tiene un segundo recorrido, más profundo. Una ventana elegida sobre una malla de fechas, un presupuesto completo de propelente y una libración medida aún no tienen investigación."
+          "en": "For majors and upper-level courses, after Gravity and orbits: orbits as they lie in space, then a flight between two of them. The 3-D lab’s investigations go from one orbit’s plane and its six elements, through a change of reference plane, whether an orbit eclipses its star (its impact parameter comes first, because what an observer sees uses it), then what an observer sees, to tilted pairs, the Kozai-Lidov cycle and a resonant pair; the mission lab’s go from a rendezvous in Earth orbit to the launch window for Mars and the cruise. Each investigation names the ones it assumes and has a second, deeper path. A window chosen over a grid of dates, a full propellant budget and a measured libration have no investigation yet.",
+          "es": "Para cursos de especialidad y de nivel superior, después de Gravedad y órbitas: las órbitas tal como están en el espacio y luego un vuelo entre dos de ellas. Las investigaciones del laboratorio 3D van del plano de una órbita y sus seis elementos, pasando por un cambio de plano de referencia, si una órbita eclipsa a su estrella (su parámetro de impacto va primero, porque lo que ve un observador lo usa), y luego lo que ve un observador, a los pares inclinados, el ciclo de Kozai-Lidov y un par resonante; las del laboratorio de misiones van de un encuentro en órbita terrestre a la ventana de lanzamiento hacia Marte y al crucero. Cada investigación nombra las que supone y tiene un segundo recorrido, más profundo. Una ventana elegida sobre una malla de fechas, un presupuesto completo de propelente y una libración medida aún no tienen investigación."
         },
         "after": [
           "gravity-and-orbits"
@@ -738,8 +742,8 @@
           "investigation:l3-planes",
           "investigation:l3-elements",
           "investigation:l3-frames",
-          "investigation:l3-seen",
           "investigation:l3-eclipse",
+          "investigation:l3-seen",
           "investigation:l3-mutual",
           "investigation:l3-tilts",
           "investigation:l3-kozai",

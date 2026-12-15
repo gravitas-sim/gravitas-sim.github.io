@@ -359,7 +359,7 @@ export const ES_OPENING = {
 
   'inv.seq.gravity.title': 'Gravedad y órbitas',
   'inv.seq.gravity.blurb':
-    'De la forma de una órbita a moverse entre dos, y luego un tercer cuerpo, los agujeros negros y las ondas gravitacionales. Empieza con las leyes de Kepler: todo lo demás vuelve a ellas.',
+    'De la forma de una órbita a moverse entre dos, y luego un tercer cuerpo, los agujeros negros y las ondas gravitacionales, y al final una comparación de integradores en Python. Empieza con las leyes de Kepler: todo lo demás vuelve a ellas.',
   'inv.seq.gravity.keplers-laws':
     'Las tres leyes, medidas en lugar de recitadas. Todo lo que viene después remite a la elipse y a la relación período–tamaño que encuentras aquí.',
   'inv.seq.gravity.retrograde-motion':
@@ -388,7 +388,7 @@ export const ES_OPENING = {
     'El mismo instrumento llevado mucho más lejos: medir una fuente a partir de su señal, y comparar un modelo con lo que dos detectores registraron de verdad. Mucho más fácil si has hecho la primera, pero no depende de ella.',
   'inv.seq.light.title': 'Luz y estrellas',
   'inv.seq.light.blurb':
-    'Lo que lleva la luz de las estrellas: color y temperatura, líneas espectrales y movimiento, y luego qué son las estrellas, cómo se pesan, cómo funcionan por dentro y cómo terminan. Las trece primeras son el camino, y las tres primeras duran de 15 a 25 minutos; las doce de «En profundidad» van más lejos: espectros y gravedad, el diagrama HR, las vidas de las estrellas en números, masas y radios, poblaciones, rotación y erupciones, explosiones y las variables que miden distancias. Cada investigación dice lo que deja fuera.',
+    'Lo que lleva la luz de las estrellas: color y temperatura, líneas espectrales y movimiento, y luego qué son las estrellas, cómo se pesan, cómo funcionan por dentro y cómo terminan. Las trece primeras son el camino, y las tres primeras duran de 15 a 25 minutos; las cinco de «En profundidad» van más lejos: binarias eclipsantes, masas y radios, rotación, erupciones y explosiones. Las estrellas variables que miden distancias están en Galaxias y el universo, que las empieza con el latido de una estrella. Cada investigación dice lo que deja fuera.',
   'inv.seq.light.color-and-temperature':
     'Empieza aquí: por qué una estrella caliente es azul y una fría roja, y cómo leer una temperatura en un color.',
   'inv.seq.light.what-a-spectrum-is-made-of':
@@ -417,7 +417,7 @@ export const ES_OPENING = {
     'Datos reales de un cúmulo real: qué estrellas pertenecen a él, según sus movimientos. Usa el diagrama y la idea de población.',
   'inv.seq.planets.title': 'Planetas y exoplanetas',
   'inv.seq.planets.blurb':
-    'Los dos métodos que han encontrado casi todos los planetas conocidos, usados juntos en una estrella desconocida, y luego si algún lugar es habitable y qué hacen dos estrellas a un planeta. Investigaciones largas: planea dos sesiones o deja parte para casa. Mejor después de Gravedad y órbitas.',
+    'Los dos métodos que han encontrado casi todos los planetas conocidos, usados juntos en una estrella desconocida, y luego si algún lugar es habitable, la luz que refleja un planeta y qué hacen dos estrellas a un planeta. Los mundos del sistema solar en que se apoya (Venus, el efecto invernadero, las mareas) están en Planetas y el Sol. Investigaciones largas: planea dos sesiones o deja parte para casa. Mejor después de Gravedad y órbitas y de Planetas y el Sol; las fases de un planeta siguen a las fases de la Luna de El cielo.',
   'inv.seq.planets.transit-photometry':
     'Profundidad, duración y ruido, a partir de una curva de luz que mides tú. El vocabulario que usa el resto del recorrido.',
   'inv.seq.planets.radial-velocity':
@@ -457,32 +457,13 @@ export const ES_OPENING = {
   'inv.seq.planets.the-clock-that-drifts':
     'Mide cuándo transita un planeta y lee la onda que un segundo planeta escribe en los instantes. Necesita antes la fotometría de tránsitos.',
   'inv.seq.gravity.integrators-in-practice':
-    'Cuatro integradores comparados por la energ\u00eda que pierden en un sistema real, en Python. Necesita la p\u00e1gina de c\u00e1lculo y conexi\u00f3n.',
-  'inv.seq.planets.why-venus-is-hot':
-    'Por qué un planeta puede estar más caliente de lo que la luz solar sola lo deja: la Tierra y Venus.',
-  'inv.seq.planets.two-greenhouse-models':
-    'Dos modelos de efecto invernadero para un planeta, y por qué sus números libres difieren.',
-  'inv.seq.planets.the-turning-sun':
-    'Catorce días de imágenes del Sol: dónde está una mancha, con qué rapidez gira un grupo visto desde la Tierra y respecto de las estrellas, y qué pueden y qué no pueden mostrar dos grupos.',
-  'inv.seq.planets.the-suns-power':
-    'Un flujo medido en la Tierra llevado a una unidad astronómica, la luminosidad y la temperatura del Sol, y lo que deja fuera el intervalo de una media.',
-  'inv.seq.planets.the-gaps-in-the-belt':
-    'Un catálogo real de 8 886 asteroides numerados: cuán profundos son los huecos en las resonancias de Júpiter frente a una línea base suave, con un intervalo, y dónde dice el método que no puede distinguir.',
-  'inv.seq.planets.how-fast-does-it-spin':
-    'Una curva de luz sintética: el periodo de rotación a partir del periodograma, la amplitud y la cota que da de la forma, y qué oculta un punto por noche.',
-  'inv.seq.planets.how-hot-is-the-day-side': 'Eclipse y calor del lado diurno.',
+    'Cuatro integradores comparados por la energía que pierden en un sistema real, en Python. Solo en línea: necesita la página de cálculo y conexión, y descarga unos 19 MB la primera vez.',
   'inv.seq.planets.phases-and-albedo': 'Una curva de fase y un albedo.',
-  'inv.seq.planets.why-rings':
-    'Por qué los anillos están dentro del límite de Roche de un planeta, y qué despeja en uno la resonancia de una luna.',
-  'inv.seq.planets.tides-that-move-the-moon':
-    'La marea de la Luna sobre la Tierra empuja a la Luna hacia fuera y alarga el día, hasta que el modelo se corre hacia atrás.',
-  'inv.seq.planets.ios-fire':
-    'La marea de Júpiter flexiona a Ío: el calor de una órbita, y por qué la fórmula da una cota.',
   'inv.seq.planets.binary-star-planets':
     'Estabilidad, resonancia y caos a la vez, decidiendo dónde puede sobrevivir un planeta alrededor de dos estrellas.',
   'inv.seq.solar.title': 'Planetas y el Sol',
   'inv.seq.solar.blurb':
-    'El sistema solar como unidad: su escala, luego los mundos y sus atmósferas, los cráteres, las lunas, los anillos y las mareas, los cuerpos pequeños, los cometas y el Sol, y después las mismas investigaciones en las profundidades de especialidad y superior. Investigaciones cortas; las de curso general van primero. Aún no están aquí, con los motivos en el paquete de curso: cómo se comparan los mundos por dentro, marcar una superficie de Marte, el clima espacial y el ciclo de manchas solares, y las edades absolutas de los cráteres. Mejor tras Gravedad y órbitas.',
+    'El sistema solar como unidad: su escala, luego los mundos y sus atmósferas, los cráteres, las lunas, los anillos y las mareas, los cuerpos pequeños, los cometas y el Sol, y después las mismas investigaciones en las profundidades de especialidad y superior. Investigaciones cortas; las de curso general van primero. La investigación de la zona habitable está en Planetas y exoplanetas, después de las lecciones de tránsitos que usa. Aún no están aquí, con los motivos en el paquete de curso: cómo se comparan los mundos por dentro, marcar una superficie de Marte, el clima espacial y el ciclo de manchas solares, y las edades absolutas de los cráteres. Mejor tras Gravedad y órbitas.',
   'inv.seq.solar.the-scale-of-the-solar-system':
     'Distancias verdaderas, tiempo de la luz y una maqueta: los tamaños y los espacios entre ellos.',
   'inv.seq.solar.why-venus-is-hot':
@@ -507,14 +488,10 @@ export const ES_OPENING = {
     'Una tasa de rotación a partir de una mancha, y una corrección por el propio movimiento de la Tierra.',
   'inv.seq.solar.the-suns-power':
     'La potencia del Sol a partir de un flujo medido en la Tierra.',
-  'inv.seq.solar.goldilocks-question':
-    'Por qué una zona habitable tiene bordes, y qué los mueve.',
   'inv.seq.solar.craters-by-size':
     'La distribución de tamaños de cráteres y lo que dice de una superficie. Requiere ¿Qué superficie es más antigua?',
   'inv.seq.solar.how-hot-is-the-day-side':
     'La profundidad del eclipse como calor, en la profundidad de especialidad. Requiere Por qué Venus es tan caliente.',
-  'inv.seq.solar.weighing-jupiter':
-    'La tercera ley de Kepler con cuatro lunas: la masa de un planeta a partir de sus satélites.',
   'inv.seq.solar.two-greenhouse-models':
     'Dos modelos de efecto invernadero y qué deja fuera cada uno, en la profundidad superior. Requiere Por qué Venus es tan caliente.',
   'inv.seq.solar.what-a-crater-diameter-is-worth':
@@ -560,7 +537,7 @@ export const ES_OPENING = {
     'La última vista: las galaxias en el espacio y lo que dice su agrupamiento. Necesita la expansión, no el ajuste.',
   'inv.seq.observing.title': 'Observar y medir',
   'inv.seq.observing.blurb':
-    'Cómo aprender algo cierto con un telescopio: qué afirman una medición y su incertidumbre, elegir objetivos, programar una sesión, medir espectros y curvas de luz y preguntar qué deja fuera un sondeo. Usa la profundidad cuantitativa donde la hay. Mejor después de El cielo.',
+    'Cómo aprender algo cierto con un telescopio: qué afirman una medición y su incertidumbre, elegir objetivos, programar una sesión, medir espectros y curvas de luz y preguntar qué deja fuera un sondeo. Las investigaciones de programación van después de los dos métodos de planetas que usan, y pesar Júpiter después de la órbita binaria en que se apoya. Usa la profundidad cuantitativa donde la hay. Mejor después de El cielo y de Luz y estrellas.',
   'inv.seq.observing.what-is-a-measurement':
     'Empieza aquí: marca una estrella sintética una y otra vez, y lee la media, su error estándar y lo que compran más marcas.',
   'inv.seq.observing.what-does-plus-minus-claim':
@@ -599,6 +576,10 @@ export const ES_OPENING = {
     'Lo que lista un detector no es lo que hay: una lista de fuentes con dos umbrales, el ancho de las estrellas y la curva de completitud con estrellas añadidas al cuadro.',
   'inv.seq.observing.transit-photometry':
     'Mide profundidad, duración y ruido en una curva de luz: la fotometría de la que depende lo demás.',
+  'inv.seq.observing.radial-velocity':
+    'La mitad Doppler de los métodos de planetas, con los espectros de esta secuencia: lo que hace la estrella cuando un planeta tira de ella. Hace falta antes de programar una campaña para un planeta.',
+  'inv.seq.observing.detect-this-planet':
+    'Un sistema desconocido con los dos instrumentos y sin solucionario: la planificación de una campaña se apoya en él.',
   'inv.seq.observing.design-the-schedule':
     'Planea una campaña de observación para un planeta: cuándo mirar y por cuánto tiempo, con las noches que tienes.',
   'inv.seq.observing.who-gets-counted':
@@ -635,7 +616,7 @@ export const ES_OPENING = {
     'Por qué una estrella se ve más débil cerca del horizonte, y cómo una noche de patrones da magnitudes.',
   'inv.seq.instruments.title': 'Observación e instrumentos',
   'inv.seq.instruments.blurb':
-    'La unidad de observación de principio a fin: el telescopio y lo que resuelve, el detector y las imágenes que hace, la exposición, el cielo detrás de la estrella, las coordenadas y el tiempo, la calibración hasta una magnitud, los espectros, la cadencia y el diseño de sondeos, luego una noche trazada del plan al informe y la cadena entera como un solo cálculo. Primero las investigaciones cortas; las de conexión y la final, al final. Mejor después de El cielo.',
+    'La unidad de observación de principio a fin: el telescopio y lo que resuelve, el detector y las imágenes que hace, la exposición, el cielo detrás de la estrella, las coordenadas y el tiempo, la calibración hasta una magnitud, los espectros, la cadencia y el diseño de sondeos, luego una noche trazada del plan al informe y la cadena entera como un solo cálculo. Primero las investigaciones cortas; las de conexión y la final, al final. Planear una campaña para un planeta está en Observar y medir. Mejor después de El cielo.',
   'inv.seq.instruments.what-a-ccd-records':
     'Imágenes de sesgo, oscuridad y campo plano: lo que hay que quitar a la luz de una estrella antes de que sea una medida.',
   'inv.seq.instruments.what-a-telescope-resolves':
@@ -662,8 +643,6 @@ export const ES_OPENING = {
     'Por qué una estrella se ve más débil cerca del horizonte, y cómo una noche de patrones da magnitudes.',
   'inv.seq.instruments.why-the-period-is-wrong':
     'Por qué un periodo de una visita por noche puede ser erróneo, y cómo lo decide la cadencia.',
-  'inv.seq.instruments.design-the-schedule':
-    'Ocho noches en el instrumento real: las horas que eliges deciden la respuesta.',
   'inv.seq.instruments.a-variable-star-from-frames':
     'Fotometría diferencial de cuarenta imágenes: por qué una estrella de comparación quita la nube.',
   'inv.seq.instruments.what-is-in-this-field':
@@ -684,12 +663,6 @@ export const ES_OPENING = {
     'Las erupciones como energía liberada: tasas, duraciones y lo que puede ver un sondeo.',
   'inv.seq.light.when-a-star-explodes':
     'Qué estrellas colapsan, y qué libera un colapso frente a la explosión que vemos.',
-  'inv.seq.light.leavitts-law':
-    'Las cefeidas: el período da la luminosidad, y con ella una distancia.',
-  'inv.seq.light.the-metallicity-term':
-    'Un término de contenido de metales en la relación de las cefeidas, y dónde se detiene su calibración.',
-  'inv.seq.light.which-kind-of-variable':
-    'Distinguir estrellas variables por período, amplitud y forma, conservando la ambigüedad.',
   'inv.seq.depth.core': 'Profundidad básica',
   'inv.seq.depth.quantitative': 'Profundidad cuantitativa',
   'inv.seq.depth.advanced': 'Profundidad avanzada',

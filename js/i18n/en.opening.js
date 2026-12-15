@@ -370,7 +370,7 @@ export const EN_OPENING = {
 
   'inv.seq.gravity.title': 'Gravity and orbits',
   'inv.seq.gravity.blurb':
-    'From the shape of an orbit to moving between two of them, then a third body, black holes and gravitational waves. Start with Kepler’s Laws; everything after refers back to them.',
+    'From the shape of an orbit to moving between two of them, then a third body, black holes and gravitational waves, and last a Python comparison of integrators. Start with Kepler’s Laws; everything after refers back to them.',
   'inv.seq.gravity.keplers-laws':
     'The three laws, measured rather than recited. Everything after this refers back to the ellipse and the period–size relation you find here.',
   'inv.seq.gravity.retrograde-motion':
@@ -400,7 +400,7 @@ export const EN_OPENING = {
 
   'inv.seq.light.title': 'Light and stars',
   'inv.seq.light.blurb':
-    'What starlight carries: color and temperature, spectral lines and motion, then what the stars are, how they are weighed, how they work inside and how they end. The first thirteen are the path, and the first three take 15 to 25 minutes each; the twelve under "In depth" go further: spectra and gravity, the HR diagram, the lives of stars in numbers, masses and radii, populations, rotation and flares, explosions and the variables that measure distance. Each investigation says what it leaves out.',
+    'What starlight carries: color and temperature, spectral lines and motion, then what the stars are, how they are weighed, how they work inside and how they end. The first thirteen are the path, and the first three take 15 to 25 minutes each; the five under "In depth" go further: eclipsing binaries, masses and radii, rotation, flares and explosions. The variable stars that measure distance are in Galaxies and the universe, which starts them with the beat of a star. Each investigation says what it leaves out.',
   'inv.seq.light.color-and-temperature':
     'Start here: why a hot star is blue and a cool one red, and how to read a temperature from a color.',
   'inv.seq.light.what-a-spectrum-is-made-of':
@@ -430,7 +430,7 @@ export const EN_OPENING = {
 
   'inv.seq.planets.title': 'Planets and exoplanets',
   'inv.seq.planets.blurb':
-    'The two methods that have found nearly every known planet, then using them together on an unknown star, then whether anywhere is habitable and what two stars do to a planet. Longer investigations: plan on two sittings, or set part of one as homework. Better after Gravity and orbits.',
+    'The two methods that have found nearly every known planet, then using them together on an unknown star, then whether anywhere is habitable, the light a planet reflects and what two stars do to a planet. The Solar System worlds it leans on (Venus, the greenhouse, tides) are in Planets and the Sun. Longer investigations: plan on two sittings, or set part of one as homework. Better after Gravity and orbits and Planets and the Sun; the phases of a planet follow the Moon’s phases in The sky.',
   'inv.seq.planets.transit-photometry':
     'Depth, duration and noise, from a light curve you measure yourself. The vocabulary the rest of the sequence uses.',
   'inv.seq.planets.radial-velocity':
@@ -441,26 +441,7 @@ export const EN_OPENING = {
     'The same argument on the real instrument, where the run takes minutes and cannot be rewound. Do the analytic version first; this one asks you to plan the observing yourself.',
   'inv.seq.planets.goldilocks-question':
     'What a detection does and does not tell you about whether anywhere is habitable. Needs the transit investigation; the radial-velocity one helps.',
-  'inv.seq.planets.why-venus-is-hot':
-    'Why a planet can be hotter than sunlight alone makes it: Earth, then Venus.',
-  'inv.seq.planets.two-greenhouse-models':
-    'Two greenhouse models for one planet, and why their free numbers differ.',
-  'inv.seq.planets.the-turning-sun':
-    'Fourteen days of pictures of the Sun: where a spot is, how fast a group turns as the Earth sees it and against the stars, and what two groups can and cannot show.',
-  'inv.seq.planets.the-suns-power':
-    'A flux measured at the Earth brought to one astronomical unit, the Sun’s luminosity and temperature, and what the interval of a mean leaves out.',
-  'inv.seq.planets.the-gaps-in-the-belt':
-    'A real catalog of 8,886 numbered asteroids: how deep the gaps at Jupiter’s resonances are against a smooth baseline, with an interval, and where the method says it cannot tell.',
-  'inv.seq.planets.how-fast-does-it-spin':
-    'A synthetic light curve: the rotation period from the periodogram, the amplitude and the bound it gives on the shape, and what one point a night hides.',
-  'inv.seq.planets.how-hot-is-the-day-side': 'Eclipse depth and day-side heat.',
   'inv.seq.planets.phases-and-albedo': 'A phase curve and an albedo.',
-  'inv.seq.planets.why-rings':
-    'Why rings lie inside a planet’s Roche limit, and what a moon’s resonance clears from one.',
-  'inv.seq.planets.tides-that-move-the-moon':
-    'The Moon’s tide on Earth pushes the Moon outward and lengthens the day, until the model is run backward.',
-  'inv.seq.planets.ios-fire':
-    'Jupiter’s tide flexes Io: the heat in one orbit, and why the formula gives a bound.',
   'inv.seq.planets.binary-star-planets':
     'Stability, resonance and chaos at once, deciding where a planet can survive around two stars.',
   'inv.seq.planets.extending-an-experiment':
@@ -492,11 +473,11 @@ export const EN_OPENING = {
   'inv.seq.planets.the-clock-that-drifts':
     'Measure when a planet transits and read the wave a second planet writes in the times. Needs transit photometry first.',
   'inv.seq.gravity.integrators-in-practice':
-    'Four integrators compared by the energy they lose on a real system, in Python. Needs the compute page and a connection.',
+    'Four integrators compared by the energy they lose on a real system, in Python. Online only: it needs the compute page and a connection, and downloads about 19 MB the first time.',
 
   'inv.seq.solar.title': 'Planets and the Sun',
   'inv.seq.solar.blurb':
-    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
+    'The Solar System as a unit: its scale, then worlds and their atmospheres, craters, moons, rings and tides, the small bodies, comets and the Sun, then the same investigations at the majors and upper depths. Short investigations; the survey ones come first. The habitable-zone investigation is in Planets and exoplanets, after the transit lessons it uses. Not here yet, with the reasons in the course package: how worlds compare inside, marking a Mars surface, space weather and the sunspot cycle, and absolute crater ages. Better after Gravity and orbits.',
   'inv.seq.solar.the-scale-of-the-solar-system':
     'True distances, light time and a scale model: the sizes and the spaces between them.',
   'inv.seq.solar.why-venus-is-hot':
@@ -521,14 +502,10 @@ export const EN_OPENING = {
     'A rotation rate from a spot, and a correction for the Earth’s own motion.',
   'inv.seq.solar.the-suns-power':
     'The Sun’s power from a flux measured at the Earth.',
-  'inv.seq.solar.goldilocks-question':
-    'Why a habitable zone has edges, and what moves them.',
   'inv.seq.solar.craters-by-size':
     'The size distribution of craters and what it says about a surface. Needs Which Surface Is Older.',
   'inv.seq.solar.how-hot-is-the-day-side':
     'Eclipse depth as heat, at the majors depth. Needs Why Venus Is Hot.',
-  'inv.seq.solar.weighing-jupiter':
-    'Kepler’s third law on four moons: a planet’s mass from its satellites.',
   'inv.seq.solar.two-greenhouse-models':
     'Two greenhouse models and what each leaves out, at the upper depth. Needs Why Venus Is Hot.',
   'inv.seq.solar.what-a-crater-diameter-is-worth':
@@ -576,7 +553,7 @@ export const EN_OPENING = {
 
   'inv.seq.observing.title': 'Observing and measuring',
   'inv.seq.observing.blurb':
-    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. Uses the quantitative depth where there is one. Better after The sky.',
+    'How to learn something true from a telescope: what a measurement and its uncertainty claim, choose targets, schedule a run, measure spectra and light curves, and ask what a survey leaves out. The scheduling lessons come after the two planet methods they use, and weighing Jupiter after the binary orbit it builds on. Uses the quantitative depth where there is one. Better after The sky and Light and stars.',
   'inv.seq.observing.what-is-a-measurement':
     'Start here: mark one synthetic star again and again, and read the mean, its standard error and what more marks buy.',
   'inv.seq.observing.what-does-plus-minus-claim':
@@ -615,6 +592,10 @@ export const EN_OPENING = {
     'What a detector lists is not what is there: a source list at two thresholds, the width of the stars, and the completeness curve from stars added to the frame.',
   'inv.seq.observing.transit-photometry':
     'Measure depth, duration and noise on a light curve: the photometry the rest relies on.',
+  'inv.seq.observing.radial-velocity':
+    'The Doppler half of the planet methods, with the spectra of this sequence: what the star does when a planet pulls on it. Needed before scheduling a planet run.',
+  'inv.seq.observing.detect-this-planet':
+    'An unknown system with both instruments and no answer key: the planning of a run builds on it.',
   'inv.seq.observing.design-the-schedule':
     'Plan an observing run for a planet: when to look, and for how long, given the nights you have.',
   'inv.seq.observing.who-gets-counted':
@@ -651,7 +632,7 @@ export const EN_OPENING = {
     'Why a star looks fainter low in the sky, and how a night of standards makes magnitudes.',
   'inv.seq.instruments.title': 'Observing and instruments',
   'inv.seq.instruments.blurb':
-    'The observing unit end to end: the telescope and what it resolves, the detector and the frames it makes, exposure, the sky behind the star, coordinates and time, calibration to a magnitude, spectra, cadence and survey design, then one night traced from plan to report and the whole chain as a single calculation. Short investigations first; the connecting and capstone ones last. Better after The sky.',
+    'The observing unit end to end: the telescope and what it resolves, the detector and the frames it makes, exposure, the sky behind the star, coordinates and time, calibration to a magnitude, spectra, cadence and survey design, then one night traced from plan to report and the whole chain as a single calculation. Short investigations first; the connecting and capstone ones last. Planning a run for a planet is in Observing and measuring. Better after The sky.',
   'inv.seq.instruments.what-a-ccd-records':
     'Bias, dark and flat frames: what a star’s light needs taken out before it is a measurement.',
   'inv.seq.instruments.what-a-telescope-resolves':
@@ -678,8 +659,6 @@ export const EN_OPENING = {
     'Why a star looks fainter low in the sky, and how a night of standards makes magnitudes.',
   'inv.seq.instruments.why-the-period-is-wrong':
     'Why a period from one night a visit can be wrong, and how the cadence decides.',
-  'inv.seq.instruments.design-the-schedule':
-    'Eight nights on the real instrument: the times you choose decide the answer.',
   'inv.seq.instruments.a-variable-star-from-frames':
     'Differential photometry of forty frames: why a comparison star removes the cloud.',
   'inv.seq.instruments.what-is-in-this-field':
@@ -700,12 +679,6 @@ export const EN_OPENING = {
     'Flares as energy released: rates, durations and what a survey can see.',
   'inv.seq.light.when-a-star-explodes':
     'Which stars collapse, and what a collapse releases against the blast we see.',
-  'inv.seq.light.leavitts-law':
-    'Cepheids: period gives luminosity, and so a distance.',
-  'inv.seq.light.the-metallicity-term':
-    'A term for metal content in the Cepheid relation, and where its calibration stops.',
-  'inv.seq.light.which-kind-of-variable':
-    'Telling variable stars apart by period, amplitude and shape, with ambiguity kept.',
   'inv.seq.depth.core': 'Core depth',
   'inv.seq.depth.quantitative': 'Quantitative depth',
   'inv.seq.depth.advanced': 'Advanced depth',
