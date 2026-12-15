@@ -44,16 +44,22 @@
 // from acquiring an import back up to the coordinator.
 // =============================================================================
 
-/** The control (a menu button) whose aria-controls names an ancestor of `el`, if any. */
-function controllerOf(el) {
-  for (let a = el.parentElement; a; a = a.parentElement)
-    if (a.id) {
-      const c = document.querySelector(
-        `[aria-controls~="${CSS.escape(a.id)}"]`
-      );
-      if (c && !c.closest('[inert],[hidden]')) return c;
+/**
+ * Put focus on the nearest control that opens a menu or section holding `el`
+ * and can take focus now (a hidden one refuses it).
+ */
+function focusController(el) {
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    if (!a.id) continue;
+    for (const c of document.querySelectorAll(
+      `[aria-controls~="${CSS.escape(a.id)}"]`
+    )) {
+      if (c.closest('[inert],[hidden]')) continue;
+      c.focus?.({ preventScroll: true });
+      if (document.activeElement === c) return true;
     }
-  return null;
+  }
+  return false;
 }
 
 /** Everything that can hold focus, in document order. */
@@ -392,8 +398,7 @@ export function closeDialog(
     trigger.focus({ preventScroll: true });
     // Hidden behind a collapsed menu, the trigger refuses focus: the control
     // that opens the menu holding it is where the reader was.
-    if (document.activeElement !== trigger)
-      controllerOf(trigger)?.focus?.({ preventScroll: true });
+    if (document.activeElement !== trigger) focusController(trigger);
   }
   if (panel.contains(document.activeElement)) {
     document.activeElement?.blur?.();

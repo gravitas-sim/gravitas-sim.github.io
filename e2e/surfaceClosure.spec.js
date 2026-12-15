@@ -374,6 +374,7 @@ for (const [width, height] of SIZES)
             m.win.w + 1
           );
           expect(m.small, 'controls under 24 px').toEqual([]);
+          const held = await page.evaluateHandle(() => document.activeElement);
           const axe = await new AxeBuilder({ page })
             .include(d.root)
             .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
@@ -387,19 +388,26 @@ for (const [width, height] of SIZES)
               quality: 55,
             });
           }
+          // Axe and a screenshot can move focus off the element the walk had it on.
+          await held.evaluate(e => e?.focus?.());
           await page.keyboard.press('Escape');
           await expect(dlg).toBeHidden();
-          const back = await page.evaluate(() => {
-            const a = document.activeElement;
-            return a && a !== document.body
-              ? `${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''}`
-              : 'body';
-          });
+          const where = () =>
+            page.evaluate(() => {
+              const a = document.activeElement;
+              return a && a !== document.body
+                ? `${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''}`
+                : 'body';
+            });
+          // Focus is given back as the dialog finishes closing: wait for it to land.
           if (d.opener)
-            expect(
-              ['#mobileMenuToggle', d.opener].map(s => s.replace('#', '')),
-              `focus after Escape (${back})`
-            ).toContain(back.split('#')[1] ?? back);
+            await expect
+              .poll(where, {
+                message: 'focus is back on the opener or on the menu button',
+                timeout: 5000,
+              })
+              .toMatch(new RegExp(`#(mobileMenuToggle|${d.opener.slice(1)})$`));
+          const back = await where();
           remember(`${d.id}-${width}x${height}-${lang}`, {
             dialog: d.id,
             viewport: `${width}x${height}`,
@@ -755,10 +763,12 @@ for (const [width, height] of SIZES)
       // The roster tags the link the builder makes, and the link opens the lesson under it.
       await page.locator('#assignName').fill('Week 1');
       await page.locator('#assignRoster').fill('PHYS 101');
+      await page.locator('#assignIntro').fill('Do these before Friday.');
+      await page.locator('#assignAll').click();
       await page.locator('#assignBuild').scrollIntoViewIfNeeded();
       await page.locator('#assignBuild').focus();
       await page.keyboard.press('Enter');
-      await expect(page.locator('#assignLink')).toBeVisible({
+      await expect(page.locator('#assignLink')).not.toHaveValue('', {
         timeout: 30_000,
       });
       const link = await page.locator('#assignLink').inputValue();

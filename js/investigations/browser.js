@@ -634,7 +634,14 @@ export function wireBrowserFilters(opts) {
 export async function openBrowser() {
   if (!els.browser || isBrowserOpen()) return;
   // Where the reader was, asked before the wait for the module.
-  const trigger = document.activeElement;
+  // The first press loads this module first, and on a phone the menu closes
+  // meanwhile and takes focus with it: then the button that was pressed is
+  // where the reader was.
+  const active = document.activeElement;
+  const trigger =
+    !active || active === document.body
+      ? (document.getElementById('investigationsBtn') ?? active)
+      : active;
   const { openDialog } = await loadDialogs();
   if (isBrowserOpen()) return;
   renderBrowser();
