@@ -128,8 +128,9 @@ test.describe('the default view', () => {
     // 24 once Populations I and II is folded into Two Clusters, Two Ages; 21
     // once Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell
     // Temperature and Gravity are folded into the lessons that teach the same
-    // ideas.
-    await expect(light.locator('.lib-card')).toHaveCount(21);
+    // ideas; 18 once the three variable-star investigations, which need The
+    // Beat of a Star and The First Rung, stay in Galaxies and the universe.
+    await expect(light.locator('.lib-card')).toHaveCount(18);
     await expect(page.locator('#libSequence')).toHaveValue('light-and-stars');
   });
 
