@@ -7341,7 +7341,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 19 },
+      "depths": { "core": 13 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 0 }],
       "courses": [],
