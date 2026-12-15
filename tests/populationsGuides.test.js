@@ -843,14 +843,14 @@ describe('the reader decides: the spectra, their order and the velocity window',
       nodes: [node('sdss-g', 3.07)],
     };
     expect(
-      C.evaluateCheck(stepOf('pop-spectra', 'halpha-g').check, w, G.TARGETS).ok
+      C.evaluateCheck(step('pop-spectra', 'halpha-g').check, w, G.TARGETS).ok
     ).toBe(true);
     expect(
-      C.evaluateCheck(stepOf('pop-spectra', 'halpha-k').check, w, G.TARGETS)
+      C.evaluateCheck(step('pop-spectra', 'halpha-k').check, w, G.TARGETS)
     ).toMatchObject({ ok: false, why: 'noMeasurement' });
     expect(
       C.evaluateCheck(
-        stepOf('pop-spectra', 'halpha-g').check,
+        step('pop-spectra', 'halpha-g').check,
         { ...w, nodes: [node('sdss-g', 12)] },
         G.TARGETS
       )
@@ -858,7 +858,7 @@ describe('the reader decides: the spectra, their order and the velocity window',
   });
 
   test('the ranking is graded from the reader’s own widths and the M star’s band, and the page’s panel confirms it', () => {
-    const rank = stepOf('pop-spectra', 'rank-order');
+    const rank = step('pop-spectra', 'rank-order');
     const want = done => C.correctOption(G.SUITE, after(done), rank);
     // The reader's measurements (the reference run's, near enough).
     expect(want(measured({ a: 7.0, g: 3.1, k: 1.5 }))).toBe('agkm');
@@ -943,7 +943,7 @@ describe('the reader decides: the spectra, their order and the velocity window',
   });
 
   test('pop-members: a window outside the ends’ ranges is told which way it missed, never a number; one inside passes', () => {
-    const crop = stepOf('pop-members', 'crop');
+    const crop = step('pop-members', 'crop');
     expect(crop.no).toBe('why');
     const w = (min, max) => ({
       source: { id: G.TARGETS.segue.observation },

@@ -7270,7 +7270,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "fefe432854877f3775a88f5f3fa6f20b86b1e6d3b34fdb7c9f5978c7112d5362"
     },
     {
       "id": "investigation:pop-cmd",
@@ -7338,7 +7338,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "17d7d57c89a15b90f4f78a63bbf5aac4c0267fe1eb9c15197a009788ca37dd90"
+      "hash": "6b822776871af23a8f20c7e8d9c5ccd458b8cb5ff2e9b7649dc4ca31fab44fcb"
     },
     {
       "id": "investigation:pop-members",
@@ -7412,7 +7412,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a8973ff7983276401afbba0b7e806bc58cfde1fc364b63b303d27781a0dbf7a4"
+      "hash": "cc00de0f8d40f7ff5fcd85f978ec66700becf2c6e169fccb0d670be5739ab743"
     },
     {
       "id": "investigation:pop-spectra",
@@ -7522,7 +7522,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d1294762a4595eed761a186be147188a4a47c8cdc68edb35a59a1d79beaf508b"
+      "hash": "ccbf52ba46c32e1dac465460623d106ee14d49b31ca7230d8d3e77897d9d96a7"
     },
     {
       "id": "investigation:pop-variable",
@@ -7535,7 +7535,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 14 },
+      "depths": { "core": 16 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 4 }],
       "courses": [],
@@ -7606,7 +7606,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "7524a67ecc50b171f859e1aad440806b0f47b99625d52b1ff6b4868e0ea2cecd"
     },
     {
       "id": "investigation:populations-i-and-ii",
