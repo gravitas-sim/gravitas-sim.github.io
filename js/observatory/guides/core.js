@@ -119,15 +119,11 @@ export function fitValue(doc, name) {
  *             in range
  *
  * A measured check's `params` name dotted paths too (`model.where.feh`): a
- * number is held to exactly, a `[lo, hi]` to a range, and a list of such
- * objects is a list of settings any one of which will do (`offList`: a
- * measurement was made, with none of them). `apart` asks for a measurement
- * that differs in `by` (a quantity) from those that passed the steps `of`
- * (`sameRun`).
+ * number, a `[lo, hi]`, or a list of such objects (any one will do); `apart`
+ * is explained in js/observatory/guides/populations.js.
  * @param {object} check - The step's check
  * @param {{source?: object, changes?: object[], nodes?: object[],
- *   fits?: object[], quantity?: (id: string, name: string) => number|null}} w
- *   - The workspace, and what an earlier step's result gave (answerContext)
+ *   fits?: object[], quantity?: Function}} w - The workspace
  * @param {object} targets - The suite's TARGETS
  * @returns {{ok: true, evidence: object|null, value: number|null} |
  *   {ok: false, why: string, vars?: object}}
@@ -175,8 +171,6 @@ export function evaluateCheck(check, w, targets) {
     if (!mine.length)
       return {
         ok: false,
-        // Only a check with a list of settings, or one `apart`, says more
-        // than that there is no such measurement.
         why: !ours.length
           ? 'noMeasurement'
           : listed.length

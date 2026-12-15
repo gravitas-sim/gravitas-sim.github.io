@@ -285,6 +285,56 @@ test.describe('the stellar populations guides', () => {
     await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
   });
 
+  test('the variable star: the flux is described, and the shape is graded only then, and named only after the choice', async ({
+    page,
+  }) => {
+    await openGuide(page, 'guide=pop-variable');
+    await jump(page, 3);
+    await page.locator('#gdGo').click();
+    await opens(page, 1);
+    await jump(page, 4);
+    await page.locator('#gdGo').click();
+    await measure(page, 'period');
+    await page.locator('#msRun').click();
+    await expect(feedback(page)).toContainText('A period of', {
+      timeout: 60_000,
+    });
+    // Nothing yet says what shape the light curve has.
+    await jump(page, 7);
+    await page.locator('#gdAnswer').fill('0.217');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await expect(feedback(page)).not.toContainText(/sawtooth|fast rise/i);
+    await next(page);
+    await expect(title(page)).toContainText('Describe its brightness');
+    // The shape is not graded before the describe.
+    await jump(page, 9);
+    await expect(title(page)).toContainText('Describe its shape');
+    await page.locator('input[value="fast-rise"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('earlier step comes first');
+    await jump(page, 8);
+    await page.locator('#gdGo').click();
+    await measure(page, 'describe');
+    await page.locator('#msDescribeCol').selectOption('flux');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(2, {
+      timeout: 30_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('Described.');
+    await next(page);
+    await expect(page.locator('#gdShow')).toContainText('1.4627');
+    await page.locator('input[value="fast-fall"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'false');
+    await expect(feedback(page)).not.toContainText(/sawtooth/i);
+    await page.locator('input[value="fast-rise"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await expect(feedback(page)).toContainText('a sawtooth, not a sine');
+  });
+
   test('a panel from all four spectra, in Spanish, with no accessibility violations', async ({
     page,
     errors,

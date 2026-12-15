@@ -406,6 +406,11 @@ export const CORRECT = {
   },
 };
 
+// A measured check's `params` may be a list of settings, any one of which
+// passes (`offList` when the reader measured with none of them, `sameRun`
+// when only a repeat of an earlier step's measurement is left), and `apart`
+// `{of: [step ids], by: quantity}` asks for a measurement that differs in that
+// quantity from the ones that passed those steps (core.js evaluateCheck).
 // The comparisons a reader may make in pop-age: a metallicity the model has
 // (the isochrone pack's [Fe/H] column) with a reddening fitted over a range,
 // or fixed at the dust map's E(g - r) (ADOPTED.dustMap), and the age of the
