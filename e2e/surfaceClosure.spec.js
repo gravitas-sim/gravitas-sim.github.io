@@ -37,6 +37,21 @@ const SIZES = [
 ];
 const LANGS = ['en', 'es'];
 
+/** Wait until every finite animation and transition on the page has finished (a dialog fades in; contrast is read after). */
+const settled = page =>
+  page.waitForFunction(
+    () =>
+      !document
+        .getAnimations()
+        .some(
+          a =>
+            a.playState === 'running' &&
+            a.effect?.getComputedTiming().iterations !== Infinity
+        ),
+    null,
+    { timeout: 10_000 }
+  );
+
 /** Keep a capture of what is on screen, as a JPEG named for the state, size and language. */
 async function capture(page, name, lang) {
   if (!WRITE) return;
@@ -365,6 +380,7 @@ for (const [width, height] of SIZES)
                 requestAnimationFrame(() => requestAnimationFrame(r))
               )
           );
+          await settled(page);
           // Focus moves into a dialog as it opens: wait for it, not for a time.
           if (!d.nonModal)
             await expect
@@ -582,6 +598,7 @@ for (const [width, height] of SIZES)
             requestAnimationFrame(() => requestAnimationFrame(r))
           )
       );
+      await settled(page);
       const rows = await page.evaluate(contrast);
       const low = rows.filter(c => c.ratio < c.need);
       expect(low, 'text under its contrast minimum').toEqual([]);
