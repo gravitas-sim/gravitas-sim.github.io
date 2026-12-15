@@ -708,8 +708,7 @@
         "kind": "choose",
         "choice": "more",
         "prediction": false,
-        "passed": true,
-        "predicted": "more"
+        "passed": true
       },
       {
         "step": "plane-inv",
@@ -840,8 +839,7 @@
         "kind": "choose",
         "choice": "more",
         "prediction": false,
-        "passed": true,
-        "predicted": "more"
+        "passed": true
       },
       {
         "step": "plane-inv",

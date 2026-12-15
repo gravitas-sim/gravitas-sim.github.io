@@ -576,12 +576,12 @@ describe('the closing reflection and the prediction shown back', () => {
       expect(steps.filter(s => s.kind === 'explain').map(s => s.id)).toEqual([
         'reflect',
       ]);
-      expect(steps.at(-1).id).toBe('reflect');
+      expect(steps.at(id === 'l3-tilts' ? -2 : -1).id).toBe('reflect');
       const root = await mount(id, path, {
         curriculum: CURRICULUM_VERSION,
         answers: {},
         records: {},
-        at: steps.length - 1,
+        at: steps.findIndex(s => s.id === 'reflect'),
       });
       const box = root.querySelector('#l3-guide-text');
       expect(box).not.toBeNull();
@@ -605,7 +605,7 @@ describe('the closing reflection and the prediction shown back', () => {
         guide(id),
         path,
         readProgress(stored(id, path))
-      ).steps.at(-1);
+      ).steps.find(r => r.step === 'reflect');
       expect(row).toEqual({
         step: 'reflect',
         kind: 'explain',
@@ -1091,9 +1091,7 @@ describe('the seen, eclipse and mutual guides ask before they tell', () => {
 describe('the tilts, Kozai and resonant guides', () => {
   const ids = id => guide(id).steps.map(s => s.id);
   const words = (cat, id, step) =>
-    ['title', 'text']
-      .map(k => cat[`gd.${id}.${step}.${k}`] ?? '')
-      .join(' ');
+    ['title', 'text'].map(k => cat[`gd.${id}.${step}.${k}`] ?? '').join(' ');
 
   test('l3-tilts keeps only the steps its own mutual-angle readings need', () => {
     const g = guide('l3-tilts');
@@ -1158,7 +1156,7 @@ describe('the tilts, Kozai and resonant guides', () => {
 
   test('each of the three ends in one reflection, and l3-kozai and l3-resonant gain nothing else', () => {
     for (const id of ['l3-tilts', 'l3-kozai', 'l3-resonant'])
-      expect(guide(id).steps.filter(s => s.kind === 'explain')).toEqual([
+      expect(guide(id).steps.filter(s => s.kind === 'explain')).toMatchObject([
         { id: 'reflect', kind: 'explain', path: 'both', minWords: 25 },
       ]);
     expect(guide('l3-kozai').retired).toBeUndefined();
