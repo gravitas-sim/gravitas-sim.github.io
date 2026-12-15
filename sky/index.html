@@ -26,15 +26,16 @@
         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
         align-items: end;
       }
-      /* The place, the date and the time come first and the step buttons follow
-         them; on a phone the place takes a row and the date and time share one,
-         so the step buttons stay on the first screen (SKY_LAB.md). */
+      /* The place comes first and the step buttons follow it, then the date, the
+         time and the coordinates, so the buttons stay on the first screen on a
+         phone, where touch targets are taller (SKY_LAB.md). */
+      .sky-one {
+        display: block;
+        max-width: 24rem;
+      }
       @media (max-width: 30rem) {
-        .sky-controls {
+        .sky-controls:not(.sky-one) {
           grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-        .sky-controls .sky-wide {
-          grid-column: 1 / -1;
         }
       }
       .sky-toc ol {
@@ -219,10 +220,8 @@ try {
 
       <section class="ui-card" aria-labelledby="skyWhereH">
         <h2 id="skyWhereH"><span class="gs-en">Where and when</span><span class="gs-es" lang="es">Dónde y cuándo</span></h2>
-        <div class="sky-controls">
-          <label class="sky-wide"><span class="gs-en">Place</span><span class="gs-es" lang="es">Lugar</span><select id="skySite" class="ui-select"></select></label>
-          <label><span class="gs-en">Date (UTC)</span><span class="gs-es" lang="es">Fecha (UTC)</span><input id="skyDate" class="ui-input" type="date" min="1900-01-01" max="2100-12-31" /></label>
-          <label><span class="gs-en">Time (UTC)</span><span class="gs-es" lang="es">Hora (UTC)</span><input id="skyTime" class="ui-input" type="time" /></label>
+        <div class="sky-controls sky-one">
+          <label><span class="gs-en">Place</span><span class="gs-es" lang="es">Lugar</span><select id="skySite" class="ui-select"></select></label>
         </div>
         <div class="sky-row">
           <button type="button" class="ui-button" id="skyBack1d"><span class="gs-en">Back 1 day</span><span class="gs-es" lang="es">Atrás 1 día</span></button>
@@ -233,6 +232,8 @@ try {
           <span id="skyReduced" class="ui-hint" hidden><span class="gs-en">Your device asks for less motion, so the sky does not play; use the step buttons.</span><span class="gs-es" lang="es">Tu dispositivo pide menos movimiento, así que el cielo no se reproduce; usa los botones de paso.</span></span>
         </div>
         <div class="sky-controls">
+          <label><span class="gs-en">Date (UTC)</span><span class="gs-es" lang="es">Fecha (UTC)</span><input id="skyDate" class="ui-input" type="date" min="1900-01-01" max="2100-12-31" /></label>
+          <label><span class="gs-en">Time (UTC)</span><span class="gs-es" lang="es">Hora (UTC)</span><input id="skyTime" class="ui-input" type="time" /></label>
           <label><span class="gs-en">Latitude (degrees north)</span><span class="gs-es" lang="es">Latitud (grados norte)</span><input id="skyLat" class="ui-input" type="number" step="0.01" min="-90" max="90" /></label>
           <label><span class="gs-en">Longitude (degrees east)</span><span class="gs-es" lang="es">Longitud (grados este)</span><input id="skyLon" class="ui-input" type="number" step="0.01" min="-180" max="180" /></label>
         </div>
