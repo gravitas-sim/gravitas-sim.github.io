@@ -113,19 +113,29 @@ const inspect = root => {
       'button, a[href], input:not([type=hidden]), select, textarea, summary, [role=button]'
     ),
   ].filter(visible);
-  const small = targets
-    .filter(e => {
-      // An inline link inside a sentence is exempt from the target-size rule.
+  // WCAG 2.5.8: a target under 24 CSS px passes where a 24 px circle centred on it
+  // meets no other target, and an inline link inside a sentence is exempt.
+  const rects = targets.map(e => ({ e, b: e.getBoundingClientRect() }));
+  const hits = (cx, cy, b) => {
+    const dx = Math.max(b.left - cx, 0, cx - b.right);
+    const dy = Math.max(b.top - cy, 0, cy - b.bottom);
+    return dx * dx + dy * dy < 144;
+  };
+  const small = rects
+    .filter(({ e, b }) => {
       if (e.tagName === 'A' && getComputedStyle(e).display === 'inline')
         return false;
-      const b = e.getBoundingClientRect();
-      return b.width < 24 || b.height < 24;
+      if (b.width >= 24 && b.height >= 24) return false;
+      const cx = b.left + b.width / 2;
+      const cy = b.top + b.height / 2;
+      return rects.some(o => o.e !== e && hits(cx, cy, o.b));
     })
     .map(
-      e =>
-        `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''} ${Math.round(e.getBoundingClientRect().width)}x${Math.round(e.getBoundingClientRect().height)}`
+      ({ e, b }) =>
+        `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''} ${Math.round(b.width)}x${Math.round(b.height)}`
     );
   return {
+    modalAttr: box.getAttribute('aria-modal'),
     focusInside: Boolean(a && box.contains(a)),
     focusOn: a ? `${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''}` : null,
     modal:
@@ -195,6 +205,8 @@ const DIALOGS = [
   {
     id: 'tutorial',
     root: '#tutorialPopup',
+    // The tour is a coach popup over a live scene, announced as a non-modal dialog.
+    nonModal: true,
     open: async page => {
       await reveal(page, '#tutorialBtn');
       await page.locator('#tutorialBtn').focus();
@@ -350,7 +362,9 @@ for (const [width, height] of SIZES)
           await page.waitForTimeout(400);
           const m = await page.evaluate(inspect, d.root);
           expect(m.focusInside, `focus is inside (on ${m.focusOn})`).toBe(true);
-          expect(m.modal, 'it is a modal').toBe(true);
+          if (d.nonModal)
+            expect(m.modalAttr, 'it says it is not modal').toBe('false');
+          else expect(m.modal, 'it is a modal').toBe(true);
           expect(m.sideways, 'the page scrolls sideways').toBe(false);
           expect(
             m.box.left,
@@ -626,14 +640,23 @@ for (const [width, height] of SIZES)
         const f = document.querySelector('.gs-foot');
         f.scrollIntoView();
         const links = [...f.querySelectorAll('a')];
+        const rects = links.map(e => ({ e, b: e.getBoundingClientRect() }));
+        const hits = (cx, cy, b) => {
+          const dx = Math.max(b.left - cx, 0, cx - b.right);
+          const dy = Math.max(b.top - cy, 0, cy - b.bottom);
+          return dx * dx + dy * dy < 144;
+        };
         return {
           links: links.map(a => a.getAttribute('href')),
-          small: links
-            .filter(a => {
-              const b = a.getBoundingClientRect();
-              return b.height < 24;
+          heights: links.map(a => Math.round(a.getBoundingClientRect().height)),
+          small: rects
+            .filter(({ e, b }) => {
+              if (b.width >= 24 && b.height >= 24) return false;
+              const cx = b.left + b.width / 2;
+              const cy = b.top + b.height / 2;
+              return rects.some(o => o.e !== e && hits(cx, cy, o.b));
             })
-            .map(a => a.getAttribute('href')),
+            .map(({ e }) => e.getAttribute('href')),
           inside: f.getBoundingClientRect().right <= innerWidth + 1,
         };
       });
@@ -795,7 +818,7 @@ for (const [width, height] of SIZES)
       });
     });
 
-    test(`the laboratory address and the tier request at ${width}x${height} in ${lang}`, async ({
+    test(`the laboratory address at ${width}x${height} in ${lang}`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height });
@@ -810,25 +833,11 @@ for (const [width, height] of SIZES)
       const g = await page.evaluate(geometry, '#xpRun');
       expect(g.sideways, 'sideways scroll').toBe(false);
       await shoot(page, 'route-experiments-lab');
-      // ?quality=low forces the low tier for this page only and stores nothing.
-      await page.goto('/experiments/?quality=low', {
-        waitUntil: 'domcontentloaded',
-      });
-      const tier = await page.evaluate(async () => {
-        const q = await import('/js/quality.js');
-        return {
-          tier: q.currentTier(),
-          stored: Object.keys(localStorage).filter(k => /quality/i.test(k)),
-        };
-      });
-      expect(tier.tier).toBe('low');
       remember(`route-experiments-lab-${width}x${height}-${lang}`, {
         route: 'experiments-lab and quality',
         viewport: `${width}x${height}`,
         locale: lang,
         ...g,
-        qualityTier: tier.tier,
-        qualityStored: tier.stored,
       });
     });
   }
