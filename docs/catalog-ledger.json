@@ -2678,7 +2678,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d27ed101ef5b40157b9ca26aaf6131c277ef77426aa349504a59b53ca53090bd"
+      "hash": "9e9daeb4b859b2c02d83b14e9e30437424c06289e6039fbde53f536864b9547c"
     },
     {
       "id": "investigation:exo-fit",
@@ -2762,7 +2762,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 675,
-      "hash": "3b2d7658e066fb3b229e7dfc405d5826687ce72be50f31298eaf3cea25d00aff"
+      "hash": "4ecdbdcd8ff2a3762328f3c36641b3835468e8640bcdb15bf1a6797651564a0d"
     },
     {
       "id": "investigation:exo-planet",
@@ -2893,7 +2893,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "28a774e2cda8965073b5a1f17ae3d299dc2a55dcec1d8bc452d1873cd8031b02"
+      "hash": "f292c1d510a6232cd7ca78e11c761518f4c32828aedddc7ad3a0272c76019221"
     },
     {
       "id": "investigation:extending-an-experiment",
@@ -7065,7 +7065,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "70d3393489e1992095d31ef73ffb0d1f54ffb78127df223c8673a273deb99dc9"
     },
     {
       "id": "investigation:pop-members",
@@ -7078,7 +7078,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 11 },
+      "depths": { "core": 12 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 2 }],
       "courses": [],
@@ -7139,7 +7139,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "76296b711c339867c6f3e12cfc219033feb53626b2c35ef5c5ee802197b648eb"
     },
     {
       "id": "investigation:pop-spectra",
@@ -7152,7 +7152,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 13 },
+      "depths": { "core": 19 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 0 }],
       "courses": [],
@@ -7249,7 +7249,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "c1ab4c9691284c5a799cec3670bce2bfbda2076b5363b718cb4184f2a6d4af42"
     },
     {
       "id": "investigation:pop-variable",
