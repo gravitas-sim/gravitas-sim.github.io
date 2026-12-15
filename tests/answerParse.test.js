@@ -4,6 +4,7 @@ import {
   PARSE_FAILURE,
   UNITS,
   decimalSeparatorFor,
+  fieldText,
   localeOfAnswer,
   lookupUnit,
   parseAnswer,
@@ -530,5 +531,26 @@ describe('the sites moved onto typedNumber', () => {
     const src = readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
     expect(src).toMatch(/typedNumber/);
     expect(src).not.toMatch(/\.replace\(\s*','\s*,\s*'\.'\s*\)/);
+  });
+});
+
+describe('a number written into a field a student edits', () => {
+  test('carries the locale decimal separator and reads back as itself', () => {
+    for (const v of [0.005, 0.02, 0.101, 8, 0.3]) {
+      for (const locale of ['en', 'es']) {
+        const text = fieldText(v, locale);
+        expect(text).toContain(
+          v % 1 === 0 ? String(v) : decimalSeparatorFor(locale)
+        );
+        expect(parseNumber(text, locale)).toMatchObject({ ok: true, value: v });
+      }
+    }
+    expect(fieldText(0.005, 'es')).toBe('0,005');
+    expect(fieldText(0.005, 'en')).toBe('0.005');
+  });
+  test('leaves text and nothing alone', () => {
+    expect(fieldText('0.04, 0.08', 'es')).toBe('0.04, 0.08');
+    expect(fieldText(undefined, 'es')).toBe('');
+    expect(fieldText(null, 'en')).toBe('');
   });
 });

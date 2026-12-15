@@ -640,7 +640,7 @@
       "depths": { "core": 10, "quantitative": 2, "advanced": 3 },
       "spanish_steps": { "core": 10, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 13 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 12 }],
       "courses": [],
       "owner": 404,
       "audit": "FOCUSED",
@@ -861,7 +861,7 @@
       "depths": { "core": 12, "quantitative": 2, "advanced": 0 },
       "spanish_steps": { "core": 12, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-instruments", "position": 16 }],
+      "sequences": [{ "id": "observing-and-instruments", "position": 15 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],
       "owner": 408,
       "audit": "FOCUSED",
@@ -1121,8 +1121,8 @@
       "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 10 },
-        { "id": "observing-and-instruments", "position": 14 }
+        { "id": "observing-and-measuring", "position": 9 },
+        { "id": "observing-and-instruments", "position": 13 }
       ],
       "courses": [{ "id": "observing-lab", "position": 4 }],
       "owner": 406,
@@ -1187,7 +1187,7 @@
       "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 21 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 11 }],
       "courses": [],
       "owner": 395,
       "audit": "FOCUSED",
@@ -1372,7 +1372,7 @@
       "depths": { "core": 37, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 37, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 16 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 6 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 357,
       "audit": "STRONG",
@@ -1474,7 +1474,7 @@
       "depths": { "core": 32, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 32, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 11 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 10 }],
       "courses": [{ "id": "astronomy-semester", "position": 6 }],
       "owner": 352,
       "audit": "FOCUSED",
@@ -1595,7 +1595,7 @@
       "depths": { "core": 28, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 28, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 10 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 9 }],
       "courses": [{ "id": "upper-level-modules", "position": 0 }],
       "owner": 350,
       "audit": "STRONG",
@@ -2034,7 +2034,7 @@
       "spanish_steps": { "core": 6, "deeper": 14 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 35 },
+        { "id": "observing-and-measuring", "position": 37 },
         { "id": "observing-and-instruments", "position": 11 }
       ],
       "courses": [{ "id": "observing-lab", "position": 2 }],
@@ -2132,8 +2132,8 @@
       "spanish_steps": { "core": 10, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "planets-and-the-sun", "position": 13 },
-        { "id": "observing-and-measuring", "position": 17 }
+        { "id": "planets-and-the-sun", "position": 12 },
+        { "id": "observing-and-measuring", "position": 16 }
       ],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 1 }],
       "owner": 392,
@@ -2211,7 +2211,7 @@
       "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 26 },
+        { "id": "observing-and-measuring", "position": 28 },
         { "id": "observing-and-instruments", "position": 2 }
       ],
       "courses": [],
@@ -2309,8 +2309,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 3 },
-        { "id": "observing-and-measuring", "position": 20 },
-        { "id": "observing-and-instruments", "position": 13 }
+        { "id": "observing-and-measuring", "position": 21 }
       ],
       "courses": [
         { "id": "observing-lab", "position": 4 },
@@ -2384,7 +2383,10 @@
       "depths": { "core": 26, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 26, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 2 }],
+      "sequences": [
+        { "id": "planets-and-exoplanets", "position": 2 },
+        { "id": "observing-and-measuring", "position": 20 }
+      ],
       "courses": [
         { "id": "observing-lab", "position": 4 },
         { "id": "upper-level-modules", "position": 3 }
@@ -3025,7 +3027,7 @@
       "depths": { "core": 8, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 8, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 17 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 7 }],
       "courses": [{ "id": "upper-level-modules", "position": 7 }],
       "owner": 362,
       "audit": "FOCUSED",
@@ -3103,7 +3105,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 16 },
-        { "id": "observing-and-measuring", "position": 25 }
+        { "id": "observing-and-measuring", "position": 27 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 384,
@@ -3209,7 +3211,7 @@
       "depths": { "core": 9, "quantitative": 1, "advanced": 0 },
       "spanish_steps": { "core": 9, "deeper": 1 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-instruments", "position": 18 }],
+      "sequences": [{ "id": "observing-and-instruments", "position": 17 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],
       "owner": 408,
       "audit": "REDESIGN",
@@ -3380,10 +3382,7 @@
       "depths": { "core": 38, "quantitative": 7, "advanced": 4 },
       "spanish_steps": { "core": 38, "deeper": 11 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 4 },
-        { "id": "planets-and-the-sun", "position": 12 }
-      ],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 4 }],
       "courses": [
         { "id": "intro-astronomy", "position": 3 },
         { "id": "astronomy-semester", "position": 5 }
@@ -3494,7 +3493,7 @@
       "depths": { "core": 22, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 22, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 7 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 6 }],
       "courses": [],
       "owner": 351,
       "audit": "STRONG",
@@ -3568,7 +3567,7 @@
       "depths": { "core": 27, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 27, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 6 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 5 }],
       "courses": [
         { "id": "intro-astronomy", "position": 1 },
         { "id": "astronomy-semester", "position": 1 },
@@ -3799,7 +3798,7 @@
       "depths": { "core": 10, "quantitative": 3, "advanced": 3 },
       "spanish_steps": { "core": 10, "deeper": 6 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 12 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 11 }],
       "courses": [],
       "owner": 404,
       "audit": "STRONG",
@@ -3884,10 +3883,7 @@
       "depths": { "core": 6, "quantitative": 4, "advanced": 4 },
       "spanish_steps": { "core": 6, "deeper": 8 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 15 },
-        { "id": "planets-and-the-sun", "position": 8 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 8 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 3 }],
       "owner": 391,
       "audit": "STRONG",
@@ -3957,7 +3953,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 15 },
-        { "id": "observing-and-measuring", "position": 24 }
+        { "id": "observing-and-measuring", "position": 26 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 384,
@@ -4069,10 +4065,7 @@
       "depths": { "core": 12, "quantitative": 2, "advanced": 1 },
       "spanish_steps": { "core": 12, "deeper": 3 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 9 },
-        { "id": "planets-and-the-sun", "position": 14 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 13 }],
       "courses": [],
       "owner": 389,
       "audit": "FOCUSED",
@@ -4217,7 +4210,7 @@
       "depths": { "core": 7, "quantitative": 2, "advanced": 3 },
       "spanish_steps": { "core": 7, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 26 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 16 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 397,
       "audit": "STRONG",
@@ -4447,7 +4440,7 @@
       "depths": { "core": 10, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 10, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 4 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 13 }],
       "courses": [{ "id": "upper-level-modules", "position": 7 }],
       "owner": 362,
       "audit": "REDESIGN",
@@ -4538,10 +4531,7 @@
       "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
       "spanish_steps": { "core": 7, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 13 },
-        { "id": "planets-and-the-sun", "position": 6 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 6 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 2 }],
       "owner": 331,
       "audit": "REDESIGN",
@@ -4765,7 +4755,7 @@
       "instrument_files": [],
       "depths": { "core": 15 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 4 }],
+      "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 3 }],
       "courses": [],
       "owner": 418,
       "audit": "STRONG",
@@ -4811,7 +4801,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4f2cd34dc02c8f75d8061eb92d21c4074ab28da591618ddb34a52495c1336b20"
+      "hash": "50a5d252efdbb3f468dfb22739cacd47da806829372a75eb82c676e790019515"
     },
     {
       "id": "investigation:l3-elements",
@@ -4918,7 +4908,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "11e2abecd0e5517bd4d72a4aa8d752590c374ebf3f6fb885f3ed740cac343bf8"
+      "hash": "30d7d1a4bd8fedf778d5e21cd216929f286b052fcd11cf5f61958f98bf269147"
     },
     {
       "id": "investigation:l3-frames",
@@ -4988,7 +4978,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5ce458644f3a76297942659dfef9942bc7b67f74ffab497accbef31ed46909a4"
+      "hash": "02a8057bbfd98b46d5719f1086cc0d12185814c0c7e30a2517836b5f58c890cb"
     },
     {
       "id": "investigation:l3-kozai",
@@ -5002,7 +4992,7 @@
       ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 17 },
+      "depths": { "core": 18 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 7 }],
       "courses": [],
@@ -5106,7 +5096,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "377f1cfadfafd2cb6c686945d0c862188194a5458bf3f9276f524c504d3f14bc"
+      "hash": "74106f284725d9ad23291efb92ad82d4d8f61fa7f7bec936d73d2d6f4e255cb9"
     },
     {
       "id": "investigation:l3-planes",
@@ -5176,7 +5166,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a1a56ea90a0b055fc14faacb4f08ec9797beb9b35e660109df70be73c0ffaf94"
+      "hash": "ce187353c480b56c0f489ad6a54009d47d51f9accdb9022410f325b8cdd779fd"
     },
     {
       "id": "investigation:l3-resonant",
@@ -5190,7 +5180,7 @@
       ],
       "shadows": ["js/i18n/es.lab3dGuides.js"],
       "instrument_files": [],
-      "depths": { "core": 17 },
+      "depths": { "core": 18 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 8 }],
       "courses": [],
@@ -5236,7 +5226,7 @@
       "instrument_files": [],
       "depths": { "core": 21 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 3 }],
+      "sequences": [{ "id": "spaceflight-and-the-3d-sky", "position": 4 }],
       "courses": [],
       "owner": 418,
       "audit": "FOCUSED",
@@ -5286,7 +5276,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c862a98cc9db441eef1ae3a862391b1b43474578512b79df96cb36cd375476d7"
+      "hash": "e62eb40b18cef7d5e2e51866324cb9db42e20ad61d42dcc165eb484311550b04"
     },
     {
       "id": "investigation:l3-tilts",
@@ -5343,7 +5333,7 @@
       "depths": { "core": 20, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 20, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 9 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 8 }],
       "courses": [{ "id": "upper-level-modules", "position": 0 }],
       "owner": 350,
       "audit": "FOCUSED",
@@ -5419,10 +5409,7 @@
       "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 9, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "light-and-stars", "position": 18 },
-        { "id": "galaxies-and-the-universe", "position": 10 }
-      ],
+      "sequences": [{ "id": "galaxies-and-the-universe", "position": 10 }],
       "courses": [
         { "id": "stellar-astrophysics", "position": 2 },
         { "id": "upper-level-modules", "position": 4 }
@@ -5525,7 +5512,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 1 },
-        { "id": "observing-and-measuring", "position": 5 }
+        { "id": "observing-and-measuring", "position": 4 }
       ],
       "courses": [
         { "id": "astronomy-semester", "position": 2 },
@@ -5593,7 +5580,7 @@
       "depths": { "core": 33, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 33, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 13 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 12 }],
       "courses": [{ "id": "astronomy-semester", "position": 6 }],
       "owner": 353,
       "audit": "STRONG",
@@ -5827,7 +5814,7 @@
       "depths": { "core": 10, "quantitative": 2, "advanced": 2 },
       "spanish_steps": { "core": 10, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 11 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 10 }],
       "courses": [],
       "owner": 330,
       "audit": "STRONG",
@@ -6413,7 +6400,7 @@
       "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 30 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 20 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 396,
       "audit": "REDESIGN",
@@ -6632,7 +6619,7 @@
       "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 10 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 5 }],
       "courses": [],
       "owner": 389,
       "audit": "FOCUSED",
@@ -6888,7 +6875,7 @@
       "spanish_steps": { "core": 13, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 9 },
+        { "id": "observing-and-measuring", "position": 8 },
         { "id": "observing-and-instruments", "position": 5 }
       ],
       "courses": [{ "id": "observing-lab", "position": 1 }],
@@ -6984,7 +6971,7 @@
       "depths": { "core": 8, "quantitative": 5, "advanced": 2 },
       "spanish_steps": { "core": 8, "deeper": 7 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 19 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 9 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 394,
       "audit": "FOCUSED",
@@ -7107,7 +7094,7 @@
       "depths": { "core": 6, "quantitative": 2, "advanced": 3 },
       "spanish_steps": { "core": 6, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 29 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 19 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 397,
       "audit": "FOCUSED",
@@ -7170,23 +7157,107 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-416P-03",
+          "owner": 416,
+          "note": "The turnoff opener of the proposal is not built: the faintest-end reading by crop and describe finds a star 2.5 magnitudes above the turnoff at every colour cut."
+        },
+        {
+          "ref": "D-R4-416P-02",
+          "owner": 416,
+          "note": "The second reddening is not offered: the literature gives E(B − V) 0.03 (WEBDA) beside the map’s 0.041, but no E(g − r) for it, and the Schlafly and Finkbeiner coefficients are for the map’s scale."
+        },
+        {
+          "ref": "D-R4-416P-02",
+          "owner": 416,
+          "note": "age-first and dm-first retype a printed value (T1)."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader chooses a metallicity and a reddening, runs the isochrone comparison under three different sets of assumptions on their own members, and sees the age move; a paragraph could state that the age depends on the assumptions, not let the reader produce the range.",
+        "Q2": "run-first names the control (Model metallicity [Fe/H], Reddening E(g − r) from and to), says which published values to choose from and where the dust map’s is; the panel of runs sets the prediction, each comparison’s assumptions and the published metallicities after the choice.",
+        "Q3": "The runs, their ages, distance moduli, reddenings and statistics are the measurement panel’s own; the published values are the pack’s and the adopted sources’, named.",
+        "Q4": "The reader decides which published metallicity to trust and which model value is nearest it, whether to fit the reddening or fix it at the map’s, and which three combinations to make; a combination outside the offered settings or a repeat is refused in words that locate the settings.",
+        "Q5": "range and distance-spread ask for the spread of the reader’s own runs, and closest asks which metallicity the stars favour against how little the statistic separates them: inference about what the data cannot decide, not arithmetic on supplied numbers (the spread itself is a subtraction of printed ages, recorded as open)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no input is pre-filled with an expected value; any of the offered combinations passes, so no single metallicity or reddening is the answer (the tool’s default metallicity, −0.25, is one of three accepted).",
+        "L2": "HOLDS: the members open uncropped; the reader makes the crop, the color and every comparison.",
+        "L3": "HOLDS: predict-age comes before every comparison and nothing before it says which way a lower metallicity moves the age; the direction is said in range.ok, after the prediction and the runs.",
+        "L4": "HOLDS: the first rung of each miss locates a control or a list and names no value; the revised steps no longer say 65, 85, −0.5 or nearer APOGEE’s value.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T1: age-first and dm-first still ask the reader to retype a printed age and modulus of their first comparison (kept, open item); range and distance-spread are the spread of the reader’s own runs.",
+        "T2: predict-age returns in the panel of runs beside the three comparisons.",
+        "T3: three comparisons that differ in the metallicity or the reddening (each the reader’s choice), the rest held at the tool’s settings.",
+        "T5: authored misses for a repeat, a setting off the list and no comparison; range, closest and the copy steps have their own.",
+        "T7: the isochrone is a labelled model; the dust map’s E(g − r) is published and named, the other reddening is fitted; the grid has three metallicities, so the published −0.46 and −0.44 meet it at −0.5."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (nine retired steps with successors): the reader chooses the metallicity and the reddening, makes three different comparisons and reports the spread of their own ages and distances, instead of following three prescribed comparisons and reading the spread off the page.",
+      "step_revisions": [
+        {
+          "sid": "predict-age",
+          "from": null,
+          "change": "INSERTED: a prediction of the age at a lower metallicity, returned in the panel of runs."
+        },
+        {
+          "sid": "run-first",
+          "from": "fit-mid",
+          "change": "REVISED: the reader chooses the metallicity and the reddening from the published values; any of the offered combinations passes."
+        },
+        {
+          "sid": "age-first",
+          "from": "age-mid",
+          "change": "REVISED: graded against the reader’s own first comparison."
+        },
+        {
+          "sid": "dm-first",
+          "from": "dm-mid",
+          "change": "REVISED: graded against the reader’s own first comparison (dm-solar also retires here)."
+        },
+        {
+          "sid": "run-second",
+          "from": "fit-solar",
+          "change": "REVISED: a second comparison, different from the first."
+        },
+        {
+          "sid": "run-third",
+          "from": "fit-map",
+          "change": "REVISED: a third comparison, different from both; on both paths."
+        },
+        {
+          "sid": "range",
+          "from": "age-map",
+          "change": "REVISED: the spread of the ages of the reader’s own three comparisons."
+        },
+        {
+          "sid": "closest",
+          "from": "better",
+          "change": "REVISED: which metallicity of the reader’s runs lies closest by the statistic; the old options are kept and a third is added."
+        },
+        {
+          "sid": "distance-spread",
+          "from": "distance",
+          "change": "REVISED: the spread of the distances of the reader’s own runs (advanced)."
+        },
+        {
+          "sid": "crop",
+          "from": null,
+          "change": "REWORDED: the window of the last investigation, no longer 65 to 85 km/s."
+        },
+        {
+          "sid": "decided",
+          "from": null,
+          "change": "REWORDED: the reader’s range of ages, not one age."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "e34393a7cf6e8d6d69d9b60111e18b147381fb43949f7d25bbd9fe8f4d104d40"
     },
     {
       "id": "investigation:pop-cmd",
@@ -7254,7 +7325,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "70d3393489e1992095d31ef73ffb0d1f54ffb78127df223c8673a273deb99dc9"
+      "hash": "d158cc7595aac5ee98abe5de634846997ea2a3b799554cb3c89a06bc50872b93"
     },
     {
       "id": "investigation:pop-members",
@@ -7328,7 +7399,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "76296b711c339867c6f3e12cfc219033feb53626b2c35ef5c5ee802197b648eb"
+      "hash": "0fd4c23f57ce0cf8b84174688a5c6f45c98783ea8fda624d51f1d882bef524e7"
     },
     {
       "id": "investigation:pop-spectra",
@@ -7438,7 +7509,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c1ab4c9691284c5a799cec3670bce2bfbda2076b5363b718cb4184f2a6d4af42"
+      "hash": "80636ae88e74104f55db86caa2c9223f698972ffd316e8384c9d6a21fa5b57ce"
     },
     {
       "id": "investigation:pop-variable",
@@ -7451,7 +7522,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 14 },
+      "depths": { "core": 16 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 4 }],
       "courses": [],
@@ -7459,23 +7530,70 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-416P-04",
+          "owner": 416,
+          "note": "candle and dust are calculations on adopted constants, labelled; the rise-versus-fall reading is of the plot, since the column tool gives no time asymmetry."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader describes the light curve’s flux with the column tool and follows the folded curve before choosing how it rises and falls, then finds a distance from a clock; the shape and the readout are the star’s, not a paragraph’s.",
+        "Q2": "describe-flux names the tool and the column; rise-fall sets the reader’s readout beside the folded curve and asks which climb is quicker; candle and dust say they are calculations on adopted constants.",
+        "Q3": "The period, amplitude and flux readout are the measurement panel’s; the adopted constants are named and their source is in the panel.",
+        "Q4": "The reader decides what the folded shape is from a readout and a plot, whether the candle’s distance agrees with a parallax, and why a period search on a transit finds a harmonic.",
+        "Q5": "shape (advanced) asks why a sinusoid’s amplitude is smaller than half the range, and harmonic why the search is fooled: reasoning about a model’s limit; candle and dust stay arithmetic and say so."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no input is pre-filled and the panels print no expected value in an empty box (source searched).",
+        "L2": "HOLDS: the light curve opens unfolded and undescribed.",
+        "L3": "HOLDS: nothing before rise-fall says the curve rises fast and declines slowly or names a sawtooth; amplitude.ok moved to rise-fall.ok, after the choice.",
+        "L4": "HOLDS: the first rung of each miss locates the control or says what to compare.",
+        "L5": "HOLDS: the answer key is an instructor document."
+      },
+      "task_rule_items": [
+        "T1: candle and dust are arithmetic on printed adopted constants and are labelled as calculations (kept, open item).",
+        "T5: rise-fall has an authored miss; shape and harmonic keep theirs.",
+        "T7: candle and dust say they use constants adopted from the literature; the light curve gives the kind of star only."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG, leak fixes and polish: the shape is described before it is named, the A star’s guide is named as the start, and the arithmetic steps are labelled; the task and every step id are kept.",
+      "step_revisions": [
+        {
+          "sid": "describe-flux",
+          "from": null,
+          "change": "INSERTED: the reader describes the flux column before the shape is read."
+        },
+        {
+          "sid": "rise-fall",
+          "from": null,
+          "change": "INSERTED: the reader says how the folded curve rises and falls; graded after the describe, and it is where the sawtooth is first named."
+        },
+        {
+          "sid": "amplitude",
+          "from": null,
+          "change": "REWORDED: no longer says a fast rise and a slow decline."
+        },
+        {
+          "sid": "intro",
+          "from": null,
+          "change": "REWORDED: names the first investigation as the source of the A star and the place to start."
+        },
+        {
+          "sid": "candle",
+          "from": null,
+          "change": "REWORDED: labelled as a calculation on adopted constants."
+        },
+        {
+          "sid": "dust",
+          "from": null,
+          "change": "REWORDED: labelled as a calculation on adopted constants."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "475c767cafadbd65c375a44b5fbe34afcce7a67b815dab88f7f21f76b5fc130d"
     },
     {
       "id": "investigation:populations-i-and-ii",
@@ -7654,8 +7772,8 @@
       "spanish_steps": { "core": 9, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 28 },
-        { "id": "observing-and-instruments", "position": 17 }
+        { "id": "observing-and-measuring", "position": 30 },
+        { "id": "observing-and-instruments", "position": 16 }
       ],
       "courses": [],
       "owner": 410,
@@ -7756,7 +7874,10 @@
       "depths": { "core": 39, "quantitative": 0, "advanced": 4 },
       "spanish_steps": { "core": 39, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 1 }],
+      "sequences": [
+        { "id": "planets-and-exoplanets", "position": 1 },
+        { "id": "observing-and-measuring", "position": 19 }
+      ],
       "courses": [
         { "id": "astronomy-semester", "position": 5 },
         { "id": "observing-lab", "position": 4 },
@@ -7959,7 +8080,7 @@
       "depths": { "core": 9, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 9, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 18 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 8 }],
       "courses": [{ "id": "upper-level-modules", "position": 7 }],
       "owner": 362,
       "audit": "FOCUSED",
@@ -8150,7 +8271,7 @@
       "depths": { "core": 8, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 8, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 24 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 14 }],
       "courses": [{ "id": "upper-level-modules", "position": 7 }],
       "owner": 362,
       "audit": "FOCUSED",
@@ -8343,7 +8464,7 @@
       "spanish_steps": { "core": 10, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 8 },
+        { "id": "observing-and-measuring", "position": 7 },
         { "id": "observing-and-instruments", "position": 4 }
       ],
       "courses": [{ "id": "observing-lab", "position": 1 }],
@@ -8784,7 +8905,7 @@
       "depths": { "core": 8, "quantitative": 4, "advanced": 4 },
       "spanish_steps": { "core": 8, "deeper": 8 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 25 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 15 }],
       "courses": [],
       "owner": 397,
       "audit": "STRONG",
@@ -8833,7 +8954,7 @@
       "depths": { "core": 10, "quantitative": 2, "advanced": 3 },
       "spanish_steps": { "core": 10, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 31 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 33 }],
       "courses": [
         { "id": "observing-lab", "position": 5 },
         { "id": "upper-level-modules", "position": 6 }
@@ -9135,10 +9256,7 @@
       "depths": { "core": 8, "quantitative": 4, "advanced": 4 },
       "spanish_steps": { "core": 8, "deeper": 8 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 14 },
-        { "id": "planets-and-the-sun", "position": 7 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 7 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 3 }],
       "owner": 391,
       "audit": "STRONG",
@@ -9297,10 +9415,7 @@
       "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
       "spanish_steps": { "core": 7, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "light-and-stars", "position": 19 },
-        { "id": "galaxies-and-the-universe", "position": 12 }
-      ],
+      "sequences": [{ "id": "galaxies-and-the-universe", "position": 12 }],
       "courses": [{ "id": "stellar-astrophysics", "position": 2 }],
       "owner": 386,
       "audit": "STRONG",
@@ -9539,7 +9654,7 @@
       "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 34 },
+        { "id": "observing-and-measuring", "position": 36 },
         { "id": "observing-and-instruments", "position": 9 }
       ],
       "courses": [],
@@ -10134,10 +10249,7 @@
       "depths": { "core": 6, "quantitative": 3, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 8 },
-        { "id": "planets-and-the-sun", "position": 11 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 11 }],
       "courses": [
         { "id": "astronomy-semester", "position": 3 },
         { "id": "solar-system-and-the-sun", "position": 4 }
@@ -10224,7 +10336,7 @@
       "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
       "spanish_steps": { "core": 6, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 28 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 18 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 394,
       "audit": "REDESIGN",
@@ -10428,10 +10540,7 @@
       "depths": { "core": 9, "quantitative": 4, "advanced": 3 },
       "spanish_steps": { "core": 9, "deeper": 7 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 7 },
-        { "id": "planets-and-the-sun", "position": 10 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 10 }],
       "courses": [
         { "id": "astronomy-semester", "position": 3 },
         { "id": "solar-system-and-the-sun", "position": 4 }
@@ -10503,7 +10612,7 @@
       "depths": { "core": 36, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 36, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 5 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 4 }],
       "courses": [{ "id": "astronomy-semester", "position": 1 }],
       "owner": 348,
       "audit": "FOCUSED",
@@ -10649,10 +10758,7 @@
       "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 12 },
-        { "id": "planets-and-the-sun", "position": 5 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 5 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 2 }],
       "owner": 331,
       "audit": "FOCUSED",
@@ -10739,7 +10845,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 0 },
-        { "id": "observing-and-measuring", "position": 19 }
+        { "id": "observing-and-measuring", "position": 18 }
       ],
       "courses": [
         { "id": "intro-astronomy", "position": 3 },
@@ -10802,7 +10908,7 @@
       "depths": { "core": 13, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 13, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 4 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 22 }],
       "courses": [{ "id": "observing-lab", "position": 0 }],
       "owner": 355,
       "audit": "STRONG",
@@ -10999,10 +11105,7 @@
       "depths": { "core": 9, "quantitative": 3, "advanced": 1 },
       "spanish_steps": { "core": 9, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 6 },
-        { "id": "planets-and-the-sun", "position": 16 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 14 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 1 }],
       "owner": 387,
       "audit": "FOCUSED",
@@ -11086,7 +11189,7 @@
       "depths": { "core": 8, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 8, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 23 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 13 }],
       "courses": [{ "id": "upper-level-modules", "position": 7 }],
       "owner": 362,
       "audit": "FOCUSED",
@@ -11169,7 +11272,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 13 },
-        { "id": "observing-and-measuring", "position": 22 }
+        { "id": "observing-and-measuring", "position": 24 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 383,
@@ -11264,7 +11367,7 @@
       "spanish_steps": { "core": 5, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 27 },
+        { "id": "observing-and-measuring", "position": 29 },
         { "id": "observing-and-instruments", "position": 3 }
       ],
       "courses": [],
@@ -11432,10 +11535,7 @@
       "depths": { "core": 8, "quantitative": 4, "advanced": 5 },
       "spanish_steps": { "core": 8, "deeper": 9 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-the-sun", "position": 15 },
-        { "id": "observing-and-measuring", "position": 15 }
-      ],
+      "sequences": [{ "id": "observing-and-measuring", "position": 14 }],
       "courses": [],
       "owner": 390,
       "audit": "STRONG",
@@ -11633,7 +11733,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 14 },
-        { "id": "observing-and-measuring", "position": 23 }
+        { "id": "observing-and-measuring", "position": 25 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 383,
@@ -11709,7 +11809,7 @@
       "spanish_steps": { "core": 11, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 7 },
+        { "id": "observing-and-measuring", "position": 6 },
         { "id": "observing-and-instruments", "position": 0 }
       ],
       "courses": [{ "id": "observing-lab", "position": 1 }],
@@ -11816,8 +11916,8 @@
       "spanish_steps": { "core": 8, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "planets-and-the-sun", "position": 17 },
-        { "id": "observing-and-measuring", "position": 18 }
+        { "id": "planets-and-the-sun", "position": 15 },
+        { "id": "observing-and-measuring", "position": 17 }
       ],
       "courses": [],
       "owner": 392,
@@ -11889,7 +11989,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 2 },
-        { "id": "observing-and-measuring", "position": 6 }
+        { "id": "observing-and-measuring", "position": 5 }
       ],
       "courses": [
         { "id": "astronomy-semester", "position": 2 },
@@ -11962,7 +12062,7 @@
       "spanish_steps": { "core": 7, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 32 },
+        { "id": "observing-and-measuring", "position": 34 },
         { "id": "observing-and-instruments", "position": 1 }
       ],
       "courses": [{ "id": "observing-lab", "position": 1 }],
@@ -12200,7 +12300,7 @@
       "depths": { "core": 28, "quantitative": 0, "advanced": 0 },
       "spanish_steps": { "core": 28, "deeper": 0 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "gravity-and-orbits", "position": 12 }],
+      "sequences": [{ "id": "gravity-and-orbits", "position": 11 }],
       "courses": [{ "id": "astronomy-semester", "position": 6 }],
       "owner": 353,
       "audit": "FOCUSED",
@@ -12390,8 +12490,8 @@
       "spanish_steps": { "core": 12, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 14 },
-        { "id": "observing-and-instruments", "position": 15 }
+        { "id": "observing-and-measuring", "position": 13 },
+        { "id": "observing-and-instruments", "position": 14 }
       ],
       "courses": [{ "id": "observing-lab", "position": 4 }],
       "owner": 404,
@@ -12477,7 +12577,7 @@
       "depths": { "core": 7, "quantitative": 3, "advanced": 0 },
       "spanish_steps": { "core": 7, "deeper": 3 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 22 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 12 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 396,
       "audit": "FOCUSED",
@@ -12601,7 +12701,7 @@
       "depths": { "core": 8, "quantitative": 1, "advanced": 2 },
       "spanish_steps": { "core": 8, "deeper": 3 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 27 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 17 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
       "owner": 396,
       "audit": "REDESIGN",
@@ -12789,8 +12889,8 @@
       "spanish_steps": { "core": 35, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "gravity-and-orbits", "position": 8 },
-        { "id": "planets-and-the-sun", "position": 18 }
+        { "id": "gravity-and-orbits", "position": 7 },
+        { "id": "planets-and-the-sun", "position": 16 }
       ],
       "courses": [{ "id": "upper-level-modules", "position": 0 }],
       "owner": 349,
@@ -13184,10 +13284,7 @@
       "depths": { "core": 9, "quantitative": 5, "advanced": 1 },
       "spanish_steps": { "core": 9, "deeper": 6 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "light-and-stars", "position": 20 },
-        { "id": "galaxies-and-the-universe", "position": 9 }
-      ],
+      "sequences": [{ "id": "galaxies-and-the-universe", "position": 9 }],
       "courses": [
         { "id": "stellar-astrophysics", "position": 2 },
         { "id": "observing-lab", "position": 4 },
@@ -13329,7 +13426,7 @@
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-the-sun", "position": 2 },
-        { "id": "observing-and-measuring", "position": 16 }
+        { "id": "observing-and-measuring", "position": 15 }
       ],
       "courses": [
         { "id": "astronomy-semester", "position": 3 },
@@ -13404,7 +13501,7 @@
       "depths": { "core": 13, "quantitative": 1, "advanced": 4 },
       "spanish_steps": { "core": 13, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 29 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 31 }],
       "courses": [
         { "id": "observing-lab", "position": 5 },
         { "id": "upper-level-modules", "position": 6 }
@@ -13512,10 +13609,7 @@
       "depths": { "core": 10, "quantitative": 3, "advanced": 1 },
       "spanish_steps": { "core": 10, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 11 },
-        { "id": "planets-and-the-sun", "position": 4 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 4 }],
       "courses": [{ "id": "solar-system-and-the-sun", "position": 2 }],
       "owner": 390,
       "audit": "FOCUSED",
@@ -13642,7 +13736,7 @@
       "depths": { "core": 10, "quantitative": 1, "advanced": 2 },
       "spanish_steps": { "core": 10, "deeper": 3 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "observing-and-measuring", "position": 30 }],
+      "sequences": [{ "id": "observing-and-measuring", "position": 32 }],
       "courses": [
         { "id": "observing-lab", "position": 5 },
         { "id": "upper-level-modules", "position": 6 }
@@ -13725,7 +13819,7 @@
       "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 21 },
+        { "id": "observing-and-measuring", "position": 23 },
         { "id": "observing-and-instruments", "position": 12 }
       ],
       "courses": [],
@@ -13814,7 +13908,7 @@
       "spanish_steps": { "core": 6, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "observing-and-measuring", "position": 33 },
+        { "id": "observing-and-measuring", "position": 35 },
         { "id": "observing-and-instruments", "position": 10 }
       ],
       "courses": [],
@@ -13896,10 +13990,7 @@
       "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
       "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
-      "sequences": [
-        { "id": "planets-and-exoplanets", "position": 5 },
-        { "id": "planets-and-the-sun", "position": 1 }
-      ],
+      "sequences": [{ "id": "planets-and-the-sun", "position": 1 }],
       "courses": [
         { "id": "astronomy-semester", "position": 3 },
         { "id": "solar-system-and-the-sun", "position": 1 }
@@ -13990,7 +14081,7 @@
       "depths": { "core": 9, "quantitative": 3, "advanced": 1 },
       "spanish_steps": { "core": 9, "deeper": 4 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "planets-and-exoplanets", "position": 20 }],
+      "sequences": [{ "id": "planets-and-exoplanets", "position": 10 }],
       "courses": [],
       "owner": 395,
       "audit": "FOCUSED",

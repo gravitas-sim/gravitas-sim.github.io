@@ -65,6 +65,7 @@ const SHOWS = [
   'fits',
   'dustMap',
   'literature',
+  'flux',
   'shape',
   'candle',
   'parallax',
@@ -406,21 +407,25 @@ describe('the reference run against the literature', () => {
     expect(feh).toBeLessThan(G.ADOPTED.apogee.feh);
   });
 
-  test("at solar metallicity the distance modulus is Cantat-Gaudin et al.'s within 0.1", () => {
-    expect(
-      Math.abs(at('pop-age', 'dm-solar').expected - G.ADOPTED.ngc2420.dm)
-    ).toBeLessThan(0.1);
-    // A metal-poorer isochrone gives an older, nearer cluster.
-    expect(at('pop-age', 'age-mid').expected).toBeGreaterThan(2.5);
-    expect(at('pop-age', 'dm-mid').expected).toBeLessThan(
-      at('pop-age', 'dm-solar').expected
+  test("the reader's three comparisons give the ages the model's grid gives, a spread of over a gigayear, and a solar one nearer Cantat-Gaudin et al.'s distance", () => {
+    const age = at('pop-age', 'age-first').expected;
+    const dm = at('pop-age', 'dm-first').expected;
+    // The first comparison is [Fe/H] -0.25 with the reddening fitted: a
+    // metal-poorer isochrone is older and nearer than the solar one's 12.06.
+    expect(age).toBeGreaterThan(2.5);
+    expect(dm).toBeLessThan(G.ADOPTED.ngc2420.dm);
+    const spread = at('pop-age', 'range').expected;
+    expect(spread).toBeGreaterThan(1);
+    expect(spread).toBeLessThan(3);
+    // The solar run's distance modulus is Cantat-Gaudin et al.'s within 0.1.
+    const solar = run.nodes.find(
+      n =>
+        n.feh === 0 &&
+        n.E[0] === 0 &&
+        n.observation === G.TARGETS.segue.observation
     );
-  });
-
-  test("the dust map's reddening makes the same metallicity younger", () => {
-    expect(at('pop-age', 'age-map').expected).toBeLessThan(
-      at('pop-age', 'age-mid').expected
-    );
+    const m = solar.quantities.find(q => q.id === 'dm').value;
+    expect(Math.abs(m - G.ADOPTED.ngc2420.dm)).toBeLessThan(0.1);
   });
 
   test("SU Dra's period is Monson et al. 2017's within its error, three times over", () => {
@@ -448,6 +453,301 @@ describe('the reference run against the literature', () => {
   test("a period search on HD 209458's transit finds half the orbit", () => {
     const found = at('pop-variable', 'transit').expected;
     expect(G.ADOPTED.hd209458.period / found).toBeCloseTo(2, 2);
+  });
+});
+
+const stepOf = (g, id) =>
+  G.GUIDES.find(x => x.id === g).steps.find(x => x.id === id);
+
+// --- The age: the reader's own assumptions and the spread they produce ---------------------
+
+describe('pop-age: the reader chooses the metallicity and the reddening, and reports the spread of their own runs', () => {
+  const seg = G.TARGETS.segue.observation;
+  const FREE = [0, 0.3, 0.005];
+  const MAP = [0.042, 0.042, 0.005];
+  // Comparisons made with the curve tool on the real members (Node 22): the
+  // age, m - M, distance, reddening and statistic of each.
+  const made = (feh, E, [logAge, age, dm, distance, reddening, statistic]) => ({
+    tool: 'curve',
+    status: 'current',
+    input: { observation: seg },
+    params: { y: 'g', model: { where: { feh } }, E },
+    quantities: Object.entries({
+      logAge,
+      age,
+      dm,
+      distance,
+      reddening,
+      statistic,
+    }).map(([id, value]) => ({ id, value })),
+  });
+  const N = {
+    poorMap: made(-0.5, MAP, [9.6, 3.9811, 11.58, 2070.1, 0.042, 0.85665]),
+    solarFree: made(0, FREE, [9.3, 1.9953, 12.06, 2582.3, 0, 0.85198]),
+    midFree: made(-0.25, FREE, [9.5, 3.1623, 11.78, 2269.9, 0.005, 0.76487]),
+    solarMap: made(0, MAP, [9.2, 1.5849, 12.14, 2679.2, 0.042, 0.95868]),
+  };
+  const ids = ['run-first', 'run-second', 'run-third'];
+  /** The reader makes these comparisons, one at a time, and checks each step. */
+  function walk(...made) {
+    const evidence = {};
+    const ctx = C.answerContext({
+      evidence: id => evidence[id],
+      observation: () => null,
+    });
+    const nodes = [];
+    const result = {};
+    made.forEach((n, i) => {
+      nodes.push(n);
+      const step = G.GUIDES.find(g => g.id === 'pop-age').steps.find(
+        x => x.id === ids[i]
+      );
+      const r = C.evaluateCheck(
+        step.check,
+        {
+          source: { id: seg },
+          changes: [],
+          nodes,
+          fits: [],
+          quantity: ctx.quantity,
+        },
+        G.TARGETS
+      );
+      result[ids[i]] = r;
+      if (r.ok) evidence[ids[i]] = r.evidence;
+    });
+    return { ctx, result };
+  }
+  const answer = (ctx, id) => G.ANSWERS[id](ctx);
+
+  test('three different comparisons all pass, whichever the reader chose, and the range is theirs', () => {
+    const a = walk(N.midFree, N.solarFree, N.poorMap);
+    expect(ids.map(id => a.result[id].ok)).toEqual([true, true, true]);
+    expect(answer(a.ctx, 'ageRange')).toBeCloseTo(3.9811 - 1.9953, 4);
+    // Another choice, another range: the spread is not one number.
+    const b = walk(N.solarMap, N.solarFree, N.midFree);
+    expect(ids.map(id => b.result[id].ok)).toEqual([true, true, true]);
+    expect(answer(b.ctx, 'ageRange')).toBeCloseTo(3.1623 - 1.5849, 4);
+    expect(answer(b.ctx, 'ageRange')).not.toBeCloseTo(
+      answer(a.ctx, 'ageRange'),
+      1
+    );
+    // The copy steps are graded against the first run the reader made.
+    expect(answer(b.ctx, 'ageFirst')).toBeCloseTo(1.5849, 4);
+    expect(answer(b.ctx, 'dmFirst')).toBe(12.14);
+    expect(answer(b.ctx, 'distanceSpread')).toBeCloseTo(2679.2 - 2269.9, 3);
+  });
+
+  test('the closest metallicity is the one of the reader’s run with the smallest statistic', () => {
+    const a = walk(N.midFree, N.solarFree, N.poorMap);
+    expect(G.CORRECT.closest(a.ctx)).toBe('metal-poor');
+    const b = walk(N.poorMap, N.solarFree, N.solarMap);
+    expect(G.CORRECT.closest(b.ctx)).toBe('solar');
+    // Nothing is worked out before the runs are made.
+    const none = C.answerContext({
+      evidence: () => null,
+      observation: () => null,
+    });
+    expect(G.CORRECT.closest(none)).toBeNull();
+    expect(answer(none, 'ageRange')).toBeNull();
+  });
+
+  test('a comparison the reader repeats is told so; one outside the published settings is told where the settings are; none yet is told how to start', () => {
+    const again = walk(N.midFree, { ...N.midFree });
+    expect(again.result['run-second']).toMatchObject({
+      ok: false,
+      why: 'sameRun',
+    });
+    const off = walk(made(-0.3, FREE, [9.5, 3.1, 11.8, 2300, 0.01, 0.8]));
+    expect(off.result['run-first']).toMatchObject({
+      ok: false,
+      why: 'offList',
+    });
+    const held = walk(
+      made(-0.25, [0.06, 0.06, 0.005], [9.3, 2, 11.84, 2333.5, 0.06, 0.92])
+    );
+    expect(held.result['run-first'].why).toBe('offList');
+    const none = walk();
+    expect(none.result['run-first']).toBeUndefined();
+    const step = G.GUIDES.find(g => g.id === 'pop-age').steps.find(
+      x => x.id === 'run-first'
+    );
+    expect(
+      C.evaluateCheck(step.check, { source: { id: seg }, nodes: [] }, G.TARGETS)
+    ).toMatchObject({ ok: false, why: 'noMeasurement' });
+    // Each of the messages exists, in both languages, for all three run steps.
+    for (const words of [EN_POPULATIONS, ES_POPULATIONS])
+      for (const why of ['noMeasurement', 'offList', 'sameRun', 'outside'])
+        expect(words[`gd.pop-age.run-first.no.${why}`].length).toBeGreaterThan(
+          20
+        );
+    for (const id of ids.slice(1))
+      expect(
+        G.GUIDES.find(g => g.id === 'pop-age').steps.find(x => x.id === id)
+          .noFrom
+      ).toBe('run-first');
+  });
+
+  test('the dust map’s reddening is the only published E(g − r) offered, and it is the map’s', () => {
+    const publishedE = new Set(
+      stepOf('pop-age', 'run-first')
+        .check.params.map(p => p['E.0'])
+        .filter(e => e > 0)
+    );
+    expect([...publishedE]).toEqual([G.ADOPTED.dustMap.egr]);
+    expect(
+      stepOf('pop-age', 'run-first').check.params.map(p => p['model.where.feh'])
+    ).toEqual(expect.arrayContaining([-0.5, -0.25, 0]));
+  });
+
+  test('the panel sets the prediction beside the runs and shows the published metallicities after them', () => {
+    const a = walk(N.midFree, N.solarFree, N.poorMap);
+    const h = {
+      t: (k, v) => `${k} ${JSON.stringify(v ?? {})}`,
+      fmt: v => String(v),
+      chose: id => (id === 'predict-age' ? 'Older' : null),
+      target: id => id,
+    };
+    const rows = G.SHOWS.fits.rows(a.ctx, {}, h);
+    expect(rows[0]).toEqual(['gd.show.yourAge {}', 'Older']);
+    expect(rows.slice(1, 4).map(r => r[0])).toEqual([
+      'gd.show.fit.free {"n":1,"feh":"-0.25"}',
+      'gd.show.fit.free {"n":2,"feh":"0"}',
+      'gd.show.fit.held {"n":3,"feh":"-0.5","e":"0.042"}',
+    ]);
+    expect(rows.slice(4).map(r => r[1].replace(/ dex.*/, ''))).toEqual([
+      String(G.ADOPTED.lee2008.feh),
+      String(G.ADOPTED.webda.feh),
+      `${G.ADOPTED.apogee.feh} ± ${G.ADOPTED.apogee.sigma}`,
+    ]);
+  });
+
+  test('before the reader acts, no step says the cluster’s window, the metallicity to try or the direction of the trade', () => {
+    const g = G.GUIDES.find(x => x.id === 'pop-age');
+    const upTo = g.steps.findIndex(x => x.id === 'range');
+    for (const [lang, words] of [
+      ['en', EN_POPULATIONS],
+      ['es', ES_POPULATIONS],
+    ]) {
+      const said = g.steps
+        .slice(0, upTo)
+        .flatMap(x => [
+          words[`gd.pop-age.${x.id}.text`],
+          words[`gd.pop-age.${x.id}.title`],
+        ])
+        .filter(Boolean)
+        .join('\n');
+      expect({
+        lang,
+        said: /\b65\b|\b85\b|−0[.,]5|try |prueba/.test(said),
+      }).toEqual({ lang, said: false });
+      expect({
+        lang,
+        said: /nearer APOGEE|más cerca del valor de APOGEE/.test(said),
+      }).toEqual({ lang, said: false });
+      expect({
+        lang,
+        said: /older and nearer|más viejo y más cercano/.test(said),
+      }).toEqual({ lang, said: false });
+    }
+  });
+});
+
+describe('pop-variable: the reader describes the light curve before the page names its shape', () => {
+  const v = id => stepOf('pop-variable', id);
+  test('the shape step is graded only after the reader has described the flux', () => {
+    const none = C.answerContext({
+      evidence: () => null,
+      observation: () => null,
+    });
+    expect(G.CORRECT.riseFall(none)).toBeNull();
+    const after = C.answerContext({
+      evidence: id =>
+        id === 'describe-flux'
+          ? { quantities: [{ id: 'max', value: 1.46276 }] }
+          : null,
+      observation: () => null,
+    });
+    expect(G.CORRECT.riseFall(after)).toBe('fast-rise');
+    expect(v('rise-fall').options).toEqual(['equal', 'fast-rise', 'fast-fall']);
+    // The describe step is a measurement of the flux column of the light curve.
+    const node = tool => ({
+      tool,
+      status: 'current',
+      input: { observation: G.TARGETS['su-dra'].observation },
+      params: { column: 'flux' },
+      quantities: [{ id: 'max', value: 1.46276 }],
+    });
+    expect(
+      C.evaluateCheck(
+        v('describe-flux').check,
+        { source: { id: 'x' }, nodes: [node('describe')] },
+        G.TARGETS
+      ).ok
+    ).toBe(true);
+    expect(
+      C.evaluateCheck(
+        v('describe-flux').check,
+        { source: { id: 'x' }, nodes: [] },
+        G.TARGETS
+      ).ok
+    ).toBe(false);
+  });
+
+  test('the reference run describes the flux, and the readout is the real light curve’s', () => {
+    const k = POPULATIONS_KEY.find(
+      r =>
+        r.guide === 'pop-variable' &&
+        r.step === 'describe-flux' &&
+        r.path === 'intro'
+    );
+    expect(k.passes).toBe(true);
+    expect(k.expected).toBeGreaterThan(1.4);
+    expect(POPULATIONS_KEY.find(r => r.step === 'rise-fall').expected).toBe(
+      'fast-rise'
+    );
+  });
+
+  test('nothing before the shape step says that the curve rises fast and declines slowly, or that it is a sawtooth', () => {
+    const g = G.GUIDES.find(x => x.id === 'pop-variable');
+    const upTo = g.steps.findIndex(x => x.id === 'rise-fall');
+    for (const words of [EN_POPULATIONS, ES_POPULATIONS]) {
+      const said = g.steps
+        .slice(0, upTo + 1)
+        .flatMap(x =>
+          ['title', 'text', 'ok'].map(
+            p => words[`gd.pop-variable.${x.id}.${p}`]
+          )
+        )
+        .filter(
+          (t, i, all) =>
+            t && !(all[i] === words['gd.pop-variable.rise-fall.ok'])
+        )
+        .join('\n');
+      expect(said).not.toMatch(
+        /sawtooth|diente de sierra|fast rise|subida rápida|not a sine|no es una sinusoide/i
+      );
+    }
+    // After the choice it is said.
+    expect(EN_POPULATIONS['gd.pop-variable.rise-fall.ok']).toMatch(
+      /fast rise and a slow decline/
+    );
+  });
+
+  test('the intro names the investigation that comes first, and the two arithmetic steps say they are calculations on adopted constants', () => {
+    expect(EN_POPULATIONS['gd.pop-variable.intro.text']).toContain(
+      'What a spectrum says'
+    );
+    expect(ES_POPULATIONS['gd.pop-variable.intro.text']).toContain(
+      'Lo que dice un espectro'
+    );
+    for (const id of ['candle', 'dust']) {
+      expect(EN_POPULATIONS[`gd.pop-variable.${id}.text`]).toMatch(
+        /calculation/
+      );
+      expect(ES_POPULATIONS[`gd.pop-variable.${id}.text`]).toMatch(/cálculo/);
+    }
+    expect(stepOf('pop-variable', 'harmonic').correct).toBe('harmonic');
   });
 });
 

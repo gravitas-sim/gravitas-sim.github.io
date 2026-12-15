@@ -197,6 +197,7 @@ export function mountGuidePanel(root, ctx) {
     changes: ctx.state.history.changes(),
     nodes: await ctx.nodes(),
     fits: ctx.state.fits,
+    quantity: context.quantity,
   });
 
   async function checkDo(step, { quiet = false } = {}) {
@@ -216,7 +217,10 @@ export function mountGuidePanel(root, ctx) {
       say(
         false,
         step.no
-          ? words.step(step, step.no === 'why' ? `no.${r.why}` : 'no')
+          ? words.step(
+              { ...step, id: step.noFrom ?? step.id },
+              step.no === 'why' ? `no.${r.why}` : 'no'
+            )
           : t(`gd.check.${r.why}`, {
               target: words.target(step.check.target),
               value: fmt(r.vars?.value),
@@ -229,7 +233,15 @@ export function mountGuidePanel(root, ctx) {
   // The numbers a later answer reads, kept so a reload keeps them.
   function valuesOf(e) {
     if (e.quantities)
-      return Object.fromEntries(e.quantities.map(q => [q.id, q.value]));
+      return {
+        ...Object.fromEntries(e.quantities.map(q => [q.id, q.value])),
+        // A comparison with model curves: which model, and what reddening.
+        ...(e.params?.model?.where && {
+          'model.where.feh': e.params.model.where.feh,
+          'E.0': e.params.E[0],
+          'E.1': e.params.E[1],
+        }),
+      };
     if (e.op)
       return Object.fromEntries(
         Object.entries(e).filter(([, v]) => Number.isFinite(v))

@@ -63,6 +63,7 @@ export const ES_LAB3DGUIDES = {
   'g3.earlierHeading': 'Respondido en una versión anterior',
   'g3.earlierTo': 'ahora se pregunta en «{step}»',
   'g3.earlierGone': 'este paso ya no está en la investigación',
+  'g3.pointer': 'Abrir «{guide}»',
 
   // --- Los sistemas que traen las guías
   'gd.target.R1': 'Una órbita de Kepler inclinada (R1)',
@@ -369,10 +370,10 @@ export const ES_LAB3DGUIDES = {
   // --- l3-kozai
   'gd.l3-kozai.title': 'Un tercer cuerpo lejano',
   'gd.l3-kozai.summary':
-    'Un triple jerárquico: un compañero lejano y pesado cambia poco a poco la inclinación de una órbita por excentricidad, el ciclo de Kozai-Lidov, mientras una combinación de las dos se mantiene.',
+    'Un triple jerárquico: un compañero lejano y pesado tira de una órbita interior inclinada. ¿Qué hacen la excentricidad y la inclinación de la órbita a lo largo de miles de órbitas, y qué se mantiene igual?',
   'gd.l3-kozai.intro.title': 'Un triple en dos niveles',
   'gd.l3-kozai.intro.text':
-    'Una partícula de prueba orbita una estrella a una distancia de 1. Veinte veces más lejos, una segunda estrella de la misma masa orbita al par en el plano de referencia. La órbita de la partícula empieza casi circular e inclinada 65° respecto de la órbita exterior. El sistema es jerárquico: una órbita interior y una exterior.',
+    'Una partícula de prueba orbita una estrella a una distancia de 1. Veinte veces más lejos, una segunda estrella de la misma masa orbita al par en el plano de referencia. La órbita de la partícula empieza casi circular. Es el caso de referencia validado del núcleo, R6, de un triple jerárquico: una órbita interior y una exterior. Lo primero que leerás es cuánto se inclina la órbita de la partícula respecto de la de la estrella exterior.',
   'gd.l3-kozai.open.title': 'Abre el triple',
   'gd.l3-kozai.open.text':
     'Abre «Ciclos de Kozai-Lidov», mantén la estrella centrada y pon el instrumento «Órbita» sobre la partícula.',
@@ -401,12 +402,12 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-kozai.predict.opt.escapes': 'Crecer hasta que la partícula escape',
   'gd.l3-kozai.peak.title': 'Reproduce, y guarda la mayor excentricidad',
   'gd.l3-kozai.peak.text':
-    'Reproduce a ×256 y observa e en la tabla de órbitas. Cuando esté en su máximo, pausa y pulsa «Guardar este momento». Cerca del máximo cambia despacio, así que basta un momento próximo.',
+    'Reproduce a ×256 y observa e en la tabla de órbitas; el primer máximo llega tras unos 12 segundos. Cuando esté en su máximo, pausa y pulsa «Guardar este momento». Cerca del máximo cambia despacio, así que basta un momento próximo.',
   'gd.l3-kozai.peak.ok':
     'El momento está guardado, con e muy por encima de su valor inicial.',
   'gd.l3-kozai.e-peak.title': 'La mayor excentricidad',
   'gd.l3-kozai.e-peak.text':
-    '¿Cuál es la excentricidad de la partícula en el momento que guardaste?',
+    '¿Cuál es la excentricidad de la partícula en el momento que guardaste? Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra la tabla, o la tolerancia del laboratorio para el paso, 0,002. La necesitarás para tu reflexión final.',
   'gd.l3-kozai.e-peak.ok':
     'Correcto. Subió de 0,01 a más de 0,8: la órbita se volvió una elipse larga y estrecha.',
   'gd.l3-kozai.e-peak.no':
@@ -471,6 +472,9 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-kozai.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-kozai.limits.text':
     'La partícula no tiene masa y las estrellas son puntos. El núcleo integra el problema completo de tres cuerpos, así que incluye los efectos de orden superior que la fórmula omite. No tiene relatividad general, cuya precesión amortiguaría estos ciclos para una órbita interior estrecha, ni mareas. Aquí el laboratorio muestrea la órbita interior de forma gruesa, 40 pasos por órbita, lo que cambia la imagen pero no los números.',
+  'gd.l3-kozai.reflect.title': 'Tu reflexión',
+  'gd.l3-kozai.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste que hacían la excentricidad y la inclinación de la partícula a lo largo de la ejecución? ¿Qué deduces sobre lo que la atracción de la estrella exterior puede cambiar en la órbita de la partícula y lo que no? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra la tabla, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- Modos de ejecución, como los nombra el ejecutor (Prompt 271)
   'g3.modeLine': 'Este paso se ejecuta en el modo de ejecución {mode}.',
@@ -887,10 +891,10 @@ export const ES_LAB3DGUIDES = {
   // --- l3-tilts
   'gd.l3-tilts.title': 'Inclinaciones mutuas',
   'gd.l3-tilts.summary':
-    'El ángulo entre los planos de dos órbitas no es la diferencia de sus inclinaciones. Mídelo, mira adónde va en el plano invariable y observa qué hace en un triple. Modos de ejecución: solo Kepler para la geometría, N cuerpos para el ciclo.',
+    'Los planos de dos órbitas forman un ángulo propio, aparte de la inclinación de cada una. Mídelo, mira adónde va en el plano invariable y vuelve a leerlo en un triple cuyas órbitas cambian. Modos de ejecución: solo Kepler para la geometría, N cuerpos para el ciclo.',
   'gd.l3-tilts.intro.title': 'El ángulo entre dos planos',
   'gd.l3-tilts.intro.text':
-    'Dos órbitas inclinadas 10° y 25° respecto del plano de referencia podrían diferir en tan poco como 15° o en tanto como 35°, según dónde estén sus nodos. La inclinación mutua es el ángulo entre sus normales, y es el ángulo que gobierna cómo se perturban las órbitas entre sí. La primera parte de esta investigación la mide en el modo de ejecución solo Kepler, porque eso es solo geometría. La última parte observa un ciclo en una estrella triple, que necesita el modo de ejecución N cuerpos: una ejecución solo Kepler mantiene fija cada órbita, así que no puede mostrar uno.',
+    'La inclinación de cada órbita se mide desde el plano de referencia. El ángulo entre las dos órbitas es otra cantidad: la inclinación mutua, el ángulo entre sus normales, que es lo que gobierna cómo se perturban las órbitas entre sí. La primera parte de esta investigación la mide para dos planetas, inclinados 10° y 25°, en el modo de ejecución solo Kepler, porque eso es solo geometría. La última parte lee el mismo ángulo en un triple cuyas órbitas cambian, que necesita el modo de ejecución N cuerpos: una ejecución solo Kepler mantiene fija cada órbita. Lo que ese ciclo conserva, y el máximo que la teoría predice para él, se trabajan en la investigación de Kozai, a la que esta termina remitiendo.',
   'gd.l3-tilts.open.title': 'Abre los dos planetas',
   'gd.l3-tilts.open.text':
     'Elige «Solo Kepler» en «Modo de ejecución». Abre «Investigación: dos planetas, inclinados 10° y 25°», elige el instrumento «Entre dos órbitas», con el planeta b y el planeta c, y «Los ejes propios del sistema» en «Plano de referencia». El planeta b es ligero; el planeta c tiene una milésima de la masa de la estrella.',
@@ -971,47 +975,38 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-tilts.peak.ok': 'El momento del máximo está guardado.',
   'gd.l3-tilts.mutual-peak.title': 'El ángulo en el máximo',
   'gd.l3-tilts.mutual-peak.text':
-    'Lee el ángulo entre las dos órbitas en el momento que guardaste, en grados.',
+    'Lee el ángulo entre las dos órbitas en el momento que guardaste, en grados. Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,2°. La necesitarás para tu reflexión final.',
   'gd.l3-tilts.mutual-peak.ok':
     'Correcto: unos 39,4°. Al subir la excentricidad la inclinación mutua baja hasta el ángulo crítico: el ciclo cambia inclinación por excentricidad.',
   'gd.l3-tilts.mutual-peak.no':
     'No del todo. Lee el ángulo entre las dos órbitas en el momento del máximo que guardaste.',
-  'gd.l3-tilts.kept.title': '¿Qué se conserva?',
-  'gd.l3-tilts.kept.text':
-    'Calcula √(1 − e²) × cos i para la partícula al principio y en el máximo, con e e i de su órbita alrededor de la estrella, medida desde el plano de referencia. ¿Es igual en los dos momentos, con unas pocas centésimas de margen, o distinta?',
-  'gd.l3-tilts.kept.opt.same': 'Igual',
-  'gd.l3-tilts.kept.opt.different': 'Distinta',
-  'gd.l3-tilts.kept.ok':
-    'Correcto: igual. La excentricidad subió y la inclinación bajó de modo que el producto no cambió.',
-  'gd.l3-tilts.kept.no':
-    'Compara los valores que lee el laboratorio en los dos momentos guardados.',
-  'gd.l3-tilts.predicted.title': 'El máximo, predicho',
-  'gd.l3-tilts.predicted.text':
-    'La teoría de orden más bajo da la excentricidad máxima solo a partir de la inclinación inicial, √(1 − (5/3) cos² i₀). Calcúlala con la inclinación inicial de la partícula, desde el plano de referencia.',
-  'gd.l3-tilts.predicted.ok':
-    'Correcto: unos 0,84. El máximo de N cuerpos queda cerca, lo que es una comprobación de ambos.',
-  'gd.l3-tilts.predicted.no':
-    'No del todo. Toma la inclinación inicial de la órbita de la partícula respecto del plano del perturbador, luego 1 − 5/3 × cos² de ella, y después la raíz cuadrada.',
   'gd.l3-tilts.flat.title': 'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-tilts.flat.text':
     'Un modelo plano tiene inclinación mutua 0 para cada par. Un par de órbitas que comparten plano no puede tener un ciclo de Kozai-Lidov y, para el modelo, un par de órbitas que difieren 31° es igual que uno que no difiere nada. Sirve para un sistema planetario cuyas órbitas son casi coplanarias, y falla para cualquiera cuyas órbitas no lo son.',
   'gd.l3-tilts.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-tilts.limits.text':
     'La inclinación mutua es el ángulo entre órbitas osculadoras en un instante; en una ejecución de N cuerpos cambia a medida que intercambian momento angular. En una ejecución solo Kepler nunca cambia, y por eso el ciclo no se le pide a una ejecución solo Kepler. El triple de referencia tiene una partícula sin masa y estrellas puntuales.',
+  'gd.l3-tilts.reflect.title': 'Tu reflexión',
+  'gd.l3-tilts.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste sobre el ángulo entre dos órbitas comparado con la diferencia de sus inclinaciones, y sobre ese ángulo en el triple al principio y en el máximo? ¿Qué deduces sobre cuándo la diferencia de dos inclinaciones da el ángulo entre sus órbitas, y cuándo no? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
+  'gd.l3-tilts.to-kozai.title': 'Dónde se trabaja el ciclo',
+  'gd.l3-tilts.to-kozai.text':
+    'Esta investigación usó el ciclo solo para leer el ángulo entre dos órbitas. La cantidad que el ciclo conserva y el máximo que predice la teoría de orden más bajo se trabajan en «Un tercer cuerpo lejano». Ábrela con el enlace de abajo.',
 
   // --- l3-resonant
   'gd.l3-resonant.title': 'Pares resonantes',
   'gd.l3-resonant.summary':
-    'Dos planetas con períodos en la razón 2 a 1: un ángulo que oscila de un lado a otro durante cientos de órbitas, algo que solo puede mostrar una ejecución en la que los planetas se atraen entre sí.',
+    'Dos planetas con períodos en la razón 2 a 1: qué hace, durante cientos de órbitas, el ángulo que une sus órbitas, algo que solo puede mostrar una ejecución en la que los planetas se atraen entre sí.',
   'gd.l3-resonant.intro.title': 'Dos períodos, una razón sencilla',
   'gd.l3-resonant.intro.text':
-    'Los planetas cuyos períodos están en una razón de números enteros pequeños se encuentran una y otra vez en los mismos lugares, y las atracciones se suman. El argumento resonante φ = 2λ(exterior) − λ(interior) − ϖ(interior) combina sus longitudes medias λ y la longitud del periapsis del planeta interior ϖ. Si circula, dando toda la vuelta, el par no está enganchado; si libra, oscilando de un lado a otro de un valor, sí lo está. Dos planetas de 3 × 10⁻⁴ de la masa de la estrella están cerca de la razón 2:1. La ejecución es de N cuerpos: la libración es el efecto de la atracción mutua de los planetas, y hace falta una ventana de 600 órbitas del planeta interior, 24 000 tics, para ver más de cinco oscilaciones.',
+    'Los planetas cuyos períodos están en una razón de números enteros pequeños se encuentran una y otra vez en los mismos lugares, y las atracciones se suman. El argumento resonante φ = 2λ(exterior) − λ(interior) − ϖ(interior) combina sus longitudes medias λ y la longitud del periapsis del planeta interior ϖ. Si circula, dando toda la vuelta, el par no está enganchado; si libra, oscilando de un lado a otro de un valor, sí lo está. Dos planetas de 3 × 10⁻⁴ de la masa de la estrella están cerca de la razón 2:1. La ejecución es de N cuerpos: la libración es el efecto de la atracción mutua de los planetas, y hace falta una ventana de 600 órbitas del planeta interior, 24 000 tics, para ver cuál de las dos cosas hace el par.',
   'gd.l3-resonant.predict.title': 'Predice: ¿qué hará el argumento resonante?',
   'gd.l3-resonant.predict.text':
-    'Los planetas empiezan con el ángulo en 0. Durante las 600 órbitas siguientes del planeta interior, ¿librará, circulará o se quedará en 0?',
-  'gd.l3-resonant.predict.opt.librates': 'Oscilará de un lado a otro de 0',
+    'Durante las 600 órbitas siguientes del planeta interior, ¿qué hará el argumento resonante? Puede oscilar de un lado a otro de un valor, dar toda la vuelta o apenas cambiar.',
+  'gd.l3-resonant.predict.opt.librates':
+    'Oscilará de un lado a otro de un valor',
   'gd.l3-resonant.predict.opt.circulates': 'Dará toda la vuelta',
-  'gd.l3-resonant.predict.opt.still': 'Se quedará cerca de 0',
+  'gd.l3-resonant.predict.opt.still': 'Apenas cambiará',
   'gd.l3-resonant.open.title': 'Abre el par',
   'gd.l3-resonant.open.text':
     'Elige «N cuerpos» en «Modo de ejecución». Abre «Investigación: dos planetas cerca de una resonancia 2:1», pon el instrumento «Órbita» sobre el planeta c y deja «Los ejes propios del sistema».',
@@ -1030,7 +1025,7 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Divide el período del planeta c entre el del planeta b, según el instrumento de órbita.',
   'gd.l3-resonant.window.title': 'Reproduce la ventana',
   'gd.l3-resonant.window.text':
-    'Pon la velocidad en ×256 y reproduce hasta que el planeta b haya dado 600 vueltas. Esta es la ventana: más de cinco períodos de libración, suficientes para ver los dos extremos más de una vez.',
+    'Pon la velocidad en ×256 y reproduce hasta que el planeta b haya dado 600 vueltas. Esta es la ventana: lo bastante larga para ver el ángulo en sus extremos más de una vez, si los tiene.',
   'gd.l3-resonant.window.ok': 'La ventana de 600 órbitas se ha reproducido.',
   'gd.l3-resonant.phi-hi.title': 'Guarda el punto alto',
   'gd.l3-resonant.phi-hi.text':
@@ -1042,7 +1037,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-resonant.phi-lo.ok': 'El punto bajo está guardado.',
   'gd.l3-resonant.amplitude.title': '¿Cuánto oscila?',
   'gd.l3-resonant.amplitude.text':
-    'La mitad de la diferencia entre el punto alto y el bajo es la amplitud de libración. ¿Cuánto vale, en radianes?',
+    'La mitad de la diferencia entre el punto alto y el bajo es la amplitud de libración. ¿Cuánto vale, en radianes? Antes de comprobar, pregúntate qué limita esta lectura: los dos momentos que casualmente guardaste, o la tolerancia del laboratorio para el paso, 0,05 rad. La necesitarás para tu reflexión final.',
   'gd.l3-resonant.amplitude.ok':
     'Correcto: oscila unos 0,55 rad como máximo, unos 31°, y dos momentos que captes por casualidad pueden dar algo menos. El ángulo nunca se acerca a π: el par está enganchado.',
   'gd.l3-resonant.amplitude.no':
@@ -1056,9 +1051,9 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Toma el tiempo entre los dos momentos guardados, duplícalo y divídelo entre el período del planeta interior.',
   'gd.l3-resonant.outcome.title': '¿Qué predicción era la correcta?',
   'gd.l3-resonant.outcome.text': '¿Qué hizo el argumento resonante?',
-  'gd.l3-resonant.outcome.opt.librates': 'Osciló de un lado a otro de 0',
+  'gd.l3-resonant.outcome.opt.librates': 'Osciló de un lado a otro de un valor',
   'gd.l3-resonant.outcome.opt.circulates': 'Dio toda la vuelta',
-  'gd.l3-resonant.outcome.opt.still': 'Se quedó cerca de 0',
+  'gd.l3-resonant.outcome.opt.still': 'Apenas cambió',
   'gd.l3-resonant.outcome.ok':
     'Correcto: libró, con una amplitud de unos 0,55 rad y un período de unas 112 órbitas. El par está en la resonancia 2:1.',
   'gd.l3-resonant.outcome.no':
@@ -1102,4 +1097,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-resonant.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-resonant.limits.text':
     'La libración aquí es una propiedad del movimiento integrado de dos masas de 3 × 10⁻⁴ alrededor de una estrella, y la ventana es el tiempo que necesita esa ejecución, 600 órbitas: otra razón de masas u otra excentricidad tiene otra ventana. El argumento resonante se construye con elementos osculadores, así que lleva su oscilación de período corto. El núcleo no tiene mareas, relatividad ni gas, que dan forma a los pares resonantes reales.',
+  'gd.l3-resonant.reflect.title': 'Tu reflexión',
+  'gd.l3-resonant.reflect.text':
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste que hacía el argumento resonante en el modo de ejecución N cuerpos y en el modo solo Kepler? ¿Qué deduces sobre por qué solo uno de ellos puede mostrar una libración, y sobre lo que los dos momentos que elegiste pueden y no pueden decirte del tamaño y del período de la oscilación? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 };

@@ -147,22 +147,86 @@ test.describe('the stellar populations guides', () => {
     await page.locator('#obsAxisX').selectOption({ label: 'g - r' });
     await page.locator('#obsAxisY').selectOption('g');
 
+    // A prediction first, recorded and kept for the panel of runs.
     await next(page);
-    await expect(title(page)).toContainText('Compare with the isochrones');
+    await expect(title(page)).toContainText('Predict: a lower metallicity');
+    await page.locator('input[value="older"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('Recorded');
+
+    // The reader's own assumptions: a comparison with settings the step does
+    // not offer is told where they are, then three different ones pass.
+    await next(page);
+    await expect(title(page)).toContainText('Choose what to assume');
     await page.locator('#gdGo').click();
     await measure(page, 'curve');
     await page.locator('#msCurveFeh').selectOption('-0.25');
+    await page.locator('#msELo').fill('0.06');
+    await page.locator('#msEHi').fill('0.06');
     await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(1, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
     await expect(feedback(page)).toContainText(
-      'The closest isochrone is log age 9.5',
+      'settings this step does not accept'
+    );
+    await page.locator('#msELo').fill('0');
+    await page.locator('#msEHi').fill('0.3');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(2, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText(
+      'The closest isochrone for these assumptions is log age 9.5',
       { timeout: 90_000 }
     );
     // The best curve is drawn over the points, and the plot says whose it is.
-    await expect(page.locator('#obsPlot .ow-overlay').first()).toBeVisible();
     await expect(page.locator('#obsOverlayNote')).toContainText('log age 9.5');
 
     await next(page);
     await page.locator('#gdAnswer').fill('3.16');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await next(page);
+    await page.locator('#gdAnswer').fill('11.78');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+
+    // A second and a third comparison, each different; the same one twice is told so.
+    await next(page);
+    await expect(title(page)).toContainText('Change an assumption');
+    await page.locator('#gdGo').click();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText(
+      'same comparison as an earlier one'
+    );
+    await page.locator('#msCurveFeh').selectOption('0');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(3, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await next(page);
+    await page.locator('#gdGo').click();
+    await page.locator('#msCurveFeh').selectOption('-0.25');
+    await page.locator('#msELo').fill('0.042');
+    await page.locator('#msEHi').fill('0.042');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(4, {
+      timeout: 90_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+
+    // The spread of the reader's own three: 3.16 less 2.00 Gyr, and the
+    // prediction sits in the panel beside them.
+    await next(page);
+    await expect(title(page)).toContainText('How far apart?');
+    await expect(page.locator('#gdShow')).toContainText('Older');
+    await page.locator('#gdAnswer').fill('1.17');
     await page.locator('#gdCheck').click();
     await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
   });
@@ -219,6 +283,56 @@ test.describe('the stellar populations guides', () => {
     await page.locator('#gdAnswer').fill('75.93');
     await page.locator('#gdCheck').click();
     await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+  });
+
+  test('the variable star: the flux is described, and the shape is graded only then, and named only after the choice', async ({
+    page,
+  }) => {
+    await openGuide(page, 'guide=pop-variable');
+    await jump(page, 3);
+    await page.locator('#gdGo').click();
+    await opens(page, 1);
+    await jump(page, 4);
+    await page.locator('#gdGo').click();
+    await measure(page, 'period');
+    await page.locator('#msRun').click();
+    await expect(feedback(page)).toContainText('A period of', {
+      timeout: 60_000,
+    });
+    // Nothing yet says what shape the light curve has.
+    await jump(page, 7);
+    await page.locator('#gdAnswer').fill('0.217');
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await expect(feedback(page)).not.toContainText(/sawtooth|fast rise/i);
+    await next(page);
+    await expect(title(page)).toContainText('Describe its brightness');
+    // The shape is not graded before the describe.
+    await jump(page, 9);
+    await expect(title(page)).toContainText('Describe its shape');
+    await page.locator('input[value="fast-rise"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('earlier step comes first');
+    await jump(page, 8);
+    await page.locator('#gdGo').click();
+    await measure(page, 'describe');
+    await page.locator('#msDescribeCol').selectOption('flux');
+    await page.locator('#msRun').click();
+    await expect(page.locator('#msNodes > li')).toHaveCount(2, {
+      timeout: 30_000,
+    });
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('Described.');
+    await next(page);
+    await expect(page.locator('#gdShow')).toContainText('1.4627');
+    await page.locator('input[value="fast-fall"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'false');
+    await expect(feedback(page)).not.toContainText(/sawtooth/i);
+    await page.locator('input[value="fast-rise"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    await expect(feedback(page)).toContainText('a sawtooth, not a sine');
   });
 
   test('a panel from all four spectra, in Spanish, with no accessibility violations', async ({

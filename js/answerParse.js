@@ -175,6 +175,22 @@ export function decimalSeparatorFor(locale) {
 }
 
 /**
+ * A value written into a field a student edits, in the reader's own
+ * convention: a number gets the locale's decimal separator, so what the field
+ * shows is what js/answerParse.js reads back (a Spanish "0.005" would read as
+ * five thousand).
+ *
+ * @param {*} value - A number, text or nothing
+ * @param {string} [locale] - 'en', 'es', ...
+ * @returns {string|*} The text to show
+ */
+export function fieldText(value, locale = 'en') {
+  return typeof value === 'number'
+    ? String(value).replace('.', decimalSeparatorFor(locale))
+    : (value ?? '');
+}
+
+/**
  * The sub-key a numeric answer's input locale is stored under.
  *
  * A number is not self-describing. "1,234" is one thousand two hundred and

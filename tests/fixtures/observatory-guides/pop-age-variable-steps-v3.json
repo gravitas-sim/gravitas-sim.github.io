@@ -1,0 +1,220 @@
+{
+  "note": "The steps of pop-age and pop-variable as the 3.0 build shipped them (js/observatory/guides/populations.js before the revision): id, kind, path, options, correct. tests/compat/populationsAgeVariableRevisions.test.js holds the current guides to them.",
+  "guides": {
+    "pop-age": {
+      "minutes": {
+        "intro": 25,
+        "advanced": 40
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "open-model",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "model",
+          "kind": "choose",
+          "path": "both",
+          "options": ["observed", "model"],
+          "correct": "model"
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "crop",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "color",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "fit-mid",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "age-mid",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "dm-mid",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "fit-solar",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "dm-solar",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "better",
+          "kind": "choose",
+          "path": "both",
+          "options": ["metal-poor", "solar"],
+          "correct": {
+            "answer": "betterFit"
+          }
+        },
+        {
+          "id": "fit-map",
+          "kind": "do",
+          "path": "advanced"
+        },
+        {
+          "id": "age-map",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "decided",
+          "kind": "choose",
+          "path": "both",
+          "options": ["yes", "model", "no"],
+          "correct": "model"
+        },
+        {
+          "id": "distance",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "cluster-open",
+          "kind": "do",
+          "path": "advanced"
+        },
+        {
+          "id": "cluster-fixed",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["age", "distance", "metallicity"],
+          "correct": "metallicity"
+        },
+        {
+          "id": "cluster-degeneracy",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["nearer-older", "nearer-younger", "independent"],
+          "correct": "nearer-older"
+        },
+        {
+          "id": "cluster-interval",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["includes", "excludes"],
+          "correct": "excludes"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    },
+    "pop-variable": {
+      "minutes": {
+        "intro": 15,
+        "advanced": 25
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "predict",
+          "kind": "choose",
+          "path": "both",
+          "options": ["hours", "days", "months"],
+          "correct": null
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "period",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "period-value",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "fold",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "amplitude",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "shape",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["sine", "sawtooth"],
+          "correct": "sawtooth"
+        },
+        {
+          "id": "candle",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "parallax",
+          "kind": "choose",
+          "path": "both",
+          "options": ["agree", "disagree"],
+          "correct": {
+            "answer": "parallax"
+          }
+        },
+        {
+          "id": "dust",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "transit",
+          "kind": "do",
+          "path": "advanced"
+        },
+        {
+          "id": "harmonic",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["two", "harmonic", "noise"],
+          "correct": "harmonic"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    }
+  }
+}

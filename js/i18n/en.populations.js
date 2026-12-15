@@ -48,16 +48,20 @@ export const EN_POPULATIONS = {
   'gd.show.fehLee': 'SEGUE’s pipeline in 2008 (DR6)',
   'gd.show.fehHigh': 'High-resolution optical spectra',
   'gd.show.fehApogee': 'APOGEE’s infrared spectra',
-  'gd.show.fit.mid': 'Your comparison at [Fe/H] {feh}',
-  'gd.show.fit.solar': 'Your comparison at [Fe/H] {feh}',
-  'gd.show.fit.map': 'At [Fe/H] {feh}, with the dust map’s reddening',
+  'gd.show.yourAge': 'Your prediction for a lower metallicity: the age is',
   'gd.show.fitValue': '{age} Gyr; m − M {dm}; E(g − r) {e}; statistic {s}',
   'gd.show.dustMap': 'The dust map toward NGC 2420',
+  'gd.show.fit.free': 'Comparison {n}: [Fe/H] {feh}, reddening fitted',
+  'gd.show.fit.held': 'Comparison {n}: [Fe/H] {feh}, reddening held at {e}',
   'gd.show.litGaia': '{age} Gyr; m − M {dm}; A_V {av}',
   'gd.show.litWebda': '{age} Gyr; m − M {dm}; E(B − V) {ebv}; [Fe/H] {feh}',
   'gd.show.halfRange':
     'Half the folded light curve’s range (1st to 99th percentile)',
   'gd.show.sineAmplitude': 'The period search’s sinusoid: its amplitude',
+  'gd.show.fluxMin': 'The faintest flux',
+  'gd.show.fluxMax': 'The brightest flux',
+  'gd.show.fluxMedian': 'The median flux',
+  'gd.show.fluxMean': 'The mean flux',
   'gd.show.meanV': 'SU Dra’s mean V magnitude',
   'gd.show.av': 'Its extinction in V, A_V',
   'gd.show.suFeh': 'Its [Fe/H]',
@@ -88,13 +92,15 @@ export const EN_POPULATIONS = {
   'gd.show.how.feh':
     'Your median is computed in this page from the members your crop kept. The others are published, each from its own stars, spectra and method.',
   'gd.show.how.fits':
-    'Your own comparisons, as the measurement panel gave them. The statistic is the mean of each star’s squared distance from the shifted curve, in the tool’s scaled units, each capped: the smaller, the closer. It is not a probability.',
+    'Your own comparisons, as the measurement panel gave them, with the prediction you made before them and, below, the published metallicities of the cluster. The statistic is the mean of each star’s squared distance from the shifted curve, in the tool’s scaled units, each capped: the smaller, the closer. It is not a probability.',
   'gd.show.how.dustMap':
-    'Not measured here: the reddening of Schlegel, Finkbeiner & Davis’s (1998) dust map toward the cluster, as Lee et al. (2008b) quote it, made into E(g − r) with Schlafly & Finkbeiner’s (2011) coefficients. The map measures the dust along the whole line of sight; at NGC 2420’s height above the Galaxy’s plane, nearly all of it lies in front of the cluster.',
+    'Not measured here: the reddening of Schlegel, Finkbeiner & Davis’s (1998) dust map toward the cluster, as Lee et al. (2008b) quote it, made into E(g − r) with Schlafly & Finkbeiner’s (2011) coefficients. It is the one reddening this investigation takes from a published source; the comparison can also fit the reddening itself. The map measures the dust along the whole line of sight; at NGC 2420’s height above the Galaxy’s plane, nearly all of it lies in front of the cluster.',
   'gd.show.how.literature':
     'Published values, each from its own data and models: Cantat-Gaudin et al. fitted Gaia’s photometry with PARSEC isochrones, a different model from MIST; the WEBDA values collect earlier studies.',
   'gd.show.how.shape':
     'Computed in this page from the light curve: half the spread between its 1st and 99th percentiles, beside the amplitude of the sinusoid your period search fitted.',
+  'gd.show.how.flux':
+    'Measured by the “Describe a column” tool on the light curve’s flux, which is relative: divided by its median. It is your own readout, from the points as they are, not from the folded curve’s shape.',
   'gd.show.how.candle':
     'Adopted, not measured here: SU Dra’s mean V magnitude, extinction and [Fe/H] from Benedict et al.’s (2011) Table 1, and their relation between an RR Lyrae star’s [Fe/H] and its absolute V magnitude. The light curve gives none of these; it says what kind of star this is.',
   'gd.show.how.parallax':
@@ -411,10 +417,10 @@ export const EN_POPULATIONS = {
 
   'gd.pop-age.title': '4. Ages from models',
   'gd.pop-age.summary':
-    'MIST’s isochrones against the members: an age and a distance, and how metallicity and reddening trade against them.',
+    'MIST’s isochrones against the members: an age and a distance for the metallicity and the reddening you choose, and how far the age moves when you choose differently.',
   'gd.pop-age.intro.title': 'A model of stars of one age',
   'gd.pop-age.intro.text':
-    'A star’s place in a color–magnitude diagram depends on its mass and its age. An isochrone is a model’s answer for stars of one age and one composition: where each mass would be, computed with a model of how stars evolve. As a cluster ages, its main sequence burns away from the top down, and the isochrone that matches its turnoff dates it.\n\nYou will compare your members with MIST’s isochrones (Choi et al. 2016), shifted by a distance and a reddening, and find out what the comparison can and cannot decide.',
+    'A star’s place in a color–magnitude diagram depends on its mass and its age. An isochrone is a model’s answer for stars of one age and one composition: where each mass would be, computed with a model of how stars evolve. As a cluster ages, its main sequence burns away from the top down, and the isochrone that matches its turnoff dates it.\n\nYou will compare your members with MIST’s isochrones (Choi et al. 2016), shifted by a distance and a reddening, under assumptions you choose: a metallicity and a reddening taken from published values. You will make at least three comparisons and report how far apart the ages they give are.',
   'gd.pop-age.open-model.title': 'Open the model',
   'gd.pop-age.open-model.text':
     'Open MIST’s isochrones. It opens as a theoretical Hertzsprung–Russell diagram, log temperature across (rising to the right, not to the left as the diagram is usually drawn) and log luminosity up, with seven ages from 1 to 4 Gyr at three metallicities. Read its details.',
@@ -433,60 +439,73 @@ export const EN_POPULATIONS = {
   'gd.pop-age.open.ok': 'Open.',
   'gd.pop-age.crop.title': 'Keep the members',
   'gd.pop-age.crop.text':
-    'Crop the velocity to the cluster’s window, as in the last investigation: from about 65 to about 85 km/s.',
+    'Crop the velocity to the cluster’s window, as in the last investigation: keep the members and leave the field stars out.',
   'gd.pop-age.crop.ok': 'Cropped to your members.',
   'gd.pop-age.color.title': 'Their diagram',
   'gd.pop-age.color.text':
     'Make a new column from g, minus the column r, and plot g up and your color across.',
   'gd.pop-age.color.ok': 'Your members’ color–magnitude diagram.',
-  'gd.pop-age.fit-mid.title': 'Compare with the isochrones',
-  'gd.pop-age.fit-mid.text':
-    'In the measurement panel, choose “Compare with model curves (isochrones)” and the model metallicity −0.25, between the pipelines’ values. For each age it shifts the isochrone by every distance modulus and reddening in the ranges given, and finds the shift that puts the members closest to it. Keep the other settings and measure: it takes a few seconds.',
-  'gd.pop-age.fit-mid.ok':
-    'The closest isochrone is log age {value}; it is drawn over your points.',
-  'gd.pop-age.age-mid.title': 'An age',
-  'gd.pop-age.age-mid.text': 'What age does it give, in Gyr?',
-  'gd.pop-age.age-mid.ok': '{value} Gyr, at this metallicity.',
-  'gd.pop-age.age-mid.no':
-    'The age is among the quantities in the comparison’s result.',
-  'gd.pop-age.dm-mid.title': 'A distance',
-  'gd.pop-age.dm-mid.text':
+  'gd.pop-age.predict-age.title': 'Predict: a lower metallicity',
+  'gd.pop-age.predict-age.text':
+    'Each isochrone is computed for one metallicity. Suppose you compare your members with isochrones of a lower metallicity, everything else the same. Will the age of the closest isochrone come out older, younger or about the same?',
+  'gd.pop-age.predict-age.opt.older': 'Older',
+  'gd.pop-age.predict-age.opt.younger': 'Younger',
+  'gd.pop-age.predict-age.opt.same': 'About the same',
+  'gd.pop-age.run-first.title': 'Choose what to assume, and compare',
+  'gd.pop-age.run-first.text':
+    'Choose what to assume about the cluster, then compare the members with the isochrones under it. For the metallicity, use a published value from the last investigation (the SEGUE pipeline’s, the high-resolution study’s or APOGEE’s): the model has three, so set “Model metallicity [Fe/H]” to the one nearest the value you trust. For the reddening, either leave the comparison to fit it, or fix it at the dust map’s value in the panel below, by giving that number as both “Reddening E(g − r) from” and “to”.\n\nIn the measurement panel, choose “Compare with model curves (isochrones)”, keep the other settings and measure: it takes a few seconds.',
+  'gd.pop-age.run-first.ok':
+    'The closest isochrone for these assumptions is log age {value}; it is drawn over your points.',
+  'gd.pop-age.run-first.no.noMeasurement':
+    'There is no comparison of your members with the isochrones yet. In the measurement panel, choose “Compare with model curves (isochrones)” and measure.',
+  'gd.pop-age.run-first.no.offList':
+    'That comparison used settings this step does not accept. Set the model metallicity to one of the model’s values, and either leave the reddening to be fitted over its default range or fix it at the dust map’s E(g − r), which the panel below gives, as both its “from” and its “to”.',
+  'gd.pop-age.run-first.no.sameRun':
+    'That is the same comparison as an earlier one. Change the metallicity or the reddening, and measure again.',
+  'gd.pop-age.run-first.no.outside':
+    'That comparison’s result is not what this step expects: check the settings you used.',
+  'gd.pop-age.age-first.title': 'An age',
+  'gd.pop-age.age-first.text':
+    'What age does your first comparison give, in Gyr?',
+  'gd.pop-age.age-first.ok': '{value} Gyr, for the assumptions you chose.',
+  'gd.pop-age.age-first.no':
+    'The age is among the quantities in the result of that comparison.',
+  'gd.pop-age.dm-first.title': 'A distance',
+  'gd.pop-age.dm-first.text':
     'And what distance modulus, m − M? The distance is 10^((m − M)/5 + 1) parsecs.',
-  'gd.pop-age.dm-mid.ok': 'm − M = {value}.',
-  'gd.pop-age.dm-mid.no':
-    'The distance modulus is among the quantities in the comparison’s result.',
-  'gd.pop-age.fit-solar.title': 'Another metallicity',
-  'gd.pop-age.fit-solar.text':
-    'Measure again with the model metallicity 0, the Sun’s, nearer APOGEE’s value.',
-  'gd.pop-age.fit-solar.ok': 'The closest isochrone is log age {value}.',
-  'gd.pop-age.dm-solar.title': 'Its distance',
-  'gd.pop-age.dm-solar.text': 'What distance modulus does it give?',
-  'gd.pop-age.dm-solar.ok':
-    'm − M = {value}. A metal-richer star is redder at the same mass, so the solar isochrone must sit elsewhere to meet the same points.',
-  'gd.pop-age.dm-solar.no':
-    'The distance modulus is among the quantities in the second comparison’s result.',
-  'gd.pop-age.better.title': 'Which fits better?',
-  'gd.pop-age.better.text':
-    'The panel sets your two comparisons side by side. Which isochrone lies closer to the members, by the statistic?',
-  'gd.pop-age.better.opt.metal-poor': '[Fe/H] −0.25',
-  'gd.pop-age.better.opt.solar': '[Fe/H] 0',
-  'gd.pop-age.better.ok':
-    'That one, by about a tenth of the statistic, and it stays ahead at other scales and caps. But the two give ages over a gigayear apart, and the stars alone cannot give the metallicity: a redder isochrone and a larger reddening can meet the same points.',
-  'gd.pop-age.better.no':
-    'Compare the two statistics in the panel: the smaller is the closer.',
-  'gd.pop-age.fit-map.title': 'Take the reddening from a map',
-  'gd.pop-age.fit-map.text':
-    'The comparison chose its own reddening. A dust map gives one instead: E(g − r) ≈ 0.042 toward NGC 2420 (the panel says how). Measure at [Fe/H] −0.25 again with the reddening fixed: from 0.042 to 0.042.',
-  'gd.pop-age.fit-map.ok': 'The closest isochrone is now log age {value}.',
-  'gd.pop-age.age-map.title': 'Another age',
-  'gd.pop-age.age-map.text': 'What age does it give now, in Gyr?',
-  'gd.pop-age.age-map.ok':
-    '{value} Gyr. A few hundredths of a magnitude of reddening moved the age by more than half a gigayear. Try [Fe/H] −0.5 at the map’s reddening too: it fits about as well as −0.25.',
-  'gd.pop-age.age-map.no':
-    'The age is among the quantities of the comparison you just made.',
+  'gd.pop-age.dm-first.ok': 'm − M = {value}.',
+  'gd.pop-age.dm-first.no':
+    'The distance modulus is among the quantities in the result of that comparison.',
+  'gd.pop-age.run-second.title': 'Change an assumption',
+  'gd.pop-age.run-second.text':
+    'Compare again with something else assumed: a different metallicity, the other choice for the reddening, or both. Set them in the measurement panel and measure.',
+  'gd.pop-age.run-second.ok':
+    'A second set of assumptions: the closest isochrone is log age {value}.',
+  'gd.pop-age.run-third.title': 'And a third',
+  'gd.pop-age.run-third.text':
+    'Once more, with a combination you have not tried.',
+  'gd.pop-age.run-third.ok':
+    'A third: the closest isochrone is log age {value}.',
+  'gd.pop-age.range.title': 'How far apart?',
+  'gd.pop-age.range.text':
+    'The panel sets your three comparisons side by side, with the prediction you made. How many gigayears separate the oldest age they give from the youngest?',
+  'gd.pop-age.range.ok':
+    '{value} Gyr, from your own comparisons: the same stars, and only what you assumed changed. In these data a lower metallicity gives an older, nearer cluster, and the dust map’s reddening, which is more than the comparison chose for itself, a younger one. Your prediction is in the panel beside what you found.',
+  'gd.pop-age.range.no':
+    'Subtract the youngest age from the oldest, among the three comparisons in the panel.',
+  'gd.pop-age.closest.title': 'Which lies closest?',
+  'gd.pop-age.closest.text':
+    'The panel gives each comparison’s statistic. Among your comparisons, which metallicity gave the isochrone closest to the members, by the statistic?',
+  'gd.pop-age.closest.opt.poorest': '[Fe/H] −0.5',
+  'gd.pop-age.closest.opt.metal-poor': '[Fe/H] −0.25',
+  'gd.pop-age.closest.opt.solar': '[Fe/H] 0',
+  'gd.pop-age.closest.ok':
+    'That one, by the statistic. But the statistics of your comparisons differ little beside how far the ages move: the stars alone cannot give the metallicity, because a redder isochrone and a larger reddening can meet the same points.',
+  'gd.pop-age.closest.no':
+    'Compare the statistics in the panel: the smallest is the closest.',
   'gd.pop-age.decided.title': 'Is that the cluster’s age?',
   'gd.pop-age.decided.text':
-    'The panel lists published values: an age of 1.7 Gyr from Gaia’s photometry and another model, 2.2 Gyr from earlier studies, and distance moduli from 12.06 to 12.54. Your comparisons give an age that is the closest isochrone’s. Is it the cluster’s age?',
+    'The panel lists published values: an age of 1.7 Gyr from Gaia’s photometry and another model, 2.2 Gyr from earlier studies, and distance moduli from 12.06 to 12.54. Your comparisons give a range of ages, each the closest isochrone’s for what you assumed. Is any of them the cluster’s age?',
   'gd.pop-age.decided.opt.yes': 'Yes: the comparison measured it',
   'gd.pop-age.decided.opt.model':
     'It is MIST’s age for the metallicity and reddening assumed',
@@ -495,13 +514,13 @@ export const EN_POPULATIONS = {
     'MIST’s age, for what was assumed. Another model’s physics gives another age for the same stars, and the metallicity, the reddening and the extinction law were all choices. A cluster’s age is a model’s reading of its diagram, and should be quoted with the model.',
   'gd.pop-age.decided.no':
     'Think about what went into the number: a model of stellar evolution, a metallicity you chose, and a reddening either fitted or taken from a map.',
-  'gd.pop-age.distance.title': 'How far?',
-  'gd.pop-age.distance.text':
-    'Your solar-metallicity comparison also gave a distance. What is it, in parsecs?',
-  'gd.pop-age.distance.ok':
-    '{value} pc, close to Cantat-Gaudin et al.’s 2587 pc, which uses Gaia’s parallaxes as well as its photometry. At [Fe/H] −0.25 the same stars sit about 300 pc nearer.',
-  'gd.pop-age.distance.no':
-    'The distance is among the quantities of your comparison at [Fe/H] 0.',
+  'gd.pop-age.distance-spread.title': 'How far, and how sure?',
+  'gd.pop-age.distance-spread.text':
+    'Each of your comparisons also gave a distance in parsecs, listed in its result. How many parsecs separate the farthest from the nearest?',
+  'gd.pop-age.distance-spread.ok':
+    '{value} pc, from the same stars. Cantat-Gaudin et al.’s 2587 pc uses Gaia’s parallaxes as well as its photometry, and a parallax does not depend on the metallicity assumed.',
+  'gd.pop-age.distance-spread.no':
+    'The distances are among the quantities in each comparison’s result: subtract the nearest from the farthest.',
   'gd.pop-age.cluster-open.title': 'Fit the cluster',
   'gd.pop-age.cluster-open.text':
     'Your comparisons moved by eye along one choice at a time. The cluster fit does it for you, at a metallicity and a reddening you state: with the members open, open “Cluster: fit an age and a distance” under the diagram and fit.',
@@ -541,7 +560,7 @@ export const EN_POPULATIONS = {
     'Fit again at another metallicity and compare the shift of the best age with the interval’s width.',
   'gd.pop-age.wrap.title': 'What an isochrone can tell',
   'gd.pop-age.wrap.text':
-    'An isochrone comparison turns a diagram into an age and a distance, but only through a model, a metallicity and a reddening, and those trade against one another: bluer by metallicity or bluer by less dust, older and nearer or younger and farther. The model is the lens; the stars are the data.\n\nLast: a star whose light changes, and a distance from that.',
+    'An isochrone comparison turns a diagram into an age and a distance, but only through a model, a metallicity and a reddening, and those trade against one another: bluer by metallicity or bluer by less dust, older and nearer or younger and farther. The model is the lens; the stars are the data. The range you reported is what those choices alone were worth.\n\nLast: a star whose light changes, and a distance from that.',
 
   // --- 5. A star that varies ------------------------------------------------------------
 
@@ -550,7 +569,7 @@ export const EN_POPULATIONS = {
     'An RR Lyrae star’s period and light curve, its distance as a standard candle, and a period search fooled by a transit.',
   'gd.pop-variable.intro.title': 'A star that pulsates',
   'gd.pop-variable.intro.text':
-    'Some stars swell and shrink, and brighten and fade with it, as regularly as a clock. RR Lyrae stars are old stars on the horizontal branch, where the first investigation’s A star most probably is too, that pulsate in less than a day; because they all have nearly the same luminosity, a measured one gives a distance.\n\nYou will measure SU Draconis’s period in 26 days of TESS’s light, look at its light curve’s shape, and find its distance.',
+    'Some stars swell and shrink, and brighten and fade with it, as regularly as a clock. RR Lyrae stars are old stars on the horizontal branch, which pulsate in less than a day; because they all have nearly the same luminosity, a measured one gives a distance. The A star of the first investigation, “What a spectrum says”, most probably belongs to the horizontal branch too: start there if you have not yet.\n\nYou will measure SU Draconis’s period in 26 days of TESS’s light, describe the shape of its light curve, and find its distance.',
   'gd.pop-variable.predict.title': 'Predict: how fast?',
   'gd.pop-variable.predict.text':
     'How long will SU Draconis take to go from its brightest to its brightest again?',
@@ -581,12 +600,29 @@ export const EN_POPULATIONS = {
   'gd.pop-variable.amplitude.text':
     'What amplitude did the search’s sinusoid have, as a fraction of the mean flux?',
   'gd.pop-variable.amplitude.ok':
-    '{value}. Look at the folded light curve: a fast rise and a slow decline, not a sine.',
+    '{value}, the amplitude of the sinusoid that fits best.',
   'gd.pop-variable.amplitude.no':
     'The amplitude is among the quantities in the search’s result.',
+  'gd.pop-variable.describe-flux.title': 'Describe its brightness',
+  'gd.pop-variable.describe-flux.text':
+    'Before you say what shape the light curve has, describe it with numbers. In the measurement panel, choose “Describe a column: count, median, mean, spread” and describe the column flux, the star’s brightness relative to its median.',
+  'gd.pop-variable.describe-flux.ok':
+    'Described. The next step sets your readout beside the folded light curve.',
+  'gd.pop-variable.rise-fall.title': 'Describe its shape',
+  'gd.pop-variable.rise-fall.text':
+    'The panel gives your readout: the faintest and brightest points, the median and the mean. Now look at the folded light curve and follow one cycle. Does it take about as long to go from faintest to brightest as from brightest to faintest, or is one climb much quicker than the other?',
+  'gd.pop-variable.rise-fall.opt.equal': 'About as long each way, like a sine',
+  'gd.pop-variable.rise-fall.opt.fast-rise':
+    'Faint to bright is much quicker than bright to faint',
+  'gd.pop-variable.rise-fall.opt.fast-fall':
+    'Bright to faint is much quicker than faint to bright',
+  'gd.pop-variable.rise-fall.ok':
+    'A fast rise and a slow decline: a sawtooth, not a sine. Your readout shows it too: the brightest points are far above the median and the faintest only a little below it, which a sine, symmetric about its middle, would not give.',
+  'gd.pop-variable.rise-fall.no':
+    'Trace the folded curve from its faintest point to its brightest and back: which climb is steeper? Your readout also says something: a sine’s median lies halfway between its extremes.',
   'gd.pop-variable.shape.title': 'Not a sine',
   'gd.pop-variable.shape.text':
-    'The panel sets half of the folded light curve’s range beside the sinusoid’s amplitude. Why is the sinusoid’s smaller?',
+    'You have described the shape. The panel now sets half of the folded light curve’s range beside the sinusoid’s amplitude. Why is the sinusoid’s smaller?',
   'gd.pop-variable.shape.opt.sine':
     'The light curve is a sine, and the noise makes its range larger',
   'gd.pop-variable.shape.opt.sawtooth':
@@ -597,7 +633,7 @@ export const EN_POPULATIONS = {
     'Look at the folded curve: does it rise and fall alike?',
   'gd.pop-variable.candle.title': 'A standard candle',
   'gd.pop-variable.candle.text':
-    'A period of about 0.66 days and a sawtooth of this size say SU Dra is an RR Lyrae star pulsating in its fundamental mode, and such stars have nearly the same absolute magnitude, which depends a little on their metallicity. The panel gives the adopted values.\n\nWith M_V from the relation, the distance is 10^((V − A_V − M_V)/5 + 1) parsecs. What is it?',
+    'This step is a calculation, not a measurement: it uses constants adopted from the literature, which the panel names. The light curve told you the kind of star: a period of about 0.66 days and a sawtooth of this size say SU Dra is an RR Lyrae star pulsating in its fundamental mode, and such stars have nearly the same absolute magnitude, which depends a little on their metallicity. The panel gives the adopted values.\n\nWith M_V from the relation, the distance is 10^((V − A_V − M_V)/5 + 1) parsecs. What is it?',
   'gd.pop-variable.candle.ok':
     '{value} pc. The light curve gave the kind of star; the kind gave its luminosity, and that, with its brightness, gave the distance.',
   'gd.pop-variable.candle.no':
@@ -613,7 +649,7 @@ export const EN_POPULATIONS = {
     'Compare the candle’s distance with the parallax’s range in the panel.',
   'gd.pop-variable.dust.title': 'Behind more dust',
   'gd.pop-variable.dust.text':
-    'SU Dra lies far from the Galaxy’s plane, behind little dust. Suppose it lay behind 0.3 magnitudes more extinction in V than the table gives, and looked as bright as it does. What distance would the candle give, counting that dust?',
+    'Another calculation on the same adopted constants. SU Dra lies far from the Galaxy’s plane, behind little dust. Suppose it lay behind 0.3 magnitudes more extinction in V than the table gives, and looked as bright as it does. What distance would the candle give, counting that dust?',
   'gd.pop-variable.dust.ok':
     '{value} pc, about an eighth nearer. Leave that dust out and the star is placed too far by the same factor: a standard candle is only as good as the extinction taken off it.',
   'gd.pop-variable.dust.no':

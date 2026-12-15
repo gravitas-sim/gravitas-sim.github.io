@@ -73,11 +73,21 @@ describe('the guides are well formed', () => {
     // and may close with one written reflection after that.
     const reflections = g.steps.filter(s => s.kind === 'explain');
     expect(reflections.length).toBeLessThanOrEqual(1);
-    expect(
-      ids.filter(id => !reflections.some(r => r.id === id)).slice(-2)
-    ).toEqual(['flat', 'limits']);
+    // A guide may end by pointing at another one: a read step with `to`,
+    // after the reflection.
+    const pointer = g.steps.filter(s => s.to);
+    expect(pointer.length).toBeLessThanOrEqual(1);
+    if (pointer.length) {
+      expect(ids.at(-1)).toBe(pointer[0].id);
+      expect(pointer[0].kind).toBe('read');
+      expect(GUIDES.some(q => q.id === pointer[0].to)).toBe(true);
+    }
+    const closing = [...reflections, ...pointer];
+    expect(ids.filter(id => !closing.some(r => r.id === id)).slice(-2)).toEqual(
+      ['flat', 'limits']
+    );
     if (reflections.length) {
-      expect(ids.at(-1)).toBe(reflections[0].id);
+      expect(ids.at(pointer.length ? -2 : -1)).toBe(reflections[0].id);
       expect(reflections[0]).toMatchObject({ path: 'both' });
       expect(reflections[0].minWords).toBeGreaterThan(0);
     }
@@ -422,6 +432,7 @@ const REVISED = [
   'l3-eclipse',
   'l3-mutual',
   'l3-seen',
+  'l3-tilts',
 ];
 
 describe('a value of the reader’s own', () => {
@@ -565,12 +576,12 @@ describe('the closing reflection and the prediction shown back', () => {
       expect(steps.filter(s => s.kind === 'explain').map(s => s.id)).toEqual([
         'reflect',
       ]);
-      expect(steps.at(-1).id).toBe('reflect');
+      expect(steps.at(id === 'l3-tilts' ? -2 : -1).id).toBe('reflect');
       const root = await mount(id, path, {
         curriculum: CURRICULUM_VERSION,
         answers: {},
         records: {},
-        at: steps.length - 1,
+        at: steps.findIndex(s => s.id === 'reflect'),
       });
       const box = root.querySelector('#l3-guide-text');
       expect(box).not.toBeNull();
@@ -594,7 +605,7 @@ describe('the closing reflection and the prediction shown back', () => {
         guide(id),
         path,
         readProgress(stored(id, path))
-      ).steps.at(-1);
+      ).steps.find(r => r.step === 'reflect');
       expect(row).toEqual({
         step: 'reflect',
         kind: 'explain',
@@ -698,7 +709,7 @@ describe('a guide saved before this version still opens', () => {
   const reports = read('report-1.1.0.json');
 
   test('the curriculum is one minor on, and the major is the saved one', () => {
-    expect(CURRICULUM_VERSION).toBe('1.3.0');
+    expect(CURRICULUM_VERSION).toBe('1.4.0');
     for (const r of Object.values(saved)) expect(r.curriculum).toBe('1.1.0');
   });
 
@@ -1071,6 +1082,190 @@ describe('the seen, eclipse and mutual guides ask before they tell', () => {
       expect(pick('sketch')).toBe(EN_LAB3DGUIDES['gd.l3-mutual.flat-job.ok']);
     } finally {
       CORRECT.flatJob = real;
+    }
+  });
+});
+
+// --- Tilts, Kozai cycles, resonant pairs: no repeated arithmetic, no value told before it is read
+
+describe('the tilts, Kozai and resonant guides', () => {
+  const ids = id => guide(id).steps.map(s => s.id);
+  const words = (cat, id, step) =>
+    ['title', 'text'].map(k => cat[`gd.${id}.${step}.${k}`] ?? '').join(' ');
+
+  test('l3-tilts keeps only the steps its own mutual-angle readings need', () => {
+    const g = guide('l3-tilts');
+    // The readings of the angle in the triple read the two kept frames, so
+    // both recorded moments stay; the arithmetic on them is l3-kozai's.
+    expect(g.steps.find(s => s.id === 'mutual-0').expect.answer).toBe(
+      'mutualR6start'
+    );
+    expect(g.steps.find(s => s.id === 'mutual-peak').expect.answer).toBe(
+      'mutualR6peak'
+    );
+    for (const id of ['start', 'peak'])
+      expect(g.steps.find(s => s.id === id)).toMatchObject({
+        record: true,
+        check: { kind: 'recorded', target: 'R6' },
+      });
+    expect(ids('l3-tilts')).toEqual([
+      'intro',
+      'open',
+      'predict',
+      'mutual',
+      'compare',
+      'plane-inv',
+      'i-b',
+      'i-c',
+      'sum',
+      'closer',
+      'open-r6',
+      'start',
+      'mutual-0',
+      'peak',
+      'mutual-peak',
+      'flat',
+      'limits',
+      'reflect',
+      'to-kozai',
+    ]);
+    expect(Object.keys(g.retired).sort()).toEqual(['kept', 'predicted']);
+    for (const r of Object.values(g.retired)) {
+      expect(r.to).toBeUndefined();
+      expect(r.was.en && r.was.es).toBeTruthy();
+    }
+    // None of the arithmetic of l3-kozai is repeated.
+    for (const s of g.steps)
+      expect(['ePredicted', 'kozaiKept']).not.toContain(
+        s.expect?.answer ?? s.correct?.answer
+      );
+    // The run mode changes once, and says so.
+    expect(g.steps.find(s => s.id === 'open-r6').mode).toBe('nbody');
+    expect(g.steps.find(s => s.id === 'open').mode).toBe('kepler');
+  });
+
+  test('the pointer step links to l3-kozai’s introductory path', async () => {
+    expect(guide('l3-tilts').steps.at(-1)).toMatchObject({
+      id: 'to-kozai',
+      kind: 'read',
+      to: 'l3-kozai',
+    });
+    for (const cat of [EN_LAB3DGUIDES, ES_LAB3DGUIDES])
+      expect(cat['g3.pointer']).toContain('{guide}');
+  });
+
+  test('each of the three ends in one reflection, and l3-kozai and l3-resonant gain nothing else', () => {
+    for (const id of ['l3-tilts', 'l3-kozai', 'l3-resonant'])
+      expect(guide(id).steps.filter(s => s.kind === 'explain')).toMatchObject([
+        { id: 'reflect', kind: 'explain', path: 'both', minWords: 25 },
+      ]);
+    expect(guide('l3-kozai').retired).toBeUndefined();
+    expect(guide('l3-resonant').retired).toBeUndefined();
+    expect(ids('l3-kozai').filter(i => i !== 'reflect')).toEqual([
+      'intro',
+      'open',
+      'start',
+      'e0',
+      'i0',
+      'predict',
+      'peak',
+      'e-peak',
+      'i-peak',
+      'outcome',
+      'k-start',
+      'k-peak',
+      'kept',
+      'predicted',
+      'below-critical',
+      'flat',
+      'limits',
+    ]);
+    expect(ids('l3-resonant').filter(i => i !== 'reflect')).toEqual([
+      'intro',
+      'predict',
+      'open',
+      'panel',
+      'ratio',
+      'window',
+      'phi-hi',
+      'phi-lo',
+      'amplitude',
+      'period',
+      'outcome',
+      'window-periods',
+      'kepler-open',
+      'kepler-phi',
+      'why',
+      'flat',
+      'limits',
+    ]);
+  });
+
+  test('the moments the reader chooses and their thresholds are unchanged', () => {
+    const k = guide('l3-kozai').steps;
+    expect(k.find(s => s.id === 'peak').check).toMatchObject({
+      quantity: 'e',
+      atLeast: 0.7,
+    });
+    const r = guide('l3-resonant').steps;
+    expect(r.find(s => s.id === 'phi-hi').check.atLeast).toBe(0.45);
+    expect(r.find(s => s.id === 'phi-lo').check.atMost).toBe(-0.45);
+    expect(r.find(s => s.id === 'amplitude').kind).toBe('answer');
+    expect(r.find(s => s.id === 'outcome').answers).toBe('predict');
+  });
+
+  test.each([
+    ['en', EN_LAB3DGUIDES],
+    ['es', ES_LAB3DGUIDES],
+  ])('%s: nothing is told before the reader reads or chooses it', (_, cat) => {
+    // l3-kozai names no inclination before i0, and says what the orbit is.
+    const before = ['intro', 'open', 'start', 'e0']
+      .map(s => words(cat, 'l3-kozai', s))
+      .join(' ');
+    expect(before).not.toMatch(/65/);
+    expect(cat['gd.l3-kozai.intro.text']).toMatch(/R6/);
+    // l3-resonant does not say where the angle starts, in the prediction or its options.
+    const predict = ['predict']
+      .map(s => words(cat, 'l3-resonant', s))
+      .concat(
+        ['librates', 'circulates', 'still'].map(
+          o => cat[`gd.l3-resonant.predict.opt.${o}`]
+        )
+      )
+      .join(' ');
+    expect(predict).not.toMatch(/\b0\b/);
+    expect(predict).toMatch(/600/);
+    // No libration figure in anything these guides now say before the reading.
+    const early = ['intro', 'predict', 'window']
+      .map(s => words(cat, 'l3-resonant', s))
+      .join(' ');
+    expect(early).not.toMatch(/112|0[.,]55|cinco|five/);
+    // The reflections name no libration figure.
+    for (const id of ['l3-tilts', 'l3-kozai', 'l3-resonant'])
+      expect(cat[`gd.${id}.reflect.text`]).not.toMatch(/112|0[.,]55|0[.,]45/);
+  });
+
+  test('the Kozai wait is the one the reference run gives: ×256 is 60 × 256 intervals a second', () => {
+    // First eccentricity peak at t = 28,800; one interval is TAU / 40.
+    const seconds = 28800 / ((2 * Math.PI) / 40) / (60 * 256);
+    expect(Math.round(seconds)).toBe(12);
+    expect(EN_LAB3DGUIDES['gd.l3-kozai.peak.text']).toMatch(/about 12 seconds/);
+    expect(ES_LAB3DGUIDES['gd.l3-kozai.peak.text']).toMatch(/unos 12 segundos/);
+  });
+
+  test('a measuring step of each guide asks what limits the reading', () => {
+    for (const [id, step] of [
+      ['l3-tilts', 'mutual-peak'],
+      ['l3-kozai', 'e-peak'],
+      ['l3-resonant', 'amplitude'],
+    ]) {
+      expect(guide(id).steps.find(s => s.id === step).kind).toBe('answer');
+      expect(EN_LAB3DGUIDES[`gd.${id}.${step}.text`]).toMatch(
+        /ask what limits this reading/
+      );
+      expect(ES_LAB3DGUIDES[`gd.${id}.${step}.text`]).toMatch(
+        /qué limita esta lectura/
+      );
     }
   });
 });

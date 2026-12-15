@@ -33,12 +33,14 @@ const NOTES = {
     'The comparison is not a fit and gives no standard errors; the tool says so. Its statistic depends on the scales and cap chosen, which the panel exposes: a class can change them and watch the result move, or not.',
     'The age–metallicity–reddening trade-off is the investigation’s core. Students who ask which answer is right have asked the right question; the published values span the same range for the same reasons.',
     'The isochrones are a model and are labeled as one throughout: an age is always MIST’s age for what was assumed. A comparison with another model (the literature’s PARSEC-based age) is on the last step.',
+    'Revised: the student chooses what to assume (a metallicity the model has, nearest a published value, and the reddening either fitted or fixed at the dust map’s E(g − r), the only published value offered), makes three different comparisons and reports the spread of the ages they give; the prediction made before them is set beside the runs. Students’ ranges differ by their choices, and so do their answers to the copy steps. The model has three metallicities, so the published −0.46 and −0.44 meet the model at −0.5 and APOGEE’s −0.16 nearer −0.25 than 0. A comparison at −0.5 puts the best age at the grid’s oldest: a limit, which the result warns of. Nine steps were retired with successors (their saved answers show as from an earlier version); the time is about 30 minutes (was 25), advanced 42 (was 40).',
   ],
   'pop-variable': [
     'SU Dra’s light curve installs from the catalog on first use (about 13 KB). Everything else in the suite is built in.',
     'The standard-candle distance uses only adopted numbers; the light curve’s role is to identify the kind of star. Say so plainly: it is how the method works in practice.',
     'The parallax agreement is not independent, since SU Dra was one of the five stars that set the relation’s zero point. The guide says so; a class can look for an RR Lyrae star that was not.',
     'The harmonic step reuses HD 209458 from the exoplanet suite. It is a good bridge back: the box search there looked for the right shape of signal.',
+    'Revised, in the same steps: the student describes the light curve’s flux with the column tool and says how the folded curve rises and falls before anything names it (a sawtooth, not a sine); the amplitude step no longer says it. The standard-candle and extinction steps are labeled as calculations on adopted constants, and the introduction names the first investigation as the place the A star comes from. About 17 minutes (was 15), advanced 27 (was 25); no step was retired.',
   ],
 };
 

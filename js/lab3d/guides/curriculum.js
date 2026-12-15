@@ -69,7 +69,7 @@ import {
   transitOf,
 } from '../view/instruments.js';
 
-export const CURRICULUM_VERSION = '1.3.0';
+export const CURRICULUM_VERSION = '1.4.0';
 
 /**
  * The run modes a step may declare (js/lab3d/runModes.js): the physical mode
@@ -1072,6 +1072,7 @@ export const GUIDES = [
       },
       { id: 'flat', kind: 'read', path: 'both' },
       { id: 'limits', kind: 'read', path: 'both' },
+      { id: 'reflect', kind: 'explain', path: 'both', minWords: 25 },
     ],
   },
 
@@ -1086,6 +1087,25 @@ export const GUIDES = [
     depths: ['core', 'advanced'],
     level: 'intro',
     tags: ['exoplanets', 'gravity', 'orbits'],
+    // The arithmetic on the cycle's kept moments belongs to l3-kozai, which
+    // asks it; these two steps are gone, with no successor here (the
+    // task-change contract: an old saved answer keeps its old meaning).
+    retired: {
+      kept: {
+        release: '1.4.0',
+        was: {
+          en: 'Work out √(1 − e²) × cos i at the start and at the peak of the cycle, and say whether it is the same.',
+          es: 'Calcular √(1 − e²) × cos i al principio y en el máximo del ciclo, y decir si es igual.',
+        },
+      },
+      predicted: {
+        release: '1.4.0',
+        was: {
+          en: 'Work out the peak eccentricity the lowest-order theory predicts from the starting inclination.',
+          es: 'Calcular la excentricidad máxima que predice la teoría de orden más bajo a partir de la inclinación inicial.',
+        },
+      },
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -1217,27 +1237,10 @@ export const GUIDES = [
         mode: 'nbody',
         expect: { answer: 'mutualR6peak', tolerance: 0.2, unit: 'deg' },
       },
-      {
-        id: 'kept',
-        kind: 'choose',
-        path: 'both',
-        mode: 'nbody',
-        options: ['same', 'different'],
-        correct: { answer: 'kozaiKept' },
-      },
-      {
-        id: 'predicted',
-        kind: 'answer',
-        path: 'advanced',
-        mode: 'nbody',
-        expect: {
-          answer: 'ePredicted',
-          tolerance: 0.005,
-          unit: ANSWER_UNIT.none,
-        },
-      },
       { id: 'flat', kind: 'read', path: 'both' },
       { id: 'limits', kind: 'read', path: 'both' },
+      { id: 'reflect', kind: 'explain', path: 'both', minWords: 25 },
+      { id: 'to-kozai', kind: 'read', path: 'both', to: 'l3-kozai' },
     ],
   },
   {
@@ -1389,6 +1392,7 @@ export const GUIDES = [
       },
       { id: 'flat', kind: 'read', path: 'both' },
       { id: 'limits', kind: 'read', path: 'both' },
+      { id: 'reflect', kind: 'explain', path: 'both', minWords: 25 },
     ],
   },
 ];

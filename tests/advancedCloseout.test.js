@@ -227,22 +227,25 @@ describe('what the acceptance audit states about the guides', () => {
       );
       expect(g.depths).toEqual(['core', 'advanced']);
       // The closing statement of limits is the last step but a written
-      // reflection, where a guide has one.
-      const last = g.steps.filter(s => s.kind !== 'explain').at(-1);
+      // reflection and a pointer to another guide, where a guide has them.
+      const last = g.steps.filter(s => s.kind !== 'explain' && !s.to).at(-1);
       expect([last.id, last.kind]).toEqual(['limits', 'read']);
     }
   );
 
-  test('the guides that ask for a written explanation: the audit found one, and the six 3-D guides revised so far and three mission lab guides have since gained a closing one', () => {
+  test('the guides that ask for a written explanation: the audit found one, and the nine 3-D guides revised so far and three mission lab guides have since gained a closing one', () => {
     expect(
       guides.filter(g => g.steps.some(s => s.kind === 'explain')).map(g => g.id)
     ).toEqual([
       'l3-planes',
       'l3-eclipse',
       'l3-mutual',
+      'l3-kozai',
       'l3-elements',
       'l3-frames',
       'l3-seen',
+      'l3-tilts',
+      'l3-resonant',
       'ml-orbit',
       'ml-window',
       'ml-cruise',

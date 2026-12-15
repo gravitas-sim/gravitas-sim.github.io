@@ -396,6 +396,19 @@ test.describe('the 3-D lab’s guided investigations', () => {
     );
   });
 
+  test('the tilts guide ends by pointing to the Kozai guide, with a link', async ({
+    page,
+  }) => {
+    await openGuide(page, 'l3-tilts');
+    await page.locator('#l3-guide nav summary').click();
+    await page.locator('nav button[data-at="18"]').click();
+    await expect(title(page)).toHaveText('Where the cycle is worked through');
+    await expect(page.locator('#l3-guide-to')).toHaveAttribute(
+      'href',
+      '?guide=l3-kozai&path=intro'
+    );
+  });
+
   test('a closing reflection is typed, saved and carried by the report', async ({
     page,
   }) => {
@@ -417,7 +430,7 @@ test.describe('the 3-D lab’s guided investigations', () => {
       page.locator('#l3-guide-save').click(),
     ]);
     const r = JSON.parse(readFileSync(await d.path(), 'utf8'));
-    expect(r.curriculum).toBe('1.3.0');
+    expect(r.curriculum).toBe('1.4.0');
     expect(r.steps.at(-1)).toEqual({
       step: 'reflect',
       kind: 'explain',

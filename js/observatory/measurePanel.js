@@ -33,7 +33,7 @@ import {
   sameResult,
   toolsFor,
 } from '../measure/pipeline.js';
-import { parseNumber } from '../answerParse.js';
+import { fieldText, parseNumber } from '../answerParse.js';
 import { toCsv } from '../csv.js';
 import { OPERATORS } from '../measure/tableOps.js';
 import { LIMITS } from '../measure/periodogram.js';
@@ -563,7 +563,7 @@ export function mountMeasurePanel(root, ctx) {
         class: 'ui-input',
         type: 'text',
         inputmode: 'decimal',
-        value: value ?? '',
+        value: fieldText(value, ctx.language?.() ?? 'en'),
         autocomplete: 'off',
         ...attrs,
       })

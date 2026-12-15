@@ -72,7 +72,7 @@
         "requests": 55
       },
       "composer": {
-        "kb": 554.6,
+        "kb": 555.2,
         "requests": 32
       },
       "course-builder": {
@@ -92,7 +92,7 @@
         "requests": 36
       },
       "lab3d-guide": {
-        "kb": 1021.3,
+        "kb": 1025.1,
         "requests": 41
       },
       "mission": {
@@ -218,7 +218,7 @@
         "requests": 4
       },
       "lab3d-guide": {
-        "kb": 815.3,
+        "kb": 819.9,
         "requests": 5
       },
       "mission": {

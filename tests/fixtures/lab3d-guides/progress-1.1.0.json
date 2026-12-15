@@ -456,5 +456,322 @@
     },
     "records": {},
     "at": 17
+  },
+  "l3-tilts_intro": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open": {
+        "passed": true
+      },
+      "predict": {
+        "choice": "more"
+      },
+      "mutual": {
+        "typed": "31.1",
+        "passed": true,
+        "expected": 31.1
+      },
+      "compare": {
+        "choice": "more",
+        "passed": true
+      },
+      "plane-inv": {
+        "passed": true
+      },
+      "i-b": {
+        "typed": "30.6",
+        "passed": true,
+        "expected": 30.6
+      },
+      "i-c": {
+        "typed": "0.55",
+        "passed": true,
+        "expected": 0.55
+      },
+      "sum": {
+        "typed": "31.1",
+        "passed": true,
+        "expected": 31.1
+      },
+      "closer": {
+        "choice": "c",
+        "passed": true
+      },
+      "open-r6": {
+        "passed": true
+      },
+      "start": {
+        "passed": true
+      },
+      "mutual-0": {
+        "typed": "65",
+        "passed": true,
+        "expected": 65
+      },
+      "peak": {
+        "passed": true
+      },
+      "mutual-peak": {
+        "typed": "39.4",
+        "passed": true,
+        "expected": 39.4
+      },
+      "kept": {
+        "choice": "same",
+        "passed": true
+      }
+    },
+    "records": {
+      "start": {
+        "t": 0,
+        "m": [
+          1,
+          0.000001,
+          0.001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.7,
+          0
+        ],
+        "alive": [
+          1,
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "particle",
+          "perturber"
+        ],
+        "system": "R6",
+        "G": 1,
+        "mode": "nbody",
+        "units": "code"
+      },
+      "peak": {
+        "t": 28800,
+        "m": [
+          1,
+          0.000001,
+          0.001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.7,
+          0
+        ],
+        "alive": [
+          1,
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "particle",
+          "perturber"
+        ],
+        "system": "R6",
+        "G": 1,
+        "mode": "nbody",
+        "units": "code"
+      }
+    },
+    "at": 13
+  },
+  "l3-tilts_advanced": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open": {
+        "passed": true
+      },
+      "predict": {
+        "choice": "more"
+      },
+      "mutual": {
+        "typed": "31.1",
+        "passed": true,
+        "expected": 31.1
+      },
+      "compare": {
+        "choice": "more",
+        "passed": true
+      },
+      "plane-inv": {
+        "passed": true
+      },
+      "i-b": {
+        "typed": "30.6",
+        "passed": true,
+        "expected": 30.6
+      },
+      "i-c": {
+        "typed": "0.55",
+        "passed": true,
+        "expected": 0.55
+      },
+      "sum": {
+        "typed": "31.1",
+        "passed": true,
+        "expected": 31.1
+      },
+      "closer": {
+        "choice": "c",
+        "passed": true
+      },
+      "open-r6": {
+        "passed": true
+      },
+      "start": {
+        "passed": true
+      },
+      "mutual-0": {
+        "typed": "65",
+        "passed": true,
+        "expected": 65
+      },
+      "peak": {
+        "passed": true
+      },
+      "mutual-peak": {
+        "typed": "39.4",
+        "passed": true,
+        "expected": 39.4
+      },
+      "kept": {
+        "choice": "same",
+        "passed": true
+      },
+      "predicted": {
+        "typed": "0.84",
+        "passed": true,
+        "expected": 0.838
+      }
+    },
+    "records": {
+      "start": {
+        "t": 0,
+        "m": [
+          1,
+          0.000001,
+          0.001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.7,
+          0
+        ],
+        "alive": [
+          1,
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "particle",
+          "perturber"
+        ],
+        "system": "R6",
+        "G": 1,
+        "mode": "nbody",
+        "units": "code"
+      },
+      "peak": {
+        "t": 28800,
+        "m": [
+          1,
+          0.000001,
+          0.001
+        ],
+        "x": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          2,
+          0,
+          0
+        ],
+        "v": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0.7,
+          0
+        ],
+        "alive": [
+          1,
+          1,
+          1
+        ],
+        "ids": [
+          "star",
+          "particle",
+          "perturber"
+        ],
+        "system": "R6",
+        "G": 1,
+        "mode": "nbody",
+        "units": "code"
+      }
+    },
+    "at": 14
   }
 }

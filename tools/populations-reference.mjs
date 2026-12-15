@@ -9,9 +9,10 @@
 // measures H-alpha in the A, G and K stars with the line tool's preset and TiO5 in the
 // M star with the band tool's; makes g - r and the distance from the center
 // in the cluster's photometry; crops SEGUE's table to the velocity window
-// and compares the members with MIST's isochrones at two metallicities, and
-// at one with the dust map's reddening; searches SU Dra's and HD 209458's
-// light curves for a period and folds SU Dra's. Then js/observatory/guides/
+// and compares the members with MIST's isochrones three times (the reader
+// chooses each assumption: [Fe/H] -0.25 and 0 with the reddening fitted, and
+// -0.25 with the dust map's); searches SU Dra's and HD 209458's light curves
+// for a period, folds SU Dra's and describes its flux. Then js/observatory/guides/
 // core.js answerKey() works every step's answer out of those results with
 // the guides' own ANSWERS and CORRECT functions, and checks every `do` step
 // against them; tools/guides/reference-kit.mjs holds the rest.
@@ -145,11 +146,18 @@ export async function referenceRun() {
       medium: tio5.medium,
       cite: tio5.cite,
     }),
-    await curve(-0.25),
-    await curve(0),
+    // The reader's three comparisons, each different from the last; a step
+    // takes the latest measurement that passes it (core.js evaluateCheck), so
+    // these are listed last first: the first step is the metallicity -0.25
+    // with the reddening fitted, the second the solar one, and the third
+    // -0.25 with the dust map's reddening.
     await curve(-0.25, [CHOICES.mapReddening, CHOICES.mapReddening, 0.005]),
+    await curve(0),
+    await curve(-0.25),
     await measure(su, 'period', periodDefaults(seriesOf(su).t)),
     await measure(hd, 'period', periodDefaults(seriesOf(hd).t)),
+    // SU Dra's flux, described before its shape is read.
+    await measure(su, 'describe', { column: su.axes.y }),
     // The G and K stars' H-alpha, by the same preset as the A star's.
     ...(await Promise.all(
       ['sdss-g', 'sdss-k'].map(id => {

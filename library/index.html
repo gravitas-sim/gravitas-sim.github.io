@@ -373,6 +373,10 @@
       .lib-find {
         --ui-grid-min: 9rem;
       }
+      /* The search box takes two columns: its hint is wider than one. */
+      .lib-find > label:first-child {
+        grid-column: span 2;
+      }
       .lib-group h2 {
         margin: var(--space-6) 0 var(--space-2);
       }
