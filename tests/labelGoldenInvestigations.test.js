@@ -226,7 +226,7 @@ describe('what the recording can tell apart', () => {
       'js/investigations/plotView.js:26:9',
       'js/investigations/plotView.js:426:14',
       'js/investigations/stepView.js:962:13',
-      'js/observatory/guides/core.js:381:27',
+      'js/observatory/guides/core.js:406:27',
     ])
       expect(at(site).hyphen).toBe(true);
     // The archive panel's link is a URL, which wants a hyphen: it stays.

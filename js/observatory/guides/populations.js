@@ -37,8 +37,11 @@ import {
   presetWindows,
 } from '../../measure/spectrumLine.js';
 import { describeColumn } from '../../measure/describe.js';
-import { RETIRED } from './populationsRetired.js';
 import { filterRows, separationDeg } from '../../measure/tableOps.js';
+
+// A retired step's record (`retired`): the step that replaced it, the release,
+// and what it asked in each language.
+const revised = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 /** What the guides open, and where each comes from. */
 export const TARGETS = {
@@ -160,7 +163,7 @@ export const ADOPTED = {
 export const RINGS = { inner: [3, 8], outer: [10, 14.14], faint: 20 };
 // The radius a step counts within, arcmin.
 export const CORE = 3;
-// A red giant, for counting: a surface gravity below this.
+// A red giant: a surface gravity below this.
 export const GIANT = 3.5;
 // A dust-free RR Lyrae star against one behind this much of it (V, mag).
 export const DUSTY = 0.3;
@@ -288,7 +291,7 @@ export function halfRange(values) {
   return (at(0.99) - at(0.01)) / 2;
 }
 
-/** The spread, largest less smallest, of a quantity across the reader's runs. */
+/** Largest less smallest of a quantity across the reader's runs. */
 function spread(c, name) {
   const v = RUNS.map(id => c.quantity(id, name));
   return v.some(x => x === null) ? null : Math.max(...v) - Math.min(...v);
@@ -378,8 +381,7 @@ export const CORRECT = {
       .join('')}m`;
     return step.options.includes(key) ? key : null;
   },
-  // Of the reader's runs, the metallicity of the one with the smallest
-  // statistic, as the option that names it.
+  // The metallicity of the reader's run with the smallest statistic.
   closest: c => {
     const r = RUNS.map(id => [
       c.quantity(id, 'statistic'),
@@ -391,8 +393,7 @@ export const CORRECT = {
       { '-0.5': 'poorest', '-0.25': 'metal-poor', 0: 'solar' }[feh] ?? null
     );
   },
-  // The shape of the folded curve is read once the reader has described the
-  // light curve's flux (SU Dra's rises faster than it falls).
+  // Graded once the reader has described the flux (SU Dra rises faster).
   riseFall: c =>
     c.quantity('describe-flux', 'max') === null ? null : 'fast-rise',
   // The candle's distance within two standard errors of the parallax's
@@ -407,15 +408,12 @@ export const CORRECT = {
   },
 };
 
-// A measured check's `params` may be a list of settings, any one of which
-// passes (`offList` when the reader measured with none of them, `sameRun`
-// when only a repeat of an earlier step's measurement is left), and `apart`
-// `{of: [step ids], by: quantity}` asks for a measurement that differs in that
-// quantity from the ones that passed those steps (core.js evaluateCheck).
-// The comparisons a reader may make in pop-age: a metallicity the model has
-// (the isochrone pack's [Fe/H] column) with a reddening fitted over a range,
-// or fixed at the dust map's E(g - r) (ADOPTED.dustMap), and the age of the
-// closest isochrone inside the grid. Anything else is `offList`.
+// pop-age's comparisons: a metallicity the model has, with the reddening
+// fitted over a range or fixed at the dust map's E(g - r) (ADOPTED.dustMap).
+// A list of `params` is a list of settings any one of which passes (`offList`
+// when the reader made none, `sameRun` when only a repeat is left); `apart`
+// `{of, by}` wants a measurement differing in quantity `by` from those that
+// passed steps `of` (core.js evaluateCheck).
 const MODEL_FEH = [-0.5, -0.25, 0];
 const RUN = {
   kind: 'measured',
@@ -434,6 +432,22 @@ const RUN = {
   within: [9, 9.6],
 };
 const RUNS = ['run-first', 'run-second', 'run-third'];
+const opens = (id, target) => ({
+  id,
+  kind: 'do',
+  path: 'both',
+  go: { open: target },
+  check: { kind: 'opened', target },
+});
+const run = (id, more) => ({
+  id,
+  kind: 'do',
+  path: 'both',
+  go: { panel: 'measure' },
+  show: 'dustMap',
+  no: 'why',
+  ...more,
+});
 
 /**
  * The five guides. A `do` step's `check` says what the workspace must hold;
@@ -453,8 +467,23 @@ export const GUIDES = [
     // Steps revised under the task-change contract (CONTRIBUTING_CONTENT.md):
     // the old id keeps its saved answer, shown as an earlier version. Each
     // successor keeps the old options, so the saved choice still reads.
-    retired: RETIRED['pop-spectra'],
-
+    retired: {
+      rank: revised(
+        'rank-driver',
+        'With the page’s four H-alpha strengths in front of you, say what sets their order.',
+        'Con las cuatro intensidades de H-alfa que mostraba la página, decir qué fija su orden.'
+      ),
+      gravity: revised(
+        'gravity-size',
+        'Told that the A star’s gravity is a tenth of the others’, say what that gravity says about the star.',
+        'Sabiendo que la gravedad de la estrella A es una décima de la de las otras, decir qué dice esa gravedad de la estrella.'
+      ),
+      halo: revised(
+        'halo-where',
+        'Given the A star’s gravity, metallicity and velocity of about 240 km/s toward us, say where in the Galaxy it is from.',
+        'Dadas la gravedad, la metalicidad y una velocidad de unos 240 km/s hacia nosotros de la estrella A, decir de dónde viene en la Galaxia.'
+      ),
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
       {
@@ -798,21 +827,57 @@ export const GUIDES = [
     minutes: { intro: 30, advanced: 42 },
     level: 'intro',
     tags: ['stars', 'stellar-evolution'],
-    // Steps revised under the task-change contract (CONTRIBUTING_CONTENT.md):
-    // the reader now chooses the metallicity and the reddening, so each step
-    // that prescribed a comparison, or read one, has a successor; the old id
-    // keeps its saved answer, shown as an earlier version.
-    retired: RETIRED['pop-age'],
-
+    // Revised under the task-change contract: the reader chooses the assumptions.
+    retired: {
+      'fit-mid': revised(
+        'run-first',
+        'Compare the members with the isochrones at the model metallicity −0.25, the other settings as they come, and measure.',
+        'Comparar los miembros con las isócronas con la metalicidad del modelo −0,25, los demás ajustes como vienen, y medir.'
+      ),
+      'age-mid': revised(
+        'age-first',
+        'Say what age the comparison at [Fe/H] −0.25 gave, in Gyr.',
+        'Decir qué edad dio la comparación con [Fe/H] −0,25, en Ga.'
+      ),
+      'dm-mid': revised(
+        'dm-first',
+        'Say what distance modulus the comparison at [Fe/H] −0.25 gave.',
+        'Decir qué módulo de distancia dio la comparación con [Fe/H] −0,25.'
+      ),
+      'fit-solar': revised(
+        'run-second',
+        'Measure again with the model metallicity 0, the Sun’s, nearer APOGEE’s value.',
+        'Medir otra vez con la metalicidad del modelo 0, la del Sol, más cerca del valor de APOGEE.'
+      ),
+      'dm-solar': revised(
+        'dm-first',
+        'Say what distance modulus the comparison at [Fe/H] 0 gave.',
+        'Decir qué módulo de distancia dio la comparación con [Fe/H] 0.'
+      ),
+      better: revised(
+        'closest',
+        'Say which of your two comparisons, at [Fe/H] −0.25 or 0, lay closer to the members by the statistic.',
+        'Decir cuál de tus dos comparaciones, con [Fe/H] −0,25 o 0, quedaba más cerca de los miembros según el estadístico.'
+      ),
+      'fit-map': revised(
+        'run-third',
+        'Measure at [Fe/H] −0.25 with the reddening fixed at the dust map’s 0.042.',
+        'Medir con [Fe/H] −0,25 y el enrojecimiento fijo en 0,042 del mapa de polvo.'
+      ),
+      'age-map': revised(
+        'range',
+        'Say what age the comparison with the dust map’s reddening gave, in Gyr.',
+        'Decir qué edad dio la comparación con el enrojecimiento del mapa de polvo, en Ga.'
+      ),
+      distance: revised(
+        'distance-spread',
+        'Say what distance, in parsecs, your comparison at [Fe/H] 0 gave.',
+        'Decir qué distancia, en parsecs, dio tu comparación con [Fe/H] 0.'
+      ),
+    },
     steps: [
       { id: 'intro', kind: 'read', path: 'both' },
-      {
-        id: 'open-model',
-        kind: 'do',
-        path: 'both',
-        go: { open: 'isochrones' },
-        check: { kind: 'opened', target: 'isochrones' },
-      },
+      opens('open-model', 'isochrones'),
       {
         id: 'model',
         kind: 'choose',
@@ -820,13 +885,7 @@ export const GUIDES = [
         options: ['observed', 'model'],
         correct: 'model',
       },
-      {
-        id: 'open',
-        kind: 'do',
-        path: 'both',
-        go: { open: 'segue' },
-        check: { kind: 'opened', target: 'segue' },
-      },
+      opens('open', 'segue'),
       {
         id: 'crop',
         kind: 'do',
@@ -861,17 +920,7 @@ export const GUIDES = [
         options: ['older', 'younger', 'same'],
         correct: null,
       },
-      // The three comparisons are the reader's: any metallicity the model has
-      // and either reddening the sources give, each different from the last.
-      {
-        id: 'run-first',
-        kind: 'do',
-        path: 'both',
-        go: { panel: 'measure' },
-        show: 'dustMap',
-        no: 'why',
-        check: RUN,
-      },
+      run('run-first', { check: RUN }),
       {
         id: 'age-first',
         kind: 'answer',
@@ -884,29 +933,14 @@ export const GUIDES = [
         path: 'both',
         expect: { answer: 'dmFirst', tolerance: 0.01 },
       },
-      {
-        id: 'run-second',
-        kind: 'do',
-        path: 'both',
-        go: { panel: 'measure' },
-        show: 'dustMap',
-        no: 'why',
+      run('run-second', {
         noFrom: 'run-first',
         check: { ...RUN, apart: { of: ['run-first'], by: 'statistic' } },
-      },
-      {
-        id: 'run-third',
-        kind: 'do',
-        path: 'both',
-        go: { panel: 'measure' },
-        show: 'dustMap',
-        no: 'why',
+      }),
+      run('run-third', {
         noFrom: 'run-first',
-        check: {
-          ...RUN,
-          apart: { of: ['run-first', 'run-second'], by: 'statistic' },
-        },
-      },
+        check: { ...RUN, apart: { of: RUNS.slice(0, 2), by: 'statistic' } },
+      }),
       {
         id: 'range',
         kind: 'answer',
@@ -1324,7 +1358,6 @@ export const SHOWS = {
           }),
         ];
       }),
-      // The published values, after the reader has chosen.
       [h.t('gd.show.fehLee'), withUnit(h, ADOPTED.lee2008.feh, 'dex')],
       [h.t('gd.show.fehHigh'), withUnit(h, ADOPTED.webda.feh, 'dex')],
       [
