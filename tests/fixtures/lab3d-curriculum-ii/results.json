@@ -205,7 +205,7 @@
    "id": "D5",
    "measured": {
     "missed": 0,
-    "checked": 498
+    "checked": 504
    },
    "pass": true,
    "what": "run-mode enforcement: a step declared nbody refused by a Kepler-only lab, a step declared kepler refused by an N-body lab, a step with no declared mode refused by the test, in every guide step of the curriculum",
