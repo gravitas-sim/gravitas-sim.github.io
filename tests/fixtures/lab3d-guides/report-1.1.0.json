@@ -341,5 +341,334 @@
         "kind": "read"
       }
     ]
+  },
+  "l3-mutual_advanced": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-mutual",
+    "path": "advanced",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "inclination-b",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "inclination-c",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "predict",
+        "kind": "choose",
+        "choice": "same",
+        "prediction": true
+      },
+      {
+        "step": "between",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "mutual",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "planes",
+        "kind": "choose",
+        "choice": "different",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "formula",
+        "kind": "answer",
+        "typed": "14.1",
+        "passed": true,
+        "shown": false,
+        "expected": 14.1
+      },
+      {
+        "step": "open-r3",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "mutual-r3",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "flat-error",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "flat-enough",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  },
+  "l3-eclipse_intro": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-eclipse",
+    "path": "intro",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open-flat",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "predict",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": true
+      },
+      {
+        "step": "open-tilted",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "impact",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "eclipses",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "enlarged",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "appears",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "open-slight",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "impact-slight",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "eclipses-slight",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
+  },
+  "l3-seen_advanced": {
+    "format": "gravitas.lab3d-guide-report",
+    "formatVersion": 1,
+    "curriculum": "1.1.0",
+    "guide": "l3-seen",
+    "path": "advanced",
+    "locale": "en",
+    "name": "A. Student",
+    "steps": [
+      {
+        "step": "intro",
+        "kind": "read"
+      },
+      {
+        "step": "open-binary",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "observe",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "i-sky",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "predict-centre",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": true
+      },
+      {
+        "step": "major",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "minor",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "offset",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "centre",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "open-eclipse",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "impact",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "transits",
+        "kind": "choose",
+        "choice": "yes",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "predict-omega",
+        "kind": "choose",
+        "choice": "kept",
+        "prediction": true
+      },
+      {
+        "step": "edit-omega",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "impact-after",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "outcome",
+        "kind": "choose",
+        "choice": "kept",
+        "prediction": false,
+        "passed": true
+      },
+      {
+        "step": "restore",
+        "kind": "do",
+        "passed": true
+      },
+      {
+        "step": "chord",
+        "kind": "answer",
+        "typed": "1",
+        "passed": true,
+        "shown": false,
+        "expected": 1
+      },
+      {
+        "step": "flat",
+        "kind": "read"
+      },
+      {
+        "step": "limits",
+        "kind": "read"
+      }
+    ]
   }
 }

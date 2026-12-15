@@ -280,5 +280,181 @@
     },
     "records": {},
     "at": 9
+  },
+  "l3-mutual_advanced": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open": {
+        "passed": true
+      },
+      "inclination-b": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "inclination-c": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "predict": {
+        "choice": "same"
+      },
+      "between": {
+        "passed": true
+      },
+      "mutual": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "planes": {
+        "choice": "different",
+        "passed": true
+      },
+      "formula": {
+        "typed": "14.1",
+        "passed": true,
+        "expected": 14.1
+      },
+      "open-r3": {
+        "passed": true
+      },
+      "mutual-r3": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "flat-error": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "flat-enough": {
+        "choice": "yes",
+        "passed": true
+      }
+    },
+    "records": {},
+    "at": 12
+  },
+  "l3-eclipse_intro": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open-flat": {
+        "passed": true
+      },
+      "predict": {
+        "choice": "yes"
+      },
+      "open-tilted": {
+        "passed": true
+      },
+      "impact": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "eclipses": {
+        "choice": "yes",
+        "passed": true
+      },
+      "enlarged": {
+        "passed": true
+      },
+      "appears": {
+        "choice": "yes",
+        "passed": true
+      },
+      "open-slight": {
+        "passed": true
+      },
+      "impact-slight": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "eclipses-slight": {
+        "choice": "yes",
+        "passed": true
+      }
+    },
+    "records": {},
+    "at": 10
+  },
+  "l3-seen_advanced": {
+    "curriculum": "1.1.0",
+    "answers": {
+      "open-binary": {
+        "passed": true
+      },
+      "observe": {
+        "passed": true
+      },
+      "i-sky": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "predict-centre": {
+        "choice": "yes"
+      },
+      "major": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "minor": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "offset": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "centre": {
+        "choice": "yes",
+        "passed": true
+      },
+      "open-eclipse": {
+        "passed": true
+      },
+      "impact": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "transits": {
+        "choice": "yes",
+        "passed": true
+      },
+      "predict-omega": {
+        "choice": "kept"
+      },
+      "edit-omega": {
+        "passed": true
+      },
+      "impact-after": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      },
+      "outcome": {
+        "choice": "kept",
+        "passed": true
+      },
+      "restore": {
+        "passed": true
+      },
+      "chord": {
+        "typed": "1",
+        "passed": true,
+        "expected": 1
+      }
+    },
+    "records": {},
+    "at": 17
   }
 }

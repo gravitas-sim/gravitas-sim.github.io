@@ -417,7 +417,7 @@ test.describe('the 3-D lab’s guided investigations', () => {
       page.locator('#l3-guide-save').click(),
     ]);
     const r = JSON.parse(readFileSync(await d.path(), 'utf8'));
-    expect(r.curriculum).toBe('1.2.0');
+    expect(r.curriculum).toBe('1.3.0');
     expect(r.steps.at(-1)).toEqual({
       step: 'reflect',
       kind: 'explain',
@@ -494,10 +494,10 @@ test.describe('the 3-D lab’s guided investigations', () => {
     await next(page);
     await answer(page, '10');
     await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.locator('#l3-guide')).toContainText('step 3 of 13');
+    await expect(page.locator('#l3-guide')).toContainText('step 3 of 14');
     await expect(page.locator('#l3-guide-input')).toHaveValue('10');
     await page.locator('#l3-guide nav summary').click();
-    await page.locator('nav button[data-at="12"]').click();
+    await page.locator('nav button[data-at="13"]').click();
     await page.locator('#l3-guide-finish').click();
     await expect(title(page)).toHaveText('Your report');
     await page.locator('#l3-guide-name').fill('A. Student');
