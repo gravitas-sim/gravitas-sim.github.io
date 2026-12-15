@@ -36,6 +36,16 @@ const SIZES = [
   [375, 812],
 ];
 const LANGS = ['en', 'es'];
+// What CI runs: each surface at the desktop width in English and at the phone width in
+// Spanish (both widths, both languages, the longest words at the narrowest width).
+// GRAVITAS_SURFACE_ALL=1 runs all four combinations.
+const ALL = process.env.GRAVITAS_SURFACE_ALL === '1';
+const FULL = SIZES.flatMap(([w, h]) => LANGS.map(l => [w, h, l]));
+const SAMPLE = [
+  [1366, 800, 'en'],
+  [375, 812, 'es'],
+];
+const COMBOS = ALL ? FULL : SAMPLE;
 
 /** Wait until every finite animation and transition on the page has finished (a dialog fades in; contrast is read after). */
 const settled = page =>
@@ -350,116 +360,115 @@ const DIALOGS = [
   },
 ];
 
-for (const [width, height] of SIZES)
-  for (const lang of LANGS)
-    test.describe(`dialogs at ${width}x${height} in ${lang}`, () => {
-      test.setTimeout(120_000);
-      for (const d of DIALOGS) {
-        if (ONLY && !ONLY.has(d.id)) continue;
-        test(`${d.id}: focus in, modal, on the screen, big enough, closes and gives focus back`, async ({
-          page,
-          app,
-        }) => {
-          await page.setViewportSize({ width, height });
-          await page.addInitScript(l => {
-            try {
-              window.localStorage.setItem('gravitas_locale', l);
-              window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
-            } catch {
-              /* storage unavailable */
-            }
-          }, lang);
-          await app.boot({ url: d.boot ?? '/' });
-          await d.open(page, lang);
-          const dlg = page.locator(d.root);
-          await expect(dlg).toBeVisible();
-          // Let the dialog's own focus move and layout settle.
-          await page.evaluate(
-            () =>
-              new Promise(r =>
-                requestAnimationFrame(() => requestAnimationFrame(r))
-              )
-          );
-          await settled(page);
-          // Focus moves into a dialog as it opens: wait for it, not for a time.
-          if (!d.nonModal)
-            await expect
-              .poll(() =>
-                page.evaluate(
-                  root =>
-                    Boolean(
-                      document.activeElement?.closest('[role=dialog],dialog') ??
-                      document
-                        .querySelector(root)
-                        ?.contains(document.activeElement)
-                    ),
-                  d.root
-                )
-              )
-              .toBe(true);
-          const m = await page.evaluate(inspect, d.root);
-          expect(m.focusInside, `focus is inside (on ${m.focusOn})`).toBe(true);
-          if (d.nonModal)
-            expect(m.modalAttr, 'it says it is not modal').toBe('false');
-          else expect(m.modal, 'it is a modal').toBe(true);
-          expect(m.sideways, 'the page scrolls sideways').toBe(false);
-          expect(
-            m.box.left,
-            'it starts inside the window'
-          ).toBeGreaterThanOrEqual(-1);
-          expect(m.box.right, 'it ends inside the window').toBeLessThanOrEqual(
-            m.win.w + 1
-          );
-          expect(m.small, 'controls under 24 px').toEqual([]);
-          const held = await page.evaluateHandle(() => document.activeElement);
-          const axe = await new AxeBuilder({ page })
-            .include(d.root)
-            .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-            .analyze();
-          expect(axe.violations.map(v => `${v.id}: ${v.help}`)).toEqual([]);
-          if (WRITE) {
-            mkdirSync(CAPTURES, { recursive: true });
-            await page.screenshot({
-              path: `${CAPTURES}/${d.id}-${width}x${height}-${lang}.jpg`,
-              type: 'jpeg',
-              quality: 55,
-            });
+for (const [width, height, lang] of COMBOS)
+  test.describe(`dialogs at ${width}x${height} in ${lang}`, () => {
+    test.setTimeout(120_000);
+    for (const d of DIALOGS) {
+      if (ONLY && !ONLY.has(d.id)) continue;
+      test(`${d.id}: focus in, modal, on the screen, big enough, closes and gives focus back`, async ({
+        page,
+        app,
+      }) => {
+        await page.setViewportSize({ width, height });
+        await page.addInitScript(l => {
+          try {
+            window.localStorage.setItem('gravitas_locale', l);
+            window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
+          } catch {
+            /* storage unavailable */
           }
-          // Axe and a screenshot can move focus off the element the walk had it on.
-          await held.evaluate(e => e?.focus?.());
-          await page.keyboard.press('Escape');
-          await expect(dlg).toBeHidden();
-          const where = () =>
-            page.evaluate(() => {
-              const a = document.activeElement;
-              return a && a !== document.body
-                ? `${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''}`
-                : 'body';
-            });
-          // Focus is given back as the dialog finishes closing: wait for it to land.
-          if (d.opener)
-            await expect
-              .poll(where, {
-                message: 'focus is back on the opener or on the menu button',
-                timeout: 5000,
-              })
-              .toMatch(new RegExp(`#(mobileMenuToggle|${d.opener.slice(1)})$`));
-          const back = await where();
-          remember(`${d.id}-${width}x${height}-${lang}`, {
-            dialog: d.id,
-            viewport: `${width}x${height}`,
-            locale: lang,
-            focusOn: m.focusOn,
-            controls: m.controls,
-            smallControls: m.small.length,
-            box: m.box,
-            backgroundInert: m.backgroundInert,
-            focusAfterEscape: back,
-            axeViolations: axe.violations.length,
+        }, lang);
+        await app.boot({ url: d.boot ?? '/' });
+        await d.open(page, lang);
+        const dlg = page.locator(d.root);
+        await expect(dlg).toBeVisible();
+        // Let the dialog's own focus move and layout settle.
+        await page.evaluate(
+          () =>
+            new Promise(r =>
+              requestAnimationFrame(() => requestAnimationFrame(r))
+            )
+        );
+        await settled(page);
+        // Focus moves into a dialog as it opens: wait for it, not for a time.
+        if (!d.nonModal)
+          await expect
+            .poll(() =>
+              page.evaluate(
+                root =>
+                  Boolean(
+                    document.activeElement?.closest('[role=dialog],dialog') ??
+                    document
+                      .querySelector(root)
+                      ?.contains(document.activeElement)
+                  ),
+                d.root
+              )
+            )
+            .toBe(true);
+        const m = await page.evaluate(inspect, d.root);
+        expect(m.focusInside, `focus is inside (on ${m.focusOn})`).toBe(true);
+        if (d.nonModal)
+          expect(m.modalAttr, 'it says it is not modal').toBe('false');
+        else expect(m.modal, 'it is a modal').toBe(true);
+        expect(m.sideways, 'the page scrolls sideways').toBe(false);
+        expect(
+          m.box.left,
+          'it starts inside the window'
+        ).toBeGreaterThanOrEqual(-1);
+        expect(m.box.right, 'it ends inside the window').toBeLessThanOrEqual(
+          m.win.w + 1
+        );
+        expect(m.small, 'controls under 24 px').toEqual([]);
+        const held = await page.evaluateHandle(() => document.activeElement);
+        const axe = await new AxeBuilder({ page })
+          .include(d.root)
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+          .analyze();
+        expect(axe.violations.map(v => `${v.id}: ${v.help}`)).toEqual([]);
+        if (WRITE) {
+          mkdirSync(CAPTURES, { recursive: true });
+          await page.screenshot({
+            path: `${CAPTURES}/${d.id}-${width}x${height}-${lang}.jpg`,
+            type: 'jpeg',
+            quality: 55,
           });
+        }
+        // Axe and a screenshot can move focus off the element the walk had it on.
+        await held.evaluate(e => e?.focus?.());
+        await page.keyboard.press('Escape');
+        await expect(dlg).toBeHidden();
+        const where = () =>
+          page.evaluate(() => {
+            const a = document.activeElement;
+            return a && a !== document.body
+              ? `${a.tagName.toLowerCase()}${a.id ? `#${a.id}` : ''}`
+              : 'body';
+          });
+        // Focus is given back as the dialog finishes closing: wait for it to land.
+        if (d.opener)
+          await expect
+            .poll(where, {
+              message: 'focus is back on the opener or on the menu button',
+              timeout: 5000,
+            })
+            .toMatch(new RegExp(`#(mobileMenuToggle|${d.opener.slice(1)})$`));
+        const back = await where();
+        remember(`${d.id}-${width}x${height}-${lang}`, {
+          dialog: d.id,
+          viewport: `${width}x${height}`,
+          locale: lang,
+          focusOn: m.focusOn,
+          controls: m.controls,
+          smallControls: m.small.length,
+          box: m.box,
+          backgroundInert: m.backgroundInert,
+          focusAfterEscape: back,
+          axeViolations: axe.violations.length,
         });
-      }
-    });
+      });
+    }
+  });
 
 // -----------------------------------------------------------------------------
 // The two presentation modes (css/presentation.css): embed and lecture
@@ -516,236 +525,229 @@ const contrast = () => {
   return out;
 };
 
-for (const [width, height] of SIZES)
-  for (const lang of LANGS) {
-    test(`embed mode at ${width}x${height} in ${lang}: it fills the frame, its one control is reached by Tab and reads`, async ({
-      page,
-      app,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await page.addInitScript(l => {
-        try {
-          window.localStorage.setItem('gravitas_locale', l);
-        } catch {
-          /* storage unavailable */
-        }
-      }, lang);
-      await app.boot({ url: '/?embed=1' });
-      await expect(page.locator('#embedOpenFull')).toBeVisible();
-      const geo = await page.evaluate(() => ({
-        sideways: document.documentElement.scrollWidth > innerWidth + 1,
-        tall: document.documentElement.scrollHeight > innerHeight + 1,
-        canvas: (() => {
-          const r = document
-            .getElementById('simulationCanvas')
-            .getBoundingClientRect();
-          return { w: Math.round(r.width), h: Math.round(r.height) };
-        })(),
-      }));
-      expect(geo.sideways, 'sideways scroll').toBe(false);
-      expect(geo.tall, 'vertical scroll').toBe(false);
-      expect(geo.canvas.w, 'the canvas fills the width').toBeGreaterThanOrEqual(
-        width - 2
-      );
-      // The keyboard path: Tab reaches the open-in-full link, then the figure's controls; Enter on the link leaves.
-      await page.keyboard.press('Tab');
-      const first = await page.evaluate(
-        () => document.activeElement?.id || document.activeElement?.tagName
-      );
-      const low = (await page.evaluate(contrast)).filter(c => c.ratio < c.need);
-      expect(low, 'text under its contrast minimum').toEqual([]);
-      if (WRITE) {
-        mkdirSync(CAPTURES, { recursive: true });
-        await page.screenshot({
-          path: `${CAPTURES}/mode-embed-${width}x${height}-${lang}.jpg`,
-          type: 'jpeg',
-          quality: 55,
-        });
+for (const [width, height, lang] of COMBOS) {
+  test(`embed mode at ${width}x${height} in ${lang}: it fills the frame, its one control is reached by Tab and reads`, async ({
+    page,
+    app,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(l => {
+      try {
+        window.localStorage.setItem('gravitas_locale', l);
+      } catch {
+        /* storage unavailable */
       }
-      remember(`mode-embed-${width}x${height}-${lang}`, {
-        mode: 'embed',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        canvas: geo.canvas,
-        firstTab: first,
-        textsChecked: (await page.evaluate(contrast)).length,
+    }, lang);
+    await app.boot({ url: '/?embed=1' });
+    await expect(page.locator('#embedOpenFull')).toBeVisible();
+    const geo = await page.evaluate(() => ({
+      sideways: document.documentElement.scrollWidth > innerWidth + 1,
+      tall: document.documentElement.scrollHeight > innerHeight + 1,
+      canvas: (() => {
+        const r = document
+          .getElementById('simulationCanvas')
+          .getBoundingClientRect();
+        return { w: Math.round(r.width), h: Math.round(r.height) };
+      })(),
+    }));
+    expect(geo.sideways, 'sideways scroll').toBe(false);
+    expect(geo.tall, 'vertical scroll').toBe(false);
+    expect(geo.canvas.w, 'the canvas fills the width').toBeGreaterThanOrEqual(
+      width - 2
+    );
+    // The keyboard path: Tab reaches the open-in-full link, then the figure's controls; Enter on the link leaves.
+    await page.keyboard.press('Tab');
+    const first = await page.evaluate(
+      () => document.activeElement?.id || document.activeElement?.tagName
+    );
+    const low = (await page.evaluate(contrast)).filter(c => c.ratio < c.need);
+    expect(low, 'text under its contrast minimum').toEqual([]);
+    if (WRITE) {
+      mkdirSync(CAPTURES, { recursive: true });
+      await page.screenshot({
+        path: `${CAPTURES}/mode-embed-${width}x${height}-${lang}.jpg`,
+        type: 'jpeg',
+        quality: 55,
       });
+    }
+    remember(`mode-embed-${width}x${height}-${lang}`, {
+      mode: 'embed',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      canvas: geo.canvas,
+      firstTab: first,
+      textsChecked: (await page.evaluate(contrast)).length,
     });
+  });
 
-    test(`lecture mode at ${width}x${height} in ${lang}: contrast, keys in and out`, async ({
-      page,
-      app,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await page.addInitScript(l => {
-        try {
-          window.localStorage.setItem('gravitas_locale', l);
-          window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
-        } catch {
-          /* storage unavailable */
-        }
-      }, lang);
-      await app.boot();
-      await page.keyboard.press('v');
-      await expect
-        .poll(() =>
-          page.evaluate(() => document.body.getAttribute('data-presentation'))
-        )
-        .toBe('lecture');
-      await page.evaluate(
-        () =>
-          new Promise(r =>
-            requestAnimationFrame(() => requestAnimationFrame(r))
-          )
-      );
-      await settled(page);
-      const rows = await page.evaluate(contrast);
-      const low = rows.filter(c => c.ratio < c.need);
-      expect(low, 'text under its contrast minimum').toEqual([]);
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth > innerWidth + 1
-        ),
-        'sideways scroll'
-      ).toBe(false);
-      if (WRITE) {
-        mkdirSync(CAPTURES, { recursive: true });
-        await page.screenshot({
-          path: `${CAPTURES}/mode-lecture-${width}x${height}-${lang}.jpg`,
-          type: 'jpeg',
-          quality: 55,
-        });
+  test(`lecture mode at ${width}x${height} in ${lang}: contrast, keys in and out`, async ({
+    page,
+    app,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(l => {
+      try {
+        window.localStorage.setItem('gravitas_locale', l);
+        window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
+      } catch {
+        /* storage unavailable */
       }
-      await page.keyboard.press('Escape');
-      await expect
-        .poll(() =>
-          page.evaluate(() => document.body.getAttribute('data-presentation'))
-        )
-        .not.toBe('lecture');
-      remember(`mode-lecture-${width}x${height}-${lang}`, {
-        mode: 'lecture',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        textsChecked: rows.length,
-        lowestContrast: Math.min(...rows.map(r => r.ratio)),
+    }, lang);
+    await app.boot();
+    await page.keyboard.press('v');
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.body.getAttribute('data-presentation'))
+      )
+      .toBe('lecture');
+    await page.evaluate(
+      () =>
+        new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))
+    );
+    await settled(page);
+    const rows = await page.evaluate(contrast);
+    const low = rows.filter(c => c.ratio < c.need);
+    expect(low, 'text under its contrast minimum').toEqual([]);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth > innerWidth + 1
+      ),
+      'sideways scroll'
+    ).toBe(false);
+    if (WRITE) {
+      mkdirSync(CAPTURES, { recursive: true });
+      await page.screenshot({
+        path: `${CAPTURES}/mode-lecture-${width}x${height}-${lang}.jpg`,
+        type: 'jpeg',
+        quality: 55,
       });
+    }
+    await page.keyboard.press('Escape');
+    await expect
+      .poll(() =>
+        page.evaluate(() => document.body.getAttribute('data-presentation'))
+      )
+      .not.toBe('lecture');
+    remember(`mode-lecture-${width}x${height}-${lang}`, {
+      mode: 'lecture',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      textsChecked: rows.length,
+      lowestContrast: Math.min(...rows.map(r => r.ratio)),
     });
-  }
+  });
+}
 
 // -----------------------------------------------------------------------------
 // The shell regions every stamped page carries: navigation, footer, offline note
 // -----------------------------------------------------------------------------
 
-for (const [width, height] of SIZES)
-  for (const lang of LANGS)
-    test(`the shell's navigation, footer and offline note at ${width}x${height} in ${lang}`, async ({
-      page,
-      context,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await page.route(/\.(webp|png|jpg|svg)$/, route =>
-        route.fulfill({ status: 200, contentType: 'image/webp', body: '' })
-      );
-      await page.addInitScript(l => {
-        try {
-          window.localStorage.setItem('gravitas_locale', l);
-        } catch {
-          /* storage unavailable */
-        }
-      }, lang);
-      await page.goto('/library/', { waitUntil: 'load' });
-      await expect(page.locator('#gs-nav')).toBeAttached();
-      // Navigation: the first Tab stop is the skip link; the destinations are
-      // reached by Tab, the current one is marked, and none is under 24 px.
-      await page.keyboard.press('Tab');
-      const firstStop = await page.evaluate(
-        () =>
-          document.activeElement?.className || document.activeElement?.tagName
-      );
-      const nav = await page.evaluate(() => {
-        const n = document.getElementById('gs-nav');
-        const links = [...n.querySelectorAll('a')];
-        const shown = links.filter(a => a.getBoundingClientRect().width > 0);
-        const toggle = document.querySelector(
-          '.gs-menu, [aria-controls=gs-nav]'
-        );
-        return {
-          links: links.length,
-          visibleLinks: shown.length,
-          current: links.filter(a => a.getAttribute('aria-current')).length,
-          small: shown.filter(a => {
-            const b = a.getBoundingClientRect();
-            return b.width < 24 || b.height < 24;
-          }).length,
-          menuToggle: Boolean(toggle),
-          sideways: document.documentElement.scrollWidth > innerWidth + 1,
-        };
-      });
-      expect(nav.links, 'the five destinations').toBe(5);
-      expect(nav.current, 'one marked current').toBe(1);
-      expect(nav.small, 'destinations under 24 px').toBe(0);
-      expect(nav.sideways).toBe(false);
-      await capture(page, 'region-navigation', lang);
-      // Footer: the links the shell stamps, each a real target.
-      const foot = await page.evaluate(() => {
-        const f = document.querySelector('.gs-foot');
-        f.scrollIntoView();
-        const links = [...f.querySelectorAll('a')];
-        const rects = links.map(e => ({ e, b: e.getBoundingClientRect() }));
-        const hits = (cx, cy, b) => {
-          const dx = Math.max(b.left - cx, 0, cx - b.right);
-          const dy = Math.max(b.top - cy, 0, cy - b.bottom);
-          return dx * dx + dy * dy < 144;
-        };
-        return {
-          links: links.map(a => a.getAttribute('href')),
-          heights: links.map(a => Math.round(a.getBoundingClientRect().height)),
-          small: rects
-            .filter(({ e, b }) => {
-              if (b.width >= 24 && b.height >= 24) return false;
-              const cx = b.left + b.width / 2;
-              const cy = b.top + b.height / 2;
-              return rects.some(o => o.e !== e && hits(cx, cy, o.b));
-            })
-            .map(({ e }) => e.getAttribute('href')),
-          inside: f.getBoundingClientRect().right <= innerWidth + 1,
-        };
-      });
-      expect(foot.links.length).toBeGreaterThanOrEqual(3);
-      expect(foot.small, 'footer links under 24 px tall').toEqual([]);
-      expect(foot.inside).toBe(true);
-      await capture(page, 'region-footer', lang);
-      // The offline note: said once, inside the window, with a way to dismiss it.
-      await context.setOffline(true);
-      const box = page.locator('.gs-offline-box');
-      await expect(box).toBeVisible();
-      const note = await box.evaluate(el => {
-        const b = el.getBoundingClientRect();
-        return {
-          left: Math.round(b.left),
-          right: Math.round(b.right),
-          bottom: Math.round(b.bottom),
-          win: innerWidth,
-          dismiss: Boolean(el.querySelector('button')),
-        };
-      });
-      expect(note.left).toBeGreaterThanOrEqual(-1);
-      expect(note.right).toBeLessThanOrEqual(note.win + 1);
-      expect(note.dismiss).toBe(true);
-      await capture(page, 'region-offline-notice', lang);
-      await page.keyboard.press('Escape');
-      await expect(box).toHaveCount(0);
-      await context.setOffline(false);
-      remember(`regions-${width}x${height}-${lang}`, {
-        regions: 'navigation, footer, offline notice',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        firstTabStop: firstStop,
-        nav,
-        footerLinks: foot.links.length,
-        offlineNote: note,
-      });
+for (const [width, height, lang] of COMBOS)
+  test(`the shell's navigation, footer and offline note at ${width}x${height} in ${lang}`, async ({
+    page,
+    context,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.route(/\.(webp|png|jpg|svg)$/, route =>
+      route.fulfill({ status: 200, contentType: 'image/webp', body: '' })
+    );
+    await page.addInitScript(l => {
+      try {
+        window.localStorage.setItem('gravitas_locale', l);
+      } catch {
+        /* storage unavailable */
+      }
+    }, lang);
+    await page.goto('/library/', { waitUntil: 'load' });
+    await expect(page.locator('#gs-nav')).toBeAttached();
+    // Navigation: the first Tab stop is the skip link; the destinations are
+    // reached by Tab, the current one is marked, and none is under 24 px.
+    await page.keyboard.press('Tab');
+    const firstStop = await page.evaluate(
+      () => document.activeElement?.className || document.activeElement?.tagName
+    );
+    const nav = await page.evaluate(() => {
+      const n = document.getElementById('gs-nav');
+      const links = [...n.querySelectorAll('a')];
+      const shown = links.filter(a => a.getBoundingClientRect().width > 0);
+      const toggle = document.querySelector('.gs-menu, [aria-controls=gs-nav]');
+      return {
+        links: links.length,
+        visibleLinks: shown.length,
+        current: links.filter(a => a.getAttribute('aria-current')).length,
+        small: shown.filter(a => {
+          const b = a.getBoundingClientRect();
+          return b.width < 24 || b.height < 24;
+        }).length,
+        menuToggle: Boolean(toggle),
+        sideways: document.documentElement.scrollWidth > innerWidth + 1,
+      };
     });
+    expect(nav.links, 'the five destinations').toBe(5);
+    expect(nav.current, 'one marked current').toBe(1);
+    expect(nav.small, 'destinations under 24 px').toBe(0);
+    expect(nav.sideways).toBe(false);
+    await capture(page, 'region-navigation', lang);
+    // Footer: the links the shell stamps, each a real target.
+    const foot = await page.evaluate(() => {
+      const f = document.querySelector('.gs-foot');
+      f.scrollIntoView();
+      const links = [...f.querySelectorAll('a')];
+      const rects = links.map(e => ({ e, b: e.getBoundingClientRect() }));
+      const hits = (cx, cy, b) => {
+        const dx = Math.max(b.left - cx, 0, cx - b.right);
+        const dy = Math.max(b.top - cy, 0, cy - b.bottom);
+        return dx * dx + dy * dy < 144;
+      };
+      return {
+        links: links.map(a => a.getAttribute('href')),
+        heights: links.map(a => Math.round(a.getBoundingClientRect().height)),
+        small: rects
+          .filter(({ e, b }) => {
+            if (b.width >= 24 && b.height >= 24) return false;
+            const cx = b.left + b.width / 2;
+            const cy = b.top + b.height / 2;
+            return rects.some(o => o.e !== e && hits(cx, cy, o.b));
+          })
+          .map(({ e }) => e.getAttribute('href')),
+        inside: f.getBoundingClientRect().right <= innerWidth + 1,
+      };
+    });
+    expect(foot.links.length).toBeGreaterThanOrEqual(3);
+    expect(foot.small, 'footer links under 24 px tall').toEqual([]);
+    expect(foot.inside).toBe(true);
+    await capture(page, 'region-footer', lang);
+    // The offline note: said once, inside the window, with a way to dismiss it.
+    await context.setOffline(true);
+    const box = page.locator('.gs-offline-box');
+    await expect(box).toBeVisible();
+    const note = await box.evaluate(el => {
+      const b = el.getBoundingClientRect();
+      return {
+        left: Math.round(b.left),
+        right: Math.round(b.right),
+        bottom: Math.round(b.bottom),
+        win: innerWidth,
+        dismiss: Boolean(el.querySelector('button')),
+      };
+    });
+    expect(note.left).toBeGreaterThanOrEqual(-1);
+    expect(note.right).toBeLessThanOrEqual(note.win + 1);
+    expect(note.dismiss).toBe(true);
+    await capture(page, 'region-offline-notice', lang);
+    await page.keyboard.press('Escape');
+    await expect(box).toHaveCount(0);
+    await context.setOffline(false);
+    remember(`regions-${width}x${height}-${lang}`, {
+      regions: 'navigation, footer, offline notice',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      firstTabStop: firstStop,
+      nav,
+      footerLinks: foot.links.length,
+      offlineNote: note,
+    });
+  });
 
 // -----------------------------------------------------------------------------
 // Routes that have a surface of their own: the assignment builder and its roster,
@@ -768,134 +770,133 @@ const geometry = firstControl => {
   };
 };
 
-for (const [width, height] of SIZES)
-  for (const lang of LANGS) {
-    const seed = page =>
-      page.addInitScript(l => {
-        try {
-          window.localStorage.setItem('gravitas_locale', l);
-          window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
-        } catch {
-          /* storage unavailable */
-        }
-      }, lang);
-    const shoot = async (page, name) => {
-      if (!WRITE) return;
-      mkdirSync(CAPTURES, { recursive: true });
-      await page.screenshot({
-        path: `${CAPTURES}/${name}-${width}x${height}-${lang}.jpg`,
-        type: 'jpeg',
-        quality: 55,
-      });
-    };
+for (const [width, height, lang] of COMBOS) {
+  const seed = page =>
+    page.addInitScript(l => {
+      try {
+        window.localStorage.setItem('gravitas_locale', l);
+        window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
+      } catch {
+        /* storage unavailable */
+      }
+    }, lang);
+  const shoot = async (page, name) => {
+    if (!WRITE) return;
+    mkdirSync(CAPTURES, { recursive: true });
+    await page.screenshot({
+      path: `${CAPTURES}/${name}-${width}x${height}-${lang}.jpg`,
+      type: 'jpeg',
+      quality: 55,
+    });
+  };
 
-    test(`the assignment builder and its roster at ${width}x${height} in ${lang}`, async ({
+  test(`the assignment builder and its roster at ${width}x${height} in ${lang}`, async ({
+    page,
+    app,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await seed(page);
+    await app.boot({ url: '/?assign=keplers-laws' });
+    await expect(page.locator('#assignmentBuilder')).toBeVisible({
+      timeout: 30_000,
+    });
+    await expect(page.locator('.assignment-step').first()).toBeVisible();
+    const g = await page.evaluate(geometry, '#assignName');
+    expect(g.sideways, 'sideways scroll').toBe(false);
+    await shoot(page, 'route-assign');
+    // The roster tags the link the builder makes, and the link opens the lesson under it.
+    await page.locator('#assignName').fill('Week 1');
+    await page.locator('#assignRoster').fill('PHYS 101');
+    await page.locator('#assignIntro').fill('Do these before Friday.');
+    await page.locator('#assignAll').click();
+    await page.locator('#assignBuild').scrollIntoViewIfNeeded();
+    await page.locator('#assignBuild').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#assignLink')).not.toHaveValue('', {
+      timeout: 30_000,
+    });
+    const link = await page.locator('#assignLink').inputValue();
+    expect(link).toMatch(/roster=PHYS(\+|%20)101/);
+    await shoot(page, 'route-assign-roster');
+    remember(`route-assign-${width}x${height}-${lang}`, {
+      route: 'assign',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      ...g,
+      linkHasRoster: true,
+    });
+  });
+
+  // The links do not depend on the window, so they run at the desktop width only.
+  if (width === 1366)
+    test(`the activity short links at ${width}x${height} in ${lang}: every activity in every format opens its lesson`, async ({
       page,
       app,
     }) => {
+      test.setTimeout(240_000);
       await page.setViewportSize({ width, height });
       await seed(page);
-      await app.boot({ url: '/?assign=keplers-laws' });
-      await expect(page.locator('#assignmentBuilder')).toBeVisible({
-        timeout: 30_000,
+      await app.boot();
+      const pairs = await page.evaluate(async () => {
+        const { allFormats } = await import('/js/data/activities.js');
+        return allFormats().map(f => `${f.activity.id}/${f.format.id}`);
       });
-      await expect(page.locator('.assignment-step').first()).toBeVisible();
-      const g = await page.evaluate(geometry, '#assignName');
-      expect(g.sideways, 'sideways scroll').toBe(false);
-      await shoot(page, 'route-assign');
-      // The roster tags the link the builder makes, and the link opens the lesson under it.
-      await page.locator('#assignName').fill('Week 1');
-      await page.locator('#assignRoster').fill('PHYS 101');
-      await page.locator('#assignIntro').fill('Do these before Friday.');
-      await page.locator('#assignAll').click();
-      await page.locator('#assignBuild').scrollIntoViewIfNeeded();
-      await page.locator('#assignBuild').focus();
-      await page.keyboard.press('Enter');
-      await expect(page.locator('#assignLink')).not.toHaveValue('', {
-        timeout: 30_000,
-      });
-      const link = await page.locator('#assignLink').inputValue();
-      expect(link).toMatch(/roster=PHYS(\+|%20)101/);
-      await shoot(page, 'route-assign-roster');
-      remember(`route-assign-${width}x${height}-${lang}`, {
-        route: 'assign',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        ...g,
-        linkHasRoster: true,
-      });
-    });
-
-    // The links do not depend on the window, so they run at the desktop width only.
-    if (width === 1366)
-      test(`the activity short links at ${width}x${height} in ${lang}: every activity in every format opens its lesson`, async ({
-        page,
-        app,
-      }) => {
-        test.setTimeout(240_000);
-        await page.setViewportSize({ width, height });
-        await seed(page);
-        await app.boot();
-        const pairs = await page.evaluate(async () => {
-          const { allFormats } = await import('/js/data/activities.js');
-          return allFormats().map(f => `${f.activity.id}/${f.format.id}`);
-        });
-        expect(pairs.length).toBeGreaterThan(3);
-        for (const pair of pairs) {
-          await page.evaluate(p => {
-            window.location.hash = `#activity=${p}`;
-          }, pair);
-          await page.waitForFunction(
-            () => {
-              const panel = document.getElementById('investigationPanel');
-              return panel && !panel.classList.contains('hidden');
-            },
-            null,
-            { timeout: 30_000 }
-          );
-          await expect(page.locator('#investigationTitle')).not.toBeEmpty();
-          await page.evaluate(() => {
-            window.location.hash = '';
-          });
-          await page.reload({ waitUntil: 'domcontentloaded' });
-          await page.waitForFunction(() => window.splashScreenEnded === true);
-        }
+      expect(pairs.length).toBeGreaterThan(3);
+      for (const pair of pairs) {
+        await page.evaluate(p => {
+          window.location.hash = `#activity=${p}`;
+        }, pair);
+        await page.waitForFunction(
+          () => {
+            const panel = document.getElementById('investigationPanel');
+            return panel && !panel.classList.contains('hidden');
+          },
+          null,
+          { timeout: 30_000 }
+        );
+        await expect(page.locator('#investigationTitle')).not.toBeEmpty();
         await page.evaluate(() => {
-          window.location.hash = `#activity=${'orbital-speed/guided'}`;
+          window.location.hash = '';
         });
-        await expect(page.locator('#investigationPanel')).toBeVisible();
-        await shoot(page, 'route-activity');
-        remember(`route-activity-${width}x${height}-${lang}`, {
-          route: 'activity',
-          viewport: `${width}x${height}`,
-          locale: lang,
-          pairsOpened: pairs.length,
-        });
+        await page.reload({ waitUntil: 'domcontentloaded' });
+        await page.waitForFunction(() => window.splashScreenEnded === true);
+      }
+      await page.evaluate(() => {
+        window.location.hash = `#activity=${'orbital-speed/guided'}`;
       });
-
-    test(`the laboratory address at ${width}x${height} in ${lang}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await seed(page);
-      await page.goto('/experiments/?lab=gravity-assist-heliocentric', {
-        waitUntil: 'domcontentloaded',
-      });
-      await expect(page.locator('#xpScenario')).toHaveValue(
-        'gravity-assist-heliocentric'
-      );
-      await expect(page.locator('#xpRun')).toBeEnabled({ timeout: 30_000 });
-      const g = await page.evaluate(geometry, '#xpRun');
-      expect(g.sideways, 'sideways scroll').toBe(false);
-      await shoot(page, 'route-experiments-lab');
-      remember(`route-experiments-lab-${width}x${height}-${lang}`, {
-        route: 'experiments-lab and quality',
+      await expect(page.locator('#investigationPanel')).toBeVisible();
+      await shoot(page, 'route-activity');
+      remember(`route-activity-${width}x${height}-${lang}`, {
+        route: 'activity',
         viewport: `${width}x${height}`,
         locale: lang,
-        ...g,
+        pairsOpened: pairs.length,
       });
     });
-  }
+
+  test(`the laboratory address at ${width}x${height} in ${lang}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await seed(page);
+    await page.goto('/experiments/?lab=gravity-assist-heliocentric', {
+      waitUntil: 'domcontentloaded',
+    });
+    await expect(page.locator('#xpScenario')).toHaveValue(
+      'gravity-assist-heliocentric'
+    );
+    await expect(page.locator('#xpRun')).toBeEnabled({ timeout: 30_000 });
+    const g = await page.evaluate(geometry, '#xpRun');
+    expect(g.sideways, 'sideways scroll').toBe(false);
+    await shoot(page, 'route-experiments-lab');
+    remember(`route-experiments-lab-${width}x${height}-${lang}`, {
+      route: 'experiments-lab and quality',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      ...g,
+    });
+  });
+}
 
 // -----------------------------------------------------------------------------
 // The Library's collections, walked by keyboard: save an item, find it under "Your
@@ -903,57 +904,56 @@ for (const [width, height] of SIZES)
 // by the teaching-kit.collections state of e2e/a11ySweep.spec.js)
 // -----------------------------------------------------------------------------
 
-for (const [width, height] of SIZES)
-  for (const lang of LANGS)
-    test(`saved items by keyboard at ${width}x${height} in ${lang}`, async ({
-      page,
-    }) => {
-      await page.setViewportSize({ width, height });
-      await page.addInitScript(l => {
-        try {
-          window.localStorage.setItem('gravitas_locale', l);
-          window.localStorage.setItem('gravitas_welcome_seen_v1', '1');
-        } catch {
-          /* storage unavailable */
-        }
-      }, lang);
-      await page.goto('/library/?item=investigation:keplers-laws', {
-        waitUntil: 'domcontentloaded',
-      });
-      await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
-        timeout: 30_000,
-      });
-      const save = page.locator('[data-save]');
-      await save.focus();
-      await page.keyboard.press('Enter');
-      await expect(save).toHaveAttribute('aria-pressed', 'true');
-      await page.goto('/library/', { waitUntil: 'domcontentloaded' });
-      await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
-        timeout: 30_000,
-      });
-      const block = page.locator('#libCollections');
-      await expect(block).toBeVisible();
-      const geo = await block.evaluate(el => {
-        const b = el.getBoundingClientRect();
-        return {
-          top: Math.round(b.top + scrollY),
-          height: Math.round(b.height),
-          sideways: document.documentElement.scrollWidth > innerWidth + 1,
-          small: [...el.querySelectorAll('button, a')]
-            .filter(e => e.getBoundingClientRect().height < 24)
-            .map(e => e.textContent.trim().slice(0, 20)),
-        };
-      });
-      expect(geo.sideways).toBe(false);
-      expect(geo.small).toEqual([]);
-      await capture(page, 'mode-library-collections', lang);
-      await block.locator('[data-remove]').focus();
-      await page.keyboard.press('Enter');
-      await expect(block).toBeHidden();
-      remember(`mode-library-collections-${width}x${height}-${lang}`, {
-        mode: 'library collections',
-        viewport: `${width}x${height}`,
-        locale: lang,
-        ...geo,
-      });
+for (const [width, height, lang] of COMBOS)
+  test(`saved items by keyboard at ${width}x${height} in ${lang}`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.addInitScript(l => {
+      try {
+        window.localStorage.setItem('gravitas_locale', l);
+        window.localStorage.setItem('gravitas_welcome_seen_v1', '1');
+      } catch {
+        /* storage unavailable */
+      }
+    }, lang);
+    await page.goto('/library/?item=investigation:keplers-laws', {
+      waitUntil: 'domcontentloaded',
     });
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
+      timeout: 30_000,
+    });
+    const save = page.locator('[data-save]');
+    await save.focus();
+    await page.keyboard.press('Enter');
+    await expect(save).toHaveAttribute('aria-pressed', 'true');
+    await page.goto('/library/', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
+      timeout: 30_000,
+    });
+    const block = page.locator('#libCollections');
+    await expect(block).toBeVisible();
+    const geo = await block.evaluate(el => {
+      const b = el.getBoundingClientRect();
+      return {
+        top: Math.round(b.top + scrollY),
+        height: Math.round(b.height),
+        sideways: document.documentElement.scrollWidth > innerWidth + 1,
+        small: [...el.querySelectorAll('button, a')]
+          .filter(e => e.getBoundingClientRect().height < 24)
+          .map(e => e.textContent.trim().slice(0, 20)),
+      };
+    });
+    expect(geo.sideways).toBe(false);
+    expect(geo.small).toEqual([]);
+    await capture(page, 'mode-library-collections', lang);
+    await block.locator('[data-remove]').focus();
+    await page.keyboard.press('Enter');
+    await expect(block).toBeHidden();
+    remember(`mode-library-collections-${width}x${height}-${lang}`, {
+      mode: 'library collections',
+      viewport: `${width}x${height}`,
+      locale: lang,
+      ...geo,
+    });
+  });

@@ -28,6 +28,8 @@
 //   GRAVITAS_LESSON_SIZE=1366x800    one window (default 1366x800; 375x812 is
 //                                    the phone)
 //   GRAVITAS_LESSON_ONLY=a,b         a few lessons while editing
+//   GRAVITAS_LESSON_ALL=1            every lesson of the manifest and every retired link (CI runs a
+//                                    sample that touches every lesson family and both languages)
 //   GRAVITAS_LESSON_FULL=1           walk the ending in Spanish for every lesson
 //                                    (by default only where a question is stated)
 // =============================================================================
@@ -35,12 +37,53 @@
 /* global innerWidth, innerHeight */
 import { test, expect } from './fixtures.js';
 import { MANIFEST } from '../js/data/investigations/manifest.js';
+import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { RETIRED_INVESTIGATIONS } from '../js/data/retiredInvestigations.js';
 
 const LANGS = (process.env.GRAVITAS_LESSON_LANGS || 'en,es').split(',');
 const [WIDTH, HEIGHT] = (process.env.GRAVITAS_LESSON_SIZE || '1366x800')
   .split('x')
   .map(Number);
+const ALL = process.env.GRAVITAS_LESSON_ALL === '1';
+
+/**
+ * What CI runs: a deterministic sample that touches every lesson family (the first tag of a
+ * lesson) and both languages: each family's first lesson, the last lesson of each family of
+ * eight or more, and every lesson that states a question or a medium. GRAVITAS_LESSON_ALL=1
+ * runs the whole manifest, the four retired links and the Spanish endings in full.
+ */
+function sampled() {
+  const families = new Map();
+  for (const l of INVESTIGATIONS) {
+    const family = (l.tags ?? ['none'])[0];
+    if (!families.has(family)) families.set(family, []);
+    families.get(family).push(l.id);
+  }
+  const keep = new Set();
+  for (const ids of families.values()) {
+    keep.add(ids[0]);
+    if (ids.length >= 8) keep.add(ids.at(-1));
+  }
+  for (const l of INVESTIGATIONS) if (l.question || l.medium) keep.add(l.id);
+  return keep;
+}
+const SAMPLE = ALL ? null : sampled();
+// Spanish in the sample: each family's first lesson and every lesson that states a question or a medium.
+const SPANISH_SAMPLE = ALL
+  ? null
+  : new Set([
+      ...(function* () {
+        const seen = new Set();
+        for (const l of INVESTIGATIONS) {
+          const family = (l.tags ?? ['none'])[0];
+          if (!seen.has(family)) {
+            seen.add(family);
+            yield l.id;
+          }
+          if (l.question || l.medium) yield l.id;
+        }
+      })(),
+    ]);
 const ONLY = process.env.GRAVITAS_LESSON_ONLY
   ? new Set(process.env.GRAVITAS_LESSON_ONLY.split(','))
   : null;
@@ -153,6 +196,9 @@ test.setTimeout(120_000);
 for (const lang of LANGS)
   for (const entry of MANIFEST) {
     if (ONLY && !ONLY.has(entry.id)) continue;
+    if (SAMPLE && !SAMPLE.has(entry.id)) continue;
+    if (SPANISH_SAMPLE && lang === 'es' && !SPANISH_SAMPLE.has(entry.id))
+      continue;
     test(`${entry.id}: opens, places its scene and ends (${lang}, ${WIDTH}×${HEIGHT})`, async ({
       page,
     }) => {
@@ -207,7 +253,12 @@ for (const lang of LANGS)
 
       // The finish dialog's words are the same in both languages except where the lesson
       // states a question, so Spanish walks it only there (GRAVITAS_LESSON_FULL=1 walks all).
-      if (lang === 'es' && !f.question && !process.env.GRAVITAS_LESSON_FULL)
+      if (
+        lang === 'es' &&
+        !f.question &&
+        !ALL &&
+        !process.env.GRAVITAS_LESSON_FULL
+      )
         return;
 
       // --- Ends --------------------------------------------------------------
@@ -267,6 +318,12 @@ for (const lang of LANGS)
 for (const lang of LANGS)
   for (const [old, { to }] of Object.entries(RETIRED_INVESTIGATIONS)) {
     if (ONLY && !ONLY.has(old)) continue;
+    if (
+      SAMPLE &&
+      lang === 'es' &&
+      old !== Object.keys(RETIRED_INVESTIGATIONS)[0]
+    )
+      continue;
     test(`${old}: the retired link opens ${to} and says so (${lang}, ${WIDTH}×${HEIGHT})`, async ({
       page,
     }) => {
