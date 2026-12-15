@@ -118,10 +118,12 @@ export function fitValue(doc, name) {
  *             on the sky, or a crop of the column named whose ends are each
  *             in range
  *
- * A measured check's `params` name dotted paths too (`model.where.feh`).
+ * A measured check's `params` name dotted paths too (`model.where.feh`): a
+ * number, a `[lo, hi]`, or a list of such objects (any one will do); `apart`
+ * is explained in js/observatory/guides/populations.js.
  * @param {object} check - The step's check
  * @param {{source?: object, changes?: object[], nodes?: object[],
- *   fits?: object[]}} w - The workspace
+ *   fits?: object[], quantity?: Function}} w - The workspace
  * @param {object} targets - The suite's TARGETS
  * @returns {{ok: true, evidence: object|null, value: number|null} |
  *   {ok: false, why: string, vars?: object}}
@@ -146,16 +148,37 @@ export function evaluateCheck(check, w, targets) {
         };
   }
   if (check.kind === 'measured') {
-    const mine = (w.nodes || []).filter(
+    const sets = [].concat(check.params || {});
+    const ours = (w.nodes || []).filter(
       n =>
         n.tool === check.tool &&
         n.status === 'current' &&
-        n.input?.observation === id &&
-        Object.entries(check.params || {}).every(
-          ([k, v]) => at(n.params || {}, k) === v
-        )
+        n.input?.observation === id
     );
-    if (!mine.length) return { ok: false, why: 'noMeasurement' };
+    const listed = ours.filter(n =>
+      sets.some(set =>
+        Object.entries(set).every(([k, v]) =>
+          Array.isArray(v) ? within(at(n.params, k), v) : at(n.params, k) === v
+        )
+      )
+    );
+    const { of = [], by } = check.apart || {};
+    const mine = listed.filter(n =>
+      of.every(
+        s => n.quantities.find(q => q.id === by)?.value !== w.quantity?.(s, by)
+      )
+    );
+    if (!mine.length)
+      return {
+        ok: false,
+        why: !ours.length
+          ? 'noMeasurement'
+          : listed.length
+            ? 'sameRun'
+            : Array.isArray(check.params)
+              ? 'offList'
+              : 'noMeasurement',
+      };
     const n = mine.at(-1);
     const v = n.quantities.find(q => q.id === check.quantity)?.value;
     return within(v, check.within)
@@ -295,7 +318,8 @@ export function answerContext(source) {
       const e = source.evidence(id);
       if (!e) return source.values?.(id)?.[name] ?? null;
       if (e.quantities) {
-        const v = e.quantities.find(q => q.id === name)?.value;
+        const v =
+          e.quantities.find(q => q.id === name)?.value ?? at(e.params, name);
         return Number.isFinite(v) ? v : null;
       }
       if (e.op) return Number.isFinite(e[name]) ? e[name] : null;
@@ -348,6 +372,7 @@ export function answerKey(suite, run) {
               changes: run.changes?.[target] ?? [],
               nodes: run.nodes,
               fits: run.fits,
+              quantity: context.quantity,
             },
             suite.TARGETS
           );

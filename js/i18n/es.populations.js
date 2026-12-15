@@ -50,17 +50,22 @@ export const ES_POPULATIONS = {
   'gd.show.fehLee': 'El procesado de SEGUE en 2008 (DR6)',
   'gd.show.fehHigh': 'Espectros ópticos de alta resolución',
   'gd.show.fehApogee': 'Los espectros infrarrojos de APOGEE',
-  'gd.show.fit.mid': 'Tu comparación con [Fe/H] {feh}',
-  'gd.show.fit.solar': 'Tu comparación con [Fe/H] {feh}',
-  'gd.show.fit.map': 'Con [Fe/H] {feh} y el enrojecimiento del mapa de polvo',
+  'gd.show.yourAge': 'Tu predicción para una metalicidad menor: la edad es',
   'gd.show.fitValue': '{age} Ga; m − M {dm}; E(g − r) {e}; estadístico {s}',
   'gd.show.dustMap': 'El mapa de polvo en dirección a NGC 2420',
+  'gd.show.fit.free': 'Comparación {n}: [Fe/H] {feh}, enrojecimiento ajustado',
+  'gd.show.fit.held':
+    'Comparación {n}: [Fe/H] {feh}, enrojecimiento fijo en {e}',
   'gd.show.litGaia': '{age} Ga; m − M {dm}; A_V {av}',
   'gd.show.litWebda': '{age} Ga; m − M {dm}; E(B − V) {ebv}; [Fe/H] {feh}',
   'gd.show.halfRange':
     'La mitad del intervalo de la curva de luz plegada (percentiles 1 a 99)',
   'gd.show.sineAmplitude':
     'La sinusoide de la búsqueda de periodo: su amplitud',
+  'gd.show.fluxMin': 'El flujo más débil',
+  'gd.show.fluxMax': 'El flujo más brillante',
+  'gd.show.fluxMedian': 'El flujo mediano',
+  'gd.show.fluxMean': 'El flujo medio',
   'gd.show.meanV': 'La magnitud V media de SU Dra',
   'gd.show.av': 'Su extinción en V, A_V',
   'gd.show.suFeh': 'Su [Fe/H]',
@@ -91,13 +96,15 @@ export const ES_POPULATIONS = {
   'gd.show.how.feh':
     'Tu mediana se calcula en esta página con los miembros que dejó tu recorte. Las demás están publicadas, cada una con sus propias estrellas, espectros y método.',
   'gd.show.how.fits':
-    'Tus propias comparaciones, tal como las dio el panel de medidas. El estadístico es la media de la distancia al cuadrado de cada estrella a la curva desplazada, en las unidades escaladas de la herramienta y con un tope: cuanto menor, más cerca. No es una probabilidad.',
+    'Tus propias comparaciones, tal como las dio el panel de medidas, con la predicción que hiciste antes de ellas y, debajo, las metalicidades publicadas del cúmulo. El estadístico es la media de la distancia al cuadrado de cada estrella a la curva desplazada, en las unidades escaladas de la herramienta y con un tope: cuanto menor, más cerca. No es una probabilidad.',
   'gd.show.how.dustMap':
-    'No se mide aquí: el enrojecimiento del mapa de polvo de Schlegel, Finkbeiner y Davis (1998) en dirección al cúmulo, tal como lo citan Lee et al. (2008b), convertido en E(g − r) con los coeficientes de Schlafly y Finkbeiner (2011). El mapa mide el polvo de toda la línea de visión; a la altura de NGC 2420 sobre el plano de la Galaxia, casi todo está delante del cúmulo.',
+    'No se mide aquí: el enrojecimiento del mapa de polvo de Schlegel, Finkbeiner y Davis (1998) en dirección al cúmulo, tal como lo citan Lee et al. (2008b), convertido en E(g − r) con los coeficientes de Schlafly y Finkbeiner (2011). Es el único enrojecimiento que esta investigación toma de una fuente publicada; la comparación también puede ajustar el enrojecimiento por sí misma. El mapa mide el polvo de toda la línea de visión; a la altura de NGC 2420 sobre el plano de la Galaxia, casi todo está delante del cúmulo.',
   'gd.show.how.literature':
     'Valores publicados, cada uno con sus propios datos y modelos: Cantat-Gaudin et al. ajustaron la fotometría de Gaia con isócronas PARSEC, un modelo distinto de MIST; los valores de WEBDA reúnen estudios anteriores.',
   'gd.show.how.shape':
     'Calculado en esta página con la curva de luz: la mitad de la distancia entre sus percentiles 1 y 99, junto a la amplitud de la sinusoide que ajustó tu búsqueda de periodo.',
+  'gd.show.how.flux':
+    'Medido con la herramienta «Describir una columna» sobre el flujo de la curva de luz, que es relativo: dividido por su mediana. Es tu propia lectura, de los puntos tal como están, no de la forma de la curva plegada.',
   'gd.show.how.candle':
     'Adoptado, no se mide aquí: la magnitud V media, la extinción y el [Fe/H] de SU Dra de la tabla 1 de Benedict et al. (2011), y su relación entre el [Fe/H] de una RR Lyrae y su magnitud absoluta en V. La curva de luz no da ninguno de ellos; dice qué clase de estrella es.',
   'gd.show.how.parallax':
@@ -421,10 +428,10 @@ export const ES_POPULATIONS = {
 
   'gd.pop-age.title': '4. Edades a partir de modelos',
   'gd.pop-age.summary':
-    'Las isócronas de MIST frente a los miembros: una edad y una distancia, y cómo la metalicidad y el enrojecimiento se compensan con ellas.',
+    'Las isócronas de MIST frente a los miembros: una edad y una distancia para la metalicidad y el enrojecimiento que elijas, y cuánto se mueve la edad si eliges otros.',
   'gd.pop-age.intro.title': 'Un modelo de estrellas de una misma edad',
   'gd.pop-age.intro.text':
-    'El lugar de una estrella en un diagrama color–magnitud depende de su masa y de su edad. Una isócrona es la respuesta de un modelo para estrellas de una edad y una composición: dónde estaría cada masa, calculado con un modelo de cómo evolucionan las estrellas. A medida que un cúmulo envejece, su secuencia principal se consume de arriba abajo, y la isócrona que coincide con su punto de desvío lo data.\n\nVas a comparar tus miembros con las isócronas de MIST (Choi et al. 2016), desplazadas por una distancia y un enrojecimiento, y a averiguar qué puede decidir la comparación y qué no.',
+    'El lugar de una estrella en un diagrama color–magnitud depende de su masa y de su edad. Una isócrona es la respuesta de un modelo para estrellas de una edad y una composición: dónde estaría cada masa, calculado con un modelo de cómo evolucionan las estrellas. A medida que un cúmulo envejece, su secuencia principal se consume de arriba abajo, y la isócrona que coincide con su punto de desvío lo data.\n\nVas a comparar tus miembros con las isócronas de MIST (Choi et al. 2016), desplazadas por una distancia y un enrojecimiento, con supuestos que eliges tú: una metalicidad y un enrojecimiento tomados de valores publicados. Harás al menos tres comparaciones y dirás cuánto se separan las edades que dan.',
   'gd.pop-age.open-model.title': 'Abre el modelo',
   'gd.pop-age.open-model.text':
     'Abre las isócronas de MIST. Se abre como un diagrama de Hertzsprung–Russell teórico, con el logaritmo de la temperatura en horizontal (creciendo hacia la derecha, no hacia la izquierda como suele dibujarse) y el de la luminosidad en vertical, con siete edades de 1 a 4 Ga en tres metalicidades. Lee sus detalles.',
@@ -443,62 +450,72 @@ export const ES_POPULATIONS = {
   'gd.pop-age.open.ok': 'Abierta.',
   'gd.pop-age.crop.title': 'Quédate con los miembros',
   'gd.pop-age.crop.text':
-    'Recorta la velocidad a la ventana del cúmulo, como en la investigación anterior: desde unos 65 hasta unos 85 km/s.',
+    'Recorta la velocidad a la ventana del cúmulo, como en la investigación anterior: quédate con los miembros y deja fuera las estrellas del campo.',
   'gd.pop-age.crop.ok': 'Recortado a tus miembros.',
   'gd.pop-age.color.title': 'Su diagrama',
   'gd.pop-age.color.text':
     'Haz una columna nueva a partir de g, menos la columna r, y representa g en vertical y tu color en horizontal.',
   'gd.pop-age.color.ok': 'El diagrama color–magnitud de tus miembros.',
-  'gd.pop-age.fit-mid.title': 'Compara con las isócronas',
-  'gd.pop-age.fit-mid.text':
-    'En el panel de medidas, elige «Comparar con curvas de modelo (isócronas)» y la metalicidad del modelo −0,25, entre los valores de los procesados. Para cada edad desplaza la isócrona por cada módulo de distancia y cada enrojecimiento de los intervalos dados, y busca el desplazamiento que deja los miembros más cerca de ella. Deja los demás ajustes y mide: tarda unos segundos.',
-  'gd.pop-age.fit-mid.ok':
-    'La isócrona más cercana es la de log edad {value}; está dibujada sobre tus puntos.',
-  'gd.pop-age.age-mid.title': 'Una edad',
-  'gd.pop-age.age-mid.text': '¿Qué edad da, en Ga?',
-  'gd.pop-age.age-mid.ok': '{value} Ga, con esta metalicidad.',
-  'gd.pop-age.age-mid.no':
-    'La edad está entre las cantidades del resultado de la comparación.',
-  'gd.pop-age.dm-mid.title': 'Una distancia',
-  'gd.pop-age.dm-mid.text':
+  'gd.pop-age.predict-age.title': 'Predice: una metalicidad menor',
+  'gd.pop-age.predict-age.text':
+    'Cada isócrona se calcula para una metalicidad. Supón que comparas tus miembros con isócronas de una metalicidad menor, con todo lo demás igual. ¿La edad de la isócrona más cercana saldrá mayor, menor o más o menos igual?',
+  'gd.pop-age.predict-age.opt.older': 'Mayor',
+  'gd.pop-age.predict-age.opt.younger': 'Menor',
+  'gd.pop-age.predict-age.opt.same': 'Más o menos igual',
+  'gd.pop-age.run-first.title': 'Elige qué suponer y compara',
+  'gd.pop-age.run-first.text':
+    'Elige qué suponer del cúmulo y compara después los miembros con las isócronas bajo ese supuesto. Para la metalicidad, usa un valor publicado de la investigación anterior (el de la canalización de SEGUE, el del estudio de alta resolución o el de APOGEE): el modelo tiene tres, así que pon «Metalicidad del modelo [Fe/H]» en la más cercana al valor en que confíes. Para el enrojecimiento, o dejas que lo ajuste la comparación, o lo fijas en el valor del mapa de polvo del panel de abajo, dando ese número como «Enrojecimiento E(g − r) desde» y como «hasta».\n\nEn el panel de medidas, elige «Comparar con curvas de modelo (isócronas)», deja los demás ajustes y mide: tarda unos segundos.',
+  'gd.pop-age.run-first.ok':
+    'La isócrona más cercana con estos supuestos es la de log edad {value}; está dibujada sobre tus puntos.',
+  'gd.pop-age.run-first.no.noMeasurement':
+    'Todavía no hay una comparación de tus miembros con las isócronas. En el panel de medidas, elige «Comparar con curvas de modelo (isócronas)» y mide.',
+  'gd.pop-age.run-first.no.offList':
+    'Esa comparación usó ajustes que este paso no admite. Pon la metalicidad del modelo en uno de sus valores, y o deja que se ajuste el enrojecimiento en su intervalo por defecto o fíjalo en el E(g − r) del mapa de polvo, que da el panel de abajo, como «desde» y como «hasta».',
+  'gd.pop-age.run-first.no.sameRun':
+    'Es la misma comparación que una anterior. Cambia la metalicidad o el enrojecimiento y mide de nuevo.',
+  'gd.pop-age.run-first.no.outside':
+    'El resultado de esa comparación no es el que espera este paso: revisa los ajustes que usaste.',
+  'gd.pop-age.age-first.title': 'Una edad',
+  'gd.pop-age.age-first.text': '¿Qué edad da tu primera comparación, en Ga?',
+  'gd.pop-age.age-first.ok': '{value} Ga, con los supuestos que elegiste.',
+  'gd.pop-age.age-first.no':
+    'La edad está entre las cantidades del resultado de esa comparación.',
+  'gd.pop-age.dm-first.title': 'Una distancia',
+  'gd.pop-age.dm-first.text':
     '¿Y qué módulo de distancia, m − M? La distancia es 10^((m − M)/5 + 1) parsecs.',
-  'gd.pop-age.dm-mid.ok': 'm − M = {value}.',
-  'gd.pop-age.dm-mid.no':
-    'El módulo de distancia está entre las cantidades del resultado de la comparación.',
-  'gd.pop-age.fit-solar.title': 'Otra metalicidad',
-  'gd.pop-age.fit-solar.text':
-    'Mide otra vez con la metalicidad del modelo 0, la del Sol, más cerca del valor de APOGEE.',
-  'gd.pop-age.fit-solar.ok':
-    'La isócrona más cercana es la de log edad {value}.',
-  'gd.pop-age.dm-solar.title': 'Su distancia',
-  'gd.pop-age.dm-solar.text': '¿Qué módulo de distancia da?',
-  'gd.pop-age.dm-solar.ok':
-    'm − M = {value}. Una estrella más rica en metales es más roja con la misma masa, así que la isócrona solar tiene que colocarse en otro sitio para alcanzar los mismos puntos.',
-  'gd.pop-age.dm-solar.no':
-    'El módulo de distancia está entre las cantidades del resultado de la segunda comparación.',
-  'gd.pop-age.better.title': '¿Cuál se ajusta mejor?',
-  'gd.pop-age.better.text':
-    'El panel pone tus dos comparaciones una junto a otra. ¿Qué isócrona queda más cerca de los miembros, según el estadístico?',
-  'gd.pop-age.better.opt.metal-poor': '[Fe/H] −0,25',
-  'gd.pop-age.better.opt.solar': '[Fe/H] 0',
-  'gd.pop-age.better.ok':
-    'Esa, por cerca de una décima del estadístico, y sigue por delante con otras escalas y otros topes. Pero las dos dan edades separadas por más de un gigaaño, y las estrellas solas no pueden dar la metalicidad: una isócrona más roja y un enrojecimiento mayor pueden alcanzar los mismos puntos.',
-  'gd.pop-age.better.no':
-    'Compara los dos estadísticos del panel: el menor es el más cercano.',
-  'gd.pop-age.fit-map.title': 'Toma el enrojecimiento de un mapa',
-  'gd.pop-age.fit-map.text':
-    'La comparación eligió su propio enrojecimiento. Un mapa de polvo da otro: E(g − r) ≈ 0,042 hacia NGC 2420 (el panel dice cómo). Mide otra vez con [Fe/H] −0,25 y el enrojecimiento fijo: de 0.042 a 0.042.',
-  'gd.pop-age.fit-map.ok':
-    'La isócrona más cercana es ahora la de log edad {value}.',
-  'gd.pop-age.age-map.title': 'Otra edad',
-  'gd.pop-age.age-map.text': '¿Qué edad da ahora, en Ga?',
-  'gd.pop-age.age-map.ok':
-    '{value} Ga. Unas centésimas de magnitud de enrojecimiento movieron la edad en más de medio gigaaño. Prueba también [Fe/H] −0,5 con el enrojecimiento del mapa: se ajusta casi tan bien como −0,25.',
-  'gd.pop-age.age-map.no':
-    'La edad está entre las cantidades de la comparación que acabas de hacer.',
+  'gd.pop-age.dm-first.ok': 'm − M = {value}.',
+  'gd.pop-age.dm-first.no':
+    'El módulo de distancia está entre las cantidades del resultado de esa comparación.',
+  'gd.pop-age.run-second.title': 'Cambia un supuesto',
+  'gd.pop-age.run-second.text':
+    'Compara otra vez suponiendo otra cosa: otra metalicidad, la otra opción para el enrojecimiento, o ambas. Ponlas en el panel de medidas y mide.',
+  'gd.pop-age.run-second.ok':
+    'Un segundo conjunto de supuestos: la isócrona más cercana es la de log edad {value}.',
+  'gd.pop-age.run-third.title': 'Y una tercera',
+  'gd.pop-age.run-third.text':
+    'Una vez más, con una combinación que no hayas probado.',
+  'gd.pop-age.run-third.ok':
+    'Una tercera: la isócrona más cercana es la de log edad {value}.',
+  'gd.pop-age.range.title': '¿Cuánto se separan?',
+  'gd.pop-age.range.text':
+    'El panel pone tus tres comparaciones una junto a otra, con la predicción que hiciste. ¿Cuántos gigaaños separan la mayor edad que dan de la menor?',
+  'gd.pop-age.range.ok':
+    '{value} Ga, con tus propias comparaciones: las mismas estrellas, y solo cambió lo que supusiste. En estos datos una metalicidad menor da un cúmulo más viejo y más cercano, y el enrojecimiento del mapa de polvo, que es más del que eligió la comparación por sí misma, uno más joven. Tu predicción está en el panel junto a lo que encontraste.',
+  'gd.pop-age.range.no':
+    'Resta la menor edad de la mayor, entre las tres comparaciones del panel.',
+  'gd.pop-age.closest.title': '¿Cuál queda más cerca?',
+  'gd.pop-age.closest.text':
+    'El panel da el estadístico de cada comparación. Entre tus comparaciones, ¿qué metalicidad dio la isócrona más cercana a los miembros, según el estadístico?',
+  'gd.pop-age.closest.opt.poorest': '[Fe/H] −0,5',
+  'gd.pop-age.closest.opt.metal-poor': '[Fe/H] −0,25',
+  'gd.pop-age.closest.opt.solar': '[Fe/H] 0',
+  'gd.pop-age.closest.ok':
+    'Esa, según el estadístico. Pero los estadísticos de tus comparaciones difieren poco junto a lo que se mueven las edades: las estrellas solas no pueden dar la metalicidad, porque una isócrona más roja y un enrojecimiento mayor pueden alcanzar los mismos puntos.',
+  'gd.pop-age.closest.no':
+    'Compara los estadísticos del panel: el menor es el más cercano.',
   'gd.pop-age.decided.title': '¿Es esa la edad del cúmulo?',
   'gd.pop-age.decided.text':
-    'El panel da valores publicados: una edad de 1,7 Ga con la fotometría de Gaia y otro modelo, 2,2 Ga de estudios anteriores, y módulos de distancia de 12,06 a 12,54. Tus comparaciones dan una edad que es la de la isócrona más cercana. ¿Es la edad del cúmulo?',
+    'El panel da valores publicados: una edad de 1,7 Ga con la fotometría de Gaia y otro modelo, 2,2 Ga de estudios anteriores, y módulos de distancia de 12,06 a 12,54. Tus comparaciones dan un intervalo de edades, cada una la de la isócrona más cercana para lo que supusiste. ¿Es alguna de ellas la edad del cúmulo?',
   'gd.pop-age.decided.opt.yes': 'Sí: la comparación la midió',
   'gd.pop-age.decided.opt.model':
     'Es la edad de MIST para la metalicidad y el enrojecimiento supuestos',
@@ -507,13 +524,13 @@ export const ES_POPULATIONS = {
     'La edad de MIST, para lo que se supuso. La física de otro modelo da otra edad para las mismas estrellas, y la metalicidad, el enrojecimiento y la ley de extinción fueron elecciones. La edad de un cúmulo es la lectura que un modelo hace de su diagrama, y debe citarse con el modelo.',
   'gd.pop-age.decided.no':
     'Piensa en lo que entró en el número: un modelo de evolución estelar, una metalicidad que elegiste y un enrojecimiento ajustado o tomado de un mapa.',
-  'gd.pop-age.distance.title': '¿A qué distancia?',
-  'gd.pop-age.distance.text':
-    'Tu comparación de metalicidad solar también dio una distancia. ¿Cuál es, en parsecs?',
-  'gd.pop-age.distance.ok':
-    '{value} pc, cerca de los 2587 pc de Cantat-Gaudin et al., que usan los paralajes de Gaia además de su fotometría. Con [Fe/H] −0,25 las mismas estrellas quedan unos 300 pc más cerca.',
-  'gd.pop-age.distance.no':
-    'La distancia está entre las cantidades de tu comparación con [Fe/H] 0.',
+  'gd.pop-age.distance-spread.title': '¿Cuán lejos, y con qué seguridad?',
+  'gd.pop-age.distance-spread.text':
+    'Cada una de tus comparaciones también dio una distancia en parsecs, que aparece en su resultado. ¿Cuántos parsecs separan la más lejana de la más cercana?',
+  'gd.pop-age.distance-spread.ok':
+    '{value} pc, con las mismas estrellas. Los 2587 pc de Cantat-Gaudin et al. usan los paralajes de Gaia además de su fotometría, y un paralaje no depende de la metalicidad que se suponga.',
+  'gd.pop-age.distance-spread.no':
+    'Las distancias están entre las cantidades del resultado de cada comparación: resta la más cercana de la más lejana.',
   'gd.pop-age.cluster-open.title': 'Ajusta el cúmulo',
   'gd.pop-age.cluster-open.text':
     'Tus comparaciones se movieron a ojo, una elección a la vez. El ajuste del cúmulo lo hace por ti, con una metalicidad y un enrojecimiento que indicas: con los miembros abiertos, abre «Cúmulo: ajustar una edad y una distancia» bajo el diagrama y ajusta.',
@@ -554,7 +571,7 @@ export const ES_POPULATIONS = {
     'Ajusta de nuevo con otra metalicidad y compara el cambio de la mejor edad con el ancho del intervalo.',
   'gd.pop-age.wrap.title': 'Lo que puede decir una isócrona',
   'gd.pop-age.wrap.text':
-    'Una comparación con isócronas convierte un diagrama en una edad y una distancia, pero solo a través de un modelo, una metalicidad y un enrojecimiento, y estos se compensan entre sí: más azul por la metalicidad o más azul por menos polvo, más vieja y más cercana o más joven y más lejana. El modelo es la lente; las estrellas son los datos.\n\nPor último: una estrella cuya luz cambia, y una distancia a partir de eso.',
+    'Una comparación con isócronas convierte un diagrama en una edad y una distancia, pero solo a través de un modelo, una metalicidad y un enrojecimiento, y estos se compensan entre sí: más azul por la metalicidad o más azul por menos polvo, más vieja y más cercana o más joven y más lejana. El modelo es la lente; las estrellas son los datos. El intervalo que diste es lo que valían solo esas elecciones.\n\nPor último: una estrella cuya luz cambia, y una distancia a partir de eso.',
 
   // --- 5. Una estrella que varía --------------------------------------------------------
 
@@ -563,7 +580,7 @@ export const ES_POPULATIONS = {
     'El periodo y la curva de luz de una RR Lyrae, su distancia como candela estándar, y una búsqueda de periodo engañada por un tránsito.',
   'gd.pop-variable.intro.title': 'Una estrella que pulsa',
   'gd.pop-variable.intro.text':
-    'Algunas estrellas se hinchan y se encogen, y se iluminan y se apagan con ello, con la regularidad de un reloj. Las RR Lyrae son estrellas viejas de la rama horizontal, donde lo más probable es que esté también la estrella A de la primera investigación, que pulsan en menos de un día; como todas tienen casi la misma luminosidad, medir una da una distancia.\n\nVas a medir el periodo de SU Draconis en 26 días de luz de TESS, mirar la forma de su curva de luz y hallar su distancia.',
+    'Algunas estrellas se hinchan y se encogen, y con ello brillan y se apagan, con la regularidad de un reloj. Las RR Lyrae son estrellas viejas de la rama horizontal que pulsan en menos de un día; como todas tienen casi la misma luminosidad, una medida da una distancia. La estrella A de la primera investigación, «Lo que dice un espectro», con toda probabilidad pertenece también a la rama horizontal: empieza por ahí si aún no lo has hecho.\n\nVas a medir el periodo de SU Draconis en 26 días de luz de TESS, a describir la forma de su curva de luz y a hallar su distancia.',
   'gd.pop-variable.predict.title': 'Predice: ¿cuán rápido?',
   'gd.pop-variable.predict.text':
     '¿Cuánto tardará SU Draconis en ir de su máximo brillo a su máximo brillo otra vez?',
@@ -594,12 +611,30 @@ export const ES_POPULATIONS = {
   'gd.pop-variable.amplitude.text':
     '¿Qué amplitud tenía la sinusoide de la búsqueda, como fracción del flujo medio?',
   'gd.pop-variable.amplitude.ok':
-    '{value}. Mira la curva de luz plegada: una subida rápida y una bajada lenta, no una sinusoide.',
+    '{value}, la amplitud de la sinusoide que mejor se ajusta.',
   'gd.pop-variable.amplitude.no':
     'La amplitud está entre las cantidades del resultado de la búsqueda.',
+  'gd.pop-variable.describe-flux.title': 'Describe su brillo',
+  'gd.pop-variable.describe-flux.text':
+    'Antes de decir qué forma tiene la curva de luz, descríbela con números. En el panel de medidas, elige «Describir una columna: cuántos, mediana, media, dispersión» y describe la columna flux, el brillo de la estrella relativo a su mediana.',
+  'gd.pop-variable.describe-flux.ok':
+    'Descrita. El paso siguiente pone tu lectura junto a la curva de luz plegada.',
+  'gd.pop-variable.rise-fall.title': 'Describe su forma',
+  'gd.pop-variable.rise-fall.text':
+    'El panel da tu lectura: los puntos más débil y más brillante, la mediana y la media. Mira ahora la curva de luz plegada y sigue un ciclo. ¿Tarda más o menos lo mismo en pasar de lo más débil a lo más brillante que de lo más brillante a lo más débil, o una subida es mucho más rápida que la otra?',
+  'gd.pop-variable.rise-fall.opt.equal':
+    'Más o menos lo mismo en cada sentido, como una sinusoide',
+  'gd.pop-variable.rise-fall.opt.fast-rise':
+    'De débil a brillante es mucho más rápido que de brillante a débil',
+  'gd.pop-variable.rise-fall.opt.fast-fall':
+    'De brillante a débil es mucho más rápido que de débil a brillante',
+  'gd.pop-variable.rise-fall.ok':
+    'Una subida rápida y una bajada lenta: un diente de sierra, no una sinusoide. Tu lectura también lo muestra: los puntos más brillantes quedan muy por encima de la mediana y los más débiles solo un poco por debajo, lo que no daría una sinusoide, simétrica respecto a su centro.',
+  'gd.pop-variable.rise-fall.no':
+    'Recorre la curva plegada desde su punto más débil hasta el más brillante y vuelta: ¿qué subida es más empinada? Tu lectura también dice algo: la mediana de una sinusoide está a medio camino entre sus extremos.',
   'gd.pop-variable.shape.title': 'No es una sinusoide',
   'gd.pop-variable.shape.text':
-    'El panel pone la mitad del intervalo de la curva de luz plegada junto a la amplitud de la sinusoide. ¿Por qué es menor la de la sinusoide?',
+    'Ya has descrito la forma. El panel pone ahora la mitad del intervalo de la curva de luz plegada junto a la amplitud de la sinusoide. ¿Por qué es menor la de la sinusoide?',
   'gd.pop-variable.shape.opt.sine':
     'La curva de luz es una sinusoide, y el ruido agranda su intervalo',
   'gd.pop-variable.shape.opt.sawtooth':
@@ -609,7 +644,7 @@ export const ES_POPULATIONS = {
   'gd.pop-variable.shape.no': 'Mira la curva plegada: ¿sube y baja igual?',
   'gd.pop-variable.candle.title': 'Una candela estándar',
   'gd.pop-variable.candle.text':
-    'Un periodo de unos 0,66 días y un diente de sierra de este tamaño dicen que SU Dra es una RR Lyrae que pulsa en su modo fundamental, y esas estrellas tienen casi la misma magnitud absoluta, que depende un poco de su metalicidad. El panel da los valores adoptados.\n\nCon M_V de la relación, la distancia es 10^((V − A_V − M_V)/5 + 1) parsecs. ¿Cuál es?',
+    'Este paso es un cálculo, no una medida: usa constantes adoptadas de la bibliografía, que el panel nombra. La curva de luz te dijo qué clase de estrella es: un periodo de unos 0,66 días y un diente de sierra de este tamaño dicen que SU Dra es una RR Lyrae que pulsa en su modo fundamental, y esas estrellas tienen casi la misma magnitud absoluta, que depende un poco de su metalicidad. El panel da los valores adoptados.\n\nCon M_V de la relación, la distancia es 10^((V − A_V − M_V)/5 + 1) parsecs. ¿Cuál es?',
   'gd.pop-variable.candle.ok':
     '{value} pc. La curva de luz dio la clase de estrella; la clase dio su luminosidad y eso, con su brillo, dio la distancia.',
   'gd.pop-variable.candle.no':
@@ -625,7 +660,7 @@ export const ES_POPULATIONS = {
     'Compara la distancia de la candela con el intervalo del paralaje en el panel.',
   'gd.pop-variable.dust.title': 'Detrás de más polvo',
   'gd.pop-variable.dust.text':
-    'SU Dra está lejos del plano de la Galaxia, detrás de poco polvo. Supón que estuviera detrás de 0,3 magnitudes más de extinción en V de las que da la tabla, y se viera igual de brillante. ¿Qué distancia daría la candela, contando ese polvo?',
+    'Otro cálculo con las mismas constantes adoptadas. SU Dra está lejos del plano de la Galaxia, detrás de poco polvo. Supón que estuviera detrás de 0,3 magnitudes más de extinción en V de las que da la tabla, y se viera igual de brillante. ¿Qué distancia daría la candela, contando ese polvo?',
   'gd.pop-variable.dust.ok':
     '{value} pc, cerca de un octavo más cerca. Deja fuera ese polvo y la estrella queda demasiado lejos en el mismo factor: una candela estándar es tan buena como la extinción que se le quita.',
   'gd.pop-variable.dust.no':

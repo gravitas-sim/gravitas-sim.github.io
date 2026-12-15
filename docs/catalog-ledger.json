@@ -7170,23 +7170,107 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-416P-03",
+          "owner": 416,
+          "note": "The turnoff opener of the proposal is not built: the faintest-end reading by crop and describe finds a star 2.5 magnitudes above the turnoff at every colour cut."
+        },
+        {
+          "ref": "D-R4-416P-02",
+          "owner": 416,
+          "note": "The second reddening is not offered: the literature gives E(B − V) 0.03 (WEBDA) beside the map’s 0.041, but no E(g − r) for it, and the Schlafly and Finkbeiner coefficients are for the map’s scale."
+        },
+        {
+          "ref": "D-R4-416P-02",
+          "owner": 416,
+          "note": "age-first and dm-first retype a printed value (T1)."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader chooses a metallicity and a reddening, runs the isochrone comparison under three different sets of assumptions on their own members, and sees the age move; a paragraph could state that the age depends on the assumptions, not let the reader produce the range.",
+        "Q2": "run-first names the control (Model metallicity [Fe/H], Reddening E(g − r) from and to), says which published values to choose from and where the dust map’s is; the panel of runs sets the prediction, each comparison’s assumptions and the published metallicities after the choice.",
+        "Q3": "The runs, their ages, distance moduli, reddenings and statistics are the measurement panel’s own; the published values are the pack’s and the adopted sources’, named.",
+        "Q4": "The reader decides which published metallicity to trust and which model value is nearest it, whether to fit the reddening or fix it at the map’s, and which three combinations to make; a combination outside the offered settings or a repeat is refused in words that locate the settings.",
+        "Q5": "range and distance-spread ask for the spread of the reader’s own runs, and closest asks which metallicity the stars favour against how little the statistic separates them: inference about what the data cannot decide, not arithmetic on supplied numbers (the spread itself is a subtraction of printed ages, recorded as open)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no input is pre-filled with an expected value; any of the offered combinations passes, so no single metallicity or reddening is the answer (the tool’s default metallicity, −0.25, is one of three accepted).",
+        "L2": "HOLDS: the members open uncropped; the reader makes the crop, the color and every comparison.",
+        "L3": "HOLDS: predict-age comes before every comparison and nothing before it says which way a lower metallicity moves the age; the direction is said in range.ok, after the prediction and the runs.",
+        "L4": "HOLDS: the first rung of each miss locates a control or a list and names no value; the revised steps no longer say 65, 85, −0.5 or nearer APOGEE’s value.",
+        "L5": "HOLDS: the answer key is an instructor document; the ok messages show on a pass or after Show the answer."
+      },
+      "task_rule_items": [
+        "T1: age-first and dm-first still ask the reader to retype a printed age and modulus of their first comparison (kept, open item); range and distance-spread are the spread of the reader’s own runs.",
+        "T2: predict-age returns in the panel of runs beside the three comparisons.",
+        "T3: three comparisons that differ in the metallicity or the reddening (each the reader’s choice), the rest held at the tool’s settings.",
+        "T5: authored misses for a repeat, a setting off the list and no comparison; range, closest and the copy steps have their own.",
+        "T7: the isochrone is a labelled model; the dust map’s E(g − r) is published and named, the other reddening is fitted; the grid has three metallicities, so the published −0.46 and −0.44 meet it at −0.5."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (nine retired steps with successors): the reader chooses the metallicity and the reddening, makes three different comparisons and reports the spread of their own ages and distances, instead of following three prescribed comparisons and reading the spread off the page.",
+      "step_revisions": [
+        {
+          "sid": "predict-age",
+          "from": null,
+          "change": "INSERTED: a prediction of the age at a lower metallicity, returned in the panel of runs."
+        },
+        {
+          "sid": "run-first",
+          "from": "fit-mid",
+          "change": "REVISED: the reader chooses the metallicity and the reddening from the published values; any of the offered combinations passes."
+        },
+        {
+          "sid": "age-first",
+          "from": "age-mid",
+          "change": "REVISED: graded against the reader’s own first comparison."
+        },
+        {
+          "sid": "dm-first",
+          "from": "dm-mid",
+          "change": "REVISED: graded against the reader’s own first comparison (dm-solar also retires here)."
+        },
+        {
+          "sid": "run-second",
+          "from": "fit-solar",
+          "change": "REVISED: a second comparison, different from the first."
+        },
+        {
+          "sid": "run-third",
+          "from": "fit-map",
+          "change": "REVISED: a third comparison, different from both; on both paths."
+        },
+        {
+          "sid": "range",
+          "from": "age-map",
+          "change": "REVISED: the spread of the ages of the reader’s own three comparisons."
+        },
+        {
+          "sid": "closest",
+          "from": "better",
+          "change": "REVISED: which metallicity of the reader’s runs lies closest by the statistic; the old options are kept and a third is added."
+        },
+        {
+          "sid": "distance-spread",
+          "from": "distance",
+          "change": "REVISED: the spread of the distances of the reader’s own runs (advanced)."
+        },
+        {
+          "sid": "crop",
+          "from": null,
+          "change": "REWORDED: the window of the last investigation, no longer 65 to 85 km/s."
+        },
+        {
+          "sid": "decided",
+          "from": null,
+          "change": "REWORDED: the reader’s range of ages, not one age."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "e34393a7cf6e8d6d69d9b60111e18b147381fb43949f7d25bbd9fe8f4d104d40"
     },
     {
       "id": "investigation:pop-cmd",
@@ -7254,7 +7338,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "70d3393489e1992095d31ef73ffb0d1f54ffb78127df223c8673a273deb99dc9"
+      "hash": "d158cc7595aac5ee98abe5de634846997ea2a3b799554cb3c89a06bc50872b93"
     },
     {
       "id": "investigation:pop-members",
@@ -7328,7 +7412,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "76296b711c339867c6f3e12cfc219033feb53626b2c35ef5c5ee802197b648eb"
+      "hash": "0fd4c23f57ce0cf8b84174688a5c6f45c98783ea8fda624d51f1d882bef524e7"
     },
     {
       "id": "investigation:pop-spectra",
@@ -7438,7 +7522,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c1ab4c9691284c5a799cec3670bce2bfbda2076b5363b718cb4184f2a6d4af42"
+      "hash": "80636ae88e74104f55db86caa2c9223f698972ffd316e8384c9d6a21fa5b57ce"
     },
     {
       "id": "investigation:pop-variable",
@@ -7451,7 +7535,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 14 },
+      "depths": { "core": 16 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 4 }],
       "courses": [],
@@ -7459,23 +7543,70 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-416P-04",
+          "owner": 416,
+          "note": "candle and dust are calculations on adopted constants, labelled; the rise-versus-fall reading is of the plot, since the column tool gives no time asymmetry."
+        }
+      ],
+      "questions": {
+        "Q1": "The reader describes the light curve’s flux with the column tool and follows the folded curve before choosing how it rises and falls, then finds a distance from a clock; the shape and the readout are the star’s, not a paragraph’s.",
+        "Q2": "describe-flux names the tool and the column; rise-fall sets the reader’s readout beside the folded curve and asks which climb is quicker; candle and dust say they are calculations on adopted constants.",
+        "Q3": "The period, amplitude and flux readout are the measurement panel’s; the adopted constants are named and their source is in the panel.",
+        "Q4": "The reader decides what the folded shape is from a readout and a plot, whether the candle’s distance agrees with a parallax, and why a period search on a transit finds a harmonic.",
+        "Q5": "shape (advanced) asks why a sinusoid’s amplitude is smaller than half the range, and harmonic why the search is fooled: reasoning about a model’s limit; candle and dust stay arithmetic and say so."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no input is pre-filled and the panels print no expected value in an empty box (source searched).",
+        "L2": "HOLDS: the light curve opens unfolded and undescribed.",
+        "L3": "HOLDS: nothing before rise-fall says the curve rises fast and declines slowly or names a sawtooth; amplitude.ok moved to rise-fall.ok, after the choice.",
+        "L4": "HOLDS: the first rung of each miss locates the control or says what to compare.",
+        "L5": "HOLDS: the answer key is an instructor document."
+      },
+      "task_rule_items": [
+        "T1: candle and dust are arithmetic on printed adopted constants and are labelled as calculations (kept, open item).",
+        "T5: rise-fall has an authored miss; shape and harmonic keep theirs.",
+        "T7: candle and dust say they use constants adopted from the literature; the light curve gives the kind of star only."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG, leak fixes and polish: the shape is described before it is named, the A star’s guide is named as the start, and the arithmetic steps are labelled; the task and every step id are kept.",
+      "step_revisions": [
+        {
+          "sid": "describe-flux",
+          "from": null,
+          "change": "INSERTED: the reader describes the flux column before the shape is read."
+        },
+        {
+          "sid": "rise-fall",
+          "from": null,
+          "change": "INSERTED: the reader says how the folded curve rises and falls; graded after the describe, and it is where the sawtooth is first named."
+        },
+        {
+          "sid": "amplitude",
+          "from": null,
+          "change": "REWORDED: no longer says a fast rise and a slow decline."
+        },
+        {
+          "sid": "intro",
+          "from": null,
+          "change": "REWORDED: names the first investigation as the source of the A star and the place to start."
+        },
+        {
+          "sid": "candle",
+          "from": null,
+          "change": "REWORDED: labelled as a calculation on adopted constants."
+        },
+        {
+          "sid": "dust",
+          "from": null,
+          "change": "REWORDED: labelled as a calculation on adopted constants."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "475c767cafadbd65c375a44b5fbe34afcce7a67b815dab88f7f21f76b5fc130d"
     },
     {
       "id": "investigation:populations-i-and-ii",
