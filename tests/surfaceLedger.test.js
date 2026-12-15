@@ -506,21 +506,27 @@ describe('the committed ledger and the real tree', () => {
     ).toBe(6);
   });
 
-  test('the ten pages missing from the sitemap each carry a reason', () => {
+  test('of the ten pages once missing from the sitemap, five are listed and five carry a reason', () => {
+    const listed = ['catalog', 'glossary', 'library', 'sky-lab', 'validation'];
+    const kept = [
+      'compute',
+      'evaluation',
+      'instructors',
+      'my-work',
+      'submissions',
+    ];
     const reasons = ledger.rows.filter(r => r.sitemap_reason);
-    expect(reasons.map(r => r.locator.nav).sort()).toEqual(
-      [
-        'catalog',
-        'compute',
-        'evaluation',
-        'glossary',
-        'instructors',
-        'library',
-        'my-work',
-        'sky-lab',
-        'submissions',
-        'validation',
-      ].sort()
+    expect(reasons.map(r => r.locator.nav).sort()).toEqual(kept);
+    const sitemap = readFileSync('sitemap.xml', 'utf8');
+    const paths = { 'sky-lab': 'sky' };
+    for (const nav of listed)
+      expect(sitemap).toContain(
+        `<loc>https://gravitas-sim.online/${paths[nav] ?? nav}/</loc>`
+      );
+    for (const nav of ['my-work', 'instructors', 'compute'])
+      expect(sitemap).not.toContain(`gravitas-sim.online/${nav}/`);
+    expect(sitemap).not.toContain(
+      'gravitas-sim.online/instructors/submissions/'
     );
   });
 
