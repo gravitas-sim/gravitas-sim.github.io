@@ -2640,7 +2640,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 976,
-      "hash": "6a8b9c43620792d6e6c6e7d232eec32237149725f1e7344208bbc0f4e504e570"
+      "hash": "dd8213e9739068a74c3130013f8b32bf9f91045a6e94d6c515432b2996751e63"
     },
     {
       "id": "investigation:exo-find",
@@ -2739,7 +2739,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "0700fb3e25f8bd4b69d5a2cd325cdcc922149372000034a40b1ea7457082734c"
+      "hash": "7098fcdf0b4a31903f2b61bafb7a4919ac855277038dd0968e7d930eafc84670"
     },
     {
       "id": "investigation:exo-fit",
@@ -2823,7 +2823,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 675,
-      "hash": "72f1558f37b717badcd0d3e0c23cf0cdf17839375ab927c6dc4f81f59479220b"
+      "hash": "dbc19324a90a11056448c0ff42fdebf62a10095a626ab044fc4a31b3e1b1a1d6"
     },
     {
       "id": "investigation:exo-planet",
@@ -2918,7 +2918,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 976,
-      "hash": "ec430dcf83266536372c75b6e90ea1054a1675e4bd9c34192961b768a9abf87c"
+      "hash": "dedde88c779a6bdaaa065303ec2d6cf249edfdabaae3dcd6cc49db467736cb68"
     },
     {
       "id": "investigation:exo-star",
@@ -3012,7 +3012,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "51e1a74b55eb440ea2d593c13825a46305a427269fc1e30bbf42659ee1e6e706"
+      "hash": "c9d117ca523594cb66eae916effcde4c85296568040c55d8bd8f0fc6f6b9bafd"
     },
     {
       "id": "investigation:extending-an-experiment",
@@ -7341,7 +7341,7 @@
       ],
       "shadows": ["js/i18n/es.populations.js"],
       "instrument_files": [],
-      "depths": { "core": 13 },
+      "depths": { "core": 19 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observatory-populations", "position": 0 }],
       "courses": [],
