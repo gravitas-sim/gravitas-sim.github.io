@@ -315,16 +315,9 @@
     {
       "a": "observing-and-measuring",
       "b": "observing-and-instruments",
-      "percent": 74,
+      "percent": 72,
       "verdict": "KEEP",
-      "why": "Two questions over shared lessons: how a measurement is made and what it claims, and which instrument answers which question. 14 of 19 lessons are in both because they are the bridge between them. Folding the smaller into the larger would give a path of 41 lessons, longer than any sequence now; the two stay, each at most 36."
-    },
-    {
-      "a": "planets-and-exoplanets",
-      "b": "planets-and-the-sun",
-      "percent": 58,
-      "verdict": "KEEP",
-      "why": "The Solar System's bodies and other stars' planets are different subjects with 11 shared lessons (transit, tides, spin) that belong in both. Each is a pathway for a different course unit (Solar System and the Sun; the exoplanet unit)."
+      "why": "Two questions over shared lessons: how a measurement is made and what it claims, and which instrument answers which question. 13 of 18 lessons are in both because they are the bridge between them. Folding the smaller into the larger would give a path of 43 lessons, longer than any sequence now; the two stay, each at most 38."
     }
   ]
 }
