@@ -6,7 +6,7 @@
 //
 // Does, in Node, what a reader does in the guides (js/observatory/guides/
 // populations.js), with each panel's default settings: opens every target;
-// measures H-alpha in the A star with the line tool's preset and TiO5 in the
+// measures H-alpha in the A, G and K stars with the line tool's preset and TiO5 in the
 // M star with the band tool's; makes g - r and the distance from the center
 // in the cluster's photometry; crops SEGUE's table to the velocity window
 // and compares the members with MIST's isochrones at two metallicities, and
@@ -150,6 +150,23 @@ export async function referenceRun() {
     await curve(-0.25, [CHOICES.mapReddening, CHOICES.mapReddening, 0.005]),
     await measure(su, 'period', periodDefaults(seriesOf(su).t)),
     await measure(hd, 'period', periodDefaults(seriesOf(hd).t)),
+    // The G and K stars' H-alpha, by the same preset as the A star's.
+    ...(await Promise.all(
+      ['sdss-g', 'sdss-k'].map(id => {
+        const w = presetWindows(
+          LINES.find(l => l.id === 'ha'),
+          observations[id].spectral.medium,
+          observations[id].spectral.redshift
+        );
+        return measure(observations[id], 'line', {
+          blue: w.blue,
+          line: w.line,
+          red: w.red,
+          rest: w.rest,
+          restMedium: observations[id].spectral.medium,
+        });
+      })
+    )),
   ];
   const fold = { op: 'fold', ...nodes[5].suggest.fold };
   return {

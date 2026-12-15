@@ -48,6 +48,11 @@ import {
   validateExperiment,
 } from './experiments/experimentManifest.js';
 import { RESUMABLE, createScheduler } from './experiments/scheduler.js';
+import {
+  FIRST_RUNS,
+  FIRST_RUN_COMMON,
+  labFromSearch,
+} from './experiments/firstRun.js';
 import { METRIC_UNITS } from './experiments/metrics.js';
 import { toCsv } from './csv.js';
 import { put, drop } from './storage/local.js';
@@ -174,6 +179,52 @@ function resetRange(suffix = '') {
     exclude: p.exclude ? t('exp.values.exclude', p.exclude) : '',
   });
 }
+
+/**
+ * Set the form to the chosen laboratory's first run and say what it asks.
+ * The same function runs when a laboratory is chosen, when the button is
+ * pressed and when the address names a laboratory, so the three cannot differ.
+ */
+function applyFirstRun() {
+  const run = FIRST_RUNS[$('xpScenario').value];
+  $('xpParam').value = run.parameter;
+  $('xpParam2').value = '';
+  resetRange();
+  const values = {
+    xpFrom: run.from,
+    xpTo: run.to,
+    xpCount: run.count,
+    xpSpacing: FIRST_RUN_COMMON.spacing,
+    xpSeeds: FIRST_RUN_COMMON.seeds,
+    xpSeedBase: FIRST_RUN_COMMON.seedBase,
+    xpDuration: run.duration,
+    xpStep: FIRST_RUN_COMMON.frameRate,
+    xpMetric: run.metric,
+  };
+  for (const [id, value] of Object.entries(values)) $(id).value = String(value);
+  fillSecond();
+  showQuestion();
+}
+
+/** The laboratory's question and what its first run shows, in this language. */
+function showQuestion() {
+  const scenario = $('xpScenario').value;
+  $('xpQuestion').textContent = t(`exp.question.${slug(scenario)}`);
+  $('xpLook').textContent = t(`exp.look.${slug(scenario)}`);
+  const guided = scenario === 'gravity-assist-heliocentric';
+  if ($('xpGuide').hidden === guided) {
+    $('xpGuide').hidden = !guided;
+    for (const o of document.getElementsByName('xpGuideOption'))
+      o.checked = false;
+    $('xpGuideFeedback').textContent = '';
+  }
+}
+
+/** What the reader wrote in "What do you expect?" when the run started. */
+let expectation = '';
+
+/** A result as it is downloaded: with the reader's expectation, when written. */
+const exported = result => (expectation ? { ...result, expectation } : result);
 
 /** The manifest the form describes. */
 function manifestFromForm() {
@@ -387,6 +438,7 @@ async function run({ resume = false } = {}) {
   let lastAnnounce = 0;
   let checkpointOk = true;
   setRunning(true);
+  expectation = $('xpExpect').value.trim();
   const startedAt = new Date().toISOString();
   const scheduler = createScheduler({
     manifest,
@@ -455,6 +507,7 @@ async function run({ resume = false } = {}) {
 function setRunning(on) {
   $('xpRun').disabled = on;
   $('xpCancel').hidden = !on;
+  $('xpFirstRun').disabled = on;
   $('xpResume').hidden = true;
   $('xpProgressBox').hidden = false;
   for (const id of FORM) $(id).disabled = on;
@@ -683,6 +736,7 @@ function translateAll() {
     cores: nav.hardwareConcurrency || '?',
     minutes: PROFILES[profile].maxWallMs / 60_000,
   });
+  showQuestion();
   if (lastResult) renderResult(lastResult);
   analysis?.then(p => p.rebuild());
   refresh();
@@ -692,9 +746,11 @@ async function start() {
   await setLanguage(preferred());
   translatePage();
   fillScenarios();
+  const lab = labFromSearch(globalThis.location?.search ?? '');
+  if (lab) $('xpScenario').value = lab;
   fillParameters();
   fillMetrics();
-  resetRange();
+  applyFirstRun();
   $('xpDevice').textContent = t(`exp.device.${profile}`, {
     realms: concurrencyFor(profile, nav),
     cores: nav.hardwareConcurrency || '?',
@@ -717,8 +773,15 @@ async function start() {
   };
   $('xpScenario').addEventListener('change', () => {
     fillParameters();
-    resetRange();
+    applyFirstRun();
     later();
+  });
+  $('xpFirstRun').addEventListener('click', () => {
+    applyFirstRun();
+    later();
+  });
+  $('xpGuide').addEventListener('change', e => {
+    $('xpGuideFeedback').textContent = t(`exp.guide.f${e.target.value}`);
   });
   $('xpParam').addEventListener('change', () => {
     resetRange();
@@ -750,7 +813,7 @@ async function start() {
       lastResult &&
       download(
         `experiment-${lastResult.hash}.json`,
-        `${JSON.stringify(lastResult, null, 2)}\n`,
+        `${JSON.stringify(exported(lastResult), null, 2)}\n`,
         'application/json'
       )
   );

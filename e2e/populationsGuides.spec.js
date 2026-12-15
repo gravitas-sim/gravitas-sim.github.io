@@ -175,10 +175,31 @@ test.describe('the stellar populations guides', () => {
     await page.locator('#gdGo').click();
     await opens(page, 1);
     await jump(page, 4);
+    await expect(page.locator('#gdStep')).not.toContainText(/\b(?:65|75|85)\b/);
+    // A window that reaches into the field's wings, and one that cuts into the
+    // cluster's column, are each told which way they missed, never by a number.
+    await crop(page, 40, 90);
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText('field’s wings', {
+      timeout: 30_000,
+    });
+    await expect(feedback(page)).not.toContainText(/\d/);
+    await page.locator('#obsUndo').click();
+    await crop(page, 76, 90);
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toContainText(
+      'cuts into the cluster’s column'
+    );
+    await expect(feedback(page)).not.toContainText(/\d/);
+    await page.locator('#obsUndo').click();
     await crop(page, 65, 85);
     await expect(feedback(page)).toContainText('Cropped.', {
       timeout: 30_000,
     });
+    await next(page);
+    await page.locator('input[value="edges"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
     await next(page);
     await page.locator('#gdAnswer').fill('225');
     await page.locator('#gdCheck').click();
@@ -215,9 +236,11 @@ test.describe('the stellar populations guides', () => {
       enumerable: false,
     });
     await openGuide(page, 'guide=pop-spectra');
-    await jump(page, 6);
-    await expect(title(page)).toHaveText('Step 6 of 11: The four side by side');
-    await expect(page.locator('#gdShow dd')).toHaveCount(4, {
+    await jump(page, 14);
+    await expect(title(page)).toHaveText(
+      'Step 14 of 16: The four side by side'
+    );
+    await expect(page.locator('#gdShow dd')).toHaveCount(7, {
       timeout: 30_000,
     });
     await expect(page.locator('#gdShow')).toContainText('Å');
@@ -230,7 +253,7 @@ test.describe('the stellar populations guides', () => {
       ).violations.map(v => `${v.id}: ${v.nodes.length}`);
     expect(await axe()).toEqual([]);
     await page.locator('[data-gs-lang]').selectOption('es');
-    await expect(title(page)).toHaveText('Paso 6 de 11: Las cuatro juntas');
+    await expect(title(page)).toHaveText('Paso 14 de 16: Las cuatro juntas');
     await expect(page.locator('#gdShow')).toContainText(
       'el espectro de la estrella A'
     );

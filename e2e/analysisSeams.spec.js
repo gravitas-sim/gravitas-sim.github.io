@@ -39,6 +39,14 @@ async function runExperiment(page) {
       timeout: 30_000,
     }
   );
+  // The page opens on a first run; these specs read the whole binary range
+  // with two seeds, as the page used to open.
+  await page.locator('#xpFrom').fill('0.02');
+  await page.locator('#xpTo').fill('0.45');
+  await page.locator('#xpSeeds').fill('2');
+  await expect(page.locator('#xpEstimate')).toContainText('16 trials of', {
+    timeout: 30_000,
+  });
   await expect(page.locator('#xpRun')).toBeEnabled({ timeout: 30_000 });
   await page.locator('#xpRun').click();
   await expect(page.locator('#xpStatus')).toContainText('Finished', {

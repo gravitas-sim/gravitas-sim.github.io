@@ -652,7 +652,11 @@ Watch what it reports as it goes. Each trial ends with an
                 it. Holman & Wiegert found islands of both on either side of
                 their fitted line — the transition is not sharp and is not
                 monotone in radius. Five samples of a system like that are five
-                facts about five radii.`,
+                facts about five radii.
+                \n\nTo try more radii and more seeds, open <strong>Binary
+                Planet Lab</strong> on the Experiments page,
+                /experiments/. It asks: How far from
+                Star A can a planet start and still stay with it?`,
       tip: 'The third option is not the reason: an outcome is a category, and categories are perfectly plottable. What they are not is interpolatable.',
     },
     {

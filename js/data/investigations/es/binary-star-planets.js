@@ -340,7 +340,7 @@ export default {
         'Porque los ensayos se ejecutaron en orden aleatorio',
       ],
       because:
-        'Una linea entre 0,22 y 0,30 diria que todo lo intermedio sobrevive hasta cierto cruce y es expulsado despues. Holman y Wiegert encontraron islas de ambas cosas a los dos lados de su linea ajustada: la transicion no es nitida ni monotona en el radio. Cinco muestras de un sistema asi son cinco hechos sobre cinco radios.',
+        'Una linea entre 0,22 y 0,30 diria que todo lo intermedio sobrevive hasta cierto cruce y es expulsado despues. Holman y Wiegert encontraron islas de ambas cosas a los dos lados de su linea ajustada: la transicion no es nitida ni monotona en el radio. Cinco muestras de un sistema asi son cinco hechos sobre cinco radios.\n\nPara probar más radios y más semillas, abre el <strong>Laboratorio de planeta en binaria</strong> en la página Experimentos, /experiments/. Pregunta: ¿Hasta qué distancia de la estrella A puede empezar un planeta y seguir con ella?',
       tip: 'La tercera opcion no es la razon: un resultado es una categoria, y las categorias se grafican perfectamente. Lo que no admiten es interpolacion.',
     },
     {

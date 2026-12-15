@@ -413,7 +413,13 @@ export default {
       title: 'Opcional: dilo con tus propios números',
       body: `Tu tabla tiene cinco giros y cinco cambios de rapidez. Calcula
              aproximadamente cuánta rapidez compró cada grado extra de giro,
-             entre los dos pasos más anchos y luego entre los dos más cercanos.`,
+             entre los dos pasos más anchos y luego entre los dos más cercanos.
+             \n\nPara hacer más pasos, de cualquiera de los dos lados del
+             planeta, abre el <strong>Laboratorio de asistencia
+             gravitatoria</strong> en la página Experimentos,
+             /experiments/. Pregunta: ¿Cuánto depende la
+             rapidez de una sonda del lado por el que pasa de un planeta y de
+             lo cerca que pasa?`,
       prompt:
         'Con esas dos cifras, explica en dos o tres frases por qué el barrido es evidencia de que existe un punto de retorno, aunque ninguno de tus cinco pasos esté más allá de él.',
       rubric: `Crédito completo por leer el RENDIMIENTO DECRECIENTE en sus propios

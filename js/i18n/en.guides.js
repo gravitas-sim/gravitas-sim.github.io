@@ -36,6 +36,11 @@ export const EN_GUIDES = {
   'gd.finish': 'Finish',
   'gd.done': 'Finished: {done} of {of} steps done.',
   'gd.reveal': 'Show the answer',
+  // Said where a step follows a prediction (`after`) or replaces an earlier
+  // one (`retired`), in any suite.
+  'gd.beside': 'You chose “{chose}”; your result is {value}.',
+  'gd.earlier':
+    'Answered in an earlier version, which asked: {was} Your answer was “{answer}”.',
   'gd.revealed': 'The data give {value}.',
   'gd.revealedChoice': 'The answer: {option}.',
   'gd.progress': 'Steps',

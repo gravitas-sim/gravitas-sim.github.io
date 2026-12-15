@@ -800,11 +800,8 @@ export async function buildLibrary() {
   const { SWEEPABLE } = await load('js/experiments/sweep.js');
   const { EN_EXPERIMENTS } = await load('js/i18n/en.experiments.js');
   const { ES_EXPERIMENTS } = await load('js/i18n/es.experiments.js');
-  for (const [key, spec] of Object.entries(SWEEPABLE)) {
+  for (const key of Object.keys(SWEEPABLE)) {
     const info = SCENARIO_INFO[key];
-    const params = spec.parameters.map(p =>
-      words(EN_DEFERRED, ES_DEFERRED, p.labelKey)
-    );
     entries.push(
       entry({
         id: `experiment:${slug(key)}`,
@@ -827,11 +824,13 @@ export async function buildLibrary() {
             prerequisites: c.prerequisites,
           };
         })(),
-        // What it varies, in the runner's own words.
-        summary: {
-          en: params.map(p => p.en).join(' · '),
-          es: params.map(p => p.es).join(' · '),
-        },
+        // The question the laboratory asks, in the runner's own words
+        // (js/i18n/en.experiments.js, shown on /experiments/ above its first run).
+        summary: words(
+          EN_EXPERIMENTS,
+          ES_EXPERIMENTS,
+          `exp.question.${slug(key)}`
+        ),
         subjects: info?.tags.map(tag => SCENARIO_SUBJECTS[tag]),
         thumbnail: info?.thumbnail,
         route: '/experiments/',

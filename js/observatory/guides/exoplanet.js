@@ -778,6 +778,7 @@ export const GUIDES = [
         kind: 'answer',
         path: 'both',
         show: 'depths',
+        after: 'predict-ratio',
         expect: { answer: 'depthRatio', tolerance: 0.01 },
       },
       {
@@ -919,7 +920,13 @@ export const GUIDES = [
         options: ['transit', 'rv', 'depth'],
         correct: 'rv',
       },
-      { id: 'wrap', kind: 'read', path: 'both' },
+      {
+        id: 'wrap',
+        kind: 'read',
+        path: 'both',
+        after: 'predict-binary',
+        show: 'vetted',
+      },
     ],
   },
 ];
@@ -1039,9 +1046,11 @@ export const SHOWS = {
       ];
     },
   },
+  // The published analyses, with the reader's own diluted fit on top of them.
   published: {
-    rows: (c, step, h) =>
-      ADOPTED.kepler13.published.map(p => [
+    rows: (c, step, h) => [
+      [h.t('gd.show.yourFit'), h.fmt(c.quantity('fit-diluted', 'k'))],
+      ...ADOPTED.kepler13.published.map(p => [
         p.ref,
         h.t('gd.show.published', {
           k: h.fmt(p.radiusRatio),
@@ -1049,6 +1058,7 @@ export const SHOWS = {
           rp: h.fmt(p.planetRadius),
         }),
       ]),
+    ],
   },
   oddEven: {
     needs: step => [step.target],
@@ -1067,13 +1077,7 @@ export const SHOWS = {
       return [
         [h.t('gd.show.odd'), ppm(oe.odd)],
         [h.t('gd.show.even'), ppm(oe.even)],
-        [
-          h.t('gd.show.apart'),
-          h.t('gd.show.sigmas', {
-            value: h.fmt(oe.sigmas),
-            limit: SIGNIFICANT,
-          }),
-        ],
+        [h.t('gd.show.apart'), h.fmt(oe.sigmas)],
         [h.t('gd.show.epoch'), `${h.fmt(r.epoch)} (BTJD)`],
       ];
     },
@@ -1096,10 +1100,7 @@ export const SHOWS = {
         [h.t('gd.show.secondary'), ppm(r.secondary)],
         [
           h.t('gd.show.significance'),
-          h.t('gd.show.sigmas', {
-            value: h.fmt(r.secondary.depth / r.secondary.error),
-            limit: SIGNIFICANT,
-          }),
+          h.fmt(r.secondary.depth / r.secondary.error),
         ],
         [h.t('gd.show.epoch'), `${h.fmt(r.epoch)} (BTJD)`],
       ];
@@ -1120,6 +1121,23 @@ export const SHOWS = {
         [
           h.t('gd.show.count'),
           r ? String(r.depth.cycles) : h.t('gd.show.notOpened'),
+        ],
+      ];
+    },
+  },
+  // What the two tests found on HD 209458, beside what the reader predicted
+  // would give a binary away. Neither says what counts: the reader has.
+  vetted: {
+    needs: ['hd209458'],
+    rows: (c, step, h) => {
+      const r = transitOf(c, 'hd209458', periodOf('hd209458'));
+      const sigmas = x => (x ? h.fmt(x) : h.t('gd.show.notOpened'));
+      return [
+        [h.t('gd.show.yourSign'), h.chose(step.after) ?? '—'],
+        [h.t('gd.show.vettedOdd'), sigmas(r?.oddEven?.sigmas)],
+        [
+          h.t('gd.show.vettedSecondary'),
+          sigmas(r?.secondary && r.secondary.depth / r.secondary.error),
         ],
       ];
     },

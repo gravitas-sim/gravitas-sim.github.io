@@ -1,0 +1,163 @@
+{
+  "note": "The steps of exo-dilution and exo-planet as the 3.0 build shipped them (js/observatory/guides/exoplanet.js before their wording was revised): id, kind, path, options, correct. tests/compat/guideRevisions.test.js holds the current guides to them.",
+  "guides": {
+    "exo-dilution": {
+      "minutes": {
+        "intro": 20,
+        "advanced": 45
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "open-sap",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "open-pdcsap",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "predict-ratio",
+          "kind": "choose",
+          "path": "both",
+          "options": ["same", "crowdsap", "double"],
+          "correct": null
+        },
+        {
+          "id": "ratio",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "fit-raw",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "raw-ratio",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "dilute",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "fit-diluted",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "if-b",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "which-star",
+          "kind": "choose",
+          "path": "both",
+          "options": ["a", "b", "cannot"],
+          "correct": "cannot"
+        },
+        {
+          "id": "vet-tests",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["pass", "fail", "inconclusive"],
+          "correct": {
+            "answer": "vetLightCurve"
+          }
+        },
+        {
+          "id": "vet-upper",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "vet-blind",
+          "kind": "choose",
+          "path": "advanced",
+          "options": ["planet", "blend", "open"],
+          "correct": "open"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    },
+    "exo-planet": {
+      "minutes": {
+        "intro": 20,
+        "advanced": 25
+      },
+      "steps": [
+        {
+          "id": "intro",
+          "kind": "read",
+          "path": "both"
+        },
+        {
+          "id": "predict-binary",
+          "kind": "choose",
+          "path": "both",
+          "options": ["secondary", "alternate", "vshape", "all"],
+          "correct": null
+        },
+        {
+          "id": "open",
+          "kind": "do",
+          "path": "both"
+        },
+        {
+          "id": "odd-even",
+          "kind": "choose",
+          "path": "both",
+          "options": ["equal", "different"],
+          "correct": {
+            "answer": "oddEven"
+          }
+        },
+        {
+          "id": "secondary",
+          "kind": "choose",
+          "path": "both",
+          "options": ["none", "dip"],
+          "correct": {
+            "answer": "secondary"
+          }
+        },
+        {
+          "id": "blend",
+          "kind": "answer",
+          "path": "advanced"
+        },
+        {
+          "id": "simulation",
+          "kind": "answer",
+          "path": "both"
+        },
+        {
+          "id": "mass",
+          "kind": "choose",
+          "path": "both",
+          "options": ["transit", "rv", "depth"],
+          "correct": "rv"
+        },
+        {
+          "id": "wrap",
+          "kind": "read",
+          "path": "both"
+        }
+      ]
+    }
+  }
+}

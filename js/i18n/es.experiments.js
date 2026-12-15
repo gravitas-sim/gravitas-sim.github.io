@@ -38,6 +38,53 @@ export const ES_EXPERIMENTS = {
   'exp.measure.title': 'Qué medir',
   'exp.measure.metric': 'Medida',
 
+  'exp.question.binary-planet-lab':
+    '¿Hasta qué distancia de la estrella A puede empezar un planeta y seguir con ella?',
+  'exp.question.circumbinary-planet-lab':
+    '¿A qué distancia por fuera del par de estrellas debe empezar un planeta para seguir orbitando a las dos?',
+  'exp.question.gravity-assist-lab':
+    '¿Cuánto depende la rapidez de una sonda del lado por el que pasa de un planeta y de lo cerca que pasa?',
+  'exp.question.gravity-assist-heliocentric':
+    '¿Un paso cercano sigue cambiando la rapidez de una sonda cuando también tira de ella una estrella?',
+  'exp.look.binary-planet-lab':
+    'La primera ejecución: ocho órbitas iniciales de 0,05 a 0,4 separaciones estelares, una semilla. Lee la distancia media a la estrella A y busca valores muy por encima del resto: esos planetas no se quedaron.',
+  'exp.look.circumbinary-planet-lab':
+    'La primera ejecución: siete órbitas iniciales de 2 a 5 separaciones estelares, una semilla, unas dos órbitas cada una. Lee la distancia media a la estrella A frente a la órbita inicial y busca los valores que se salen de la línea regular.',
+  'exp.look.gravity-assist-lab':
+    'La primera ejecución: ocho parámetros de impacto de −90 a 90, una semilla; el signo es el lado del planeta por el que pasa la sonda. Lee la rapidez media de la sonda durante toda la ejecución, que es un promedio y no su rapidez después del paso.',
+  'exp.look.gravity-assist-heliocentric':
+    'La primera ejecución: siete parámetros de impacto de 10 a 40, de un solo lado, una semilla. Lee la rapidez media de la sonda durante toda la ejecución, medida con la estrella en reposo, que es un promedio y no su rapidez después del paso.',
+  'exp.first.use': 'Usar la primera ejecución',
+  'exp.expect.title': 'Antes de ejecutar',
+  'exp.expect.label': '¿Qué esperas? (opcional)',
+  'exp.expect.hint':
+    'Una frase sobre lo que crees que mostrará la tabla. Se guarda en el archivo de resultado que descargas, y en ningún otro sitio.',
+
+  'exp.guide.title': 'Barrido guiado: ¿una estrella cambia un sobrevuelo?',
+  'exp.guide.s1':
+    'Predice. En «¿Qué esperas?», escribe si el efecto del planeta sobre la rapidez de la sonda crece a medida que el paso se estrecha (un parámetro de impacto menor) cuando también tira una estrella.',
+  'exp.guide.s2':
+    'Barre. Pulsa «Usar la primera ejecución» y luego Ejecutar. Hace siete pasos, con parámetros de impacto de 10 a 40, y anota la rapidez media de la sonda en cada uno.',
+  'exp.guide.s3':
+    'Comprueba el paso. Pon «Paso de integración» en 1/120 s y pulsa Ejecutar otra vez. Compara las dos tablas valor por valor.',
+  'exp.guide.q': '¿Qué concluyes de las dos tablas?',
+  'exp.guide.o1':
+    'Las rapideces medias casi no se movieron al reducir el paso a la mitad, así que es poco probable que el error numérico del paso explique cómo dependen del paso por el planeta.',
+  'exp.guide.o2':
+    'Las rapideces medias cambiaron mucho al reducir el paso a la mitad, así que el patrón es numérico.',
+  'exp.guide.o3':
+    'El paso no puede importar, porque el motor no integra por pasos.',
+  'exp.guide.o4':
+    'Las dos tablas coinciden, así que el parámetro de impacto no afecta a la sonda.',
+  'exp.guide.f1':
+    'Sí. Un error numérico se reduciría con un paso menor, y estos no se movieron. El residuo que mide la investigación sobre la asistencia gravitatoria en el sobrevuelo heliocéntrico se comporta igual: es un efecto real del tirón de la estrella sobre un planeta que a su vez gira en una curva, no un error del tamaño del paso. Esta página no mide la deflexión, así que ese residuo se lee en la investigación.',
+  'exp.guide.f2':
+    'Mira otra vez: compara las dos tablas fila por fila. Si coinciden en varias cifras, reducir el paso no cambió el resultado.',
+  'exp.guide.f3':
+    'El motor sí integra por pasos; el ajuste Paso de integración es su tamaño.',
+  'exp.guide.f4':
+    'Compara hacia abajo dentro de una tabla, no entre las dos: cada tabla sí cambia con el parámetro de impacto. Las dos tablas son para dos tamaños de paso.',
+
   'exp.scenario.binary-planet-lab': 'Laboratorio de planeta en binaria',
   'exp.scenario.circumbinary-planet-lab':
     'Laboratorio de planeta circumbinario',
@@ -111,7 +158,7 @@ export const ES_EXPERIMENTS = {
 
   'exp.results.title': 'Resultados',
   'exp.results.empty':
-    'Aún no hay resultados. Elige un escenario y un parámetro arriba y pulsa Ejecutar; el gráfico, la tabla y las descargas aparecen aquí.',
+    'Aún no hay resultados. Arriba hay una primera ejecución preparada: pulsa Ejecutar, o cámbiala antes. El gráfico, la tabla y las descargas aparecen aquí.',
   'exp.plot.label':
     '{metric} frente a {param}: {ok} ensayos con medida, {failed} sin ella. La tabla de abajo tiene los mismos números.',
   'exp.plot.log': '(escala logarítmica)',

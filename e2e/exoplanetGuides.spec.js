@@ -202,6 +202,9 @@ test.describe('the Exoplanet Observatory guides', () => {
     await expect(page.locator('#obsTitle')).toContainText('(PDCSAP)');
 
     await next(page);
+    await expect(title(page)).toContainText('Predict: the two depths');
+    await page.locator('input[value="crowdsap"]').check();
+    await page.locator('#gdCheck').click();
     await next(page);
     await expect(title(page)).toContainText('Both depths, measured alike');
     await expect(page.locator('#gdShow dd')).toHaveCount(3, {
@@ -211,6 +214,43 @@ test.describe('the Exoplanet Observatory guides', () => {
     await page.locator('#gdAnswer').fill('0.568');
     await page.locator('#gdCheck').click();
     await expect(feedback(page)).toHaveAttribute('data-ok', 'true');
+    // The prediction comes back beside the result; the catalog's figure is
+    // given and the rule that joins the two is not.
+    await expect(feedback(page)).toContainText(
+      'You chose “Shallower in the collected (SAP) light”; your result is 0.568.'
+    );
+    await expect(feedback(page)).toContainText('0.549');
+    await expect(feedback(page)).not.toContainText('CROWDSAP');
+  });
+
+  test('exo-planet: the prediction made first comes back beside what the two tests found, and the panels print no threshold', async ({
+    page,
+  }) => {
+    await openGuide(page, 'guide=exo-planet');
+    await jump(page, 2);
+    await page.locator('input[value="alternate"]').check();
+    await page.locator('#gdCheck').click();
+    await jump(page, 3);
+    await page.locator('#gdGo').click();
+    await opens(page, 1);
+    await jump(page, 4);
+    await expect(page.locator('#gdShow dd')).toHaveCount(4, {
+      timeout: 30_000,
+    });
+    await expect(page.locator('#gdShow')).not.toContainText('it takes');
+    // The wrong turn is answered in words, with no value in them.
+    await page.locator('input[value="different"]').check();
+    await page.locator('#gdCheck').click();
+    await expect(feedback(page)).toHaveAttribute('data-ok', 'false');
+    await expect(feedback(page)).not.toContainText(/\d/);
+    await jump(page, 8);
+    await expect(page.locator('#gdShow')).toContainText(
+      'What you predicted would give a binary away'
+    );
+    await expect(page.locator('#gdShow')).toContainText(
+      'Odd and even dips of different depths'
+    );
+    await expect(page.locator('#gdShow dd')).toHaveCount(3);
   });
 
   test('the answers go to the notebook as an Observatory entry', async ({

@@ -186,7 +186,9 @@ describe('the upper-level package', () => {
       const item = items[items.length - 1];
       expect(item.id).toBe(id);
       expect(item.kind).toBe('reading');
-      expect(item.objectives).toEqual([]);
+      // A reading serves one objective of the course (D-R4-425-02).
+      expect(item.objectives).toHaveLength(1);
+      expect(pack.objectives.map(o => o.id)).toContain(item.objectives[0]);
       expect(item.access).toBe('open');
       expect(item.license).toBe('CC BY 4.0');
       expect(item.cite.url).toMatch(/^https:\/\//);
@@ -231,13 +233,16 @@ describe('what the acceptance audit states about the guides', () => {
     }
   );
 
-  test('the guides that ask for a written explanation: the audit found one, and the first three 3-D guides and two mission lab guides have since gained a closing one', () => {
+  test('the guides that ask for a written explanation: the audit found one, and the six 3-D guides revised so far and three mission lab guides have since gained a closing one', () => {
     expect(
       guides.filter(g => g.steps.some(s => s.kind === 'explain')).map(g => g.id)
     ).toEqual([
       'l3-planes',
+      'l3-eclipse',
+      'l3-mutual',
       'l3-elements',
       'l3-frames',
+      'l3-seen',
       'ml-orbit',
       'ml-window',
       'ml-cruise',

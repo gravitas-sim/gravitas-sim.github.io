@@ -790,7 +790,12 @@ const GRAVITY_ASSIST = {
       requires: ['read-the-sweep'],
       body: `Your table has five turns and five speed changes. Work out roughly
              how much speed each extra degree of turn bought, between the two
-             widest passes and then between the two closest ones.`,
+             widest passes and then between the two closest ones.
+             \n\nTo fly more passes, on either side of the planet, open
+             <strong>Gravity Assist Lab</strong> on the Experiments page,
+             /experiments/. It asks: How much does a
+             probe’s speed depend on which side of a planet it passes, and how
+             close?`,
       prompt:
         'Using those two figures, explain in two or three sentences why the sweep is evidence that a turnover exists, even though none of your five passes is past it.',
       rubric: `Full credit for reading the DIMINISHING RETURN off their own

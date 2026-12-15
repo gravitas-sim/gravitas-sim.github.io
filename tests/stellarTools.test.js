@@ -536,8 +536,17 @@ describe("the guides' checks of changes and settings", () => {
     expect(C.evaluateCheck(check, w([crop('rv', 65, 85)]), targets).ok).toBe(
       true
     );
+    // A crop of the column that misses says which way, so the reader is told
+    // to widen, narrow or move the window (never a number); a column that was
+    // not cropped at all is still `noChange`.
     expect(C.evaluateCheck(check, w([crop('rv', 40, 85)]), targets).why).toBe(
-      'noChange'
+      'cropWide'
+    );
+    expect(C.evaluateCheck(check, w([crop('rv', 75, 85)]), targets).why).toBe(
+      'cropNarrow'
+    );
+    expect(C.evaluateCheck(check, w([crop('rv', 75, 100)]), targets).why).toBe(
+      'cropShifted'
     );
     expect(C.evaluateCheck(check, w([crop('feh', 65, 85)]), targets).why).toBe(
       'noChange'

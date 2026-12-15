@@ -140,7 +140,7 @@
     "js/gwWidgets.js": 1,
     "js/imagingField.js": 2,
     "js/instruments/photcal.js": 2,
-    "js/lab3d/guides/curriculum.js": 7,
+    "js/lab3d/guides/curriculum.js": 5,
     "js/mission/lab/curriculum.js": 2,
     "js/observingWidgets.js": 1,
     "js/sonify/series.js": 2,
