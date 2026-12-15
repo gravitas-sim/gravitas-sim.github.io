@@ -16,6 +16,7 @@
         "navigation:Breadcrumb",
         "main",
         "region",
+        "navigation:On this page: 10 entries",
         "contentinfo"
       ]
     },
@@ -203,9 +204,9 @@
       "path": "/?author=keplers-laws&step=99",
       "scope": "dialog",
       "h1": "",
-      "headings": "3 4+",
+      "headings": "3 4",
       "landmarks": [
-        "region+"
+        "region"
       ]
     },
     "library": {
@@ -218,6 +219,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
+        "navigation:On this page",
         "region+",
         "navigation:Also in Learn",
         "contentinfo"
@@ -347,6 +350,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]
