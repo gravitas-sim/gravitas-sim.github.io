@@ -376,6 +376,7 @@ describe('the re-baseline command refuses', () => {
       ['go', 0.1],
       ['gp', 7.7],
       ['gq', 0.4],
+      ['gr', 13.8],
     ])
       s = rebaseline(s, request({ kb, release }), clean);
     // Release gf drew 22.8 KB, over the 20 KB per-release cap: a one-time
