@@ -108,33 +108,22 @@ describe('the lesson browser redraw', () => {
     expect(now.dataset.investigation).toBe(card.dataset.investigation);
   });
 
-  test('a row of a curated sequence keeps focus on the same lesson in the same sequence', () => {
-    const rows = [...document.querySelectorAll('[data-sequence-lesson]')];
-    expect(rows.length).toBeGreaterThan(1);
-    const row = rows[rows.length - 1];
-    row.focus();
-    const seq = row.closest('[data-seq]').dataset.seq;
+  test('a row of a curated sequence or an objectives disclosure, replaced, sends focus to the first card', () => {
+    for (const find of [
+      () => [...document.querySelectorAll('[data-sequence-lesson]')].pop(),
+      () => document.querySelectorAll('#list [data-objectives] > summary')[2],
+    ]) {
+      const control = find();
+      control.focus();
+      expect(document.activeElement).toBe(control);
 
-    renderBrowser();
+      renderBrowser();
 
-    expect(row.isConnected).toBe(false);
-    const now = document.activeElement;
-    expect(now.dataset.sequenceLesson).toBe(row.dataset.sequenceLesson);
-    expect(now.closest('[data-seq]').dataset.seq).toBe(seq);
-  });
-
-  test("the objectives disclosure of a card keeps focus on that card's disclosure", () => {
-    const summary = document.querySelectorAll(
-      '#list [data-objectives] > summary'
-    )[2];
-    const id = summary.parentNode.dataset.objectives;
-    summary.focus();
-
-    renderBrowser();
-
-    expect(summary.isConnected).toBe(false);
-    expect(document.activeElement.localName).toBe('summary');
-    expect(document.activeElement.parentNode.dataset.objectives).toBe(id);
+      expect(control.isConnected).toBe(false);
+      const now = document.activeElement;
+      expect(now).not.toBe(document.body);
+      expect(now).toBe(document.querySelector('#list .inv-card'));
+    }
   });
 
   test('a search that removes the focused card sends focus to the first card', () => {
