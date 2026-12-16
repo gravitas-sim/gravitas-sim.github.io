@@ -702,7 +702,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d714e444204936c42f2264cc8881fa8a6c66fd8418a16e6064ba2118cd96b830"
+      "hash": "673dd1474d922fc1be743287f910bd60ec91bacee809471ea7b6803c87069963"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -2187,7 +2187,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "119a801d3782628dae41fac79b1d8cc378e386fdf378ef5712cf37eb31f777bb"
+      "hash": "ace0d512807c7c3b515dfab79043fa28d40c2d36424a8313c4f6d48422ffae22"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3859,7 +3859,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a25b8c0937b6703ebc8a22ca19e78f3a655cb3979c22429cec3e8aba89eb5172"
+      "hash": "e778e8012259348bf470da3d5b54eef1cdb97cc7eb8b186865f148d3da1a875e"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -3931,7 +3931,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a2746b9c47e17816c3609024f4f95a9f288acbea9648d16690c27ea19aa49b21"
+      "hash": "1f421699ebf1f1f57fce263ce973ff4bb52430a265a44fdeed868d3771e3a420"
     },
     {
       "id": "investigation:how-fast-does-the-star-spin",
@@ -6492,7 +6492,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "933933c6f0b51ef1ff9ebc63b2eae67066576ddd9ae066e1a0016519c6ee48bf"
+      "hash": "c6d35cc41256b245df62796a308c0837a74d1ac496e072f34b69a39b588f99b8"
     },
     {
       "id": "investigation:orbital-energy",
@@ -7136,7 +7136,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "148ef572e69dc4c18d617a758b0db5ca8049e1e3940acceb8d3866e3c2988722"
+      "hash": "e60be2134506e38bf567c0b3b35ead7a25d59353fe09a07e7cb628486689ef58"
     },
     {
       "id": "investigation:pop-age",
@@ -9308,7 +9308,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "8ebba556f5ac70b32402ab1ebbc0b88ad0abd3b535c4e465fdaa060beb7c2a5f"
+      "hash": "cdbde724e834dddf7ca079dbabe6805570d269b5535b7ac408ece20d3f43b7e8"
     },
     {
       "id": "investigation:the-limit",
@@ -10428,7 +10428,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "71b0046be941fe216f53a7cdfa47ba308b2a04a1ed3f5532c3167101d11a4508"
+      "hash": "db6d78fd3b1c2c61e1f18ccff9d4daea0f807054d45497c977527b55c3274dd2"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -10814,7 +10814,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "ffa32e5daf8f028c8a1fab91d9b65e7ba5482656cdc491b0afc85bfa9536f09a",
+      "hash": "17f6a2e7f678394753849444e845afa75c44a6b4d9bc65e223a587f06f3ad3ca",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
@@ -11648,7 +11648,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "0c25489f1788c0b2181c2b978d73805ca08cc3c74383c2924a737686ebdd186b"
+      "hash": "374718984e5d7fc7d1e62942f0e45dbf350e01ec526728aa624c48cb7cb36aee"
     },
     {
       "id": "investigation:weighing-stars",
@@ -11968,7 +11968,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6f4dfab548ed8c8be174f4e9506a3e104526e4feef47db855d2c563902083d6d"
+      "hash": "c077069dcae2405ba59f9e5e3f78a44c656a5d30638fbf315872e9a8a6318fcc"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -12201,7 +12201,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6ecb9c5ed713fb9ab61397ffcc63c0e894c1baf81d5a65bab73f406693f30540"
+      "hash": "bd58c2898174892458273fba0ac641a2593debba88e2e7a89e13e9184f3a907e"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -12460,7 +12460,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "42a56894255481d1c33fdb5a19851d6d0649e5be6eb98bdd6e8fe07c69de1fe8"
+      "hash": "9a11e554be1cea53df9b1c335015323dcaa498fc9a437d8096b9e51255e31896"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -12556,7 +12556,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2c627e665ff2fa5194ebbb4d135d5a98ff7b55f65190fde5a68b31abf182b7bc"
+      "hash": "492677173cf3750beffc7342ead6ab252a8f26ec6237cfbf1afaf2b8c4466b54"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -12797,7 +12797,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "3a0f355c7a74bfdc4c80b71546a4840f0f48f328eaba06084494468105e3e41a"
+      "hash": "5d15627cfd14558407802b1fb0c380a591f7d9ffc8298a75ee23da25c9da3116"
     },
     {
       "id": "investigation:when-a-star-explodes",
@@ -13061,7 +13061,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "42c9a79db6b751a7db25be66590cdef31fa4b05b46db19910664e73eb63fb9ad"
+      "hash": "9df3bd1c26f700915614b12e865274df2d1f1cd90eec8faf65a643145fac877e"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -13482,7 +13482,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "00ca12804f28a1dfb1e23c6ecb8897ad68d41be7ea7e73cc113b14d4f676e962"
+      "hash": "20cdb9e019b8be37d1d0fd943a7b17f5d315005412ea7d4b5e29b76622fceddd"
     },
     {
       "id": "investigation:who-gets-counted",

@@ -1261,16 +1261,12 @@ const SMALL_BODY_EXPECTATIONS = {
       'A depletion of 88.0 percent (within 0.3), with an interval of 82.9 to 92.4 (within 0.5).',
     'the-second-gap':
       '115 found (within 0.5) and a depletion of 63.3 percent (within 0.3).',
-    'a-brighter-cut':
-      'Width 1, H limit 11: 7 found in the 3:1 window (within 0.5), depletion 83.8 percent (within 0.4), low end of the 95 percent interval 69.4 percent (within 0.6). The interval is about three times wider than with the full catalog because far fewer objects are counted.',
   },
   'how-fast-does-it-spin': {
     'rotation-period':
       'A light period of 3.099 h (within 0.01) and a rotation period of 6.199 h (within 0.01).',
     'amplitude-and-bound':
       'An amplitude of 0.333 mag (within 0.004) and a/b of at least 1.36 (within 0.01).',
-    'the-error-is-a-floor':
-      'Target B, five nights: period 11.388 hours (within 0.01) and uncertainty 0.005 hours (within 0.002). The simulation’s own period, 11.400, is more than two of these uncertainties away: the resampled uncertainty is a floor on the error, not the whole of it.',
   },
 };
 
@@ -1754,8 +1750,6 @@ export const INSTRUCTOR = {
         'Io’s period 1.768 days (within 0.01) and orbit radius 5.89 Jupiter radii (within 0.1).',
       'try-once-a-night':
         'Io’s period from once-a-night frames, 2.30 days (within 0.03): an alias, not Io’s period.',
-      'weigh-again-corrected':
-        'All four moons, correction on: weighted mean GM 126.85 million km³/s² (within 0.35) and chi-square 6.12 (within 0.8), with three degrees of freedom. With the correction off the same test gives about 21.',
     },
   },
   bands: {

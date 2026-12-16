@@ -2007,8 +2007,6 @@ const EXPECTATIONS = {
       'A typed list of five nights (the first, third, fifth, seventh and ninth) on which a whole transit and its baseline fit the window; a night with no transit, or a missing night, is refused in words.',
     'run-the-weather-draws':
       'Ten counts of the listed nights that are clear, for the weather draws 0 to 9: 3, 3, 2, 2, 4, 4, 2, 2, 4 and 5, with a mean of 3.1. A table that disagrees with the panel for a draw is refused and names the first such draw.',
-    'clumped-weather':
-      'Weather persistence 0.9, draws 0 to 9: lowest count 0, highest 5 and mean 2.9 (within 0.15). At 0.5 the counts ran from 2 to 5. Clumped weather widens the spread and leaves the middle where it was.',
   },
 };
 

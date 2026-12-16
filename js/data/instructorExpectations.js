@@ -60,6 +60,38 @@ export default {
     ...STELLAR.expectations,
     ...EXOPLANET.expectations,
     ...TTV.expectations,
+    'what-is-a-measurement': {
+      ...MEASUREMENT.expectations['what-is-a-measurement'],
+      'marks-for-a-target':
+        'The student works out the count from their own spread, (spread of one mark ÷ 0.15 px)², and chooses a whole number from 25 to 30 (the frame allows 30). The standard error read at that count, with the star width at 4 pixels, must match the instrument within 0.01 px. A count that leaves the standard error above 0.155 px draws a warning. Example: 28 marks, 0.15 px.',
+      'the-offset-pointer':
+        'Offset 1.0 pixel, 30 marks, truth shown: mean x 32.27 (within 0.05), standard error 0.14 (within 0.02), error of the mean 6.2 standard errors (within 0.6). More marks shrink the standard error and leave the offset where it was.',
+    },
+    'what-is-in-this-field': {
+      ...MEASUREMENT.expectations['what-is-in-this-field'],
+      'the-curve-and-the-field':
+        'Threshold 4 sigma, width 3 pixels, the field’s own stars shown: the curve says 27.2 of the forty stars are found (within 0.3) and the search listed 30 (exact). The two are consistent: the difference is 1.7 times the scatter of 1.6 that forty stars found by chance would show.',
+    },
+    'weighing-jupiter': {
+      ...SATELLITE.expectations['weighing-jupiter'],
+      'weigh-again-corrected':
+        'All four moons, correction on: weighted mean GM 126.85 million km³/s² (within 0.35) and chi-square 6.12 (within 0.8), with three degrees of freedom. With the correction off the same test gives about 21.',
+    },
+    'the-gaps-in-the-belt': {
+      ...SATELLITE.expectations['the-gaps-in-the-belt'],
+      'a-brighter-cut':
+        'Width 1, H limit 11: 7 found in the 3:1 window (within 0.5), depletion 83.8 percent (within 0.4), low end of the 95 percent interval 69.4 percent (within 0.6). The interval is about three times wider than with the full catalog because far fewer objects are counted.',
+    },
+    'how-fast-does-it-spin': {
+      ...SATELLITE.expectations['how-fast-does-it-spin'],
+      'the-error-is-a-floor':
+        'Target B, five nights: period 11.388 hours (within 0.01) and uncertainty 0.005 hours (within 0.002). The simulation’s own period, 11.400, is more than two of these uncertainties away: the resampled uncertainty is a floor on the error, not the whole of it.',
+    },
+    'planning-a-transit-campaign': {
+      ...EXOPLANET.expectations['planning-a-transit-campaign'],
+      'clumped-weather':
+        'Weather persistence 0.9, draws 0 to 9: lowest count 0, highest 5 and mean 2.9 (within 0.15). At 0.5 the counts ran from 2 to 5. Clumped weather widens the spread and leaves the middle where it was.',
+    },
     'the-suns-motion': {
       'read-the-mean-cross':
         'Within 100 pc against the mean of the stars the blue cross sits at about (−10.5, −21.9) km/s, read from the axes to within 8; the Sun reads U about 10.5, V about 21.9 and W about 9.1 km/s (489 stars), the opposite sign to the cross. Accepted within 1.5, 2 and 1.5. A student who enters the stars’ sign is told the Sun’s motion is minus the stars’ mean; one who takes V in another frame is sent back to the frame control.',
