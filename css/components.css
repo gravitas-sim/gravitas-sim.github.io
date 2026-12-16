@@ -296,6 +296,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     overflow: hidden;
+    /* A long word breaks rather than runs out of the box when text is spaced. */
+    overflow-wrap: anywhere;
     background: var(--surface-inset);
     transition: border-color var(--duration) var(--ease);
   }
@@ -424,7 +426,9 @@
 
   .settings-section-content {
     padding: var(--space-4);
-    max-height: 1400px;
+    /* No cap on the open height: a cap clipped the section's last rows once
+       text was larger or spaced out. Folding still animates opacity and padding. */
+    max-height: none;
     opacity: 1;
     overflow: hidden;
     transition:
@@ -3635,7 +3639,17 @@
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
     color: var(--text-primary);
-    overflow: hidden;
+    overflow-x: hidden;
+    /* Taller chrome (larger text, more line or paragraph spacing) lets the
+       panel scroll as a whole rather than starve the step text of room; the
+       footer keeps the bottom edge. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .investigation-panel > .inv-footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--panel-bg);
   }
   .investigation-panel[hidden] {
     display: none;
@@ -3712,8 +3726,8 @@
   }
 
   .inv-body {
-    flex: 1;
-    min-height: 0;
+    flex: 1 1 auto;
+    min-height: 8em;
     overflow-y: auto;
     padding: var(--space-4);
   }

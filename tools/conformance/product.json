@@ -139,6 +139,12 @@
       "name": "The design ratchet's contrast record",
       "detail": "tools/design-ratchet.mjs measures the WCAG contrast ratio of 216 foreground and ground pairs of the design tokens in each of the four themes (text on the four surfaces; the accent, status colors and focus ring; a label on its button's face; the object hues on the sky), holds each to its minimum and to the recorded figure, so a ratio may only rise. It measures tokens, not what is drawn over a canvas, an image or a gradient.",
       "canJudgeWhole": false
+    },
+    {
+      "id": "lessonReflow",
+      "name": "The lesson spacing, zoom and focus checks",
+      "detail": "e2e/lessonReflowFocus.spec.js, in Chromium, in English and Spanish. It applies the four text-spacing overrides of 1.4.12 through an injected stylesheet and asserts that no text is clipped by a container that hides its overflow and that no two text boxes overlap, on a lesson step for each scene class of the pilot set, the finish dialog, My work and the Settings dialog at 1280 by 720 and 320 by 640. It emulates 200% and 400% page zoom of a 1280 by 720 window as a viewport of 640 by 360 and 320 by 180 CSS pixels at a device scale of 2 and 4 (not the browser's own zoom command and not text-only zoom) and asserts nothing lies beyond the viewport outside the canvas and the scroll containers a page owns. It walks Tab through a lesson step, the sheet handle and the Settings dialog: focus is on something that exists and is on the screen, the focus ring is at least 3:1 against what is behind it, the dialog or menu gives focus back, the order of the stops follows the screen, and a folded Settings section's controls are not in the Tab order. One lesson step, one Settings state and one finish state per surface; not every step of every lesson.",
+      "canJudgeWhole": false
     }
   ],
   "gaps": [
