@@ -625,7 +625,7 @@ describe('the Spanish', () => {
 });
 
 describe('the instructor content', () => {
-  test('a guide, a flow, expectations and time bands for each lesson, none of it for a step that is not core', () => {
+  test('a guide, a flow, expectations and time bands for each lesson, none of it for a step the lesson does not have', () => {
     for (const [id, core] of [
       ['how-far-and-how-sure', FAR],
       ['what-gaia-does-not-see', SEE],
@@ -635,8 +635,10 @@ describe('the instructor content', () => {
       expect(c.discussion.length).toBeGreaterThan(0);
       expect(c.extensions.length).toBeGreaterThan(0);
       const sids = new Set(core.steps.map(s => s.sid));
+      // An expectation may name a deeper step; it is held against the laid lesson.
+      const laid = new Set(withAllDepths(core).steps.map(s => s.sid));
       for (const sid of Object.keys(INSTRUCTOR.expectations[id]))
-        expect(sids.has(sid)).toBe(true);
+        expect({ sid, known: laid.has(sid) }).toEqual({ sid, known: true });
       for (const f of INSTRUCTOR.flow[id]) {
         expect(sids.has(f.from)).toBe(true);
         expect(sids.has(f.to)).toBe(true);
