@@ -296,6 +296,8 @@
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     overflow: hidden;
+    /* A long word breaks rather than runs out of the box when text is spaced. */
+    overflow-wrap: anywhere;
     background: var(--surface-inset);
     transition: border-color var(--duration) var(--ease);
   }

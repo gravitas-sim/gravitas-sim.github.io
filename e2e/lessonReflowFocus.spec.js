@@ -67,8 +67,7 @@ function measureSpacing(rootSelector) {
   // content that scrolls beneath it; what is beneath is reached by scrolling.
   const bar = el => {
     for (let n = el; n && n !== root.parentElement; n = n.parentElement)
-      if (['sticky', 'fixed'].includes(getComputedStyle(n).position))
-        return n;
+      if (['sticky', 'fixed'].includes(getComputedStyle(n).position)) return n;
     return null;
   };
   const name = el =>
@@ -245,11 +244,23 @@ test.describe('text spacing (1.4.12) on the lesson layout', () => {
     }
 });
 
-/** Open Settings by keyboard, through the rail's Tools panel where the window is narrow. */
+/** Open Settings by keyboard, through the menu and the rail's Scenario group where the window is narrow. */
 async function openSettings(page) {
-  if (!(await page.locator('#settingsBtn').isVisible())) {
-    await page.focus('#railTools');
+  const menu = page.locator('#mobileMenuToggle');
+  if (
+    (await menu.isVisible()) &&
+    (await menu.getAttribute('aria-expanded')) === 'false'
+  ) {
+    await menu.focus();
     await page.keyboard.press('Enter');
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
+  }
+  const group = page.locator('#railScenario');
+  if ((await group.getAttribute('aria-expanded')) === 'false') {
+    await group.focus();
+    await page.keyboard.press('Enter');
+    await expect(group).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#settingsBtn')).toBeVisible();
   }
   await page.focus('#settingsBtn');
   await page.keyboard.press('Enter');
@@ -361,7 +372,10 @@ function focusState() {
   const parse = c => {
     const m = c.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
-    const [r, g, bl, a = 1] = m[1].split(/[ ,/]+/).filter(Boolean).map(Number);
+    const [r, g, bl, a = 1] = m[1]
+      .split(/[ ,/]+/)
+      .filter(Boolean)
+      .map(Number);
     return { r, g, b: bl, a };
   };
   const lum = ({ r, g, b }) => {
@@ -396,7 +410,18 @@ function focusState() {
       b.top < innerHeight,
     ringWidth: ring ? w : 0,
     ratio: Math.round(ratio * 100) / 100,
-    top: Math.round(b.top),
+    // Where it stands on the page as laid out, whatever the panel has
+    // scrolled to; a scrolling region itself is not a place on the screen.
+    top: Math.round(
+      b.top +
+        (() => {
+          let y = 0;
+          for (let n = el.parentElement; n; n = n.parentElement)
+            y += n.scrollTop;
+          return y;
+        })()
+    ),
+    scroller: el.scrollHeight > el.clientHeight + 1,
     left: Math.round(b.left),
     box: !!(s.boxShadow && s.boxShadow !== 'none'),
   };
@@ -453,11 +478,11 @@ test.describe('focus through a lesson step', () => {
       await expect(handle).toBeFocused();
 
       // A dialog reached from the lesson: Settings. Focus goes in, stays in, and comes back.
-      await page.locator('#settingsBtn').focus();
-      await page.keyboard.press('Enter');
-      await expect(page.locator('#settingsPanel')).toBeVisible();
+      await openSettings(page);
       const inside = await page.evaluate(() =>
-        document.getElementById('settingsPanel').contains(document.activeElement)
+        document
+          .getElementById('settingsPanel')
+          .contains(document.activeElement)
       );
       expect(inside, 'focus moved into the dialog').toBe(true);
       for (let i = 0; i < 12; i++) {
@@ -468,7 +493,11 @@ test.describe('focus through a lesson step', () => {
       }
       await page.keyboard.press('Escape');
       await expect(page.locator('#settingsPanel')).toBeHidden();
-      await expect(page.locator('#settingsBtn')).toBeFocused();
+      // On a phone the menu that held the opener closes with Escape, and focus
+      // goes to the button that opens that menu; it is never left on nothing.
+      await expect
+        .poll(() => page.evaluate(() => document.activeElement?.id))
+        .toMatch(/^(settingsBtn|mobileMenuToggle)$/);
     });
 
   test('the order of the stops in the panel follows the screen, top to bottom', async ({
@@ -476,7 +505,12 @@ test.describe('focus through a lesson step', () => {
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await openLessonStep(page, LESSON_PILOTS[0]);
+    // Start at the first stop of the panel: one step back from the title.
     await page.locator('#investigationTitle').focus();
+    await page.keyboard.press('Shift+Tab');
+    expect((await page.evaluate(focusState)).where).toBe(
+      'button#investigationSheet'
+    );
     let last = -Infinity;
     for (let i = 0; i < 40; i++) {
       await page.keyboard.press('Tab');
@@ -487,6 +521,7 @@ test.describe('focus through a lesson step', () => {
           .contains(document.activeElement)
       );
       if (!inPanel) break;
+      if (s.scroller) continue;
       // A control may sit beside the one before it, never above it.
       expect(
         s.top,
@@ -515,6 +550,8 @@ test.describe('the Settings dialog by keyboard', () => {
       if ((await first.getAttribute('aria-expanded')) === 'true')
         await page.keyboard.press('Enter');
       await expect(first).toHaveAttribute('aria-expanded', 'false');
+      // The fold hides its controls from the Tab order when its transition ends.
+      await page.waitForTimeout(900);
       const folded = await page.evaluate(() => {
         const section = document.querySelector('.settings-section.collapsed');
         return [...section.querySelectorAll('.settings-section-content *')]
