@@ -10,6 +10,8 @@
 //   node tools/instrument-family-table.mjs             a Markdown table
 //   node tools/instrument-family-table.mjs --json      the rows as JSON
 //   node tools/instrument-family-table.mjs --summary   counts by family
+//   node tools/instrument-family-table.mjs --compact   the same rows, one short line each
+//   node tools/instrument-family-table.mjs --check     exit 1 if a table or a number is owed and unrecorded
 //
 // How a row is made. Each widget is drawn in Node on a recording canvas at its
 // bare spec, then at every spec a lesson step gives it (English), at the step's
@@ -141,7 +143,7 @@ export async function familyTable({ only = null } = {}) {
           segments: 0,
           plot: false,
           description: usesChart,
-          table: typeof widget.table === 'function',
+          table: usesChart || typeof widget.table === 'function',
           threw: 0,
         };
         row.actions = listOf(widget.actions, specs[0]).length;
@@ -227,6 +229,39 @@ export async function familyTable({ only = null } = {}) {
   return rows;
 }
 
+/**
+ * What the table owes, read against tools/instrument-access.json: a drawing
+ * with plotted points and no table, and a drawing with numbers no readout
+ * prints, must each be listed there (as deferred, with its reason and owner),
+ * and nothing listed may have been closed since.
+ * @returns {string[]} Problems, empty when the record is the table
+ */
+export function owed(rows) {
+  const record = JSON.parse(
+    readFileSync(path.join(ROOT, 'tools/instrument-access.json'), 'utf8')
+  );
+  const deferredTable = new Set(record.tables.deferred.ids);
+  const deferredNumbers = new Set(record.tables.numbers.ids);
+  const problems = [];
+  for (const r of rows) {
+    if (r.plot && !r.table && !deferredTable.has(r.id))
+      problems.push(`${r.id}: plotted points and no table, and not deferred`);
+    if (r.table && deferredTable.has(r.id))
+      problems.push(`${r.id}: has a table and is still listed as deferred`);
+    if (!r.plot && r.absentCount && !deferredNumbers.has(r.id))
+      problems.push(
+        `${r.id}: numbers on the canvas no readout prints, not listed`
+      );
+    if (!r.absentCount && deferredNumbers.has(r.id))
+      problems.push(
+        `${r.id}: listed for numbers on the canvas, and none is left`
+      );
+    if (r.pointing && !r.pickControls.length)
+      problems.push(`${r.id}: pointing moves controls no slider names`);
+  }
+  return problems;
+}
+
 const yes = flag => (flag ? 'yes' : 'no');
 
 /** A Markdown table of the rows. */
@@ -275,6 +310,44 @@ export function toMarkdown(rows) {
   return lines.join('\n');
 }
 
+/**
+ * The same rows in a form a pull request holds: short cells, one line each.
+ * `deferred` is the record's two lists, so a row says what is owed.
+ */
+export function toCompact(rows, record) {
+  const owedTable = new Set(record.tables.deferred.ids);
+  const owedNumbers = new Set(record.tables.numbers.ids);
+  const lines = [
+    '| id | file | steps | sliders/buttons/presets | pointing | rows | numbers absent | drawn | plot | description | table |',
+    '|---|---|--:|---|---|--:|--:|---|---|---|---|',
+  ];
+  for (const r of rows) {
+    const table = r.table
+      ? 'yes'
+      : owedTable.has(r.id)
+        ? 'DEFERRED'
+        : owedNumbers.has(r.id)
+          ? 'DEFERRED (numbers)'
+          : 'no (diagram)';
+    lines.push(
+      `| ${[
+        r.id,
+        r.file.replace(/^js\//, '').replace(/Widgets\.js$/, ''),
+        r.steps,
+        `${r.sliders}/${r.actions}/${r.presets}`,
+        r.pointing ? `pick (${r.pickControls.join(',')})` : '-',
+        r.readoutRows,
+        r.absentCount || 0,
+        r.drawn,
+        yes(r.plot),
+        yes(r.description),
+        table,
+      ].join(' | ')} |`
+    );
+  }
+  return lines.join('\n');
+}
+
 /** Counts by file, for a summary line a pull request carries. */
 export function summarize(rows) {
   const files = new Map();
@@ -306,7 +379,24 @@ if (
   const rows = await familyTable({
     only: onlyArg ? onlyArg.slice(7).split(',') : null,
   });
-  if (args.includes('--json')) console.log(JSON.stringify(rows, null, 2));
+  if (args.includes('--check')) {
+    const problems = owed(rows);
+    for (const p of problems) console.log(p);
+    console.log(
+      `${rows.length} instruments read; ${problems.length} owed and not recorded`
+    );
+    process.exit(problems.length ? 1 : 0);
+  }
+  if (args.includes('--compact'))
+    console.log(
+      toCompact(
+        rows,
+        JSON.parse(
+          readFileSync(path.join(ROOT, 'tools/instrument-access.json'), 'utf8')
+        )
+      )
+    );
+  else if (args.includes('--json')) console.log(JSON.stringify(rows, null, 2));
   else if (args.includes('--summary'))
     console.log(JSON.stringify(summarize(rows), null, 1));
   else console.log(toMarkdown(rows));

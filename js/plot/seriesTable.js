@@ -15,6 +15,7 @@
 // =============================================================================
 
 import { formatNumber } from '../format.js';
+import { listeners } from '../listeners.js';
 import { createSelection } from './select.js';
 import { createTable } from './table.js';
 
@@ -61,6 +62,7 @@ let count = 0;
  * @returns {{drawSeries: Function, drawTables: Function, destroy: Function}}
  */
 export function mountSeriesTable(box) {
+  const listen = listeners();
   const section = document.createElement('section');
   const heading = document.createElement('h4');
   const body = document.createElement('div');
@@ -108,8 +110,8 @@ export function mountSeriesTable(box) {
           caption: t.caption,
         }
       );
-      nodes.push(table);
-      if (columns[0].values.length > 50) nodes.push(pager(view, w));
+      nodes.push(scrolled(table));
+      if (columns[0].values.length > 50) nodes.push(pager(view, w, listen));
     }
     const listed = axes.filter(([, list]) => list?.length);
     if (listed.length) {
@@ -134,7 +136,7 @@ export function mountSeriesTable(box) {
         return tr;
       });
       table.append(caption, head, ...rows);
-      nodes.push(table);
+      nodes.push(scrolled(table));
     }
     body.replaceChildren(...nodes);
   }
@@ -162,11 +164,26 @@ export function mountSeriesTable(box) {
     ]);
   }
 
-  return { drawSeries, drawTables, destroy: () => section.remove() };
+  return {
+    drawSeries,
+    drawTables,
+    destroy() {
+      listen.off();
+      section.remove();
+    },
+  };
+}
+
+/** A table wider than its panel scrolls across inside its own box, not off the page. */
+function scrolled(table) {
+  const box = document.createElement('div');
+  box.style.overflowX = 'auto';
+  box.append(table);
+  return box;
 }
 
 /** Two buttons that turn a long table's pages, for a reader with no keys. */
-function pager(view, w) {
+function pager(view, w, listen) {
   const bar = document.createElement('p');
   for (const [text, by] of [
     [w.previous, -1],
@@ -176,7 +193,7 @@ function pager(view, w) {
     button.type = 'button';
     button.className = 'ui-button subtle';
     button.textContent = text;
-    button.addEventListener('click', () => view.turn(by));
+    listen(button, 'click', () => view.turn(by));
     bar.append(button);
   }
   return bar;

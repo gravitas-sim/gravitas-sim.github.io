@@ -4084,9 +4084,9 @@
   }
   .inv-checklist input {
     flex: none;
-    margin-top: 2px;
-    width: 15px;
-    height: 15px;
+    margin-top: 0;
+    width: 24px;
+    height: 24px;
     accent-color: var(--accent);
     cursor: pointer;
   }
@@ -4102,6 +4102,8 @@
   }
   .inv-probe-title {
     margin: 0 0 var(--space-2);
+    /* It is a <summary> where the objects list folds: a 24 px target (2.5.8). */
+    min-height: 24px;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
@@ -8460,6 +8462,7 @@
   .readout-conservation-help > summary {
     cursor: pointer;
     color: var(--accent);
+    padding-block: var(--space-1);
   }
   .readout-conservation-help > summary:focus-visible {
     outline: var(--focus-ring);

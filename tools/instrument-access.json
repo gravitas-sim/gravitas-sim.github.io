@@ -1,0 +1,148 @@
+{
+  "about": "Instrument access I: what the family table (node tools/instrument-family-table.mjs) found and this change did not close, each with its reason and owner, and the recorded gaps. tests/instrumentAccess.test.js holds this file to the tree: a deferred id that gains a table, or a hook that is also deferred, fails. The table itself is generated for the pull request and is not committed.",
+  "tables": {
+    "hooks": ["blackbody", "polytrope", "wd-mass-radius", "ms-scaling"],
+    "charts": "Every instrument that draws with the plot component gets a table of its series and the numbers on its axes from js/plot/mount.js (chartHost); 51 instrument ids in 20 files.",
+    "deferred": {
+      "reason": "The canvas draws a plot whose points exist only in its own drawing code. A table is written for each instrument from the arrays its draw uses, and against the step's own list of readout rows it withholds, so that a step that asks for a reading is never given the value; it is not generic. The deferred JavaScript budget had 0.36 KB of room after the chart tables and the four hooks (3,781,678 of 3,782,042 bytes gzipped), and no ceiling is raised to fit; each hook costs about 0.1 KB. Eight of the files are at their line ceilings and extract first.",
+      "owner": "The queue's next instrument prompt on the instrument files (the prompts that edit the same js/*Widgets.js files wait on this one); the maintainer names it.",
+      "ids": [
+        "belt-gaps",
+        "bh-blocks",
+        "bh-density",
+        "bh-horizon",
+        "bh-lifetime",
+        "bh-lineup",
+        "bh-scaling",
+        "bh-thermo",
+        "binary",
+        "binary-compare",
+        "binary-orbit",
+        "ccd-snr",
+        "cluster-members",
+        "completeness-lf",
+        "detector-effects",
+        "diff-photometry",
+        "dm-enclosed",
+        "dm-fit",
+        "dm-mond",
+        "dm-shapes",
+        "dm-virial",
+        "escape-compare",
+        "exposure-planner",
+        "field-completeness",
+        "frame-marks",
+        "gw-events",
+        "gw-lab",
+        "hubble-diagram",
+        "hubble-law",
+        "hz-boundaries",
+        "hz-insolation",
+        "hz-spreading",
+        "hz-star",
+        "hz-trappist",
+        "kirchhoff",
+        "launch",
+        "lens-passing",
+        "light-bending",
+        "malmquist",
+        "observing-planner",
+        "planet-characterization",
+        "power-law-conservation",
+        "power-law-refinement",
+        "redshift-wedge",
+        "resolve",
+        "roche-model",
+        "rotating-disk",
+        "sky-eclipses",
+        "sky-plan",
+        "sky-seasons",
+        "sky-turning",
+        "solar-motion",
+        "spectra-compare",
+        "spectra-identify",
+        "spectrograph-arc",
+        "spectrograph-lines",
+        "spectrum",
+        "spectrum-viewer",
+        "spin-curve",
+        "star-parallax",
+        "stellar-evolution",
+        "stellar-lab",
+        "stellar-population",
+        "survey-counts",
+        "tide-balance",
+        "tide-compare",
+        "tide-disrupt",
+        "tide-strength",
+        "transit-noise",
+        "variable-class",
+        "variable-fold",
+        "visual-binary"
+      ]
+    },
+    "numbers": {
+      "reason": "The drawing labels a few numbers (an axis end, a marked value) that no readout row prints. Adding a row changes the label golden and, on a step that asks for a reading, may print what the step asks for; each is a judgement made against the steps that use the instrument, not a mechanical addition.",
+      "owner": "The queue's next instrument prompt on the instrument files (the prompts that edit the same js/*Widgets.js files wait on this one); the maintainer names it.",
+      "ids": [
+        "bh-escape",
+        "compare-transit",
+        "depth-size",
+        "gw-real",
+        "hz-orbit",
+        "leavitt-law",
+        "live-energy",
+        "method-comparison",
+        "moon-fit",
+        "power-law-kepler",
+        "power-law-precession",
+        "sky-wanderers",
+        "spectrograph-trade",
+        "stellar-compare",
+        "tide-vectors"
+      ]
+    }
+  },
+  "noWalkState": {
+    "js/habitabilityLimitsWidgets.js": "Its instruments (hz-limits, hz-locking, hz-ages) are opened only by the deeper-depth steps of Goldilocks, which the author preview (the way a walk opens a lesson at a step) does not lay in.",
+    "js/compareWidgets.js": "Its instrument (compare-transit) is opened only by an advanced-depth step of Transit Photometry, which the author preview does not lay in."
+  },
+  "selfStarting": {
+    "ids": [
+      "resonance-periods",
+      "resonance-angle",
+      "resonance-conjunctions",
+      "resonance-frame",
+      "reflex-motion",
+      "rv-observer"
+    ],
+    "state": "closed: each has a Run and Pause control and its row in tools/motion-inventory.json is class follows (js/resonanceWidgets.js, js/exoplanetMotion.js; D-R4-349-01, D-R4-354-01); no `gap` row remains. No Run control is added here."
+  },
+  "gaps": [
+    {
+      "id": "observer-handle",
+      "state": "closed",
+      "what": "The observer's handle: the Position angle slider sets the same angle (surface sandbox.observer, drag observer.handle)."
+    },
+    {
+      "id": "K2",
+      "state": "closed",
+      "what": "A arms placement and no longer pans while a type is armed."
+    },
+    {
+      "id": "K1",
+      "state": "declared and left",
+      "what": "Shift+Arrow pans the 3-D camera; the rename is the maintainer's."
+    },
+    {
+      "id": "K3",
+      "state": "declared and left",
+      "what": "Plus and minus stay the simulation's speed in the sandbox; its zoom is the view pad's buttons."
+    },
+    {
+      "id": "typed-coordinates",
+      "state": "not built",
+      "what": "Typed coordinates in the Observatory marks table: no revised lesson or guide step asks the student to place marks there, so it stays listed."
+    }
+  ]
+}

@@ -15,6 +15,7 @@ The scoped conformance report, a status for each WCAG 2.1 and 2.2 A and AA crite
 | `e2e/accessibilityManual.spec.js` | Focus order, focus traps, Escape, focus restoration, heading order, landmarks, reflow, reduced motion, and the canvas description |
 | `e2e/a11ySweep.spec.js` | Sweep I (Prompt 278): every surface of the walk inventory by keyboard and by single presses, in both languages (no trap, every stop named and on screen, every pressable control reached, the primary task done by its key); the view pads, the windows moved and sized without a drag, the observer's angle, a run of rows in the Observatory |
 | `e2e/a11ySweepII.spec.js` | Sweep II (Prompt 279): every page's outline against a record, in both languages; one test for each focus pattern; every page at rest with reduced motion, by the system and by the reader's own setting; every page at 320 CSS pixels; every page under forced colors; no checkbox or radio under 24 px |
+| `e2e/instrumentAccess.spec.js` | Instrument access I: a lesson's instrument by keyboard (a slider, a preset, the arrow keys on a canvas that can be pointed at), by one press with no drag, its controls at least 24 px, its canvas named in the page's language, and what it draws as a table (a canvas curve and a chart's points) opened from the keyboard, in both languages |
 | `e2e/chartDescription.spec.js` | Descriptions of series charts (Prompt 280): a bounded description for each chart, held answers kept out of it, the keyboard-triggered sound and its stop |
 | `e2e/a11y3dMission.spec.js` | The 3-D lab and the mission page by keyboard (Prompt 281): Describe the view by Tab and by one press, in both languages and withheld while a guide step asks for a measurement; the camera's announcements; the transfer window as a grid walked by arrows, announced by each cell's label, marked on the picture, and moved by one press |
 | `e2e/accessibilityParity.spec.js` | The text equivalents: what the visual simulation shows is also in the page as text, against the built tree |
@@ -290,14 +291,39 @@ inline styles; both are on the motion tokens now. Four families of lesson
 instruments (the launch, the binary orbits, the habitable-zone orbit, the
 galaxy flyby) started running by themselves whatever the setting; a step now
 opens them still under reduced motion and Step by step, and Run starts them
-(`autoruns`, `js/widgets.js`). *Found and not fixed:* six instruments (the four
-resonance instruments and the two exoplanet instruments) advance a phase on
-every frame with no Run control and no check of the setting; giving them one
-changes the instruments, which a content prompt may, and the inventory names
-them with a proposal. (The two exoplanet instruments have since been given one.) The reader's own Settings, Motion choice now reaches every page that carries the
+(`autoruns`, `js/widgets.js`). *Found and fixed since:* six instruments (the four
+resonance instruments and the two exoplanet instruments) advanced a phase on
+every frame with no Run control and no check of the setting. Each now has a Run
+and Pause control, and no row of the inventory is a `gap`. The reader's own Settings, Motion choice now reaches every page that carries the
 shell's head: three lines in the script the shell stamps into the head set
 `data-motion` from the stored value before the first paint (`override` in the
 inventory; D-R4-303-01, which closes the first finding of D-R10-279-04).
+
+**Instruments.** An instrument a lesson step opens is made by one panel
+(`js/investigations.js`, with `js/investigations/toolAccess.js`), so what it
+offers a reader who cannot use the picture or a pointer is the panel's, not each
+instrument's. Its sliders, presets and buttons are native controls reached by
+Tab. A canvas that can be pointed at (the stellar lab and the stellar
+comparison) is a Tab stop: one press sets the controls a drag would, the arrow
+keys step the same two controls, following the picture's own axes, and the
+sliders under it set the same controls with numbers. The canvas is named after
+the instrument with the number of readout rows that carry what it shows, in the
+page's language (it was English only), and a canvas that can be pointed at says
+so. What an instrument draws is also a table: the 20 instrument files that draw
+with the plot component (51 instruments) make their chart through one helper,
+which gives every chart a table of each series and of the numbers on its axes,
+opened from the chart's disclosure; four canvas instruments (the blackbody curve
+and its two bandpasses, the polytrope, the white-dwarf relation, the
+main-sequence models) offer one. A table lists what is drawn, at three figures,
+and nothing that says what it means; it carries no more than the picture does,
+on a step that holds a prediction and on one that asks for a reading, and
+`tests/instrumentAccess.test.js` checks that no digit sequence of such a step's
+key is in a table and not in its readout. *Found and not closed:* 72 canvas
+instruments draw a plot and have no table, and 15 canvases label a number that
+no readout row prints; each is recorded with its reason and owner in
+`tools/instrument-access.json` (the generated family table is
+`node tools/instrument-family-table.mjs`). Checked by script and in
+Chromium; no screen reader and no real device was used.
 
 **Zoom and reflow.** A 1280 pixel window at 400% is 320 CSS pixels. Every page,
 in both languages, and the Observatory with an observation open and a lesson
