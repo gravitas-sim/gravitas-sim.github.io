@@ -113,6 +113,56 @@ original's criteria, in both languages, and compiles back to them. A pack's
 level order is not checked (a lesson's is, by the build): the order is print
 layout, not a rule.
 
+## Keys, rubrics and notes for the revised steps
+
+`docs/instructor-key-coverage.json` lists every lesson step added, revised under
+a new id or reworded since the task-change contract landed, and says for each
+what the key holds. `node tools/instructor-key-coverage.mjs --write` makes it
+(the set of steps from git, every fact from the sources) and
+`tests/instructorKeyCoverage.test.js` recomputes it; the counts are read from
+it, never typed here. The record carries:
+
+- **Depths printed:** a core step in every depth's key, a deeper step from its
+  own depth up (the keys are numbered as the student sees them).
+- **The rule a marker applies.** A choice, a prediction and a numeric step read
+  from the step itself (option, value and range read from the step's own
+  tolerance, or a formula). A measuring step with an own value, a hunt or a
+  prepared state has no value to derive: its rule is the step's expectation
+  (`js/data/instructorExpectations.js` and the per-lesson instructor files),
+  copied from what the step's own `validate` accepts, or its plan. An
+  expectation may name a deeper step; the author check holds it against the
+  laid lesson. The key never states a tolerance other than the step's.
+- **What it assesses and the wrong turns.** The key prints the step's
+  `decides` (the decision it asks, where it names one), the builder's own
+  line (assesses and marked or reported), the feedback by class and the
+  misconceptions the step names, by id. A numeric step that names none is an
+  open item in the record, not a failure. Instructor documents only: no
+  lesson prompt, hint or description a student reads carries these.
+- **A replaced step.** A step that took a new id prints which step it replaces
+  and that an answer saved under the old step shows as answered in an earlier
+  version and is never marked against the key.
+- **Rubrics.** Every revised written answer has its rubric sentence. The
+  closing reflection of each 3-D and mission guide has a rubric in the guide
+  key (`rubrics` in the suite documents, by `guide.step`, or the step's own
+  `.rubric` message), which names four observable things and does not grade
+  length; nothing marks the reflection.
+- **Criteria tables.** The record lists the lessons that carry one, and the
+  revised lessons with a written answer that do not. No table was added with
+  the revisions: that is a marking choice (D-R10-38, -40) not yet asked of an
+  instructor.
+- **The Marking note.** The student's lab report prints it only for an activity
+  that sets `markingNote: true`; none of the three does, as the activities
+  file records, and no builder control sets it. The answer key always prints it.
+- **Spanish.** Nothing is written by hand. The structured Spanish notes
+  regenerate from the lesson; a step's decision prints in English in the Spanish
+  key until a shadow exists.
+- **Untagged PDFs.** The instructor PDFs are not tagged (D-R9-08); recorded as a
+  gap and unchanged.
+
+The instructor bundle is rebuilt by the owner (`npm run build:instructors`, then
+`npm run instructors:check`); the work in progress is checked with
+`npm run instructors:validate`.
+
 ## Staged
 
 - Spanish activity guides and worksheets, the adopter's guide and the curriculum

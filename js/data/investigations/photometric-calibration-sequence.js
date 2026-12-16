@@ -1302,6 +1302,10 @@ const EXPECTATIONS = {
   'counts-to-magnitudes': {
     bouguer:
       'About 0.213 magnitudes per airmass (within 0.008), so about 0.30 magnitudes fainter at airmass 2.4 than overhead; the night was made with 0.210. The deeper steps read the zero point (24.803), a calibrated target (13.203 with an uncertainty of 0.008) and the night of one airmass, which gives no number.',
+    'narrow-and-clear-night':
+      'On the clear night the uncertainty of the extinction k is 0.003 magnitudes per airmass (within 0.002), the number after the plus-minus sign. On the narrow night, whose airmass range is 0.12, the tool gives no number for the extinction or the zero point and refuses the target.',
+    'how-few-would-you-trust':
+      'The student’s decision, judged against the stated bar of 0.02 magnitudes for the target’s uncertainty. Accept a whole number of standards from 2 to 14 whose uncertainty, as the tool gives it at that number, is under 0.02. Three gives about 0.009 and passes; two gives about 0.081 and fails. Three is the smallest that passes; a larger number is accepted with a note that it pays for more than the bar asks. The uncertainty entered must be the one at the number chosen.',
   },
 };
 

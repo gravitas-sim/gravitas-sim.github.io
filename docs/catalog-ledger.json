@@ -2102,7 +2102,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "16174023e4701ef029fef60e9750e5b12911321b7bec8e7f529ea442e6e90d86"
+      "hash": "e3358850c993ec0d2bb519a435032b3fd3da7772d546882a49c70564752226f9"
     },
     {
       "id": "investigation:craters-by-size",
@@ -7979,7 +7979,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "3779f7ee5ff764502cad4f29a09bb3b851a198b6ba63193ef8042ccf3bc18087",
+      "hash": "a12725cd68307564a99d59a8caab728f41b39fb466becd433719d334b4ea711e",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8935,7 +8935,7 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6240aa7691a5d9ff5ab0ab45f4d0f0b0f5da7ebf3e795733dbb7ecb74b0d3926"
+      "hash": "8f653b3c8868d34e8c5c521cc7af3d33f2d77cf1fc0d7db60c7baf34e3bac9a9"
     },
     {
       "id": "investigation:the-completeness-curve",
@@ -9731,7 +9731,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "77670aa247825288d8fddeae79b20576a6274abdd2792417685cd0eb7ef88dc5"
+      "hash": "cd053fb53fac7bfabbe31ce61982243de453295646395214f01df89f3244e971"
     },
     {
       "id": "investigation:the-scale-of-the-solar-system",
@@ -12125,7 +12125,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "2246ad27c594db94b29bf6f4eb3ec55de804402ff371f354cdbdb2c6efb7a659"
+      "hash": "568affd712902e63c1367f75ca3468c2be8de124359a04160f47e9c99f338956"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",
@@ -12678,7 +12678,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "9b17ffd29aa52d58827284879e5368517e0e6bf6d049ba435316ffb3d9ae2ae7"
+      "hash": "8259e40d648484723a3479e71dc694c7dc2e7c1ff1cee0a386100dfa02e5d9b9"
     },
     {
       "id": "investigation:what-kinds-of-planets-exist",

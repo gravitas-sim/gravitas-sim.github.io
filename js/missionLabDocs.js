@@ -12,7 +12,11 @@
 // (tools/instructor-freshness.mjs) would then have to follow.
 // =============================================================================
 
-import { suiteAnswerKey, suiteInstructorGuide } from './guideDocs.js';
+import {
+  reflectionRubric as R,
+  suiteAnswerKey,
+  suiteInstructorGuide,
+} from './guideDocs.js';
 import { MISSION_LAB_SUITE as SUITE } from './data/missionLabKey.js';
 import { EN_MISSIONLABGUIDES } from './i18n/en.missionLabGuides.js';
 
@@ -34,6 +38,19 @@ const NOTES = {
     'The explanation is recorded and not marked; it is what the assignment sheet asks students to hand in. A good one says that the patched conic ignores the Earth’s pull outside its sphere of influence and the Sun’s inside it, and that it is still where design starts because it is fast, nearly right in delta-v, and corrected later by exactly the burns this part adds.',
     'The correction aims at Mars’s center with Mars not pulling, as the heliocentric leg does; real missions aim beside the planet (the B-plane), which the lab does not support. Correcting on day 10, 30, 100 and 200 costs more each time (case D2): the reason is that a velocity error grows into a position error with time.',
   ],
+};
+
+// What to look for in the first two written explanations; the third
+// carries its own in the lab's messages (gd.ml-cruise.explain.rubric).
+const RUBRICS = {
+  'ml-orbit.explain': R(
+    'the cost of climbing to the depot against the cost of turning the plane by 5 degrees, at the altitude they chose',
+    'says which costs more and how that depends on the altitude, and names one thing the model leaves out'
+  ),
+  'ml-window.explain': R(
+    'what their choice of day cost against the cheapest day in the window',
+    'says why the cheapest day is not always the one to pick, and names one thing a real mission would weigh that the window leaves out'
+  ),
 };
 
 /** What the lab reports that is still an educational approximation. */
@@ -83,6 +100,7 @@ export const DOCS = {
   keyNote:
     'Instructor copy. These answers were worked out by tools/mission-lab-key.mjs, which plays each part as a student would from the lab’s default plan, doing each step the way its “Show me” does, and applies the guides’ own answer functions. The page checks each student against their own plan, not against this key: a student who chose another departure is checked against what that departure gives. Predictions and explanations are recorded and never marked.',
   notes: NOTES,
+  rubrics: RUBRICS,
   datasets: DATASETS,
   approximations: APPROXIMATIONS,
   keyTool: 'tools/mission-lab-key.mjs',

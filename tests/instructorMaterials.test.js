@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { INVESTIGATIONS, getInvestigation } from '../js/data/investigations.js';
+import { withAllDepths } from '../js/investigations/depthAll.js';
 import {
   INSTRUCTOR_CONTENT,
   instructorContentFor,
@@ -199,7 +200,8 @@ describe('instructor content lines up with the lessons', () => {
     (id, inv) => {
       const c = contentFor(id);
       for (const [sid, text] of Object.entries(expectationsFor(inv))) {
-        const step = inv.steps.find(s => s.sid === sid);
+        // A deeper step's expectation is held against the laid lesson.
+        const step = withAllDepths(inv).steps.find(s => s.sid === sid);
         expect(step).toBeTruthy();
         // Expectations exist for screens where a student observes something:
         // measurements, activities, and reading screens that put something in
@@ -687,6 +689,22 @@ describe('the generated documents', () => {
         }))
         .filter(h => h.at >= 0);
       for (const [sid, expectation] of Object.entries(expectationsFor(inv))) {
+        if (!inv.steps.some(s => s.sid === sid)) {
+          // A deeper step: its key is the one for its own depth.
+          const laid = withAllDepths(inv);
+          const deeper = laid.steps.find(s => s.sid === sid);
+          const at = flat(
+            answerKeyDocument(laid, {
+              version: 'Test 2026',
+              depth: deeper.depth,
+            })
+          );
+          expect({ sid, printed: at.includes(opening(expectation)) }).toEqual({
+            sid,
+            printed: true,
+          });
+          continue;
+        }
         const n = String(inv.steps.findIndex(s => s.sid === sid) + 1);
         const i = headings.findIndex(h => h.n === n);
         const under =

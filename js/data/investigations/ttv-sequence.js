@@ -839,6 +839,10 @@ const EXPECTATIONS = {
       'For transit 40 of the inner planet at low noise, a mid-time about 1.53 minutes from the prediction (within 0.15) and an error bar about 0.52 minutes (within 0.06).',
     'read-the-wave':
       'For the inner planet of the near two-to-one pair, a super-period of about 345 days (within 3) and an amplitude of about 4.7 minutes (within 0.3).',
+    'the-beat':
+      'Inner period 10.0003 days (within 0.002), outer period 20.5955 days (within 0.005) and a super-period of about 346 days (within 3), from 1 ÷ |2 ÷ 20.5955 − 1 ÷ 10.0003|. The panel’s fitted wave is 345 days.',
+    'a-different-pair':
+      'The pair near three to two, inner planet, with j = 3: fitted super-period 173.7 days (within 3) and from the periods 173.8 days (within 1).',
   },
 };
 

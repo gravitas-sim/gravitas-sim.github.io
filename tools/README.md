@@ -160,6 +160,7 @@ current, and the orchestrator checks it.
 | `instructor-digest-audit.mjs` | Prove the freshness digest covers everything the build reads | `npm run instructors:audit` |
 | `instructor-fixture.mjs` | Is the disposable instructor fixture the one these sources would build? |  |
 | `instructor-freshness.mjs` | Was the committed instructor bundle built from these sources? |  |
+| `instructor-key-coverage.mjs` | The instructor key coverage of the steps revised since the task-change |  |
 | `instrument-families.mjs` | Which instrument families a script the page fetched contains |  |
 | `instruments-validate.mjs` | npm run instruments:validate | `npm run instruments:validate` |
 | `interaction-contract.mjs` | Is a surface keeping the interaction contract? |  |

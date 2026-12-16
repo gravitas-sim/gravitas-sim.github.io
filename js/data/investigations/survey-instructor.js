@@ -298,10 +298,14 @@ const EXPECTATIONS = {
       'A best exposure of about 84 s (within 12) for the flattened class: inside the slider.',
     'steep-class':
       'The longest exposure on the slider, 3162 s (within 300), for the steep class.',
+    'measure-the-exponent':
+      'Steep class: about 5.66 million sources found at 1000 s and 8.35 million at 3162 s. The page works out the power p between them from the student’s two readings and accepts about 0.34 (within 0.04). The exposures must be the two the step names.',
   },
   'two-telescopes-one-question': {
     'choose-a-goal':
       'Any goal the student chooses: two hours taken from the First and Second rows, with the second smaller than the first (Rubin finishing first) and not the hours of the goal the panel opened with.',
+    'the-closest-race':
+      'The student searches for the closest ratio they can find in the Ratio row. Accept 0.7 or more and below 1; 1 or more is an error (check which facility is first) and below 0.7 draws a warning to try the smallest goal. No goal puts the 1.0 m first. The nearest race is one visit in one pointing: about 107 s for Rubin against 133 s for the 1.0 m at 100 s a visit, a ratio of 0.80.',
   },
   'propose-an-observation': {
     'what-the-plan-reaches':

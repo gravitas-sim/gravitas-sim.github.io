@@ -1099,6 +1099,8 @@ const EXPECTATIONS = {
       'The Exposure row at the first refusal: 10 s (S, V = 9.5, is measured at 5 s). At 60 s the clipped sum would read about 30 percent of the true flux.',
     trail:
       'Two of the three faint stars refused with bleeding on, and 85 pixels fed by the spill.',
+    'safe-exposure':
+      'The student’s decision: the longest exposure at which S is still measured at both a profile width of 2.8 pixels and of 1.2. Accepted: 5 seconds. 10 seconds is measured at 2.8 but refused at 1.2 and has its own message; anything longer is refused already; anything shorter is safe but shorter than it needs to be. The exposures step through 5, 10, 30, 60, 120 and 300 seconds.',
   },
 };
 

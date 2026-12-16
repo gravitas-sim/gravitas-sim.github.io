@@ -182,6 +182,9 @@ const en = {
   'key.rowRange': 'Accepted range',
   'key.rangeTo': '{low} to {high}',
   'key.lookFor': 'What to look for:',
+  'key.decides': 'What the student decides:',
+  'key.revises':
+    'Replaces the step "{was}" (version {release}). An answer saved under the old step shows as answered in an earlier version and is never marked against this key.',
   'key.rubric': 'Rubric',
   'key.rubric.criterion': 'Criterion',
   'key.rubric.levels': 'Levels',
@@ -454,6 +457,9 @@ const es = {
   'key.rowRange': 'Intervalo aceptado',
   'key.rangeTo': '{low} a {high}',
   'key.lookFor': 'Qué buscar:',
+  'key.decides': 'Lo que decide el estudiante:',
+  'key.revises':
+    'Sustituye al paso "{was}" (versión {release}). Una respuesta guardada en el paso anterior se muestra como respondida en una versión anterior y nunca se califica con esta clave.',
   'key.rubric': 'Rúbrica',
   'key.rubric.criterion': 'Criterio',
   'key.rubric.levels': 'Niveles',

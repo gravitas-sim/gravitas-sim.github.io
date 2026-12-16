@@ -8,7 +8,11 @@
 // reference run, js/data/lab3dAnswerKey.js (npm run lab3d:key).
 // =============================================================================
 
-import { suiteAnswerKey, suiteInstructorGuide } from './guideDocs.js';
+import {
+  reflectionRubric as R,
+  suiteAnswerKey,
+  suiteInstructorGuide,
+} from './guideDocs.js';
 import { SUITE } from './lab3d/guides/curriculum.js';
 import { EN_LAB3DGUIDES } from './i18n/en.lab3dGuides.js';
 
@@ -56,6 +60,47 @@ export const APPROXIMATIONS = [
   'Every duration is an estimate reasoned from what each step asks; none has yet been timed with a class.',
 ];
 
+// What to look for in each closing reflection (kind `explain`): recorded in the
+// student's report, read by the instructor and never marked.
+const RUBRICS = {
+  'l3-planes.reflect': R(
+    'the tilted orbit seen from above and from the side',
+    'places a tilted orbit as a flat ellipse in its own plane, tilted from the reference plane by the inclination'
+  ),
+  'l3-eclipse.reflect': R(
+    'which tilted orbits keep an eclipse and which lose it, and the drawn sizes',
+    'says how small a tilt can lose an eclipse, because the planet’s offset from the star at conjunction is a × sin i against the sum of the two radii, and why a size drawn enlarged cannot settle it'
+  ),
+  'l3-mutual.reflect': R(
+    'two orbits with equal inclinations and where they lie relative to each other',
+    'says that equal inclinations do not make a shared plane, because the angle between the two orbits depends on both inclinations and on where their nodes lie'
+  ),
+  'l3-kozai.reflect': R(
+    'how the particle’s eccentricity and inclination changed over the run',
+    'says what the outer star’s pull exchanges between eccentricity and inclination, and what it leaves unchanged'
+  ),
+  'l3-elements.reflect': R(
+    'what each element they changed did to the orbit, and the power that took their pair of sizes to their pair of periods',
+    'says what each of the six numbers controls, and what becomes of Ω when an orbit is flat'
+  ),
+  'l3-frames.reflect': R(
+    'how the inclinations changed with the reference plane, and which orbit lay nearest the invariable plane against their prediction',
+    'says that an inclination has no meaning without its reference plane'
+  ),
+  'l3-seen.reflect': R(
+    'how the apparent orbit and the transit changed with the observer and the long axis',
+    'says why one orbit looks different from different directions, and why a transit can come and go'
+  ),
+  'l3-tilts.reflect': R(
+    'the angle between two orbits against the difference of their tilts, in the triple at the start and at the peak',
+    'says when the difference of two tilts gives the angle between their orbits, and when it does not'
+  ),
+  'l3-resonant.reflect': R(
+    'the resonant argument in the N-body run mode and in the Kepler-only run mode',
+    'says why only one of the two run modes can show a libration, and what the two moments they chose can and cannot say about its size and period'
+  ),
+};
+
 /** The systems the guides use, and on what terms. */
 export const DATASETS = [
   {
@@ -92,6 +137,7 @@ export const DOCS = {
   keyNote:
     'Instructor copy. These answers were worked out by tools/lab3d-guides-key.mjs, which plays each guide as a student would, through the lab’s own systems, tick and answer functions, and keeps the moments a student would keep. The page checks each student against their own lab, not against this key: a student who kept a different moment is checked against what that moment shows. Predictions are recorded and never marked.',
   notes: NOTES,
+  rubrics: RUBRICS,
   datasets: DATASETS,
   approximations: APPROXIMATIONS,
   keyTool: 'tools/lab3d-guides-key.mjs',
