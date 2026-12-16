@@ -8,20 +8,11 @@ import { test, expect } from './fixtures.js';
 
 test.use({ serviceWorkers: 'allow' });
 
-async function waitForPrecache(page, timeout = 120_000) {
-  const deadline = Date.now() + timeout;
-  let last = null;
-  while (Date.now() < deadline) {
-    last = await page.evaluate(async () => {
-      const m = await import('/js/offline.js');
-      return m.cacheStatus(2000);
-    });
-    if (last && last.cachedCount >= last.precacheCount) return last;
-    await page.waitForTimeout(500);
-  }
-  throw new Error(
-    `The precache never completed. Last status: ${JSON.stringify(last)}`
-  );
+async function precacheStatus(page) {
+  return page.evaluate(async () => {
+    const m = await import('/js/offline.js');
+    return m.cacheStatus(2000);
+  });
 }
 
 test('the mission lab solves a mission offline from the installed sidecar', async ({
@@ -31,7 +22,16 @@ test('the mission lab solves a mission offline from the installed sidecar', asyn
 }, testInfo) => {
   testInfo.setTimeout(180_000);
   await app.boot();
-  const status = await waitForPrecache(page);
+  await expect
+    .poll(
+      async () => {
+        const s = await precacheStatus(page);
+        return !!s && s.cachedCount >= s.precacheCount;
+      },
+      { timeout: 120_000 }
+    )
+    .toBe(true);
+  const status = await precacheStatus(page);
   expect(status.idleCached).toBe(status.idleCount);
   await context.setOffline(true);
   await page.goto('/mission/lab/', { waitUntil: 'domcontentloaded' });
