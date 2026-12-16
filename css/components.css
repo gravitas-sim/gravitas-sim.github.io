@@ -5095,7 +5095,7 @@
     margin-top: var(--space-3);
   }
   .inv-tool-action {
-    flex: 1 1 5.5rem;
+    flex: 1;
     padding: var(--space-2) var(--space-3);
     font-family: inherit;
     font-size: var(--text-xs);
