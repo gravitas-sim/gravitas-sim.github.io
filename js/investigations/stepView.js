@@ -71,8 +71,9 @@ export const attr = text => escape(text).replace(/"/g, '&quot;');
 export const misconceptionText = missed =>
   missed.message || t(`inv.misconception.${missed.id}`);
 
-// How much a student has to write on a short-answer step before the model
-// answer unlocks: a real sentence, but a correct terse answer still passes.
+// The length of a short answer
+// that unlocks the model answer: a real sentence, but a
+// correct terse one passes.
 export const SHORT_ANSWER_MIN = 40;
 
 /**
