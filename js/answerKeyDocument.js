@@ -234,6 +234,22 @@ export function answerKeyDocument(
         color: '0.35 0.35 0.42',
       });
 
+    // The decision the step asks of the student (Q4), and the step it replaced
+    // (js/data/investigations: `decides`, `retired`). Instructor-facing only.
+    if (step?.decides)
+      doc.paragraph(`${L('key.decides')} ${plainText(step.decides)}`, {
+        size: 8.5,
+        gap: 4,
+        color: '0.35 0.35 0.42',
+      });
+    for (const [was, r] of Object.entries(inv.retired || {}))
+      if (r.to === e.sid)
+        doc.paragraph(L('key.revises', { was, release: r.release }), {
+          size: 8.5,
+          gap: 4,
+          color: '0.35 0.35 0.42',
+        });
+
     if (e.prompt) doc.paragraph(e.prompt, { size: 10 });
 
     if (e.options) {
