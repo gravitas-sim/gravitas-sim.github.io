@@ -465,6 +465,8 @@ function renderEmpty(filtered) {
 
 export function renderBrowser() {
   if (!els.list) return;
+  const was = document.activeElement;
+  const kept = els.browserContent?.contains(was);
   const shared = sharedLevel();
   const narrowed = isFiltered(browserFilters);
   const rows = filterCatalog(MANIFEST, browserFilters, progressFor);
@@ -520,6 +522,16 @@ export function renderBrowser() {
   });
 
   renderEmpty(rows);
+
+  // Focus stays in the dialog: the same card, else the first, else the search.
+  if (kept && !els.browserContent.contains(document.activeElement)) {
+    const cards = [...els.list.querySelectorAll('.inv-card')];
+    (
+      cards.find(c => c.dataset.investigation === was.dataset.investigation) ||
+      cards[0] ||
+      els.search
+    )?.focus({ preventScroll: true });
+  }
 }
 
 /**
@@ -652,22 +664,8 @@ export async function openBrowser() {
   // Spanish before the lesson system was ever loaded would otherwise be left
   // looking at English titles until they touched a filter. Resolved already in
   // the common cases: English, or any second open.
-  //
-  // It resolves after the open even when the catalog is already here, and the
-  // redraw replaces the card that has focus. So the same card takes it back:
-  // the first, on an ordinary open.
   lessonCatalogReady()
-    .then(() => {
-      if (!isBrowserOpen()) return;
-      const card = document.activeElement?.closest?.('[data-investigation]');
-      renderBrowser();
-      if (card)
-        els.list
-          ?.querySelector(
-            `[data-investigation="${CSS.escape(card.dataset.investigation)}"]`
-          )
-          ?.focus({ preventScroll: true });
-    })
+    .then(() => isBrowserOpen() && renderBrowser())
     .catch(() => {
       /* the English catalog is already on screen; that is the fallback */
     });
