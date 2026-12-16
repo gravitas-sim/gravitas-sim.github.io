@@ -43,7 +43,7 @@ import { gunzipSync } from 'node:zlib';
 
 import { describe, test, expect, afterAll } from '@jest/globals';
 
-import { sourcePathsFor } from '../tools/instructor-freshness.mjs';
+import { DATA_INPUTS, sourcePathsFor } from '../tools/instructor-freshness.mjs';
 import { FIXTURE_PASSPHRASE } from '../tools/build-instructor-materials.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -62,7 +62,11 @@ afterAll(() => {
 /** A private copy of the builder's closure, with a package.json, at a new root. */
 function sandboxRoot() {
   const root = tempDir();
-  for (const file of [...sourcePathsFor(REPO), 'package.json']) {
+  for (const file of [
+    ...sourcePathsFor(REPO),
+    ...DATA_INPUTS,
+    'package.json',
+  ]) {
     mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
     copyFileSync(path.join(REPO, file), path.join(root, file));
   }

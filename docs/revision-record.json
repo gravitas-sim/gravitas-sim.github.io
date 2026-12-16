@@ -3342,6 +3342,28 @@
       }
     }
   },
+  "sequences": [
+    { "id": "the-sky", "title": "The sky" },
+    { "id": "gravity-and-orbits", "title": "Gravity and orbits" },
+    { "id": "light-and-stars", "title": "Light and stars" },
+    { "id": "planets-and-exoplanets", "title": "Planets and exoplanets" },
+    { "id": "planets-and-the-sun", "title": "Planets and the Sun" },
+    { "id": "galaxies-and-the-universe", "title": "Galaxies and the universe" },
+    { "id": "observing-and-measuring", "title": "Observing and measuring" },
+    { "id": "observing-and-instruments", "title": "Observing and instruments" },
+    {
+      "id": "observatory-exoplanet",
+      "title": "The Exoplanet Observatory: from photons to a planet"
+    },
+    {
+      "id": "observatory-populations",
+      "title": "Stars and their populations: spectra, clusters and variables"
+    },
+    {
+      "id": "spaceflight-and-the-3d-sky",
+      "title": "Spaceflight and the three-dimensional sky"
+    }
+  ],
   "rows": [
     {
       "id": "the-turning-sky",

@@ -60,6 +60,7 @@ import {
   answerKeyDocument,
   adoptersGuide,
   curriculumMap,
+  changeGuide,
 } from '../js/instructorDocs.js';
 import { structuredNotes, notesModel } from '../js/instructorNotes.js';
 import { activityGuide, activityWorksheet } from '../js/activityDocs.js';
@@ -103,6 +104,9 @@ const OUT_DIR = join(ROOT, 'instructors');
 const OUT_FILE = join(OUT_DIR, 'materials.enc.json');
 const PLAIN_DIR = join(ROOT, '.instructor-build');
 const MANIFEST_FILE = join(OUT_DIR, 'materials.manifest.json');
+// The change guide's one input that is read as data, not imported: it is hashed
+// into the source digest by tools/instructor-freshness.mjs.
+const REVISION_RECORD = join(ROOT, 'docs/revision-record.json');
 
 // -----------------------------------------------------------------------------
 // Freshness, without the passphrase
@@ -467,6 +471,16 @@ export function renderDocuments(version, { stub = false } = {}) {
     'general',
     null,
     () => curriculumMap(INVESTIGATIONS, { version })
+  );
+  add(
+    'change-guide',
+    'Gravitas Change Guide - What Changed Since 3.0.pdf',
+    'general',
+    null,
+    () =>
+      changeGuide(JSON.parse(readFileSync(REVISION_RECORD, 'utf8')), {
+        version,
+      })
   );
 
   add(

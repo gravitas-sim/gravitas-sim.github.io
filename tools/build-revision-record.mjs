@@ -208,7 +208,8 @@ function libraryOrder() {
         seqOf.set(id, { id: q.id, title: q.title.en });
       }
     }
-  return { order, seqOf };
+  const titles = lib.sequences.map(q => ({ id: q.id, title: q.title.en }));
+  return { order, seqOf, titles };
 }
 
 const kindOf = s => (s.type === 'predict' ? 'prediction' : s.type);
@@ -306,7 +307,7 @@ function rowOf({
  * @param {string} baseSha - The pinned commit
  */
 export async function build(base, baseSha) {
-  const { order, seqOf } = libraryOrder();
+  const { order, seqOf, titles } = libraryOrder();
   const lessons = INVESTIGATIONS.map(withAllDepths);
   const rows = [];
   for (const l of lessons) {
@@ -393,6 +394,7 @@ export async function build(base, baseSha) {
           .map(([k, v]) => [k, v])
       ),
     },
+    sequences: titles,
     rows: [...rows, ...guideRows],
     retiredInvestigations,
     sequenceRenames,
