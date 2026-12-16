@@ -5,6 +5,7 @@
 // truth, so a report never presents the last as a measurement. Pure: capture.js makes entries, store.js keeps them.
 
 import { deriveEnvelope } from './ledger.js';
+import { fixed } from '../format.js';
 import { fnvBase36 } from '../hash.js';
 
 /** Bumped when the entry shape changes. See migrateEntry(). */
@@ -197,6 +198,15 @@ export function say(text, id, vars) {
   }
   return text;
 }
+
+/**
+ * A number to a fixed count of decimals in the reader's convention, for a
+ * variable of a captured note ('' for a number that is not finite).
+ * @param {*} value - Read as a number
+ * @param {number} decimals - How many
+ * @returns {string} The text
+ */
+export const fx = (value, decimals) => fixed(Number(value), decimals);
 
 /** `lid`/`nid` and their variables, for a label or a note that a message made. */
 const named = (text, key) => {
