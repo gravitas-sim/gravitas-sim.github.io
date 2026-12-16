@@ -24,6 +24,7 @@ export const ES_TEACHING = {
   // --- Language --------------------------------------------------------------
   'teach.lang.en': 'English',
   'teach.lang.es': 'Español',
+  'teach.link.englishOnly': '{text} (en inglés)',
   'teach.lang.switched': 'El idioma de la página cambió a español.',
 
   // --- At a glance -----------------------------------------------------------
