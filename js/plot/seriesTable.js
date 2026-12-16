@@ -5,8 +5,7 @@
 // arrays the chart was given (`parts().series`, the newest `cap` points as
 // drawn), through the plot's own table (./table.js): one table for each series
 // that is showing, then the axes' tick values, which are numbers on the picture
-// too. js/plot/access.js fetches this when the reader opens the chart's
-// disclosure, and a chart that is never opened never loads it.
+// too. js/plot/access.js fetches this when the chart's disclosure opens.
 //
 // What a table is. It lists what is drawn, at the three figures the chart's
 // own readout uses, and nothing that says what the drawing means: no caption
@@ -22,8 +21,8 @@ import { listeners } from '../listeners.js';
 import { createSelection } from './select.js';
 import { createTable } from './table.js';
 
-registerMessages('en', EN_TABLEWORDS);
-registerMessages('es', ES_TABLEWORDS);
+registerMessages('en', EN_TABLEWORDS, true);
+registerMessages('es', ES_TABLEWORDS, true);
 
 const WORDS = {
   en: {

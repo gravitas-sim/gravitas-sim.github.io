@@ -72,15 +72,14 @@ export const misconceptionText = missed =>
   missed.message || t(`inv.misconception.${missed.id}`);
 
 // How much a student has to write on a short-answer step before the model
-// answer unlocks. Long enough to require a real sentence, short enough that a
-// correct terse answer is not held hostage.
+// answer unlocks: a real sentence, but a correct terse answer still passes.
 export const SHORT_ANSWER_MIN = 40;
 
 /**
  * The line under the panel's title: the lesson's own, or, for an assignment,
- * how many of its steps are set. Read again when the language changes.
+ * how many of its steps are set. Read again on a language change.
  * @param {object} inv - The lesson
- * @param {?object} assignment - The open assignment, if any
+ * @param {?object} assignment - The open one, if any
  * @param {{steps: Array}} active - The steps in force
  * @returns {string} The subtitle
  */
@@ -89,7 +88,7 @@ export const subtitleOf = (inv, assignment, active) =>
     ? t('assign.subtitle', {
         lesson: inv.title,
         n: active.steps.length,
-        total: inv.steps.length,
+        total: (active.whole || inv).steps.length,
       })
     : inv.subtitle;
 

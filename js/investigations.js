@@ -1933,7 +1933,7 @@ export async function openInvestigation(id, opts = {}) {
       assignmentBinding = null;
       return { ok: false, reason: 'noStepsLeft' };
     }
-    active = { ...inv, steps: assignmentBinding.steps };
+    active = { ...inv, steps: assignmentBinding.steps, whole: inv };
     assignmentKey = keyForAssignment(assignment);
     fullSteps = inv.steps.filter(s => inDepth(s, 'core')).length;
   } else {
@@ -1987,7 +1987,7 @@ export async function openInvestigation(id, opts = {}) {
     import('./investigations/next.js').then(m => m.before(active, assignment));
   els.more.ontoggle(); // "You may want X first" (Prompt 276), behind More
   els.title.textContent = assignment?.t || inv.title;
-  // The lesson it was cut from stays visible: eight steps of Tides, not Week 3.
+  // The lesson it was cut from stays visible: eight steps of Tides.
   els.subtitle.textContent = subtitleOf(inv, assignment, active);
   document.body.classList.add('investigation-open');
   railLeavesScene(true);
