@@ -96,6 +96,7 @@ export async function familyTable({ only = null } = {}) {
   const i18n = await load('js/i18n/index.js');
   const deferred = await load('js/i18n/deferredMessages.js');
   const widgets = await load('js/widgets.js');
+  const pointer = await load('js/investigations/toolPointer.js');
   await widgets.whenWidgetsReady();
   await i18n.setLocale('en', { persist: false });
   await deferred.awaitDeferredMessages();
@@ -149,7 +150,7 @@ export async function familyTable({ only = null } = {}) {
         row.actions = listOf(widget.actions, specs[0]).length;
         row.presets = listOf(widget.presets, specs[0]).length;
         if (row.pointing) {
-          const axes = widgets.pickAxesOf(widget);
+          const axes = pointer.pickAxesOf(widget);
           row.pickControls = [axes.x, axes.y].filter(Boolean);
         }
         // Read the instrument at the bare spec and at each step's spec.

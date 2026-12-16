@@ -19,7 +19,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_DIRECTIMAGING } from './i18n/en.directImaging.js';
 import { ES_DIRECTIMAGING } from './i18n/es.directImaging.js';
 import { fixed, scientific } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   SYSTEMS,
   INSTRUMENTS,
@@ -42,10 +42,7 @@ const sci = x => scientific(x, 2);
 const ang = x => (x < 0.1 ? fixed(x, 4) : x < 10 ? fixed(x, 3) : fixed(x, 1));
 const log10 = x => Math.log10(Math.max(x, PLOT_FLOOR));
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 260, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 1 : 2)
-  );
+const hostOf = (canvas, label) => chartHost(canvas, label, 260, sized(0, 1, 2));
 
 const toggle = (id, label, value = 0) => ({
   id,

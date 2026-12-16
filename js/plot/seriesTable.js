@@ -30,8 +30,6 @@ const WORDS = {
     previous: 'Earlier rows',
     next: 'Later rows',
     axes: 'The numbers on the axes',
-    axis: 'Axis',
-    ticks: 'Marked at',
     xAxis: 'Horizontal axis',
     yAxis: 'Vertical axis',
     none: 'No series is showing.',
@@ -46,8 +44,6 @@ const WORDS = {
     previous: 'Filas anteriores',
     next: 'Filas siguientes',
     axes: 'Los números de los ejes',
-    axis: 'Eje',
-    ticks: 'Marcado en',
     xAxis: 'Eje horizontal',
     yAxis: 'Eje vertical',
     none: 'No se muestra ninguna serie.',
@@ -118,13 +114,6 @@ export function mountSeriesTable(box) {
       const table = document.createElement('table');
       const caption = document.createElement('caption');
       caption.textContent = w.axes;
-      const head = document.createElement('tr');
-      for (const text of [w.axis, w.ticks]) {
-        const th = document.createElement('th');
-        th.scope = 'col';
-        th.textContent = text;
-        head.append(th);
-      }
       const rows = listed.map(([name, list]) => {
         const tr = document.createElement('tr');
         const th = document.createElement('th');
@@ -135,7 +124,7 @@ export function mountSeriesTable(box) {
         tr.append(th, td);
         return tr;
       });
-      table.append(caption, head, ...rows);
+      table.append(caption, ...rows);
       nodes.push(scrolled(table));
     }
     body.replaceChildren(...nodes);
@@ -174,9 +163,39 @@ export function mountSeriesTable(box) {
   };
 }
 
+const TABLE_WORDS = {
+  en: 'Table of what the picture draws',
+  es: 'Tabla de lo que dibuja la imagen',
+};
+
 const shown = new WeakMap();
 
 /**
+ * The disclosure under an instrument's readout, made when its widget declares
+ * a `table` (js/widgets.js, syncToolTable): closed, it draws nothing; open, it
+ * follows the instrument's values.
+ * @param {object} els - The panel's elements
+ * @param {object} widget - Declares `table(values, ctx, spec)`
+ * @param {object} values - Its control values
+ * @param {?object} ctx - The live context
+ * @param {object} spec - The step's tool spec
+ */
+export function syncToolTable(els, widget, values, ctx, spec) {
+  let box = document.querySelector('.inv-tool-table');
+  if (!box) {
+    box = document.createElement('details');
+    box.className = 'inv-tool-table';
+    box.append(document.createElement('summary'));
+    box.ontoggle = () => showToolTable(box, ...box.latest);
+    els.toolReadout.after(box);
+  }
+  const lang = document.documentElement.lang === 'es' ? 'es' : 'en';
+  box.latest = [widget, values, ctx, spec, lang];
+  box.firstChild.textContent = TABLE_WORDS[lang];
+  if (box.open) showToolTable(box, ...box.latest);
+}
+
+/*
  * Draw the table of an instrument whose disclosure is open: built from the
  * widget's own `table` hook, redrawn only when what it lists has changed, so a
  * reader moving along a row of it is not put back at the first, and an
@@ -188,7 +207,7 @@ const shown = new WeakMap();
  * @param {object} spec - The step's tool spec
  * @param {string} lang - 'en' or 'es'
  */
-export function showToolTable(box, widget, values, ctx, spec, lang) {
+function showToolTable(box, widget, values, ctx, spec, lang) {
   const state = shown.get(box) ?? { sig: '', at: 0 };
   shown.set(box, state);
   if (widget.animated && Date.now() - state.at < 400) return;

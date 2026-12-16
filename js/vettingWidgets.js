@@ -17,7 +17,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_VETTING } from './i18n/en.vetting.js';
 import { ES_VETTING } from './i18n/es.vetting.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { PRESETS, runOf, plotsOf, ratesOf } from './vettingField.js';
 
 registerMessages('en', EN_VETTING);
@@ -29,10 +29,7 @@ const pct = x =>
 const zero = x => fixed(100 * x, x > 0 && x < 0.01 ? 1 : 0);
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4)
-  );
+const hostOf = (canvas, label) => chartHost(canvas, label, 240, sized(0, 2, 4));
 
 const toggle = (id, label, value = 0) => ({
   id,

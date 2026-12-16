@@ -29,7 +29,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_ATMOSPHERES } from './i18n/en.atmospheres.js';
 import { ES_ATMOSPHERES } from './i18n/es.atmospheres.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   ECLIPSE_BANDS,
   bondFromGeometric,
@@ -62,7 +62,7 @@ const name = id => t(`atmW.body.${id}`);
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : 2));
+  chartHost(canvas, label, 240, sized(0, 2, 2, false));
 const SERIES = {
   blue: '#1c7ed6',
   green: '#2f9e44',

@@ -4,10 +4,10 @@
 // -----------------------------------------------------------------------------
 // The lesson panel opens an instrument for a step (js/investigations.js); what
 // it offers a reader who cannot use the picture or a drag is made in
-// js/widgets.js (the canvas's name, the arrow keys and the
-// press on an instrument that can be pointed at, the table of what a canvas
-// draws) and js/plot/access.js with js/plot/seriesTable.js (the table of a
-// chart an instrument draws). tools/interaction-contract.json binds these
+// js/widgets.js (the canvas's name, the disclosure of what a canvas draws),
+// js/investigations/toolPointer.js (the press and the arrow keys on an
+// instrument that can be pointed at) and js/plot/seriesTable.js with
+// js/plot/access.js (the tables). tools/interaction-contract.json binds these
 // tests to the surfaces `lesson.instrument` and `lesson.instrument.table`.
 //
 // Real key presses and real pointer presses in a real browser, in English and

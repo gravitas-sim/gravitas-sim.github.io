@@ -37,7 +37,7 @@ import {
   TYPE,
   typeAt,
 } from './widgetCanvas.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   MIN_PIXELS,
   cumulative,
@@ -261,7 +261,7 @@ function drawPicture(canvas, id, circles, extra) {
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 260, v => fixed(v, v >= 100 ? 0 : 2));
+  chartHost(canvas, label, 260, sized(0, 2, 2, false));
 const SERIES = { blue: '#1c7ed6', orange: '#e8590c', green: '#2f9e44' };
 
 const bareControl = (id, labelKey, min, max, step, value, format) => ({

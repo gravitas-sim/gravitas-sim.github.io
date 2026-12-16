@@ -20,7 +20,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_PHOTCAL } from './i18n/en.photcal.js';
 import { ES_PHOTCAL } from './i18n/es.photcal.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { calibrate, solveNight, LIMITS } from './kernels/detector/photcal.js';
 import { drawNight, drawTarget, NIGHT_DEFAULTS } from './photcalField.js';
 import { extinctionPrior } from './instruments/photcal.js';
@@ -139,10 +139,7 @@ const numeric = (id, label, min, max, step, value, format) => ({
 });
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = canvas =>
-  chartHost(canvas, t('pcW.chart'), 260, x =>
-    fixed(x, Math.abs(x) >= 100 ? 0 : Math.abs(x) >= 1 ? 2 : 3)
-  );
+const hostOf = canvas => chartHost(canvas, t('pcW.chart'), 260, sized(0, 2, 3));
 const COLOURS = { used: '#1c7ed6', out: '#e8590c', fit: '#2f9e44' };
 
 /** The chart's spec for the chosen view. */

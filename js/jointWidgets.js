@@ -21,7 +21,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_JOINT } from './i18n/en.joint.js';
 import { ES_JOINT } from './i18n/es.joint.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { compositionClass } from './kernels/interiors/bulk.js';
 import {
   DENSITIES,
@@ -47,10 +47,7 @@ const COLOR = {
 };
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 260, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3)
-  );
+const hostOf = (canvas, label) => chartHost(canvas, label, 260, sized(0, 2, 3));
 
 const toggle = (id, label, value = 0) => ({
   id,

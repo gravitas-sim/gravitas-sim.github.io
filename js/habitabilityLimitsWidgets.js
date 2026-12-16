@@ -24,7 +24,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_HABITABLEZONE } from './i18n/en.habitablezone.js';
 import { ES_HABITABLEZONE } from './i18n/es.habitablezone.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   HabitableZoneError,
   LIMIT_KEYS,
@@ -54,7 +54,7 @@ const LIMIT_COLOR = {
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : v >= 1 ? 2 : 3));
+  chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
 const clampIndex = (v, n) => Math.max(0, Math.min(n - 1, Math.round(v ?? 0)));
 const toggleControl = (id, label, value) => ({

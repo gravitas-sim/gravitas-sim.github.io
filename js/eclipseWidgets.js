@@ -18,7 +18,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_ECLIPSE } from './i18n/en.eclipse.js';
 import { ES_ECLIPSE } from './i18n/es.eclipse.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { PRESETS, curveView, fitView, sigmaOf } from './eclipseField.js';
 
 registerMessages('en', EN_ECLIPSE);
@@ -28,7 +28,7 @@ const COLOR = { blue: '#1c7ed6', orange: '#e8590c', grey: '#495057' };
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : v >= 1 ? 2 : 3));
+  chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
 const numeric = (id, label, min, max, step, value, format) => ({
   id,

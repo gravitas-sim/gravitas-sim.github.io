@@ -41,7 +41,7 @@ import {
   TYPE,
   typeAt,
 } from './widgetCanvas.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   MU_PRECISE,
   PRIMARY_LAW,
@@ -183,8 +183,7 @@ const dayControl = id =>
   );
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 260, v => fixed(v, Math.abs(v) >= 100 ? 0 : 1));
+const hostOf = (canvas, label) => chartHost(canvas, label, 260, sized(0, 1, 1));
 const SERIES = { blue: '#1c7ed6', orange: '#e8590c', green: '#2f9e44' };
 
 // -----------------------------------------------------------------------------

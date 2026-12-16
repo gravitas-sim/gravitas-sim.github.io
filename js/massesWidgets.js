@@ -21,7 +21,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_MASSES } from './i18n/en.masses.js';
 import { ES_MASSES } from './i18n/es.masses.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { visualView, trueCurves } from './visualBinaryField.js';
 import { orbitCurve } from './measure/orbit-fit.js';
 import {
@@ -48,7 +48,7 @@ const COLOR = {
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : v >= 1 ? 2 : 3));
+  chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
 const numeric = (id, label, min, max, step, value, format) => ({
   id,

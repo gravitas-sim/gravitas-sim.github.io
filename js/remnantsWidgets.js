@@ -18,7 +18,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_REMNANTS } from './i18n/en.remnants.js';
 import { ES_REMNANTS } from './i18n/es.remnants.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { MODEL_DELTA_LN } from './kernels/remnants/calibration.js';
 import {
   PRECISIONS,
@@ -42,10 +42,7 @@ const COLOR = {
 // shared pieces
 // -----------------------------------------------------------------------------
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3)
-  );
+const hostOf = (canvas, label) => chartHost(canvas, label, 240, sized(0, 2, 3));
 
 const numeric = (id, label, min, max, step, value, format) => ({
   id,

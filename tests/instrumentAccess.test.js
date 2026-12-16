@@ -5,9 +5,10 @@
 // Instrument access I: what a lesson instrument offers a reader who cannot use
 // the picture or a pointer
 // -----------------------------------------------------------------------------
-// js/widgets.js holds the panel's access layer (the canvas's
-// name, pointing and its arrow keys, the table a canvas instrument declares);
-// js/plot/seriesTable.js is the table itself; js/plot/mount.js's chartHost is
+// js/widgets.js holds the panel's access layer (the canvas's name, the
+// disclosure of what a canvas draws), js/investigations/toolPointer.js the
+// press and the arrow keys on a canvas that can be pointed at, and
+// js/plot/seriesTable.js the table itself; js/plot/mount.js's chartHost is
 // the one place an instrument's chart is made and the one that turns its table
 // on. tools/instrument-access.json records what is not closed, with a reason
 // and an owner, and this holds it to the tree. The browser walks are in
@@ -22,10 +23,13 @@ import path from 'node:path';
 import {
   clearToolTable,
   labelToolCanvas,
-  pickAxesOf,
   syncToolTable,
   wireToolPointer,
 } from '../js/widgets.js';
+import {
+  pickAxesOf,
+  wireToolPointer as pointAt,
+} from '../js/investigations/toolPointer.js';
 import { mountSeriesTable } from '../js/plot/seriesTable.js';
 import { formatNumber } from '../js/format.js';
 import { registerMessages, setLocale } from '../js/i18n/index.js';
@@ -97,7 +101,8 @@ describe('pointing at a canvas is one press, and the arrow keys are the same pat
     const els = panel();
     const values = { x: 0, y: 0 };
     let applied = 0;
-    const pointer = wireToolPointer(els, widget(), {}, values, () => applied++);
+    const pointer = new AbortController();
+    pointAt(els, widget(), {}, values, () => applied++, pointer.signal);
     els.toolCanvas.getBoundingClientRect = () => ({
       left: 0,
       top: 0,
@@ -122,7 +127,8 @@ describe('pointing at a canvas is one press, and the arrow keys are the same pat
     const els = panel();
     const values = { x: 5, y: 5 };
     let applied = 0;
-    const pointer = wireToolPointer(els, widget(), {}, values, () => applied++);
+    const pointer = new AbortController();
+    pointAt(els, widget(), {}, values, () => applied++, pointer.signal);
     const press = (key, shiftKey = false) =>
       els.toolCanvas.dispatchEvent(
         new KeyboardEvent('keydown', { key, shiftKey, cancelable: true })
@@ -148,7 +154,8 @@ describe('pointing at a canvas is one press, and the arrow keys are the same pat
       pick: () => false,
     };
     expect(pickAxesOf(picker)).toEqual({ x: 'focus' });
-    const pointer = wireToolPointer(els, picker, {}, values, () => {});
+    const pointer = new AbortController();
+    pointAt(els, picker, {}, values, () => {}, pointer.signal);
     els.toolCanvas.dispatchEvent(
       new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true })
     );
@@ -161,6 +168,19 @@ describe('pointing at a canvas is one press, and the arrow keys are the same pat
     els.toolCanvas.tabIndex = 0;
     expect(wireToolPointer(els, { controls: [] }, {}, {}, () => {})).toBeNull();
     expect(els.toolCanvas.hasAttribute('tabindex')).toBe(false);
+  });
+
+  test('one that declares it is wired when its own module has arrived, and not after the step has gone', async () => {
+    const els = panel();
+    const widget = { controls: [], pick: () => false };
+    const pointer = wireToolPointer(els, widget, {}, {}, () => {});
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(els.toolCanvas.tabIndex).toBe(0);
+    pointer.abort();
+    const gone = panel();
+    wireToolPointer(gone, widget, {}, {}, () => {}).abort();
+    await new Promise(resolve => setTimeout(resolve, 50));
+    expect(gone.toolCanvas.hasAttribute('tabindex')).toBe(false);
   });
 });
 
@@ -181,6 +201,7 @@ describe('the table of a canvas instrument', () => {
   test('is a closed disclosure under the readout, drawn only when it is opened', async () => {
     const els = panel();
     syncToolTable(els, widget, { k: 1 }, undefined, {});
+    await new Promise(resolve => setTimeout(resolve, 50));
     const box = els.toolReadout.nextElementSibling;
     expect(box.matches('details.inv-tool-table')).toBe(true);
     expect(box.open).toBe(false);
@@ -197,6 +218,7 @@ describe('the table of a canvas instrument', () => {
   test('follows the values, and a widget with no table has none', async () => {
     const els = panel();
     syncToolTable(els, widget, { k: 1 }, undefined, {});
+    await new Promise(resolve => setTimeout(resolve, 50));
     const box = els.toolReadout.nextElementSibling;
     box.open = true;
     box.dispatchEvent(new Event('toggle'));

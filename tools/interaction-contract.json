@@ -681,9 +681,10 @@
     {
       "id": "lesson.instrument",
       "name": "A lesson's instrument: sliders, presets, buttons and a canvas that can be pointed at",
-      "source": "js/widgets.js",
+      "source": "js/investigations/toolPointer.js",
       "sources": [
-        "js/investigations.js"
+        "js/investigations.js",
+        "js/widgets.js"
       ],
       "primaryTask": "Move an instrument's control and read what it says.",
       "keys": [
@@ -879,7 +880,7 @@
     "about": "Every module under js/ that listens for pointermove, mousemove or touchmove, and what it is. A module not listed fails tests/interactionContract.test.js until it is registered here. A drag a vendored library listens for (OrbitControls) is not seen by the scan: `vendored` names those by hand.",
     "sites": {
       "js/inspectorWindow.js": ["window.move"],
-      "js/widgets.js": ["lesson.picker"],
+      "js/investigations/toolPointer.js": ["lesson.picker"],
       "js/lecture.js": {
         "exempt": "Shows the cursor again when the pointer moves; not a gesture."
       },

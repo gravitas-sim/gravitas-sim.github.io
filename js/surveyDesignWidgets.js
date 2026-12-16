@@ -18,7 +18,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_SURVEYDESIGN } from './i18n/en.surveyDesign.js';
 import { ES_SURVEYDESIGN } from './i18n/es.surveyDesign.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   FACILITIES,
   CLASS_IDS,
@@ -42,7 +42,7 @@ const COLOR = {
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : v >= 1 ? 2 : 3));
+  chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
 const numeric = (id, label, min, max, step, value, format) => ({
   id,

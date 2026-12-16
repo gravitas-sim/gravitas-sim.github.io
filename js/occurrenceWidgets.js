@@ -18,7 +18,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_OCCURRENCE } from './i18n/en.occurrence.js';
 import { ES_OCCURRENCE } from './i18n/es.occurrence.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { analyticEfficiency } from './kernels/occurrence/index.js';
 import {
   FLOOR,
@@ -63,10 +63,7 @@ const RADIUS_COLORS = [
 ];
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-const hostOf = (canvas, label) =>
-  chartHost(canvas, label, 260, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3)
-  );
+const hostOf = (canvas, label) => chartHost(canvas, label, 260, sized(0, 2, 3));
 
 const toggle = (id, label, value = 0) => ({
   id,

@@ -24,7 +24,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_GAIA } from './i18n/en.gaia.js';
 import { ES_GAIA } from './i18n/es.gaia.js';
 import { fixed } from './format.js';
-import { chartHost } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   CLIP_SIGMA,
   K_PM,
@@ -75,9 +75,7 @@ const COLOR = {
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label, height) =>
-  chartHost(canvas, label, height, v =>
-    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 1 : 2)
-  );
+  chartHost(canvas, label, height, sized(0, 1, 2));
 
 const num = (v, d) => fixed(v, d);
 const kpc = v => num(v, v >= 10 ? 1 : v >= 1 ? 2 : 3);

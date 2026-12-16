@@ -300,7 +300,7 @@ shell's head: three lines in the script the shell stamps into the head set
 inventory; D-R4-303-01, which closes the first finding of D-R10-279-04).
 
 **Instruments.** An instrument a lesson step opens is made by one panel
-(`js/investigations.js`, with the helpers of `js/widgets.js`), so what it
+(`js/investigations.js`, with the helpers of `js/widgets.js` and, for a canvas that can be pointed at, `js/investigations/toolPointer.js`), so what it
 offers a reader who cannot use the picture or a pointer is the panel's, not each
 instrument's. Its sliders, presets and buttons are native controls reached by
 Tab. A canvas that can be pointed at (the stellar lab and the stellar
