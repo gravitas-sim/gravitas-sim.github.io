@@ -16,6 +16,11 @@ export const EN_LIGHT = {
   'lightW.preset.sun': 'The Sun, 5,772 K',
   'lightW.preset.k': '{T} K',
   'lightW.axis.wavelength': 'wavelength, nm (log scale)',
+  'lightW.table.curve':
+    'The Planck curve as drawn, as a fraction of its own peak',
+  'lightW.table.fraction': "fraction of the curve's peak",
+  'lightW.table.band': 'The {band} bandpass the color is measured through',
+  'lightW.table.response': 'response',
   'lightW.visible': 'visible',
   'lightW.loading': 'loading the data…',
   'lightW.row.kind': 'What this is',
@@ -116,6 +121,7 @@ export const EN_LIGHT = {
   'lightW.kf.axisYAll': 'brightness, scaled to the largest in view',
   'lightW.kf.axisYZoom': 'brightness ÷ the continuum beside the line',
   'lightW.kf.axisYCloud': 'brightness ÷ the cloud’s own blackbody',
+  'lightW.kf.table.cloud': 'the cloud’s own blackbody, same scale',
   'lightW.kf.value.kind':
     'Computed: a uniform hydrogen cloud in front of a blackbody, by the equation of transfer',
   'lightW.kf.row.sees': 'What the detector sees',

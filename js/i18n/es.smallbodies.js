@@ -142,4 +142,5 @@ export const ES_SMALLBODIES = {
     'periodo de rotación {p} h, a/b = {ab}, b/c = {bc}, aspecto {th} grados, amplitud {amp} mag',
   'sbW.s.value.how':
     'Queda fuera: el ángulo de fase (cambia la amplitud y la forma), las manchas de albedo, las formas muy distintas de un elipsoide y el balanceo caótico. El periodo supone dos máximos por rotación; la amplitud da una cota inferior de a/b y nada dice de b/c; los errores son pisos.',
+  'sbW.table.half': 'Semianchura de la ventana (UA)',
 };

@@ -148,15 +148,53 @@ export function pairOf(v) {
   return view;
 }
 
+/** The model curve over the window the pair canvas shows, and the pixels inside it. */
+function pairModel(m) {
+  const half = Math.max(2.5 * m.fwhmNm, m.sepNm * 0.9 + 2 * m.fwhmNm);
+  const lo = 500 - half;
+  const hi = 500 + half;
+  const lam = Array.from({ length: 241 }, (_, i) => lo + ((hi - lo) * i) / 240);
+  const pixels = Array.from(m.xs, (x, i) => [
+    m.spec.centreNm(i),
+    m.expo.counts[i],
+  ]).filter(([l]) => l >= lo && l <= hi);
+  return { half, lam, y: lam.map(l => m.curve(l)), pixels };
+}
+
+/** What the pair canvas draws: the model curve, the pixels and the true line positions, each against wavelength from 500 nm. */
+function pairTable(v) {
+  const m = pairOf(v);
+  const { lam, y, pixels } = pairModel(m);
+  const col = (key, values) => ({ name: t(key), values });
+  const tab = (key, x, c) => ({
+    caption: t(key),
+    columns: [col('specW.axis.x', x), ...(c ? [col('specW.axis.y', c)] : [])],
+  });
+  return [
+    tab(
+      'specW.legend.model',
+      lam.map(l => l - 500),
+      y
+    ),
+    tab(
+      'specW.legend.pixels',
+      pixels.map(p => p[0] - 500),
+      pixels.map(p => p[1])
+    ),
+    tab(
+      'specW.legend.truth',
+      m.lines.map(l => l.centreNm - 500)
+    ),
+  ];
+}
+
 function drawPair(canvas, v) {
   const m = pairOf(v);
   const colors = palette();
   const { ctx: g, w } = surface(canvas, responsiveHeight(250, 200));
   const h = responsiveHeight(250, 200);
   const box = [44, 10, w - 56, h - 38];
-  const half = Math.max(2.5 * m.fwhmNm, m.sepNm * 0.9 + 2 * m.fwhmNm);
-  const lo = 500 - half;
-  const hi = 500 + half;
+  const { half, lam, y, pixels } = pairModel(m);
   const top = m.peak * 2.2 + 40;
   const { X, Y } = frame(g, colors, box, [-half, half], [0, top], {
     xLabel: t('specW.axis.x'),
@@ -165,22 +203,17 @@ function drawPair(canvas, v) {
   g.strokeStyle = colors.accent;
   g.lineWidth = 2;
   g.beginPath();
-  for (let i = 0; i <= 240; i++) {
-    const lam = lo + ((hi - lo) * i) / 240;
-    const x = X(lam - 500);
-    const y = Y(m.curve(lam));
-    if (i) g.lineTo(x, y);
-    else g.moveTo(x, y);
-  }
+  lam.forEach((l, i) => {
+    if (i) g.lineTo(X(l - 500), Y(y[i]));
+    else g.moveTo(X(l - 500), Y(y[i]));
+  });
   g.stroke();
   g.fillStyle = colors.warn;
-  m.xs.forEach((x, i) => {
-    const lam = m.spec.centreNm(i);
-    if (lam < lo || lam > hi) return;
+  for (const [l, c] of pixels) {
     g.beginPath();
-    g.arc(X(lam - 500), Y(m.expo.counts[i]), 2.6, 0, 2 * Math.PI);
+    g.arc(X(l - 500), Y(c), 2.6, 0, 2 * Math.PI);
     g.fill();
-  });
+  }
   g.setLineDash([3, 3]);
   g.strokeStyle = colors.good;
   g.lineWidth = 1;
@@ -217,6 +250,7 @@ const PAIR = {
     ),
   ],
   draw: drawPair,
+  table: pairTable,
   readout(v) {
     const m = pairOf(v);
     const rows = [
@@ -292,6 +326,57 @@ export function arcOf(v) {
   return view;
 }
 
+const usedFits = m => m.fits.filter(f => f.fit.status === 'ok');
+const bandPx = m =>
+  Array.from({ length: 65 }, (_, i) => (m.spec.nPixels - 1) * (i / 64));
+
+/** What the arc canvas draws: the arc, the marked lines, the residual of each and the solution's 1 sigma band. */
+function arcTable(v) {
+  const m = arcOf(v);
+  const sol = m.solution;
+  const col = (key, values) => ({ name: t(key), values });
+  const pixel = values => col('specW.axis.pixel', values);
+  const marks = usedFits(m).map(f => f.fit.centrePx);
+  const out = [
+    {
+      caption: t('specW.legend.arc'),
+      columns: [
+        pixel(Array.from(m.counts, (_, i) => i)),
+        col('specW.axis.counts', Array.from(m.counts)),
+      ],
+    },
+    { caption: t('specW.legend.mark'), columns: [pixel(marks)] },
+  ];
+  if (sol.coefficients)
+    out.push(
+      {
+        caption: t('specW.legend.resid'),
+        columns: [
+          pixel(marks),
+          col(
+            'specW.axis.resid',
+            marks.map((_, i) => sol.residualsNm[i])
+          ),
+          col(
+            'specW.table.sigma',
+            marks.map((_, i) => sol.sigmaLamNm[i])
+          ),
+        ],
+      },
+      {
+        caption: t('specW.legend.band'),
+        columns: [
+          pixel(bandPx(m)),
+          col(
+            'specW.table.sigma',
+            bandPx(m).map(x => sol.sigmaAt(x))
+          ),
+        ],
+      }
+    );
+  return out;
+}
+
 function drawArc(canvas, v) {
   const m = arcOf(v);
   const colors = palette();
@@ -316,8 +401,7 @@ function drawArc(canvas, v) {
   g.stroke();
   g.strokeStyle = colors.warn;
   g.setLineDash([3, 2]);
-  for (const f of m.fits) {
-    if (f.fit.status !== 'ok') continue;
+  for (const f of usedFits(m)) {
     const x = X(f.fit.centrePx);
     g.beginPath();
     g.moveTo(x, box1[1]);
@@ -355,22 +439,18 @@ function drawArc(canvas, v) {
   g.fillStyle = colors.grid;
   g.globalAlpha = 0.5;
   g.beginPath();
-  const N = 64;
-  for (let i = 0; i <= N; i++) {
-    const x = (m.spec.nPixels - 1) * (i / N);
+  const band = bandPx(m);
+  band.forEach((x, i) => {
     if (i) g.lineTo(X2(x), Y2(sol.sigmaAt(x)));
     else g.moveTo(X2(x), Y2(sol.sigmaAt(x)));
-  }
-  for (let i = N; i >= 0; i--) {
-    const x = (m.spec.nPixels - 1) * (i / N);
-    g.lineTo(X2(x), Y2(-sol.sigmaAt(x)));
-  }
+  });
+  for (const x of [...band].reverse()) g.lineTo(X2(x), Y2(-sol.sigmaAt(x)));
   g.closePath();
   g.fill();
   g.globalAlpha = 1;
   g.strokeStyle = colors.good;
   g.fillStyle = colors.good;
-  const used = m.fits.filter(f => f.fit.status === 'ok');
+  const used = usedFits(m);
   used.forEach((f, i) => {
     const x = X2(f.fit.centrePx);
     g.lineWidth = 1.5;
@@ -413,6 +493,7 @@ const ARC = {
     ),
   ],
   draw: drawArc,
+  table: arcTable,
   readout(v) {
     const m = arcOf(v);
     const s = m.solution;
@@ -516,15 +597,20 @@ export function tradeOf(v) {
   return view;
 }
 
+/** The ends of the axes the trade canvas labels: resolving power, and the signal to noise at the top. */
+const tradeAxes = m => ({
+  R: [m.curve[0].R, m.curve.at(-1).R],
+  top: Math.max(...m.curve.map(p => p.snr)) * 1.1,
+});
+
 function drawTrade(canvas, v) {
   const m = tradeOf(v);
   const colors = palette();
   const total = responsiveHeight(250, 200);
   const { ctx: g, w } = surface(canvas, total);
   const box = [44, 10, w - 56, total - 38];
-  const xs = m.curve.map(p => p.R);
-  const top = Math.max(...m.curve.map(p => p.snr)) * 1.1;
-  const { X, Y } = frame(g, colors, box, [xs[0], xs.at(-1)], [0, top], {
+  const { R, top } = tradeAxes(m);
+  const { X, Y } = frame(g, colors, box, R, [0, top], {
     logX: true,
     xLabel: t('specW.axis.R'),
     yLabel: t('specW.axis.snr'),
@@ -583,6 +669,7 @@ const TRADE = {
   readout(v) {
     const m = tradeOf(v);
     const p = m.point;
+    const { R, top } = tradeAxes(m);
     return [
       {
         label: t('specW.row.slit'),
@@ -625,6 +712,14 @@ const TRADE = {
           f: t(`specW.facility.${TRADE_APERTURES.indexOf(m.facility)}`),
           p: decimal(m.continuumPerNmFull, 3),
           t: m.exposureS,
+        }),
+      },
+      {
+        label: t('specW.row.axes'),
+        value: t('specW.v.axes', {
+          lo: decimal(R[0], 3),
+          hi: decimal(R[1], 3),
+          top: decimal(top, 3),
         }),
       },
       { label: t('specW.row.assumes'), value: t('specW.tradeA') },

@@ -45,6 +45,8 @@ export const ES_JOVIAN = {
   'jovW.p.control.moon': 'Luna (1 a 4)',
   'jovW.p.control.cadence': 'Muestreo (0 o 1)',
   'jovW.p.legend': 'medido · sinusoide ajustada · días desde la primera imagen',
+  'jovW.p.axisY': 'distancia al este de Júpiter, radios de Júpiter',
+  'jovW.p.row.scale': 'Escala vertical de la imagen',
   'jovW.p.row.marks': 'Puntos medidos usados',
   'jovW.p.row.period': 'Período',
   'jovW.p.row.sigma': 'Incertidumbre del período',

@@ -33,6 +33,8 @@ export const ES_COMPARE = {
   'compareW.row.given': 'Dado al modelo',
   'compareW.value.given':
     '{n} elementos, todos supuestos; {d} derivados de ellos',
+  'compareW.row.range': 'Rango del flujo del dibujo',
+  'compareW.value.range': 'de {lo} a {hi}',
   'compareW.row.error': 'No se puede comparar',
   'compareW.loading': 'Generando los datos',
   'compareW.axis.residual': 'Residuo en sigmas',

@@ -252,7 +252,14 @@ export const NEVER_PRECACHED = [
   // service worker after that, not installed (the first-visit tier is at its
   // data-budget ceiling and the idle tier has no room). The plot component
   // they draw with is installed already.
-  /^js\/investigations\/(plotView|pointing)\.js$/,
+  /^js\/investigations\/(plotView|pointing|toolPointer)\.js$/,
+  // The table of what an instrument draws and the press and arrow keys on a
+  // canvas that can be pointed at: fetched when a chart's disclosure opens or a
+  // step opens an instrument that declares `pick`, and kept by the service
+  // worker after that, not installed (the first-visit tier is at its
+  // data-budget ceiling). Offline before a first online use the tables are
+  // absent and the sliders are the way to move the stellar instruments.
+  /^js\/plot\/seriesTable\.js$/,
   // The deeper steps of Kepler's Laws and their Spanish: fetched when a student
   // opens a deeper level and kept by the service worker after that, not
   // installed (the first-visit tier is at its data-budget ceiling after the

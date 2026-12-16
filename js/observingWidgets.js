@@ -41,8 +41,13 @@
 import { julianDate, localMidnight, observingRun } from './observingWindow.js';
 import { formatEpochList, spectralWindow } from './rvSchedule.js';
 import { MONO, surface, token, typeAt } from './widgetCanvas.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_OBSERVING } from './i18n/en.observing.js';
+import { ES_OBSERVING } from './i18n/es.observing.js';
 import { fixed } from './format.js';
+
+registerMessages('en', EN_OBSERVING);
+registerMessages('es', ES_OBSERVING);
 
 /**
  * La Silla. Chosen because it is where HARPS is and because the target the
@@ -327,6 +332,55 @@ const PLANNER = {
         value: formatEpochList(c.epochs, 4),
       },
     ];
+  },
+
+  table(v) {
+    const c = this.compute(v);
+    const span = pick =>
+      c.run.flatMap((n, i) =>
+        pick(n).intervals.map(iv => [
+          i + 1,
+          (iv.startJd - n.midnightJd) * 24,
+          (iv.endJd - n.midnightJd) * 24,
+        ])
+      );
+    const make = (caption, names, rows) =>
+      rows.length
+        ? {
+            caption: t(caption),
+            columns: names.map((name, k) => ({
+              name: t(name),
+              values: rows.map(r => r[k]),
+            })),
+          }
+        : null;
+    const night = 'obsW.table.night';
+    const hours = ['obsW.table.opens', 'obsW.table.closes'];
+    return [
+      make(
+        'obsW.table.dark',
+        [night, ...hours],
+        span(n => n.night)
+      ),
+      make(
+        'obsW.table.usable',
+        [night, ...hours],
+        span(n => n.usable)
+      ),
+      make(
+        'obsW.table.visits',
+        [night, 'obsW.table.visit'],
+        c.placed.map(p => [
+          p.nightIndex + 1,
+          (p.jd - c.run[p.nightIndex].midnightJd) * 24,
+        ])
+      ),
+      make(
+        'obsW.table.window',
+        ['obsW.cyclesPerDay', 'obsW.table.power'],
+        (c.window?.frequencies ?? []).map((f, i) => [f, c.window.power[i]])
+      ),
+    ].filter(Boolean);
   },
 
   draw(canvas, v) {

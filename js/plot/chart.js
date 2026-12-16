@@ -165,6 +165,8 @@ const color = c => (typeof c === 'function' ? c() : c);
  * @param {boolean} [opts.theme] - Repaint on the page's theme change
  * @param {boolean} [opts.access] - false keeps the description and the sound
  *   (./access.js) from loading for this chart
+ * @param {boolean} [opts.table] - true adds a table of the points drawn to the
+ *   chart's disclosure (./seriesTable.js), for an instrument's chart
  * @param {number} [opts.capPx] - Error-bar caps, in screen pixels per side
  * @param {number} [opts.maxTicks] - Most ticks drawn along either axis (by
  *   default the size decides: up to about nine along x, seven along y)
@@ -360,7 +362,7 @@ export function createChart(host, opts = {}) {
         import('./access.js')
           .then(m => {
             if (!dead && !access)
-              access = m.attach(api, host, opts.height === 'fill');
+              access = m.attach(api, host, opts.height === 'fill', opts.table);
           })
           .catch(() => {});
       }, 1500);

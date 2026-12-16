@@ -15,13 +15,18 @@
 
 import { withUnit } from './format.js';
 import { surface, palette, responsiveHeight, MONO } from './widgetCanvas.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_TABLES } from './i18n/en.tables.js';
+import { ES_TABLES } from './i18n/es.tables.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them rather than
 // from the registry, because a lesson, a share link, an authoring preview or a
 // test can import this file directly and never go through the registry at all
 // - which is how e2e/resonance.spec.js found `resW.row.frame` on screen.
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
+
+registerMessages('en', EN_TABLES);
+registerMessages('es', ES_TABLES);
 
 ensureDeferredMessages().catch(() => {});
 
@@ -336,6 +341,8 @@ function fitter(points, box, halfWidth) {
 const ANIMATION_SECONDS = 4.5;
 const LAUNCH_HEIGHT = 1.05;
 let shot = { key: '', path: null, head: 0, running: false, view: 1 };
+/** How far along the path the animation has drawn (an index into its points). */
+const headIndex = () => Math.max(1, Math.floor(shot.head));
 
 const LAUNCH = {
   id: 'launch',
@@ -512,6 +519,39 @@ const LAUNCH = {
       ? rows.filter(r => r.id !== 'escape')
       : rows;
   },
+  table(v) {
+    const c = this.compute(v);
+    if (shot.key !== this.key(v) || !shot.path) this.reset(v);
+    const pts = shot.path.points.slice(0, headIndex() + 1);
+    const col = (name, values) => ({ name: t(name), values });
+    return [
+      {
+        caption: t('energyW.t.path'),
+        columns: [
+          col(
+            'energyW.t.time',
+            pts.map(p => p.t)
+          ),
+          col(
+            'energyW.t.x',
+            pts.map(p => kms(p.x))
+          ),
+          col(
+            'energyW.t.y',
+            pts.map(p => kms(p.y))
+          ),
+        ],
+      },
+      {
+        caption: t('energyW.t.bars'),
+        columns: [
+          col('energyW.energyOfMotion', [MJ(c.kinetic)]),
+          col('energyW.t.pe', [MJ(c.potential)]),
+          col('energyW.totalEnergy', [MJ(c.total)]),
+        ],
+      },
+    ];
+  },
   draw(canvas, v) {
     const H = responsiveHeight(334, 262);
     const { ctx, w } = surface(canvas, H);
@@ -573,20 +613,19 @@ const LAUNCH = {
     // The trail so far. A shot that falls back hugs the limb of the planet,
     // where a thin line of any color disappears into the disk, so it is drawn
     // over a dark casing that separates it from whatever is underneath.
-    const head = Math.max(1, Math.floor(shot.head));
+    const head = headIndex();
     const trailColor = path.impact ? warn : path.bound ? good : '#ff6b6b';
     const trace = width => {
       ctx.lineWidth = width;
       ctx.lineJoin = 'round';
       ctx.lineCap = 'round';
       ctx.beginPath();
-      for (let i = 0; i <= head && i < path.points.length; i++) {
-        const p = path.points[i];
+      path.points.slice(0, head + 1).forEach((p, i) => {
         const X = fit.px(p);
         const Y = fit.py(p);
         if (i === 0) ctx.moveTo(X, Y);
         else ctx.lineTo(X, Y);
-      }
+      });
       ctx.stroke();
     };
     ctx.strokeStyle = 'rgba(6, 9, 18, 0.85)';
@@ -774,6 +813,24 @@ const LIVE_ENERGY = {
       },
     ];
   },
+  table(v, ctx) {
+    if (!ctx?.selected || !history.ke.length) return [];
+    const col = (name, values) => ({ name: t(name), values });
+    return [
+      {
+        caption: t('energyW.t.history'),
+        columns: [
+          col(
+            'energyW.t.sample',
+            history.ke.map((_, i) => i + 1)
+          ),
+          col('energyW.energyOfMotion', history.ke),
+          col('energyW.t.pe', history.pe),
+          col('energyW.totalEnergy', history.total),
+        ],
+      },
+    ];
+  },
   draw(canvas, v, ctx) {
     const H = responsiveHeight(306, 250);
     const { ctx: g, w } = surface(canvas, H);
@@ -925,6 +982,24 @@ const ESCAPE_COMPARE = {
           return t('energyW.startingDistance');
         },
         value: `${v.dist.toFixed(1)} × the body's own radius`,
+      },
+    ];
+  },
+  table(v) {
+    const { rows } = this.compute(v);
+    return [
+      {
+        caption: t('energyW.t.escapes'),
+        columns: [
+          {
+            name: `${t('energyW.startDistance')} (${t('energyW.bodyRadius')})`,
+            values: [v.dist],
+          },
+          ...rows.map(r => ({
+            name: t('energyW.t.escape', { body: r.label }),
+            values: [kms(r.v)],
+          })),
+        ],
       },
     ];
   },

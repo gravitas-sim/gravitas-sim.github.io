@@ -39,6 +39,13 @@
       "covers": "Sweep II (Prompt 279): every page's outline against a record, in both languages; one test for each focus pattern; every page at rest with reduced motion, by the system and by the reader's own setting; every page at 320 CSS pixels; every page under forced colors; no checkbox or radio under 24 px"
     },
     {
+      "file": "e2e/instrumentAccess.spec.js",
+      "where": "the sharded browser suite",
+      "script": "a11y:instruments",
+      "inAll": true,
+      "covers": "Instrument access I: a lesson's instrument by keyboard (a slider, a preset, the arrow keys on a canvas that can be pointed at), by one press with no drag, its controls at least 24 px, its canvas named in the page's language, and what it draws as a table (a canvas curve and a chart's points) opened from the keyboard, in both languages"
+    },
+    {
       "file": "e2e/chartDescription.spec.js",
       "where": "the sharded browser suite",
       "script": null,

@@ -1,0 +1,163 @@
+{
+  "about": "Instrument access I: what the family table (node tools/instrument-family-table.mjs) found and this change did not close, each with its reason and owner, and the recorded gaps. tests/instrumentAccess.test.js holds this file to the tree: a deferred id that gains a table, or a hook that is also deferred, fails. The table itself is generated for the pull request and is not committed.",
+  "tables": {
+    "hooks": [
+      "belt-gaps",
+      "bh-blocks",
+      "bh-density",
+      "bh-horizon",
+      "bh-lifetime",
+      "bh-lineup",
+      "bh-scaling",
+      "bh-thermo",
+      "binary",
+      "binary-compare",
+      "binary-orbit",
+      "blackbody",
+      "ccd-snr",
+      "cluster-members",
+      "completeness-lf",
+      "detector-effects",
+      "diff-photometry",
+      "dm-enclosed",
+      "dm-fit",
+      "dm-mond",
+      "dm-shapes",
+      "dm-virial",
+      "escape-compare",
+      "exposure-planner",
+      "field-completeness",
+      "frame-marks",
+      "gw-events",
+      "gw-lab",
+      "gw-real",
+      "hubble-diagram",
+      "hubble-law",
+      "hz-boundaries",
+      "hz-trappist",
+      "kirchhoff",
+      "launch",
+      "lens-passing",
+      "light-bending",
+      "live-energy",
+      "malmquist",
+      "moon-fit",
+      "ms-scaling",
+      "observing-planner",
+      "planet-characterization",
+      "polytrope",
+      "power-law-conservation",
+      "power-law-refinement",
+      "redshift-wedge",
+      "rotating-disk",
+      "sky-eclipses",
+      "sky-plan",
+      "sky-seasons",
+      "sky-turning",
+      "solar-motion",
+      "spectra-compare",
+      "spectra-identify",
+      "spectrograph-arc",
+      "spectrograph-lines",
+      "spectrum",
+      "spectrum-viewer",
+      "spin-curve",
+      "star-parallax",
+      "stellar-evolution",
+      "stellar-lab",
+      "stellar-population",
+      "survey-counts",
+      "tide-compare",
+      "tide-strength",
+      "transit-noise",
+      "variable-class",
+      "variable-fold",
+      "visual-binary",
+      "wd-mass-radius"
+    ],
+    "charts": "Every instrument that draws with the plot component gets a table of its series and the numbers on its axes from js/plot/mount.js (chartHost); 51 instrument ids in 20 files.",
+    "deferred": {
+      "reason": "Not done, each with its own blocker (byId). Each table is written from the arrays one instrument's drawing uses and against the step's own withheld rows.",
+      "owner": "The queue's next instrument prompt on the instrument files (the maintainer names it).",
+      "ids": ["tide-disrupt"],
+      "byId": {
+        "tide-disrupt": "The one number the canvas paints that no readout row prints is a constant (the crossover mass); showing it needs a new catalog key and the rest catalogs are at their ceilings (a small new words file would do it)."
+      }
+    },
+    "numbers": {
+      "reason": "A canvas labels a number that no readout row prints and a row cannot be added without a cost named in byId.",
+      "owner": "The queue's next instrument prompt on the instrument files (the maintainer names it).",
+      "ids": [
+        "depth-size",
+        "hz-orbit",
+        "leavitt-law",
+        "sky-wanderers",
+        "stellar-compare",
+        "tide-vectors"
+      ],
+      "byId": {
+        "hz-orbit": "The unprinted numbers are the top of the y axis and 0; a row for the top would print the habitable-zone limit that a step asks the student to find, and the label golden would change.",
+        "stellar-compare": "The unprinted numbers are the per-star 'enlarged xN' labels, which depend on the canvas's pixel width, so no readout row can carry them.",
+        "tide-vectors": "The unprinted number is the 'drawn N times larger' factor, which depends on the canvas's pixel width.",
+        "sky-wanderers": "It plots a 121-point sky path with no table; js/skyWidgets.js is at exactly 1,500 lines, so the table needs the helpers axes, line, dot and frame extracted into a new module first (about 45 lines), which adds a file to the service-worker manifest.",
+        "leavitt-law": "It plots 339 or more points with only the tick '20' unprinted; a table was built and taken out again by its author (the rule for a numbers row is a readout row) and is easy to restore.",
+        "depth-size": "The painted '3' is a label; it also draws a 161-point light curve with no axis numbers (as geometry and dilution do), which the numbers test does not flag and which has no table."
+      }
+    },
+    "diagram": {
+      "reason": "Every number the picture plots is already a readout row, or the only numbers painted are axis ticks, a scale bar or a constant: there is no series or set of marks that a table would add. Read from the drawing code by the author of each table.",
+      "ids": [
+        "bh-escape",
+        "hz-insolation",
+        "hz-spreading",
+        "hz-star",
+        "method-comparison",
+        "resolve",
+        "roche-model",
+        "tide-balance"
+      ]
+    }
+  },
+  "noWalkState": {
+    "js/habitabilityLimitsWidgets.js": "Its instruments (hz-limits, hz-locking, hz-ages) are opened only by the deeper-depth steps of Goldilocks, which the author preview (the way a walk opens a lesson at a step) does not lay in.",
+    "js/compareWidgets.js": "Its instrument (compare-transit) is opened only by an advanced-depth step of Transit Photometry, which the author preview does not lay in."
+  },
+  "selfStarting": {
+    "ids": [
+      "resonance-periods",
+      "resonance-angle",
+      "resonance-conjunctions",
+      "resonance-frame",
+      "reflex-motion",
+      "rv-observer"
+    ],
+    "state": "closed: each has a Run and Pause control and its row in tools/motion-inventory.json is class follows (js/resonanceWidgets.js, js/exoplanetMotion.js; D-R4-349-01, D-R4-354-01); no `gap` row remains. No Run control is added here."
+  },
+  "gaps": [
+    {
+      "id": "observer-handle",
+      "state": "closed",
+      "what": "The observer's handle: the Position angle slider sets the same angle (surface sandbox.observer, drag observer.handle)."
+    },
+    {
+      "id": "K2",
+      "state": "closed",
+      "what": "A arms placement and no longer pans while a type is armed."
+    },
+    {
+      "id": "K1",
+      "state": "declared and left",
+      "what": "Shift+Arrow pans the 3-D camera; the rename is the maintainer's."
+    },
+    {
+      "id": "K3",
+      "state": "declared and left",
+      "what": "Plus and minus stay the simulation's speed in the sandbox; its zoom is the view pad's buttons."
+    },
+    {
+      "id": "typed-coordinates",
+      "state": "not built",
+      "what": "Typed coordinates in the Observatory marks table: no revised lesson or guide step asks the student to place marks there, so it stays listed."
+    }
+  ]
+}

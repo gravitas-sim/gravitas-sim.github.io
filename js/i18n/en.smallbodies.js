@@ -140,4 +140,5 @@ export const EN_SMALLBODIES = {
     'rotation period {p} h, a/b = {ab}, b/c = {bc}, aspect {th} degrees, amplitude {amp} mag',
   'sbW.s.value.how':
     'Left out: phase angle (it changes amplitude and shape), albedo markings, shapes far from an ellipsoid and tumbling. The period assumes two maxima a rotation; the amplitude gives a lower bound on a/b and says nothing of b/c; the errors are floors.',
+  'sbW.table.half': 'Half-width of the window (AU)',
 };

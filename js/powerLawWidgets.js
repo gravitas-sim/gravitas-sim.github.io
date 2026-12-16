@@ -163,7 +163,7 @@ const PRECESSION = {
       ctx,
       m.precessionDeg === null
         ? 'precession not measured'
-        : `${m.precessionDeg.toFixed(2)}° per radial period`,
+        : `${m.precessionDeg.toFixed(3)}° per radial period`,
       10,
       28,
       m.precessionDeg !== null && Math.abs(m.precessionDeg) > 0.5
@@ -177,6 +177,8 @@ const PRECESSION = {
 // 2. Is it real? The timestep-refinement bench
 // =============================================================================
 
+const refined = n => refinement(n).filter(r => r.deg !== null);
+
 const REFINEMENT = {
   id: 'power-law-refinement',
   title: 'Is the turning real, or is it the computer?',
@@ -189,11 +191,25 @@ const REFINEMENT = {
   readout(v) {
     return refinementRows(v.n);
   },
+  table(v) {
+    const rows = refined(v.n);
+    return rows.length
+      ? [
+          {
+            caption: `Force-law exponent n = ${Math.round(v.n * 100) / 100}`,
+            columns: [
+              { name: 'Timestep dt', values: rows.map(r => r.dt) },
+              { name: 'Measured precession (°)', values: rows.map(r => r.deg) },
+            ],
+          },
+        ]
+      : [];
+  },
   draw(canvas, v) {
     const H = responsiveHeight(240, 210);
     const { ctx, w } = surface(canvas, H);
     backdrop(ctx, w, H);
-    const rows = refinement(v.n).filter(r => r.deg !== null);
+    const rows = refined(v.n);
     if (!rows.length) {
       label(ctx, 'no precession measured at this exponent', 12, H / 2);
       return;
@@ -318,7 +334,7 @@ const KEPLER = {
       ctx,
       m.keplerSlope === null
         ? 'slope not measured'
-        : `slope ${m.keplerSlope.toFixed(3)}`,
+        : `slope ${m.keplerSlope.toFixed(4)}`,
       L + 6,
       T + 4,
       '#9ad0ff'
@@ -329,6 +345,20 @@ const KEPLER = {
 // =============================================================================
 // 4. What has not changed
 // =============================================================================
+
+const driftBars = m => [
+  { name: 'momentum', label: 'Linear momentum drift', value: m.momentumDrift },
+  {
+    name: 'angular momentum',
+    label: 'Angular momentum drift',
+    value: m.angularDrift,
+  },
+  {
+    name: 'energy',
+    label: 'Energy drift, correct potential',
+    value: m.energyDrift,
+  },
+];
 
 const CONSERVATION = {
   id: 'power-law-conservation',
@@ -342,16 +372,24 @@ const CONSERVATION = {
   readout(v) {
     return conservationRows(v.n);
   },
+  table(v) {
+    const bars = driftBars(measureAt(v.n));
+    return [
+      {
+        caption: `Bars from the top: ${bars.map(b => b.label).join(', ')}`,
+        columns: [
+          { name: 'Bar, from the top', values: bars.map((_, i) => i + 1) },
+          { name: 'Drift', values: bars.map(b => b.value) },
+        ],
+      },
+    ];
+  },
   draw(canvas, v) {
     const H = responsiveHeight(220, 200);
     const { ctx, w } = surface(canvas, H);
     backdrop(ctx, w, H);
     const m = measureAt(v.n);
-    const bars = [
-      { name: 'momentum', value: m.momentumDrift },
-      { name: 'angular momentum', value: m.angularDrift },
-      { name: 'energy', value: m.energyDrift },
-    ];
+    const bars = driftBars(m);
     // A log scale, because the interesting fact is that two of these are twelve
     // orders of magnitude smaller than the third. On a linear axis they would
     // all be a flat line at zero and the picture would say nothing.

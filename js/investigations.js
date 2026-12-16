@@ -111,6 +111,10 @@ import {
   openingValues,
   startButton,
   topUpWords,
+  clearToolTable,
+  labelToolCanvas,
+  syncToolTable,
+  wireToolPointer,
 } from './widgets.js';
 import { wireMore } from './settingsSchema.js';
 import {
@@ -1132,7 +1136,7 @@ function syncToolPanel(step) {
       applied();
     });
   });
-  wireToolPointer(widget, spec, applied);
+  toolPointer = wireToolPointer(els, widget, spec, toolValues, applied);
   startButton(els, widget, spec, toolValues, applied);
 
   els.toolActions.querySelectorAll('[data-tool-action]').forEach(btn => {
@@ -1205,6 +1209,7 @@ function stopToolLoop() {
   toolActionsShown = [];
   toolPointer?.abort();
   toolPointer = null;
+  clearToolTable();
 }
 
 /**
@@ -1228,104 +1233,6 @@ function clearToolInstrument() {
   const g = canvas.getContext('2d');
   g?.setTransform(1, 0, 0, 1, 0, 0);
   g?.clearRect(0, 0, canvas.width, canvas.height);
-}
-
-/**
- * Let a widget be driven by pointing at its canvas, if it declares `pick`: the
- * hook gets a position in CSS pixels, writes into the values and goes through
- * paintTool like a slider. It names the two controls the arrow keys step, and
- * the canvas becomes focusable.
- * @param {Object} widget - The widget being shown
- * @param {Object} spec - The step's tool spec
- * @param {Function} applied - The runner's own "a control moved" path
- */
-function wireToolPointer(widget, spec, applied) {
-  const canvas = els.toolCanvas;
-  if (!canvas || typeof widget.pick !== 'function') {
-    canvas?.removeAttribute('tabindex');
-    canvas?.removeAttribute('role');
-    canvas?.removeAttribute('aria-label');
-    return;
-  }
-  toolPointer = new window.AbortController();
-  const { signal } = toolPointer;
-  canvas.tabIndex = 0;
-  canvas.setAttribute('role', 'application');
-  canvas.setAttribute('aria-label', t('inv.tool.pickable'));
-
-  const at = event => {
-    const box = canvas.getBoundingClientRect();
-    return {
-      x: event.clientX - box.left,
-      y: event.clientY - box.top,
-      width: box.width,
-      height: box.height,
-    };
-  };
-  const send = event => {
-    if (widget.pick(toolValues, at(event), spec)) {
-      els.toolPresetNote.textContent = '';
-      applied();
-    }
-  };
-
-  let dragging = false;
-  canvas.addEventListener(
-    'pointerdown',
-    event => {
-      dragging = true;
-      canvas.setPointerCapture?.(event.pointerId);
-      canvas.focus({ preventScroll: true });
-      send(event);
-      event.preventDefault();
-    },
-    { signal }
-  );
-  canvas.addEventListener(
-    'pointermove',
-    event => {
-      if (dragging) send(event);
-    },
-    { signal }
-  );
-  for (const end of ['pointerup', 'pointercancel']) {
-    canvas.addEventListener(end, () => (dragging = false), { signal });
-  }
-
-  // An axis can run backwards on the canvas - the H-R diagram's temperature
-  // increases to the LEFT - and the arrow keys have to follow the picture
-  // rather than the slider, or pressing left makes the star cooler on a
-  // diagram whose left-hand side is the hot one.
-  const axes = widget.pickAxes || {};
-  const xWay = axes.flipX ? -1 : 1;
-  const yWay = axes.flipY ? -1 : 1;
-  const STEPS = {
-    ArrowLeft: [axes.x, -xWay],
-    ArrowRight: [axes.x, xWay],
-    ArrowDown: [axes.y, -yWay],
-    ArrowUp: [axes.y, yWay],
-  };
-  canvas.addEventListener(
-    'keydown',
-    event => {
-      const move = STEPS[event.key];
-      if (!move || !move[0]) return;
-      const control = widget.controls.find(c => c.id === move[0]);
-      if (!control) return;
-      // Shift is the coarse move, the way it is on a slider.
-      const by = control.step * move[1] * (event.shiftKey ? 10 : 1);
-      const next = Math.min(
-        control.max,
-        Math.max(control.min, Number(toolValues[control.id]) + by)
-      );
-      if (next === toolValues[control.id]) return;
-      toolValues[control.id] = next;
-      els.toolPresetNote.textContent = '';
-      applied();
-      event.preventDefault();
-    },
-    { signal }
-  );
 }
 
 /**
@@ -1383,17 +1290,11 @@ function paintTool({ quiet = false } = {}) {
   try {
     widget.draw(els.toolCanvas, toolValues, ctx, step.tool);
     const rows = widget.readout(toolValues, ctx, step.tool);
-    // The canvas is an image of what these rows say. Named from the widget's
-    // own title so a screen reader says which instrument this is, and pointed
-    // at the readout so the numbers on it are reachable without the picture.
-    if (els.toolCanvas) {
-      els.toolCanvas.setAttribute(
-        'aria-label',
-        `${String(widget.title || '').replace(/<[^>]*>/g, '')}${
-          rows.length ? `: ${rows.length} measured values, listed below` : ''
-        }`
-      );
-    }
+    // The canvas is an image of what these rows say: named from the widget's
+    // own title and pointed at the readout, so the numbers on it are reachable
+    // without the picture; a table of what it draws sits under the readout.
+    if (els.toolCanvas) labelToolCanvas(els.toolCanvas, widget, rows);
+    syncToolTable(els, widget, toolValues, ctx, step.tool);
     const html = rows
       .map(
         r =>

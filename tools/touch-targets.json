@@ -119,6 +119,430 @@
       "control": 0,
       "under44": 8
     },
+    "phone:instrument.activity": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "phone:instrument.atmosphere": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.binary": {
+      "targets": 33,
+      "atSize": 33,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "phone:instrument.blackHole": {
+      "targets": 40,
+      "atSize": 40,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.chaos": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "phone:instrument.claim": {
+      "targets": 19,
+      "atSize": 19,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.clusterFit": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.cosmology": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.crater": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.darkMatter": {
+      "targets": 35,
+      "atSize": 35,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 7
+    },
+    "phone:instrument.detector": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.directImaging": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.eclipse": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.effects": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.energy": {
+      "targets": 29,
+      "atSize": 29,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "phone:instrument.exoplanet": {
+      "targets": 36,
+      "atSize": 36,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "phone:instrument.exposure": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.gaia": {
+      "targets": 22,
+      "atSize": 22,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.galactic": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.gw": {
+      "targets": 42,
+      "atSize": 42,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "phone:instrument.gwEvent": {
+      "targets": 31,
+      "atSize": 31,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 7
+    },
+    "phone:instrument.habitability": {
+      "targets": 29,
+      "atSize": 29,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.imaging": {
+      "targets": 27,
+      "atSize": 27,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.interiors": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.joint": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.jovian": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.lensing": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.light": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.masses": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "phone:instrument.observing": {
+      "targets": 34,
+      "atSize": 34,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 7
+    },
+    "phone:instrument.occurrence": {
+      "targets": 27,
+      "atSize": 27,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.photcal": {
+      "targets": 36,
+      "atSize": 36,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.powerLaw": {
+      "targets": 31,
+      "atSize": 31,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "phone:instrument.remnants": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "phone:instrument.resonance": {
+      "targets": 28,
+      "atSize": 28,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "phone:instrument.sky": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.smallBodies": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.spectrograph": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.stellar": {
+      "targets": 46,
+      "atSize": 46,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "phone:instrument.stellarEvolution": {
+      "targets": 46,
+      "atSize": 46,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "phone:instrument.stellarSpectra": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.strategy": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "phone:instrument.sun": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.survey": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.surveyDesign": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.telescope": {
+      "targets": 31,
+      "atSize": 31,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.tidal": {
+      "targets": 22,
+      "atSize": 22,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.tides": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.transit": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.ttv": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
+    "phone:instrument.variable": {
+      "targets": 20,
+      "atSize": 20,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 1
+    },
+    "phone:instrument.variablesII": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 2
+    },
+    "phone:instrument.vetting": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 3
+    },
     "phone:investigations": {
       "targets": 449,
       "atSize": 321,
@@ -558,6 +982,430 @@
       "inline": 4,
       "control": 0,
       "under44": 8
+    },
+    "tablet:instrument.activity": {
+      "targets": 27,
+      "atSize": 27,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 7
+    },
+    "tablet:instrument.atmosphere": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.binary": {
+      "targets": 42,
+      "atSize": 42,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 11
+    },
+    "tablet:instrument.blackHole": {
+      "targets": 52,
+      "atSize": 52,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.chaos": {
+      "targets": 34,
+      "atSize": 34,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 10
+    },
+    "tablet:instrument.claim": {
+      "targets": 22,
+      "atSize": 22,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.clusterFit": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.cosmology": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.crater": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.darkMatter": {
+      "targets": 43,
+      "atSize": 43,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 10
+    },
+    "tablet:instrument.detector": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.directImaging": {
+      "targets": 28,
+      "atSize": 28,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.eclipse": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.effects": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.energy": {
+      "targets": 36,
+      "atSize": 36,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 9
+    },
+    "tablet:instrument.exoplanet": {
+      "targets": 42,
+      "atSize": 42,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 9
+    },
+    "tablet:instrument.exposure": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.gaia": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.galactic": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.gw": {
+      "targets": 51,
+      "atSize": 51,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 11
+    },
+    "tablet:instrument.gwEvent": {
+      "targets": 40,
+      "atSize": 40,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 10
+    },
+    "tablet:instrument.habitability": {
+      "targets": 33,
+      "atSize": 33,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.imaging": {
+      "targets": 30,
+      "atSize": 30,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.interiors": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.joint": {
+      "targets": 27,
+      "atSize": 27,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.jovian": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.lensing": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.light": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.masses": {
+      "targets": 28,
+      "atSize": 28,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "tablet:instrument.observing": {
+      "targets": 40,
+      "atSize": 40,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 10
+    },
+    "tablet:instrument.occurrence": {
+      "targets": 30,
+      "atSize": 30,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.photcal": {
+      "targets": 39,
+      "atSize": 39,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.powerLaw": {
+      "targets": 35,
+      "atSize": 35,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "tablet:instrument.remnants": {
+      "targets": 29,
+      "atSize": 29,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
+    },
+    "tablet:instrument.resonance": {
+      "targets": 36,
+      "atSize": 36,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 9
+    },
+    "tablet:instrument.sky": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.smallBodies": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.spectrograph": {
+      "targets": 29,
+      "atSize": 29,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.stellar": {
+      "targets": 54,
+      "atSize": 54,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 11
+    },
+    "tablet:instrument.stellarEvolution": {
+      "targets": 54,
+      "atSize": 54,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 9
+    },
+    "tablet:instrument.stellarSpectra": {
+      "targets": 35,
+      "atSize": 35,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.strategy": {
+      "targets": 28,
+      "atSize": 28,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 7
+    },
+    "tablet:instrument.sun": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.survey": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.surveyDesign": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.telescope": {
+      "targets": 34,
+      "atSize": 34,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.tidal": {
+      "targets": 25,
+      "atSize": 25,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.tides": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.transit": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.ttv": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
+    "tablet:instrument.variable": {
+      "targets": 23,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 4
+    },
+    "tablet:instrument.variablesII": {
+      "targets": 27,
+      "atSize": 27,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 5
+    },
+    "tablet:instrument.vetting": {
+      "targets": 26,
+      "atSize": 26,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
     },
     "tablet:investigations": {
       "targets": 449,

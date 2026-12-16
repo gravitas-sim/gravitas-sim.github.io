@@ -192,13 +192,28 @@ function draw(canvas, v) {
   drawResponse(g, view, colors, ox, side + 20, side, plot - 6);
 }
 
+/** The stated response the plot draws: the charge and what is recorded, at 61 charges to the full well and then at the axis end. */
+function responseRows(view) {
+  const r = view.result;
+  const fx = r.frame.truth.effects;
+  const FW = r.detector.fullWell;
+  const nl = fx.applied.nonlinearity;
+  return [
+    ...Array.from({ length: 61 }, (_, i) => {
+      const e = (i / 60) * FW;
+      return [e, nl ? responseCurve(e, FW, nl.kneeFraction) : e];
+    }),
+    [1.15 * FW, fx.plateauElectrons],
+  ];
+}
+
 /** The stars' peaks against the stated response: recorded against collected charge. */
 function drawResponse(g, view, colors, ox, y0, width, height) {
   const r = view.result;
   const fx = r.frame.truth.effects;
   const FW = r.detector.fullWell;
-  const nl = fx.applied.nonlinearity;
-  const xMax = 1.15 * FW;
+  const curve = responseRows(view);
+  const xMax = curve[curve.length - 1][0];
   const X = e => ox + 34 + (e / xMax) * (width - 40);
   const Y = e => y0 + height - 14 - (e / xMax) * (height - 22);
   g.strokeStyle = colors.grid;
@@ -213,13 +228,10 @@ function drawResponse(g, view, colors, ox, y0, width, height) {
   g.strokeStyle = colors.accent;
   g.lineWidth = 2;
   g.beginPath();
-  for (let i = 0; i <= 60; i += 1) {
-    const e = (i / 60) * FW;
-    const y = nl ? responseCurve(e, FW, nl.kneeFraction) : e;
+  curve.forEach(([e, y], i) => {
     if (i) g.lineTo(X(e), Y(y));
     else g.moveTo(X(e), Y(y));
-  }
-  g.lineTo(X(xMax), Y(fx.plateauElectrons));
+  });
   g.stroke();
   if (fx.linearLimitElectrons !== null) {
     g.strokeStyle = colors.warn;
@@ -280,6 +292,20 @@ const DETECTOR_EFFECTS = {
     toggle('flags', 'fxW.control.flags', 1),
   ],
   draw,
+  table(v) {
+    const view = effectsView(v);
+    const cols = rows => [
+      { name: t('fxW.axis.x'), values: rows.map(r => r[0]) },
+      { name: t('fxW.axis.y'), values: rows.map(r => r[1]) },
+    ];
+    return [
+      {
+        caption: t('fxW.legend.plot'),
+        columns: cols(peaks(view).map(p => [p.collected, p.recorded])),
+      },
+      { caption: t('fxW.t.curve'), columns: cols(responseRows(view)) },
+    ];
+  },
   readout(v) {
     const view = effectsView(v);
     const r = view.result;

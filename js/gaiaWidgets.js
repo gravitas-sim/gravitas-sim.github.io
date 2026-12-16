@@ -24,7 +24,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_GAIA } from './i18n/en.gaia.js';
 import { ES_GAIA } from './i18n/es.gaia.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   CLIP_SIGMA,
   K_PM,
@@ -73,26 +73,9 @@ const COLOR = {
   ink: '#495057',
 };
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label, height) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      // The magnitude axis runs upward in the data (negated) so that brighter is up.
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 1 : 2),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label, height) =>
+  chartHost(canvas, label, height, sized(0, 1, 2));
 
 const num = (v, d) => fixed(v, d);
 const kpc = v => num(v, v >= 10 ? 1 : v >= 1 ? 2 : 3);

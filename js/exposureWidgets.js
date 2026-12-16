@@ -328,6 +328,20 @@ const EXPOSURE_PLANNER = {
     ),
   ],
   draw,
+  table(v) {
+    const budget = exposureView(v).plan.budget ?? [];
+    return budget.length
+      ? [
+          {
+            caption: t('expW.axis.budget'),
+            columns: budget.map(b => ({
+              name: t(`expW.row.budget.${b.term}`),
+              values: [b.share],
+            })),
+          },
+        ]
+      : [];
+  },
   readout(v) {
     const m = exposureView(v);
     const p = m.plan;

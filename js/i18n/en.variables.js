@@ -116,4 +116,6 @@ export const EN_VARIABLES = {
   'varW.c.short.cepheid': 'Cepheid',
   'varW.c.short.dscuti': 'delta Sct',
   'varW.c.short.eclipsing': 'eclipsing',
+  'varW.table.since': 'time, days after BTJD {t0}',
+  'varW.table.fit': 'the curve fitted to the points, over two cycles',
 };

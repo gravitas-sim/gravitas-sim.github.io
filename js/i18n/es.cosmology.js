@@ -50,6 +50,7 @@ export const ES_COSMOLOGY = {
   'cosW.d.axisZ': 'Corrimiento al rojo',
   'cosW.d.axisMu': 'Módulo de distancia (mag)',
   'cosW.d.axisResid': 'Módulo menos el de un universo vacío (mag)',
+  'cosW.d.t.curve': 'La curva con los ajustes actuales',
   'cosW.d.source':
     'Auténtico: DES-SN5YR (Sanchez et al. 2024); errores estadísticos, escala de la publicación H0 = 70',
   'cosW.d.row.n': 'Supernovas',

@@ -45,6 +45,8 @@ export const EN_JOVIAN = {
   'jovW.p.control.moon': 'Moon (1 to 4)',
   'jovW.p.control.cadence': 'Sampling (0 or 1)',
   'jovW.p.legend': 'measured · fitted sinusoid · days from the first frame',
+  'jovW.p.axisY': 'distance east of Jupiter, Jupiter radii',
+  'jovW.p.row.scale': 'Vertical scale of the picture',
   'jovW.p.row.marks': 'Measured points used',
   'jovW.p.row.period': 'Period',
   'jovW.p.row.sigma': 'Period uncertainty',

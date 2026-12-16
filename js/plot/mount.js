@@ -15,4 +15,38 @@ import { ES_CHART } from '../i18n/es.chart.js';
 registerMessages('en', EN_CHART);
 registerMessages('es', ES_CHART);
 
-export { createChart } from './chart.js';
+import { fixed } from '../format.js';
+import { createChart } from './chart.js';
+
+export { createChart };
+
+const hosts = new WeakMap();
+
+/** An axis number: `big` decimals from 100, `mid` from 1, `small` below. */
+export const sized =
+  (big, mid, small, abs = true) =>
+  v => {
+    const m = abs ? Math.abs(v) : v;
+    return fixed(v, m >= 100 ? big : m >= 1 ? mid : small);
+  };
+
+/** An instrument's chart, beside its tool canvas (which it hides), made once per canvas, with a table of its series. */
+export function chartHost(canvas, label, height, number, made) {
+  let h = hosts.get(canvas);
+  if (!h) {
+    h = { el: document.createElement('div') };
+    canvas.after(h.el);
+    canvas.style.display = 'none';
+    h.chart = createChart(h.el, {
+      height,
+      legendMinHeight: 24,
+      number,
+      labels: { legend: label },
+      theme: true,
+      table: true,
+    });
+    made?.(h, canvas);
+    hosts.set(canvas, h);
+  }
+  return h;
+}
