@@ -48,11 +48,22 @@ describe('the catalog pair', () => {
     }
   });
 
-  test('every Spanish message is written, not copied (a suffix and a name apart)', () => {
+  test('every Spanish message is written, not copied (a suffix and the names of English-only documents apart)', () => {
     const same = Object.keys(EN_INSTRUCTORPORTAL).filter(
       id => EN_INSTRUCTORPORTAL[id] === ES_INSTRUCTORPORTAL[id]
     );
-    expect(same).toEqual(['ipo.inv.suffixEs']);
+    // The six general documents are English by decision (tools/i18n-surfaces.json,
+    // general-instructor-documents): they keep their English names and the
+    // Spanish button says "en inglés".
+    expect(same).toEqual([
+      'ipo.gen.adopters.name',
+      'ipo.gen.curriculum.name',
+      'ipo.gen.exoplanet.name',
+      'ipo.gen.exoplanetKey.name',
+      'ipo.gen.populations.name',
+      'ipo.gen.populationsKey.name',
+      'ipo.inv.suffixEs',
+    ]);
   });
 
   test('the ids are the view’s own', () => {
@@ -250,9 +261,21 @@ describe('the view', () => {
     expect($('resourceFilters').getAttribute('aria-label')).toBe(
       'Filtrar investigaciones'
     );
-    expect(text($('generalResources').querySelector('.res-card h3'))).toBe(
-      'Guía de adopción'
+    // A document that is English by decision keeps its English name, said as
+    // English, and the Spanish button says so.
+    const general = $('generalResources').querySelector('.res-card');
+    expect(text(general.querySelector('h3'))).toBe('Adopter’s Guide');
+    expect(general.querySelector('h3 [lang="en"]')).not.toBeNull();
+    expect(text(general.querySelector('button'))).toBe(
+      'Descargar Adopter’s Guide (PDF, en inglés)'
     );
+    expect(general.querySelector('button [lang="en"]')).not.toBeNull();
+    // The activity guide, its worksheets and its keys are English documents too.
+    for (const b of $('activityResources').querySelectorAll(
+      '.res-actions > button:not(.is-quiet)'
+    )) {
+      expect(text(b)).toMatch(/\(PDF, en inglés\)$/);
+    }
     // Nothing the script builds is left in English: the words of the old
     // strings, outside the data the bundle and the registry carry.
     const chrome = document.body.cloneNode(true);

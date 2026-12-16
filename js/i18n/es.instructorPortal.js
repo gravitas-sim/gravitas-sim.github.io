@@ -22,25 +22,23 @@ export const ES_INSTRUCTORPORTAL = {
   'ipo.version':
     'Materiales actualizados {version} — {n} documentos, generados {generated}',
 
-  'ipo.gen.download': 'Descargar {name} (PDF)',
-  'ipo.gen.adopters.name': 'Guía de adopción',
+  'ipo.gen.download': 'Descargar {name} (PDF, en inglés)',
+  'ipo.gen.adopters.name': 'Adopter’s Guide',
   'ipo.gen.adopters.text':
     'Qué es Gravitas, a quién va dirigido, cómo asignarlo, qué se califica automáticamente, requisitos técnicos y accesibilidad.',
-  'ipo.gen.curriculum.name': 'Mapa curricular',
+  'ipo.gen.curriculum.name': 'Curriculum Map',
   'ipo.gen.curriculum.text':
     'Todas las investigaciones lado a lado: tema, duración, dificultad, dónde encajan en un curso, requisitos previos y objetivos.',
-  'ipo.gen.exoplanet.name': 'Guía docente del Observatorio de exoplanetas',
+  'ipo.gen.exoplanet.name': 'Exoplanet Observatory Instructor Guide',
   'ipo.gen.exoplanet.text':
     'Las investigaciones guiadas con curvas de luz reales de TESS en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
-  'ipo.gen.exoplanetKey.name':
-    'Clave de respuestas del Observatorio de exoplanetas',
+  'ipo.gen.exoplanetKey.name': 'Exoplanet Observatory Answer Key',
   'ipo.gen.exoplanetKey.text':
     'Cada paso de las investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
-  'ipo.gen.populations.name': 'Guía docente: las estrellas y sus poblaciones',
+  'ipo.gen.populations.name': 'Stars and Their Populations Instructor Guide',
   'ipo.gen.populations.text':
     'Las investigaciones guiadas con datos reales de SDSS, SEGUE y TESS y modelos MIST en /observatory/: mapa curricular, datos y licencias, notas de enseñanza y una hoja para repartir por investigación.',
-  'ipo.gen.populationsKey.name':
-    'Clave de respuestas: las estrellas y sus poblaciones',
+  'ipo.gen.populationsKey.name': 'Stars and Their Populations Answer Key',
   'ipo.gen.populationsKey.text':
     'Cada paso de las investigaciones, respondido a partir de una ejecución de referencia con los mismos datos.',
   'ipo.teaching.name': 'Enseñar con Gravitas',
@@ -62,12 +60,12 @@ export const ES_INSTRUCTORPORTAL = {
   'ipo.act.formats.many': '{n} formatos',
   'ipo.act.built': 'Construida a partir de {lesson}',
   'ipo.act.noScenario': 'Sin escenario fijo',
-  'ipo.act.guide': 'Guía docente, todos los formatos (PDF)',
+  'ipo.act.guide': 'Guía docente, todos los formatos (PDF, en inglés)',
   'ipo.fmt.minutes': '~{n} min (estimación)',
-  'ipo.fmt.worksheet': 'Hoja de trabajo para estudiantes (PDF)',
+  'ipo.fmt.worksheet': 'Hoja de trabajo para estudiantes (PDF, en inglés)',
   'ipo.fmt.none':
     'Sin hoja de trabajo: este formato se proyecta y se responde en voz alta.',
-  'ipo.fmt.key': 'Clave de respuestas (PDF)',
+  'ipo.fmt.key': 'Clave de respuestas (PDF, en inglés)',
   'ipo.fmt.keyEs': 'Clave de respuestas (es) (PDF)',
   'ipo.fmt.open': 'Abrir {name} en Gravitas',
 

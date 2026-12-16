@@ -159,7 +159,11 @@ const GENERAL = [
 /** A card with a heading, a sentence and one action. */
 function card(heading, text, action) {
   const node = el('article', 'res-card');
-  node.append(el('h3', '', heading), el('p', '', text), action);
+  node.append(
+    typeof heading === 'string' ? el('h3', '', heading) : heading,
+    el('p', '', text),
+    action
+  );
   return node;
 }
 
@@ -176,14 +180,18 @@ function renderGeneral() {
   for (const g of GENERAL) {
     const file = byId(g.id);
     if (!file) continue;
-    const btn = el(
-      'button',
-      'ui-button',
-      t('ipo.gen.download', { name: g.name() })
+    // The document is English by decision: its name stays the English name,
+    // said as English, and the Spanish message says so.
+    const btn = sentence(
+      el('button', 'ui-button'),
+      t('ipo.gen.download', { name: HOLE }),
+      g.name()
     );
     btn.type = 'button';
     btn.addEventListener('click', () => ctx.download(file));
-    general.append(card(g.name(), g.text(), btn));
+    const heading = el('h3');
+    heading.append(dataSpan(g.name()));
+    general.append(card(heading, g.text(), btn));
   }
 
   general.append(
