@@ -1,0 +1,18 @@
+{
+  "format": "gravitas.i18n-structure-intended/1",
+  "note": "Differences between a Spanish step and its English step that are intended. A rule explains a kind of difference; an entry explains one. tools/i18n-structure.mjs --check fails on any difference not listed here and on an entry that is no longer needed.",
+  "rules": [
+    {
+      "id": "unit-display",
+      "kind": "machinery",
+      "atSuffix": ".unit",
+      "reason": "The Spanish sources carry a translated unit (UA, días, años) but mergeTranslation never takes a unit from a shadow: unit is machinery, because the answer check and the saved record read it. A Spanish reader therefore sees the English unit beside a field. The fix is a display route for a unit that keeps the stored unit, which belongs with the number and unit formats; it is recorded as an open lead, not closed here."
+    },
+    {
+      "id": "source-order",
+      "kind": "order",
+      "reason": "Source files are written in the order the author chose; tools/lesson-text.mjs writes the files the app loads in the English sid order, so the lesson the student reads is in order."
+    }
+  ],
+  "entries": []
+}

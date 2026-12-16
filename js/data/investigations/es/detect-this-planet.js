@@ -51,6 +51,7 @@ export default {
       },
       checklist: [
         'Lee la cobertura en fase: cuántos de los diez intervalos del ciclo contienen al menos una medida',
+        'Mira la estrella en el lienzo y relaciona su posición con una fase del panel plegado',
         'Compara la dispersión de las medidas con la dispersión esperada solo por el ruido',
         'Pon la incertidumbre a cero y observa cómo los puntos caen exactamente sobre la curva discontinua',
       ],
@@ -243,6 +244,10 @@ export default {
              \n\nLas barras de la izquierda son las contribuciones al ruido. La
              línea verde es la profundidad. El panel de la derecha es el aspecto
              que tendría de verdad la curva de luz plegada.`,
+      tool: {
+        title: 'El presupuesto de ruido de un tránsito',
+        note: 'El control de ruido blanco es la dispersión de un intervalo de una hora, y baja como la raíz cuadrada del tiempo total en tránsito. El segundo término baja como la raíz cuadrada del número de tránsitos, no del tiempo. El tercero no baja en absoluto. La profundidad y la duración son medidas; los tres números de ruido son ilustrativos.',
+      },
       checklist: [
         'Lee la cifra de profundidad sobre ruido bajo la curva de luz: unas 355',
         'Fíjate en lo lejos que queda la línea verde de profundidad respecto de cada barra de ruido',
