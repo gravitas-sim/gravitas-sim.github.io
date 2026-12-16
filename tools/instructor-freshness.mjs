@@ -41,6 +41,13 @@ import { importClosure } from './source-closure.mjs';
  */
 export const ENTRY_POINTS = ['tools/build-instructor-materials.js'];
 
+/**
+ * Inputs the documents read as data, not through an import: the revision record
+ * the change guide is written from. They are hashed with the closure, so a
+ * revision moves the digest; they are not counted among the closure's files.
+ */
+export const DATA_INPUTS = ['docs/revision-record.json'];
+
 /** Where the record of what the bundle was built from lives. */
 export const MANIFEST_PATH = 'instructors/materials.manifest.json';
 
@@ -88,7 +95,7 @@ export function digestOfSources(sources) {
 export function sourceDigestFor(root) {
   const paths = sourcePathsFor(root);
   const sources = {};
-  for (const rel of paths) {
+  for (const rel of [...paths, ...DATA_INPUTS]) {
     const full = path.join(root, rel);
     if (!existsSync(full)) {
       throw new Error(`Instructor source is missing: ${rel}`);

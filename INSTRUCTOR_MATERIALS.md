@@ -13,7 +13,7 @@ is written by a real build (Carl's, or the merge queue's rebuild on a train).
 
 | Cut | English | Spanish | Notes |
 |---|---|---|---|
-| General (adopter's guide, curriculum map, four observatory, 3-D and mission guides with their keys) | 10 | 0 | English only; see Staged |
+| General (adopter's guide, curriculum map, change guide, four observatory, 3-D and mission guides with their keys) | 11 | 0 | English only; see Staged |
 | Investigation guide (60) | 60 | 60 | Spanish: headings, the lesson's own words, the prose that has a shadow |
 | Investigation key, every depth (60) | 60 | 60 | |
 | Key per depth (35 lessons with deeper steps, 3 depths) | 105 | 105 | `<id>-key-<depth>`: numbered as that student sees it |
@@ -112,6 +112,33 @@ compile with its Spanish shadow, and the remix table). A remix carries the
 original's criteria, in both languages, and compiles back to them. A pack's
 level order is not checked (a lesson's is, by the build): the order is print
 layout, not a rule.
+
+## The change guide
+
+`change-guide` (general, English only) says, for each investigation, what
+changed since 3.0 and what to do about an assignment, course pin or submission
+made before the change. It is generated and holds no per-investigation prose:
+
+- `docs/revision-record.json` is the record. `node tools/build-revision-record.mjs
+  --write` makes it from every `retired` map of a lesson and of a guide of the
+  3-D lab, the mission lab and the Observatory, from the baseline's lessons and
+  guides in git (the time band, the depths, the steps and the instrument or
+  scene setup before), from the consolidation record and the sequence renames,
+  and from the Library's sequence order. `--check` works it out again.
+  `tests/changeGuide.test.js` holds the same, and that every retired step id and
+  every investigation appears.
+- `changeGuide` in `tools/build-instructor-materials.js` writes the document from the record:
+  an index of the assignments to check, each investigation in Library order with
+  the steps revised (old and new id, what the task was, what the student now
+  does), retired, added and removed, the time band and depths before and after,
+  the instruments or scenes that changed, and where a consolidated
+  investigation's link goes; then the investigations that moved and the
+  sequences that were renamed. A row with no change says so, generated.
+- The record is read as data, so `tools/instructor-freshness.mjs` hashes it with
+  the closure (`DATA_INPUTS`): a revision makes the bundle owed a rebuild.
+- Wording: what the student does now; no claim about learning, no measured time;
+  every time band is labelled an estimate, not timed with a class. Where the
+  record does not hold a fact the row says not recorded; nothing is invented.
 
 ## Keys, rubrics and notes for the revised steps
 
