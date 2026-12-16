@@ -270,6 +270,19 @@ const FRAME_MARKS = {
     },
   ],
   draw: drawFrame,
+  table(v) {
+    const { marks } = marksView(v);
+    return [
+      {
+        caption: t('claimW.m.row.marks'),
+        columns: [
+          { name: t('claimW.m.col.k'), values: marks.map((m, i) => i + 1) },
+          { name: t('claimW.m.col.x'), values: marks.map(m => m.x) },
+          { name: t('claimW.m.col.y'), values: marks.map(m => m.y) },
+        ],
+      },
+    ];
+  },
   readout(v) {
     const f = marksView(v);
     const px = x => withUnit(fix(x, 2), 'px');

@@ -62,7 +62,6 @@ import {
   comparison,
   newNoiseRealization,
   observedAt,
-  noiseAt,
   signatureOf,
   snapshotOf,
   audioPlanFor,
@@ -72,6 +71,15 @@ import {
 import { playFromCursor, aligned } from './gw/transport.js';
 import { TRACES, PACK, FINDINGS, decodeTrace } from './data/gw/gw150914.js';
 import { sampledTimeline } from './gw/timeline.js';
+import {
+  REAL_ROWS,
+  REAL_WINDOW,
+  fullStrain,
+  labTables,
+  localStrain,
+  realTable,
+  stripAt,
+} from './gwTables.js';
 import { similarity as overlapOf, sampleOnto } from './gw/match.js';
 // Through the seam, not the service: a widget definition is content, and the
 // authoring CLI reads these modules in a plain Node process with no DOM. See
@@ -324,7 +332,7 @@ function drawStrainFull(g, r, state, colors, opts = {}) {
   frame(g, r, colors, t('gwW.panel.strain'));
 
   const buckets = Math.max(24, Math.floor(plot.w));
-  const env = tl.envelope(tl.tStart, tl.tEnd, buckets);
+  const { env, obs, pin } = fullStrain(state, buckets);
   let peak = 0;
   for (let i = 0; i < buckets; i++) {
     if (Number.isFinite(env.max[i]))
@@ -348,16 +356,14 @@ function drawStrainFull(g, r, state, colors, opts = {}) {
   g.setLineDash([]);
 
   // The noise first, behind, so the signal reads on top of it.
-  if (state.noiseOn) {
+  if (obs) {
     g.strokeStyle = colors.muted;
     g.globalAlpha = 0.5;
     g.beginPath();
     for (let i = 0; i < buckets; i++) {
-      const time = tl.tStart + ((i + 0.5) / buckets) * tl.duration;
-      const v = observedAt(state, time);
       const x = plot.x + (i / buckets) * plot.w;
-      if (i === 0) g.moveTo(x, toY(v));
-      else g.lineTo(x, toY(v));
+      if (i === 0) g.moveTo(x, toY(obs[i]));
+      else g.lineTo(x, toY(obs[i]));
     }
     g.stroke();
     g.globalAlpha = 1;
@@ -375,20 +381,15 @@ function drawStrainFull(g, r, state, colors, opts = {}) {
   g.stroke();
 
   // The pinned comparison, drawn under the same scale.
-  if (state.pinned && opts.showPinned !== false) {
-    const pe = state.pinned.timeline.envelope(
-      state.pinned.timeline.tStart,
-      state.pinned.timeline.tEnd,
-      buckets
-    );
+  if (pin && opts.showPinned !== false) {
     g.strokeStyle = colors.warn;
     g.globalAlpha = 0.75;
     g.beginPath();
     for (let i = 0; i < buckets; i++) {
-      if (!Number.isFinite(pe.max[i])) continue;
+      if (!Number.isFinite(pin.max[i])) continue;
       const x = plot.x + (i / buckets) * plot.w;
-      g.moveTo(x, toY(pe.max[i]));
-      g.lineTo(x, toY(pe.min[i]));
+      g.moveTo(x, toY(pin.max[i]));
+      g.lineTo(x, toY(pin.min[i]));
     }
     g.stroke();
     g.globalAlpha = 1;
@@ -431,35 +432,14 @@ function drawStrainFull(g, r, state, colors, opts = {}) {
  * noise means anything: at full span the noise is a gray band.
  */
 function drawStrainLocal(g, r, state, colors) {
-  const tl = state.timeline;
   frame(g, r, colors, t('gwW.panel.local'));
-  const f = tl.frequencyAtTime(state.cursorT) || 40;
-  const span = Math.min(tl.duration, Math.max(6 / f, tl.duration / 40));
-  const half = span / 2;
-  let a = state.cursorT - half;
-  let b = state.cursorT + half;
-  if (a < tl.tStart) {
-    b += tl.tStart - a;
-    a = tl.tStart;
-  }
-  if (b > tl.tEnd) {
-    a -= b - tl.tEnd;
-    b = tl.tEnd;
-  }
-  a = Math.max(a, tl.tStart);
-
   const padL = 30;
   const plot = { x: r.x + padL, y: r.y + 13, w: r.w - padL - 6, h: r.h - 26 };
   const n = Math.max(32, Math.floor(plot.w));
+  const { a, b, span, sig, obs } = localStrain(state, n);
   let peak = 1e-30;
-  const sig = new Float64Array(n);
-  const obs = new Float64Array(n);
-  for (let i = 0; i < n; i++) {
-    const time = a + ((b - a) * i) / (n - 1);
-    sig[i] = tl.strainAtTime(time);
-    obs[i] = state.noiseOn ? sig[i] + noiseAt(state, time) : sig[i];
-    if (Number.isFinite(obs[i])) peak = Math.max(peak, Math.abs(obs[i]));
-  }
+  for (const x of obs)
+    if (Number.isFinite(x)) peak = Math.max(peak, Math.abs(x));
   const mid = plot.y + plot.h / 2;
   const toY = h => mid - (h / peak) * (plot.h / 2) * 0.9;
 
@@ -1663,6 +1643,7 @@ const GW_LAB = {
     drawFrequency(g, c, state, colors);
   },
 
+  table: (v, _ctx, spec) => labTables(ensureLab(v, spec), spec),
   readout(v, ctx, spec = {}) {
     const state = ensureLab(v, spec);
     state.ringGain = AMPLIFY_STEPS[Math.round(v.amplify ?? 2)] / 10000;
@@ -1979,14 +1960,13 @@ function drawRealTrace(g, r, tl, colors, opts) {
   g.lineWidth = 1.2;
   g.beginPath();
   let started = false;
+  const at = stripAt(tl, shiftS, invert);
   for (let i = 0; i < n; i++) {
-    const time = win[0] + ((win[1] - win[0]) * i) / (n - 1);
-    let value = tl.strainAtTime(time + shiftS);
+    const value = at(win[0] + ((win[1] - win[0]) * i) / (n - 1));
     if (!Number.isFinite(value)) {
       started = false;
       continue;
     }
-    if (invert) value = -value;
     const x = plot.x + (i / (n - 1)) * plot.w;
     if (!started) {
       g.moveTo(x, toY(value));
@@ -2066,7 +2046,7 @@ const GW_REAL = {
     const { ctx: g, w } = surface(canvas, H);
     const colors = palette();
     const area = { x: 2, y: 2, w: w - 4, h: H - 4 };
-    const win = spec.window || [0.29, 0.45];
+    const win = spec.window || REAL_WINDOW;
     const mode = spec.mode || 'detectors';
 
     // One shared vertical scale for every strip, so the traces can be compared.
@@ -2084,17 +2064,9 @@ const GW_REAL = {
     }
     peak = peak || 1e-21;
 
-    const rows =
-      mode === 'reconstruction'
-        ? [
-            { id: 'observed-H1', key: 'obsH', color: colors.accent },
-            { id: 'reconstruction-H1', key: 'recH', color: colors.good },
-            { id: 'residual-H1', key: 'resH', color: colors.warn },
-          ]
-        : [
-            { id: 'observed-H1', key: 'obsH', color: colors.accent },
-            { id: 'observed-L1', key: 'obsL', color: colors.warn },
-          ];
+    const rows = (REAL_ROWS[mode] || REAL_ROWS.detectors).map(
+      ([id, key, tone]) => ({ id, key, color: colors[tone] })
+    );
 
     const rects = stack(
       area,
@@ -2126,6 +2098,7 @@ const GW_REAL = {
     g.restore();
   },
 
+  table: (v, _ctx, spec = {}) => realTable(spec, v, realTimeline),
   readout(v, _ctx, spec = {}) {
     const mode = spec.mode || 'detectors';
     const rows = [

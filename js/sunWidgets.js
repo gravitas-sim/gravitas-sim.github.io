@@ -41,7 +41,7 @@ import {
   TYPE,
   typeAt,
 } from './widgetCanvas.js';
-import { createChart } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   MU_PRECISE,
   PRIMARY_LAW,
@@ -182,25 +182,8 @@ const dayControl = id =>
     side ? dateWords(side.days[clampIndex(x - 1, DAYS)].date) : fix(x, 0)
   );
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 260,
-      legendMinHeight: 24,
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : 1),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) => chartHost(canvas, label, 260, sized(0, 1, 1));
 const SERIES = { blue: '#1c7ed6', orange: '#e8590c', green: '#2f9e44' };
 
 // -----------------------------------------------------------------------------

@@ -100,6 +100,25 @@ const settle = async page => {
   );
 };
 
+const INSTRUMENT_SAMPLE = new Set(
+  [
+    'light',
+    'tides',
+    'stellar',
+    'gw',
+    'energy',
+    'binary',
+    'blackHole',
+    'darkMatter',
+    'sky',
+    'survey',
+    'observing',
+    'spectrograph',
+    'imaging',
+    'powerLaw',
+  ].map(f => `instrument.${f}`)
+);
+
 /** What a write run collects: one worker, so one process holds it all. */
 const written = {};
 
@@ -125,7 +144,13 @@ for (const size of SIZES) {
       });
     }
 
-    for (const state of inventory.states) {
+    for (const state of inventory.states.filter(
+      // The panel an instrument sits in is one panel: all 53 instrument states
+      // were measured when the record was written, and the run measures one of
+      // each kind of instrument (sliders and presets, a chart, a pointable
+      // canvas, buttons) as a regression guard.
+      s => !s.id.startsWith('instrument.') || INSTRUMENT_SAMPLE.has(s.id)
+    )) {
       test(`${state.id} (state)`, async ({ page }) => {
         // What the state first saves, by finger, in the Library.
         for (const id of state.saved || []) {

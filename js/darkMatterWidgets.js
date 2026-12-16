@@ -75,6 +75,7 @@ import {
   massLabel,
   e10,
 } from './darkMatterDraw.js';
+import { tables } from './darkMatterTables.js';
 import {
   G_GALACTIC,
   pointMassSpeed,
@@ -287,6 +288,8 @@ const SHAPES = {
       vAt30: speedAt(30),
     };
   },
+  table: v =>
+    tables.shapes(SHAPES.compute(v), SHAPE_KINDS[Math.round(v.kind)]?.label),
   readout(v) {
     const f = SHAPES.compute(v);
     // The bands are comparative on purpose. A pseudo-isothermal halo approaches
@@ -603,6 +606,7 @@ const ENCLOSED = {
       model,
     };
   },
+  table: v => tables.enclosed(ENCLOSED.compute(v)),
   readout(v) {
     const f = ENCLOSED.compute(v);
     const rows = [
@@ -940,6 +944,7 @@ const FIT = {
       ratio: visibleMass > 0 ? haloMass / visibleMass : NaN,
     };
   },
+  table: v => tables.fit(NGC3198_OBSERVED, FIT.compute(v).model),
   readout(v) {
     const f = FIT.compute(v);
     const verdict =
@@ -1499,6 +1504,7 @@ const VIRIAL = {
       correct: mode === 1,
     };
   },
+  table: v => tables.virial(VIRIAL.compute(v)),
   readout(v) {
     const f = VIRIAL.compute(v);
     const rows = [
@@ -2021,6 +2027,7 @@ const MOND_FIT = {
       ),
     };
   },
+  table: v => tables.mond(NGC3198_OBSERVED, MOND_FIT.compute(v)),
   readout(v) {
     const f = MOND_FIT.compute(v);
     const quality = r =>

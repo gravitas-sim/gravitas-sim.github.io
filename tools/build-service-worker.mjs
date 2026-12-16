@@ -750,6 +750,15 @@ export const IDLE_TIER = [
     // per language, which only that page reads.
     /^(js\/authoring\/instructorSchema\.js|js\/instructor[A-Za-z]*\.js|js\/submissionReview\.js|js\/data\/instructor[A-Za-z.]*\.js|js\/i18n\/(en|es)\.classSummary\.js)$/,
   ],
+  [
+    // The table of what an instrument draws, its words, and the press and
+    // arrow keys on a canvas that can be pointed at: fetched when a table
+    // disclosure opens or a step opens an instrument that declares `pick`.
+    // Idle, not first visit: after the idle install an offline lesson keeps
+    // both; before it, an offline first visit has the sliders and the readout.
+    'instrument tables and pointing',
+    /^(js\/plot\/seriesTable\.js|js\/investigations\/toolPointer\.js|js\/i18n\/(en|es)\.tablewords\.js)$/,
+  ],
   ['three.js', /^vendor\/three\//],
   [
     '3-D lab',

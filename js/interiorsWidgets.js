@@ -249,6 +249,30 @@ const howRow = key => ({ label: t('intW.row.how'), value: t(key) });
 // The polytrope explorer
 // -----------------------------------------------------------------------------
 
+const polytropeCurves = f => [
+  [r => r.rho / f.star.rhoCentral, c => c.accent, 2.5],
+  [r => r.p / f.star.pCentral, c => c.warn, 2],
+  [r => r.t / f.star.tCentral, c => c.muted, 2, [5, 4]],
+  [r => r.m, c => c.grid, 2],
+];
+
+function polytropeTable(v) {
+  const f = polytropeView(v);
+  const names = t('intW.p.legend').split(' · ');
+  return [
+    {
+      caption: t('intW.p.axisY'),
+      columns: [
+        { name: t('intW.p.axisR'), values: f.rows.map(r => r.r) },
+        ...polytropeCurves(f).map(([pick], i) => ({
+          name: names[i],
+          values: f.rows.map(pick),
+        })),
+      ],
+    },
+  ];
+}
+
 function drawPolytrope(canvas, v) {
   const f = polytropeView(v);
   const p = plot(
@@ -272,10 +296,9 @@ function drawPolytrope(canvas, v) {
     g.stroke();
     g.setLineDash([]);
   };
-  curve(r => r.rho / f.star.rhoCentral, colors.accent, 2.5);
-  curve(r => r.p / f.star.pCentral, colors.warn, 2);
-  curve(r => r.t / f.star.tCentral, colors.muted, 2, [5, 4]);
-  curve(r => r.m, colors.grid, 2);
+  polytropeCurves(f).forEach(([pick, hue, width, dash]) =>
+    curve(pick, hue(colors), width, dash)
+  );
   g.strokeStyle = colors.grid;
   g.setLineDash([3, 4]);
   g.beginPath();
@@ -362,6 +385,7 @@ const POLYTROPE = {
     },
   ],
   draw: drawPolytrope,
+  table: polytropeTable,
   readout(v) {
     const f = polytropeView(v);
     return [
@@ -438,6 +462,24 @@ const POLYTROPE = {
 // -----------------------------------------------------------------------------
 // The white-dwarf mass-radius relation
 // -----------------------------------------------------------------------------
+
+function dwarfTable(v) {
+  const f = dwarfView(v);
+  const curve = curveFor(f.muE);
+  const [name] = t('intW.w.legend').split(' · ');
+  return [
+    {
+      caption: name,
+      columns: [
+        { name: t('intW.w.axisM'), values: curve.map(d => d.massSun) },
+        {
+          name: t('intW.w.axisR').replace(/ \(.*\)$/, ''),
+          values: curve.map(d => d.radiusSun),
+        },
+      ],
+    },
+  ];
+}
 
 function drawDwarf(canvas, v) {
   const f = dwarfView(v);
@@ -538,6 +580,7 @@ const DWARF = {
     },
   ],
   draw: drawDwarf,
+  table: dwarfTable,
   readout(v) {
     const f = dwarfView(v);
     return [
@@ -598,6 +641,25 @@ const DWARF = {
 // -----------------------------------------------------------------------------
 
 const QUANTITY_KEYS = ['L', 'R', 'tau'];
+
+function scalingTable(v) {
+  const f = scalingView(v);
+  return [
+    {
+      caption: t('intW.s.legend').split(' · ')[0],
+      columns: [
+        {
+          name: t('intW.s.axisM').replace(/ \(.*\)$/, ''),
+          values: f.z.map(m => m.massSun),
+        },
+        {
+          name: t(`intW.s.axisY.${QUANTITY_KEYS[f.kind]}`),
+          values: f.z.map(m => Math.log10(m[f.key])),
+        },
+      ],
+    },
+  ];
+}
 
 function drawScaling(canvas, v) {
   const f = scalingView(v);
@@ -729,6 +791,7 @@ const SCALING = {
     },
   ],
   draw: drawScaling,
+  table: scalingTable,
   readout(v) {
     const f = scalingView(v);
     const s = f.sel;

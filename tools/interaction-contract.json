@@ -677,6 +677,102 @@
           "title": "a step is said once, after the pressing stops"
         }
       }
+    },
+    {
+      "id": "lesson.instrument",
+      "name": "A lesson's instrument: sliders, presets, buttons and a canvas that can be pointed at",
+      "source": "js/investigations/toolPointer.js",
+      "sources": [
+        "js/investigations.js",
+        "js/widgets.js"
+      ],
+      "primaryTask": "Move an instrument's control and read what it says.",
+      "keys": [
+        {
+          "key": "ArrowLeft",
+          "action": "nudge"
+        },
+        {
+          "key": "ArrowRight",
+          "action": "nudge"
+        },
+        {
+          "key": "ArrowUp",
+          "action": "nudge"
+        },
+        {
+          "key": "ArrowDown",
+          "action": "nudge"
+        }
+      ],
+      "drags": [
+        "lesson.picker"
+      ],
+      "tests": {
+        "keyboard": {
+          "file": "e2e/instrumentAccess.spec.js",
+          "title": "a slider, a preset and a canvas that can be pointed at"
+        },
+        "singlePointer": {
+          "file": "e2e/instrumentAccess.spec.js",
+          "title": "one press on a canvas that can be pointed at sets the controls a drag would"
+        },
+        "announcement": {
+          "file": "e2e/instrumentAccess.spec.js",
+          "title": "the label and the readout rows agree"
+        }
+      }
+    },
+    {
+      "id": "lesson.instrument.table",
+      "name": "The table of what an instrument draws",
+      "source": "js/plot/seriesTable.js",
+      "sources": [
+        "js/plot/table.js",
+        "js/plot/access.js",
+        "js/widgets.js"
+      ],
+      "primaryTask": "Read the points an instrument draws as a table, by keyboard.",
+      "keys": [
+        {
+          "key": "ArrowDown",
+          "action": "across"
+        },
+        {
+          "key": "ArrowUp",
+          "action": "across"
+        },
+        {
+          "key": "PageDown",
+          "action": "page"
+        },
+        {
+          "key": "PageUp",
+          "action": "page"
+        },
+        {
+          "key": "Home",
+          "action": "first"
+        },
+        {
+          "key": "End",
+          "action": "last"
+        }
+      ],
+      "drags": [],
+      "tests": {
+        "keyboard": {
+          "file": "e2e/instrumentAccess.spec.js",
+          "title": "a canvas instrument offers its curve as a table, opened from the keyboard"
+        },
+        "announcement": {
+          "file": "e2e/instrumentAccess.spec.js",
+          "title": "a chart an instrument draws offers its points as a table"
+        }
+      },
+      "notApplicable": {
+        "singlePointer": "The table has no gesture that needs a path: a row is pressed, and Earlier rows and Later rows turn its pages."
+      }
     }
   ],
   "drags": [
@@ -725,7 +821,7 @@
     },
     {
       "id": "lesson.picker",
-      "surface": null,
+      "surface": "lesson.instrument",
       "gesture": "Drag on a lesson's picture (the H-R diagram, a phase plot) to set the value under the pointer.",
       "alternatives": [
         "A click sets the value as the first press of a drag does.",
@@ -784,7 +880,7 @@
     "about": "Every module under js/ that listens for pointermove, mousemove or touchmove, and what it is. A module not listed fails tests/interactionContract.test.js until it is registered here. A drag a vendored library listens for (OrbitControls) is not seen by the scan: `vendored` names those by hand.",
     "sites": {
       "js/inspectorWindow.js": ["window.move"],
-      "js/investigations.js": ["lesson.picker"],
+      "js/investigations/toolPointer.js": ["lesson.picker"],
       "js/lecture.js": {
         "exempt": "Shows the cursor again when the pointer moves; not a gesture."
       },
@@ -1285,6 +1381,642 @@
         "task": "Play or pause the embedded simulation.",
         "reach": "#timelinePlay",
         "press": "Enter"
+      },
+      {
+        "id": "instrument.activity",
+        "surface": "sandbox",
+        "path": "/?author=flares&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "activity-flares"
+      },
+      {
+        "id": "instrument.atmosphere",
+        "surface": "sandbox",
+        "path": "/?author=how-hot-is-the-day-side&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "atmosphere-eclipse"
+      },
+      {
+        "id": "instrument.binary",
+        "surface": "sandbox",
+        "path": "/?author=weighing-stars&step=9",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "binary"
+      },
+      {
+        "id": "instrument.blackHole",
+        "surface": "sandbox",
+        "path": "/?author=black-holes&step=6",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "bh-scaling"
+      },
+      {
+        "id": "instrument.chaos",
+        "surface": "sandbox",
+        "path": "/?author=butterfly-effect&step=4",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationNext",
+        "task": "Go to the next step with the instrument on screen.",
+        "reach": "#investigationNext",
+        "press": "Enter",
+        "instrument": "chaos-divergence"
+      },
+      {
+        "id": "instrument.claim",
+        "surface": "sandbox",
+        "path": "/?author=what-does-plus-minus-claim&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "coverage-repeats"
+      },
+      {
+        "id": "instrument.clusterFit",
+        "surface": "sandbox",
+        "path": "/?author=two-clusters-two-ages&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "cluster-fit"
+      },
+      {
+        "id": "instrument.cosmology",
+        "surface": "sandbox",
+        "path": "/?author=standard-candles&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "hubble-diagram"
+      },
+      {
+        "id": "instrument.crater",
+        "surface": "sandbox",
+        "path": "/?author=which-surface-is-older&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "crater-regions"
+      },
+      {
+        "id": "instrument.darkMatter",
+        "surface": "sandbox",
+        "path": "/?author=missing-mass&step=2",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "dm-shapes"
+      },
+      {
+        "id": "instrument.detector",
+        "surface": "sandbox",
+        "path": "/?author=a-variable-star-from-frames&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "diff-photometry"
+      },
+      {
+        "id": "instrument.directImaging",
+        "surface": "sandbox",
+        "path": "/?author=architectures&step=2",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "imaging-architectures"
+      },
+      {
+        "id": "instrument.eclipse",
+        "surface": "sandbox",
+        "path": "/?author=two-stars-eclipsing&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "eclipse-curve"
+      },
+      {
+        "id": "instrument.effects",
+        "surface": "sandbox",
+        "path": "/?author=the-saturated-star&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "detector-effects"
+      },
+      {
+        "id": "instrument.energy",
+        "surface": "sandbox",
+        "path": "/?author=orbital-energy&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "launch"
+      },
+      {
+        "id": "instrument.exoplanet",
+        "surface": "sandbox",
+        "path": "/?author=detect-this-planet&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "survey-schedule"
+      },
+      {
+        "id": "instrument.exposure",
+        "surface": "sandbox",
+        "path": "/?author=from-photons-to-a-number&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "exposure-planner"
+      },
+      {
+        "id": "instrument.gaia",
+        "surface": "sandbox",
+        "path": "/?author=how-far-and-how-sure&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "gaia-distance"
+      },
+      {
+        "id": "instrument.galactic",
+        "surface": "sandbox",
+        "path": "/?author=cluster-membership&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "cluster-members"
+      },
+      {
+        "id": "instrument.gwEvent",
+        "surface": "sandbox",
+        "path": "/?author=listening-to-spacetime&step=24",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "gw-events"
+      },
+      {
+        "id": "instrument.gw",
+        "surface": "sandbox",
+        "path": "/?author=listening-to-spacetime&step=17",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "gw-lab"
+      },
+      {
+        "id": "instrument.habitability",
+        "surface": "sandbox",
+        "path": "/?author=goldilocks-question&step=4",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "hz-insolation"
+      },
+      {
+        "id": "instrument.imaging",
+        "surface": "sandbox",
+        "path": "/?author=what-is-in-this-field&step=5",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "field-sources"
+      },
+      {
+        "id": "instrument.interiors",
+        "surface": "sandbox",
+        "path": "/?author=inside-a-star&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "polytrope"
+      },
+      {
+        "id": "instrument.joint",
+        "surface": "sandbox",
+        "path": "/?author=one-planet-every-method&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "joint-fit"
+      },
+      {
+        "id": "instrument.jovian",
+        "surface": "sandbox",
+        "path": "/?author=moons-of-the-giants&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "moon-frames"
+      },
+      {
+        "id": "instrument.lensing",
+        "surface": "sandbox",
+        "path": "/?author=a-lens-passing-by&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "lens-passing"
+      },
+      {
+        "id": "instrument.light",
+        "surface": "sandbox",
+        "path": "/?author=color-and-temperature&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "blackbody"
+      },
+      {
+        "id": "instrument.masses",
+        "surface": "sandbox",
+        "path": "/?author=weighing-the-stars-for-real&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "masses-minimum"
+      },
+      {
+        "id": "instrument.observing",
+        "surface": "sandbox",
+        "path": "/?author=twelve-nights&step=2",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowLeft",
+        "instrument": "observing-planner"
+      },
+      {
+        "id": "instrument.occurrence",
+        "surface": "sandbox",
+        "path": "/?author=how-many-earths&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "occurrence-efficiency"
+      },
+      {
+        "id": "instrument.photcal",
+        "surface": "sandbox",
+        "path": "/?author=from-photons-to-a-number&step=4",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "photometric-calibration"
+      },
+      {
+        "id": "instrument.powerLaw",
+        "surface": "sandbox",
+        "path": "/?author=power-law-gravity&step=4",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "power-law-precession"
+      },
+      {
+        "id": "instrument.remnants",
+        "surface": "sandbox",
+        "path": "/?author=from-star-to-remnant&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "remnant-outcome"
+      },
+      {
+        "id": "instrument.resonance",
+        "surface": "sandbox",
+        "path": "/?author=when-orbits-lock&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolActions button",
+        "task": "Press the first button of the instrument.",
+        "reach": "#investigationToolActions button",
+        "press": "Enter",
+        "instrument": "resonance-periods"
+      },
+      {
+        "id": "instrument.sky",
+        "surface": "sandbox",
+        "path": "/?author=a-night-at-the-telescope&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "sky-plan"
+      },
+      {
+        "id": "instrument.smallBodies",
+        "surface": "sandbox",
+        "path": "/?author=how-fast-does-it-spin&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "spin-curve"
+      },
+      {
+        "id": "instrument.spectrograph",
+        "surface": "sandbox",
+        "path": "/?author=why-two-lines-become-one&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "spectrograph-lines"
+      },
+      {
+        "id": "instrument.stellarEvolution",
+        "surface": "sandbox",
+        "path": "/?author=lives-of-stars&step=2",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "stellar-evolution"
+      },
+      {
+        "id": "instrument.stellarSpectra",
+        "surface": "sandbox",
+        "path": "/?author=a-universe-of-stars&step=30",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "spectra-compare"
+      },
+      {
+        "id": "instrument.stellar",
+        "surface": "sandbox",
+        "path": "/?author=a-universe-of-stars&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "stellar-lab"
+      },
+      {
+        "id": "instrument.strategy",
+        "surface": "sandbox",
+        "path": "/?author=planning-a-transit-campaign&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "strategy-plan"
+      },
+      {
+        "id": "instrument.sun",
+        "surface": "sandbox",
+        "path": "/?author=the-suns-power&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "sun-power"
+      },
+      {
+        "id": "instrument.surveyDesign",
+        "surface": "sandbox",
+        "path": "/?author=propose-an-observation&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "survey-design-plan"
+      },
+      {
+        "id": "instrument.survey",
+        "surface": "sandbox",
+        "path": "/?author=the-completeness-curve&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "completeness-lf"
+      },
+      {
+        "id": "instrument.telescope",
+        "surface": "sandbox",
+        "path": "/?author=what-a-telescope-resolves&step=3",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "telescope"
+      },
+      {
+        "id": "instrument.tidal",
+        "surface": "sandbox",
+        "path": "/?author=tides&step=21",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "tide-compare"
+      },
+      {
+        "id": "instrument.tides",
+        "surface": "sandbox",
+        "path": "/?author=tides-that-move-the-moon&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "tides-moon"
+      },
+      {
+        "id": "instrument.transit",
+        "surface": "sandbox",
+        "path": "/?author=the-transit-that-was-a-star&step=6",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "dilution"
+      },
+      {
+        "id": "instrument.ttv",
+        "surface": "sandbox",
+        "path": "/?author=the-clock-that-drifts&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "ttv-transit"
+      },
+      {
+        "id": "instrument.variable",
+        "surface": "sandbox",
+        "path": "/?author=the-beat-of-a-star&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "variable-fold"
+      },
+      {
+        "id": "instrument.variablesII",
+        "surface": "sandbox",
+        "path": "/?author=the-metallicity-term&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "plz-metallicity"
+      },
+      {
+        "id": "instrument.vetting",
+        "surface": "sandbox",
+        "path": "/?author=planet-or-not&step=1",
+        "open": [],
+        "ready": "#investigationTool",
+        "settled": "#investigationToolControls input[data-tool]",
+        "task": "Move the first slider of the instrument with its arrow key.",
+        "reach": "#investigationToolControls input[data-tool]",
+        "press": "ArrowRight",
+        "instrument": "vetting-checklist"
       }
     ]
   },

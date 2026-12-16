@@ -24,7 +24,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_TIDES } from './i18n/en.tides.js';
 import { ES_TIDES } from './i18n/es.tides.js';
 import { fixed, scientific } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   TidesError,
   heatingRange,
@@ -46,25 +46,8 @@ const GYR = 1e9 * SECONDS_PER_YEAR;
 const pick = (v, n, d = 0) => Math.max(0, Math.min(n - 1, Math.round(v ?? d)));
 const sci = x => scientific(x, 3);
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 240,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : 2),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) => chartHost(canvas, label, 240, sized(0, 2, 2));
 const SERIES = {
   blue: '#1c7ed6',
   green: '#2f9e44',

@@ -35,8 +35,6 @@ import {
   EARTH_RADIUS_M,
   AU_M,
   C_SI,
-  AGE_OF_UNIVERSE_YEARS,
-  CMB_TEMPERATURE_K,
   sci,
   commas,
   massLabel,
@@ -46,6 +44,14 @@ import {
   timesLabel,
   superscript,
 } from './blackHolePhysics.js';
+import {
+  DENSITY_LADDER,
+  REFERENCE_LENGTHS,
+  TEMPERATURE_LADDER,
+  blockRows,
+  lifetimeBars,
+  tables,
+} from './blackHoleTables.js';
 
 // This family's labels are in the deferred half of the catalog. Registered
 // from here as well as from js/widgets.js, because a lesson, a share link, an
@@ -168,30 +174,6 @@ function scaleBar(ctx, x, y, maxPx, metersPerPx) {
 // 1. The event horizon, at a scale that does not move
 // =============================================================================
 
-const REFERENCE_LENGTHS = [
-  {
-    get label() {
-      return t('bhW.acrossTheEventHorizon');
-    },
-    m: null,
-    color: HOT,
-  },
-  {
-    get label() {
-      return t('bhW.aMarathon');
-    },
-    m: 42195,
-    color: SKY_MUTED,
-  },
-  {
-    get label() {
-      return t('bhW.manhattanEndToEnd');
-    },
-    m: 21600,
-    color: SKY_MUTED,
-  },
-];
-
 const HORIZON = {
   id: 'bh-horizon',
   get title() {
@@ -212,6 +194,7 @@ const HORIZON = {
       decimals: 0,
     },
   ],
+  table: tables.horizon,
   readout(v, _ctx, spec = {}) {
     const f = blackHoleFacts(v.mass);
     const want = spec.rows || ['mass', 'radius', 'across'];
@@ -413,6 +396,7 @@ const SCALING = {
     else trials.points.push(point);
     trials.points.sort((a, b) => a.mass - b.mass);
   },
+  table: () => tables.scaling(trials.points),
   readout(v) {
     const f = blackHoleFacts(v.mass);
     const rows = trials.points.map((p, i) => ({
@@ -766,33 +750,6 @@ const ESCAPE = {
 // 4. The density ladder
 // =============================================================================
 
-const DENSITY_LADDER = [
-  {
-    get label() {
-      return t('bhW.airAtSeaLevel');
-    },
-    value: 1.2,
-  },
-  {
-    get label() {
-      return t('bhW.water');
-    },
-    value: 1000,
-  },
-  {
-    get label() {
-      return t('bhW.aWhiteDwarf');
-    },
-    value: 1e9,
-  },
-  {
-    get label() {
-      return t('bhW.anAtomicNucleus');
-    },
-    value: 2.3e17,
-  },
-];
-
 const DENSITY = {
   id: 'bh-density',
   get title() {
@@ -818,6 +775,7 @@ const DENSITY = {
     { label: '1,000 M☉', values: { logm: 3 } },
     { label: '1,000,000 M☉', values: { logm: 6 } },
   ],
+  table: tables.density,
   readout(v, _ctx, spec = {}) {
     const f = blackHoleFacts(10 ** v.logm);
     const rows = [
@@ -975,6 +933,7 @@ const BLOCKS = {
       format: v => `×${commas(10 ** v)}`,
     },
   ],
+  table: tables.blocks,
   compute(v, spec = {}) {
     const base = blackHoleFacts(spec.reference ?? 10);
     const f = blackHoleFacts(base.massInSuns * 10 ** v.zeros);
@@ -1029,36 +988,7 @@ const BLOCKS = {
     ctx.fillStyle = SKY_MUTED;
     ctx.fillText(`10 M☉  →  ${massLabel(f.massInSuns)}`, w / 2, 15);
 
-    const rows = [
-      {
-        get label() {
-          return t('bhW.mass');
-        },
-        zeros: n,
-        up: true,
-      },
-      {
-        get label() {
-          return t('bhW.horizonRadius');
-        },
-        zeros: n,
-        up: true,
-      },
-      {
-        get label() {
-          return t('bhW.volumeInsideIt');
-        },
-        zeros: 3 * n,
-        up: true,
-      },
-      {
-        get label() {
-          return t('bhW.averageDensity');
-        },
-        zeros: 2 * n,
-        up: false,
-      },
-    ];
+    const rows = blockRows(n);
     const maxZeros = 3 * n;
     const labelRight = 106;
     const trackX = 114;
@@ -1111,27 +1041,6 @@ const BLOCKS = {
 // 6. The Hawking thermometer
 // =============================================================================
 
-const TEMPERATURE_LADDER = [
-  {
-    get label() {
-      return t('bhW.theSunSSurface');
-    },
-    value: 5772,
-  },
-  {
-    get label() {
-      return t('bhW.theMicrowaveBackground');
-    },
-    value: CMB_TEMPERATURE_K,
-  },
-  {
-    get label() {
-      return t('bhW.theColdestLabExperiment');
-    },
-    value: 3.8e-11,
-  },
-];
-
 const THERMO = {
   id: 'bh-thermo',
   get title() {
@@ -1162,6 +1071,7 @@ const THERMO = {
       values: { logm: Math.log10(4.3e6) },
     },
   ],
+  table: tables.thermo,
   readout(v) {
     const f = blackHoleFacts(10 ** v.logm);
     return [
@@ -1316,6 +1226,7 @@ const LIFETIME = {
       values: { logm: Math.log10(4.3e6) },
     },
   ],
+  table: tables.lifetime,
   readout(v) {
     const f = blackHoleFacts(10 ** v.logm);
     return [
@@ -1352,32 +1263,11 @@ const LIFETIME = {
     sky(ctx, w, H);
     const f = blackHoleFacts(10 ** v.logm);
 
-    const rows = [
-      {
-        get label() {
-          return t('bhW.ageOfTheUniverse');
-        },
-        years: AGE_OF_UNIVERSE_YEARS,
-        color: SKY_MUTED,
-        text: '13.8 billion years',
-      },
-      {
-        get label() {
-          return t('bhW.untilTheLastStarsBurn');
-        },
-        years: 1e14,
-        color: SKY_MUTED,
-        text: '100 trillion years',
-      },
-      {
-        get label() {
-          return t('bhW.thisBlackHoleEvaporates');
-        },
-        years: f.lifetimeYears,
-        color: HOT,
-        text: yearsLabel(f.lifetimeYears),
-      },
-    ];
+    const rows = lifetimeBars(f).map((b, i) => ({
+      ...b,
+      color: i < 2 ? SKY_MUTED : HOT,
+      text: b.text ?? yearsLabel(b.years),
+    }));
 
     const left = 16;
     const right = w - 14;
@@ -1536,6 +1426,8 @@ const LINEUP_WIDGET = {
       format: v => LINEUP[Math.round(v)]?.tag ?? '-',
     },
   ],
+  table: (v, _ctx, spec) =>
+    tables.lineup(LINEUP[Math.round(v.which)] ?? LINEUP[0], spec),
   readout(v, _ctx, spec = {}) {
     return LINEUP.map((hole, i) => ({
       label: `${spec.named ? hole.real : hole.name} · ${massLabel(hole.mass)}`,

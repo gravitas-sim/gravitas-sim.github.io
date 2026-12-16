@@ -72,6 +72,14 @@ export const variablesReady = loadVariablesData()
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const signed = v => (v < 0 ? `−${num(-v)}` : num(v));
 const isOn = x => x >= 0.5;
+/** A two-column table of what a canvas draws. */
+const tab = (caption, xName, xs, yName, ys) => ({
+  caption,
+  columns: [
+    { name: xName, values: Array.from(xs) },
+    { name: yName, values: Array.from(ys) },
+  ],
+});
 const loading = () => [
   { label: t('varW.row.state'), value: t('varW.loading') },
 ];
@@ -224,6 +232,66 @@ export function foldPeriod(a, v) {
   return a.refined.period * mult * (1 + v.offset / 100);
 }
 
+/** The fitted curve over two cycles, when the fold is on the period it was fitted at. */
+const fitCurve = (a, P) =>
+  a.fit && Math.abs(P / a.refined.period - 1) < 1e-9
+    ? Array.from({ length: 201 }, (_, i) => [
+        i / 100,
+        a.fit.at(a.fit.t0 + ((i / 100) % 1) * a.fit.period),
+      ])
+    : null;
+
+/** What the fold canvas draws in its view: the points, the period search, or the points folded (and the fit). */
+function foldTable(v) {
+  const a = analysisOf(clamp(v.star, 0, 2));
+  if (!a) return [];
+  const view = clamp(v.view, 0, 2);
+  const mag = t('varW.f.axisM');
+  if (view === 0)
+    return [
+      tab(
+        t('varW.f.view.0'),
+        t('varW.table.since', { t0: num(a.t[0], 7) }),
+        Array.from(a.t, x => x - a.t[0]),
+        mag,
+        a.mag
+      ),
+    ];
+  if (view === 1)
+    return [
+      tab(
+        t('varW.f.view.1'),
+        t('varW.f.axisP'),
+        a.found.grid,
+        t('varW.f.axisPow'),
+        a.found.spectrum
+      ),
+    ];
+  const P = foldPeriod(a, v);
+  const ph = Array.from(phasesOf(a.t, P, a.t[0]));
+  const fit = fitCurve(a, P);
+  return [
+    tab(
+      t('varW.f.view.2'),
+      t('varW.f.axisPhase'),
+      [...ph, ...ph.map(x => x + 1)],
+      mag,
+      [...a.mag, ...a.mag]
+    ),
+    ...(fit
+      ? [
+          tab(
+            t('varW.table.fit'),
+            t('varW.f.axisPhase'),
+            fit.map(p => p[0]),
+            mag,
+            fit.map(p => p[1])
+          ),
+        ]
+      : []),
+  ];
+}
+
 function drawFold(canvas, v) {
   const a = analysisOf(clamp(v.star, 0, 2));
   if (!a) return note(canvas, 'varW.loading');
@@ -277,16 +345,15 @@ function drawFold(canvas, v) {
     for (let c = 0; c < 2; c++)
       for (let i = 0; i < ph.length; i++)
         dot(p.g, p.X(ph[i] + c), p.Y(a.mag[i]), 1.8, p.colors.accent);
-    if (a.fit && Math.abs(P / a.refined.period - 1) < 1e-9) {
+    const fit = fitCurve(a, P);
+    if (fit) {
       p.g.strokeStyle = p.colors.warn;
       p.g.lineWidth = 2;
       p.g.beginPath();
-      for (let i = 0; i <= 200; i++) {
-        const x = i / 100;
-        const y = a.fit.at(a.fit.t0 + (x % 1) * a.fit.period);
+      fit.forEach(([x, y], i) => {
         if (i === 0) p.g.moveTo(p.X(x), p.Y(y));
         else p.g.lineTo(p.X(x), p.Y(y));
-      }
+      });
       p.g.stroke();
     }
     p.done();
@@ -373,6 +440,7 @@ const FOLD = {
     },
   ],
   draw: drawFold,
+  table: foldTable,
   readout(v) {
     const a = analysisOf(clamp(v.star, 0, 2));
     if (!a) return loading();
@@ -687,6 +755,25 @@ export function classView(v, source = data) {
   return out;
 }
 
+/** What the class canvas draws: each sample star at its period and amplitude (or R21), one table a class. */
+function classTable(v) {
+  const f = classView(v);
+  if (!f) return [];
+  const shape = clamp(v.view, 0, 1) === 1;
+  const y = r => (shape ? r.r21 : r.logAmp);
+  return CLASSES.map(c => [c.id, f.rows.filter(r => r.cls === c.id)])
+    .filter(([, rows]) => rows.length)
+    .map(([id, rows]) =>
+      tab(
+        t(`varW.c.class.${id}`),
+        t('varW.c.axisLogP'),
+        rows.map(r => r.logP),
+        t(shape ? 'varW.c.axisR21' : 'varW.c.axisLogAmp'),
+        rows.map(y)
+      )
+    );
+}
+
 function drawClasses(canvas, v) {
   const f = classView(v);
   if (!f) return note(canvas, 'varW.loading');
@@ -761,6 +848,7 @@ const CLASSIFY = {
     },
   ],
   draw: drawClasses,
+  table: classTable,
   readout(v) {
     const f = classView(v);
     if (!f) return loading();

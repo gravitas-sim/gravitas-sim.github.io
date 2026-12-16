@@ -283,6 +283,20 @@ const HUBBLE_LAW = {
     },
   ],
   draw: drawHubbleLaw,
+  table(v) {
+    const f = hubbleLawView(v);
+    return f
+      ? [
+          {
+            caption: t(`cosW.h.sample.${f.sample}`),
+            columns: [
+              { name: t('cosW.h.axisD'), values: Array.from(f.x) },
+              { name: t('cosW.h.axisV'), values: Array.from(f.y) },
+            ],
+          },
+        ]
+      : [];
+  },
   readout(v, _ctx, spec) {
     const f = hubbleLawView(v);
     if (!f) return loading();
@@ -414,67 +428,48 @@ function milne(s) {
   return flat;
 }
 
+/** What the diagram plots, for the picture and its table: the supernovae and the curve at the controls (as residuals from an empty universe in the second view). */
+function diagramPlot(v, f) {
+  const s = f.s;
+  const m = clamp(v.view, 0, 1) ? milne(s) : null;
+  const c = createCosmology({ H0: v.h0, Om: v.om, OL: 1 - v.om });
+  const dots = [];
+  for (let i = 0; i < s.z.length; i += 1)
+    if (s.err[i] < 0.5)
+      dots.push([s.z[i], m ? s.mu[i] - m.mu[i] - m.offset : s.mu[i]]);
+  const curve = [];
+  for (let k = 0; k <= 60; k++) {
+    const z = 0.005 + (k / 60) * 1.15;
+    curve.push([
+      z,
+      c.distanceModulus(z) +
+        f.at.offset -
+        (m ? m.c.distanceModulus(z) + m.offset : 0),
+    ]);
+  }
+  return { m, dots, curve };
+}
+
 function drawDiagram(canvas, v) {
   const f = diagramView(v);
   if (!f) return note(canvas, 'cosW.loading');
-  const s = f.s;
-  const view = clamp(v.view, 0, 1);
-  const zmax = 1.15;
-  if (view === 0) {
-    const p = plot(
-      canvas,
-      [0, zmax],
-      [47, 33],
-      ['cosW.d.axisZ', 'cosW.d.axisMu']
+  const { m, dots, curve } = diagramPlot(v, f);
+  const p = plot(canvas, [0, 1.15], m ? [0.45, -0.45] : [47, 33], [
+    'cosW.d.axisZ',
+    m ? 'cosW.d.axisResid' : 'cosW.d.axisMu',
+  ]);
+  for (const [z, y] of dots) dot(p.g, p.X(z), p.Y(y), 1.4, p.colors.accent);
+  line(p, curve, p.colors.warn);
+  if (m)
+    line(
+      p,
+      [
+        [0, 0],
+        [1.15, 0],
+      ],
+      p.colors.muted,
+      1
     );
-    for (let i = 0; i < s.z.length; i += 1)
-      if (s.err[i] < 0.5)
-        dot(p.g, p.X(s.z[i]), p.Y(s.mu[i]), 1.4, p.colors.accent);
-    const c = createCosmology({ H0: v.h0, Om: v.om, OL: 1 - v.om });
-    const pts = [];
-    for (let k = 0; k <= 60; k++) {
-      const z = 0.005 + (k / 60) * zmax;
-      pts.push([z, c.distanceModulus(z) + f.at.offset]);
-    }
-    line(p, pts, p.colors.warn);
-    p.done();
-    return;
-  }
-  const m = milne(s);
-  const p = plot(
-    canvas,
-    [0, zmax],
-    [0.45, -0.45],
-    ['cosW.d.axisZ', 'cosW.d.axisResid']
-  );
-  for (let i = 0; i < s.z.length; i += 1)
-    if (s.err[i] < 0.5)
-      dot(
-        p.g,
-        p.X(s.z[i]),
-        p.Y(s.mu[i] - m.mu[i] - m.offset),
-        1.4,
-        p.colors.accent
-      );
-  const c = createCosmology({ H0: v.h0, Om: v.om, OL: 1 - v.om });
-  const pts = [];
-  for (let k = 0; k <= 60; k++) {
-    const z = 0.005 + (k / 60) * zmax;
-    pts.push([
-      z,
-      c.distanceModulus(z) + f.at.offset - m.c.distanceModulus(z) - m.offset,
-    ]);
-  }
-  line(p, pts, p.colors.warn);
-  line(
-    p,
-    [
-      [0, 0],
-      [zmax, 0],
-    ],
-    p.colors.muted,
-    1
-  );
   p.done();
 }
 
@@ -558,6 +553,22 @@ const DIAGRAM = {
     },
   ],
   draw: drawDiagram,
+  table(v) {
+    const f = diagramView(v);
+    if (!f) return [];
+    const { m, dots, curve } = diagramPlot(v, f);
+    const columns = rows => [
+      { name: t('cosW.d.axisZ'), values: rows.map(r => r[0]) },
+      {
+        name: t(m ? 'cosW.d.axisResid' : 'cosW.d.axisMu'),
+        values: rows.map(r => r[1]),
+      },
+    ];
+    return [
+      { caption: t('cosW.h.sample.1'), columns: columns(dots) },
+      { caption: t('cosW.d.t.curve'), columns: columns(curve) },
+    ];
+  },
   readout(v, _ctx, spec) {
     const f = diagramView(v);
     if (!f) return loading();
@@ -778,6 +789,32 @@ const WEDGE = {
     },
   ],
   draw: drawWedge,
+  table(v, _ctx, spec) {
+    const f = wedgeView(v);
+    if (!f) return [];
+    if (!clamp(v.view, 0, 1))
+      return [
+        {
+          caption: t('cosW.w.view.0'),
+          columns: [
+            { name: t('cosW.w.axisX'), values: f.shown.map(q => q.x) },
+            { name: t('cosW.w.axisY'), values: f.shown.map(q => q.y) },
+          ],
+        },
+      ];
+    // The shells a step holds back as readout rows are held back here too.
+    const gone = { 100: 'near', 300: 'far' };
+    const dens = f.shells.filter(s => !spec?.withhold?.includes(gone[s.r0]));
+    return [
+      {
+        caption: t('cosW.w.view.1'),
+        columns: [
+          { name: t('cosW.w.axisR'), values: dens.map(s => s.r0 + 12.5) },
+          { name: t('cosW.w.axisDensity'), values: dens.map(s => s.density) },
+        ],
+      },
+    ];
+  },
   readout(v, _ctx, spec) {
     const f = wedgeView(v);
     if (!f) return loading();

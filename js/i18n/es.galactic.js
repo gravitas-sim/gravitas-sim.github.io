@@ -23,6 +23,7 @@ export const ES_GALACTIC = {
   'galW.sm.preset.lsr': 'LSR de Strömberg, mapa',
   'galW.sm.axisU': 'U, km/s (velocidad de las estrellas vista desde el Sol)',
   'galW.sm.axisV': 'V, km/s',
+  'galW.sm.axisB': 'latitud galáctica b, grados',
   'galW.sm.apex': 'ápex',
   'galW.sm.skyNote':
     'Coordenadas galácticas, Hammer-Aitoff, l = 0° en el centro',

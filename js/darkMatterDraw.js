@@ -7,6 +7,7 @@
 // =============================================================================
 
 import { MONO } from './widgetCanvas.js';
+import { curvePoints } from './darkMatterTables.js';
 import { decimal, fixed, grouped, scientific, withUnit } from './format.js';
 
 // The same fixed dark palette the black hole and tidal panels use, and for the
@@ -136,27 +137,10 @@ export function curve(ctx, t, rMax, fn, color, opts = {}) {
   ctx.lineWidth = opts.width ?? 2;
   ctx.setLineDash(opts.dash || []);
   ctx.beginPath();
-  const n = 140;
-  // Where to start drawing. A point-mass component diverges at the origin, so a
-  // curve drawn from r = 0 puts a spike against the left axis that looks like a
-  // rendering fault and is really the model being asked about a radius it does
-  // not describe: a galaxy's bulge is not a point, and no rotation curve is
-  // measured inside it. Panels whose innermost data sits at 1 kpc start at 0.5.
-  const rMin = opts.rMin ?? (rMax * 0.02) / n;
-  let started = false;
-  for (let i = 0; i <= n; i++) {
-    const r = rMin + ((rMax - rMin) * i) / n;
-    const v = fn(r);
-    if (!Number.isFinite(v)) continue;
-    const px = t.X(r);
-    const py = t.Y(v);
-    if (!started) {
-      ctx.moveTo(px, py);
-      started = true;
-    } else {
-      ctx.lineTo(px, py);
-    }
-  }
+  curvePoints(rMax, fn, opts.rMin).forEach(([r, v], i) => {
+    if (i) ctx.lineTo(t.X(r), t.Y(v));
+    else ctx.moveTo(t.X(r), t.Y(v));
+  });
   ctx.stroke();
   ctx.setLineDash([]);
 }

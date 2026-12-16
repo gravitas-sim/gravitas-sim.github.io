@@ -18,7 +18,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_ACTIVITY } from './i18n/en.activity.js';
 import { ES_ACTIVITY } from './i18n/es.activity.js';
 import { fixed, scientific } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import { loadActivityCurve } from './activityData.js';
 import {
   SPOT_PERIOD,
@@ -72,25 +72,8 @@ const waitingRow = () => ({
 // -----------------------------------------------------------------------------
 // shared pieces
 // -----------------------------------------------------------------------------
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 240,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) => chartHost(canvas, label, 240, sized(0, 2, 3));
 
 const numeric = (id, label, min, max, step, value, format) => ({
   id,

@@ -78,7 +78,7 @@ const CASES = [
     id: 'weighing-jupiter',
     sid: 'io-period-and-radius',
     row: /^Period/im,
-    rowEs: /^Período/im,
+    rowEs: /^Periodo/im,
   },
   {
     id: 'weighing-jupiter',

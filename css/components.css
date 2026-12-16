@@ -4098,9 +4098,9 @@
   }
   .inv-checklist input {
     flex: none;
-    margin-top: 2px;
-    width: 15px;
-    height: 15px;
+    margin-top: 0;
+    width: 24px;
+    height: 24px;
     accent-color: var(--accent);
     cursor: pointer;
   }
@@ -4121,6 +4121,12 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
+  }
+  /* Where the objects list folds it is a <summary>: a 24 px target (2.5.8),
+     with the 8 px below it taken into the target so the panel is no taller. */
+  summary.inv-probe-title {
+    min-height: 24px;
+    margin-bottom: 0;
   }
   .inv-probe {
     display: grid;
@@ -8478,6 +8484,7 @@
   .readout-conservation-help > summary {
     cursor: pointer;
     color: var(--accent);
+    padding-block: var(--space-1);
   }
   .readout-conservation-help > summary:focus-visible {
     outline: var(--focus-ring);

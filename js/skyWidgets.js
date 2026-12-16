@@ -112,6 +112,8 @@ const hours = (h, d = 2) => withUnit(h, 'h', { sig: d + 1 });
 const wrap360 = x => ((x % 360) + 360) % 360;
 const wrap180 = x => wrap360(x + 180) - 180;
 
+const col = (key, values) => ({ name: t(key), values });
+
 function frame(canvas, base, min) {
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(base, min));
@@ -227,6 +229,32 @@ export function turningFacts({ lat: latDeg, nights, star }) {
   };
 }
 
+const turnTrace = (jd, target, latDeg) => {
+  const track = bodyTrack(target, site(latDeg));
+  return Array.from({ length: 97 }, (_, i) =>
+    Math.max(-40, track.at(jd + i / 96).altGeom)
+  );
+};
+
+/** What the turning-sky canvas draws: the altitude of the Sun and of the star through the night. */
+function turningTable(v) {
+  const f = turningFacts(v);
+  if (!f.ready) return [];
+  const star = fixedTarget(f.star);
+  const sun = turnTrace(REF_JD + 0.5, { type: 'sun' }, v.lat);
+  const cols = [
+    col(
+      'skyW.table.hour',
+      sun.map((_, i) => i / 4)
+    ),
+    col('skyW.table.sun', sun),
+    col('skyW.table.alt', turnTrace(f.jdNoon, star, v.lat)),
+  ];
+  if (v.nights > 0)
+    cols.push(col('skyW.table.alt0', turnTrace(REF_JD + 0.5, star, v.lat)));
+  return [{ caption: t('skyW.turning.title'), columns: cols }];
+}
+
 function drawTurning(canvas, v) {
   const { colors, g, w, h } = frame(canvas, 270, 210);
   const f = turningFacts(v);
@@ -247,16 +275,8 @@ function drawTurning(canvas, v) {
   g.fillStyle = colors.muted;
   g.fillText(t('skyW.turning.axis'), r.x, r.y + r.h + 18);
   if (!f.ready) return;
-  const trace = (jdStart, target) => {
-    const track = bodyTrack(target, site(v.lat));
-    const pts = [];
-    for (let i = 0; i <= 96; i++)
-      pts.push([
-        X(i / 4),
-        Y(Math.max(-40, track.at(jdStart + i / 96).altGeom)),
-      ]);
-    return pts;
-  };
+  const trace = (jdStart, target) =>
+    turnTrace(jdStart, target, v.lat).map((y, i) => [X(i / 4), Y(y)]);
   const target = fixedTarget(f.star);
   g.strokeStyle = colors.warn;
   g.setLineDash([2, 3]);
@@ -324,6 +344,7 @@ const TURNING = {
     },
   ],
   draw: drawTurning,
+  table: turningTable,
   readout(v) {
     const f = turningFacts(v);
     const rows = [
@@ -471,6 +492,29 @@ export function seasonFacts({ lat: latDeg, day, tilt }) {
   };
 }
 
+const seasonCurve = v =>
+  Array.from({ length: 74 }, (_, i) => {
+    const f = seasonFacts({ ...v, day: i * 5 });
+    return [i * 5, Math.max(-10, f.noonAltDeg), f.dayLengthH];
+  });
+
+/** What the seasons canvas draws: the Sun's noon altitude and the length of the day through the year. */
+function seasonsTable(v) {
+  const c = seasonCurve(v);
+  const keys = [
+    'skyW.table.day',
+    'skyW.seasons.altLabel',
+    'skyW.seasons.lenLabel',
+  ];
+  const columns = keys.map((k, i) =>
+    col(
+      k,
+      c.map(p => p[i])
+    )
+  );
+  return [{ caption: t('skyW.seasons.title'), columns }];
+}
+
 function drawSeasons(canvas, v) {
   const { colors, g, w, h } = frame(canvas, 290, 230);
   const cur = seasonFacts(v);
@@ -507,15 +551,10 @@ function drawSeasons(canvas, v) {
   g.fillStyle = colors.muted;
   g.fillText(t('skyW.seasons.altLabel'), top.x + 4, top.y + 2);
   g.fillText(t('skyW.seasons.lenLabel'), bot.x + 4, bot.y + 2);
-  const A = [];
-  const B = [];
-  for (let d = 0; d <= 365; d += 5) {
-    const f = seasonFacts({ ...v, day: d });
-    A.push([a.X(d), a.Y(Math.max(-10, f.noonAltDeg))]);
-    B.push([b.X(d), b.Y(f.dayLengthH)]);
-  }
-  line(g, A, colors.accent, 2);
-  line(g, B, colors.good, 2);
+  const c = seasonCurve(v);
+  const pts = (ax, k) => c.map(p => [ax.X(p[0]), ax.Y(p[k])]);
+  line(g, pts(a, 1), colors.accent, 2);
+  line(g, pts(b, 2), colors.good, 2);
   g.strokeStyle = colors.warn;
   g.setLineDash([2, 3]);
   g.beginPath();
@@ -602,6 +641,7 @@ const SEASONS = {
     },
   ],
   draw: drawSeasons,
+  table: seasonsTable,
   readout(v) {
     const f = seasonFacts(v);
     return [
@@ -869,6 +909,34 @@ export function eclipseList({ month }) {
   return { start, events };
 }
 
+const moonLats = start =>
+  Array.from(
+    { length: WINDOW_DAYS + 1 },
+    (_, d) => apparentMoon(ttFromUt(start + d)).latitudeDeg
+  );
+
+/** What the eclipse canvas draws: the Moon's ecliptic latitude through the window, and each new and full Moon on it. */
+function eclipsesTable(v) {
+  const { start, events } = eclipseList(v);
+  const lats = moonLats(start);
+  const tab = (caption, day, lat) => ({
+    caption,
+    columns: [col('skyW.table.since', day), col('skyW.row.moonLat', lat)],
+  });
+  const days = lats.map((_, d) => d);
+  const dots = kind => events.filter(e => e.kind === kind);
+  return [
+    tab(t('skyW.row.moonLat'), days, lats),
+    ...['new', 'full'].map(k =>
+      tab(
+        t(`skyW.eclipses.${k}`),
+        dots(k).map(e => e.jd - start),
+        dots(k).map(e => e.betaDeg)
+      )
+    ),
+  ];
+}
+
 function drawEclipses(canvas, v) {
   const { colors, g, w, h } = frame(canvas, 250, 200);
   const { start, events } = eclipseList(v);
@@ -893,9 +961,7 @@ function drawEclipses(canvas, v) {
     Y(-ECLIPSE_LIMIT_DEG) - Y(ECLIPSE_LIMIT_DEG)
   );
   g.globalAlpha = 1;
-  const pts = [];
-  for (let d = 0; d <= WINDOW_DAYS; d += 1)
-    pts.push([X(d), Y(apparentMoon(ttFromUt(start + d)).latitudeDeg)]);
+  const pts = moonLats(start).map((y, d) => [X(d), Y(y)]);
   line(g, pts, colors.muted, 1.6);
   g.font = typeAt(TYPE.TICK);
   g.textAlign = 'center';
@@ -964,6 +1030,7 @@ const ECLIPSES = {
     },
   ],
   draw: drawEclipses,
+  table: eclipsesTable,
   readout(v) {
     const { events } = eclipseList(v);
     return [
@@ -1249,6 +1316,24 @@ export function planFacts({ lat: latDeg, day, airmassMax, moonSep }) {
   return out;
 }
 
+function planTable(v) {
+  const f = planFacts(v);
+  if (!f.dark || !f.targets[0]?.name) return [];
+  const time = f.times.map(jd => (jd - f.jd0) * 24);
+  const moon = f.moonAlt.map(a => +(a > 0));
+  return ['ok', 'moon', 'low'].map(state => ({
+    caption: t(`skyW.table.${state}`),
+    columns: [
+      col('skyW.table.ut', time),
+      col('skyW.plan.moon', moon),
+      ...f.targets.map(tg => ({
+        name: tg.name,
+        values: tg.cells.map(c => +(c.state === state)),
+      })),
+    ],
+  }));
+}
+
 function drawPlan(canvas, v) {
   const { colors, g, w, h } = frame(canvas, 270, 220);
   const f = planFacts(v);
@@ -1361,6 +1446,7 @@ const PLAN = {
   ],
   presets: [],
   draw: drawPlan,
+  table: planTable,
   readout(v) {
     const f = planFacts(v);
     const rows = [

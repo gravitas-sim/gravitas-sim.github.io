@@ -49,6 +49,7 @@ import {
   typeAt,
 } from './widgetCanvas.js';
 import { starColor, paintStarDisc } from './bodyVisuals.js';
+import { hrTable, tracePath, wrapText } from './stellarDiagram.js';
 // Through the seam, not the service: a widget definition is content, and the
 // authoring CLI reads these modules in a plain Node process with no DOM. See
 // js/widgetRuntime.js for why the direction matters.
@@ -490,29 +491,6 @@ function frame(g, r, colors, title) {
   g.restore();
 }
 
-/** Text broken at spaces to fit a width. @returns {number} height used */
-function wrapText(g, text, x, top, maxWidth, lineHeight, maxLines = 99) {
-  const words = String(text).split(/\s+/);
-  const lines = [];
-  let line = '';
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && g.measureText(next).width > maxWidth) {
-      lines.push(line);
-      line = word;
-      if (lines.length >= maxLines) break;
-    } else {
-      line = next;
-    }
-  }
-  if (line && lines.length < maxLines) lines.push(line);
-  const base = g.textBaseline;
-  g.textBaseline = 'top';
-  lines.forEach((l, i) => g.fillText(l, x, top + i * lineHeight));
-  g.textBaseline = base;
-  return lines.length * lineHeight;
-}
-
 /** The diagram's plot rectangle and its two mappings. */
 function projector(plot) {
   return {
@@ -538,12 +516,9 @@ function drawDiagram(g, r, state, colors, spec) {
   if (spec.regions !== false) {
     for (const region of hrRegions()) {
       g.beginPath();
-      region.points.forEach((pt, i) => {
-        const x = P.x(pt.teffK);
-        const y = P.y(pt.luminositySun);
-        if (i === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      });
+      region.points.forEach((pt, i) =>
+        g[i ? 'lineTo' : 'moveTo'](P.x(pt.teffK), P.y(pt.luminositySun))
+      );
       g.closePath();
       g.globalAlpha = 0.08;
       g.fillStyle = colors.accent;
@@ -556,13 +531,7 @@ function drawDiagram(g, r, state, colors, spec) {
   // is going rather than against nothing.
   const whole = trackSamples(state.trackId);
   if (whole) {
-    g.beginPath();
-    for (let i = 0; i < whole.count; i++) {
-      const x = P.x(whole.teffK[i]);
-      const y = P.y(whole.luminositySun[i]);
-      if (i === 0) g.moveTo(x, y);
-      else g.lineTo(x, y);
-    }
+    tracePath(g, P, whole);
     g.strokeStyle = colors.grid;
     g.globalAlpha = 0.55;
     g.lineWidth = 1;
@@ -575,13 +544,7 @@ function drawDiagram(g, r, state, colors, spec) {
   if (ghostTrackId && ghostTrackId !== state.trackId) {
     const other = trackSamples(ghostTrackId);
     if (other) {
-      g.beginPath();
-      for (let i = 0; i < other.count; i++) {
-        const x = P.x(other.teffK[i]);
-        const y = P.y(other.luminositySun[i]);
-        if (i === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      }
+      tracePath(g, P, other);
       g.strokeStyle = colors.warn;
       g.globalAlpha = 0.5;
       g.setLineDash([3, 3]);
@@ -595,12 +558,9 @@ function drawDiagram(g, r, state, colors, spec) {
   const trace = traceTo(state);
   if (trace.length > 1) {
     g.beginPath();
-    trace.forEach((pt, i) => {
-      const x = P.x(pt.teffK);
-      const y = P.y(pt.luminositySun);
-      if (i === 0) g.moveTo(x, y);
-      else g.lineTo(x, y);
-    });
+    trace.forEach((pt, i) =>
+      g[i ? 'lineTo' : 'moveTo'](P.x(pt.teffK), P.y(pt.luminositySun))
+    );
     g.strokeStyle = colors.accent;
     g.lineWidth = 2;
     g.stroke();
@@ -1294,6 +1254,19 @@ const STELLAR_EVOLUTION = {
       );
     }
     drawTimeline(g, outer, state, colors);
+  },
+
+  /** The tracks the diagram draws: the star's own, and the pinned one if there is one. */
+  table(v, ctx, spec = {}) {
+    const state = syncFromValues(v, spec);
+    const names = [t('stelE.row.teff'), t('stelE.row.luminosity')];
+    return [
+      ['stelE.value.star', state.trackId],
+      ['stelE.value.ghost', ghostTrackId !== state.trackId && ghostTrackId],
+    ].flatMap(([key, id]) => {
+      const s = id && trackSamples(id);
+      return s ? [hrTable(t(key, { m: s.initialMassSun }), names, s)] : [];
+    });
   },
 
   readout(v, ctx, spec = {}) {

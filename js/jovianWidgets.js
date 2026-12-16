@@ -346,6 +346,88 @@ export function fitView(v, seq = sequenceOf()) {
   return { moon, designed, result: fitMoon(moon, designed, seq) };
 }
 
+/** The fitted sinusoid as drawn: the three linear terms refit at the best period (the normal equations), as a function of days. */
+function sinusoidOf(marks, periodDays) {
+  const w2 = (2 * Math.PI) / periodDays;
+  const t0 = marks.t.reduce((p, q) => p + q, 0) / marks.t.length;
+  let ss = 0,
+    sc = 0,
+    s1 = 0,
+    cc = 0,
+    c1 = 0,
+    n1 = 0,
+    bx = 0,
+    by = 0,
+    bz = 0;
+  for (let i = 0; i < marks.t.length; i++) {
+    const ph = w2 * (marks.t[i] - t0);
+    const sn = Math.sin(ph);
+    const cs = Math.cos(ph);
+    ss += sn * sn;
+    sc += sn * cs;
+    s1 += sn;
+    cc += cs * cs;
+    c1 += cs;
+    n1 += 1;
+    bx += sn * marks.x[i];
+    by += cs * marks.x[i];
+    bz += marks.x[i];
+  }
+  const det =
+    ss * (cc * n1 - c1 * c1) -
+    sc * (sc * n1 - c1 * s1) +
+    s1 * (sc * c1 - cc * s1);
+  const a =
+    (bx * (cc * n1 - c1 * c1) -
+      sc * (by * n1 - c1 * bz) +
+      s1 * (by * c1 - cc * bz)) /
+    det;
+  const b =
+    (ss * (by * n1 - c1 * bz) -
+      bx * (sc * n1 - c1 * s1) +
+      s1 * (sc * bz - by * s1)) /
+    det;
+  const c =
+    (ss * (cc * bz - by * c1) -
+      sc * (sc * bz - by * s1) +
+      bx * (sc * c1 - cc * s1)) /
+    det;
+  return d => {
+    const ph = w2 * (d - t0);
+    return a * Math.sin(ph) + b * Math.cos(ph) + c;
+  };
+}
+
+const FIT_SPAN = 40;
+const FIT_DAYS = Array.from({ length: 401 }, (_, k) => (FIT_SPAN * k) / 400);
+/** The picture's vertical half-range, in Jupiter radii. */
+const scaleOf = moon => Math.ceil((REFERENCE[moon].aKm / R_JUPITER_KM) * 1.2);
+
+/** What the fit canvas draws, as tables: the measured points, then the fitted sinusoid over the 40 days. */
+function fitTable(v) {
+  const f = fitView(v);
+  if (!f?.result) return [];
+  const { marks } = f.result;
+  const [measured, fitted, days] = t('jovW.p.legend').split(' · ');
+  const col = (name, values) => ({ name, values });
+  const y = t('jovW.p.axisY');
+  const at = f.result.ok && sinusoidOf(marks, f.result.fit.periodDays);
+  return [
+    {
+      caption: measured,
+      columns: [col(days, marks.t), col(y, marks.x)],
+    },
+    ...(at
+      ? [
+          {
+            caption: fitted,
+            columns: [col(days, FIT_DAYS), col(y, FIT_DAYS.map(at))],
+          },
+        ]
+      : []),
+  ];
+}
+
 function drawFit(canvas, v) {
   const f = fitView(v);
   const colors = palette();
@@ -360,9 +442,8 @@ function drawFit(canvas, v) {
   }
   const { marks } = f.result;
   const pad = { l: 36, r: 8, t: 20, b: 18 };
-  const span = 40;
-  const amp = REFERENCE[f.moon].aKm / R_JUPITER_KM;
-  const lim = Math.ceil(amp * 1.2);
+  const span = FIT_SPAN;
+  const lim = scaleOf(f.moon);
   const X = d => pad.l + (d / span) * (w - pad.l - pad.r);
   const Y = x => pad.t + (1 - (x + lim) / (2 * lim)) * (height - pad.t - pad.b);
   g.strokeStyle = colors.muted;
@@ -375,63 +456,14 @@ function drawFit(canvas, v) {
   g.fillText(`${lim}`, 6, pad.t - 4);
   g.fillText(`-${lim}`, 4, height - pad.b - 10);
   if (f.result.ok) {
-    const r = f.result.fit;
-    // The fitted sinusoid by its own parameters: refit the three linear terms at the best period.
-    const w2 = (2 * Math.PI) / r.periodDays;
-    const t0 = marks.t.reduce((p, q) => p + q, 0) / marks.t.length;
-    // The three linear terms at the best period, by the normal equations.
-    let ss = 0,
-      sc = 0,
-      s1 = 0,
-      cc = 0,
-      c1 = 0,
-      n1 = 0,
-      bx = 0,
-      by = 0,
-      bz = 0;
-    for (let i = 0; i < marks.t.length; i++) {
-      const ph = w2 * (marks.t[i] - t0);
-      const sn = Math.sin(ph);
-      const cs = Math.cos(ph);
-      ss += sn * sn;
-      sc += sn * cs;
-      s1 += sn;
-      cc += cs * cs;
-      c1 += cs;
-      n1 += 1;
-      bx += sn * marks.x[i];
-      by += cs * marks.x[i];
-      bz += marks.x[i];
-    }
-    const det =
-      ss * (cc * n1 - c1 * c1) -
-      sc * (sc * n1 - c1 * s1) +
-      s1 * (sc * c1 - cc * s1);
-    const a =
-      (bx * (cc * n1 - c1 * c1) -
-        sc * (by * n1 - c1 * bz) +
-        s1 * (by * c1 - cc * bz)) /
-      det;
-    const b =
-      (ss * (by * n1 - c1 * bz) -
-        bx * (sc * n1 - c1 * s1) +
-        s1 * (sc * bz - by * s1)) /
-      det;
-    const c =
-      (ss * (cc * bz - by * c1) -
-        sc * (sc * bz - by * s1) +
-        bx * (sc * c1 - cc * s1)) /
-      det;
+    const at = sinusoidOf(marks, f.result.fit.periodDays);
     g.strokeStyle = colors.good;
     g.lineWidth = 2;
     g.beginPath();
-    for (let k = 0; k <= 400; k++) {
-      const d = (span * k) / 400;
-      const ph = w2 * (d - t0);
-      const yy = Y(a * Math.sin(ph) + b * Math.cos(ph) + c);
-      if (k === 0) g.moveTo(X(d), yy);
-      else g.lineTo(X(d), yy);
-    }
+    FIT_DAYS.forEach((d, k) => {
+      if (k === 0) g.moveTo(X(d), Y(at(d)));
+      else g.lineTo(X(d), Y(at(d)));
+    });
     g.stroke();
   }
   g.fillStyle = colors.accent;
@@ -480,6 +512,7 @@ const FIT = {
     },
   ],
   draw: drawFit,
+  table: fitTable,
   readout(v) {
     const f = fitView(v);
     if (!f?.result)
@@ -492,6 +525,7 @@ const FIT = {
     const r = f.result;
     const rows = [
       { label: t('jovW.p.row.marks'), value: String(r.marks.t.length) },
+      { label: t('jovW.p.row.scale'), value: `± ${scaleOf(f.moon)} R` },
       {
         label: t('jovW.p.row.search'),
         value: t(

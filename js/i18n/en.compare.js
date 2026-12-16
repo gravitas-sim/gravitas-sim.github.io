@@ -30,6 +30,8 @@ export const EN_COMPARE = {
   'compareW.value.under': 'from {from} to {to} the model is below the data',
   'compareW.row.given': 'Given to the model',
   'compareW.value.given': '{n} elements, all assumed; {d} derived from them',
+  'compareW.row.range': 'Flux range of the picture',
+  'compareW.value.range': 'from {lo} to {hi}',
   'compareW.row.error': 'Cannot compare',
   'compareW.loading': 'Making the data',
   'compareW.axis.residual': 'Residual in sigmas',

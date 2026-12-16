@@ -90,7 +90,7 @@ launch equals a recorded drag in the sandbox
 | `sandbox.pan` | `sandbox.view` | The view pad in Tools (four buttons move the view, two zoom it); arrow keys and W, A, S, D | met (`interaction.single-pointer.sandbox-pan`, `interaction.keyboard.sandbox-zoom`) |
 | `observatory.brush` | `observatory.selection` | Click a table row; click the plot for the nearest row; **Select a run of rows**, then the last row, with no key held | met (`interaction.single-pointer.observatory-run`) |
 | `observatory.image-box` | `observatory.selection` | Click a pixel; the table lists every pixel | met |
-| `lesson.picker` | lessons | A click sets the value; the arrows step it | met |
+| `lesson.picker` | `lesson.instrument` | A press sets the value, as the first press of a drag does; the arrows step it, following the picture's own axes; the sliders under the picture set the same controls with numbers | met |
 | `lab3d.orbit` | `lab3d.camera` | The view pad under the view (arrows that turn or move, two that zoom); the Look and Projection selects; arrows, Shift pans, + and - zoom | met (`interaction.single-pointer.lab3d-orbit`) |
 | `observer.handle` | `sandbox.observer` | The Position angle slider in every observing panel | met (`interaction.single-pointer.observer-handle`) |
 | `window.move` | `lab3d.describe` | `e2e/a11y3dMission.spec.js` (Tab to Describe the view and Enter) | `e2e/a11y3dMission.spec.js` (one press) | `e2e/a11y3dMission.spec.js` (the description is said in a polite live region; the orbit numbers are withheld while a guide step asks for a measurement) |
@@ -205,6 +205,8 @@ as pending acceptance; Prompt 278 activates them.
 | `sandbox.orbitGeometry` | `e2e/orbitGeometry.spec.js` | `e2e/orbitGeometry.spec.js` (one press on a marker; no drag) | `e2e/orbitGeometry.spec.js` (the distance, when the second point is chosen) |
 | `sandbox.spacetime` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` | not applicable: a picture of a grid moves |
 | `sandbox.sceneTable` | `e2e/a11ySweep.spec.js` (the primary task by keys alone, at 1366 and 375 px, in English and Spanish) | `e2e/a11ySweep.spec.js` (the same task by single presses alone) | `e2e/a11ySweep.spec.js` (a step is said once, after the pressing stops) |
+| `lesson.instrument` | `e2e/instrumentAccess.spec.js` (a slider, a preset, and the arrow keys on a canvas that can be pointed at), and the walk of one instrument of each family in `e2e/a11ySweep.spec.js` | `e2e/instrumentAccess.spec.js` (one press on a canvas that can be pointed at; every control at least 24 px) | `e2e/instrumentAccess.spec.js` (the canvas names the instrument and says where its numbers are, in the page's language) |
+| `lesson.instrument.table` | `e2e/instrumentAccess.spec.js` (the disclosure opened by Enter; the rows by Arrow Down, a page at a time) | not applicable: a row is pressed and Earlier rows and Later rows turn the pages | `e2e/instrumentAccess.spec.js` (a chart an instrument draws, and the axes' numbers) |
 
 ### The sandbox's action list (Prompt 484)
 
@@ -260,7 +262,16 @@ the sandbox with Tools open, with State open and with the light curve panel
 out (its observer sliders among the stops), each reached from the keyboard
 first; Home, Home in its first-week mode and the introduction of a first visit
 (Prompt 277's surfaces); and the teaching kit's collection form, after two
-Library entries have been saved from the keyboard.
+Library entries have been saved from the keyboard. One state for each
+instrument family (`instrument.<family>`, one for each `js/*Widgets.js` file)
+opens a lesson at a step that uses it, through the author preview
+(`/?author=<lesson>&step=<n>`), and walks the panel with the instrument on it:
+the Tab round over the instrument's own panel, then its first control by its key,
+in Spanish for every family and in English for one of each kind (light, tides,
+stellar, gravitational waves, energy, binary, black hole, dark matter, sky,
+survey, observing, spectrograph, imaging and power law). Two families open only at a
+deeper depth, which the preview does not lay in (`js/habitabilityLimitsWidgets.js`
+and `js/compareWidgets.js`); `tools/instrument-access.json` records them.
 
 What a walk does not judge: whether the order is the meaningful one, whether a
 focus indicator can be seen, anything a screen reader says, and states a page
