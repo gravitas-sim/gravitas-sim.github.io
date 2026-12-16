@@ -4,7 +4,7 @@
 // -----------------------------------------------------------------------------
 // The lesson panel opens an instrument for a step (js/investigations.js); what
 // it offers a reader who cannot use the picture or a drag is made in
-// js/investigations/toolAccess.js (the canvas's name, the arrow keys and the
+// js/widgets.js (the canvas's name, the arrow keys and the
 // press on an instrument that can be pointed at, the table of what a canvas
 // draws) and js/plot/access.js with js/plot/seriesTable.js (the table of a
 // chart an instrument draws). tools/interaction-contract.json binds these

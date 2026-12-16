@@ -111,14 +111,12 @@ import {
   openingValues,
   startButton,
   topUpWords,
-} from './widgets.js';
-import { wireMore } from './settingsSchema.js';
-import {
   clearToolTable,
   labelToolCanvas,
   syncToolTable,
   wireToolPointer,
-} from './investigations/toolAccess.js';
+} from './widgets.js';
+import { wireMore } from './settingsSchema.js';
 import {
   inDepth,
   indexOfSid,

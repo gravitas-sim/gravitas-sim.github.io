@@ -5,7 +5,7 @@
 // Instrument access I: what a lesson instrument offers a reader who cannot use
 // the picture or a pointer
 // -----------------------------------------------------------------------------
-// js/investigations/toolAccess.js is the panel's access layer (the canvas's
+// js/widgets.js holds the panel's access layer (the canvas's
 // name, pointing and its arrow keys, the table a canvas instrument declares);
 // js/plot/seriesTable.js is the table itself; js/plot/mount.js's chartHost is
 // the one place an instrument's chart is made and the one that turns its table
@@ -22,9 +22,10 @@ import path from 'node:path';
 import {
   clearToolTable,
   labelToolCanvas,
+  pickAxesOf,
   syncToolTable,
   wireToolPointer,
-} from '../js/investigations/toolAccess.js';
+} from '../js/widgets.js';
 import { mountSeriesTable } from '../js/plot/seriesTable.js';
 import { formatNumber } from '../js/format.js';
 import { registerMessages, setLocale } from '../js/i18n/index.js';
@@ -139,6 +140,22 @@ describe('pointing at a canvas is one press, and the arrow keys are the same pat
     pointer.abort();
   });
 
+  test('a widget that picks a column by pressing it steps its focus control with the arrow keys', () => {
+    const els = panel();
+    const values = { focus: 2 };
+    const picker = {
+      controls: [{ id: 'focus', min: 0, max: 4, step: 1 }],
+      pick: () => false,
+    };
+    expect(pickAxesOf(picker)).toEqual({ x: 'focus' });
+    const pointer = wireToolPointer(els, picker, {}, values, () => {});
+    els.toolCanvas.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'ArrowRight', cancelable: true })
+    );
+    expect(values.focus).toBe(3);
+    pointer.abort();
+  });
+
   test('a widget that declares no pick leaves the canvas out of the Tab order', () => {
     const els = panel();
     els.toolCanvas.tabIndex = 0;
@@ -185,6 +202,7 @@ describe('the table of a canvas instrument', () => {
     box.dispatchEvent(new Event('toggle'));
     await new Promise(resolve => setTimeout(resolve, 50));
     syncToolTable(els, widget, { k: 10 }, undefined, {});
+    await new Promise(resolve => setTimeout(resolve, 50));
     const cells = [...box.querySelectorAll('tbody tr:last-child td')].map(
       td => td.textContent
     );

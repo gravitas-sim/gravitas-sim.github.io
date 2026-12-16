@@ -174,6 +174,33 @@ export function mountSeriesTable(box) {
   };
 }
 
+const shown = new WeakMap();
+
+/**
+ * Draw the table of an instrument whose disclosure is open: built from the
+ * widget's own `table` hook, redrawn only when what it lists has changed, so a
+ * reader moving along a row of it is not put back at the first, and an
+ * animated instrument no more than a few times a second.
+ * @param {HTMLElement} box - The panel's disclosure
+ * @param {object} widget - Declares `table(values, ctx, spec)`
+ * @param {object} values - Its control values
+ * @param {?object} ctx - The live context
+ * @param {object} spec - The step's tool spec
+ * @param {string} lang - 'en' or 'es'
+ */
+export function showToolTable(box, widget, values, ctx, spec, lang) {
+  const state = shown.get(box) ?? { sig: '', at: 0 };
+  shown.set(box, state);
+  if (widget.animated && Date.now() - state.at < 400) return;
+  const tables = widget.table(values, ctx, spec);
+  const sig = `${lang}|${JSON.stringify(tables)}`;
+  if (sig === state.sig) return;
+  state.sig = sig;
+  state.at = Date.now();
+  box.view ??= mountSeriesTable(box);
+  box.view.drawTables(tables, lang);
+}
+
 /** A table wider than its panel scrolls across inside its own box, not off the page. */
 function scrolled(table) {
   const box = document.createElement('div');

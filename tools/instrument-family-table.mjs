@@ -149,7 +149,7 @@ export async function familyTable({ only = null } = {}) {
         row.actions = listOf(widget.actions, specs[0]).length;
         row.presets = listOf(widget.presets, specs[0]).length;
         if (row.pointing) {
-          const axes = widget.pickAxes || {};
+          const axes = widgets.pickAxesOf(widget);
           row.pickControls = [axes.x, axes.y].filter(Boolean);
         }
         // Read the instrument at the bare spec and at each step's spec.
