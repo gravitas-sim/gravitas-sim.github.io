@@ -840,9 +840,14 @@ const uiRail = document.querySelector('.ui-container');
 // one set of behaviors at every width.
 if (mobileMenuToggle && uiRail) {
   const closeRail = () => {
+    // Closing the menu hides the rail, and focus left inside it is focus
+    // nowhere: it goes to the control that opens the menu.
+    const held = uiRail.contains(document.activeElement);
     mobileMenuToggle.classList.remove('active');
     mobileMenuToggle.setAttribute('aria-expanded', 'false');
     uiRail.classList.remove('is-open');
+    if (held && getComputedStyle(mobileMenuToggle).display !== 'none')
+      mobileMenuToggle.focus({ preventScroll: true });
   };
 
   mobileMenuToggle.addEventListener('click', e => {

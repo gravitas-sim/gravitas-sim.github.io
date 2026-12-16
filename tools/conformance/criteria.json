@@ -181,9 +181,9 @@
     "since": "2.0",
     "name": "Resize Text",
     "status": "Partially supports",
-    "methods": ["manual", "layout"],
+    "methods": ["manual", "layout", "lessonReflow"],
     "axeRules": [],
-    "remarks": "Pages reflow at 200% and 400% zoom (e2e/accessibilityManual.spec.js) and the viewport tag never forbids page zoom. Text resize alone, in a browser that scales only text, was not tested.",
+    "remarks": "Pages reflow at 200% and 400% zoom (e2e/accessibilityManual.spec.js), and the lesson layout, the finish dialog, My work and the Settings dialog were loaded at the viewport and device scale of 200% and 400% page zoom of a 1280 by 720 window (e2e/lessonReflowFocus.spec.js, emulated, not the browser's own zoom). The viewport tag never forbids page zoom. Text resize alone, in a browser that scales only text, was not tested.",
     "gaps": []
   },
   {
@@ -203,9 +203,9 @@
     "since": "2.1",
     "name": "Reflow",
     "status": "Partially supports",
-    "methods": ["axe", "manual", "layout", "sweep2"],
+    "methods": ["axe", "manual", "layout", "sweep2", "lessonReflow"],
     "axeRules": ["meta-viewport"],
-    "remarks": "The scripted check loads the listed surfaces at 320 and 640 CSS pixels and asserts no horizontal scrolling for content other than the canvas, tables with their own scroll region and the instructor documents. Since Prompt 279 every page of the walk inventory but the original-version page is loaded at 320 px in both languages, the Observatory with an observation open and a lesson open beside the sandbox as well, and nothing may lie beyond the viewport outside a scroll container of the page's own; it found and fixed two. 400% zoom is the 320 px width, not a browser's zoom, and text spacing was not tested.",
+    "remarks": "The scripted check loads the listed surfaces at 320 and 640 CSS pixels and asserts no horizontal scrolling for content other than the canvas, tables with their own scroll region and the instructor documents. Since Prompt 279 every page of the walk inventory but the original-version page is loaded at 320 px in both languages, the Observatory with an observation open and a lesson open beside the sandbox as well, and nothing may lie beyond the viewport outside a scroll container of the page's own; it found and fixed two. The lesson step, the finish dialog, My work and the Settings dialog were also loaded at 640 by 360 and 320 by 180 CSS pixels at device scales of 2 and 4, the viewport of 200% and 400% zoom of a 1280 by 720 window, emulated and not the browser's own zoom (e2e/lessonReflowFocus.spec.js); it found the lesson sheet's top standing above a 180 px screen and the menu button covering Next, both fixed. Other pages were not loaded at those sizes, and no real browser zoom or device was used.",
     "gaps": []
   },
   {
@@ -224,10 +224,10 @@
     "level": "AA",
     "since": "2.1",
     "name": "Text Spacing",
-    "status": "Not evaluated",
-    "methods": [],
+    "status": "Partially supports",
+    "methods": ["lessonReflow"],
     "axeRules": [],
-    "remarks": "No test applies the text-spacing overrides. Fixed-height containers that could clip were not audited.",
+    "remarks": "The four overrides (line height 1.5, paragraph spacing 2 times the font size, letter spacing 0.12 and word spacing 0.16 times the font size) are applied by an injected stylesheet (e2e/lessonReflowFocus.spec.js) to one step of each lesson scene class, the finish dialog, My work and the Settings dialog, in both languages at 1280 by 720 and 320 by 640; no text may be clipped by a container that hides overflow and no two text boxes may overlap. It found the lesson panel starving the step text of room, the phone sheet cutting its title to an ellipsis, Settings sections clipped at a fixed height and a long word running out of a Settings section, all fixed. Pages outside that list, the other steps of each lesson and the canvas labels were not tested, and no person read the spaced pages.",
     "gaps": []
   },
   {
@@ -379,9 +379,9 @@
     "since": "2.0",
     "name": "Focus Visible",
     "status": "Partially supports",
-    "methods": ["manual", "sweep2"],
+    "methods": ["manual", "sweep2", "lessonReflow"],
     "axeRules": [],
-    "remarks": "Keyboard focus is visible on the controls the manual specs exercise. Not every control state was captured. Under forced colors the first six Tab stops of three pages draw a focus ring (Prompt 279).",
+    "remarks": "Keyboard focus is visible on the controls the manual specs exercise. Through one step of a lesson, the sheet handle and the Settings dialog every Tab stop has a focus indicator at least 3:1 against what is behind it and is on the screen (e2e/lessonReflowFocus.spec.js); it found that closing the phone menu under focus left focus on nothing, fixed. Not every control state was captured, and the capture, reveal and linked-selection controls of the lessons were not walked. Under forced colors the first six Tab stops of three pages draw a focus ring (Prompt 279).",
     "gaps": []
   },
   {
