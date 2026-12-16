@@ -5343,7 +5343,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 985,
-      "hash": "0d55f175dc85bb0c13b7a09358943f4009612120b54c311846f7328e7f99af4d"
+      "hash": "54335747a80062c64ea0f10b66645f3366a82ad9c1ce82b87447bd86dfeea235"
     },
     {
       "id": "investigation:l3-seen",
@@ -9660,7 +9660,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "067f591540453c9689744da4113e9395ca225970bb0466976c7d7d3d4f805cd8"
+      "hash": "b0606d08354317a257296cac471f9a67c2cc03ce333c76ef049725752a4cbb6d"
     },
     {
       "id": "investigation:the-rotating-disk",
@@ -10749,7 +10749,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c145f1c81bf28bcb48060ba61f149f027fe9bda644e4acf291b0139aae6d6365"
+      "hash": "d92a0881ce743ec169a7ea7eb33e2b4e93b3a1dd9c5f92e22a1b31dc52627e00"
     },
     {
       "id": "investigation:tides",
@@ -11399,7 +11399,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "092bb3749b22b5405af5e1fe0fc3b9353feba6c096e2d239c5942668d040cd0a"
+      "hash": "662796eb7d32b1c8417e4494bf7615df8d31aa422698a9407bb18d7255e4fade"
     },
     {
       "id": "investigation:two-stars-eclipsing",
@@ -11798,7 +11798,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "dd6bedce98cc79d21b8cf0d87da51028b94ca5d71d47e9e120b31b5fecbedac5"
+      "hash": "2095f62361dc22ad4c83518c902a77b42f637b90e40ca1448bf8015ddc6e6fdc"
     },
     {
       "id": "investigation:weighing-stars",
@@ -14036,7 +14036,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2784b43c3fa66aaf9fc828946ea624054ac445aa0693bac0d9e016fae2de3846"
+      "hash": "73e91563f1c2172090a7e0764479ad9e2b1656243817efdb6460c8c4b564c423"
     },
     {
       "id": "investigation:why-two-lines-become-one",
