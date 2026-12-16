@@ -1163,7 +1163,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: polish and leak fixes only; no step id, task or answer changed, so the task and scene are REVIEWED CLEAR. Sentences that answered a prediction or a measure before it were moved into the reveal; three misconceptions authored on two steps where a because already names the wrong turn (register D-R4-359-01). Three further bodies were stripped of their argument after review (register D-R4-359-03). Carried to the base by PR 717. The student walk is not run (walk column stays NOT RUN).",
+      "reason": "STRONG: polish and leak fixes only; no step id, task or answer changed, so the task and scene are REVIEWED CLEAR. Sentences that answered a prediction or a measure before it were moved into the reveal; three misconceptions authored on two steps where a because already names the wrong turn (register D-R4-359-01). Three further bodies were stripped of their argument after review (register D-R4-359-03). Carried to the base by PR 717. The student walk is not run (walk column stays NOT RUN). Phone and tablet walk (emulated touch, Chromium; no real device): the size slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); the instrument's action buttons ran past the box at 320 px and now wrap; the instrument clause of I-8 fails on the steps that dock the stellar lab for the reason recorded on weighing-stars, so the walk column is NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "same-temperature-different-light",
@@ -1206,7 +1206,7 @@
           "change": "REWORDED (382): its answer, after the choice, adds one sentence that hydrogen and sodium run in opposite directions across the four; task and answer unchanged."
         }
       ],
-      "walk": "NOT RUN",
+      "walk": "NOT VERIFIED",
       "pr": 717,
       "hash": "a5269ee35c67b75a6f7b9fe3ab11ca723888c29741e4d996c2a12814f6aeb914"
     },
@@ -1612,7 +1612,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the scaling experiment’s masses are the student’s own and checked, the radius values leave the bodies, the zero count is set before it is answered, and a held four-factor prediction returns beside the student’s readings (register D-R4-352-01..03; PR 743). Two steps were retired with successors, so the task is REVISED. The student walk ran in a locally served browser at 1366x800 (English and Spanish), 375x812 (Spanish) and 412x915 (English) by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED.",
+      "reason": "FOCUSED: the scaling experiment’s masses are the student’s own and checked, the radius values leave the bodies, the zero count is set before it is answered, and a held four-factor prediction returns beside the student’s readings (register D-R4-352-01..03; PR 743). Two steps were retired with successors, so the task is REVISED. The student walk ran in a locally served browser at 1366x800 (English and Spanish), 375x812 (Spanish) and 412x915 (English) by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED. Phone and tablet walk (emulated touch, Chromium; no real device): the mass slider is moved by a tap and then by a key at 375x812 and 768x1024 in both languages; twenty instrument steps fail the instrument clause of I-8 at the three sizes for the reason recorded on weighing-stars (the box is clear of the sheet, the canvas scrolls inside it), so the walk column stays NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "three-measurements",
@@ -4768,7 +4768,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The task changed (retired steps with successors): the student finds the foci, the fastest point and the exponent from their own readings.",
+      "reason": "The task changed (retired steps with successors): the student finds the foci, the fastest point and the exponent from their own readings. Phone and tablet walk (emulated touch, Chromium; no real device): the eccentricity slider is moved by a tap at each end of its track and then by a key, and the last step's Next opens the finish dialog and its close is tapped, at 375x812 (English) and 768x1024 (Spanish); I-8 over every step that binds the scene at 375x812, 412x915 and 768x1024 passes except two tablet steps (change-the-shape, measure-four-planets) where the 320 px docked instrument leaves 16 px of open columns beside the sheet (the dock is a recorded decision), so the walk column is NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "find-the-foci",
@@ -4834,7 +4834,7 @@
           "change": "REWORDED: says what the student's readings cannot show (one inverse-square pull behind all three laws; the sum of the masses for a pair)."
         }
       ],
-      "walk": "NOT RUN",
+      "walk": "NOT VERIFIED",
       "pr": null,
       "hash": "7fcd9fe3013ea665dc8b6cb91aa0d6f515649ed36b65c7b103b6951071cb3169",
       "depth_guidance": {
@@ -5759,7 +5759,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and one prediction (register D-R4-353-03). Two numbers corrected against the lab’s own model (D-R4-353-04): the second chirp-mass pair did not share the first’s chirp mass, so correct readings failed the check (revised under a new id), and the closing signal’s ninety seconds in band was 158 s in the readout. The “seven times” sentence was checked and stands: 3310 / 470 = 7.04.",
+      "reason": "STRONG: leak fixes and one prediction (register D-R4-353-03). Two numbers corrected against the lab’s own model (D-R4-353-04): the second chirp-mass pair did not share the first’s chirp mass, so correct readings failed the check (revised under a new id), and the closing signal’s ninety seconds in band was 158 s in the readout. The “seven times” sentence was checked and stands: 3310 / 470 = 7.04. Phone and tablet walk (emulated touch, Chromium; no real device): a mass slider is moved by a tap and then by a key at 375x812 (English) and 768x1024 (Spanish); a license line in the readout ran past the box's right edge at 320 to 390 px and now wraps; thirty instrument steps fail the instrument clause of I-8 for the reason recorded on weighing-stars, so the walk column stays NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "two-crests-per-orbit",
@@ -11847,7 +11847,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
+      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand. Phone and tablet walk (emulated touch, Chromium; no real device): a star's mass slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); I-8 passes for the staged pair on every step; seven instrument steps fail the instrument clause at the three sizes because the clause reads the whole canvas, which scrolls inside a box that stands clear of the sheet (owner: tools/visual-criteria.mjs, not changed here), so the walk column is NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "you-cannot-put-a-star",
@@ -11858,7 +11858,7 @@
           "change": "REWORDED: titled Why it matters and shortened to why binaries calibrate stellar masses; the student's own summary is in say-how-the-weighing-worked and the ending."
         }
       ],
-      "walk": "NOT RUN",
+      "walk": "NOT VERIFIED",
       "pr": null,
       "hash": "4ebc920c49ee3ef3e137f613f4722be679c783aa53e68587a4dc88a509e3a279"
     },
