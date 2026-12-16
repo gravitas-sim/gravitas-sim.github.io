@@ -78,7 +78,7 @@ import { labelsFor } from '../js/data/instructorLabels.js';
 import { spanishLesson, lessonCoverage } from '../js/instructorLocale.js';
 import { depthsOf } from '../js/investigations/depthPure.js';
 import { ES_TEACHING } from '../js/i18n/es.teaching.js';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import {
   exoplanetAnswerKey,
   exoplanetInstructorGuide,
@@ -272,6 +272,126 @@ async function encrypt(plaintext, secret, { compressed = false } = {}) {
     iv: b64(iv),
     data: b64(new Uint8Array(data)),
   };
+}
+
+/**
+ * What a committed bundle holds, or null when this passphrase cannot open it.
+ *
+ * Null also for a throwaway bundle and for one in any format or key strength
+ * other than the one encrypt() writes today, so a change to either is a reason
+ * to encrypt again without anybody having to remember to ask.
+ *
+ * @param {string} raw - The bundle file's text
+ * @param {string} secret - The passphrase
+ * @returns {Promise<?object>} The plaintext manifest, or null
+ */
+async function openBundle(raw, secret) {
+  try {
+    const payload = JSON.parse(raw);
+    const { kdf } = payload;
+    if (
+      payload.unpublishable ||
+      payload.v !== 2 ||
+      payload.compress !== 'gzip' ||
+      payload.cipher !== 'AES-GCM' ||
+      kdf?.name !== 'PBKDF2' ||
+      kdf.hash !== 'SHA-256' ||
+      kdf.iterations !== ITERATIONS
+    )
+      return null;
+    const bytes = text => new Uint8Array(Buffer.from(text, 'base64'));
+    const base = await crypto.subtle.importKey(
+      'raw',
+      new TextEncoder().encode(secret),
+      'PBKDF2',
+      false,
+      ['deriveKey']
+    );
+    const key = await crypto.subtle.deriveKey(
+      {
+        name: 'PBKDF2',
+        salt: bytes(payload.salt),
+        iterations: ITERATIONS,
+        hash: 'SHA-256',
+      },
+      base,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const plain = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: bytes(payload.iv) },
+      key,
+      bytes(payload.data)
+    );
+    return JSON.parse(gunzipSync(Buffer.from(plain)).toString('utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Write the encrypted bundle, unless the file already holds these documents.
+ *
+ * Every encryption takes a fresh salt and IV, so encrypting the same documents
+ * twice gives two files with nothing in common, and Git keeps a whole copy of
+ * each: ciphertext neither compresses nor deltas. So the bundle on disk is
+ * opened first and left alone when it holds exactly what was just rendered.
+ * The whole plaintext is compared rather than the manifest's contentDigest,
+ * because the digest covers a document's bytes and not the name, language and
+ * depth the portal lists it by, and because opening the file is what shows
+ * that the passphrase has not changed.
+ *
+ * @param {object} options - What to write and where
+ * @param {string} options.outFile - The bundle's path
+ * @param {string} options.version - The stamp printed in every footer
+ * @param {Array<object>} options.files - From renderDocuments()
+ * @param {string} options.secret - The passphrase
+ * @param {boolean} [options.reencrypt] - Encrypt again whatever the file holds
+ * @param {boolean} [options.throwaway] - The secret is a random one for CI
+ * @returns {Promise<{kept: boolean, generated: string, size: number}>} What
+ *   happened, the date the bundle's contents carry, and the file's length
+ */
+export async function writeBundle({
+  outFile,
+  version,
+  files,
+  secret,
+  reencrypt = false,
+  throwaway = false,
+}) {
+  if (!reencrypt && !throwaway && existsSync(outFile)) {
+    const raw = readFileSync(outFile, 'utf8');
+    const held = await openBundle(raw, secret);
+    if (
+      held?.version === version &&
+      JSON.stringify(held.files) === JSON.stringify(files)
+    )
+      return { kept: true, generated: held.generated, size: raw.length };
+  }
+  const generated = new Date().toISOString().slice(0, 10);
+  const payload = await encrypt(
+    gzipSync(
+      new TextEncoder().encode(JSON.stringify({ version, generated, files }))
+    ),
+    secret,
+    { compressed: true }
+  );
+  // A throwaway build says so, in the file.
+  //
+  // Until now the only sign was a line on stdout, which meant a CI artifact
+  // and a publishable one were byte-indistinguishable to anything downstream -
+  // and the whole reason this mode exists is that its output must not be
+  // published. A release step cannot enforce a rule it cannot check, so the
+  // marker goes where the check can see it. It is written only for a throwaway
+  // build, so the real artifact is unchanged and no existing copy is
+  // invalidated by this.
+  const text = JSON.stringify(
+    throwaway ? { ...payload, unpublishable: true } : payload
+  );
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, text);
+  return { kept: false, generated, size: text.length };
 }
 
 /** A filename safe on every platform a faculty member might unzip on. */
@@ -1340,18 +1460,30 @@ export async function main(args) {
 
   const files = renderDocuments(version, { stub: isFixture });
 
-  const manifest = {
-    version,
-    generated: new Date().toISOString().slice(0, 10),
-    files,
-  };
-
-  const payload = await encrypt(
-    gzipSync(new TextEncoder().encode(JSON.stringify(manifest))),
-    secret,
-    { compressed: true }
-  );
-  if (isFixture) {
+  if (isFixture || validate) {
+    // Encrypted in both cases: for a validation build that is the last stage
+    // of the pipeline it exists to exercise.
+    const payload = await encrypt(
+      gzipSync(
+        new TextEncoder().encode(
+          JSON.stringify({
+            version,
+            generated: new Date().toISOString().slice(0, 10),
+            files,
+          })
+        )
+      ),
+      secret,
+      { compressed: true }
+    );
+    if (validate) {
+      const total = files.reduce((t, f) => t + f.size, 0);
+      console.log(
+        `Rendered ${files.length} documents (${Math.round(total / 1024)} KB of ` +
+          'PDF) and encrypted them. Nothing was written.'
+      );
+      return;
+    }
     mkdirSync(dirname(fixtureOut), { recursive: true });
     writeFileSync(fixtureOut, JSON.stringify(payload));
     console.log(
@@ -1367,31 +1499,14 @@ export async function main(args) {
     return;
   }
 
-  if (validate) {
-    const total = files.reduce((t, f) => t + f.size, 0);
-    console.log(
-      `Rendered ${files.length} documents (${Math.round(total / 1024)} KB of ` +
-        'PDF) and encrypted them. Nothing was written.'
-    );
-    return;
-  }
-
-  mkdirSync(OUT_DIR, { recursive: true });
-  // A throwaway build says so, in the file.
-  //
-  // Until now the only sign was a line on stdout, which meant a CI artifact
-  // and a publishable one were byte-indistinguishable to anything downstream -
-  // and the whole reason this mode exists is that its output must not be
-  // published. A release step cannot enforce a rule it cannot check, so the
-  // marker goes where the check can see it. It is written only for a throwaway
-  // build, so the real artifact is unchanged and no existing copy is
-  // invalidated by this.
-  writeFileSync(
-    OUT_FILE,
-    JSON.stringify(
-      usedThrowaway ? { ...payload, unpublishable: true } : payload
-    )
-  );
+  const bundle = await writeBundle({
+    outFile: OUT_FILE,
+    version,
+    files,
+    secret,
+    reencrypt: argv.includes('--reencrypt'),
+    throwaway: usedThrowaway,
+  });
 
   // The record of what this bundle was built from, in the clear beside it.
   //
@@ -1405,7 +1520,7 @@ export async function main(args) {
       JSON.stringify(
         {
           version,
-          generated: manifest.generated,
+          generated: bundle.generated,
           documents: files.length,
           inventory: inventoryOf(files),
           sourceFiles: sourceCount,
@@ -1436,9 +1551,13 @@ export async function main(args) {
       `  ${String(Math.round(f.size / 1024)).padStart(4)} KB  ${f.name}`
     );
   }
+  const kb = Math.round(bundle.size / 1024);
   console.log(
-    `\nEncrypted to instructors/materials.enc.json ` +
-      `(${Math.round(JSON.stringify(payload).length / 1024)} KB, PBKDF2 x${ITERATIONS.toLocaleString('en-US')})`
+    bundle.kept
+      ? `\n${rel(OUT_FILE)} already holds exactly these documents and was left ` +
+          `alone (${kb} KB).\nTo encrypt it again anyway, pass --reencrypt.`
+      : `\nEncrypted to instructors/materials.enc.json ` +
+          `(${kb} KB, PBKDF2 x${ITERATIONS.toLocaleString('en-US')})`
   );
 
   if (keepPlain) {
