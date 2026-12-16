@@ -95,13 +95,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "Editorial REVISED: the summary now says the route first runs the planet where it starts (0.15 of the separation) and then at 0.30, the teaching page opens on that baseline, and the time band moves from 5 to 7 minutes (an estimate, not timed). Redesign REVIEWED CLEAR: the audit claim that the route lacks a baseline run is refuted in D-R4-421-01 (the resolver puts run-the-default first, five resolved steps) and tests/activities.test.js pins it; no step added. Merged in #975 (e156385b0). Register D-R4-421-01. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "2ec442b487cfb27687d59e9ac4331d8af409bf7dcc3784b4b90f98bf2c9ebe6e"
     },
     {
       "id": "activity:orbital-speed/demonstration",
@@ -129,13 +129,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "Editorial REVISED: the summary now says what the demonstration assesses (the prediction and the link to equal areas; nobody measures or types) and the teaching page says what the screens are. Redesign REVIEWED CLEAR: no step changes; the demonstration stays inside the guided format and the lab (tests/activityFormats.test.js); the Library card not linking the short route is left to the Library entries (D-R4-421-01). Merged in #975 (e156385b0). Register D-R4-421-01. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "c4a87c5ba9c5ef1e622c27e7106cdc216c6aaa340c0e9c42e278ae4bd6dc7c9b"
     },
     {
       "id": "activity:orbital-speed/guided",
@@ -163,13 +163,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The slider only draws an ellipse in its own panel, so no step can re-measure at e = 0.7: the closing transfer is now a question answered by explanation and says so, the opening step says what the slider shapes, the equal-area wedges move last (the lesson holds them back until after the explanation), and the summary no longer claims a controlled two-orbit comparison. Merged in #975 (e156385b0). Register D-R4-421-01. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "6022bed5278b9807b987d4ed1ebb891bffe453666f835c6d1f8e1792f8bb9768"
     },
     {
       "id": "activity:orbital-speed/lab",
@@ -197,13 +197,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The lab keeps its ending (what-newton-added, where-kepler-s-version-breaks), because the read step states the Newton form and when it matters, and the text no longer claims a two-orbit comparison no step makes; the controlled-comparison step is replaced by the slider step and the third-law steps are named as left out. Time band 50 to 45 minutes (an estimate, not timed). Merged in #975 (e156385b0). Register D-R4-421-01. The register says the lab was walked in a browser and points to a pull request body that does not record the walk, so no walk is on record and the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "afa9224f158d4588c17a44856b47c34328412a9697c4ad8afdc4ae637da04836"
     },
     {
       "id": "activity:orbital-speed/route",
@@ -231,13 +231,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The closing now claims only the speed ratio (no computed v x r field), the summary says what the route assesses, and the time band moves from 5 to 10 minutes (an estimate, not timed); the teaching page and its timing sentence follow. Merged in #975 (e156385b0). Register D-R4-421-01. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "edd9cb887b4a78f36e67f868755317e8f605363bf90c3b4a0800cc1b730ad2cb"
     },
     {
       "id": "activity:star-sizes/route",
@@ -255,7 +255,13 @@
       "audit": null,
       "scene_class": null,
       "limits": null,
-      "open_items": [],
+      "open_items": [
+        {
+          "ref": "D-R4-421-01",
+          "owner": 421,
+          "note": "The lesson has no step asking which of temperature, luminosity and radius is measured and which derived, and an activity may not add one; the objective now names what the route does. Left for the lesson's owner."
+        }
+      ],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
@@ -265,13 +271,18 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The route gains the-two-axes, objective 2 names what the route does and the intro says what it does not ask, and the time band moves from 4 to 6 minutes (an estimate, not timed). Merged in #975 (e156385b0). Register D-R4-421-01. No walk is recorded, so the walk is NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "the-two-axes",
+          "change": "INSERT: the diagram step the sideways step reads, so the cursor is not moved along an axis nobody was shown."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "77b2412119c0f69fbc6443bf79abc924c4fbd018de5ac358ff5550a06cc477ab"
     },
     {
       "id": "course:astronomy-semester",
@@ -299,13 +310,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #975 (e156385b0). Register D-R4-424-01 to -03. Readings are titled as readings, the 21 lesson items revised since 1.0.0 are re-pinned, the dataset items carry a task and a question (both languages) and the course is 1.1.0; no item names a retired lesson. D-R4-424-02 records the reading load for the maintainer, nothing changed. Sizes: D-R4-424-03. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "4c751f00454530542b59ae5f14269d1144ecf17550ec3ad3ea95e5b92fafb241"
     },
     {
       "id": "course:intro-astronomy",
@@ -333,13 +344,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #975 (e156385b0). Register D-R4-424-01 to -03. Readings are titled as readings, the dataset items carry a task and a question (both languages), the lessons revised since 1.0.0 are re-pinned and the course is 1.1.0; no item names a retired lesson. D-R4-424-02 records the reading load for the maintainer, nothing changed. Sizes: D-R4-424-03. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "84319f4422271b54c04fcc0e78839632cb832fd19b1e970389f2215e22662859"
     },
     {
       "id": "course:observing-lab",
@@ -367,13 +378,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01, -02 and -05. The six dataset items carry a task, a question and the title of the Observatory investigation that teaches it (outcome B of D-R4-425-01: no format change, a clickable link is the maintainer's to take), the readings are titled as readings, and the course moves 1.1.0 to 1.2.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "b2be86e3b92b4318f82a3617ebb0caf31f38e40df5126e5e47a6f965d5fd8d3b"
     },
     {
       "id": "course:solar-system-and-the-sun",
@@ -401,13 +412,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #975 (e156385b0). Register D-R4-424-01 to -03. The nine readings are titled as readings, the 9 lesson items revised since 1.0.0 are re-pinned and the course is 1.1.0; no item names a retired lesson. D-R4-424-02 records the reading load for the maintainer, nothing changed. Sizes: D-R4-424-03. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 975,
+      "hash": "99a21d2c9762309b8755ea7959790410b4fd370210538cb17bed474284f52826"
     },
     {
       "id": "course:stellar-astrophysics",
@@ -435,13 +446,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-02 and -05. Four items on retired ids leave (the survivors are already in the course), the readings are titled as readings and corrected where a note contradicted its course, and the course moves 1.0.0 to 2.0.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "01d05796c8883f292900e35f9ac571db8ffa12ed559976eb87385e2c180a6f2e"
     },
     {
       "id": "course:upper-level-modules",
@@ -469,13 +480,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01 to -05. One item on a retired id leaves, one is re-pointed to a-universe-of-stars, the three dataset items carry a task and a question, the windows, budgets and libration note agrees with the unit beside it (D-R4-425-03), and the course moves 1.7.0 to 2.0.0. D-R4-425-04 records for the maintainer that the guides stay optional, nothing changed. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "d221efd8d6255c53bb9c1abd15bbd12de6b92cb95bbc7b4126e01d93efe37b2d"
     },
     {
       "id": "experiment:binary-planet-lab",
@@ -503,13 +514,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The lab opens on a one-sentence question and a look-for line (both languages) and a first run that works: first run 0.05 to 0.4 (8 values, 10000 units, mean distance to the primary). One function serves the lab choice, Use the first run and the address, and an optional What do you expect line is kept in the downloaded result only; the Library summary is now the question. The outcome and deflection observable is DEFERRED by the maintainer decision of 2026-12-12 recorded in D-R4-422P-02 (build it only if byte-free; it is not), so the lab stays REVISED, not closed on that point. Sizes measured in D-R4-422P-01 and -03 (Node 22, Linux, local). Merged in #981 (b5c15f957). Register D-R4-422P-01 to -03. No walk is recorded (the register names an end-to-end spec on the sources and on dist/, axe clean, not a phone or keyboard walk), so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "d846233a3fffea0ff2c292ea0f225c123a087dee4eccf9c670e7dc0ccc7af2ce"
     },
     {
       "id": "experiment:circumbinary-planet-lab",
@@ -537,13 +548,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The lab opens on a one-sentence question and a look-for line (both languages) and a first run that works: first run 2 to 5 (7 values, 60000 units). One function serves the lab choice, Use the first run and the address, and an optional What do you expect line is kept in the downloaded result only; the Library summary is now the question. The outcome and deflection observable is DEFERRED by the maintainer decision of 2026-12-12 recorded in D-R4-422P-02 (build it only if byte-free; it is not), so the lab stays REVISED, not closed on that point. Sizes measured in D-R4-422P-01 and -03 (Node 22, Linux, local). Merged in #981 (b5c15f957). Register D-R4-422P-01 to -03. No walk is recorded (the register names an end-to-end spec on the sources and on dist/, axe clean, not a phone or keyboard walk), so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "1acd62fa95d3c1550dd374ddb62201a7e84a4dae3e0215dd3b0d6f8a7e84c551"
     },
     {
       "id": "experiment:gravity-assist-heliocentric",
@@ -571,13 +582,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The lab opens on a one-sentence question and a look-for line (both languages) and a first run that works: first run 10 to 40 (7 values, 300 units, mean speed), and a guided sweep written for what the page measures (predict, sweep, repeat at the finest step, choose what the two tables show). One function serves the lab choice, Use the first run and the address, and an optional What do you expect line is kept in the downloaded result only; the Library summary is now the question. The outcome and deflection observable is DEFERRED by the maintainer decision of 2026-12-12 recorded in D-R4-422P-02 (build it only if byte-free; it is not), so the lab stays REVISED, not closed on that point. Sizes measured in D-R4-422P-01 and -03 (Node 22, Linux, local). Merged in #981 (b5c15f957). Register D-R4-422P-01 to -03. No walk is recorded (the register names an end-to-end spec on the sources and on dist/, axe clean, not a phone or keyboard walk), so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "c38f05d02d729592ca309d6567d9478e8f998c770fb3a0b4b3e49fa94f250edb"
     },
     {
       "id": "experiment:gravity-assist-lab",
@@ -605,13 +616,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The lab opens on a one-sentence question and a look-for line (both languages) and a first run that works: first run, impact parameter -90 to 90 (8 values, 26000 units, mean speed). One function serves the lab choice, Use the first run and the address, and an optional What do you expect line is kept in the downloaded result only; the Library summary is now the question. The outcome and deflection observable is DEFERRED by the maintainer decision of 2026-12-12 recorded in D-R4-422P-02 (build it only if byte-free; it is not), so the lab stays REVISED, not closed on that point. Sizes measured in D-R4-422P-01 and -03 (Node 22, Linux, local). Merged in #981 (b5c15f957). Register D-R4-422P-01 to -03. No walk is recorded (the register names an end-to-end spec on the sources and on dist/, axe clean, not a phone or keyboard walk), so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 981,
+      "hash": "d03434cd2bcd36c9f80fda328b724c1442ffce3cec0befc5d449caf573a3cb86"
     },
     {
       "id": "investigation:a-binary-stars-orbit",
@@ -5000,13 +5011,7 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R10-274-04",
-          "owner": 419,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
-        }
-      ],
+      "open_items": [],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
@@ -5016,13 +5021,26 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG: the intro no longer says the orbit is inclined 65 degrees and names it as the kernel reference case R6 before the student has read it, and it states the wait (about 12 seconds at x256). One closing reflection is added and the step that reads the peak asks what limits the reading. Kernel, targets and tolerances unchanged. Merged in #985 (7cfb52df1). Register D-R4-419-01. No phone or keyboard walk is recorded for this row (a browser check of the tilts link to the Kozai guide is named in the register, with no viewport or result), so the walk is NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "intro",
+          "change": "REWORD: the inclination is no longer stated before the student reads it, and the wait is stated."
+        },
+        {
+          "sid": "e-peak",
+          "change": "REWORD: the step asks what limits the reading."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "fca4e785fed9f76f559b1bd00ea6e30104de1d1ef05d1b01d2c8904b9eb669a8"
     },
     {
       "id": "investigation:l3-mutual",
@@ -5188,13 +5206,7 @@
       "audit": "STRONG",
       "scene_class": null,
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R10-274-04",
-          "owner": 419,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
-        }
-      ],
+      "open_items": [],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
@@ -5204,13 +5216,26 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG: the prediction and its options no longer say the angle starts at 0, and the intro, summary and window text no longer say how many swings the window holds. The amplitude step asks what limits the reading and one closing reflection is added; no libration figure is named in it. Kernel, targets and tolerances unchanged. Merged in #985 (7cfb52df1). Register D-R4-419-01. No phone or keyboard walk is recorded for this row (a browser check of the tilts link to the Kozai guide is named in the register, with no viewport or result), so the walk is NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "predict",
+          "change": "REWORD: the prediction and its options no longer state the starting angle."
+        },
+        {
+          "sid": "amplitude",
+          "change": "REWORD: the step asks what limits the reading."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "5c9f333413d61d9ceb2e1c135e3345ecf64f94e3c086526272d2e30f0d7ab387"
     },
     {
       "id": "investigation:l3-seen",
@@ -5298,13 +5323,7 @@
       "audit": "FOCUSED",
       "scene_class": null,
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R10-274-04",
-          "owner": 419,
-          "note": "Written reflection step missing in eleven of the twelve 3-D and mission guides; no uncertainty asked on a measured value"
-        }
-      ],
+      "open_items": [],
       "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
@@ -5314,13 +5333,30 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the guide repeated the Kozai guide, asking the same arithmetic on the kept moments. The two arithmetic steps (kept, predicted) are retired with no successor here (a saved answer under either id stays in the record and is listed as answered in an earlier version; the curriculum moves 1.3.0 to 1.4.0), the step that reads the peak asks what limits the reading, and the guide ends with one reflection and a read step that links to the Kozai guide. Merged in #985 (7cfb52df1). Register D-R4-419-01. No phone or keyboard walk is recorded for this row (a browser check of the tilts link to the Kozai guide is named in the register, with no viewport or result), so the walk is NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "kept, predicted",
+          "change": "RETIRE: the arithmetic on the kept moments belongs to l3-kozai; no successor in this guide."
+        },
+        {
+          "sid": "mutual-peak",
+          "change": "REWORD: the step asks what limits the reading."
+        },
+        {
+          "sid": "reflect",
+          "change": "INSERT: the one closing written reflection."
+        },
+        {
+          "sid": "to-kozai",
+          "change": "INSERT: a read step that links to l3-kozai."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "7ea8cf0cac0c3cd843e37b6f8cba6bc7e554371089f4e348833fc3f827b4af08"
     },
     {
       "id": "investigation:lagrange-points",
@@ -14189,13 +14225,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVIEWED CLEAR",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "The Library entry is unchanged; it keeps the three variable-star listings that Light and stars no longer repeats, so no investigation is unplaced (D-R4-426P-02). Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "8d773306fa459a550d5cd177a12cdb619c0bdb99f60732e41aadda942c736cc6"
     },
     {
       "id": "sequence:gravity-and-orbits",
@@ -14223,13 +14259,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The sequence ends with integrators-in-practice (online only, about 19 MB, the lesson's own figure) and the blurb says so. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "53b4b9a051afd2fd4b84f4775c9a475036c3350a0c74975b4bc5e10692ae5494"
     },
     {
       "id": "sequence:light-and-stars",
@@ -14257,13 +14293,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Drops the three variable-star repeats (leavitts-law, the-metallicity-term, which-kind-of-variable), which Galaxies and the universe holds after the pulsation lesson; the blurb points there (21 entries to 18 in the checked tests). Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "f9ff1370bb97178ff988982548b2df4ef79d4c81f6e2a1eb320b60b5dee47e19"
     },
     {
       "id": "sequence:observatory-exoplanet",
@@ -14291,13 +14327,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVIEWED CLEAR",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "The Library entry is unchanged; its one uncovered edge was closed in tools/library-curation.json (exo-planet lists exo-fit), not in the sequence. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "5cc92dd3a6a7299e4e543f6c0f8cbd72887798f8e44bfc05a161fc858ad48e80"
     },
     {
       "id": "sequence:observatory-populations",
@@ -14325,13 +14361,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVIEWED CLEAR",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "The Library entry is unchanged; its one uncovered edge was closed in tools/library-curation.json (pop-variable lists pop-spectra), not in the sequence. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "8c271d87368ce504dda3a5ac144e92996427b9528c50a1ca4933acff563541a4"
     },
     {
       "id": "sequence:observing-and-instruments",
@@ -14359,13 +14395,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Drops design-the-schedule (its prerequisites are in Observing and measuring). Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "aa69f74cb863a51490adb1a32e696cf069e9201f4bcf396cfdb78c6f170da4ef"
     },
     {
       "id": "sequence:observing-and-measuring",
@@ -14393,13 +14429,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Comes after Light and stars too and gains radial-velocity and detect-this-planet before design-the-schedule and twelve-nights. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "50a9d8e750cb9fb5b9ed0d5f7c527a0e94b26bc4e712d2976d31a066b6edde8c"
     },
     {
       "id": "sequence:planets-and-exoplanets",
@@ -14427,13 +14463,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Keeps its exoplanet items only (and goldilocks-question and phases-and-albedo), and now comes after Planets and the Sun and The sky. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "b86ad93672b918f00657c7be21b158d2e31891ae172ef5b7878e57d16020e5e8"
     },
     {
       "id": "sequence:planets-and-the-sun",
@@ -14461,13 +14497,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Drops goldilocks-question and weighing-jupiter (their prerequisites are in other sequences, where they stay) and the blurb is shortened. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "4536f4114b7ff5b20d9162266651ebb020f38ed4f22b7df22b1fb41f17cd7825"
     },
     {
       "id": "sequence:spaceflight-and-the-3d-sky",
@@ -14495,13 +14531,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The 3-D guide l3-eclipse comes before l3-seen, and l3-seen lists it as a prerequisite; the blurb is shortened. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "32afae75f6716cf8d3ae5afae01960bd53e80ab1a0e611efef3d9c299dd76002"
     },
     {
       "id": "sequence:the-sky",
@@ -14529,13 +14565,13 @@
         "L5": ""
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "editorial": "REVIEWED CLEAR",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "The Library entry (members, order, prerequisites, blurb) is unchanged by D-R4-426P-01; the edge check covers it and finds no uncovered edge. Merged in #985 (7cfb52df1). Register D-R4-426P-01 and -02; tests/sequenceEdges.test.js holds the uncovered edges of all eleven sequences at zero. No walk is recorded, so the walk is NOT RUN.",
       "step_revisions": [],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 985,
+      "hash": "ac3a1537ec54f3efc0d65e99c72d150200e6368b4bcd4d4a0a7ed3e1a14cae49"
     }
   ],
   "scenarios": [
