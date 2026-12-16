@@ -4116,13 +4116,17 @@
   }
   .inv-probe-title {
     margin: 0 0 var(--space-2);
-    /* It is a <summary> where the objects list folds: a 24 px target (2.5.8). */
-    min-height: 24px;
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
+  }
+  /* Where the objects list folds it is a <summary>: a 24 px target (2.5.8),
+     with the 8 px below it taken into the target so the panel is no taller. */
+  summary.inv-probe-title {
+    min-height: 24px;
+    margin-bottom: 0;
   }
   .inv-probe {
     display: grid;
