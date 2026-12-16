@@ -65,7 +65,6 @@ export const EN_DETECTOR = {
   'detW.s.preset.moon': 'Under the moon',
   'detW.s.axisT': 'exposure, seconds',
   'detW.s.axisSnr': 'signal-to-noise',
-  'detW.s.t.ideal': 'signal-to-noise from the star’s own photons alone',
   'detW.s.source':
     'Calculated: a 0.4 m telescope (30 percent obstructed), 0.55 of the light reaching the detector, 1 arcsecond pixels, read noise 8 electrons, dark current 0.1 electron a second a pixel',
   'detW.s.row.rate': 'Star, all of its light',
@@ -113,8 +112,6 @@ export const EN_DETECTOR = {
   'detW.d.axisT': 'time since the first frame, days',
   'detW.d.axisInst': 'instrumental magnitude (brighter is up)',
   'detW.d.axisDiff': 'magnitude difference (brighter is up)',
-  'detW.d.t.sigma': 'uncertainty (mag)',
-  'detW.d.t.sine': 'The best sine',
   'detW.d.source':
     'Synthetic: forty frames from a forward model of a CCD, a variable star that varies as a sine, and a cloud that wanders',
   'detW.d.row.frames': 'Frames',

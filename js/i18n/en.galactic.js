@@ -73,11 +73,6 @@ export const EN_GALACTIC = {
   'galW.rd.axisY': '4.74 μ_l × … km/s/kpc',
   'galW.rd.axisR': 'distance from the center, kpc',
   'galW.rd.axisV': 'circular speed, km/s',
-  'galW.rd.table.total': 'model speed, km/s',
-  'galW.rd.table.visible': 'model speed of the stars and gas, km/s',
-  'galW.rd.table.halo': 'model speed of the halo, km/s',
-  'galW.table.err': 'uncertainty',
-  'galW.table.curve': 'The curve as drawn',
   'galW.rd.value.oort':
     'Measured: Gaia DR3 proper motions, fitted for A, B and the Sun’s motion together',
   'galW.rd.row.n': 'Stars used',
@@ -119,7 +114,6 @@ export const EN_GALACTIC = {
   'galW.cm.axisPmDec': 'in declination, mas/yr',
   'galW.cm.axisC': 'BP − RP, color',
   'galW.cm.axisG': 'G magnitude (brighter up)',
-  'galW.cm.table.member': 'drawn as a member (1 yes, 0 no)',
   'galW.cm.value.source':
     'Measured: Gaia DR3 astrometry and photometry (ESA/Gaia/DPAC). The membership is a model fit.',
   'galW.cm.row.n': 'Stars in the table',

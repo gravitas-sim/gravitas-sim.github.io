@@ -252,14 +252,7 @@ export const NEVER_PRECACHED = [
   // service worker after that, not installed (the first-visit tier is at its
   // data-budget ceiling and the idle tier has no room). The plot component
   // they draw with is installed already.
-  /^js\/investigations\/(plotView|pointing|toolPointer)\.js$/,
-  // The table of what an instrument draws and the press and arrow keys on a
-  // canvas that can be pointed at: fetched when a chart's disclosure opens or a
-  // step opens an instrument that declares `pick`, and kept by the service
-  // worker after that, not installed (the first-visit tier is at its
-  // data-budget ceiling). Offline before a first online use the tables are
-  // absent and the sliders are the way to move the stellar instruments.
-  /^js\/plot\/seriesTable\.js$/,
+  /^js\/investigations\/(plotView|pointing)\.js$/,
   // The deeper steps of Kepler's Laws and their Spanish: fetched when a student
   // opens a deeper level and kept by the service worker after that, not
   // installed (the first-visit tier is at its data-budget ceiling after the
@@ -756,6 +749,15 @@ export const IDLE_TIER = [
     // (Prompt 173) is js/instructor*.js and its words are one catalog fragment
     // per language, which only that page reads.
     /^(js\/authoring\/instructorSchema\.js|js\/instructor[A-Za-z]*\.js|js\/submissionReview\.js|js\/data\/instructor[A-Za-z.]*\.js|js\/i18n\/(en|es)\.classSummary\.js)$/,
+  ],
+  [
+    // The table of what an instrument draws, its words, and the press and
+    // arrow keys on a canvas that can be pointed at: fetched when a table
+    // disclosure opens or a step opens an instrument that declares `pick`.
+    // Idle, not first visit: after the idle install an offline lesson keeps
+    // both; before it, an offline first visit has the sliders and the readout.
+    'instrument tables and pointing',
+    /^(js\/plot\/seriesTable\.js|js\/investigations\/toolPointer\.js|js\/i18n\/(en|es)\.tablewords\.js)$/,
   ],
   ['three.js', /^vendor\/three\//],
   [

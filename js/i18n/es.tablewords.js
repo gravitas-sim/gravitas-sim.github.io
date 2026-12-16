@@ -1,0 +1,96 @@
+// =============================================================================
+// The words of the tables the lesson instruments offer, in Spanish
+// -----------------------------------------------------------------------------
+// Registered by js/plot/seriesTable.js, which is fetched when a table
+// disclosure opens; the instruments read them only from their table hooks.
+// =============================================================================
+
+export const ES_TABLEWORDS = {
+  'claimW.m.col.k': 'Número de marca',
+  'claimW.m.col.x': 'x (píxeles)',
+  'claimW.m.col.y': 'y (píxeles)',
+  'cosW.d.t.curve': 'La curva con los ajustes actuales',
+  'detW.s.t.ideal': 'señal a ruido solo con los fotones de la propia estrella',
+  'detW.d.t.sigma': 'incertidumbre (mag)',
+  'detW.d.t.sine': 'La mejor sinusoide',
+  'fxW.t.curve': 'La respuesta declarada',
+  'galW.rd.table.total': 'rapidez del modelo, km/s',
+  'galW.rd.table.visible': 'rapidez del modelo de las estrellas y el gas, km/s',
+  'galW.rd.table.halo': 'rapidez del modelo del halo, km/s',
+  'galW.table.err': 'incertidumbre',
+  'galW.table.curve': 'La curva dibujada',
+  'galW.cm.table.member': 'dibujada como miembro (1 sí, 0 no)',
+  'imgW.table.fit': 'la trayectoria ajustada, como se dibuja',
+  'imgW.table.epoch': 'número de época, como se rotula en la imagen',
+  'imgW.table.east': 'desplazamiento al este, {unit}',
+  'imgW.table.north': 'desplazamiento al norte, {unit}',
+  'imgW.table.lo': 'extremo inferior del intervalo del 68 por ciento',
+  'imgW.table.hi': 'extremo superior del intervalo del 68 por ciento',
+  'lightW.table.curve':
+    'La curva de Planck dibujada, como fracción de su propio máximo',
+  'lightW.table.fraction': 'fracción del máximo de la curva',
+  'lightW.table.band': 'La banda {band} con que se mide el color',
+  'lightW.table.response': 'respuesta',
+  'lightW.kf.table.cloud': 'cuerpo negro de la propia nube, a la misma escala',
+  'skyW.table.hour': 'Horas después del mediodía, UT',
+  'skyW.table.sun': 'Altura del Sol (°)',
+  'skyW.table.alt': 'Altura de la estrella (°)',
+  'skyW.table.alt0': 'Altura de la estrella la primera noche (°)',
+  'skyW.table.day': 'Días después del 1 de enero de 2025',
+  'skyW.table.since': 'Días desde el inicio del semestre',
+  'skyW.table.ut': 'Horas después de las 0 h UT de la fecha',
+  'skyW.table.ok': 'Celdas dibujadas en verde (1 = dibujada): utilizable',
+  'skyW.table.moon':
+    'Celdas dibujadas en naranja (1 = dibujada): demasiado cerca de la Luna',
+  'skyW.table.low':
+    'Celdas dibujadas en gris tenue (1 = dibujada): sobre el horizonte pero demasiado baja',
+  'sbW.table.half': 'Semianchura de la ventana (UA)',
+  'specW.table.sigma': '1 sigma (nm)',
+  'svyW.table.all': 'todas las estrellas de la muestra',
+  'svyW.table.from': 'la capa empieza, pc',
+  'svyW.table.to': 'la capa termina, pc',
+  'svyW.table.brighter': 'las contadas más brillantes en, mag',
+  'svyW.table.model': 'el modelo de completitud',
+  'svyW.table.share': 'la parte contada, magnitudes con al menos 15 estrellas',
+  'svyW.table.up': 'extremo superior de la barra, log₁₀',
+  'svyW.table.down': 'extremo inferior de la barra, log₁₀',
+  'varW.table.since': 'tiempo, días después de BTJD {t0}',
+  'varW.table.fit': 'la curva ajustada a los puntos, en dos ciclos',
+  'binW.t.trails':
+    'Posiciones a lo largo de las dos estelas, UA desde el baricentro',
+  'binW.t.col': '{name}, {axis} (UA)',
+  'binW.t.a': 'Estrella A',
+  'binW.t.b': 'Estrella B',
+  'binW.t.star': 'Estrella',
+  'binW.t.planet': 'Planeta',
+  'binW.t.companion': 'Compañera',
+  'binW.t.year': 'Año',
+  'binW.t.sirius':
+    'Posiciones de la compañera tenue respecto a la estrella brillante, UA',
+  'energyW.t.path':
+    'La trayectoria dibujada hasta ahora, km desde el centro del planeta',
+  'energyW.t.time': 'Tiempo desde el lanzamiento (s)',
+  'energyW.t.x': 'x (km)',
+  'energyW.t.y': 'y (km)',
+  'energyW.t.bars': 'Las tres barras (MJ por kg)',
+  'energyW.t.pe': 'Energía de posición',
+  'energyW.t.history':
+    'Las tres energías como se dibujan, de la más antigua a la más reciente, en las unidades propias de la simulación',
+  'energyW.t.sample': 'Muestra',
+  'energyW.t.escapes':
+    'Velocidad de escape desde cada cuerpo a esta distancia inicial',
+  'energyW.t.escape': 'Velocidad de escape desde {body} (km/s)',
+  // --- El cuaderno de pruebas --------------------------------------------------
+  'transitW.table.flat': 'El nivel sin atmósfera (la línea discontinua)',
+  'specW.table.from': 'longitud de onda desde {from} Å (Å)',
+  'specW.table.band': 'La banda sombreada de {feature}: sus dos bordes',
+  'obsW.table.dark': 'Cuándo está oscura cada noche, astronómicamente',
+  'obsW.table.usable': 'Cuándo se puede usar el objetivo cada noche',
+  'obsW.table.visits': 'Las doce visitas',
+  'obsW.table.window': 'La ventana espectral de las doce visitas',
+  'obsW.table.night': 'noche (la fila en que se dibuja)',
+  'obsW.table.opens': 'empieza, horas desde la medianoche local',
+  'obsW.table.closes': 'termina, horas desde la medianoche local',
+  'obsW.table.visit': 'hora de la visita, horas desde la medianoche local',
+  'obsW.table.power': 'potencia de la ventana espectral',
+};

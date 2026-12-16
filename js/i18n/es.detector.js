@@ -65,7 +65,6 @@ export const ES_DETECTOR = {
   'detW.s.preset.moon': 'Bajo la Luna',
   'detW.s.axisT': 'exposición, segundos',
   'detW.s.axisSnr': 'señal a ruido',
-  'detW.s.t.ideal': 'señal a ruido solo con los fotones de la propia estrella',
   'detW.s.source':
     'Calculado: un telescopio de 0,4 m (30 por ciento obstruido), 0,55 de la luz llega al detector, píxeles de 1 segundo de arco, ruido de lectura de 8 electrones, corriente oscura de 0,1 electrón por segundo y píxel',
   'detW.s.row.rate': 'Estrella, toda su luz',
@@ -113,8 +112,6 @@ export const ES_DETECTOR = {
   'detW.d.axisT': 'tiempo desde la primera imagen, días',
   'detW.d.axisInst': 'magnitud instrumental (más brillante es arriba)',
   'detW.d.axisDiff': 'diferencia de magnitud (más brillante es arriba)',
-  'detW.d.t.sigma': 'incertidumbre (mag)',
-  'detW.d.t.sine': 'La mejor sinusoide',
   'detW.d.source':
     'Sintético: cuarenta imágenes de un modelo directo de un CCD, una estrella variable que varía como un seno y una nube que cambia',
   'detW.d.row.frames': 'Imágenes',

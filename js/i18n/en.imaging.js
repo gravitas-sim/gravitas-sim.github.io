@@ -184,12 +184,6 @@ export const EN_IMAGING = {
   'imgW.c.note':
     'Stars of known brightness are added to a copy of the same frame, the detector looks again, and the share it finds, by magnitude, is the completeness of this search of this frame. Magnitudes here are instrumental: minus 2.5 times the logarithm of the electrons a second, so a smaller number is brighter.',
   'imgW.c.legend': 'share found · 68 percent interval',
-  'imgW.table.fit': 'the fitted track, as drawn',
-  'imgW.table.epoch': 'epoch number, as labeled on the picture',
-  'imgW.table.east': 'east offset, {unit}',
-  'imgW.table.north': 'north offset, {unit}',
-  'imgW.table.lo': 'lower end of the 68 percent interval',
-  'imgW.table.hi': 'upper end of the 68 percent interval',
   'imgW.c.axis': 'instrumental magnitude (brighter to the left)',
   'imgW.c.control.sigma': 'Threshold',
   'imgW.c.control.width': 'Width of added stars',

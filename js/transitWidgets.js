@@ -15,9 +15,7 @@
 
 import { fixed, grouped, withUnit } from './format.js';
 import { token, surface } from './widgetCanvas.js';
-import { t, registerMessages } from './i18n/index.js';
-import { EN_TABLES } from './i18n/en.tables.js';
-import { ES_TABLES } from './i18n/es.tables.js';
+import { t } from './i18n/index.js';
 
 // This family's labels are in the deferred half of the catalog. Registered
 // from here as well as from js/widgets.js, because a lesson, a share link, an
@@ -25,9 +23,6 @@ import { ES_TABLES } from './i18n/es.tables.js';
 // through the registry - and a readout that prints its own message ids because
 // of who called it is a bug in the widget, not in the caller.
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
-
-registerMessages('en', EN_TABLES);
-registerMessages('es', ES_TABLES);
 
 ensureDeferredMessages().catch(() => {});
 

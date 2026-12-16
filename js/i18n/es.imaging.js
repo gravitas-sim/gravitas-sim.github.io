@@ -189,12 +189,6 @@ export const ES_IMAGING = {
   'imgW.c.note':
     'Se añaden estrellas de brillo conocido a una copia del mismo cuadro, el detector vuelve a mirar, y la proporción que halla, por magnitud, es la completitud de esta búsqueda en este cuadro. Las magnitudes son instrumentales: menos 2,5 por el logaritmo de los electrones por segundo, así que un número menor es más brillante.',
   'imgW.c.legend': 'proporción hallada · intervalo del 68 por ciento',
-  'imgW.table.fit': 'la trayectoria ajustada, como se dibuja',
-  'imgW.table.epoch': 'número de época, como se rotula en la imagen',
-  'imgW.table.east': 'desplazamiento al este, {unit}',
-  'imgW.table.north': 'desplazamiento al norte, {unit}',
-  'imgW.table.lo': 'extremo inferior del intervalo del 68 por ciento',
-  'imgW.table.hi': 'extremo superior del intervalo del 68 por ciento',
   'imgW.c.axis': 'magnitud instrumental (más brillante a la izquierda)',
   'imgW.c.control.sigma': 'Umbral',
   'imgW.c.control.width': 'Ancho de las añadidas',

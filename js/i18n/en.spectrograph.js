@@ -162,5 +162,4 @@ export const EN_SPECTROGRAPH = {
   'specObs.a':
     'A constant resolving power across the line and a Gaussian line-spread function; a straight continuum under the line; pixels as the file gives them (a spectrum resampled by the pipeline has correlated pixels, so the uncertainty is a lower bound).',
   'specObs.plot': 'The spectrum around the line with the fitted profile',
-  'specW.table.sigma': '1 sigma (nm)',
 };

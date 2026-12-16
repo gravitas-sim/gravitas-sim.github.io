@@ -90,12 +90,4 @@ export const ES_SURVEY = {
   'svyW.k.row.fix10': 'corregida, parte de la verdad (± Poisson)',
   'svyW.k.row.cat10': 'corregida con las magnitudes del propio catálogo',
   'svyW.k.value.fix': '{r} ± {e}',
-  'svyW.table.all': 'todas las estrellas de la muestra',
-  'svyW.table.from': 'la capa empieza, pc',
-  'svyW.table.to': 'la capa termina, pc',
-  'svyW.table.brighter': 'las contadas más brillantes en, mag',
-  'svyW.table.model': 'el modelo de completitud',
-  'svyW.table.share': 'la parte contada, magnitudes con al menos 15 estrellas',
-  'svyW.table.up': 'extremo superior de la barra, log₁₀',
-  'svyW.table.down': 'extremo inferior de la barra, log₁₀',
 };

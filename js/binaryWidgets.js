@@ -23,18 +23,13 @@ import {
   MONO,
   TYPE,
 } from './widgetCanvas.js';
-import { t, registerMessages } from './i18n/index.js';
-import { EN_TABLES } from './i18n/en.tables.js';
-import { ES_TABLES } from './i18n/es.tables.js';
+import { t } from './i18n/index.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them, because a
 // lesson, a share link, an authoring preview or a test can import this file
 // directly and never reach the registry.
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
 import { captureToNotebook } from './widgetRuntime.js';
-
-registerMessages('en', EN_TABLES);
-registerMessages('es', ES_TABLES);
 
 ensureDeferredMessages().catch(() => {});
 

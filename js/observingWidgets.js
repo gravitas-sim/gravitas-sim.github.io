@@ -41,13 +41,8 @@
 import { julianDate, localMidnight, observingRun } from './observingWindow.js';
 import { formatEpochList, spectralWindow } from './rvSchedule.js';
 import { MONO, surface, token, typeAt } from './widgetCanvas.js';
-import { t, registerMessages } from './i18n/index.js';
-import { EN_OBSERVING } from './i18n/en.observing.js';
-import { ES_OBSERVING } from './i18n/es.observing.js';
+import { t } from './i18n/index.js';
 import { fixed } from './format.js';
-
-registerMessages('en', EN_OBSERVING);
-registerMessages('es', ES_OBSERVING);
 
 /**
  * La Silla. Chosen because it is where HARPS is and because the target the

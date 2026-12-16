@@ -40,9 +40,7 @@
 // =============================================================================
 
 import { grouped } from './format.js';
-import { t, registerMessages } from './i18n/index.js';
-import { EN_TABLES } from './i18n/en.tables.js';
-import { ES_TABLES } from './i18n/es.tables.js';
+import { t } from './i18n/index.js';
 import { loadBuiltin } from './platform/resolver.js';
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
 
@@ -61,9 +59,6 @@ import {
   bandDepth,
   vacuumToAir,
 } from './stellar/spectrumIndex.js';
-
-registerMessages('en', EN_TABLES);
-registerMessages('es', ES_TABLES);
 
 // -----------------------------------------------------------------------------
 // The data, when it arrives

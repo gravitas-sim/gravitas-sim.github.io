@@ -165,5 +165,4 @@ export const ES_SPECTROGRAPH = {
   'specObs.a':
     'Un poder de resolución constante a lo largo de la línea y una función de dispersión gaussiana; un continuo recto bajo la línea; píxeles tal como los da el archivo (un espectro remuestreado por la cadena de reducción tiene píxeles correlacionados, así que la incertidumbre es una cota inferior).',
   'specObs.plot': 'El espectro alrededor de la línea con el perfil ajustado',
-  'specW.table.sigma': '1 sigma (nm)',
 };

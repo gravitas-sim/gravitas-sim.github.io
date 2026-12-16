@@ -136,14 +136,4 @@ export const EN_SKY = {
   'skyW.row.key': 'How a star counts as usable',
   'skyW.plan.key':
     'inside the astronomical dark, airmass at or below the limit, and at least the least distance from the Moon whenever the Moon is up',
-  'skyW.table.hour': 'Hours after noon, UT',
-  'skyW.table.sun': 'Altitude of the Sun (°)',
-  'skyW.table.alt': 'Altitude of the star (°)',
-  'skyW.table.alt0': 'Altitude of the star on the first night (°)',
-  'skyW.table.day': 'Days after 1 January 2025',
-  'skyW.table.since': 'Days from the start of the half year',
-  'skyW.table.ut': 'Hours after 0h UT on the date',
-  'skyW.table.ok': 'Cells drawn green (1 = drawn): usable',
-  'skyW.table.moon': 'Cells drawn orange (1 = drawn): too near the Moon',
-  'skyW.table.low': 'Cells drawn faint gray (1 = drawn): up but too low',
 };

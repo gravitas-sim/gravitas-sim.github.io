@@ -1208,7 +1208,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "c299049a7a9e3273d97132d9fb1a66fa5bfad88a72b992fdbb9594d7e52f7302"
+      "hash": "a5269ee35c67b75a6f7b9fe3ab11ca723888c29741e4d996c2a12814f6aeb914"
     },
     {
       "id": "investigation:a-variable-star-from-frames",
@@ -6742,7 +6742,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "67320250e4deb7cee06e9a3273b5fd5691cefa8506f51150f949f0104511dc24"
+      "hash": "8f2fadb6c04d21e5a868c38112ad9c173666f75d74a78fc36bebb068c492fa91"
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -10578,7 +10578,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "003d37f6ba58331b395566df35a5a11a09a9f1fbb911c5e318ed52bea159913b"
+      "hash": "54a905a53873ad474d02bbde92afde67c0f0740cc5c31513aba2a53ba71874a5"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -11099,7 +11099,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "df8f4c68d7c1f237f77d5d1b3a1c80e330f1ddcc2d78cfa1aee24968c8781675"
+      "hash": "b215261b554f7ed88f88b83e5bfa7cacf294c94f429ec85c1d31340c0b70644e"
     },
     {
       "id": "investigation:two-clusters-two-ages",

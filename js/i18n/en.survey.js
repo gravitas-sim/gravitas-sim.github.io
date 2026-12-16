@@ -89,12 +89,4 @@ export const EN_SURVEY = {
   'svyW.k.row.fix10': 'corrected, share of the truth (± Poisson)',
   'svyW.k.row.cat10': 'corrected from the catalog’s own magnitudes',
   'svyW.k.value.fix': '{r} ± {e}',
-  'svyW.table.all': 'every star in the sample',
-  'svyW.table.from': 'shell starts, pc',
-  'svyW.table.to': 'shell ends, pc',
-  'svyW.table.brighter': 'counted stars brighter by, mag',
-  'svyW.table.model': 'the completeness model',
-  'svyW.table.share': 'the share counted, magnitudes with at least 15 stars',
-  'svyW.table.up': 'upper end of the bar, log₁₀',
-  'svyW.table.down': 'lower end of the bar, log₁₀',
 };

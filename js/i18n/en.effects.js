@@ -66,5 +66,4 @@ export const EN_EFFECTS = {
   'fxW.legend.flags':
     'red saturated · magenta bleed · cyan cosmic ray · orange nonlinear',
   'fxW.legend.plot': 'the stars’ peaks against the stated response',
-  'fxW.t.curve': 'The stated response',
 };

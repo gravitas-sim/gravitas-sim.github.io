@@ -67,5 +67,4 @@ export const ES_EFFECTS = {
     'rojo saturado · magenta desbordamiento · cian rayo cósmico · naranja no lineal',
   'fxW.legend.plot':
     'los máximos de las estrellas frente a la respuesta declarada',
-  'fxW.t.curve': 'La respuesta declarada',
 };

@@ -15,9 +15,15 @@
 // =============================================================================
 
 import { formatNumber } from '../format.js';
+import { registerMessages } from '../i18n/index.js';
+import { EN_TABLEWORDS } from '../i18n/en.tablewords.js';
+import { ES_TABLEWORDS } from '../i18n/es.tablewords.js';
 import { listeners } from '../listeners.js';
 import { createSelection } from './select.js';
 import { createTable } from './table.js';
+
+registerMessages('en', EN_TABLEWORDS);
+registerMessages('es', ES_TABLEWORDS);
 
 const WORDS = {
   en: {

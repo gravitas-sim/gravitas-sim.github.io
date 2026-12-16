@@ -50,7 +50,6 @@ export const EN_COSMOLOGY = {
   'cosW.d.axisZ': 'Redshift',
   'cosW.d.axisMu': 'Distance modulus (mag)',
   'cosW.d.axisResid': 'Distance modulus minus an empty universe (mag)',
-  'cosW.d.t.curve': 'The curve at the current settings',
   'cosW.d.source':
     'Authentic: DES-SN5YR (Sanchez et al. 2024); statistical errors, the release scale H0 = 70',
   'cosW.d.row.n': 'Supernovae',

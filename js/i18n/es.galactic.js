@@ -72,11 +72,6 @@ export const ES_GALACTIC = {
   'galW.rd.axisY': '4,74 μ_l × … km/s/kpc',
   'galW.rd.axisR': 'distancia al centro, kpc',
   'galW.rd.axisV': 'rapidez circular, km/s',
-  'galW.rd.table.total': 'rapidez del modelo, km/s',
-  'galW.rd.table.visible': 'rapidez del modelo de las estrellas y el gas, km/s',
-  'galW.rd.table.halo': 'rapidez del modelo del halo, km/s',
-  'galW.table.err': 'incertidumbre',
-  'galW.table.curve': 'La curva dibujada',
   'galW.rd.value.oort':
     'Medido: movimientos propios de Gaia DR3, ajustados juntos para A, B y el movimiento del Sol',
   'galW.rd.row.n': 'Estrellas usadas',
@@ -120,7 +115,6 @@ export const ES_GALACTIC = {
   'galW.cm.axisPmDec': 'en declinación, mas/año',
   'galW.cm.axisC': 'BP − RP, color',
   'galW.cm.axisG': 'magnitud G (más brillante arriba)',
-  'galW.cm.table.member': 'dibujada como miembro (1 sí, 0 no)',
   'galW.cm.value.source':
     'Medido: astrometría y fotometría de Gaia DR3 (ESA/Gaia/DPAC). La pertenencia es un ajuste de modelo.',
   'galW.cm.row.n': 'Estrellas en la tabla',
