@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 33, REVISED 140. Redesign: OPEN 34, REVIEWED CLEAR 29, REVISED 105, CONSOLIDATED 4, DEFERRED 1. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
+Editorial: REVISED 166, OPEN 3, REVIEWED CLEAR 4. Redesign: REVIEWED CLEAR 35, REVISED 129, CONSOLIDATED 4, OPEN 4, DEFERRED 1. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -78,12 +78,12 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:l3-eclipse`                           | lab3d       |   418 | STRONG   | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:l3-elements`                          | lab3d       |   417 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:l3-frames`                            | lab3d       |   417 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:l3-kozai`                             | lab3d       |   419 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:l3-kozai`                             | lab3d       |   419 | STRONG   | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:l3-mutual`                            | lab3d       |   418 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:l3-planes`                            | lab3d       |   417 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:l3-resonant`                          | lab3d       |   419 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:l3-resonant`                          | lab3d       |   419 | STRONG   | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:l3-seen`                              | lab3d       |   418 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:l3-tilts`                             | lab3d       |   419 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:l3-tilts`                             | lab3d       |   419 | FOCUSED  | -                       | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:lagrange-points`                      | lesson      |   350 | FOCUSED  | setup scenario          | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:leavitts-law`                         | lesson      |   385 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:lines-and-motion`                     | lesson      |   378 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
@@ -180,35 +180,35 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 
 ## Activities, bench labs, courses and sequences
 
-| Row                                      | Format        | Owner | Editorial | Redesign | Walk    |
-| ---------------------------------------- | ------------- | ----: | --------- | -------- | ------- |
-| `activity:binary-planets/route`          | route         |   421 | OPEN      | OPEN     | NOT RUN |
-| `activity:orbital-speed/demonstration`   | demonstration |   421 | OPEN      | OPEN     | NOT RUN |
-| `activity:orbital-speed/guided`          | guided        |   421 | OPEN      | OPEN     | NOT RUN |
-| `activity:orbital-speed/lab`             | lab           |   421 | OPEN      | OPEN     | NOT RUN |
-| `activity:orbital-speed/route`           | route         |   421 | OPEN      | OPEN     | NOT RUN |
-| `activity:star-sizes/route`              | route         |   421 | OPEN      | OPEN     | NOT RUN |
-| `course:astronomy-semester`              | course        |   424 | OPEN      | OPEN     | NOT RUN |
-| `course:intro-astronomy`                 | course        |   424 | OPEN      | OPEN     | NOT RUN |
-| `course:observing-lab`                   | course        |   425 | OPEN      | OPEN     | NOT RUN |
-| `course:solar-system-and-the-sun`        | course        |   424 | OPEN      | OPEN     | NOT RUN |
-| `course:stellar-astrophysics`            | course        |   425 | OPEN      | OPEN     | NOT RUN |
-| `course:upper-level-modules`             | course        |   425 | OPEN      | OPEN     | NOT RUN |
-| `experiment:binary-planet-lab`           | sweep         |   422 | OPEN      | OPEN     | NOT RUN |
-| `experiment:circumbinary-planet-lab`     | sweep         |   422 | OPEN      | OPEN     | NOT RUN |
-| `experiment:gravity-assist-heliocentric` | sweep         |   422 | OPEN      | OPEN     | NOT RUN |
-| `experiment:gravity-assist-lab`          | sweep         |   422 | OPEN      | OPEN     | NOT RUN |
-| `sequence:galaxies-and-the-universe`     | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:gravity-and-orbits`            | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:light-and-stars`               | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:observatory-exoplanet`         | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:observatory-populations`       | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:observing-and-instruments`     | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:observing-and-measuring`       | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:planets-and-exoplanets`        | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:planets-and-the-sun`           | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:spaceflight-and-the-3d-sky`    | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
-| `sequence:the-sky`                       | sequence      |   426 | OPEN      | OPEN     | NOT RUN |
+| Row                                      | Format        | Owner | Editorial      | Redesign       | Walk    |
+| ---------------------------------------- | ------------- | ----: | -------------- | -------------- | ------- |
+| `activity:binary-planets/route`          | route         |   421 | REVISED        | REVIEWED CLEAR | NOT RUN |
+| `activity:orbital-speed/demonstration`   | demonstration |   421 | REVISED        | REVIEWED CLEAR | NOT RUN |
+| `activity:orbital-speed/guided`          | guided        |   421 | REVISED        | REVISED        | NOT RUN |
+| `activity:orbital-speed/lab`             | lab           |   421 | REVISED        | REVISED        | NOT RUN |
+| `activity:orbital-speed/route`           | route         |   421 | REVISED        | REVISED        | NOT RUN |
+| `activity:star-sizes/route`              | route         |   421 | REVISED        | REVISED        | NOT RUN |
+| `course:astronomy-semester`              | course        |   424 | REVISED        | REVISED        | NOT RUN |
+| `course:intro-astronomy`                 | course        |   424 | REVISED        | REVISED        | NOT RUN |
+| `course:observing-lab`                   | course        |   425 | REVISED        | REVISED        | NOT RUN |
+| `course:solar-system-and-the-sun`        | course        |   424 | REVISED        | REVISED        | NOT RUN |
+| `course:stellar-astrophysics`            | course        |   425 | REVISED        | REVISED        | NOT RUN |
+| `course:upper-level-modules`             | course        |   425 | REVISED        | REVISED        | NOT RUN |
+| `experiment:binary-planet-lab`           | sweep         |   422 | REVISED        | REVISED        | NOT RUN |
+| `experiment:circumbinary-planet-lab`     | sweep         |   422 | REVISED        | REVISED        | NOT RUN |
+| `experiment:gravity-assist-heliocentric` | sweep         |   422 | REVISED        | REVISED        | NOT RUN |
+| `experiment:gravity-assist-lab`          | sweep         |   422 | REVISED        | REVISED        | NOT RUN |
+| `sequence:galaxies-and-the-universe`     | sequence      |   426 | REVIEWED CLEAR | REVIEWED CLEAR | NOT RUN |
+| `sequence:gravity-and-orbits`            | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:light-and-stars`               | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:observatory-exoplanet`         | sequence      |   426 | REVIEWED CLEAR | REVIEWED CLEAR | NOT RUN |
+| `sequence:observatory-populations`       | sequence      |   426 | REVIEWED CLEAR | REVIEWED CLEAR | NOT RUN |
+| `sequence:observing-and-instruments`     | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:observing-and-measuring`       | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:planets-and-exoplanets`        | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:planets-and-the-sun`           | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:spaceflight-and-the-3d-sky`    | sequence      |   426 | REVISED        | REVISED        | NOT RUN |
+| `sequence:the-sky`                       | sequence      |   426 | REVIEWED CLEAR | REVIEWED CLEAR | NOT RUN |
 
 ## Scenarios
 
