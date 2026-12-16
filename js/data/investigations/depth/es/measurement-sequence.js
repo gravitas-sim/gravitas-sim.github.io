@@ -367,10 +367,10 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
   steps: [
     {
       title: 'La masa a mano',
-      body: 'Usa la tercera ley de Kepler, M = a&sup3;/P&sup2;, con el semieje mayor que convertiste en unidades astronómicas y el período que tomaste de la órbita ajustada con doce épocas.',
+      body: 'Usa la tercera ley de Kepler, M = a&sup3;/P&sup2;, con el semieje mayor que convertiste en unidades astronómicas y el periodo que tomaste de la órbita ajustada con doce épocas.',
       prompt: 'La suma de masas',
       hints: [
-        'Eleva al cubo el eje en ua, al cuadrado el período en años, y divide.',
+        'Eleva al cubo el eje en ua, al cuadrado el periodo en años, y divide.',
       ],
       worked:
         '9,08³ ÷ 14,13² = 748,6 ÷ 199,7 = 3,75 masas solares, que coincide con los 3,76 de la herramienta. A mano no hay intervalo: la herramienta lleva las incertidumbres de la órbita y del paralaje por la misma fórmula.',
@@ -398,19 +398,19 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       },
     },
     {
-      title: 'Ocho épocas, un período más ancho',
-      body: 'Usa la incertidumbre del período que tomaste con 8 épocas y con 12 épocas, con el modelo elíptico.',
+      title: 'Ocho épocas, un periodo más ancho',
+      body: 'Usa la incertidumbre del periodo que tomaste con 8 épocas y con 12 épocas, con el modelo elíptico.',
       prompt:
-        '¿Cuántas veces mayor es la incertidumbre del período con 8 épocas que con 12?',
+        '¿Cuántas veces mayor es la incertidumbre del periodo con 8 épocas que con 12?',
       hints: [
         'La incertidumbre que tomaste con 8 épocas dividida entre la que tomaste con 12.',
       ],
       worked:
-        'Unos 0,16 ÷ 0,064 = 2,5. Las ocho primeras épocas cubren 0,74 de un período y las doce 1,16: la órbita aún no ha dado una vuelta completa, y el período lo sostiene menos arco.',
+        'Unos 0,16 ÷ 0,064 = 2,5. Las ocho primeras épocas cubren 0,74 de un periodo y las doce 1,16: la órbita aún no ha dado una vuelta completa, y el periodo lo sostiene menos arco.',
       feedback: {
         close: 'Casi. La incertidumbre con 8 épocas entre la de 12.',
         'wrong-order-of-magnitude': 'Un factor de dos o tres, no de diez.',
-        off: '(incertidumbre del período, 8 épocas) ÷ 0,064.',
+        off: '(incertidumbre del periodo, 8 épocas) ÷ 0,064.',
       },
     },
     {
@@ -444,7 +444,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
         'mayor que 3,8 masas solares, porque la estrella está más cerca',
         'menor que 3,8 masas solares: el paralaje absoluto es mayor, la estrella está más cerca, la órbita es menor en ua, y la masa va como el cubo',
         'la misma, porque la masa no depende de la distancia',
-        'mayor, porque el período es más largo',
+        'mayor, porque el periodo es más largo',
       ],
       misconceptions: [
         {

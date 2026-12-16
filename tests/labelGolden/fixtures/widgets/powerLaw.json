@@ -21,8 +21,8 @@
    "canvas": {
     "calls": 25,
     "distinct": 15,
-    "digest": "892eef79140d8ae4",
-    "samples": [["r₀ = 1 AU","n = 2.00","0.00° per radial period"],["r₀ = 1 AU","n = 2.05","9.38° per radial period"],["r₀ = 1 AU","n = 1.50","-66.13° per radial period"],["r₀ = 1 AU","n = 1.85","-24.34° per radial period"],["r₀ = 1 AU","n = 2.90","precession not measured"],["r₀ = 1 AU","n = 2.20","42.67° per radial period"],["r₀ = 1 AU","n = 2.30","70.67° per radial period"],["r₀ = 1 AU","n = 2.55","179.31° per radial period"],["r₀ = 1 AU","n = 2.45","126.61° per radial period"]]
+    "digest": "99d60eee3af61d36",
+    "samples": [["r₀ = 1 AU","n = 2.00","0.000° per radial period"],["r₀ = 1 AU","n = 2.05","9.379° per radial period"],["r₀ = 1 AU","n = 1.50","-66.126° per radial period"],["r₀ = 1 AU","n = 1.85","-24.343° per radial period"],["r₀ = 1 AU","n = 2.90","precession not measured"],["r₀ = 1 AU","n = 2.20","42.667° per radial period"],["r₀ = 1 AU","n = 2.30","70.671° per radial period"],["r₀ = 1 AU","n = 2.55","179.307° per radial period"],["r₀ = 1 AU","n = 2.45","126.610° per radial period"]]
    },
    "controls": {
     "calls": 25,
@@ -101,8 +101,8 @@
    "canvas": {
     "calls": 23,
     "distinct": 14,
-    "digest": "53280ae9184acd78",
-    "samples": [["log P","log r","slope 1.500"],["log P","log r","slope 1.250"]]
+    "digest": "1d43ffb2a248c591",
+    "samples": [["log P","log r","slope 1.5000"],["log P","log r","slope 1.2500"]]
    },
    "controls": {
     "calls": 23,

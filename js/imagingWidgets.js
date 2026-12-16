@@ -49,6 +49,7 @@ import { EN_IMAGING } from './i18n/en.imaging.js';
 import { ES_IMAGING } from './i18n/es.imaging.js';
 import { fixed, withUnit } from './format.js';
 import { computeNote, computeValue } from './quality.js';
+import { drawPlot, positionTables, completenessTable } from './imagingPlot.js';
 import {
   surface,
   responsiveHeight,
@@ -452,71 +453,22 @@ export function parallaxView(v, provided = earth) {
   return { n, fit, zero, spanYears, res, rows, curve, waiting };
 }
 
-/** Axes for a set of points: equal scale, east to the right, north up, with room around them. */
-function frameOf(points, w, h, pad) {
-  const xs = points.map(p => p.x);
-  const ys = points.map(p => p.y);
-  const x0 = Math.min(...xs);
-  const x1 = Math.max(...xs);
-  const y0 = Math.min(...ys);
-  const y1 = Math.max(...ys);
-  const spanX = Math.max(x1 - x0, 1e-9);
-  const spanY = Math.max(y1 - y0, 1e-9);
-  const k = Math.min((w - 2 * pad) / spanX, (h - 2 * pad) / spanY);
-  const cx = (x0 + x1) / 2;
-  const cy = (y0 + y1) / 2;
-  return {
-    X: x => w / 2 + (x - cx) * k,
-    Y: y => h / 2 - (y - cy) * k,
-    k,
-  };
-}
-
-function drawPlot(canvas, rows, curve, legend, closed = false) {
-  const colors = palette();
-  const height = responsiveHeight(300, 220);
-  const { ctx: g, w, h } = surface(canvas, height);
-  g.fillStyle = '#0b0e16';
-  g.fillRect(0, 0, w, h);
-  g.font = typeAt(TYPE.TICK);
-  g.textBaseline = 'top';
-  g.textAlign = 'left';
-  g.fillStyle = colors.warn;
-  g.fillText(legend, 8, 6);
-  if (!rows.length) return;
-  const f = frameOf([...rows, ...curve], w, h - 16, 28);
-  const Y = y => f.Y(y) + 16;
-  if (curve.length) {
-    g.strokeStyle = colors.good;
-    g.lineWidth = 2;
-    g.beginPath();
-    curve.forEach((p, i) =>
-      i ? g.lineTo(f.X(p.x), Y(p.y)) : g.moveTo(f.X(p.x), Y(p.y))
-    );
-    if (closed) g.closePath();
-    g.stroke();
-  }
-  g.strokeStyle = colors.accent;
-  g.fillStyle = colors.accent;
-  g.lineWidth = 1.5;
-  rows.forEach((p, i) => {
-    const x = f.X(p.x);
-    const y = Y(p.y);
-    g.beginPath();
-    g.moveTo(x - 4, y);
-    g.lineTo(x + 4, y);
-    g.moveTo(x, y - 4);
-    g.lineTo(x, y + 4);
-    g.stroke();
-    if (rows.length <= 14) g.fillText(String(i + 1), x + 6, y - 14);
-  });
-}
-
-function drawStar(canvas, v) {
+/** The star plot's marks: its positions, and the line or track through them. */
+function starMarks(v) {
   const f = parallaxView(v);
   const shown = f.fit === 0 && f.rows.length > 1;
   const pts = shown ? [f.rows[0], f.rows[f.rows.length - 1]] : f.rows;
-  drawPlot(canvas, pts, shown ? pts : f.curve, t('imgW.p.legend'));
+  return { pts, curve: shown ? pts : f.curve, shown };
+}
+
+function drawStar(canvas, v) {
+  const { pts, curve } = starMarks(v);
+  drawPlot(canvas, pts, curve, t('imgW.p.legend'));
+}
+
+function starTable(v) {
+  const { pts, curve, shown } = starMarks(v);
+  return positionTables(pts, shown ? [] : curve, 'imgW.p.legend', 'mas');
 }
 
 const interval = (iv, d = 2) => {
@@ -595,6 +547,7 @@ const STAR_FIT = {
     },
   ],
   draw: drawStar,
+  table: starTable,
   readout(v) {
     const f = parallaxView(v);
     const mas = (p, d = 1) =>
@@ -818,6 +771,11 @@ function drawBinary(canvas, v) {
   drawPlot(canvas, f.rows, f.curve, t('imgW.o.legend'), true);
 }
 
+const orbitTable = v => {
+  const f = orbitView(v);
+  return positionTables(f.rows, f.curve, 'imgW.o.legend', 'arcsec');
+};
+
 const BINARY_FIT = {
   id: 'binary-orbit',
   get title() {
@@ -880,6 +838,7 @@ const BINARY_FIT = {
     },
   ],
   draw: drawBinary,
+  table: orbitTable,
   readout(v) {
     const f = orbitView(v);
     const rows = [
@@ -1377,6 +1336,7 @@ const COMPLETENESS = {
     },
   ],
   draw: drawCurve,
+  table: v => completenessTable(completenessView(v)),
   readout(v) {
     const f = completenessView(v);
     const rows = [

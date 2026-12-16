@@ -62,7 +62,7 @@ export const ES_EXOPLANET = {
   'gd.show.vChi':
     'Diferencia de chi-cuadrado en ocho tránsitos (hacen falta 4 para que cuente)',
   'gd.show.how.vshape':
-    'Calculado en esta página con el modelo de tránsito: las curvas de luz de 20 minutos de ambos planetas a lo largo de un tránsito, con el período y el oscurecimiento al limbo de HD 209458, frente a la dispersión de la curva de luz incluida, 213 partes por millón por punto, para los ocho tránsitos del sector.',
+    'Calculado en esta página con el modelo de tránsito: las curvas de luz de 20 minutos de ambos planetas a lo largo de un tránsito, con el periodo y el oscurecimiento al limbo de HD 209458, frente a la dispersión de la curva de luz incluida, 213 partes por millón por punto, para los ocho tránsitos del sector.',
   'gd.show.how.depths':
     'Calculado en esta página: el flujo medio ponderado a menos de un cuarto de la duración del tránsito de su centro, frente a la media a más de una duración de él y de media órbita después, con el periodo adoptado y la época en la que la caída es más profunda. La incertidumbre incluye el ruido correlacionado en el tiempo, medido en la luz fuera de los tránsitos.',
   'gd.show.how.published':
@@ -308,14 +308,14 @@ export const ES_EXOPLANET = {
     'Compara dos proporciones de la tabla: la incertidumbre del ajuste en k como parte de k, y cuánto difieren los dos radios publicados de la estrella. Un radio que es un producto lo limita la proporción mayor.',
   'gd.exo-fit.density.title': 'La densidad de la estrella',
   'gd.exo-fit.density.text':
-    'La órbita sola da la densidad media de la estrella: la tercera ley de Kepler con el período y el tamaño de la órbita en radios estelares, ρ = 3π (a/R*)³ / (G P²). La tabla de resultados la muestra entre los valores derivados, para una órbita circular y sin contar la masa del planeta. ¿Qué densidad media, en g/cm³, derivó tu ajuste?',
+    'La órbita sola da la densidad media de la estrella: la tercera ley de Kepler con el periodo y el tamaño de la órbita en radios estelares, ρ = 3π (a/R*)³ / (G P²). La tabla de resultados la muestra entre los valores derivados, para una órbita circular y sin contar la masa del planeta. ¿Qué densidad media, en g/cm³, derivó tu ajuste?',
   'gd.exo-fit.density.ok':
     '{value} g/cm³. Un tránsito da la densidad de una estrella sin conocer su distancia ni su masa, por lo que puede compararse con la masa y el radio de la estrella obtenidos por otra vía. La del Sol es 1,41.',
   'gd.exo-fit.density.no':
     'Copia la densidad media de la estrella, órbita circular, de las filas derivadas de la tabla de resultados.',
   'gd.exo-fit.eccentric.title': 'Lo que supone una órbita circular',
   'gd.exo-fit.eccentric.text':
-    'El ajuste toma la órbita como circular. La velocidad con que el planeta cruza la estrella fija la duración del tránsito, y una órbita excéntrica lo cruza más deprisa o más despacio que una circular del mismo período. Supón que la órbita fuera excéntrica, e = 0,2, con el tránsito al otro lado del periastro (ω = 90 grados). ¿Por qué factor es demasiado alta tu densidad circular? La corrección es ((1 + e sen ω) / √(1 − e²))³. Abre «Coeficientes de oscurecimiento al limbo y supuestos de la órbita» para verla aplicada a tu ajuste.',
+    'El ajuste toma la órbita como circular. La velocidad con que el planeta cruza la estrella fija la duración del tránsito, y una órbita excéntrica lo cruza más deprisa o más despacio que una circular del mismo periodo. Supón que la órbita fuera excéntrica, e = 0,2, con el tránsito al otro lado del periastro (ω = 90 grados). ¿Por qué factor es demasiado alta tu densidad circular? La corrección es ((1 + e sen ω) / √(1 − e²))³. Abre «Coeficientes de oscurecimiento al limbo y supuestos de la órbita» para verla aplicada a tu ajuste.',
   'gd.exo-fit.eccentric.ok':
     '{value}. Un tránsito por sí solo no distingue una órbita circular de una excéntrica, así que la densidad que da solo es una densidad si la órbita es circular; por eso el ajuste lo dice y ofrece la corrección como un supuesto, nunca como un resultado.',
   'gd.exo-fit.eccentric.no':
@@ -419,7 +419,7 @@ export const ES_EXOPLANET = {
   'gd.exo-dilution.vet-tests.opt.fail': 'Al menos una falla',
   'gd.exo-dilution.vet-tests.opt.inconclusive': 'Al menos una no puede decidir',
   'gd.exo-dilution.vet-tests.ok':
-    'Las dos pasan: las profundidades impares y pares coinciden dentro de sus errores y no destaca ningún eclipse secundario. Aprobar descarta una binaria eclipsante a este período. Todavía no dice de quién es la luz de la caída.',
+    'Las dos pasan: las profundidades impares y pares coinciden dentro de sus errores y no destaca ningún eclipse secundario. Aprobar descarta una binaria eclipsante a este periodo. Todavía no dice de quién es la luz de la caída.',
   'gd.exo-dilution.vet-tests.no':
     'Compara las profundidades impares y pares con su error combinado, y la caída en la fase un medio con su propio error. El secundario de un planeta es demasiado pequeño para verse aquí.',
   'gd.exo-dilution.vet-upper.title': 'Lo que permite un secundario ausente',

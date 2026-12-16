@@ -811,6 +811,9 @@ export const WEIGHING_THE_STARS_ES = {
         'Un eclipse alarga el periodo, lo que da la inclinación',
         'No lo dice: la inclinación solo puede venir de más velocidades',
       ],
+      hints: [
+        'Para que una estrella cruce el disco de la otra, la línea de visión tiene que estar casi en el plano de la órbita.',
+      ],
       because:
         'Para que las estrellas se eclipsen, la órbita debe verse casi de canto. La profundidad y la duración de un eclipse dependen de la inclinación con una precisión de menos de una centésima de grado, y con i conocida las masas ya no son valores mínimos: M = (M sen³ i) ÷ sen³ i, y sen i es casi 1.',
       misconceptions: [

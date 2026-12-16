@@ -66,6 +66,7 @@ import {
   MOON_RADIUS_M,
 } from './tidalPhysics.js';
 import { fixed, grouped } from './format.js';
+import { arrow, bar, world } from './tidalCanvas.js';
 
 // The same fixed dark palette the black hole panels use, and for the same
 // reason: these are pictures of space, and theme-colored ink over them was
@@ -96,66 +97,6 @@ function halo(ctx, text, x, y) {
   ctx.strokeText(text, x, y);
   ctx.fillStyle = fill;
   ctx.fillText(text, x, y);
-}
-
-/** A horizontal arrow of a signed length, drawn from (x, y). */
-function arrow(ctx, x, y, length, color, width = 2.4) {
-  const dir = length >= 0 ? 1 : -1;
-  const len = Math.abs(length);
-  ctx.strokeStyle = color;
-  ctx.fillStyle = color;
-  ctx.lineWidth = width;
-  ctx.lineCap = 'round';
-  if (len < 1.5) {
-    // A residual of zero is a real answer and has to look like one, or the
-    // center row reads as a drawing mistake.
-    ctx.beginPath();
-    ctx.arc(x, y, 2.6, 0, 2 * Math.PI);
-    ctx.fill();
-    return;
-  }
-  const head = Math.min(8, Math.max(4, len * 0.35));
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(x + dir * (len - head * 0.6), y);
-  ctx.stroke();
-  ctx.beginPath();
-  ctx.moveTo(x + dir * len, y);
-  ctx.lineTo(x + dir * (len - head), y - head * 0.55);
-  ctx.lineTo(x + dir * (len - head), y + head * 0.55);
-  ctx.closePath();
-  ctx.fill();
-}
-
-/** A filled bar with a rounded end. */
-function bar(ctx, x, y, w, h, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.roundRect(x, y, Math.max(1, w), h, Math.min(h / 2, 4));
-  ctx.fill();
-}
-
-/** A disc with a soft limb, standing in for a world. */
-function world(ctx, cx, cy, r, color) {
-  const g = ctx.createRadialGradient(
-    cx - r * 0.35,
-    cy - r * 0.35,
-    r * 0.1,
-    cx,
-    cy,
-    r
-  );
-  g.addColorStop(0, color);
-  g.addColorStop(1, 'rgba(0,0,0,0.75)');
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  ctx.arc(cx, cy, r, 0, 2 * Math.PI);
-  ctx.fill();
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 1;
-  ctx.globalAlpha = 0.5;
-  ctx.stroke();
-  ctx.globalAlpha = 1;
 }
 
 /**
@@ -512,6 +453,18 @@ const MOON_TIDE = tidalAcceleration(
   EARTH_RADIUS_M
 );
 
+/** The graph's ranges: the swept axis from and to, and the top of the stretch scale. */
+const AXES = { mass: [0, 4, 4.2], distance: [0.2, 2, 8.5] };
+
+/** The curve tide-strength draws: the swept axis, then the stretch, where it is on the graph. */
+function strengthCurve(v, byMass) {
+  const [xMin, xMax, yMax] = AXES[byMass ? 'mass' : 'distance'];
+  return Array.from({ length: 241 }, (_, i) => {
+    const x = xMin + ((xMax - xMin) * i) / 240;
+    return [x, byMass ? x * v.dist ** -3 : x ** -3 * v.mass];
+  }).filter(p => p[1] <= yMax * 1.05);
+}
+
 const STRENGTH = {
   id: 'tide-strength',
   get title() {
@@ -560,6 +513,26 @@ const STRENGTH = {
       BODY_RADIUS_M
     );
     return { tide, relative: tide / MOON_TIDE };
+  },
+  table(v, _ctx, spec = {}) {
+    const byMass = spec.axis === 'mass';
+    const pts = strengthCurve(v, byMass);
+    return [
+      {
+        caption: t('tideW.tidalStrength'),
+        columns: [
+          {
+            name: t(
+              byMass
+                ? 'tideW.massOfTheCompanion'
+                : 'tideW.distanceToTheCompanion'
+            ),
+            values: pts.map(p => p[0]),
+          },
+          { name: t('tideW.tidalStretch'), values: pts.map(p => p[1]) },
+        ],
+      },
+    ];
   },
   readout(v, _ctx, spec = {}) {
     const f = STRENGTH.compute(v);
@@ -610,13 +583,7 @@ const STRENGTH = {
     // Both axes are held fixed across the whole slider range. Rescaling to fit
     // would keep the dot in the middle of the picture and hide the very change
     // the student is being asked to see.
-    const xMin = byMass ? 0 : 0.2;
-    const xMax = byMass ? 4 : 2;
-    const yMax = byMass ? 4.2 : 8.5;
-    const at = x =>
-      byMass
-        ? x // linear in mass
-        : Math.pow(1 / x, 3); // and an inverse cube in distance
+    const [xMin, xMax, yMax] = AXES[byMass ? 'mass' : 'distance'];
     const px = x => L + ((x - xMin) / (xMax - xMin)) * (R - L);
     const py = y => B - (Math.min(y, yMax) / yMax) * (B - T);
 
@@ -650,21 +617,9 @@ const STRENGTH = {
     ctx.strokeStyle = STRETCH;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 240; i++) {
-      const x = xMin + ((xMax - xMin) * i) / 240;
-      const y = at(x) * (byMass ? v.dist ** -3 : v.mass);
-      if (y > yMax * 1.05) {
-        started = false;
-        continue;
-      }
-      const X = px(x);
-      const Y = py(y);
-      if (!started) {
-        ctx.moveTo(X, Y);
-        started = true;
-      } else ctx.lineTo(X, Y);
-    }
+    strengthCurve(v, byMass).forEach(([x, y], i) =>
+      ctx[i ? 'lineTo' : 'moveTo'](px(x), py(y))
+    );
     ctx.stroke();
 
     // Where the slider is.
@@ -747,6 +702,14 @@ const COMPARE = {
       value: 0,
       decimals: 0,
       format: i => LINEUP[Math.round(i)]?.short ?? '',
+    },
+  ],
+  table: () => [
+    {
+      caption: t('tideW.sevenRealTidesOnOne'),
+      columns: [
+        { name: t('tideW.tidalStretch'), values: LINEUP.map(s => s.tidal) },
+      ],
     },
   ],
   readout(v) {

@@ -39,6 +39,7 @@ import {
   typeAt,
 } from './widgetCanvas.js';
 import { starColor, paintStarDisc } from './bodyVisuals.js';
+import { hrTable, superscript, tracePath, wrapText } from './stellarDiagram.js';
 // Through the seam, not the service: a widget definition is content, and the
 // authoring CLI reads these modules in a plain Node process with no DOM. See
 // js/widgetRuntime.js for why the direction matters.
@@ -488,12 +489,9 @@ function drawDiagram(g, r, state, colors, opts = {}) {
   if (state.regions) {
     for (const region of hrRegions()) {
       g.beginPath();
-      region.points.forEach((pt, i) => {
-        const x = P.x(pt.teffK);
-        const y = P.y(pt.luminositySun);
-        if (i === 0) g.moveTo(x, y);
-        else g.lineTo(x, y);
-      });
+      region.points.forEach((pt, i) =>
+        g[i ? 'lineTo' : 'moveTo'](P.x(pt.teffK), P.y(pt.luminositySun))
+      );
       g.closePath();
       g.globalAlpha = 0.1;
       g.fillStyle = colors.accent;
@@ -538,13 +536,7 @@ function drawDiagram(g, r, state, colors, opts = {}) {
     g.strokeStyle = active ? colors.accent : colors.grid;
     g.globalAlpha = active ? 1 : 0.75;
     g.lineWidth = active ? 1.6 : 0.8;
-    g.beginPath();
-    for (let i = 0; i < s.count; i++) {
-      const x = P.x(s.teffK[i]);
-      const y = P.y(s.luminositySun[i]);
-      if (i === 0) g.moveTo(x, y);
-      else g.lineTo(x, y);
-    }
+    tracePath(g, P, s);
     g.stroke();
     g.globalAlpha = 1;
   }
@@ -669,24 +661,6 @@ function drawDiagram(g, r, state, colors, opts = {}) {
   g.restore();
 }
 
-/** Unicode superscripts for the decade labels. */
-function superscript(n) {
-  const map = {
-    '-': '⁻',
-    0: '⁰',
-    1: '¹',
-    2: '²',
-    3: '³',
-    4: '⁴',
-    5: '⁵',
-    6: '⁶',
-  };
-  return String(n)
-    .split('')
-    .map(c => map[c] || c)
-    .join('');
-}
-
 // -----------------------------------------------------------------------------
 // Drawing: a star
 // -----------------------------------------------------------------------------
@@ -731,43 +705,6 @@ function sampleAgeFor(state, fraction) {
 
 /** The plot rectangle the H-R diagram was last drawn in. @type {?object} */
 let lastPlot = null;
-
-/**
- * Draw text broken at spaces to fit a width, and report the height it used.
- *
- * Canvas has no line breaking, and every caption here is a sentence rather
- * than a label: drawn as one line they run off the panel and across whatever
- * is beside them. Measured rather than guessed at, because the font is the
- * viewer's monospace and not necessarily the one this was written against.
- *
- * @param {CanvasRenderingContext2D} g - The context, already styled
- * @param {string} text - The caption
- * @param {number} x - Left edge, or center when the context is centered
- * @param {number} top - Top of the first line
- * @param {number} maxWidth - The width to break to
- * @param {number} lineHeight - Baseline spacing
- * @returns {number} The height the caption occupied
- */
-function wrapText(g, text, x, top, maxWidth, lineHeight) {
-  const words = String(text).split(/\s+/);
-  const lines = [];
-  let line = '';
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (line && g.measureText(next).width > maxWidth) {
-      lines.push(line);
-      line = word;
-    } else {
-      line = next;
-    }
-  }
-  if (line) lines.push(line);
-  const base = g.textBaseline;
-  g.textBaseline = 'top';
-  lines.forEach((l, i) => g.fillText(l, x, top + i * lineHeight));
-  g.textBaseline = base;
-  return lines.length * lineHeight;
-}
 
 /**
  * The few of a list of models worth naming, chosen to show the variety.
@@ -1264,6 +1201,28 @@ const STELLAR_LAB = {
       drawDiagram(g, top, state, colors, spec);
       drawPreview(g, bottom, state, colors);
     }
+  },
+
+  /** Every track the diagram draws, and the stars pinned on it. */
+  table(v, ctx, spec = {}) {
+    const names = [t('stelW.row.teff'), t('stelW.row.luminosity')];
+    const pins = syncFromValues(v, spec).pinned;
+    const col = k => pins.map(p => p[k]);
+    return [
+      ...TRACK_IDS.map(trackSamples)
+        .filter(Boolean)
+        .map(s =>
+          hrTable(t('stelW.preset.mass', { m: s.initialMassSun }), names, s)
+        ),
+      ...(pins.length
+        ? [
+            hrTable(t('stelW.panel.compare'), names, {
+              teffK: col('teffK'),
+              luminositySun: col('luminositySun'),
+            }),
+          ]
+        : []),
+    ];
   },
 
   readout(v, ctx, spec = {}) {
@@ -2093,6 +2052,26 @@ const STELLAR_POPULATION = {
       g.fillText(String(row.count), x + (slot - 6) / 2, baseY - hAll - 1);
     });
     g.restore();
+  },
+
+  /** The stars the scatter draws, in the view it is showing. */
+  table(v, ctx, spec = {}) {
+    const state = ensureLab(spec);
+    syncPopulationScene(state, v, ctx, spec);
+    const { stars } =
+      (v.view ?? 0) >= 0.5 ? brightOf(state) : populationOf(state);
+    return stars.length
+      ? [
+          hrTable(
+            t('stelW.panel.population'),
+            [t('stelW.row.teff'), t('stelW.row.luminosity')],
+            {
+              teffK: stars.map(x => x.teffK),
+              luminositySun: stars.map(x => x.luminositySun),
+            }
+          ),
+        ]
+      : [];
   },
 
   readout(v, ctx, spec = {}) {

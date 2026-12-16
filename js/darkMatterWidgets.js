@@ -51,8 +51,31 @@ import {
   POINTS as NGC3198_POINTS,
 } from './data/ngc3198Synthetic.js';
 import { surface, responsiveHeight, MONO } from './widgetCanvas.js';
-import { decimal, fixed, grouped, scientific, withUnit } from './format.js';
-import { t } from './i18n/index.js';
+import { fixed, scientific, withUnit } from './format.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_DARKMATTERNOTES } from './i18n/en.darkMatterNotes.js';
+import { ES_DARKMATTERNOTES } from './i18n/es.darkMatterNotes.js';
+import {
+  SKY,
+  MUTED,
+  GRID,
+  C_BULGE,
+  C_DISC,
+  C_HALO,
+  C_TOTAL,
+  C_VISIBLE,
+  C_DATA,
+  WARN,
+  sky,
+  halo,
+  frame,
+  curve,
+  barLabel,
+  key,
+  massLabel,
+  e10,
+} from './darkMatterDraw.js';
+import { tables } from './darkMatterTables.js';
 import {
   G_GALACTIC,
   pointMassSpeed,
@@ -90,247 +113,12 @@ import {
 // before reading a label from this file. See js/i18n/deferredMessages.js.
 import { awaitDeferredMessages } from './i18n/deferredMessages.js';
 
+// The panels' notes travel with the panels, as the cluster-fit panel's words do.
+registerMessages('en', EN_DARKMATTERNOTES);
+registerMessages('es', ES_DARKMATTERNOTES);
+
 /** The load, kept so js/widgets.js can await it. */
 export const messagesReady = awaitDeferredMessages();
-
-// The same fixed dark palette the black hole and tidal panels use, and for the
-// same reason: these are pictures of space and plots over it, and theme-colored
-// ink on them was unreadable in the two light themes.
-const SKY = '#080b14';
-const INK = '#e9edf7';
-const MUTED = '#9aa3b5';
-const GRID = '#232a3a';
-
-// One color per component, used identically in every panel in this file. A
-// student who learns that purple is the halo in one instrument should not have
-// to relearn it in the next.
-const C_BULGE = '#ffd37a';
-const C_DISC = '#8fd4ff';
-const C_HALO = '#c08cff';
-const C_TOTAL = '#8de08a';
-const C_VISIBLE = '#ffb057';
-const C_DATA = '#f2748c';
-const WARN = '#ff8f6b';
-
-/** Ground the panel in a dark sky, whatever theme the page is wearing. */
-function sky(ctx, w, h) {
-  ctx.fillStyle = SKY;
-  ctx.fillRect(0, 0, w, h);
-}
-
-/** Text with a dark outline, so it stays readable over anything. */
-function halo(ctx, text, x, y) {
-  const fill = ctx.fillStyle;
-  ctx.strokeStyle = 'rgba(8,11,20,0.92)';
-  ctx.lineWidth = 3.5;
-  ctx.lineJoin = 'round';
-  ctx.strokeText(text, x, y);
-  ctx.fillStyle = fill;
-  ctx.fillText(text, x, y);
-}
-
-/**
- * A plot box with axes, ticks and labels, and the mapping into it.
- *
- * Returns the two coordinate transforms rather than drawing anything with them,
- * so a caller can plot points, lines and shaded bands into the same frame
- * without any of them repeating the arithmetic.
- *
- * @param {CanvasRenderingContext2D} ctx - Target
- * @param {Object} box - {x, y, w, h} in CSS pixels
- * @param {Object} range - {xMax, yMax, xLabel, yLabel}
- * @returns {{X: Function, Y: Function}} Data-to-pixel transforms
- */
-function frame(ctx, box, range) {
-  const { x, y, w, h } = box;
-  const {
-    xMax,
-    yMax,
-    xLabel = '',
-    yLabel = '',
-    xTicks = 6,
-    yTicks = 4,
-  } = range;
-  const X = v => x + (Math.max(0, Math.min(xMax, v)) / xMax) * w;
-  const Y = v => y + h - (Math.max(0, Math.min(yMax, v)) / yMax) * h;
-
-  ctx.font = `11px ${MONO}`;
-  ctx.lineWidth = 1;
-
-  // Gridlines first, so everything else draws over them.
-  ctx.strokeStyle = GRID;
-  ctx.fillStyle = MUTED;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  for (let i = 0; i <= xTicks; i++) {
-    const v = (xMax * i) / xTicks;
-    const px = X(v);
-    ctx.beginPath();
-    ctx.moveTo(px, y);
-    ctx.lineTo(px, y + h);
-    ctx.stroke();
-    if (i) ctx.fillText(String(Math.round(v)), px, y + h + 4);
-  }
-  ctx.textAlign = 'right';
-  ctx.textBaseline = 'middle';
-  for (let i = 0; i <= yTicks; i++) {
-    const v = (yMax * i) / yTicks;
-    const py = Y(v);
-    ctx.beginPath();
-    ctx.moveTo(x, py);
-    ctx.lineTo(x + w, py);
-    ctx.stroke();
-    if (i) ctx.fillText(String(Math.round(v)), x - 5, py);
-  }
-
-  // Axis lines, brighter than the grid.
-  ctx.strokeStyle = MUTED;
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(x, y + h);
-  ctx.lineTo(x + w, y + h);
-  ctx.stroke();
-
-  ctx.fillStyle = MUTED;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'top';
-  if (xLabel) ctx.fillText(xLabel, x + w / 2, y + h + 17);
-  if (yLabel) {
-    ctx.save();
-    ctx.translate(x - 32, y + h / 2);
-    ctx.rotate(-Math.PI / 2);
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(yLabel, 0, 0);
-    ctx.restore();
-  }
-  return { X, Y };
-}
-
-/**
- * Draw a curve from a function of radius.
- * @param {CanvasRenderingContext2D} ctx - Target
- * @param {Object} t - Transforms from frame()
- * @param {number} rMax - Outer radius
- * @param {Function} fn - r -> value
- * @param {string} color - Stroke
- * @param {Object} [opts] - {width, dash, rMin}
- */
-function curve(ctx, t, rMax, fn, color, opts = {}) {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = opts.width ?? 2;
-  ctx.setLineDash(opts.dash || []);
-  ctx.beginPath();
-  const n = 140;
-  // Where to start drawing. A point-mass component diverges at the origin, so a
-  // curve drawn from r = 0 puts a spike against the left axis that looks like a
-  // rendering fault and is really the model being asked about a radius it does
-  // not describe: a galaxy's bulge is not a point, and no rotation curve is
-  // measured inside it. Panels whose innermost data sits at 1 kpc start at 0.5.
-  const rMin = opts.rMin ?? (rMax * 0.02) / n;
-  let started = false;
-  for (let i = 0; i <= n; i++) {
-    const r = rMin + ((rMax - rMin) * i) / n;
-    const v = fn(r);
-    if (!Number.isFinite(v)) continue;
-    const px = t.X(r);
-    const py = t.Y(v);
-    if (!started) {
-      ctx.moveTo(px, py);
-      started = true;
-    } else {
-      ctx.lineTo(px, py);
-    }
-  }
-  ctx.stroke();
-  ctx.setLineDash([]);
-}
-
-/**
- * A bar's value, written inside it when it fits and beside it when it does not.
- *
- * The whole point of the cluster panel is that one bar is eleven times longer
- * than the other, so the short one is always too narrow to hold its own label.
- * Written inside regardless, it spilled over the end in dark ink on a dark
- * background and became unreadable at exactly the moment it mattered most.
- *
- * @param {CanvasRenderingContext2D} ctx - Target
- * @param {string} text - The label
- * @param {number} x - Bar left edge
- * @param {number} y - Bar top edge
- * @param {number} barW - Bar width
- * @param {number} barH - Bar height
- * @param {string} inside - Ink to use when the label fits inside
- */
-function barLabel(ctx, text, x, y, barW, barH, inside = '#0b0f18') {
-  ctx.font = `bold 11px ${MONO}`;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  const needed = ctx.measureText(text).width + 12;
-  if (needed <= barW) {
-    ctx.fillStyle = inside;
-    ctx.fillText(text, x + 6, y + barH / 2);
-  } else {
-    ctx.fillStyle = INK;
-    halo(ctx, text, x + barW + 6, y + barH / 2);
-  }
-}
-
-/** A small color key entry. */
-function key(ctx, x, y, color, label, dashed = false) {
-  ctx.strokeStyle = color;
-  ctx.lineWidth = 2.4;
-  ctx.setLineDash(dashed ? [4, 3] : []);
-  ctx.beginPath();
-  ctx.moveTo(x, y);
-  ctx.lineTo(x + 16, y);
-  ctx.stroke();
-  ctx.setLineDash([]);
-  ctx.fillStyle = MUTED;
-  ctx.font = `11px ${MONO}`;
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'middle';
-  ctx.fillText(label, x + 21, y);
-  return ctx.measureText(label).width + 42;
-}
-
-/**
- * A mass, written the way it would be said out loud where that is possible and
- * in scientific notation where it is not.
- *
- * Cluster masses run to 10^15 solar masses and galaxy masses to 10^10, so this
- * has to span five decades without ever printing something like "1.63e+3 ×
- * 10¹²", which is what a single fixed unit produces at the top of the range.
- * The typesetting comes from js/format.js rather than from a local template, so
- * the superscripts and the non-breaking spaces match every other readout in the
- * application.
- *
- * @param {number} solar - Mass in solar masses
- * @returns {string} A formatted mass
- */
-function massLabel(solar) {
-  if (!Number.isFinite(solar) || solar <= 0) return '—';
-  if (solar >= 1e12) return withUnit(scientific(solar, 3, true), 'M☉');
-  // Plain decimals inside the range where the word carries the magnitude:
-  // "543 billion" reads, and "5.43 × 10² billion" does not.
-  if (solar >= 1e9) return withUnit(decimal(solar / 1e9, 3), 'billion M☉');
-  if (solar >= 1e6) return withUnit(decimal(solar / 1e6, 3), 'million M☉');
-  return withUnit(grouped(Math.round(solar)), 'M☉');
-}
-
-/**
- * A mass in units of 10^10 solar masses, the unit galaxy discs are quoted in.
- *
- * Fixed rather than adaptive on purpose: every mass in the fitting instrument is
- * of this order, and a student comparing a disc with a halo should be reading two
- * numbers in the same unit rather than converting between them.
- *
- * @param {number} solar - Mass in solar masses
- * @returns {string} e.g. "3.35 × 10¹⁰ M☉"
- */
-const e10 = solar =>
-  Number.isFinite(solar)
-    ? withUnit(`${fixed(solar / 1e10, 2)}\u00a0×\u00a010¹⁰`, 'M☉')
-    : '—';
 
 // =============================================================================
 // 1. dm-shapes - put the mass somewhere and see what curve it makes
@@ -373,7 +161,9 @@ const SHAPES = {
   get title() {
     return t('dmW.whereTheMassIsAnd');
   },
-  note: 'The same total mass in every case, arranged differently. The picture on the left is where the mass is; the plot on the right is the orbital speed it produces. Only one of these four shapes gives a flat curve.',
+  get note() {
+    return t('dmW.noteShapes');
+  },
   controls: [
     {
       id: 'kind',
@@ -418,14 +208,18 @@ const SHAPES = {
         return t('dmW.solarSystem');
       },
       values: { kind: 0, mass: 8, size: 4 },
-      note: 'Everything in the middle. This is the Sun and its planets, and it is the case where adding up the light gives the right answer.',
+      get note() {
+        return t('dmW.noteSolarSystem');
+      },
     },
     {
       get label() {
         return t('dmW.uniformBall');
       },
       values: { kind: 1, mass: 8, size: 8 },
-      note: 'Speed rises inside the ball and falls outside it. The peak is exactly where the mass runs out, which is a useful thing to know how to read.',
+      get note() {
+        return t('dmW.noteUniformBall');
+      },
     },
     {
       get label() {
@@ -441,7 +235,9 @@ const SHAPES = {
         return t('dmW.whatGalaxiesDo');
       },
       values: { kind: 3, mass: 8, size: 2.5 },
-      note: 'Flat. The only way to get this shape is for the enclosed mass to keep growing all the way out, long after the light has stopped.',
+      get note() {
+        return t('dmW.noteFlatShape');
+      },
     },
   ],
   compute(v) {
@@ -492,6 +288,8 @@ const SHAPES = {
       vAt30: speedAt(30),
     };
   },
+  table: v =>
+    tables.shapes(SHAPES.compute(v), SHAPE_KINDS[Math.round(v.kind)]?.label),
   readout(v) {
     const f = SHAPES.compute(v);
     // The bands are comparative on purpose. A pseudo-isothermal halo approaches
@@ -703,7 +501,9 @@ const ENCLOSED = {
   get title() {
     return t('dmW.whatTheSpeedTellsYou');
   },
-  note: 'Top: orbital speed against radius. Bottom: the mass that must lie inside that radius, which is the same measurement rearranged — M(&lt;r) = v²·r/G. Drag the radius marker and watch both.',
+  get note() {
+    return t('dmW.noteSpeedAndMass');
+  },
   controls: [
     {
       id: 'shape',
@@ -745,7 +545,9 @@ const ENCLOSED = {
         return t('dmW.flatCurve');
       },
       values: { shape: 1, radius: 10 },
-      note: 'Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius.',
+      get note() {
+        return t('dmW.noteDragOut');
+      },
     },
     {
       get label() {
@@ -804,6 +606,7 @@ const ENCLOSED = {
       model,
     };
   },
+  table: v => tables.enclosed(ENCLOSED.compute(v)),
   readout(v) {
     const f = ENCLOSED.compute(v);
     const rows = [
@@ -1003,21 +806,27 @@ const FIT_PRESETS = [
       return t('dmW.starsOnly');
     },
     values: { discMass: 3.3, discScale: 2.6, haloVFlat: 0, haloCore: 6 },
-    note: 'The disc alone, at the mass its light implies. It fits the inner curve and then falls away from the data. Try pushing the disc mass up to close the gap.',
+    get note() {
+      return t('dmW.noteDiscAlone');
+    },
   },
   {
     get label() {
       return t('dmW.maximumDisc');
     },
     values: { discMass: 11, discScale: 2.6, haloVFlat: 0, haloCore: 6 },
-    note: 'The heaviest disc that could be argued for, and still no good: now the inner points are far too fast and the outer ones are still too slow. No single disc mass fits both ends. That is the whole result.',
+    get note() {
+      return t('dmW.noteHeaviestDisc');
+    },
   },
   {
     get label() {
       return t('dmW.wrongScaleLength');
     },
     values: { discMass: 3.3, discScale: 7, haloVFlat: 0, haloCore: 6 },
-    note: 'Spreading the same stars further out flattens the disc curve a little, but not nearly enough, and now the inner curve is wrong too. The shape of the shortfall does not look like a disc.',
+    get note() {
+      return t('dmW.noteSpreadDisc');
+    },
   },
   {
     get label() {
@@ -1025,7 +834,9 @@ const FIT_PRESETS = [
     },
     needsHalo: true,
     values: { discMass: 3.3, discScale: 2.6, haloVFlat: 150, haloCore: 6 },
-    note: 'Disc plus halo. The disc carries the inner curve, the halo carries the outer curve, and between them they fit. There is no version of this without the halo.',
+    get note() {
+      return t('dmW.noteDiscAndHalo');
+    },
   },
 ];
 
@@ -1034,7 +845,9 @@ const FIT = {
   get title() {
     return t('dmW.fitARealGalaxy');
   },
-  note: 'The pink points with error bars are a rotation curve built from the published parameters of NGC 3198, with a fixed scatter added so the fit has a right answer. Your job is to reproduce them. The disc is what you can see; the halo is what you cannot. Try the disc on its own first.',
+  get note() {
+    return t('dmW.noteFitTarget');
+  },
   controls: [
     {
       id: 'discMass',
@@ -1131,6 +944,7 @@ const FIT = {
       ratio: visibleMass > 0 ? haloMass / visibleMass : NaN,
     };
   },
+  table: v => tables.fit(NGC3198_OBSERVED, FIT.compute(v).model),
   readout(v) {
     const f = FIT.compute(v);
     const verdict =
@@ -1291,7 +1105,9 @@ const FLYBY = {
   get title() {
     return t('dmW.whatTheHaloIsHolding');
   },
-  note: 'A star launched on a circular orbit at the speed a real galaxy gives it. The dashed ring is where it started. Switch the halo off while it runs.',
+  get note() {
+    return t('dmW.noteCircularStar');
+  },
   animated: true,
   controls: [
     {
@@ -1349,7 +1165,9 @@ const FLYBY = {
         return t('dmW.haloOff');
       },
       values: { radius: 20, halo: 0 },
-      note: 'Same star, same speed, no halo. It is moving far too fast for the mass it can see, so it leaves. This is what a real galaxy would do if the light told the whole story.',
+      get note() {
+        return t('dmW.noteNoHaloStar');
+      },
     },
   ],
   /**
@@ -1587,7 +1405,9 @@ const VIRIAL = {
   get title() {
     return t('dmW.weighAClusterByHow');
   },
-  note: 'A cluster does not rotate, so there is no curve to plot. What there is instead is a spread of speeds, and the virial theorem turns a spread of speeds into a mass: M = (5/3)·R·⟨v²⟩/G.',
+  get note() {
+    return t('dmW.noteClusterVirial');
+  },
   controls: [
     {
       id: 'sigma',
@@ -1637,21 +1457,27 @@ const VIRIAL = {
         return t('dmW.comaDoneRight');
       },
       values: { sigma: 1000, radius: 1.4, dims: 1 },
-      note: 'A spectrograph gives one velocity component out of three, so ⟨v²⟩ = 3σ². This is the measurement Zwicky made, and it needs about ten times more mass than the galaxies and gas can supply.',
+      get note() {
+        return t('dmW.noteClusterSigmaSquared');
+      },
     },
     {
       get label() {
         return t('dmW.forgetTheFactorOf3');
       },
       values: { sigma: 1000, radius: 1.4, dims: 2 },
-      note: 'Using σ² alone throws away two of the three directions the galaxies are moving in, and the mass comes out three times too small. This is the commonest mistake in the calculation.',
+      get note() {
+        return t('dmW.noteClusterOnlySigmaSquared');
+      },
     },
     {
       get label() {
         return t('dmW.forgetToSquareIt');
       },
       values: { sigma: 1000, radius: 1.4, dims: 0 },
-      note: 'Using σ rather than σ² is not an approximation, it is a different quantity with different units. The answer is out by a factor of a thousand and the discrepancy vanishes — which is how you know something went wrong.',
+      get note() {
+        return t('dmW.noteClusterSigmaNotSquared');
+      },
     },
   ],
   compute(v) {
@@ -1678,6 +1504,7 @@ const VIRIAL = {
       correct: mode === 1,
     };
   },
+  table: v => tables.virial(VIRIAL.compute(v)),
   readout(v) {
     const f = VIRIAL.compute(v);
     const rows = [
@@ -1868,12 +1695,22 @@ const BUDGET_LAYERS = [
   },
 ];
 
+/** The message id of each layer's note, as literals the audit can see. */
+const BUDGET_LAYER_NOTES = [
+  'dmW.noteBudgetLayer0',
+  'dmW.noteBudgetLayer1',
+  'dmW.noteBudgetLayer2',
+  'dmW.noteBudgetLayer3',
+];
+
 const BUDGET = {
   id: 'dm-budget',
   get title() {
     return t('dmW.whereTheMassOfThe');
   },
-  note: 'Planck 2018 for the split between dark energy, dark matter and ordinary matter; the stellar share of ordinary matter is the usual census figure. Step through the layers.',
+  get note() {
+    return t('dmW.noteBudgetSource');
+  },
   controls: [
     {
       id: 'layer',
@@ -1899,12 +1736,9 @@ const BUDGET = {
       return l.label;
     },
     values: { layer: i },
-    note: [
-      'Dark energy is most of it, and it is not mass at all: it is a property of space that makes the expansion speed up. Set it aside and look at the matter.',
-      'Of the matter, five parts in six are dark. Everything ever seen through a telescope is the remaining sixth.',
-      'And of that ordinary sixth, most is thin gas between the galaxies. Stars are a small fraction of it.',
-      'Stars are about half a percent of the universe. The rotation curves you measured are one of the ways that was worked out.',
-    ][i],
+    get note() {
+      return t(BUDGET_LAYER_NOTES[i]);
+    },
   })),
   compute(v) {
     const layer = Math.round(v.layer);
@@ -2193,6 +2027,7 @@ const MOND_FIT = {
       ),
     };
   },
+  table: v => tables.mond(NGC3198_OBSERVED, MOND_FIT.compute(v)),
   readout(v) {
     const f = MOND_FIT.compute(v);
     const quality = r =>

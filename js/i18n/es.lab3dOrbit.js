@@ -27,7 +27,7 @@ export const ES_LAB3DORBIT = {
   'o.omega': 'Periapsis ω (grados)',
   'o.M': 'Anomalía media M (grados)',
   'o.now': 'Ahora:',
-  'o.period': 'período',
+  'o.period': 'periodo',
   'o.notNumber': 'El campo {field} no es un número.',
   'o.unchanged': 'No se cambió nada, así que la ejecución sigue como está.',
   'o.loaded': 'Los campos tienen los elementos que la ejecución tiene ahora.',

@@ -180,6 +180,18 @@ function drawWaiting(g, w, h, colors) {
   g.fillText(t(failed ? 'gwE.failed' : 'gwE.loading'), w / 2, h / 2);
 }
 
+/** The leading-order track as drawn: [seconds from the catalog time, Hz] for each step that is in the map's band. */
+function modelTrack(m) {
+  const mc = detectorFrameChirpMass(m.event);
+  const anchor = m.end ?? 0;
+  const out = [];
+  for (let s = -m.tc; s < anchor - 0.004; s += 0.002) {
+    const f = frequencyAt(anchor - s, mc);
+    if (f >= SCAN.fMin && f <= SCAN.fMax) out.push([s, f]);
+  }
+  return out;
+}
+
 /** The time-frequency map, the measured end and slices, and the model. */
 function drawMap(g, r, colors, m, v) {
   const e = m.event;
@@ -270,24 +282,38 @@ function drawMap(g, r, colors, m, v) {
   // The model, only when asked for and only when the catalog value it needs is
   // on the screen: drawing it with the catalog held would give the catalog away.
   if (v.model >= 0.5 && v.catalog >= 0.5) {
-    const mc = detectorFrameChirpMass(e);
-    const anchor = m.end ?? 0;
     g.strokeStyle = colors.warn;
     g.setLineDash([6, 4]);
     g.lineWidth = 1.5;
     g.beginPath();
-    let started = false;
-    for (let s = t0; s < anchor - 0.004; s += 0.002) {
-      const f = frequencyAt(anchor - s, mc);
-      if (!(f >= SCAN.fMin && f <= SCAN.fMax)) continue;
-      if (!started) g.moveTo(xOf(s), yOf(f));
+    modelTrack(m).forEach(([s, f], i) => {
+      if (i === 0) g.moveTo(xOf(s), yOf(f));
       else g.lineTo(xOf(s), yOf(f));
-      started = true;
-    }
+    });
     g.stroke();
     g.setLineDash([]);
     g.lineWidth = 1;
   }
+}
+
+/** The marks over the map, as tables: the slices read and, when drawn, the model track. The map's own cells are not listed. */
+function eventTable(v) {
+  if (!data) return [];
+  const m = measureEvent(idAt(v.event));
+  const read = m.slices.filter(s => s.freq !== null);
+  const track = v.model >= 0.5 && v.catalog >= 0.5 ? modelTrack(m) : [];
+  return [
+    ['gwE.row.slices', read.map(s => [m.end - s.tau, s.freq])],
+    ['gwE.row.model', track],
+  ]
+    .filter(([, pts]) => pts.length)
+    .map(([caption, pts]) => ({
+      caption: t(caption),
+      columns: [
+        { name: t('gwE.axis.time'), values: pts.map(p => p[0]) },
+        { name: t('gwE.axis.freq'), values: pts.map(p => p[1]) },
+      ],
+    }));
 }
 
 // -----------------------------------------------------------------------------
@@ -350,6 +376,8 @@ const GW_EVENTS = {
     const m = measureEvent(idAt(v.event));
     drawMap(g, { x: 48, y: 10, w: w - 60, h: h - 44 }, colors, m, v);
   },
+
+  table: eventTable,
 
   readout(v) {
     if (!data) {

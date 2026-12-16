@@ -3,9 +3,9 @@
 export const ES_STRATEGY = {
   'strW.w.title': 'La ventana y los alias',
   'strW.w.note':
-    'Cuándo miras decide qué períodos puedes distinguir. La curva es lo que devuelve la búsqueda de períodos para una señal perfecta en la frecuencia verdadera, muestreada en tus épocas: el pico verdadero vale 1 y cualquier otro pico es un alias, una frecuencia que tu cadencia no distingue de la verdadera. El veredicto dice si el ruido te deja escoger la verdadera.',
+    'Cuándo miras decide qué periodos puedes distinguir. La curva es lo que devuelve la búsqueda de periodos para una señal perfecta en la frecuencia verdadera, muestreada en tus épocas: el pico verdadero vale 1 y cualquier otro pico es un alias, una frecuencia que tu cadencia no distingue de la verdadera. El veredicto dice si el ruido te deja escoger la verdadera.',
   'strW.w.control.cadence': 'Cadencia',
-  'strW.w.control.period': 'Período verdadero',
+  'strW.w.control.period': 'Periodo verdadero',
   'strW.w.control.nights': 'Noches',
   'strW.w.control.snr': 'Amplitud sobre ruido',
   'strW.w.control.series': 'Buscar en una serie',
@@ -32,11 +32,11 @@ export const ES_STRATEGY = {
     '{n} a lo largo de {T} días; el ancho del pico, uno sobre la base, es {r} ciclos por día',
   'strW.row.verdict': 'Veredicto',
   'strW.verdict.resolved':
-    'resuelto: el alias más cercano queda descartado por una preferencia de {x} en chi cuadrado a favor del período verdadero, suficiente para distinguirlos',
+    'resuelto: el alias más cercano queda descartado por una preferencia de {x} en chi cuadrado a favor del periodo verdadero, suficiente para distinguirlos',
   'strW.verdict.ambiguous':
-    'ambiguo: el alias de {p} días ajusta los datos igual de bien que el período verdadero (una preferencia de solo {x} en chi cuadrado, menos de 9)',
+    'ambiguo: el alias de {p} días ajusta los datos igual de bien que el periodo verdadero (una preferencia de solo {x} en chi cuadrado, menos de 9)',
   'strW.verdict.not-constrained':
-    'no acotado: caben menos de dos ciclos del período en la base, así que el pico es más ancho que la mitad de la frecuencia',
+    'no acotado: caben menos de dos ciclos del periodo en la base, así que el pico es más ancho que la mitad de la frecuencia',
   'strW.verdict.refused': 'rechazado: {why}',
   'strW.row.alias': 'Alias {k}',
   'strW.v.alias':
@@ -45,13 +45,13 @@ export const ES_STRATEGY = {
   'strW.v.coverage':
     '{c} de 20 casillas de fase tienen un punto; el arco vacío más largo es {g} de un ciclo',
   'strW.row.series': 'La serie daría',
-  'strW.v.series': 'un período de {p} +/- {s} días: {w}',
-  'strW.series.right': 'el período verdadero, dentro de su incertidumbre',
-  'strW.series.wrong': 'no el período verdadero: ganó un alias',
+  'strW.v.series': 'un periodo de {p} +/- {s} días: {w}',
+  'strW.series.right': 'el periodo verdadero, dentro de su incertidumbre',
+  'strW.series.wrong': 'no el periodo verdadero: ganó un alias',
   'strW.series.off': 'activa “Buscar en una serie” para hacer una',
   'strW.row.assumes': 'Lo que esto deja fuera',
   'strW.a.window':
-    'Una sinusoide en ruido blanco, no un eclipse ni una llamarada; noches enteras, sin tiempo; las épocas son exactamente las listadas. La serie es sintética: su verdad es el período que fijas.',
+    'Una sinusoide en ruido blanco, no un eclipse ni una llamarada; noches enteras, sin tiempo; las épocas son exactamente las listadas. La serie es sintética: su verdad es el periodo que fijas.',
   'strW.p.title': 'Planifica las noches',
   'strW.p.note':
     'Un plan del planificador de ventanas de observación: la ventana útil de cada noche para un objetivo desde una instalación de la biblioteca de instrumentos (el objetivo por encima de masa de aire 2, el Sol bajo el crepúsculo astronómico, la Luna a más de 30 grados), tus visitas colocadas en ella, y el tiempo que pierde noches enteras con un sorteo con semilla. El coste es en horas de telescopio.',
@@ -65,7 +65,7 @@ export const ES_STRATEGY = {
   'strW.p.control.pClear': 'Noches despejadas',
   'strW.p.control.persistence': 'Persistencia del tiempo',
   'strW.p.control.seed': 'Sorteo del tiempo',
-  'strW.p.control.period': 'Período verdadero',
+  'strW.p.control.period': 'Periodo verdadero',
   'strW.p.control.snr': 'Amplitud sobre ruido',
   'strW.p.control.run': 'Buscar en la serie',
   'strW.site.0': 'Cerro Tololo, 1,0 m',
@@ -108,7 +108,7 @@ export const ES_STRATEGY = {
   'strW.p.night.no-window': 'sin ventana',
   'strW.p.night.never-up': 'el objetivo nunca sale',
   'strW.p.night.skipped': 'no pedida',
-  'strW.p.row.verdict': '¿Distingue el plan el período?',
+  'strW.p.row.verdict': '¿Distingue el plan el periodo?',
   'strW.p.row.series': 'La serie daría',
   'strW.p.v.noverdict': 'se observaron menos de tres épocas',
   'strW.p.a':

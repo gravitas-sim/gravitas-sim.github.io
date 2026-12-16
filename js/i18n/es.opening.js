@@ -92,6 +92,7 @@ export const ES_OPENING = {
     'Este instrumento sigue sin poder cargarse. Vuelva a cargar la página para intentarlo de nuevo; sus respuestas se conservan.',
   'inv.tool.reload': 'Volver a cargar la página',
   'inv.tool.start': 'Devolver el instrumento a su posición inicial',
+  'inv.tool.canvasLabel': '{title}: {n} valores medidos, en la lista de abajo',
   'inv.tool.pickable':
     'Un diagrama al que puedes apuntar. Haz clic o arrastra para mover el cursor; las flechas también lo mueven, y los deslizadores de abajo hacen lo mismo con números.',
   'inv.error.scenario': 'No se pudo cargar el escenario de este paso.',
@@ -361,9 +362,9 @@ export const ES_OPENING = {
   'inv.seq.gravity.blurb':
     'De la forma de una órbita a moverse entre dos, y luego un tercer cuerpo, los agujeros negros y las ondas gravitacionales, y luego integradores en Python. Empieza con las leyes de Kepler: todo lo demás vuelve a ellas.',
   'inv.seq.gravity.keplers-laws':
-    'Las tres leyes, medidas en lugar de recitadas. Todo lo que viene después remite a la elipse y a la relación período–tamaño que encuentras aquí.',
+    'Las tres leyes, medidas en lugar de recitadas. Todo lo que viene después remite a la elipse y a la relación periodo–tamaño que encuentras aquí.',
   'inv.seq.gravity.retrograde-motion':
-    'La ley de los períodos de Kepler aplicada a un enigma: por qué Marte parece hacer un lazo. Un cambio de marco, no de física.',
+    'La ley de los periodos de Kepler aplicada a un enigma: por qué Marte parece hacer un lazo. Un cambio de marco, no de física.',
   'inv.seq.gravity.power-law-gravity':
     '¿Cómo serían las órbitas si la gravedad decayera de otra manera? Muestra qué partes de las leyes de Kepler dependen del inverso del cuadrado.',
   'inv.seq.gravity.orbital-energy':
@@ -518,11 +519,11 @@ export const ES_OPENING = {
   'inv.seq.galaxies.a-lens-passing-by':
     'Una sola estrella como lente: el aumento de brillo que delata un planeta solitario o un objeto oscuro.',
   'inv.seq.galaxies.the-beat-of-a-star':
-    'Comienzo de la escalera de distancias: una estrella cuya luz late, y cómo leer su período.',
+    'Comienzo de la escalera de distancias: una estrella cuya luz late, y cómo leer su periodo.',
   'inv.seq.galaxies.which-kind-of-variable':
     'No toda variable es una vela estándar: distingue los tipos por la forma de la curva.',
   'inv.seq.galaxies.leavitts-law':
-    'Período y luminosidad unidos: la relación que convirtió a las cefeidas en reglas.',
+    'Periodo y luminosidad unidos: la relación que convirtió a las cefeidas en reglas.',
   'inv.seq.galaxies.the-first-rung':
     'Calibra el peldaño con una cefeida cercana y úsalo para llegar a otra galaxia.',
   'inv.seq.galaxies.the-metallicity-term':
@@ -591,11 +592,11 @@ export const ES_OPENING = {
   'inv.seq.observing.weighing-the-stars-for-real':
     'Pesar dos estrellas con su efecto Doppler y un eclipse, y por qué las velocidades solas dan solo un mínimo.',
   'inv.seq.observing.how-fast-does-the-star-spin':
-    'Leer el período de rotación de una estrella a partir de sus manchas, y por qué la luz sola puede dejar abierto un segundo período.',
+    'Leer el periodo de rotación de una estrella a partir de sus manchas, y por qué la luz sola puede dejar abierto un segundo periodo.',
   'inv.seq.observing.flares':
     'Hallar erupciones en la luz de una enana roja, sus duraciones equivalentes y con qué frecuencia ocurre cada tamaño.',
   'inv.seq.observing.why-the-period-is-wrong':
-    'Por qué un período con una visita por noche puede salir mal, y cómo decide la cadencia.',
+    'Por qué un periodo con una visita por noche puede salir mal, y cómo decide la cadencia.',
   'inv.seq.observing.deep-or-wide':
     'Qué encuentra más: las mismas noches en exposiciones largas sobre un área pequeña o en cortas sobre una grande.',
   'inv.seq.observing.two-telescopes-one-question':
@@ -658,7 +659,7 @@ export const ES_OPENING = {
   'inv.seq.light.weighing-the-stars-for-real':
     'Masas y radios a partir de velocidades y eclipses juntos, con sus intervalos.',
   'inv.seq.light.how-fast-does-the-star-spin':
-    'El período de rotación de una estrella a partir de sus manchas, con los alias que engañan.',
+    'El periodo de rotación de una estrella a partir de sus manchas, con los alias que engañan.',
   'inv.seq.light.flares':
     'Las erupciones como energía liberada: tasas, duraciones y lo que puede ver un sondeo.',
   'inv.seq.light.when-a-star-explodes':

@@ -64,13 +64,13 @@ export const ES_SUN = {
   'sunW.r.value.positions': '{n} días, a una latitud media de {lat}°',
   'sunW.r.row.synodic': 'Velocidad sinódica (como la ve la Tierra)',
   'sunW.r.value.rate': '{r} ± {s}° al día',
-  'sunW.r.row.synodicPeriod': 'Período sinódico',
+  'sunW.r.row.synodicPeriod': 'Periodo sinódico',
   'sunW.r.value.period': '{p} días',
   'sunW.r.row.earth':
     'El movimiento propio de la Tierra, a lo largo del ecuador del Sol',
   'sunW.r.value.earth': '{r}° al día',
   'sunW.r.row.sidereal': 'Velocidad sideral (respecto de las estrellas)',
-  'sunW.r.row.siderealPeriod': 'Período sideral',
+  'sunW.r.row.siderealPeriod': 'Periodo sideral',
   'sunW.r.value.periodRange': '{p} días (95 por ciento: de {lo} a {hi})',
   'sunW.r.row.law': 'La ley de referencia a esta latitud',
   'sunW.r.value.law':

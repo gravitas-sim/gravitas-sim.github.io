@@ -115,8 +115,8 @@ export const ES_IMAGING = {
     'Sintético: una binaria de elementos elegidos vista en ángulo, con ruido sembrado; aquí no se muestra la verdad',
   'imgW.o.row.n': 'Épocas usadas',
   'imgW.o.row.span': 'Años cubiertos',
-  'imgW.o.row.period': 'Período',
-  'imgW.o.row.periodErr': 'Incertidumbre del período',
+  'imgW.o.row.period': 'Periodo',
+  'imgW.o.row.periodErr': 'Incertidumbre del periodo',
   'imgW.o.row.a': 'Semieje mayor',
   'imgW.o.row.e': 'Excentricidad',
   'imgW.o.row.i': 'Inclinación',
@@ -126,7 +126,7 @@ export const ES_IMAGING = {
   'imgW.o.row.chi2': 'Chi cuadrado y grados de libertad',
   'imgW.o.row.pValue':
     'Probabilidad de un ajuste tan malo si el modelo fuera cierto',
-  'imgW.o.row.coverage': 'Parte de un período que cubren las épocas',
+  'imgW.o.row.coverage': 'Parte de un periodo que cubren las épocas',
   'imgW.o.row.mass': 'Suma de masas',
   'imgW.o.row.mass68': 'Suma de masas, intervalo del 68 por ciento',
   'imgW.o.row.mass95': 'Suma de masas, intervalo del 95 por ciento',
@@ -148,7 +148,7 @@ export const ES_IMAGING = {
   'imgW.o.no.inconsistent':
     'Los residuos no son coherentes con las incertidumbres indicadas (chi cuadrado {chi2} para {dof} grados de libertad): este modelo no describe los datos',
   'imgW.o.no.coverage':
-    'Las épocas cubren muy poco de un período para fijar una órbita: no hay restricción',
+    'Las épocas cubren muy poco de un periodo para fijar una órbita: no hay restricción',
   'imgW.o.no.other': 'Se rechazó el ajuste: {code}',
   'imgW.o.value.how':
     'Solo con posiciones no se obtienen las masas de las dos estrellas por separado, solo su suma; la suma supone la distancia, y su incertidumbre lleva la del paralaje, al cubo',

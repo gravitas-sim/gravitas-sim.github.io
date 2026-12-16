@@ -146,7 +146,7 @@ export const ES = {
   'rail.toggleProtractor.hint':
     'Medir un ángulo. Arrastrar el asa central hasta el vértice y las dos exteriores en las direcciones entre las que se quiere el ángulo: una velocidad y la línea hacia la estrella, por ejemplo, que en una órbita excéntrica solo forman noventa grados en el periastro y en el apoastro.',
   'rail.toggleStopwatch.hint':
-    'Medir tiempos en tiempo de simulación, de modo que al pausar se detiene el cronómetro y la velocidad de simulación no altera lo medido. Con un cuerpo seleccionado se puede enganchar a sus pasos por el periastro y leer su período directamente.',
+    'Medir tiempos en tiempo de simulación, de modo que al pausar se detiene el cronómetro y la velocidad de simulación no altera lo medido. Con un cuerpo seleccionado se puede enganchar a sus pasos por el periastro y leer su periodo directamente.',
   'rail.stopwatchMark.hint': 'Empezar a contar desde ahora',
   'rail.stopwatchStop.hint': 'Congelar la lectura actual',
   'rail.stopwatchLatch.hint':
@@ -505,14 +505,14 @@ export const ES = {
     'Gravedad newtoniana solo de la materia visible. Es la prediccion que la curva plana contradice.',
   'rotation.mode.halo': 'Halo',
   'rotation.mode.halo.hint':
-    'Gravedad newtoniana mas un halo de materia oscura. Dos parametros, ajustados a esta galaxia.',
+    'Gravedad newtoniana mas un halo de materia oscura. Dos parámetros, ajustados a esta galaxia.',
   'rotation.mode.mond': 'MOND',
   'rotation.mode.mond.hint':
-    'La ley de Milgrom aplicada a la materia visible. Aqui no se ajusta ningun parametro a esta galaxia.',
+    'La ley de Milgrom aplicada a la materia visible. Aquí no se ajusta ningun parámetro a esta galaxia.',
   'rotation.mond.hint':
-    'La ley de Milgrom aplicada a la materia visible. Aqui no se ajusta ningun parametro a esta galaxia.',
+    'La ley de Milgrom aplicada a la materia visible. Aquí no se ajusta ningun parámetro a esta galaxia.',
   'rotation.mond.unavailable':
-    'MOND se aplica a galaxias. Este escenario no declara una escala galactica, asi que no se ofrece aqui.',
+    'MOND se aplica a galaxias. Este escenario no declara una escala galactica, así que no se ofrece aquí.',
   'rotation.mond.limits': 'Lo que MOND no explica',
   'rotation.mond.predicted': 'MOND predice (a partir de la masa visible)',
   'rotation.mond.predicted.hint':
@@ -520,16 +520,16 @@ export const ES = {
   'rotation.param.fitted': 'Ajustado',
   'rotation.param.fixed': 'Fijo',
   'rotation.param.haloTwo':
-    'dos parametros por galaxia: la velocidad plana y el radio del nucleo, ambos ajustados hasta que la curva coincide.',
+    'dos parámetros por galaxia: la velocidad plana y el radio del nucleo, ambos ajustados hasta que la curva coincide.',
   'rotation.param.mondNone':
-    'aqui no se ajusta ningun parametro. a₀ es una constante de la ley propuesta, la misma para todas las galaxias.',
+    'aquí no se ajusta ningun parámetro. a₀ es una constante de la ley propuesta, la misma para todas las galaxias.',
   'rotation.param.newtonNone':
     'no se ajusta nada. La curva es la que implica la masa visible.',
   'caveat.mond':
-    'MOND esta en la ley de fuerzas, asi que la gravedad no es newtoniana y la contabilidad habitual de conservacion no se aplica.',
+    'MOND esta en la ley de fuerzas, así que la gravedad no es newtoniana y la contabilidad habitual de conservacion no se aplica.',
   // --- Lo que MOND no consigue. Citado por la pagina del modelo y la leccion.
   'mond.limitation.clusters':
-    'Cumulos de galaxias. MOND reduce la masa faltante en los cumulos pero no la elimina: queda un factor residual de unas dos veces, asi que los cumulos siguen necesitando materia no vista de algun tipo.',
+    'Cumulos de galaxias. MOND reduce la masa faltante en los cumulos pero no la elimina: queda un factor residual de unas dos veces, así que los cumulos siguen necesitando materia no vista de algun tipo.',
   'mond.limitation.bullet':
     'El Cumulo Bala. Tras una colision la masa deducida por lentes esta desplazada del gas visible, que es el aspecto de una componente oscura sin colisiones y es dificil para una teoria en la que la gravedad sigue a la materia visible.',
   'mond.limitation.cmb':
@@ -658,12 +658,12 @@ export const ES = {
   'inspector.stat.escapeVelocityAtRs': 'Velocidad de escape en Rs',
   'inspector.stat.hawkingLifetime': 'Vida de Hawking',
   'inspector.stat.hawkingTemperature': 'Temperatura de Hawking',
-  'inspector.stat.iscoPeriod': 'Período en la ISCO',
+  'inspector.stat.iscoPeriod': 'Periodo en la ISCO',
   'inspector.stat.lifespan.hypothetical': 'este modelo no la fija',
   'inspector.stat.lifespan': 'Vida estimada',
   'inspector.stat.luminosity': 'Luminosidad',
   'inspector.stat.mass': 'Masa',
-  'inspector.stat.orbitalPeriod': 'Período orbital',
+  'inspector.stat.orbitalPeriod': 'Periodo orbital',
   'inspector.stat.position': 'Posición',
   'inspector.stat.pulsar': 'Púlsar',
   'inspector.stat.rings': 'Sistema de anillos',
@@ -962,11 +962,11 @@ export const ES = {
   // meet in every paper and every press release in any language.
   'scenario.solar-system.title': 'Sistema solar',
   'scenario.solar-system.summary':
-    'Una simulación de nuestro sistema solar con los planetas reales y sus masas, distancias orbitales, diámetros y colores correctos. Incluye Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno con sus propiedades reales, además de asteroides auténticos (Ceres, Vesta, Palas) y cometas célebres (Halley, Hale-Bopp, Hyakutake) con sus períodos orbitales y características verdaderas; Halley se acerca al Sol en el primer minuto, e ISON y Lovejoy se mantienen a 0,2 UA.',
+    'Una simulación de nuestro sistema solar con los planetas reales y sus masas, distancias orbitales, diámetros y colores correctos. Incluye Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno con sus propiedades reales, además de asteroides auténticos (Ceres, Vesta, Palas) y cometas célebres (Halley, Hale-Bopp, Hyakutake) con sus periodos orbitales y características verdaderas; Halley se acerca al Sol en el primer minuto, e ISON y Lovejoy se mantienen a 0,2 UA.',
   'scenario.retrograde-mars.title':
     'Marte retrógrado: el bucle que exigió epiciclos',
   'scenario.retrograde-mars.summary':
-    'El Sol, la Tierra y Marte a sus distancias y períodos reales, y nada más. Vistos desde fuera, ambos planetas giran alrededor del Sol en el mismo sentido y nunca retroceden. Al cambiar el sistema de referencia a la Tierra, en Herramientas, Marte deja de describir un círculo y dibuja un bucle que se repliega sobre sí mismo. La física no cambia; solo el sistema de referencia. Ese bucle es la observación que Ptolomeo reprodujo con epiciclos, y aquí se enciende y se apaga con un control.',
+    'El Sol, la Tierra y Marte a sus distancias y periodos reales, y nada más. Vistos desde fuera, ambos planetas giran alrededor del Sol en el mismo sentido y nunca retroceden. Al cambiar el sistema de referencia a la Tierra, en Herramientas, Marte deja de describir un círculo y dibuja un bucle que se repliega sobre sí mismo. La física no cambia; solo el sistema de referencia. Ese bucle es la observación que Ptolomeo reprodujo con epiciclos, y aquí se enciende y se apaga con un control.',
   'scenario.earth-moon-system.title': 'Sistema Tierra-Luna',
   'scenario.earth-moon-system.summary':
     'La Tierra y la Luna con sus masas reales (0,0123 de la terrestre), sus diámetros y una órbita circular, pero no con su distancia real: la Luna se dibuja a 2,9 radios terrestres donde la verdad es 60, y la constante gravitatoria se aumenta para cargar esa exageración, así que las distancias son las de un esquema. Sirve para ver una órbita y una marea, no la escala real.',
@@ -1021,13 +1021,13 @@ export const ES = {
   'scenario.blended-binary.summary':
     'La misma estrella y el mismo planeta que en el laboratorio de tránsitos, con una segunda estrella medio magnitud más débil situada a 300 AU: demasiado cerca en el cielo para que un telescopio de sondeo las separe, y muy dentro de una misma apertura fotométrica. Su luz rellena parte de la caída, así que el tránsito se mide menos profundo y el planeta parece más pequeño. Corregir este efecto es para lo que sirven los sondeos de imagen de alta resolución.',
   'scenario.lagrange-point-lab.title':
-    'Laboratorio de puntos de Lagrange: dos estrellas, una orbita circular, una particula de prueba',
+    'Laboratorio de puntos de Lagrange: dos estrellas, una órbita circular, una particula de prueba',
   'scenario.lagrange-point-lab.summary':
     'Una estrella de tipo solar y una compañera de tres centésimas de su masa, en una órbita exactamente circular de ocho unidades astronómicas, con un trazador tan ligero que ninguna de las dos lo nota. Este es el problema restringido circular de los tres cuerpos: el sistema más simple con puntos de Lagrange, regiones prohibidas y una constante de Jacobi conservada, y la única disposición en que todo eso es exacto.',
   'scenario.orbital-transfer-lab.title':
     'Laboratorio de transferencia orbital: una estrella, una nave, un destino',
   'scenario.orbital-transfer-lab.summary':
-    'Una nave en orbita circular a 1 UA y una estacion en orbita circular a 2,5 UA, alrededor de una unica estrella de tipo solar y sin nada mas en el sistema. Que sean circulares y coplanarias es lo que hace que la transferencia entre ellas tenga solucion exacta, asi que una maniobra calculada a mano se puede comprobar con la aritmetica y no solo mirar.',
+    'Una nave en órbita circular a 1 UA y una estacion en órbita circular a 2,5 UA, alrededor de una unica estrella de tipo solar y sin nada mas en el sistema. Que sean circulares y coplanarias es lo que hace que la transferencia entre ellas tenga solucion exacta, así que una maniobra calculada a mano se puede comprobar con la aritmetica y no solo mirar.',
   'scenario.gravity-assist-lab.title':
     'Laboratorio de asistencia gravitatoria: un planeta, una nave y nada más',
   'scenario.gravity-assist-lab.summary':
@@ -1282,7 +1282,7 @@ export const ES = {
   'observing.session.newConfig':
     'Se inició una grabación nueva: cambió el calendario de observación. Las medidas anteriores pertenecen al programa previo.',
   'observing.session.maneuver':
-    'Una maniobra cambio la orbita de este cuerpo, asi que las mediciones anteriores describen una trayectoria en la que ya no esta. La grabacion ha vuelto a empezar.',
+    'Una maniobra cambio la órbita de este cuerpo, así que las mediciones anteriores describen una trayectoria en la que ya no esta. La grabacion ha vuelto a empezar.',
   'observing.session.rewound':
     'Rebobinado al día {time}. Se descartaron {n} muestras posteriores a ese punto: describían un futuro al que esta ejecución no ha llegado.',
   'observing.session.unnamedStar': 'esta estrella',

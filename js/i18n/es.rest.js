@@ -91,7 +91,7 @@ export const ES_REST = {
   'assist.exp.refused': 'No se inicio ({reason}).',
   'assist.ab.title': 'Los dos lados, guardados uno al lado del otro',
   'assist.ab.hint':
-    'El mismo encuentro dos veces, con +40 y \u221240, reconstruido cada vez desde la misma configuracion de partida para que el signo del parametro de impacto sea la unica diferencia entre ellos.',
+    'El mismo encuentro dos veces, con +40 y \u221240, reconstruido cada vez desde la misma configuracion de partida para que el signo del parámetro de impacto sea la unica diferencia entre ellos.',
   'assist.ab.run': 'Ejecutar los dos pasos',
   'assist.ab.done': '{done} de 2 pasos medidos, {seconds}s.',
   'assist.ab.col.gaining': 'Por detras ({b})',
@@ -112,19 +112,19 @@ export const ES_REST = {
   'assist.encounter.lost': 'la nave se perdio',
   'assist.encounter.notRun': 'no se ejecuto',
   'assist.ab.caveat.incomplete':
-    '{n} de los dos pasos no produjo un encuentro completo ({which}), asi que nada de su columna es un antes y un despues.',
+    '{n} de los dos pasos no produjo un encuentro completo ({which}), así que nada de su columna es un antes y un despues.',
   'assist.ab.caveat.canceled':
-    'Esto se detuvo antes de terminar, asi que los pasos que nunca se ejecutaron aparecen marcados como tales en lugar de omitirse.',
+    'Esto se detuvo antes de terminar, así que los pasos que nunca se ejecutaron aparecen marcados como tales en lugar de omitirse.',
   'assist.ab.caveat.deltaV':
     'Los dos pasos cambiaron la velocidad en la misma cantidad hasta un {percent}%, giraron el mismo angulo hasta un {deflection}% y se acercaron igual hasta un {closest}%. Eso es la imagen especular haciendo lo que debe hacer una imagen especular.',
   'assist.ab.caveat.notMirrored':
     'Los cambios de RAPIDEZ no son simetricos y nunca iban a serlo: {gain} km/s ganados frente a {loss} km/s perdidos, una razon de {ratio}. La rapidez es la longitud de una suma vectorial, y sumar un vector de longitud fija con dos angulos distintos no alarga y acorta esa suma en la misma medida.',
   'assist.ab.caveat.recoil':
-    'La nave tiene masa, asi que el planeta retrocedio {recoil} mm/s. Ese retroceso es {ratio} del propio cambio de velocidad de la nave, frente a una razon de masas de {mass}: los dos {agree}, que es la conservacion del momento escrita como una division.',
+    'La nave tiene masa, así que el planeta retrocedio {recoil} mm/s. Ese retroceso es {ratio} del propio cambio de velocidad de la nave, frente a una razon de masas de {mass}: los dos {agree}, que es la conservacion del momento escrita como una division.',
   'assist.ab.caveat.agree': 'coinciden con un error menor del uno por ciento',
   'assist.ab.caveat.disagree': 'no coinciden, lo que merece investigarse',
   'assist.ab.caveat.conserved':
-    'Asi que \u00abel sistema del planeta\u00bb nombra dos sistemas, no uno: uno antes del encuentro y otro despues, separados por ese retroceso. Lo que sobrevive al cambio no es la rapidez de la nave, que depende del sistema, sino el momento lineal del conjunto (equilibrado hasta un {ledger}%) y la rapidez relativa al planeta (cambiada un {residual}%).',
+    'Así que \u00abel sistema del planeta\u00bb nombra dos sistemas, no uno: uno antes del encuentro y otro despues, separados por ese retroceso. Lo que sobrevive al cambio no es la rapidez de la nave, que depende del sistema, sino el momento lineal del conjunto (equilibrado hasta un {ledger}%) y la rapidez relativa al planeta (cambiada un {residual}%).',
   'assist.ab.caveat.held':
     'Fijo en los dos pasos: velocidad de aproximacion {vinf} km/s, lecturas tomadas a {gate} UA en ambos tramos, paso de integracion {step}, semilla {seed}.',
   'assist.sweep.title': 'Opcional: barrer lo cerca que pasa',
@@ -147,9 +147,9 @@ export const ES_REST = {
   'assist.sweep.caveat.differentTrials':
     'El giro mayor fue en {turned} y la mayor ganancia de rapidez en {gained}. No son el mismo paso.',
   'assist.sweep.caveat.notALaw':
-    'Ninguna de las dos respuestas es una regla. Girar la velocidad relativa solo ayuda mientras se la lleva hacia la direccion en que se mueve el planeta; girala mas alla y la ganancia vuelve a caer. En este laboratorio ese giro optimo ronda los 131\u00b0 y el paso mas cercano que el planeta sobrevive alcanza unos 97\u00b0, asi que el barrido nunca llega al otro lado de la loma.',
+    'Ninguna de las dos respuestas es una regla. Girar la velocidad relativa solo ayuda mientras se la lleva hacia la direccion en que se mueve el planeta; girala mas alla y la ganancia vuelve a caer. En este laboratorio ese giro optimo ronda los 131\u00b0 y el paso mas cercano que el planeta sobrevive alcanza unos 97\u00b0, así que el barrido nunca llega al otro lado de la loma.',
   'assist.sweep.caveat.held':
-    'Fijo en todos los pasos: velocidad de aproximacion {vinf} km/s, paso de integracion {step}, semilla {seed}. Solo cambio el parametro de impacto.',
+    'Fijo en todos los pasos: velocidad de aproximacion {vinf} km/s, paso de integracion {step}, semilla {seed}. Solo cambio el parámetro de impacto.',
   'bench.chaos.title': 'El par controlado de la investigación',
   'bench.chaos.hint':
     'Prepara la comparacion y ejecuta los dos brazos sobre el mismo tramo de tiempo simulado: capturar, Ejecucion A, volver al inicio, el empujon, Ejecucion B. Todo lo que hace es lo que habrias hecho a mano, en el mismo orden.',
@@ -174,7 +174,7 @@ export const ES_REST = {
   'bench.chaos.settingsChanged':
     'Ajustes que tambien difieren entre las ejecuciones: {keys}. Eso es mas de una variable, y la comparacion no puede separarlas.',
   'bench.chaos.settingsSame':
-    'Ningun ajuste difiere entre las dos ejecuciones, asi que el empujon es la unica diferencia.',
+    'Ningun ajuste difiere entre las dos ejecuciones, así que el empujon es la unica diferencia.',
   'bench.chaos.intervals':
     'La ejecucion A cubrio {a} segundos simulados y la B {b}, frente a los {asked} pedidos. El ajuste usa su solape.',
   'bench.chaos.steps':
@@ -186,13 +186,13 @@ export const ES_REST = {
   'bench.chaos.unresolved.need-two-estimates':
     'Todavia no resuelto: hacen falta dos repeticiones que calculen la respuesta de otra manera, y hay {n} hasta ahora. Hasta entonces la divergencia es un numero que produjo este integrador.',
   'bench.chaos.unresolved.controlsIneffective':
-    'No resuelto: las repeticiones no cambiaron de verdad la aritmetica -el paso medido y el integrador salieron iguales-, asi que coinciden con el original por un motivo que no vale nada.',
+    'No resuelto: las repeticiones no cambiaron de verdad la aritmetica -el paso medido y el integrador salieron iguales-, así que coinciden con el original por un motivo que no vale nada.',
   'bench.chaos.unresolved.behavior-changed':
     'NO RESUELTO: las repeticiones ni siquiera coincidieron en que tipo de crecimiento es este. El informe honesto es que esta medida no esta resuelta numericamente, no un numero menor.',
   'bench.chaos.unresolved.timescale-moved':
     'NO RESUELTO: los tiempos de e-plegado abarcan un {spread}%, mas de lo que el refinamiento deberia mover una respuesta fisica. El informe honesto es que esta medida no esta resuelta numericamente.',
   'bench.chaos.canceled':
-    'Esto se detuvo antes de terminar, asi que al menos un brazo es mas corto de lo que se le pidio.',
+    'Esto se detuvo antes de terminar, así que al menos un brazo es mas corto de lo que se le pidio.',
   'cr3bp.pair.title': 'Dos direcciones, una misma region accesible',
   'cr3bp.pair.hint':
     'El mismo trazador, en el mismo sitio, a la misma rapidez en el sistema rotante, lanzado en dos direcciones. Misma constante de Jacobi, mismo cuello abierto, todo lo demas fijo. Dos periodos binarios cada uno.',
@@ -227,27 +227,27 @@ export const ES_REST = {
   'cr3bp.pair.whole': 'toda la ventana',
   'cr3bp.pair.short': 'cortado antes',
   'cr3bp.pair.caveat.controlled':
-    'Los dos brazos tuvieron la misma constante de Jacobi con un error de {d} y el mismo cuello abierto, asi que tenian permitido estar exactamente en los mismos sitios.',
+    'Los dos brazos tuvieron la misma constante de Jacobi con un error de {d} y el mismo cuello abierto, así que tenian permitido estar exactamente en los mismos sitios.',
   'cr3bp.pair.caveat.missingArm':
-    'Uno de los dos brazos no se ejecuto, asi que no hay nada que comparar.',
+    'Uno de los dos brazos no se ejecuto, así que no hay nada que comparar.',
   'cr3bp.pair.caveat.constantsDiffer':
-    'Los dos brazos no salieron con la misma constante de Jacobi, asi que no tenian permitidos los mismos sitios y nada de lo de abajo es evidencia sobre trayectorias.',
+    'Los dos brazos no salieron con la misma constante de Jacobi, así que no tenian permitidos los mismos sitios y nada de lo de abajo es evidencia sobre trayectorias.',
   'cr3bp.pair.caveat.neckClosed':
-    'El cuello de L1 no estaba abierto para los dos brazos, asi que \u00abno paso\u00bb es una afirmacion sobre un muro y no sobre un camino.',
+    'El cuello de L1 no estaba abierto para los dos brazos, así que \u00abno paso\u00bb es una afirmacion sobre un muro y no sobre un camino.',
   'cr3bp.pair.caveat.exteriorOpen':
-    'El cuello de L2 tambien estaba abierto, asi que el trazador no estaba confinado a las regiones de las dos estrellas y \u00abno uso el cuello de L1\u00bb habla de un hueco entre varios.',
+    'El cuello de L2 tambien estaba abierto, así que el trazador no estaba confinado a las regiones de las dos estrellas y \u00abno uso el cuello de L1\u00bb habla de un hueco entre varios.',
   'cr3bp.pair.caveat.canceled':
-    'Esto se detuvo antes de terminar, asi que al menos un brazo se observo menos de la ventana completa.',
+    'Esto se detuvo antes de terminar, así que al menos un brazo se observo menos de la ventana completa.',
   'cr3bp.pair.caveat.window':
     'Todo esto se refiere a {periods} periodos binarios. Un camino que no uso el cuello en ese tiempo puede usarlo en el siguiente.',
   'cr3bp.pair.conclusion.notControlled':
-    'El control fallo, asi que de estas dos ejecuciones no se sigue ninguna conclusion sobre caminos.',
+    'El control fallo, así que de estas dos ejecuciones no se sigue ninguna conclusion sobre caminos.',
   'cr3bp.pair.conclusion.windowIncomplete':
-    'Al menos un brazo se corto antes, asi que no es que no cruzara: no se observo lo suficiente para decirlo.',
+    'Al menos un brazo se corto antes, así que no es que no cruzara: no se observo lo suficiente para decirlo.',
   'cr3bp.pair.conclusion.sameRegionDifferentPaths':
     'Misma region accesible, caminos distintos: que es justo la cuestion. Donde tenia PERMITIDO ir el trazador era identico en los dos brazos por construccion, y a donde FUE no lo era.',
   'cr3bp.pair.conclusion.sameRegionSimilarPaths':
-    'Estos dos salieron parecidos, y eso vale: el diagrama no prohibe que dos direcciones se comporten igual, ni tampoco lo exige. Nada de aqui dice que los caminos tuvieran que coincidir.',
+    'Estos dos salieron parecidos, y eso vale: el diagrama no prohibe que dos direcciones se comporten igual, ni tampoco lo exige. Nada de aquí dice que los caminos tuvieran que coincidir.',
   'binaryRun.planetA': 'Inicio del planeta (a / a_binaria)',
   'binaryRun.periods': 'Periodos binarios a integrar',
   'binaryRun.timestep': 'Paso de integración',
@@ -351,7 +351,7 @@ export const ES_REST = {
   'reliability.verdict.unresolved':
     'Reducir el paso a la mitad movio este resultado. Es una afirmacion sobre el paso de integracion, no sobre el sistema.',
   'reliability.verdict.incomparable':
-    'Las dos pasadas no miden lo mismo, asi que la diferencia no permite concluir nada.',
+    'Las dos pasadas no miden lo mismo, así que la diferencia no permite concluir nada.',
   'reliability.verdict.diverged':
     'Las dos trayectorias se separaron, pero las medidas agregadas se mantuvieron.',
   'reliability.reason.missingRun': 'Falta una de las dos pasadas.',
@@ -360,11 +360,11 @@ export const ES_REST = {
   'reliability.reason.differentDurations':
     'Las pasadas cubrieron cantidades distintas de tiempo simulado.',
   'reliability.reason.differentSystems':
-    'Las pasadas terminaron con distinto numero de cuerpos: algo se fusiono o se destruyo en una y no en la otra. Eso ya es un hallazgo, y mas interesante que cualquier cifra de aqui.',
+    'Las pasadas terminaron con distinto numero de cuerpos: algo se fusiono o se destruyo en una y no en la otra. Eso ya es un hallazgo, y mas interesante que cualquier cifra de aquí.',
   'reliability.reason.phaseIncomplete':
-    'Una de las dos ejecuciones se detuvo antes de cubrir la duracion pedida, asi que no son la misma prueba. Repite la comprobacion sin cambiar la velocidad ni abandonar la pestana.',
+    'Una de las dos ejecuciones se detuvo antes de cubrir la duracion pedida, así que no son la misma prueba. Repite la comprobacion sin cambiar la velocidad ni abandonar la pestana.',
   'reliability.reason.phaseCapped':
-    'Una de las dos ejecuciones alcanzo el limite de muestras antes de terminar, asi que cubre menos de lo que la comprobacion afirma. Acorta la duracion o baja la velocidad de la simulacion.',
+    'Una de las dos ejecuciones alcanzo el limite de muestras antes de terminar, así que cubre menos de lo que la comprobacion afirma. Acorta la duracion o baja la velocidad de la simulacion.',
   'reliability.reason.noStep': 'No se pudo leer el paso de integracion.',
   'reliability.reason.stepNotHalved':
     'La segunda pasada no se integro con mas finura que la primera.',
@@ -377,9 +377,9 @@ export const ES_REST = {
   'reliability.reason.outcomeMoved':
     'El resultado medido cambio mas que la tolerancia.',
   'reliability.reason.aggregateMovedToo':
-    'Las trayectorias se separaron y el agregado tambien se movio, asi que no queda nada a lo que recurrir.',
+    'Las trayectorias se separaron y el agregado tambien se movio, así que no queda nada a lo que recurrir.',
   'reliability.reason.substepCeiling':
-    'Este escenario ya se integra con {n} subpasos por fotograma y el motor no admite el doble. Aqui no se puede hacer una pasada mas fina, asi que no se ofrece comparacion en lugar de compararla con una pasada del mismo paso.',
+    'Este escenario ya se integra con {n} subpasos por fotograma y el motor no admite el doble. Aquí no se puede hacer una pasada mas fina, así que no se ofrece comparacion en lugar de compararla con una pasada del mismo paso.',
   'reliability.reason.noExperiment': 'Captura primero un estado inicial.',
   'reliability.reason.recording': 'Se esta grabando una pasada.',
   'reliability.reason.sweeping':
@@ -392,13 +392,13 @@ export const ES_REST = {
   'reliability.conservationIsNotAccuracy':
     'La energia y el momento angular se muestran como evidencia aparte, no como veredicto. Una pasada que conserva bien puede seguir siendo erronea: la energia es un solo numero, y un encuentro cercano puede resolverse con muy poca finura sin alterarla.',
   'reliability.conservationNotExpected':
-    'Este modelo no es un sistema cerrado, asi que una energia que deriva es el modelo funcionando como se diseno y no un fallo. Las cifras de deriva se informan pero no deciden nada.',
+    'Este modelo no es un sistema cerrado, así que una energia que deriva es el modelo funcionando como se diseno y no un fallo. Las cifras de deriva se informan pero no deciden nada.',
   'reliability.driftDidNotFall':
     'La deriva de energia no bajo al reducir el paso a la mitad. Es motivo para mirar con mas cuidado, no un veredicto: el veredicto de arriba se calculo sin ella.',
   'reliability.divergenceObserved':
     'Lo que muestra esta comparación: con estos dos tamaños de paso las medidas agregadas coinciden y las trayectorias no, a partir de cierto punto.',
   'reliability.divergenceIsNotChaos':
-    'Ese patrón no demuestra caos. Una diferencia sistemática pequeña también lo produce: un paso de integración que desplaza el período orbital una fracción de un por ciento hace que dos ejecuciones se desfasen, y dos sinusoides de frecuencia ligeramente distinta coinciden al principio y se separan después por la misma razón. La dependencia sensible es una explicación entre varias.',
+    'Ese patrón no demuestra caos. Una diferencia sistemática pequeña también lo produce: un paso de integración que desplaza el periodo orbital una fracción de un por ciento hace que dos ejecuciones se desfasen, y dos sinusoides de frecuencia ligeramente distinta coinciden al principio y se separan después por la misma razón. La dependencia sensible es una explicación entre varias.',
   'reliability.divergenceNextStep':
     'Distinguirlas requiere pruebas que esta ejecución no recoge: cómo crece la separación con el tiempo, y si crece igual desde muchos inicios cercanos. La convergencia de los agregados, la divergencia de la trayectoria y la evidencia de caos son tres hallazgos distintos.',
   'reliability.quoteStatistics':
@@ -526,7 +526,7 @@ export const ES_REST = {
   'bench.error.import': 'No se pudo leer ese archivo ({reason}).',
   'sweep.title': 'Barrido de parámetros',
   'sweep.hint':
-    'Repite el mismo escenario varias veces cambiando un solo parametro, y muestra como se mueve la medida con el.',
+    'Repite el mismo escenario varias veces cambiando un solo parámetro, y muestra como se mueve la medida con el.',
   'sweep.scenario': 'Escenario',
   'sweep.parameter': 'Parámetro',
   'sweep.from': 'Desde',
@@ -543,7 +543,7 @@ export const ES_REST = {
   'sweep.range': 'Rango permitido de {min} a {max}',
   'sweep.settings':
     'Las demas condiciones iniciales son las del escenario con la semilla {seed}. {integrator}, {substeps} subpasos por fotograma, paso {step}.',
-  'sweep.param.planetA': 'Orbita inicial del planeta',
+  'sweep.param.planetA': 'Órbita inicial del planeta',
   'sweep.param.impact': 'Parámetro de impacto',
   'sweep.param.vInfinity': 'Velocidad de aproximacion lejana',
   'sweep.unit.separations': 'separaciones binarias',
@@ -555,18 +555,18 @@ export const ES_REST = {
     'los cuerpos que necesita esta medida no estaban',
   'sweep.status.notFinite': 'la medida no resulto ser un numero',
   'sweep.status.lostBody':
-    'un cuerpo se destruyo durante esta prueba, asi que las muestras posteriores son de otro sistema',
+    'un cuerpo se destruyo durante esta prueba, así que las muestras posteriores son de otro sistema',
   'sweep.status.canceled': 'sin ejecutar',
   'sweep.status.stalled': 'se detuvo antes',
   'sweep.status.capped': 'alcanzo el limite de muestras',
   'sweep.reason.parameterNotSweepable':
-    'Ese parametro no se puede barrer en este escenario. Solo las variables de laboratorio propias de un escenario sobreviven a la reconstruccion que necesita cada prueba.',
+    'Ese parámetro no se puede barrer en este escenario. Solo las variables de laboratorio propias de un escenario sobreviven a la reconstruccion que necesita cada prueba.',
   'sweep.reason.valueCount':
     'Un barrido necesita entre {min} y {max} valores. Con dos valores ya esta la comparacion A/B del banco.',
   'sweep.reason.rangeNotNumeric': 'El rango debe ser dos numeros.',
   'sweep.reason.rangeEmpty': 'El rango empieza y termina en el mismo valor.',
   'sweep.reason.outOfRange':
-    'Fuera del rango en el que este parametro esta definido aqui, que es de {min} a {max}.',
+    'Fuera del rango en el que este parámetro esta definido aquí, que es de {min} a {max}.',
   'sweep.reason.crossesExcluded':
     'Ese rango pasa por {from} a {to}, donde el escenario no describe un sobrevuelo en absoluto.',
   'sweep.reason.valueExcluded':
@@ -581,19 +581,19 @@ export const ES_REST = {
     '{metric} paso de {min} a {max} a lo largo del rango.',
   'sweep.summary.monotonic': 'Cambio en una sola direccion en todo el rango.',
   'sweep.summary.turned':
-    'Dio la vuelta en lugar de moverse en una sola direccion, asi que el valor interesante esta dentro del rango y no en un extremo.',
+    'Dio la vuelta en lugar de moverse en una sola direccion, así que el valor interesante esta dentro del rango y no en un extremo.',
   'sweep.summary.flat':
-    '{metric} no se movio de forma apreciable en este rango. Es un resultado sobre este rango y esta duracion, no sobre el parametro.',
+    '{metric} no se movio de forma apreciable en este rango. Es un resultado sobre este rango y esta duracion, no sobre el parámetro.',
   'sweep.incomplete':
     '{count} ensayos se ejecutaron pero no cubrieron la duracion pedida. Sus numeros estan en la tabla y no en el resumen de arriba: una curva trazada con ellos describiria un experimento mas corto que el que este barrido dice haber hecho.',
   'sweep.partial':
-    'Algunas pruebas no dieron medida, asi que esto describe los valores que se ejecutaron y no el rango que se pidio.',
+    'Algunas pruebas no dieron medida, así que esto describe los valores que se ejecutaron y no el rango que se pidio.',
   'sweep.guide.title':
     'Hasta donde puede orbitar un planeta alrededor de una estrella de un par?',
   'sweep.guide.body':
-    'Esto barre la orbita inicial del planeta desde muy cerca hasta bastante lejos, manteniendo fijas las estrellas, la semilla y el paso de integracion, y mide cuanto se aleja el planeta de su estrella. Cerca, la orbita es la del propio planeta y la distancia apenas cambia. Mas lejos la segunda estrella empieza a contar, y pasado cierto punto el planeta deja de estar en orbita.',
+    'Esto barre la órbita inicial del planeta desde muy cerca hasta bastante lejos, manteniendo fijas las estrellas, la semilla y el paso de integracion, y mide cuanto se aleja el planeta de su estrella. Cerca, la órbita es la del propio planeta y la distancia apenas cambia. Mas lejos la segunda estrella empieza a contar, y pasado cierto punto el planeta deja de estar en órbita.',
   'sweep.guide.after':
-    'Fijate donde la medida deja de comportarse suavemente: ese es el limite que tiene este escenario, con esta duracion. Una pasada mas larga solo puede moverlo hacia dentro: una orbita que sobrevivio 20 periodos binarios no ha demostrado sobrevivir 200.',
+    'Fijate donde la medida deja de comportarse suavemente: ese es el limite que tiene este escenario, con esta duracion. Una pasada mas larga solo puede moverlo hacia dentro: una órbita que sobrevivio 20 periodos binarios no ha demostrado sobrevivir 200.',
   'sweep.guide.run': 'Ejecutar el barrido guiado',
   'burn.title': 'Planificador de maniobras',
   'burn.close': 'Ocultar el planificador de maniobras',
@@ -601,11 +601,11 @@ export const ES_REST = {
   'burn.about':
     'En orbita alrededor de {name}. La \u0394v se mide respecto a el.',
   'burn.noPrimary':
-    'Este cuerpo no orbita claramente alrededor de nada, asi que no hay un sistema de referencia en el que planificar un impulso.',
+    'Este cuerpo no orbita claramente alrededor de nada, así que no hay un sistema de referencia en el que planificar un impulso.',
   'burn.radial': '\u0394v radial',
   'burn.transverse': '\u0394v transversal',
   'burn.frame':
-    'La direccion radial se aleja del primario; la transversal es perpendicular a ella, en el sentido del movimiento. Solo coinciden con \u201ca lo largo de la velocidad\u201d donde la velocidad radial es cero: en todo punto de una orbita circular, y en el periastro y el apoastro de una elipse.',
+    'La direccion radial se aleja del primario; la transversal es perpendicular a ella, en el sentido del movimiento. Solo coinciden con \u201ca lo largo de la velocidad\u201d donde la velocidad radial es cero: en todo punto de una órbita circular, y en el periastro y el apoastro de una elipse.',
   'burn.quantity': 'Magnitud',
   'burn.before': 'Ahora',
   'burn.after': 'Despues',
@@ -621,9 +621,9 @@ export const ES_REST = {
   'burn.staysUnbound':
     'El cuerpo ya esta en una trayectoria de escape y este impulso no lo captura.',
   'burn.becomesBound':
-    'Este impulso captura al cuerpo en una orbita cerrada desde una trayectoria de escape.',
+    'Este impulso captura al cuerpo en una órbita cerrada desde una trayectoria de escape.',
   'burn.twoBody':
-    'La orbita prevista es la orbita osculadora de dos cuerpos alrededor de este primario: es lo que ocurriria si estos fueran los dos unicos cuerpos del universo. Se ignoran todos los demas, asi que en un sistema donde otra masa cuenta la trayectoria real se apartara de esta prediccion, y deprisa si esa masa esta cerca.',
+    'La orbita prevista es la órbita osculadora de dos cuerpos alrededor de este primario: es lo que ocurriria si estos fueran los dos unicos cuerpos del universo. Se ignoran todos los demas, así que en un sistema donde otra masa cuenta la trayectoria real se apartara de esta prediccion, y deprisa si esa masa esta cerca.',
   'burn.apply': 'Aplicar impulso',
   'burn.undo': 'Deshacer el último impulso',
   'burn.export': 'Exportar el registro de impulsos',
@@ -832,7 +832,7 @@ export const ES_REST = {
   'hzW.showing': 'Mostrando',
   'rvfit.mc.title': 'Análisis de incertidumbre (opcional)',
   'rvfit.mc.hint':
-    'Simula esta campaña de observación una y otra vez —las mismas épocas, las mismas incertidumbres declaradas, un sorteo de ruido nuevo cada vez— y reajusta cada una con la búsqueda que acabas de hacer. Donde caen los reajustes indica con qué precisión tus datos fijan el período.',
+    'Simula esta campaña de observación una y otra vez —las mismas épocas, las mismas incertidumbres declaradas, un sorteo de ruido nuevo cada vez— y reajusta cada una con la búsqueda que acabas de hacer. Donde caen los reajustes indica con qué precisión tus datos fijan el periodo.',
   'rvfit.mc.trials': 'Pruebas',
   'rvfit.mc.seed': 'Semilla de ruido',
   'rvfit.mc.seedHint':
@@ -849,16 +849,16 @@ export const ES_REST = {
   'rvfit.mc.stale':
     'La grabación, el ajuste o el rango de búsqueda han cambiado desde que se ejecutó este análisis, así que sus intervalos ya no describen lo que hay en pantalla. Vuelve a ejecutarlo.',
   'rvfit.mc.refused.noFit':
-    'No hay ningún ajuste en pantalla alrededor del cual remuestrear. Fija primero un período.',
+    'No hay ningún ajuste en pantalla alrededor del cual remuestrear. Fija primero un periodo.',
   'rvfit.mc.refused.tooFewPoints':
     'Solo {n} medidas utilizables; esto necesita al menos {need}.',
   'rvfit.mc.refused.noUncertainties':
-    'Esta campaña no declara incertidumbres, así que no hay nada que propagar. Cada campaña simulada sería idéntica a tu ajuste y el intervalo saldría nulo, lo que se leería como un período perfectamente determinado en vez de como una ausencia de barras de error. Fija una incertidumbre distinta de cero en el panel de observación y vuelve a grabar.',
+    'Esta campaña no declara incertidumbres, así que no hay nada que propagar. Cada campaña simulada sería idéntica a tu ajuste y el intervalo saldría nulo, lo que se leería como un periodo perfectamente determinado en vez de como una ausencia de barras de error. Fija una incertidumbre distinta de cero en el panel de observación y vuelve a grabar.',
   'rvfit.mc.refused.badBounds':
-    'El rango de períodos no es un rango. Revisa los límites de búsqueda de arriba.',
+    'El rango de periodos no es un rango. Revisa los límites de búsqueda de arriba.',
   'rvfit.mc.refused.badTrials': 'Elige entre {min} y {max} pruebas.',
   'rvfit.mc.failed.noSearch':
-    'la búsqueda de período no encontró nada que ajustar',
+    'la búsqueda de periodo no encontró nada que ajustar',
   'rvfit.mc.failed.notFinite':
     'el cálculo devolvió un valor que no era un número',
   'rvfit.mc.assume.model':
@@ -873,14 +873,14 @@ export const ES_REST = {
     'Esto mide precisión, no corrección. Un modelo equivocado puede dar un intervalo muy estrecho.',
   'rvfit.mc.assumptions': 'Estos intervalos están condicionados a:',
   'rvfit.mc.result.single':
-    'Período {median} d, de {p16} a {p84} ({pct}% de las pruebas). Amplitud {kMedian} m/s, de {kP16} a {kP84}.',
+    'Periodo {median} d, de {p16} a {p84} ({pct}% de las pruebas). Amplitud {kMedian} m/s, de {kP16} a {kP84}.',
   'rvfit.mc.result.multimodal': {
     one: 'Los reajustes cayeron en {n} familia separada; mira abajo.',
     other:
-      'Los reajustes cayeron en {n} familias separadas. Aquí no hay un único período con barra de error: dar uno promediaría soluciones que ajustan los datos casi igual de bien y no describiría nada.',
+      'Los reajustes cayeron en {n} familias separadas. Aquí no hay un único periodo con barra de error: dar uno promediaría soluciones que ajustan los datos casi igual de bien y no describiría nada.',
   },
   'rvfit.mc.result.gridLimited':
-    'Todas las pruebas devolvieron el mismo período, lo que significa que la rejilla de búsqueda es más gruesa que la incertidumbre que se está midiendo. No se informa ningún intervalo, porque sería un retrato de la rejilla y no de los datos.',
+    'Todas las pruebas devolvieron el mismo periodo, lo que significa que la rejilla de búsqueda es más gruesa que la incertidumbre que se está midiendo. No se informa ningún intervalo, porque sería un retrato de la rejilla y no de los datos.',
   'rvfit.mc.result.incomplete':
     'Se ejecutaron {done} de {total} pruebas. Los intervalos de abajo salen de esas {done}.',
   'rvfit.mc.result.canceled': 'Cancelado tras {done} de {total} pruebas.',
@@ -889,7 +889,7 @@ export const ES_REST = {
     '{n} épocas, línea de base de {baseline} d, {samples} puntos de rejilla por prueba, semilla {seed}.',
   'rvfit.mc.families': 'Familias de alias',
   'rvfit.mc.col.share': 'Proporción',
-  'rvfit.mc.col.period': 'Período (d)',
+  'rvfit.mc.col.period': 'Periodo (d)',
   'rvfit.mc.col.amplitude': 'K (m/s)',
   'rvfit.mc.col.trials': 'Pruebas',
   'rvfit.mc.familyRow': '{median} ({p16}–{p84})',
@@ -898,19 +898,19 @@ export const ES_REST = {
     other: 'y {n} familias más con menos del 1% de las pruebas cada una',
   },
 
-  'rvfit.mc.plot.period': 'Períodos recuperados',
+  'rvfit.mc.plot.period': 'Periodos recuperados',
   'rvfit.mc.plot.amplitude': 'Amplitudes recuperadas',
-  'rvfit.mc.plot.periodAxis': 'Período (días)',
+  'rvfit.mc.plot.periodAxis': 'Periodo (días)',
   'rvfit.mc.plot.amplitudeAxis': 'K (m/s)',
   'rvfit.mc.plot.none': 'Todavía no hay nada que dibujar.',
 
   'rvfit.mc.guidance.heading': 'La precisión no es la corrección',
   'rvfit.mc.guidance.a':
-    'Un intervalo estrecho dice que el ruido de tus datos no habría movido mucho la respuesta. No dice que la respuesta sea correcta. Ajusta un modelo circular a una órbita excéntrica y puedes obtener un período fijado a cuatro decimales que está equivocado en el primero: el intervalo mide el ruido, y el error del modelo no es ruido.',
+    'Un intervalo estrecho dice que el ruido de tus datos no habría movido mucho la respuesta. No dice que la respuesta sea correcta. Ajusta un modelo circular a una órbita excéntrica y puedes obtener un periodo fijado a cuatro decimales que está equivocado en el primero: el intervalo mide el ruido, y el error del modelo no es ruido.',
   'rvfit.mc.guidance.b':
     'Así que lee juntos el intervalo y los residuos. Un intervalo estrecho con residuos estructurados significa un parámetro determinado con precisión de un modelo que no ajusta. Lo que hay que creer es la estructura de los residuos.',
   'rvfit.mc.guidance.c':
-    'Y cuando los reajustes se separan en familias, esa es la respuesta honesta: los datos admiten varios períodos. Lo que elimina familias son más observaciones, u observaciones espaciadas de otra forma, no más pruebas aquí. Ejecutar diez mil pruebas hace cada intervalo más suave y las familias igual de reales.',
+    'Y cuando los reajustes se separan en familias, esa es la respuesta honesta: los datos admiten varios periodos. Lo que elimina familias son más observaciones, u observaciones espaciadas de otra forma, no más pruebas aquí. Ejecutar diez mil pruebas hace cada intervalo más suave y las familias igual de reales.',
   // --- Widget prose, moved off the start-up path ---------------------------
   'resW.periods.title': 'Periodos medidos y las razones entre ellos',
   'resW.periods.note':
@@ -1245,7 +1245,7 @@ export const ES_REST = {
     'las trayectorias se separaron mientras el agregado se mantuvo: caos, no un paso malo',
   'nb.flag.verdict-incomparable': 'las dos ejecuciones no medían lo mismo',
   'nb.rv.title': 'Ajuste de velocidad radial de {target}',
-  'nb.rv.mcPeriod': 'Período, con intervalo de Monte Carlo',
+  'nb.rv.mcPeriod': 'Periodo, con intervalo de Monte Carlo',
   'nb.rv.mcK': 'K, con intervalo de Monte Carlo',
   'nb.rv.mcNote':
     'la mitad del rango entre los percentiles 16 y 84 sobre {n} pruebas, semilla {seed}',
@@ -1266,7 +1266,7 @@ export const ES_REST = {
     'se intentó un análisis de incertidumbre y fue rechazado',
   'nb.flag.uncertainty-stale':
     'existe un análisis de incertidumbre pero se calculó para otro ajuste, así que no se adjunta',
-  'nb.rv.period': 'Período',
+  'nb.rv.period': 'Periodo',
   'nb.rv.K': 'Semiamplitud de velocidad K',
   'nb.rv.msini': 'da M sin i, no una masa',
   'nb.rv.gamma': 'Velocidad sistémica',
@@ -1274,9 +1274,9 @@ export const ES_REST = {
   'nb.rv.chi2': 'Chi cuadrado reducido',
   'nb.rv.chi2Note':
     'del modelo tal como está ajustado a mano, no de uno reajustado',
-  'nb.rv.truthPeriod': 'Período (simulación)',
+  'nb.rv.truthPeriod': 'Periodo (simulación)',
   'nb.rv.truthK': 'K (simulación)',
-  'nb.rv.figure': 'Velocidades plegadas sobre el período de prueba',
+  'nb.rv.figure': 'Velocidades plegadas sobre el periodo de prueba',
   'nb.rv.phase': 'Fase',
   'nb.rv.velocity': 'Velocidad radial (m/s)',
   'nb.rv.observed': 'Observado',
@@ -1284,7 +1284,7 @@ export const ES_REST = {
   'nb.rv.evidence':
     'Se ajustaron {used} épocas, con un RMS de residuos de {rms} m/s.',
   'nb.rv.limit.model':
-    'Un modelo circular de un solo acompañante: una órbita excéntrica o un segundo acompañante aparecerían como estructura en los residuos, no como un período peor.',
+    'Un modelo circular de un solo acompañante: una órbita excéntrica o un segundo acompañante aparecerían como estructura en los residuos, no como un periodo peor.',
   'nb.rv.limit.msini':
     'Solo se mide la componente en la línea de visión, así que K restringe M sin i y no una masa.',
   'nb.rv.limit.revealed':
@@ -1415,14 +1415,14 @@ export const ES_REST = {
   'cr3bp.title': 'Modo de tres cuerpos restringido',
   'cr3bp.close': 'Ocultar la superposicion de tres cuerpos',
   'cr3bp.convention':
-    'Unidades: los dos cuerpos estan a distancia uno, su masa total es uno y el sistema de referencia gira con ellos alrededor de su baricentro. El mas pesado esta en \u2212\u03bc y el mas ligero en 1\u2212\u03bc. C = 2\u03a9 \u2212 v\u00b2 con v medida en el sistema giratorio, asi que una C MAYOR significa un trazador MAS LENTO y una region accesible MENOR: el sentido contrario al de cualquier otra energia aqui. (Esta convencion omite el termino \u03bc(1\u2212\u03bc)/2 que anaden algunos textos, lo que situa C\u2084 en 3\u2212\u03bc+\u03bc\u00b2 y no en 3.)',
+    'Unidades: los dos cuerpos estan a distancia uno, su masa total es uno y el sistema de referencia gira con ellos alrededor de su baricentro. El mas pesado esta en \u2212\u03bc y el mas ligero en 1\u2212\u03bc. C = 2\u03a9 \u2212 v\u00b2 con v medida en el sistema giratorio, así que una C MAYOR significa un trazador MAS LENTO y una region accesible MENOR: el sentido contrario al de cualquier otra energia aquí. (Esta convencion omite el termino \u03bc(1\u2212\u03bc)/2 que anaden algunos textos, lo que situa C\u2084 en 3\u2212\u03bc+\u03bc\u00b2 y no en 3.)',
   'cr3bp.valid':
     'Problema restringido circular de tres cuerpos, \u03bc = {mu}. La zona sombreada es donde la energia de este trazador le prohibe estar.',
   'cr3bp.invalid.title': 'La superposicion esta desactivada:',
   'cr3bp.invalid.bodyCount':
     'esto necesita exactamente dos cuerpos masivos, y el sistema no tiene dos.',
   'cr3bp.invalid.eccentric':
-    'los dos cuerpos no estan en orbita circular, asi que los puntos de Lagrange y la region prohibida estarian moviendose y el diagrama no seria de ningun instante concreto.',
+    'los dos cuerpos no estan en órbita circular, así que los puntos de Lagrange y la region prohibida estarian moviendose y el diagrama no seria de ningun instante concreto.',
   'cr3bp.invalid.eccentricityUnknown':
     'No se pudo determinar la excentricidad del par, así que aquí no hay nada a lo que llamar circular. El silencio sobre una órbita no es prueba de que sea redonda.',
   'cr3bp.invalid.thirdMass':
@@ -1430,11 +1430,11 @@ export const ES_REST = {
   'cr3bp.invalid.unbound':
     'Los dos cuerpos masivos no están en una órbita cerrada uno alrededor del otro, así que no hay un sistema rotante en el que plantear el problema.',
   'cr3bp.invalid.tracerTooHeavy':
-    'el tercer cuerpo pesa lo bastante como para mover a los otros dos, asi que no es una particula de prueba y el problema restringido no lo describe.',
+    'el tercer cuerpo pesa lo bastante como para mover a los otros dos, así que no es una particula de prueba y el problema restringido no lo describe.',
   'cr3bp.invalid.extraPotential':
-    'algo que no son estos dos cuerpos tira del tercero: hay un halo de materia oscura o MOND en funcionamiento, y los puntos de Lagrange de una ley modificada no son los que se dibujan aqui.',
+    'algo que no son estos dos cuerpos tira del tercero: hay un halo de materia oscura o MOND en funcionamiento, y los puntos de Lagrange de una ley modificada no son los que se dibujan aquí.',
   'cr3bp.invalid.softenedForces':
-    'los cuerpos estan tan juntos que el motor esta limitando la fuerza entre ellos, asi que la ley de corto alcance que se integra no es la del inverso del cuadrado que supone esta imagen.',
+    'los cuerpos estan tan juntos que el motor esta limitando la fuerza entre ellos, así que la ley de corto alcance que se integra no es la del inverso del cuadrado que supone esta imagen.',
   'cr3bp.invalid.noTracer': 'no hay un tercer cuerpo ligero que describir.',
   'cr3bp.noTracer': 'Sin trazador, no hay constante de Jacobi.',
   'cr3bp.jacobi': 'Constante de Jacobi C = {C}',
@@ -1450,22 +1450,22 @@ export const ES_REST = {
   'cr3bp.regime.l1Open':
     'El cuello de L1 esta abierto: la energia ya no separa a los dos cuerpos. Que el trazador pase por el es otra cuestion.',
   'cr3bp.regime.l2Open':
-    'L1 y L2 estan abiertos, asi que el exterior es alcanzable energeticamente igual que la region del otro cuerpo.',
+    'L1 y L2 estan abiertos, así que el exterior es alcanzable energeticamente igual que la region del otro cuerpo.',
   'cr3bp.regime.l3Open':
     'Solo quedan dos pequenas islas prohibidas, alrededor de L4 y L5.',
   'cr3bp.regime.unrestricted':
     'Nada en ninguna parte esta energeticamente prohibido para este trazador.',
   'cr3bp.routh.below':
-    '\u03bc esta por debajo del valor de Routh, {mu}, asi que L4 y L5 son linealmente estables. Los tres puntos colineales no lo son nunca, con ninguna razon de masas.',
+    '\u03bc esta por debajo del valor de Routh, {mu}, así que L4 y L5 son linealmente estables. Los tres puntos colineales no lo son nunca, con ninguna razon de masas.',
   'cr3bp.routh.above':
-    '\u03bc esta por encima del valor de Routh, {mu}, asi que ninguno de los cinco es estable, ni siquiera L4 y L5.',
+    '\u03bc esta por encima del valor de Routh, {mu}, así que ninguno de los cinco es estable, ni siquiera L4 y L5.',
   'cr3bp.claims.title': 'Tres afirmaciones que no son la misma',
   'cr3bp.claims.accessible':
     'Accesible energeticamente: la constante de Jacobi no prohibe al trazador estar en ese punto. Eso es todo lo que dice el sombreado.',
   'cr3bp.claims.reachable':
     'Que vaya a ir realmente: es otra cuestion, y esta superposicion no puede responderla. Un cuello abierto es un hueco en un muro, no una ruta a traves de el; el trazador puede orbitar para siempre a un lado de una abertura que nunca usa. Solo integrar la trayectoria lo resuelve.',
   'cr3bp.claims.stable':
-    'Estable: una tercera cuestion distinta. Significa que un trazador desplazado ligeramente de un equilibrio vuelve en lugar de irse, y aqui solo es cierto de L4 y L5, y solo por debajo de la razon de masas de Routh. Nada en una curva de velocidad cero lo implica.',
+    'Estable: una tercera cuestion distinta. Significa que un trazador desplazado ligeramente de un equilibrio vuelve en lugar de irse, y aquí solo es cierto de L4 y L5, y solo por debajo de la razon de masas de Routh. Nada en una curva de velocidad cero lo implica.',
   // --- The exoplanet lesson widgets ---------------------------------------------
   'exoW.whoIsActuallyMoving': '¿Quién se mueve de verdad?',
   'exoW.theStarAndThePlanet':
@@ -1631,7 +1631,7 @@ export const ES_REST = {
   'rvsched.compare.agree':
     'Ambos calendarios dan el mismo periodo, dentro de los {tolerance} d que esta linea de base puede resolver.',
   'rvsched.compare.disagree':
-    'Los dos calendarios discrepan en {difference} d: mas de lo que la linea de base puede resolver, asi que la diferencia esta en los tiempos, no en la aritmetica.',
+    'Los dos calendarios discrepan en {difference} d: mas de lo que la linea de base puede resolver, así que la diferencia esta en los tiempos, no en la aritmetica.',
   'rvsched.compare.alias':
     'Esa diferencia coincide con un pico de la ventana del calendario {side} en {period} d: uno de estos ajustes es la misma senal leida a un alias de distancia.',
   'rvsched.compare.uncontrolled':
@@ -1654,7 +1654,7 @@ export const ES_REST = {
   'rvsched.compare.range':
     'Ambos brazos se exploraron en el mismo rango, de {min} a {max} dias: el mejor periodo es el mejor ajuste dentro de un rango, y fuera de el no se probo nada.',
   'rvsched.compare.atBound':
-    'Al menos uno de estos ajustes queda en el borde del rango de periodos explorado, asi que lo decidio el rango y no las medidas. Alarga la linea de base o amplia el rango antes de interpretar la comparacion.',
+    'Al menos uno de estos ajustes queda en el borde del rango de periodos explorado, así que lo decidio el rango y no las medidas. Alarga la linea de base o amplia el rango antes de interpretar la comparacion.',
   'rvsched.compare.oneDraw':
     'Un solo sorteo de ruido en cada brazo: esto dice lo que hicieron estos dos calendarios en esta campana, no que calendario es mejor.',
   // --- The synthetic observing run's own controls ------------------------------
@@ -1708,18 +1708,18 @@ export const ES_REST = {
   'binarySweep.short.incomplete': 'sin terminar',
   'binarySweep.axis': 'Radio inicial, en separaciones binarias',
   'binarySweep.caveat.incomplete':
-    '{n} ensayos no completaron la ventana, asi que no establecen nada sobre el planeta en ningun sentido.',
+    '{n} ensayos no completaron la ventana, así que no establecen nada sobre el planeta en ningun sentido.',
   'binarySweep.caveat.unreliable':
     '{n} ensayos derivaron demasiado en energia como para sacar una conclusion, hiciera lo que hiciera el planeta.',
   'binarySweep.caveat.canceled':
-    'Este barrido se detuvo antes de terminar, asi que los valores que no alcanzo faltan, no es que no fueran interesantes.',
+    'Este barrido se detuvo antes de terminar, así que los valores que no alcanzo faltan, no es que no fueran interesantes.',
   'binarySweep.caveat.window':
-    'Cada uno de estos son {periods} periodos binarios. La frontera publicada esta ajustada con diez mil, y un planeta puede girar tranquilo durante cientos antes de que su orbita sea expulsada: "seguia ahi" habla de esta ventana, no del futuro.',
+    'Cada uno de estos son {periods} periodos binarios. La frontera publicada esta ajustada con diez mil, y un planeta puede girar tranquilo durante cientos antes de que su órbita sea expulsada: "seguia ahi" habla de esta ventana, no del futuro.',
   'binarySweep.recheck.atChange': '{value} - donde cambia el resultado',
   'binarySweep.recheck.agreed':
     'En {value} el paso mas pequeno da la misma respuesta, {outcome}: ese resultado esta resuelto para esta ventana, que no es lo mismo que que el planeta sea estable.',
   'binarySweep.recheck.disagreed':
-    'En {value} el paso mas pequeno no coincide ({reason}), asi que ninguna de las dos ejecuciones ha medido esta configuracion.',
+    'En {value} el paso mas pequeno no coincide ({reason}), así que ninguna de las dos ejecuciones ha medido esta configuracion.',
   'binarySweep.recheck.reason.outcomeChanged': 'el resultado cambio',
   'binarySweep.recheck.reason.unreliableRun':
     'una de las ejecuciones no es fiable',
@@ -1746,19 +1746,19 @@ export const ES_REST = {
   'nb.binarySweep.evidence': 'Una ejecucion en cada radio inicial:',
   'nb.binarySweep.predicted': 'Predicho antes de ejecutarlo: {prediction}',
   'nb.binarySweep.limit.window':
-    'Cada ensayo son {periods} periodos binarios. Un planeta puede girar tranquilo durante cientos antes de que su orbita sea expulsada, asi que sobrevivir aqui habla de esta ventana.',
+    'Cada ensayo son {periods} periodos binarios. Un planeta puede girar tranquilo durante cientos antes de que su órbita sea expulsada, así que sobrevivir aquí habla de esta ventana.',
   'nb.binarySweep.limit.held':
     'Masas {m1} y {m2}, excentricidad {e}, semilla {seed}: un solo sistema, y el radio inicial es lo unico que cambio.',
   'nb.binarySweep.limit.unusable':
     '{n} ensayos no establecieron nada y estan en la figura como tales, no descartados.',
   'nb.binarySweep.limit.canceled':
-    'El barrido se detuvo antes de tiempo, asi que los radios que no alcanzo faltan, no es que no fueran interesantes.',
+    'El barrido se detuvo antes de tiempo, así que los radios que no alcanzo faltan, no es que no fueran interesantes.',
   'nb.binarySweep.limit.resolved':
-    'El ensayo en {value} se repitio con la mitad del paso y dio el mismo resultado, asi que ese resultado no es un artefacto del tamano del paso.',
+    'El ensayo en {value} se repitio con la mitad del paso y dio el mismo resultado, así que ese resultado no es un artefacto del tamano del paso.',
   'nb.binarySweep.limit.unresolved':
-    'El ensayo en {value} dio otro resultado con la mitad del paso, asi que ninguna de las dos ejecuciones lo ha medido.',
+    'El ensayo en {value} dio otro resultado con la mitad del paso, así que ninguna de las dos ejecuciones lo ha medido.',
   'nb.binarySweep.limit.noRecheck':
-    'Ningun ensayo se repitio con un paso menor, asi que no se ha demostrado que ninguno de estos resultados sea independiente del tamano del paso.',
+    'Ningun ensayo se repitio con un paso menor, así que no se ha demostrado que ninguno de estos resultados sea independiente del tamano del paso.',
   // --- La comparacion y el barrido de asistencia gravitatoria, en el cuaderno
   'nb.assist.unit.speed': 'unidades de velocidad de simulacion',
   'nb.assist.unit.simVelocity': 'unidades de velocidad de simulacion',
@@ -1766,15 +1766,15 @@ export const ES_REST = {
   'nb.assist.predicted': 'Antes de ejecutarlo, predije: {prediction}',
   'nb.assist.incomplete': 'Pasos sin encuentro completo',
   'nb.assist.incompleteNote':
-    'Sin lectura de salida no hay un antes y un despues, asi que nada de ese paso es evidencia.',
+    'Sin lectura de salida no hay un antes y un despues, así que nada de ese paso es evidencia.',
   'nb.assist.limit.gate':
-    'Ambas lecturas se tomaron a {gate} unidades del planeta y se corrigieron a la rapidez en el infinito por igual, asi que las diferencias son lo que esto mide.',
+    'Ambas lecturas se tomaron a {gate} unidades del planeta y se corrigieron a la rapidez en el infinito por igual, así que las diferencias son lo que esto mide.',
   'nb.assist.limit.held':
-    'Solo cambio el parametro de impacto: velocidad de aproximacion {vinf}, integrador y paso, semilla {seed}.',
+    'Solo cambio el parámetro de impacto: velocidad de aproximacion {vinf}, integrador y paso, semilla {seed}.',
   'nb.assist.limit.incomplete':
     '{n} paso(s) no produjo un encuentro completo; se informan, no se descartan.',
   'nb.assist.limit.canceled':
-    'Se detuvo antes de terminar, asi que no cubre los valores que se le pidieron.',
+    'Se detuvo antes de terminar, así que no cubre los valores que se le pidieron.',
   'nb.assist.ab.title': 'El mismo sobrevuelo por los dos lados del planeta',
   'nb.assist.ab.gain': 'Cambio de rapidez pasando por detras',
   'nb.assist.ab.loss': 'Cambio de rapidez pasando por delante',
@@ -1797,25 +1797,25 @@ export const ES_REST = {
   'nb.assist.ab.which.gaining': 'por detras',
   'nb.assist.ab.which.losing': 'por delante',
   'nb.assist.ab.evidence':
-    'Dos pasos del mismo encuentro, reconstruidos desde la misma configuracion de partida, que solo difieren en el signo del parametro de impacto:',
+    'Dos pasos del mismo encuentro, reconstruidos desde la misma configuracion de partida, que solo difieren en el signo del parámetro de impacto:',
   'nb.assist.ab.line':
     '  {which} (b = {b}): {outcome}, giro de {turn}\u00b0, cambio de rapidez {change}',
   'nb.assist.ab.limit.notMirrored':
     'La ganancia y la perdida no son del mismo tamano \u2014 la perdida es {ratio} de la ganancia \u2014 y nada exige que lo sean. Los dos pasos cambiaron la VELOCIDAD por igual; la rapidez es la longitud de una suma, y las longitudes no se suman y se restan de forma simetrica.',
   'nb.assist.ab.limit.recoil':
-    'La nave tiene masa, asi que el planeta retrocede: \u00abel sistema del planeta\u00bb es un sistema inercial antes del encuentro y otro algo distinto despues. La rapidez relativa se mantiene igualmente \u2014 dos cuerpos, con cualquier razon de masas \u2014 y el conjunto conserva el momento lineal total en todo sistema.',
-  'nb.assist.sweep.title': 'Cinco parametros de impacto por el lado que gana',
+    'La nave tiene masa, así que el planeta retrocede: \u00abel sistema del planeta\u00bb es un sistema inercial antes del encuentro y otro algo distinto despues. La rapidez relativa se mantiene igualmente \u2014 dos cuerpos, con cualquier razon de masas \u2014 y el conjunto conserva el momento lineal total en todo sistema.',
+  'nb.assist.sweep.title': 'Cinco parámetros de impacto por el lado que gana',
   'nb.assist.sweep.passes': 'Pasos ejecutados',
   'nb.assist.sweep.passesNote':
     '{n} de ellos produjeron un encuentro completo.',
-  'nb.assist.sweep.mostTurned': 'Parametro de impacto que mas giro',
-  'nb.assist.sweep.mostGained': 'Parametro de impacto que mas rapidez gano',
+  'nb.assist.sweep.mostTurned': 'Parámetro de impacto que mas giro',
+  'nb.assist.sweep.mostGained': 'Parámetro de impacto que mas rapidez gano',
   'nb.assist.sweep.sameNote':
     'El mismo paso giro mas y gano mas, en este rango.',
   'nb.assist.sweep.differentNote':
     'El paso que mas gano no es el que mas giro.',
   'nb.assist.sweep.figure':
-    'Giro y cambio de rapidez frente al parametro de impacto',
+    'Giro y cambio de rapidez frente al parámetro de impacto',
   'nb.assist.sweep.axisX': 'Parámetro de impacto (unidades de simulación)',
   'nb.assist.sweep.axisY': 'Grados, y unidades de velocidad de simulacion',
   'nb.assist.sweep.series.turn': 'desviacion (grados)',
@@ -1828,7 +1828,7 @@ export const ES_REST = {
   'nb.assist.sweep.limit.oneSide':
     'Los cinco pasos son por el lado que gana; el barrido no dice nada del lado que pierde.',
   'nb.assist.sweep.limit.notALaw':
-    'Que aqui mas giro diera mas rapidez es un hecho sobre esta geometria, no una regla. La ganancia crece solo mientras el giro lleva la velocidad relativa hacia la direccion en que se mueve el planeta; pasado eso, cae. Aqui el giro optimo es inalcanzable: el paso que lo produciria choca con el planeta.',
+    'Que aquí mas giro diera mas rapidez es un hecho sobre esta geometria, no una regla. La ganancia crece solo mientras el giro lleva la velocidad relativa hacia la direccion en que se mueve el planeta; pasado eso, cae. Aquí el giro optimo es inalcanzable: el paso que lo produciria choca con el planeta.',
   // --- El par del caos y el par del cuello, en el cuaderno -----------------
   'nb.chaosPair.simSeconds': 'segundos simulados',
   'nb.chaosPair.title.binary':
@@ -1858,9 +1858,9 @@ export const ES_REST = {
   'nb.chaosPair.behavior.none': 'no se midio',
   'nb.chaosPair.controls': 'Controles numericos efectivos',
   'nb.chaosPair.controlsResolved':
-    'Sus tiempos de e-plegado abarcan un {spread}%, asi que la respuesta no es una propiedad de la aritmetica.',
+    'Sus tiempos de e-plegado abarcan un {spread}%, así que la respuesta no es una propiedad de la aritmetica.',
   'nb.chaosPair.controlsUnresolved':
-    'No cambiaron la aritmetica los suficientes, asi que esta medida no esta resuelta numericamente.',
+    'No cambiaron la aritmetica los suficientes, así que esta medida no esta resuelta numericamente.',
   'nb.chaosPair.figure': 'Lo separadas que estan las dos ejecuciones',
   'nb.chaosPair.axisX': 'Segundos simulados',
   'nb.chaosPair.axisY': 'Separacion entre las ejecuciones',
@@ -1874,11 +1874,11 @@ export const ES_REST = {
     'La separacion crecio exponencialmente con un tiempo de e-plegado de {tau} segundos simulados, a lo largo de unos {efolds} e-plegados.',
   'nb.chaosPair.evidenceOther': 'La separacion {behavior}.',
   'nb.chaosPair.limit.canceled':
-    'Se detuvo antes de terminar, asi que al menos una ejecucion es mas corta de lo que se le pidio.',
+    'Se detuvo antes de terminar, así que al menos una ejecucion es mas corta de lo que se le pidio.',
   'nb.chaosPair.limit.interval':
-    'Las dos ejecuciones no cubren el mismo intervalo, asi que el ajuste abarca menos que cualquiera de ellas.',
+    'Las dos ejecuciones no cubren el mismo intervalo, así que el ajuste abarca menos que cualquiera de ellas.',
   'nb.chaosPair.limit.unresolved':
-    'NO RESUELTO numericamente: las repeticiones con otra aritmetica no coinciden, asi que esta tasa pertenece al calculo hasta que lo hagan.',
+    'NO RESUELTO numericamente: las repeticiones con otra aritmetica no coinciden, así que esta tasa pertenece al calculo hasta que lo hagan.',
   'nb.chaosPair.limit.window':
     'La tasa se ajusto entre {from} y {to} segundos simulados y describe ese intervalo, no toda la ejecucion.',
   'nb.chaosPair.limit.estimate':
@@ -1906,9 +1906,9 @@ export const ES_REST = {
   'nb.neckPair.notCrossed':
     'El brazo {which} no cruzo el cuello de L1 durante esta ejecucion.',
   'nb.neckPair.limit.notControlled':
-    'El control fallo: los dos brazos no tenian la misma region accesible, asi que sus caminos difieren por un motivo que esta actividad debia excluir.',
+    'El control fallo: los dos brazos no tenian la misma region accesible, así que sus caminos difieren por un motivo que esta actividad debia excluir.',
   'nb.neckPair.limit.canceled':
-    'Se detuvo antes de terminar, asi que al menos un brazo se observo menos que la ventana.',
+    'Se detuvo antes de terminar, así que al menos un brazo se observo menos que la ventana.',
   'nb.neckPair.limit.short':
     'Al menos un brazo se corto antes. Un brazo que paro pronto no es que no cruzara: no se observo lo suficiente para decirlo.',
   'nb.neckPair.limit.window':
@@ -2455,8 +2455,8 @@ export const ES_REST = {
   'nb.gw.strain': 'Deformacion en el cursor',
   'nb.gw.peakStrain': 'Deformacion maxima en la ventana modelada',
   'nb.gw.separation': 'Separacion en el cursor',
-  'nb.gw.velocity': 'Parametro de velocidad orbital en el cursor',
-  'nb.gw.isco': 'Frecuencia en la orbita circular estable mas interna',
+  'nb.gw.velocity': 'Parámetro de velocidad orbital en el cursor',
+  'nb.gw.isco': 'Frecuencia en la órbita circular estable mas interna',
   'nb.gw.windowSeconds': 'Duracion de la ventana modelada',
   'nb.gw.cycles': 'Ciclos de onda en la ventana modelada',
   'nb.gw.similarity': 'Similitud',
@@ -2481,21 +2481,21 @@ export const ES_REST = {
   'nb.gw.limit.model':
     'Esto es un modelo, no una observacion: una espiral cuasicircular a orden principal de dos masas puntuales, sin espin, sin excentricidad, sin mareas y sin terminos post-newtonianos superiores.',
   'nb.gw.limit.isco':
-    'Se detiene en {isco} Hz, la orbita circular estable mas interna. No contiene fusion ni oscilacion final, y no se extrapolo mas alla de ese punto.',
+    'Se detiene en {isco} Hz, la órbita circular estable mas interna. No contiene fusion ni oscilacion final, y no se extrapolo mas alla de ese punto.',
   'nb.gw.limit.excerpt':
     'Solo se modelaron los ultimos {window} s. Toda la espiral desde 20 Hz seria de {full} s.',
   'nb.gw.limit.velocity':
-    'En el momento registrado, el parametro de velocidad orbital era {v}. Los terminos que este modelo descarta crecen con su cuadrado, asi que estos numeros son indicativos y no exactos.',
+    'En el momento registrado, el parámetro de velocidad orbital era {v}. Los terminos que este modelo descarta crecen con su cuadrado, así que estos numeros son indicativos y no exactos.',
   'nb.gw.limit.response':
     'La respuesta del detector supone la fuente justo encima y con angulo de polarizacion cero, de modo que la deformacion registrada es solo la polarizacion mas.',
   'nb.gw.limit.noise.synthetic':
     'Cualquier ruido mostrado se simulo a partir de la curva de diseno de Advanced LIGO con la semilla {seed}. No es el ruido que tuvo ningun detector.',
   'nb.gw.limit.uncontrolled':
-    'Entre las dos ejecuciones cambio mas de una cosa, asi que esta evidencia no puede decir cual produjo la diferencia.',
+    'Entre las dos ejecuciones cambio mas de una cosa, así que esta evidencia no puede decir cual produjo la diferencia.',
   'nb.gw.limit.similarity':
-    'Una similitud alta es facil de obtener y no es evidencia de una deteccion. Establecerla requeriria un banco de plantillas, una estimacion del fondo y un factor de ensayos, y aqui no hay ninguno.',
+    'Una similitud alta es facil de obtener y no es evidencia de una deteccion. Establecerla requeriria un banco de plantillas, una estimacion del fondo y un factor de ensayos, y aquí no hay ninguno.',
   'nb.gw.limit.published':
-    'Datos medidos, publicados por la colaboracion: {paper}, doi:{doi}. Reproducidos aqui, no reprocesados.',
+    'Datos medidos, publicados por la colaboracion: {paper}, doi:{doi}. Reproducidos aquí, no reprocesados.',
   'nb.gw.limit.filtered':
     'La colaboracion filtro estas trazas en banda de 35 a 350 Hz y suprimio las lineas del instrumento antes de publicarlas. Lo que se representa son datos filtrados, no deformacion en bruto.',
   'nb.gw.limit.noise':
@@ -2921,7 +2921,7 @@ export const ES_REST = {
     'impulsos instantáneos, cónicas empalmadas y masas puntuales: un modelo didáctico de una misión',
   'nb.flag.notOperational':
     'no sirve para el diseño operativo de misiones ni para la navegación',
-  'nb.flag.unbound': 'la órbita no está ligada, así que no tiene período',
+  'nb.flag.unbound': 'la órbita no está ligada, así que no tiene periodo',
   'nb.flag.noRadii':
     'un cuerpo no tiene tamaño en este sistema, así que no se puede juzgar un eclipse',
   'nb.flag.osculating':

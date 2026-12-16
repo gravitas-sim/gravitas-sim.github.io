@@ -31,12 +31,12 @@
   "es": {
    "units": [],
    "numbered": [
-    ["steps.the-orbit-at-three-counts.fields.0.label","Período, 8 épocas"],
-    ["steps.the-orbit-at-three-counts.fields.1.label","Incertidumbre del período, 8 épocas"],
-    ["steps.the-orbit-at-three-counts.fields.2.label","Período, 10 épocas"],
-    ["steps.the-orbit-at-three-counts.fields.3.label","Incertidumbre del período, 10 épocas"],
-    ["steps.the-orbit-at-three-counts.fields.4.label","Período, 12 épocas"],
-    ["steps.the-orbit-at-three-counts.fields.5.label","Incertidumbre del período, 12 épocas"]
+    ["steps.the-orbit-at-three-counts.fields.0.label","Periodo, 8 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.1.label","Incertidumbre del periodo, 8 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.2.label","Periodo, 10 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.3.label","Incertidumbre del periodo, 10 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.4.label","Periodo, 12 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.5.label","Incertidumbre del periodo, 12 épocas"]
    ]
   }
  },

@@ -327,7 +327,7 @@ export default {
         'Lee el paso medido, que necesitarás en el acto 4',
       ],
       rubric: `El par guiado ejecuta unos cuarenta segundos definidos con un
-               paso definido, asi que todo el mundo deberia obtener la misma
+               paso definido, así que todo el mundo deberia obtener la misma
                respuesta: un tiempo de crecimiento de unos <strong>8,3 segundos
                simulados</strong>, un ajuste log-lineal con r² de alrededor de
                0,99, ajustado entre unos 5 y 29 segundos, y un crecimiento total
@@ -475,7 +475,7 @@ export default {
              fotograma en un numero maximo de trozos, ninguno mayor que un tope,
              y cual de esos dos límites manda depende del escenario: donde el
              tope no es el que manda, reducir la velocidad a la mitad reduce el
-             numero de trozos y deja su tamaño igual. Asi que el control reduce
+             numero de trozos y deja su tamaño igual. Así que el control reduce
              a la mitad el paso que se <em>midio</em> que daba el motor, y la
              sección informa de la medida nueva junto a la vieja. Miralo:
              deberia ser la mitad.

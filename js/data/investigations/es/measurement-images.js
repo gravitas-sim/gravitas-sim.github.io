@@ -136,14 +136,14 @@ export const A_BINARY_STARS_ORBIT = {
     'Posiciones durante dieciséis años, la órbita que fijan y la masa del par',
   objectives: [
     'Decir por qué la trayectoria de una compañera en el cielo es una elipse incluso para una órbita circular, y por qué se rechaza un modelo circular para una órbita excéntrica',
-    'Leer una órbita a partir de posiciones en el tiempo, con su período, tamaño y excentricidad y sus incertidumbres',
-    'Convertir el tamaño de la órbita y un paralaje en unidades astronómicas, y el período y el tamaño en una suma de masas por la tercera ley de Kepler',
+    'Leer una órbita a partir de posiciones en el tiempo, con su periodo, tamaño y excentricidad y sus incertidumbres',
+    'Convertir el tamaño de la órbita y un paralaje en unidades astronómicas, y el periodo y el tamaño en una suma de masas por la tercera ley de Kepler',
     'Decir qué fijan las posiciones de una binaria y qué dejan abierto: la masa de cada estrella, el nodo y la distancia que hay tras la suma',
   ],
   steps: [
     {
       title: 'Una compañera, doce fechas',
-      body: 'Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15 milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.\n\nLa trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su período, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M = a³/P² en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua) = a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.',
+      body: 'Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15 milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.\n\nLa trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su periodo, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M = a³/P² en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua) = a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.',
     },
     {
       title: '¿Ajustará una órbita circular?',
@@ -184,7 +184,7 @@ export const A_BINARY_STARS_ORBIT = {
       title: 'Lo que dice el rechazo sobre la órbita',
       compare:
         'Pon tu predicción junto al chi cuadrado que leíste: un modelo que describe las posiciones deja un chi cuadrado cercano a sus grados de libertad, y el círculo dejó uno muy superior.',
-      body: 'El panel rechazó el ajuste circular y no dio período para él.',
+      body: 'El panel rechazó el ajuste circular y no dio periodo para él.',
       prompt: '¿Qué dice el rechazo sobre esta binaria?',
       options: [
         'Su órbita es circular, pero el ángulo con que se ve no es el que probó el ajuste',
@@ -211,14 +211,14 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       title: 'La órbita con 8, 10 y 12 épocas',
-      body: 'El instrumento se abre con el modelo circular y unas pocas épocas. Elige el modelo de órbita que permiten las posiciones. Luego pon <strong>Épocas usadas</strong> en 8, en 10 y en 12, y con cada una toma el período y su incertidumbre. El panel no da órbita con algunos números de épocas ni con algunos modelos: esa es su respuesta ahí.',
+      body: 'El instrumento se abre con el modelo circular y unas pocas épocas. Elige el modelo de órbita que permiten las posiciones. Luego pon <strong>Épocas usadas</strong> en 8, en 10 y en 12, y con cada una toma el periodo y su incertidumbre. El panel no da órbita con algunos números de épocas ni con algunos modelos: esa es su respuesta ahí.',
       fields: [
-        { label: 'Período, 8 épocas' },
-        { label: 'Incertidumbre del período, 8 épocas' },
-        { label: 'Período, 10 épocas' },
-        { label: 'Incertidumbre del período, 10 épocas' },
-        { label: 'Período, 12 épocas' },
-        { label: 'Incertidumbre del período, 12 épocas' },
+        { label: 'Periodo, 8 épocas' },
+        { label: 'Incertidumbre del periodo, 8 épocas' },
+        { label: 'Periodo, 10 épocas' },
+        { label: 'Incertidumbre del periodo, 10 épocas' },
+        { label: 'Periodo, 12 épocas' },
+        { label: 'Incertidumbre del periodo, 12 épocas' },
       ],
       hints: [
         '¿Dónde dice el panel qué está restringido? Si una línea empieza con un rechazo, cambia el modelo o el número de épocas.',
@@ -226,11 +226,11 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       rubric:
-        'Crédito completo por elegir un número de épocas y dar una razón a partir de los tres períodos y sus incertidumbres: el período casi no se mueve entre 8, 10 y 12 épocas (14,15, 14,18 y 14,13 años) mientras su incertidumbre baja (0,16, 0,09 y 0,06), y doce épocas cubren más de un período (1,16) donde ocho cubren 0,74. Se da crédito a quien elige 12 por esas razones, o dice que los tres dan el mismo período pero 12 tiene la barra menor. No dar crédito por una elección sin razón, ni por elegir 8 porque es lo menos que acepta la herramienta, ni por decir que el período cambia mucho.',
+        'Crédito completo por elegir un número de épocas y dar una razón a partir de los tres periodos y sus incertidumbres: el periodo casi no se mueve entre 8, 10 y 12 épocas (14,15, 14,18 y 14,13 años) mientras su incertidumbre baja (0,16, 0,09 y 0,06), y doce épocas cubren más de un periodo (1,16) donde ocho cubren 0,74. Se da crédito a quien elige 12 por esas razones, o dice que los tres dan el mismo periodo pero 12 tiene la barra menor. No dar crédito por una elección sin razón, ni por elegir 8 porque es lo menos que acepta la herramienta, ni por decir que el periodo cambia mucho.',
       title: '¿Con qué número de épocas te fiarías?',
-      body: 'Tomaste el período con tres números de épocas.',
+      body: 'Tomaste el periodo con tres números de épocas.',
       prompt:
-        'En dos o tres frases: ¿con qué número te fiarías para el período, y qué hay en tus tres lecturas que sea la razón?',
+        'En dos o tres frases: ¿con qué número te fiarías para el periodo, y qué hay en tus tres lecturas que sea la razón?',
     },
     {
       title: 'La órbita en unidades astronómicas',
@@ -251,10 +251,10 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       title: 'La masa del par',
-      body: 'Usa la órbita elíptica con 12 épocas y pon <strong>Paralaje</strong> en 100 mas, el paralaje de la binaria relativo a sus estrellas de referencia. Toma el semieje mayor, el período y el paralaje que usó el panel, y luego la suma de masas. Su intervalo del 68 por ciento lleva juntas la incertidumbre de la órbita y la del paralaje, 4 mas: lee cuán ancho es junto a la suma de masas.',
+      body: 'Usa la órbita elíptica con 12 épocas y pon <strong>Paralaje</strong> en 100 mas, el paralaje de la binaria relativo a sus estrellas de referencia. Toma el semieje mayor, el periodo y el paralaje que usó el panel, y luego la suma de masas. Su intervalo del 68 por ciento lleva juntas la incertidumbre de la órbita y la del paralaje, 4 mas: lee cuán ancho es junto a la suma de masas.',
       fields: [
         { label: 'Semieje mayor' },
-        { label: 'Período' },
+        { label: 'Periodo' },
         { label: 'Paralaje usado' },
         { label: 'Suma de masas' },
       ],
@@ -272,7 +272,7 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13 &plusmn; 0,06 años, un semieje mayor de 0,908 segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100 mas la órbita mide 9,08 ua de ancho y el par pesa unas 3,8 masas solares, entre 3,3 y 4,2 al 68 por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2 años, una excentricidad de 0,45, un semieje mayor de 0,9 segundos de arco y un paralaje de 100 mas, y el ajuste los contiene.',
+      body: 'Doce posiciones durante dieciséis años fijaron una órbita: un periodo de 14,13 &plusmn; 0,06 años, un semieje mayor de 0,908 segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100 mas la órbita mide 9,08 ua de ancho y el par pesa unas 3,8 masas solares, entre 3,3 y 4,2 al 68 por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un periodo de 14,2 años, una excentricidad de 0,45, un semieje mayor de 0,9 segundos de arco y un paralaje de 100 mas, y el ajuste los contiene.',
     },
   ],
 };

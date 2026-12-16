@@ -120,6 +120,8 @@ export const EN_SPECTROGRAPH = {
   'specW.v.best': 'R = {r}, signal to noise {s}',
   'specW.v.bestBound':
     'no maximum inside the range: an unresolved line only gains with resolving power and the gain stops once the slit is narrower than the seeing disk (R above {r})',
+  'specW.row.axes': 'The axes of the picture',
+  'specW.v.axes': 'resolving power {lo} to {hi}; signal to noise 0 to {top}',
   'specW.row.light': 'Light reaching the detector',
   'specW.v.light':
     '{a} m² of collecting area, {f}; {p} electrons per nm over {t} s before the slit',

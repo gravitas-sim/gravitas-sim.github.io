@@ -24,6 +24,7 @@ export const ES_TEACHING = {
   // --- Language --------------------------------------------------------------
   'teach.lang.en': 'English',
   'teach.lang.es': 'Español',
+  'teach.link.englishOnly': '{text} (en inglés)',
   'teach.lang.switched': 'El idioma de la página cambió a español.',
 
   // --- At a glance -----------------------------------------------------------
@@ -222,7 +223,7 @@ export const ES_TEACHING = {
   'teach.demo.transit.predict':
     '¿Qué hace el brillo de la estrella, y en cuánto, para un planeta del tamaño de Júpiter que cruza una estrella del tamaño del Sol?',
   'teach.demo.transit.visible':
-    'Una caída de alrededor del uno por ciento, que se repite. La profundidad da el cociente de los radios y el espaciado da el período, a partir de una medición de brillo y nada más.',
+    'Una caída de alrededor del uno por ciento, que se repite. La profundidad da el cociente de los radios y el espaciado da el periodo, a partir de una medición de brillo y nada más.',
 
   // --- Course patterns -------------------------------------------------------
   'teach.patterns.intro':

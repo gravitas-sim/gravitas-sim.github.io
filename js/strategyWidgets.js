@@ -20,7 +20,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_STRATEGY } from './i18n/en.strategy.js';
 import { ES_STRATEGY } from './i18n/es.strategy.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost, sized } from './plot/mount.js';
 import {
   CADENCES,
   SITES,
@@ -40,25 +40,9 @@ const COLOR = {
   grey: '#495057',
 };
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 240,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, v >= 100 ? 0 : v >= 1 ? 2 : 3),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) =>
+  chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
 const idx = (v, n) => Math.max(0, Math.min(n - 1, Math.round(v ?? 0)));
 const numeric = (id, label, min, max, step, value, format) => ({

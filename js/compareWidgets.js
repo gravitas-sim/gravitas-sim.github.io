@@ -87,6 +87,12 @@ function compute(widget, v, tool) {
   return out;
 }
 
+/** The flux the picture's vertical axis runs between, data and model alike. */
+const fluxRange = c => [
+  Math.min(...c.y, ...c.model),
+  Math.max(...c.y, ...c.model),
+];
+
 function draw(canvas, v, _ctx, tool) {
   const { ctx, w } = surface(canvas, 260);
   const c = compute(this, v, tool);
@@ -102,8 +108,7 @@ function draw(canvas, v, _ctx, tool) {
   }
   const x0 = 46;
   const pw = w - x0 - 10;
-  const lo = Math.min(...c.y, ...c.model);
-  const hi = Math.max(...c.y, ...c.model);
+  const [lo, hi] = fluxRange(c);
   const xs0 = c.x[0];
   const xs1 = c.x[c.x.length - 1];
   const X = x => x0 + ((x - xs0) / (xs1 - xs0 || 1)) * pw;
@@ -165,6 +170,7 @@ function readout(v, _ctx, tool) {
         .join('; ')
     : t('compareW.value.consistent');
   const els = c.parameters.filter(p => p.moved).map(p => p.name);
+  const [lo, hi] = fluxRange(c);
   return [
     { label: t('compareW.row.kind'), value: t('compareW.value.kind') },
     { label: t('compareW.row.objective'), value: fmt(c.chi2), emphasis: true },
@@ -181,6 +187,10 @@ function readout(v, _ctx, tool) {
         n: c.parameters.filter(p => p.status === 'assumed').length,
         d: c.parameters.filter(p => p.status === 'derived').length,
       }),
+    },
+    {
+      label: t('compareW.row.range'),
+      value: t('compareW.value.range', { lo: fmt(lo), hi: fmt(hi) }),
     },
   ];
 }

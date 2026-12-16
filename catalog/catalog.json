@@ -474,7 +474,7 @@
     },
     "why-the-period-is-wrong": {
       "en": "Why the Period Is Wrong",
-      "es": "Por qué el período sale mal"
+      "es": "Por qué el periodo sale mal"
     },
     "why-two-lines-become-one": {
       "en": "Why Two Lines Become One",
@@ -861,7 +861,7 @@
       ],
       "citations": [],
       "offline": "on-demand",
-      "bytes": 1057167
+      "bytes": 1057121
     },
     {
       "id": "gravitas.lesson.power-law-gravity",
@@ -948,7 +948,7 @@
         }
       ],
       "offline": "on-demand",
-      "bytes": 530012
+      "bytes": 530011
     },
     {
       "id": "gravitas.power-law-instruments",
@@ -988,7 +988,7 @@
       ],
       "citations": [],
       "offline": "precache",
-      "bytes": 55586
+      "bytes": 56516
     },
     {
       "id": "gravitas.sdss-dr18-spectra",

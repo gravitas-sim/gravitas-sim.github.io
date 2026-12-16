@@ -895,3 +895,70 @@ export function toolFold(step, controls) {
     presets: true,
   };
 }
+
+// -----------------------------------------------------------------------------
+// What the panel offers a reader who cannot use the picture or a pointer: the
+// press and the arrow keys on a canvas that can be pointed at, its name, and a
+// table of what it draws (INTERACTION.md, `lesson.instrument`).
+// -----------------------------------------------------------------------------
+
+/**
+ * Let a widget be driven by pointing at its canvas, if it declares `pick`: the
+ * press and the arrow keys are js/investigations/toolPointer.js, fetched for
+ * such a widget alone. Returns what aborts them, or null.
+ */
+export function wireToolPointer(els, widget, spec, values, applied) {
+  const canvas = els.toolCanvas;
+  if (!canvas || typeof widget.pick !== 'function') {
+    canvas?.removeAttribute('tabindex');
+    canvas?.removeAttribute('role');
+    canvas?.removeAttribute('aria-label');
+    return null;
+  }
+  const pointer = new window.AbortController();
+  import('./investigations/toolPointer.js')
+    .then(
+      m =>
+        !pointer.signal.aborted &&
+        m.wireToolPointer(els, widget, spec, values, applied, pointer.signal)
+    )
+    .catch(() => {});
+  return pointer;
+}
+
+/** Name the canvas after the instrument, and say where its numbers are. */
+export function labelToolCanvas(canvas, widget, rows) {
+  const title = String(widget.title || '').replace(/<[^>]*>/g, '');
+  const named = rows.length
+    ? t('inv.tool.canvasLabel', { title, n: rows.length })
+    : title;
+  // A canvas that can be pointed at says so, in the name a screen reader reads.
+  canvas.setAttribute(
+    'aria-label',
+    typeof widget.pick === 'function'
+      ? `${named} ${t('inv.tool.pickable')}`
+      : named
+  );
+}
+
+let tableToken = {};
+
+/** Take the table away: the instrument changed, or it has none. */
+export function clearToolTable() {
+  tableToken = {};
+  const box = document.querySelector('.inv-tool-table');
+  box?.view?.destroy();
+  box?.remove();
+}
+
+/** Keep the table under the readout in step with the instrument (js/plot/seriesTable.js, fetched for one that declares it). */
+export function syncToolTable(els, widget, values, ctx, spec) {
+  if (typeof widget.table !== 'function') return clearToolTable();
+  const mine = tableToken;
+  import('./plot/seriesTable.js')
+    .then(
+      m =>
+        mine === tableToken && m.syncToolTable(els, widget, values, ctx, spec)
+    )
+    .catch(() => {});
+}

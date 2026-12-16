@@ -24,6 +24,7 @@ export const EN_GALACTIC = {
   'galW.sm.preset.lsr': 'Strömberg LSR, sky map',
   'galW.sm.axisU': 'U, km/s (stars’ velocity as seen from the Sun)',
   'galW.sm.axisV': 'V, km/s',
+  'galW.sm.axisB': 'Galactic latitude b, degrees',
   'galW.sm.apex': 'apex',
   'galW.sm.skyNote':
     'Galactic coordinates, Hammer-Aitoff, l = 0° in the middle',

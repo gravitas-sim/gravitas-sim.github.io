@@ -83,7 +83,7 @@ async function describeFocus() {
 }
 
 /** The controls a pointer can press, for the comparison with the Tab stops. */
-function pressable() {
+function pressable(region) {
   const shown = el => {
     if (el.closest('[inert], [hidden], [aria-hidden="true"]')) return false;
     for (let n = el; n && n.nodeType === 1; n = n.parentElement) {
@@ -102,6 +102,7 @@ function pressable() {
   )) {
     if (el.disabled || el.type === 'hidden') continue;
     if (el.getAttribute('tabindex') === '-1') continue;
+    if (region && !el.closest(region)) continue;
     if (!shown(el)) continue;
     // One radio of a group is its Tab stop; the arrows reach the others.
     if (el.type === 'radio') {
@@ -146,16 +147,30 @@ const within = stop =>
  *
  * @param {import('@playwright/test').Page} page
  * @param {string} browserName
- * @param {{max?: number}} [options]
+ * @param {{max?: number, region?: string}} [options] - `region` is a
+ *   selector: the walk starts at its first Tab stop and ends when focus leaves
+ *   it, and only the controls inside it are compared (a panel that is the same
+ *   on every page it appears on is walked once as a page, and by region after)
  * @returns {Promise<{stops: object[], trap: ?string, unnamed: string[],
  *   offscreen: string[], skipped: string[], wrapped: boolean}>}
  */
-export async function tabWalk(page, browserName, { max = 1500 } = {}) {
+export async function tabWalk(
+  page,
+  browserName,
+  { max = 1500, region = null } = {}
+) {
   const key = stepKey(browserName);
-  await page.evaluate(() => {
+  await page.evaluate(r => {
     document.activeElement?.blur?.();
     window.scrollTo(0, 0);
-  });
+    if (!r) return;
+    const first = [
+      ...document.querySelectorAll(
+        `${r} :is(a[href], button, input, select, textarea, summary, [tabindex="0"])`
+      ),
+    ].find(el => !el.disabled && el.getClientRects().length);
+    first?.focus();
+  }, region);
   const stops = [];
   const seen = new Set();
   let wrapped = false;
@@ -164,7 +179,18 @@ export async function tabWalk(page, browserName, { max = 1500 } = {}) {
   let away = 0;
   let last = null;
   for (let i = 0; i < max; i++) {
-    await page.keyboard.press(key);
+    // Inside a region the first stop is the one focus began on.
+    if (!(region && i === 0)) await page.keyboard.press(key);
+    if (
+      region &&
+      !(await page.evaluate(
+        r => Boolean(document.activeElement?.closest(r)),
+        region
+      ))
+    ) {
+      wrapped = true;
+      break;
+    }
     const stop = await page.evaluate(describeFocus);
     if (!stop) {
       // Focus is on the page itself or on the browser's own controls, between
@@ -194,7 +220,7 @@ export async function tabWalk(page, browserName, { max = 1500 } = {}) {
     stops.push(stop);
   }
   const label = s => `${s.tag}${s.id ? '#' + s.id : ''} "${s.name}"`;
-  const reach = await page.evaluate(pressable);
+  const reach = await page.evaluate(pressable, region);
   return {
     stops,
     wrapped,

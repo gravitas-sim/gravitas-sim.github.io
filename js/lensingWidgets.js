@@ -259,10 +259,38 @@ const howRow = key => ({ id: 'how', label: t('lensW.row.how'), value: t(key) });
 // Bending light
 // -----------------------------------------------------------------------------
 
+/** The bending lines' closest approaches (log10 of solar radii), and the log10 of the bending in arcseconds of a mass at each. */
+const LB_GRID = Array.from({ length: 37 }, (_, i) => -1 + i * 0.25);
+const bendLine = logM =>
+  LB_GRID.map(lb =>
+    Math.log10(
+      deflectionAngle(SOLAR_MASS_KG * 10 ** logM, SOLAR_RADIUS_M * 10 ** lb) /
+        ARCSEC
+    )
+  );
+const isBare = spec =>
+  Array.isArray(spec?.withhold) && spec.withhold.includes('curve');
+
+/** What the bending canvas draws, as tables: the two lines. A step that withholds the curve or the bending's row gets none, since the lines (and the mark on them) are that row. */
+function bendingTable(v, _ctx, spec) {
+  if (isBare(spec) || !shown(spec, [{ id: 'alpha' }]).length) return [];
+  const [sun, mine] = t('lensW.b.legend').split(' · ');
+  return [
+    [sun, 0],
+    [mine, v.logM],
+  ].map(([caption, logM]) => ({
+    caption,
+    columns: [
+      { name: t('lensW.b.axisB'), values: LB_GRID },
+      { name: t('lensW.b.axisA'), values: bendLine(logM) },
+    ],
+  }));
+}
+
 function drawBending(canvas, v, _ctx, spec) {
   const f = bendingView(v);
   // A prediction step withholds the lines: the curve is the answer to "what happens farther out".
-  const bare = Array.isArray(spec?.withhold) && spec.withhold.includes('curve');
+  const bare = isBare(spec);
   const p = plot(
     canvas,
     [-1, 8],
@@ -284,15 +312,10 @@ function drawBending(canvas, v, _ctx, spec) {
     g.strokeStyle = hue;
     g.lineWidth = width;
     g.beginPath();
-    for (let lb = -1; lb <= 8.001; lb += 0.25) {
-      const a = deflectionAngle(
-        SOLAR_MASS_KG * 10 ** logM,
-        SOLAR_RADIUS_M * 10 ** lb
-      );
-      const y = Math.log10(a / ARCSEC);
-      if (lb === -1) g.moveTo(X(lb), Y(y));
-      else g.lineTo(X(lb), Y(y));
-    }
+    bendLine(logM).forEach((y, i) => {
+      if (i === 0) g.moveTo(X(LB_GRID[i]), Y(y));
+      else g.lineTo(X(LB_GRID[i]), Y(y));
+    });
     g.stroke();
   };
   if (!bare) {
@@ -366,6 +389,7 @@ const BENDING = {
     },
   ],
   draw: drawBending,
+  table: bendingTable,
   readout(v, _ctx, spec) {
     const f = bendingView(v);
     // A prediction step may keep the rule out of the labels, so that the readout does not answer it.
@@ -703,6 +727,33 @@ const PLANE = {
 // A lens passing by
 // -----------------------------------------------------------------------------
 
+/** Every other sample of the synthetic event, as the picture draws it. */
+const half = a => Array.from(a).filter((_, i) => i % 2 === 0);
+
+/** What the light-curve canvas draws, as tables: the model curve (when the step shows the rows that are its time and height) and the synthetic data. */
+function passingTable(v, _ctx, spec) {
+  const f = passingView(v);
+  const x = t('lensW.m.axisT');
+  const y = t('lensW.m.axisF');
+  const cols = (xs, ys) => [
+    { name: x, values: xs },
+    { name: y, values: ys },
+  ];
+  return [
+    ...(shown(spec, [{ id: 'tE' }, { id: 'peak' }]).length === 2
+      ? [{ caption: t('lensW.m.legend'), columns: cols(TIMES, f.flux) }]
+      : []),
+    ...(f.data
+      ? [
+          {
+            caption: t('lensW.m.legendData').split(' · ')[1],
+            columns: cols(half(f.data.d.x), half(f.data.d.y)),
+          },
+        ]
+      : []),
+  ];
+}
+
 function drawPassing(canvas, v) {
   const f = passingView(v);
   const top = Math.max(1.5, Math.min(30, f.peak * 1.1));
@@ -721,8 +772,8 @@ function drawPassing(canvas, v) {
   g.stroke();
   if (f.data) {
     const d = f.data.d;
-    for (let i = 0; i < d.x.length; i += 2)
-      dot(g, X(d.x[i]), Y(d.y[i]), 2.2, colors.muted);
+    const ys = half(d.y);
+    half(d.x).forEach((x, i) => dot(g, X(x), Y(ys[i]), 2.2, colors.muted));
   }
   g.strokeStyle = colors.accent;
   g.lineWidth = 2.5;
@@ -892,6 +943,7 @@ const PASSING = {
     },
   ],
   draw: drawPassing,
+  table: passingTable,
   readout(v, _ctx, spec) {
     const f = passingView(v);
     const rows = [
