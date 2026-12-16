@@ -834,6 +834,8 @@ const EXPECTATIONS = {
       'With the stated radius at 1.30 solar radii the planet’s radius reads about 1.50 Jupiter radii and its density about 0.25 g/cm³, down from 0.36.',
     'whose-uncertainty':
       'The star holds about 87 percent of the mass variance (the data alone give plus or minus 0.009 Jupiter masses, the star adds 0.023).',
+    'match-the-stars-density':
+      'The student’s decision: any stated stellar radius from about 1.05 to 1.20 solar radii, the range within 1 sigma of the transit’s star density at the stated mass of 1.10. No single radius is the answer. The planet’s density must be the one at the radius entered, within 0.012 of 0.365 × (1.15 ÷ radius)³ g/cm³.',
   },
 };
 

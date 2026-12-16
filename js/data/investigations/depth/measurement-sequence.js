@@ -893,6 +893,8 @@ const FIELD_EXPECTATIONS = {
       '100 percent (within 0.5) in the brightest bin and 31 percent (within 1) in the bin from −2.5 to −2.2.',
     'the-curve':
       'Half found at −2.47 (within 0.03) and nine in ten at −2.87 (within 0.03).',
+    'the-curve-and-the-field':
+      'Threshold 4 sigma, width 3 pixels, the field’s own stars shown: the curve says 27.2 of the forty stars are found (within 0.3) and the search listed 30 (exact). The two are consistent: the difference is 1.7 times the scatter of 1.6 that forty stars found by chance would show.',
   },
 };
 
@@ -1661,6 +1663,10 @@ export const INSTRUCTOR = {
         'The error of the mean in x is −0.30 px (within 0.04), −0.84 standard errors (within 0.1).',
       'a-blurrier-star':
         'Width 8 px, 5 marks: spread 1.60 px (within 0.06) and standard error 0.71 px (within 0.03).',
+      'marks-for-a-target':
+        'The student works out the count from their own spread, (spread of one mark ÷ 0.15 px)², and chooses a whole number from 25 to 30 (the frame allows 30). The standard error read at that count, with the star width at 4 pixels, must match the instrument within 0.01 px. A count that leaves the standard error above 0.155 px draws a warning. Example: 28 marks, 0.15 px.',
+      'the-offset-pointer':
+        'Offset 1.0 pixel, 30 marks, truth shown: mean x 32.27 (within 0.05), standard error 0.14 (within 0.02), error of the mean 6.2 standard errors (within 0.6). More marks shrink the standard error and leave the offset where it was.',
     },
     'what-does-plus-minus-claim': {
       'coverage-at-one-sigma':

@@ -77,6 +77,10 @@ export default {
         'Stars only, disk bounded at 8 × 10^10: reduced chi-square about 50 (within 5) and the disk at its bound, 8.0 (within 0.3).',
       'read-the-halo-fit':
         'With a halo the reduced chi-square is 4.79 (within 0.5), the halo’s far speed 254 km/s (within 10) and the total at 8.3 kpc 270 km/s (within 5), which runs 26 km/s above the 244 adopted for the Sun.',
+      'mass-at-two-radii':
+        'Own readings, so there is no single value. Accept any inner and outer radius from 2.5 to 18.7 kpc with the outer at least 1.5 times the inner, and a circular speed at each that matches the plotted points at that radius within the page’s own reading band (speeds in this plot run from about 200 to 330 km/s). The page works out the mass inside each radius, M = v² r ÷ G, in 10^10 solar masses; the key is that rule. Both masses are estimates: the mass is taken as spherical, which a disk is not, and the points scatter.',
+      'halo-share-two-disks':
+        'The first share is the best fit with a halo: 43.5 percent of v² at 8.3 kpc (within 3), taken with Model parameters on the best fit. The second comes from the student’s own sliders, so it has no single value: the disk must be lighter than the fit’s (the share must exceed the first by more than 1 point) and the reduced chi-square no higher than 15, so that the share means something. The point is that the halo’s share is not one number: it depends on the disk assumed.',
     },
     'cluster-membership': {
       'measure-the-cluster':
@@ -902,6 +906,10 @@ export default {
         'Mass 10, closest approach 1: 17.5 arcseconds (within 0.2) and a Schwarzschild radius of 29.5 km (within 0.5).',
       'where-the-formula-fails':
         '10^8 solar masses at 1,000 solar radii: 2.4 Schwarzschild radii (within 0.15). The next step asks whether to trust the formula there; the instrument marks ten Schwarzschild radii as the limit of the weak field.',
+      'read-the-slope':
+        'Own readings, so no single value. Any two closest approaches taken at one mass; a different mass in the two readings is an error, and two approaches less than a factor of ten apart draw a warning, not an error. The page works out the slope of log(bending) against log(closest approach): expect about −1, because the bending goes as 1 ÷ b. No tolerance is applied to the slope itself.',
+      'predict-a-new-body':
+        'The student chooses a body of at least 30 solar masses and a closest approach at least ten Schwarzschild radii out, predicts the bending before reading it (the Sun’s 1.75 arcseconds, multiplied by the mass in solar masses and divided by the closest approach in solar radii), then takes the instrument’s reading. Accepted when the prediction is within 5 percent of the reading. A body already used, or a ray inside ten Schwarzschild radii, is refused with a reason.',
     },
     'einstein-rings-and-arcs': {
       'a-star-ring': 'One solar mass at 4 kpc: 1.01 mas (within 0.03).',
@@ -913,6 +921,8 @@ export default {
         'Images at 1.6 and 0.4 arcseconds, each within a tenth, from two kinds of lens. Point mass: offset about 1.5, total magnification about 1.1. Isothermal sphere: offset about 0.6, total about 3.3. Any lens inside the tolerance passes.',
       'an-isothermal-galaxy':
         'Isothermal sphere, offset 0.5: outer image 1.5 (within 0.03), total magnification 4 (within 0.1).',
+      'weigh-your-own-ring':
+        'Starts from the mass the student found in the earlier ring step; without it a warning says to answer that step first. With the source at 2.4 times the lens distance the same ring means a mass about 14 percent lower, because the mass goes as Ds ÷ Dls, 2.4 ÷ 1.4 against 2 ÷ 1. Accepted within 3 percent of the first mass either side of that. The wrong turn named is scaling by Ds alone (1.2 times the mass).',
     },
     'a-lens-passing-by': {
       'the-peak':
@@ -925,6 +935,10 @@ export default {
       'blended-light': 'Half the light blended: peak 5.52 (within 0.1).',
       'when-the-star-has-a-size':
         'Closest approach 0.05: a point source peaks at 20.0. The radius and peak must differ from it by more than 3 and less than 50 percent (for instance 0.03 to 0.08).',
+      'two-masses-one-crossing-time':
+        'Own readings. Two masses at least a factor of two apart, with the distance, speed and closest approach held; the page rejects readings that differ in anything but the mass. The power n in tE ∝ M^n is accepted within 0.05 of 0.5, worked out as log(tb ÷ ta) ÷ log(mass b ÷ mass a): four times the mass doubles the crossing time.',
+      'read-both-fits':
+        'A prepared event. Blend free: crossing time 25.17 (within 0.2) and chi-square per point 1.01 (within 0.05). Blend held at none: crossing time 17.41 (within 0.2) and chi-square per point 2.13 (within 0.05). The next step asks which fit to believe.',
     },
     'what-a-ccd-records': {
       'the-bias':
@@ -949,6 +963,8 @@ export default {
         'Target 100: 40.4 s in a suburb (within 1) and 89.4 s under a bright moon (within 2).',
       'faintest-star':
         'Faintest star at 5: V = 19.33 in 60 s (within 0.1) and a gain of 0.96 mag at 240 s (within 0.05).',
+      'test-the-pairs':
+        'The student chooses three different pairs at a 3 pixel aperture at a dark site. Accept any three different read-noise shares in which at least one is 45 percent or more (read-limited) and at least one is 30 percent or less. Three pairs on one side only, or two the same, are sent back to try again. The example readings (77, 10 and 45 percent) are not required.',
     },
     'a-variable-star-from-frames': {
       'the-star-alone':
