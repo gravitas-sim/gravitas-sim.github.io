@@ -266,7 +266,10 @@ Library entries have been saved from the keyboard. One state for each
 instrument family (`instrument.<family>`, one for each `js/*Widgets.js` file)
 opens a lesson at a step that uses it, through the author preview
 (`/?author=<lesson>&step=<n>`), and walks the panel with the instrument on it:
-the Tab round, then its first control by its key. Two families open only at a
+the Tab round over the instrument's own panel, then its first control by its key,
+in Spanish for every family and in English for one of each kind (light, tides,
+stellar, gravitational waves, energy, binary, black hole, dark matter, sky,
+survey, observing, spectrograph, imaging and power law). Two families open only at a
 deeper depth, which the preview does not lay in (`js/habitabilityLimitsWidgets.js`
 and `js/compareWidgets.js`); `tools/instrument-access.json` records them.
 

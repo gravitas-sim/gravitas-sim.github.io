@@ -1739,7 +1739,7 @@
         "settled": "#investigationToolControls input[data-tool]",
         "task": "Move the first slider of the instrument with its arrow key.",
         "reach": "#investigationToolControls input[data-tool]",
-        "press": "ArrowRight",
+        "press": "ArrowLeft",
         "instrument": "observing-planner"
       },
       {

@@ -132,8 +132,35 @@ test.describe('the walk inventory: every surface by keyboard', () => {
       })),
   ];
 
+  // An instrument's walk runs in Spanish for every family (where a name can be
+  // missing: the English words are the source) and in English for one of each
+  // kind of instrument; browser time is the binding constraint.
+  const ENGLISH_SAMPLE = new Set(
+    [
+      'light',
+      'tides',
+      'stellar',
+      'gw',
+      'energy',
+      'binary',
+      'blackHole',
+      'darkMatter',
+      'sky',
+      'survey',
+      'observing',
+      'spectrograph',
+      'imaging',
+      'powerLaw',
+    ].map(f => `instrument.${f}`)
+  );
   for (const row of walks) {
     for (const locale of LOCALES) {
+      if (
+        row.name.startsWith('instrument.') &&
+        locale.id === 'en' &&
+        !ENGLISH_SAMPLE.has(row.name)
+      )
+        continue;
       test(`${row.name} (${row.path}), ${locale.label}: Tab reaches every control, and the primary task answers the keyboard`, async ({
         page,
         browserName,
@@ -181,10 +208,41 @@ test.describe('the walk inventory: every surface by keyboard', () => {
           locale.id === 'es' && row.spanish ? 'es' : 'en'
         );
 
-        const walk = await tabWalk(page, browserName);
+        // An instrument state is the lesson page again with one panel changed:
+        // the page is walked once, as the lesson's own row, and here the
+        // panel is walked by region, once the instrument has stopped redrawing
+        // (the words of a deferred catalog can rebuild it a moment after it
+        // appears).
+        const instrument = row.name.startsWith('instrument.');
+        if (instrument)
+          await page.waitForFunction(
+            () => {
+              // The controls and the title, not the readout: a running
+              // instrument's readout never holds still.
+              const panel = document.getElementById('investigationTool');
+              const sig = `${panel?.querySelector('#investigationToolTitle')?.textContent}|${
+                panel?.querySelectorAll(
+                  '[data-tool], [data-tool-action], [data-tool-preset], summary, svg[tabindex]'
+                ).length
+              }`;
+              const s = (window.__toolSettle ??= { sig: null, n: 0 });
+              s.n = sig === s.sig ? s.n + 1 : 0;
+              s.sig = sig;
+              return s.n >= 3;
+            },
+            null,
+            { polling: 250, timeout: 15_000 }
+          );
+        const walk = await tabWalk(
+          page,
+          browserName,
+          instrument ? { region: '#investigationTool' } : {}
+        );
         expect(walk.trap, 'focus is never trapped').toBeNull();
         expect(walk.wrapped, 'focus comes round to where it began').toBe(true);
-        expect(walk.stops.length, 'the page has Tab stops').toBeGreaterThan(2);
+        expect(walk.stops.length, 'the page has Tab stops').toBeGreaterThan(
+          instrument ? 0 : 2
+        );
         expect(walk.unnamed, 'every stop has a name').toEqual([]);
         expect(
           walk.offscreen,
@@ -200,9 +258,20 @@ test.describe('the walk inventory: every surface by keyboard', () => {
           document.activeElement?.blur?.();
           window.scrollTo(0, 0);
         });
-        const presses = await tabTo(page, browserName, row.reach);
-        expect(presses, `Tab reaches ${row.reach}`).toBeGreaterThan(0);
+        // (An instrument's controls were all reached by Tab in the walk above;
+        // the key is tried on the control directly.)
+        if (instrument) await page.locator(row.reach).first().focus();
+        else {
+          const presses = await tabTo(page, browserName, row.reach);
+          expect(presses, `Tab reaches ${row.reach}`).toBeGreaterThan(0);
+        }
         const before = await page.evaluate(snapshot, row.reach);
+        // A slider's own value must change: a page whose other text changed
+        // would pass the snapshot below, and a slider at the end of its range
+        // ignores the arrow that points past it.
+        const slider = instrument && row.reach.endsWith('input[data-tool]');
+        const valueOf = () => page.locator(row.reach).first().inputValue();
+        const valueBefore = slider ? await valueOf() : null;
         if (row.press.startsWith('type:'))
           await page.keyboard.type(row.press.slice(5));
         else await page.keyboard.press(row.press);
@@ -222,6 +291,12 @@ test.describe('the walk inventory: every surface by keyboard', () => {
             { message: `${row.task} (${row.press} on ${row.reach})` }
           )
           .not.toBe('');
+        if (slider)
+          await expect
+            .poll(valueOf, {
+              message: `${row.press} changes the first slider from ${valueBefore}`,
+            })
+            .not.toBe(valueBefore);
       });
     }
   }

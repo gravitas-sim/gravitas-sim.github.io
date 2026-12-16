@@ -29,7 +29,7 @@
       "where": "the sharded browser suite",
       "script": "a11y:sweep1",
       "inAll": true,
-      "covers": "Sweep I (Prompt 278): every surface of the walk inventory by keyboard and by single presses, in both languages (no trap, every stop named and on screen, every pressable control reached, the primary task done by its key); the view pads, the windows moved and sized without a drag, the observer's angle, a run of rows in the Observatory"
+      "covers": "Sweep I (Prompt 278): every surface of the walk inventory by keyboard and by single presses, in both languages (no trap, every stop named and on screen, every pressable control reached, the primary task done by its key); each lesson instrument's panel, in Spanish for all 53 families and in English for 14; the view pads, the windows moved and sized without a drag, the observer's angle, a run of rows in the Observatory"
     },
     {
       "file": "e2e/a11ySweepII.spec.js",
