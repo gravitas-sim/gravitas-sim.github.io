@@ -48,12 +48,13 @@ const BASE_DOCUMENTS = LESSONS * 2;
  *
  * The lesson half is derived because it is the half that moves: every new
  * investigation adds two documents and used to leave a literal behind. The
- * other two terms are the adopters guide and the curriculum map, and the eight
+ * other two terms are the three general documents (the adopters guide, the
+ * curriculum map and the change guide) and the eight
  * activity documents the test below asserts separately - both stable, both
  * checked in their own right, and neither of them a reason to hard-code the
  * total.
  */
-const GENERAL_DOCUMENTS = 2;
+const GENERAL_DOCUMENTS = 3;
 const ACTIVITY_DOCUMENTS = 8;
 // Prompt 79: a key per Activity format in each language, a guide and a key in
 // Spanish for every lesson, and a key per depth in each language for the
