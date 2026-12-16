@@ -29,7 +29,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_ATMOSPHERES } from './i18n/en.atmospheres.js';
 import { ES_ATMOSPHERES } from './i18n/es.atmospheres.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost } from './plot/mount.js';
 import {
   ECLIPSE_BANDS,
   bondFromGeometric,
@@ -60,25 +60,9 @@ const bodyId = (v, n = BODY_IDS.length, first = 0) =>
   BODY_IDS[first + clampIndex(v.body ?? 1, n)];
 const name = id => t(`atmW.body.${id}`);
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 240,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, v >= 100 ? 0 : 2),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) =>
+  chartHost(canvas, label, 240, v => fixed(v, v >= 100 ? 0 : 2));
 const SERIES = {
   blue: '#1c7ed6',
   green: '#2f9e44',

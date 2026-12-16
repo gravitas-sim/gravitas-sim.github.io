@@ -100,10 +100,12 @@ let count = 0;
  * @param {{element: SVGElement, parts: Function, setAccess?: Function}} chart
  * @param {HTMLElement} host - The chart's host; the disclosure is its last child
  * @param {boolean} [fill] - The chart fills a fixed-height host
+ * @param {boolean} [table] - Also offer the points as a table (./seriesTable.js),
+ *   an instrument chart's way of being read without the picture
  * @returns {{touch: Function, refresh: Function, play: Function, stop: Function,
  *   destroy: Function, description: Function}}
  */
-export function attach(chart, host, fill = false) {
+export function attach(chart, host, fill = false, table = false) {
   const svg = chart.element;
   const id = `ocDesc${++count}`;
   const desc = document.createElement('p');
@@ -192,6 +194,26 @@ export function attach(chart, host, fill = false) {
     return current;
   }
 
+  // The table of the points (./seriesTable.js), made when the disclosure is
+  // open and redrawn only when what is drawn has changed, so a reader moving
+  // along a row of it is not put back at the first.
+  let tview = null;
+  let tsig = '';
+  function drawTable() {
+    if (!table || !box.open) return;
+    const p = chart.parts();
+    const series = p.series.map(drawnPart);
+    const sig = `${pageLanguage()}|${series.map(s => `${s.hidden}${s.x}${s.y}`)}`;
+    if (sig === tsig) return;
+    tsig = sig;
+    const go = v => v.drawSeries(series, p, pageLanguage());
+    if (tview) go(tview);
+    else
+      import('./seriesTable.js')
+        .then(m => go((tview = m.mountSeriesTable(box))))
+        .catch(() => {});
+  }
+
   function stop(announce = true) {
     // The listeners exist only while a sound does: a chart that is never
     // destroyed (a panel that is only hidden) must hold none.
@@ -253,7 +275,10 @@ export function attach(chart, host, fill = false) {
     refresh();
   };
   svg.addEventListener('focusin', reveal);
-  box.addEventListener('toggle', refresh);
+  box.addEventListener('toggle', () => {
+    refresh();
+    drawTable();
+  });
   svg.addEventListener('keydown', e => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 's' || e.key === 'S') {
@@ -267,14 +292,20 @@ export function attach(chart, host, fill = false) {
     if (document.visibilityState !== 'visible') stop(false);
   };
 
-  // The first description is carried before anyone asks for it.
+  // The first description is carried before anyone asks for it. A chart that
+  // already has focus (a reader who came by Tab while this layer was loading)
+  // shows its disclosure now, not on the next visit.
   refresh();
+  if (svg.contains(document.activeElement)) reveal();
   return {
     /** The chart drew: the description is stale, and recomputed once it settles. */
     touch() {
       dirty = true;
       clearTimeout(timer);
-      timer = setTimeout(refresh, IDLE_MS);
+      timer = setTimeout(() => {
+        refresh();
+        drawTable();
+      }, IDLE_MS);
     },
     refresh,
     play,
@@ -283,6 +314,7 @@ export function attach(chart, host, fill = false) {
     destroy() {
       clearTimeout(timer);
       stop(false);
+      tview?.destroy();
       box.remove();
       ctx?.close?.().catch?.(() => {});
     },

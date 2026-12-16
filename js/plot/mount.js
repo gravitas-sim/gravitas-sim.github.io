@@ -15,4 +15,40 @@ import { ES_CHART } from '../i18n/es.chart.js';
 registerMessages('en', EN_CHART);
 registerMessages('es', ES_CHART);
 
-export { createChart } from './chart.js';
+import { createChart } from './chart.js';
+
+export { createChart };
+
+const hosts = new WeakMap();
+
+/**
+ * The chart an instrument draws on, mounted beside its tool canvas (which it
+ * hides) and made once per canvas: one place for what twenty instrument files
+ * each wrote. Its legend toggles are controls, so they are 24 px tall (WCAG 2.2
+ * target size), and it offers a table of every series it draws (`table`).
+ * @param {HTMLCanvasElement} canvas - The tool canvas the panel hands the widget
+ * @param {string} label - The legend's name
+ * @param {number} height - CSS pixels
+ * @param {Function} number - Writes a tick or a readout number
+ * @param {Function} [made] - Called once with the host and the canvas
+ * @returns {{el: HTMLElement, chart: object}}
+ */
+export function chartHost(canvas, label, height, number, made) {
+  let h = hosts.get(canvas);
+  if (!h) {
+    h = { el: document.createElement('div') };
+    canvas.after(h.el);
+    canvas.style.display = 'none';
+    h.chart = createChart(h.el, {
+      height,
+      legendMinHeight: 24,
+      number,
+      labels: { legend: label },
+      theme: true,
+      table: true,
+    });
+    made?.(h, canvas);
+    hosts.set(canvas, h);
+  }
+  return h;
+}

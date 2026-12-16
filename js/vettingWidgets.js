@@ -17,7 +17,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_VETTING } from './i18n/en.vetting.js';
 import { ES_VETTING } from './i18n/es.vetting.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost } from './plot/mount.js';
 import { PRESETS, runOf, plotsOf, ratesOf } from './vettingField.js';
 
 registerMessages('en', EN_VETTING);
@@ -28,25 +28,11 @@ const pct = x =>
   fixed(100 * x, Math.abs(x) < 1e-3 ? 4 : Math.abs(x) < 0.1 ? 3 : 2);
 const zero = x => fixed(100 * x, x > 0 && x < 0.01 ? 1 : 0);
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 240,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) =>
+  chartHost(canvas, label, 240, v =>
+    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 4)
+  );
 
 const toggle = (id, label, value = 0) => ({
   id,

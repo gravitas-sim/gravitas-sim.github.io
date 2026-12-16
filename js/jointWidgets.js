@@ -21,7 +21,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_JOINT } from './i18n/en.joint.js';
 import { ES_JOINT } from './i18n/es.joint.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost } from './plot/mount.js';
 import { compositionClass } from './kernels/interiors/bulk.js';
 import {
   DENSITIES,
@@ -46,25 +46,11 @@ const COLOR = {
   green: '#2b8a3e',
 };
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 260,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      number: v => fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) =>
+  chartHost(canvas, label, 260, v =>
+    fixed(v, Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 1 ? 2 : 3)
+  );
 
 const toggle = (id, label, value = 0) => ({
   id,

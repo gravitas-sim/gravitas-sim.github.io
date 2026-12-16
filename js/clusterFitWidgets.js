@@ -14,37 +14,26 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_CLUSTERLESSON } from './i18n/en.clusterLesson.js';
 import { ES_CLUSTERLESSON } from './i18n/es.clusterLesson.js';
 import { fixed } from './format.js';
-import { createChart } from './plot/mount.js';
+import { chartHost } from './plot/mount.js';
 import { clusterView, gyr } from './clusterFitField.js';
 
 registerMessages('en', EN_CLUSTERLESSON);
 registerMessages('es', ES_CLUSTERLESSON);
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 320,
-      legendMinHeight: 24, // WCAG 2.2 target size: the legend toggles are controls
-      // The magnitude axis runs upward in the data (negated) so that brighter is up.
-      number: v => fixed(v < -5 ? -v : v, Math.abs(v) >= 5 ? 1 : 2),
-      labels: { legend: label },
-      theme: true,
-    });
+const hostOf = (canvas, label) =>
+  chartHost(
+    canvas,
+    label,
+    320,
+    v => fixed(v < -5 ? -v : v, Math.abs(v) >= 5 ? 1 : 2),
     // Another panel sizing the canvas to draw on it puts this plot away; the next draw here brings it back.
-    new MutationObserver(() => {
-      h.el.style.display = 'none';
-      canvas.style.display = '';
-    }).observe(canvas, { attributes: true, attributeFilter: ['width'] });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+    (host, canvas) =>
+      new MutationObserver(() => {
+        host.el.style.display = 'none';
+        canvas.style.display = '';
+      }).observe(canvas, { attributes: true, attributeFilter: ['width'] })
+  );
 
 const toggle = (id, label, onKey, value = 0) => ({
   id,

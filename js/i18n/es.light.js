@@ -16,6 +16,11 @@ export const ES_LIGHT = {
   'lightW.preset.sun': 'El Sol, 5.772 K',
   'lightW.preset.k': '{T} K',
   'lightW.axis.wavelength': 'longitud de onda, nm (escala logarítmica)',
+  'lightW.table.curve':
+    'La curva de Planck dibujada, como fracción de su propio máximo',
+  'lightW.table.fraction': 'fracción del máximo de la curva',
+  'lightW.table.band': 'La banda {band} con que se mide el color',
+  'lightW.table.response': 'respuesta',
   'lightW.visible': 'visible',
   'lightW.loading': 'cargando los datos…',
   'lightW.row.kind': 'Qué es esto',

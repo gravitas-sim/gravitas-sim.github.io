@@ -128,6 +128,40 @@ export function blackbodyFacts(T, pairIndex = 0) {
   };
 }
 
+/** The Planck curve as the canvas draws it: wavelength in nm, and the fraction of its own peak. */
+function planckCurve(T) {
+  const top = planckLambda(wienPeakLambda(T), T);
+  return Array.from({ length: 241 }, (_, i) => {
+    const lam = Math.exp(LAM_LOG[0] + ((LAM_LOG[1] - LAM_LOG[0]) * i) / 240);
+    return [lam, planckLambda(lam * 1e-9, T) / top];
+  });
+}
+
+/** What the blackbody canvas draws, as tables: the curve, and each bandpass the colour is measured through. */
+function blackbodyTables(v) {
+  const pair = pairAt(v.pair);
+  const curve = planckCurve(v.T);
+  const name = t('lightW.axis.wavelength');
+  return [
+    {
+      caption: t('lightW.table.curve'),
+      columns: [
+        { name, values: curve.map(p => p[0]) },
+        { name: t('lightW.table.fraction'), values: curve.map(p => p[1]) },
+      ],
+    },
+    ...(bands
+      ? [pair.a, pair.b].map(id => ({
+          caption: t('lightW.table.band', { band: id }),
+          columns: [
+            { name, values: bands[id].lambdaNm },
+            { name: t('lightW.table.response'), values: bands[id].s },
+          ],
+        }))
+      : []),
+  ];
+}
+
 function draw(canvas, v) {
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(270, 200));
@@ -184,16 +218,14 @@ function draw(canvas, v) {
 
   // The Planck curve, scaled to its own peak.
   const peakLam = wienPeakLambda(T);
-  const top = planckLambda(peakLam, T);
   g.strokeStyle = colors.ink;
   g.lineWidth = 2;
   g.beginPath();
-  for (let i = 0; i <= 240; i++) {
-    const lam = Math.exp(LAM_LOG[0] + ((LAM_LOG[1] - LAM_LOG[0]) * i) / 240);
-    const y = r.y + r.h - (planckLambda(lam * 1e-9, T) / top) * (r.h - 22) - 2;
+  planckCurve(T).forEach(([lam, f], i) => {
+    const y = r.y + r.h - f * (r.h - 22) - 2;
     if (i === 0) g.moveTo(xOf(lam, r), y);
     else g.lineTo(xOf(lam, r), y);
-  }
+  });
   g.stroke();
 
   // The Wien peak.
@@ -273,6 +305,7 @@ const BLACKBODY = {
   ],
 
   draw,
+  table: blackbodyTables,
 
   readout(v) {
     const f = blackbodyFacts(v.T, v.pair >= 0.5 ? 1 : 0);

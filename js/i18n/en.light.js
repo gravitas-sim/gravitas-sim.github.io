@@ -16,6 +16,11 @@ export const EN_LIGHT = {
   'lightW.preset.sun': 'The Sun, 5,772 K',
   'lightW.preset.k': '{T} K',
   'lightW.axis.wavelength': 'wavelength, nm (log scale)',
+  'lightW.table.curve':
+    'The Planck curve as drawn, as a fraction of its own peak',
+  'lightW.table.fraction': "fraction of the curve's peak",
+  'lightW.table.band': 'The {band} bandpass the color is measured through',
+  'lightW.table.response': 'response',
   'lightW.visible': 'visible',
   'lightW.loading': 'loading the data…',
   'lightW.row.kind': 'What this is',

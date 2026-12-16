@@ -117,7 +117,7 @@ export async function familyTable({ only = null } = {}) {
       if (only && !only.includes(family)) continue;
       const file = `js/${entry.path.replace(/^\.\//, '')}`;
       const source = readFileSync(path.join(ROOT, file), 'utf8');
-      const usesChart = /\bcreateChart\b/.test(source);
+      const usesChart = /\b(?:createChart|chartHost)\b/.test(source);
       for (const id of entry.ids) {
         const widget = widgets.getWidget(id);
         const specs = [{ id }, ...(specsBy.get(id) ?? []).map(s => s.spec)];

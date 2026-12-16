@@ -37,7 +37,7 @@ import {
   TYPE,
   typeAt,
 } from './widgetCanvas.js';
-import { createChart } from './plot/mount.js';
+import { chartHost } from './plot/mount.js';
 import {
   MIN_PIXELS,
   cumulative,
@@ -259,25 +259,9 @@ function drawPicture(canvas, id, circles, extra) {
   return { k, ox };
 }
 
-const hosts = new WeakMap();
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
-function hostOf(canvas, label) {
-  let h = hosts.get(canvas);
-  if (!h) {
-    h = { el: document.createElement('div') };
-    canvas.after(h.el);
-    canvas.style.display = 'none';
-    h.chart = createChart(h.el, {
-      height: 260,
-      legendMinHeight: 24,
-      number: v => fixed(v, v >= 100 ? 0 : 2),
-      labels: { legend: label },
-      theme: true,
-    });
-    hosts.set(canvas, h);
-  }
-  return h;
-}
+const hostOf = (canvas, label) =>
+  chartHost(canvas, label, 260, v => fixed(v, v >= 100 ? 0 : 2));
 const SERIES = { blue: '#1c7ed6', orange: '#e8590c', green: '#2f9e44' };
 
 const bareControl = (id, labelKey, min, max, step, value, format) => ({
