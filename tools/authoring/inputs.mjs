@@ -20,6 +20,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { INVESTIGATIONS } from '../../js/data/investigations.js';
+import { withAllDepths } from '../../js/investigations/depthAll.js';
 import { MANIFEST as MANIFEST_EN } from '../../js/data/investigations/manifest.js';
 import { MANIFEST as MANIFEST_ES } from '../../js/data/investigations/manifest.es.js';
 import { INSTRUCTOR_CONTENT } from '../../js/data/instructorContent.js';
@@ -159,8 +160,26 @@ export function instructorWithExpectations() {
   const out = {};
   for (const [id, guide] of Object.entries(INSTRUCTOR_CONTENT)) {
     const inv = INVESTIGATIONS.find(i => i.id === id);
+    // An expectation may name a deeper step (the key at that depth prints it).
+    // The rule that follows checks the lesson's own steps, so a deeper step's
+    // is checked here against the laid lesson and held back from it.
+    const deeper = inv
+      ? new Set(
+          withAllDepths(inv)
+            .steps.filter(s => s.depth)
+            .map(s => s.sid)
+        )
+      : null;
     out[id] = inv
-      ? { ...guide, flow: flowFor(inv), expectations: expectationsFor(inv) }
+      ? {
+          ...guide,
+          flow: flowFor(inv),
+          expectations: Object.fromEntries(
+            Object.entries(expectationsFor(inv)).filter(
+              ([sid]) => !deeper.has(sid)
+            )
+          ),
+        }
       : guide;
   }
   return out;

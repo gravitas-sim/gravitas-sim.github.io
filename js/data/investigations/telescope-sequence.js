@@ -852,6 +852,8 @@ const EXPECTATIONS = {
     dips: 'Dips of 0, 27 and 50 percent at 10, 20 and 40 cm (each within 2) with 0.6 arcseconds of seeing.',
     'faint-appears':
       'The shortest listing exposures 600, 120 and 60 seconds at 10, 20 and 40 cm with 1.0 arcsecond of seeing.',
+    'rayleigh-yours-then-panel':
+      'The student works the Rayleigh separation out by hand first, 1.22 × 700 nm ÷ 0.60 m in radians times 206,265, about 0.2935 arcseconds (accepted within 0.01), then takes the panel’s row at 60 cm and 700 nm, 0.29 (within 0.006). The wrong turn named is the units: a result left in radians. The panel’s row is a computed number, not a measured one.',
   },
 };
 

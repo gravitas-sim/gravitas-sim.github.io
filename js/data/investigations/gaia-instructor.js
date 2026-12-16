@@ -245,6 +245,10 @@ const EXPECTATIONS = {
       'A parallax of 0.40 mas with an error of 0.05 mas gives 2.5 kpc with a 68 percent interval of 2.22 to 2.86 kpc (within 0.05 and 0.04), prior off and no zero point.',
     'when-it-is-too-faint':
       'A parallax of 0.10 mas with an error of 0.10 supports a lower limit near 5 kpc with no far end, and not 10 kpc with an uncertainty.',
+    'find-the-error-that-ends-the-distance':
+      'The largest error, in steps of 0.01 mas, at which the panel still supports a point distance for a parallax of 0.40 mas: 0.08 (within 0.005), where the corrected parallax is five times its error. At 0.09 the panel changes to low signal. The five is a stated choice, not a law.',
+    'the-cluster-and-the-zero-point':
+      'NGC 2420: distance with the zero point 2.324 kpc (within 0.01), without it 2.555 kpc (within 0.01); the first is the smaller.',
   },
   'what-gaia-does-not-see': {
     'read-what-is-left':
@@ -253,6 +257,8 @@ const EXPECTATIONS = {
       'The distance is read twice: 2.324 kpc with its lower end 2.316 and no cut, and 2.299 kpc with its upper end 2.308 with parallax over error at least 10 (each within 0.002).',
     'the-distance-moves':
       'The cluster’s distance is 2.324 kpc (statistical interval 2.316 to 2.332) with no cut and 2.299 kpc (2.291 to 2.308) with parallax over error at least 10: the intervals do not overlap, and neither has a systematic floor.',
+    'the-zero-point-under-cuts':
+      'Parallax over error at least 10, zero point per star on: mean zero point −0.0417 mas (within 0.0015), against −0.0368 with no cut.',
   },
 };
 

@@ -32,6 +32,17 @@ const kindOf = s =>
     ? 'Predict (recorded)'
     : KIND[s.kind];
 
+/**
+ * What to look for in a closing reflection, from what each of its parts asks:
+ * observable in the answer, never graded by length, and for the instructor.
+ *
+ * @param {string} observe - What the student should report having seen
+ * @param {string} infer - What a sound inference says
+ * @returns {string} The rubric sentence
+ */
+export const reflectionRubric = (observe, infer) =>
+  `For the instructor, not marked and not graded by length. Look for four things the answer itself shows: what the student set or chose, with a value; what they observed (${observe}); an inference that ${infer}; and how sure they are of a value they measured, with what limits it (the digits shown or the step’s tolerance), not only that they are sure.`;
+
 /** What the curriculum map calls each tool a check names. */
 const TOOL_NAMES = {
   box: 'box search',
@@ -57,6 +68,10 @@ const CHANGE_NAMES = { derive: 'new column', crop: 'crop' };
  * @property {string[]} intro - Its opening paragraphs
  * @property {string} [dataNote] - A paragraph under the data table
  * @property {Record<string, string[]>} notes - Teaching notes, by guide id
+ * @property {Record<string, string>} [rubrics] - What to look for in a written
+ *   step, by `guide.step` (a step's own `gd.<guide>.<step>.rubric` message is
+ *   used when this has none). Instructor-facing: the key prints it, the page
+ *   never shows it, and nothing marks the answer.
  * @property {Array<{name: string, source: string, license: string}>} datasets
  * @property {string[]} approximations - What remains an approximation
  * @property {string} keyTool - The command that writes the answer key
@@ -254,13 +269,19 @@ export function suiteAnswerKey(suite, rows, docs, { version = '' } = {}) {
                     ? 'Written; read by the instructor'
                     : 'Not computed'
                 : `${fmt(r.expected)}${r.tolerance !== undefined ? ` (+/- ${r.tolerance})` : ''}`;
+          const rubric =
+            r.kind === 'explain'
+              ? (docs.rubrics?.[`${g.id}.${s.id}`] ??
+                docs.messages[`gd.${g.id}.${s.id}.rubric`])
+              : null;
           const why =
-            r.kind === 'choose' && r.expected === null
+            rubric ??
+            (r.kind === 'choose' && r.expected === null
               ? 'Answered by a later step.'
               : step(g, s, 'ok').replace(
                   /\{value\}/g,
                   r.expected === null ? '' : fmt(r.expected)
-                );
+                ));
           return [
             `${step(g, s, 'title')}${s.path === 'advanced' ? ' (advanced)' : ''}`,
             kindOf(s),
