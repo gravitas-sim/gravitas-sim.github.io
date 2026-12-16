@@ -5,6 +5,21 @@
   hidden=""
   aria-label="Investigation"
 >
+  <!-- First in the markup because it is first on the screen: it stands in
+       the sheet's top row, above the title, so it is first to the keyboard. -->
+  <button
+    type="button"
+    id="investigationSheet"
+    class="inv-sheet-handle"
+    aria-expanded="true"
+    aria-controls="investigationBody"
+    aria-label="Lower the sheet to see the scene"
+    data-en="Lower the sheet to see the scene|Raise the sheet|Sheet lowered. The scene is in view.|Sheet raised."
+    data-es="Bajar la hoja para ver la escena|Subir la hoja|Hoja bajada. La escena está a la vista.|Hoja subida."
+  >
+    <span aria-hidden="true"></span>
+  </button>
+
   <header class="inv-header">
     <div class="inv-header-text">
       <!-- tabindex="-1" so choosing a lesson can move focus in here
@@ -23,19 +38,6 @@
       ×
     </button>
   </header>
-
-  <button
-    type="button"
-    id="investigationSheet"
-    class="inv-sheet-handle"
-    aria-expanded="true"
-    aria-controls="investigationBody"
-    aria-label="Lower the sheet to see the scene"
-    data-en="Lower the sheet to see the scene|Raise the sheet|Sheet lowered. The scene is in view.|Sheet raised."
-    data-es="Bajar la hoja para ver la escena|Subir la hoja|Hoja bajada. La escena está a la vista.|Hoja subida."
-  >
-    <span aria-hidden="true"></span>
-  </button>
 
   <div class="inv-progress">
     <div

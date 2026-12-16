@@ -315,8 +315,10 @@ DOIs section for the reason and for the form of the citation.
   precached file, so it is regenerated after everything else that writes one
   (`node tools/build-service-worker.mjs`), and a file written after it makes the
   manifest stale.
-- **The instructor ciphertext conflicts on every merge, by design.** A fresh salt
-  and IV each build; take either side and have the passphrase holder rebuild.
+- **The instructor ciphertext conflicts when both sides encrypted it.** Each
+  encryption takes a fresh salt and IV; take either side whole and have the
+  passphrase holder rebuild. The rebuild leaves it alone if it already holds the
+  documents the merged tree renders.
 
 ## Rehearsing recovery from an archive
 

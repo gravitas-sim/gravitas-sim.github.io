@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "3ad57532b7b64c7eb5e3e687c46d1c3139c012af6f6dddbbe3c181e37bd901e5",
+  "sourceDigest": "e9439b6abb94208e212a46c2cae0067b869dd1bb574cd182ab85ee8850d620fd",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -368,7 +368,7 @@
     "js/populationsGuideDocs.js": "64a462e38985e8e0f4c95cf29a216c94f67a839b2ec88720b7a6f9bb807d22d8",
     "js/rng.js": "b15107923f38764661c209e933c2a11e26b505af127baa0b51e973487066aa21",
     "js/rubric.js": "7a01bf33f3d2789d1f6ec7759913e0a108bf9424f20671a35250bd6679e440f2",
-    "tools/build-instructor-materials.js": "e3229cd31a64ab05b8bd096679060c75318ed6b760ac7366c025800907d12c45",
+    "tools/build-instructor-materials.js": "aaef0a17f901c0208eddc552666f6f4b383725208ba2baa3b91dadd6ef21f412",
     "tools/instructor-freshness.mjs": "e10bca302d08e15f72dec5969aa26e02233c0c71a6773c5799c95ed237d7e77e",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a",
     "docs/revision-record.json": "7ae1f9251a660ccf0a7be187665548504338517aabad40b15e5531f0b257bc8d"
