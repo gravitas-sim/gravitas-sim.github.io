@@ -6,7 +6,7 @@ instrument code is edited.** What changed is the set of size ceilings
 `tools/budget-policy.json`): each now sits at what the tree measures. The
 rest of this note is the measurement, and the reasons no code was moved.
 
-Register rows: D-R4-439P-01 to D-R4-439P-06.
+Register rows: D-R4-439P-01 to D-R4-439P-08.
 
 ## Conditions
 
@@ -93,22 +93,31 @@ the base of the allocation proposal (`fad3eee99`, D-R4-317-02), the second now.
 | First-visit precache tier, gzip, bytes             |      5,422,931 | 5,946,360 |               5,946,382 |    22 |
 | Idle precache tier, gzip, bytes                    |      1,696,989 | 1,800,384 |               1,800,401 |    17 |
 
+After the mission lab's Worker stopped carrying a second copy of the ephemeris pack (see "The saving that was there"), the idle tier reads 1,721,548 B against a ceiling lowered to 1,730,156 B (room 8,608); the other three lines are unchanged.
+
 The deferred figure reads 81 bytes over its ceiling on this machine on the base
 itself (the same finding, 38 bytes, as D-R4-REQ-02 recorded on another build): the
 ceiling is the CI figure, and this is not a change in this branch.
 
 ### Bytes freed per tier
 
-| Tier        | Freed |
-| ----------- | ----: |
-| First visit |   0 B |
-| Idle        |   0 B |
-| Deferred    |   0 B |
+| Tier        |    Freed |
+| ----------- | -------: |
+| First visit |      0 B |
+| Idle        | 78,836 B |
+| Deferred    |      0 B |
 
-None. No start-up, lesson, instrument or data file moves in this change. See "What
-was not done, and why" for the saving that is there and what it costs.
+The idle tier frees 78,836 B (1,800,384 to 1,721,548) because the mission lab's
+copy of the ephemeris pack leaves the install. The deferred figure does not move:
+it counts the main build's chunks, and the lab's Worker is a separate bundle that
+the figure does not include (the Worker bundle itself went from 171,311 B to
+65,612 B raw and from 117,254 B to 37,668 B gzipped). An earlier version of this
+note expected about 75 KB there; that was a misreading of what the figure counts.
+The first-visit tier does not move. No start-up, lesson or instrument file moves.
 
 ### Ceilings lowered (none raised)
+
+- After the pack dedupe: the idle tier 1,800,401 to 1,730,156 B; the mission lab's sources route 444.1 to 343.9 KB (measured 342.1) and its build route 236.4 to 133.9 KB (measured 133.2); their request ceilings stay.
 
 Rule in force: the measurement plus 0.5% rounded up to 0.1 KB, and the
 measured request count plus one (D-R4-317-01).
@@ -237,7 +246,8 @@ draw, each reached by a static import from `js/render.js`, `js/world.js`,
 ## What was not done, and why
 
 The section asks to split or lazy-load the largest unused-at-open pieces. Nothing
-fits, and the reasons are measured:
+fits, and the reasons are measured (the pack dedupe below freed idle room and none
+in the deferred tier, so it changes none of them):
 
 1. **A module moved from the start-up graph to a lazy chunk costs the deferred
    tier its gzip bytes, and the deferred tier has none.** It reads 81 B over on
@@ -252,24 +262,25 @@ fits, and the reasons are measured:
    have 22 and 17 bytes of room. A file moved from the first-visit install to the
    idle tier costs the idle tier what it frees.
 
-### The saving that is there (a proposal, not done here)
+### The saving that was there (done, as its own commit)
 
-The same ephemeris pack ships twice: `js/data/ephemeris/solarSystem2025.js`
+The same ephemeris pack shipped twice: `js/data/ephemeris/solarSystem2025.js`
 (107,129 B, 79,993 B gzip; the mission lab's) and `sky/ephemeris.json`
-(106,422 B, 79,765 B gzip; the Sky Lab's sidecar). The two are the same data (the
-pack and the coefficients compare equal after parsing). Both are in the idle
-tier, and the mission lab's Worker bundle (`dist/js/mission/labWorker.js`,
-171,311 B, 117,254 B gzip) carries the module, so the deferred figure counts it.
-If the mission lab's Worker read the sidecar instead of importing the module:
-about 80 KB less in the idle tier, about 75 KB less in the deferred tier, and 107
-KB less raw JavaScript on the mission lab's route (sources 444.1 KB). It needs the
-Worker to load the pack before it answers (`labCore.js`, `labReferences.js`,
-`labWorker.js`, the capability file `capabilities/mission.json`, the offline
-manifest of pages), the five tests, one browser spec and two tools that import the module by path
-to be given the pack another way, and the rule that the Worker is made per request
-looked at again, so it is not a one-line change and is not in this one. Its
-saving would be the room the lazy-loading of the list above needs, so the two
-belong together. Not decided here.
+(106,422 B, 79,765 B gzip; the Sky Lab's sidecar). The two are the same data:
+`tests/missionPackSidecar.test.js` holds the sidecar equal to the module by hash
+and by value, and that the lab computes the same mission from either. The lab's
+Worker now fetches the sidecar once when it starts (`js/mission/labPack.js`), the
+module is no longer installed (the mission capability declares it `none`; the
+sidecar was already in the idle tier), and the Node tests and tools that import
+the lab's core give the pack from the module (`tools/mission-pack.mjs`). No value
+and no physics changed. Measured: the Worker bundle 171,311 to 65,612 B raw; the
+idle tier 78,836 B less; the mission lab route in the sources 444.1 to 342.1 KB
+and in a build 236.4 to 133.2 KB. Checked: the mission Jest suites and the 30
+mission browser specs pass, and one new browser walk solves a mission with the
+network gone after the idle install (`e2e/missionLabOffline.spec.js`).
+
+It does not free deferred room, which is what the twelve-module extraction above
+needs, so that extraction is left, with its cost.
 
 ## The adoptions that waited on a request or a byte ceiling
 
