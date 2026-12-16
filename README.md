@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15777<!--/fact--> strings, and
+of <!--fact:uiStrings-->15858<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -370,7 +370,7 @@ It reports what the browser downloads at start-up separately from what is deferr
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->222<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->558<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->10255<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1047<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->10287<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1049<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->780<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
