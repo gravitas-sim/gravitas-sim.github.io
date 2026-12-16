@@ -159,8 +159,8 @@ current, and the orchestrator checks it.
 | `injection-validate.mjs` | Completeness by injection against its committed thresholds (Prompt 184) | `npm run injection:validate` |
 | `instructor-digest-audit.mjs` | Prove the freshness digest covers everything the build reads | `npm run instructors:audit` |
 | `instructor-fixture.mjs` | Is the disposable instructor fixture the one these sources would build? |  |
-| `instructor-key-coverage.mjs` | Does the instructor key hold a rule, a rubric and a note for every revised step? |  |
 | `instructor-freshness.mjs` | Was the committed instructor bundle built from these sources? |  |
+| `instructor-key-coverage.mjs` | The instructor key coverage of the steps revised since the task-change |  |
 | `instrument-families.mjs` | Which instrument families a script the page fetched contains |  |
 | `instruments-validate.mjs` | npm run instruments:validate | `npm run instruments:validate` |
 | `interaction-contract.mjs` | Is a surface keeping the interaction contract? |  |

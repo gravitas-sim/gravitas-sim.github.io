@@ -7,6 +7,7 @@
 // keyed by step sid, with a readVersioned migration from the number-keyed /1.
 // See tools/authoring/modelChecked.mjs.
 // =============================================================================
+import { withAllDepths } from '../js/investigations/depthAll.js';
 import { describe, test, expect } from '@jest/globals';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
 import {
@@ -185,13 +186,21 @@ describe("recomputed from the lesson's own model", () => {
 });
 
 describe('the instructor expectations record', () => {
+  test('a sid that exists nowhere in the lesson, deeper tiers included, is not known', () => {
+    const inv = INVESTIGATIONS.find(i => i.id === 'the-rotating-disk');
+    const laid = new Set(withAllDepths(inv).steps.map(s => s.sid));
+    expect(laid.has('mass-at-two-radii')).toBe(true);
+    expect(laid.has('no-such-step-anywhere')).toBe(false);
+  });
+
   test('is gravitas.instructor-expectations/2, keyed by sid', () => {
     expect(expectationsDoc.format).toBe('gravitas.instructor-expectations');
     expect(expectationsDoc.formatVersion).toBe(2);
     let total = 0;
     for (const inv of INVESTIGATIONS) {
       const e = expectationsFor(inv);
-      const sids = new Set(inv.steps.map(s => s.sid));
+      // A deeper step's expectation is held against the laid lesson.
+      const sids = new Set(withAllDepths(inv).steps.map(s => s.sid));
       for (const [sid, text] of Object.entries(e)) {
         total++;
         expect({ id: inv.id, sid, known: sids.has(sid) }).toEqual({
@@ -263,7 +272,8 @@ describe('the instructor expectations record', () => {
     // 570 with the three observing night-chain lessons’ retired and new steps, two fewer than 572.
     // 572 on the lesson train: the four observing and survey revisions over the expansion and composition lessons, measured.
     // 574: the image lessons gain an expectation for each of their two new measure steps (fewest-epochs, a-circle-tried), over v4's 572; the other revised steps keep one each.
-    expect(total).toBe(574);
+    // 603: 29 own-value, hunt and prepared-state measuring steps gain the rule a marker applies (most of them deeper steps).
+    expect(total).toBe(603);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });
