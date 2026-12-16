@@ -190,6 +190,13 @@ The instructor bundle is rebuilt by the owner (`npm run build:instructors`, then
 `npm run instructors:check`); the work in progress is checked with
 `npm run instructors:validate`.
 
+A rebuild encrypts only when it has to. The builder opens the bundle on disk with
+the passphrase and leaves `materials.enc.json` alone when it already holds exactly
+the documents just rendered; only the manifest's record of the sources is written
+again. A changed document, name or language, a new month (it is printed in every
+footer), a different passphrase or a different encryption format each cause a new
+encryption. To force one, run `npm run build:instructors -- --reencrypt`.
+
 ## Staged
 
 - Spanish activity guides and worksheets, the adopter's guide and the curriculum

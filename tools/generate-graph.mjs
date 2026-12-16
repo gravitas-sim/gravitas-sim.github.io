@@ -526,7 +526,7 @@ export const GRAPH = Object.freeze([
     ],
     after: [],
     notes:
-      "**Conflicts on every merge, by design.** Fresh salt and IV per build, so the ciphertext differs in every byte even when the content is identical. Check `materials.manifest.json`'s digest to see whether anything actually changed.",
+      '**Conflicts when both sides encrypted it.** Fresh salt and IV per encryption, so two bundles differ in every byte even when the content is identical. Take either side whole and rebuild: the build leaves the ciphertext alone when it already holds the documents it rendered (`--reencrypt` forces a new one).',
   },
   {
     // Prompt 237 (DYNAMICS_REFERENCE_GATE.md): the engine's precomputed cluster runs, two gravitas.grid
