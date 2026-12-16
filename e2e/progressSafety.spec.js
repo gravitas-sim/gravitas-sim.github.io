@@ -106,6 +106,15 @@ async function stepNumber(page) {
   return Number(text.match(/(\d+)\s+of/)?.[1] ?? 0);
 }
 
+/**
+ * Wait for the panel to show step `n`. The step counter can move a moment
+ * before the readout is repainted, so a single read straight after the panel
+ * becomes visible can still see the old text (read as 0 or a stale step).
+ */
+async function expectStep(page, n) {
+  await expect.poll(() => stepNumber(page), { timeout: 15_000 }).toBe(n);
+}
+
 const status = page => page.locator('#investigationSaveStatus');
 
 test.describe('the save status', () => {
@@ -216,7 +225,7 @@ test.describe('work survives the panel closing when storage refuses', () => {
     await expect(page.locator('#investigationPanel')).toBeHidden();
     await reopen(page);
 
-    expect(await stepNumber(page)).toBe(reached);
+    await expectStep(page, reached);
     // And the warning is still accurate: safe here, not on the disk.
     await expect(status(page)).toHaveAttribute('data-state', 'full');
     await expect(status(page)).toContainText(
@@ -244,11 +253,11 @@ test.describe('work survives the panel closing when storage refuses', () => {
 
     await page.locator('#investigationClose').click();
     await reopen(page);
-    expect(await stepNumber(page)).toBe(firstReached);
+    await expectStep(page, firstReached);
 
     await page.locator('#investigationClose').click();
     await reopen(page, OTHER);
-    expect(await stepNumber(page)).toBe(otherReached);
+    await expectStep(page, otherReached);
   });
 
   test('a backup taken after a failed save carries the real answers', async ({
@@ -325,6 +334,10 @@ test.describe('work survives the panel closing when storage refuses', () => {
     // progress, in storage or in the session.
     await app.boot();
     await reopen(page);
+    // Wait for a real reading first, or a 0 would pass this vacuously.
+    await expect
+      .poll(() => stepNumber(page), { timeout: 15_000 })
+      .toBeGreaterThan(0);
     expect(await stepNumber(page)).not.toBe(9);
     void reached;
   });
@@ -388,7 +401,7 @@ test.describe('the backup file', () => {
     await page.locator('#investigationsBtn').click();
     await page.locator(`[data-investigation="${LESSON}"]`).click();
     await expect(page.locator('#investigationPanel')).toBeVisible();
-    expect(await stepNumber(page)).toBe(1);
+    await expectStep(page, 1);
 
     // ...and restore it.
     await page.locator('#investigationBackupFile').setInputFiles(path);
