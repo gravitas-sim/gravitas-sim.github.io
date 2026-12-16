@@ -22,7 +22,7 @@ export { createChart };
 
 const hosts = new WeakMap();
 
-/** An axis number: `big` decimals from 100, `mid` from 1, `small` below (read from the size, or from the signed value when `abs` is false). */
+/** An axis number: `big` decimals from 100, `mid` from 1, `small` below. */
 export const sized =
   (big, mid, small, abs = true) =>
   v => {
@@ -30,18 +30,7 @@ export const sized =
     return fixed(v, m >= 100 ? big : m >= 1 ? mid : small);
   };
 
-/**
- * The chart an instrument draws on, mounted beside its tool canvas (which it
- * hides) and made once per canvas: one place for what twenty instrument files
- * each wrote. Its legend toggles are controls, so they are 24 px tall (WCAG 2.2
- * target size), and it offers a table of every series it draws (`table`).
- * @param {HTMLCanvasElement} canvas - The tool canvas the panel hands the widget
- * @param {string} label - The legend's name
- * @param {number} height - CSS pixels
- * @param {Function} number - Writes a tick or a readout number
- * @param {Function} [made] - Called once with the host and the canvas
- * @returns {{el: HTMLElement, chart: object}}
- */
+/** An instrument's chart, beside its tool canvas (which it hides), made once per canvas, with a table of its series. */
 export function chartHost(canvas, label, height, number, made) {
   let h = hosts.get(canvas);
   if (!h) {

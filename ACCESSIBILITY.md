@@ -312,17 +312,19 @@ page's language (it was English only), and a canvas that can be pointed at says
 so. What an instrument draws is also a table: the 20 instrument files that draw
 with the plot component (51 instruments) make their chart through one helper,
 which gives every chart a table of each series and of the numbers on its axes,
-opened from the chart's disclosure; four canvas instruments (the blackbody curve
-and its two bandpasses, the polytrope, the white-dwarf relation, the
-main-sequence models) offer one. A table lists what is drawn, at three figures,
-and nothing that says what it means; it carries no more than the picture does,
-on a step that holds a prediction and on one that asks for a reading, and
-`tests/instrumentAccess.test.js` checks that no digit sequence of such a step's
-key is in a table and not in its readout. *Found and not closed:* 72 canvas
-instruments draw a plot and have no table, and 15 canvases label a number that
-no readout row prints; each is recorded with its reason and owner in
-`tools/instrument-access.json` (the generated family table is
-`node tools/instrument-family-table.mjs`). Checked by script and in
+opened from the chart's disclosure; 72 canvas instruments offer one under their
+readout (the blackbody curve and its bandpasses, the polytrope, the white-dwarf
+relation, the main-sequence models, the gravitational-wave and rotation
+curves, the sky and spectrum plots, and the rest the family table lists). A
+table lists what is drawn, at three figures, and nothing that says what it
+means; it carries no more than the picture does, on a step that holds a
+prediction and on one that asks for a reading, and
+`tests/instrumentAccess.test.js` checks that no digit sequence of such a
+step's key is in a table and not in its readout. *Found and not closed:* eight
+instruments are recorded as diagrams (every plotted number is already a
+readout row), one has no table (`tide-disrupt`) and six canvases label a number
+no readout row prints, each with its reason in `tools/instrument-access.json`
+(the family table is `node tools/instrument-family-table.mjs`). Checked by script and in
 Chromium; no screen reader and no real device was used.
 
 **Zoom and reflow.** A 1280 pixel window at 400% is 320 CSS pixels. Every page,

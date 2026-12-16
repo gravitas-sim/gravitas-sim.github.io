@@ -121,6 +121,9 @@ export const ES_SPECTROGRAPH = {
   'specW.v.best': 'R = {r}, señal a ruido {s}',
   'specW.v.bestBound':
     'sin máximo dentro del rango: una línea sin resolver solo gana con el poder de resolución y la ganancia se detiene cuando la rendija es más estrecha que el disco de seeing (R sobre {r})',
+  'specW.row.axes': 'Los ejes del dibujo',
+  'specW.v.axes':
+    'poder de resolución de {lo} a {hi}; señal a ruido de 0 a {top}',
   'specW.row.light': 'Luz que llega al detector',
   'specW.v.light':
     '{a} m² de área colectora, {f}; {p} electrones por nm en {t} s antes de la rendija',
@@ -162,4 +165,5 @@ export const ES_SPECTROGRAPH = {
   'specObs.a':
     'Un poder de resolución constante a lo largo de la línea y una función de dispersión gaussiana; un continuo recto bajo la línea; píxeles tal como los da el archivo (un espectro remuestreado por la cadena de reducción tiene píxeles correlacionados, así que la incertidumbre es una cota inferior).',
   'specObs.plot': 'El espectro alrededor de la línea con el perfil ajustado',
+  'specW.table.sigma': '1 sigma (nm)',
 };

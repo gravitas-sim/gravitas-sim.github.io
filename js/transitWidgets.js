@@ -15,7 +15,9 @@
 
 import { fixed, grouped, withUnit } from './format.js';
 import { token, surface } from './widgetCanvas.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_TABLES } from './i18n/en.tables.js';
+import { ES_TABLES } from './i18n/es.tables.js';
 
 // This family's labels are in the deferred half of the catalog. Registered
 // from here as well as from js/widgets.js, because a lesson, a share link, an
@@ -23,6 +25,9 @@ import { t } from './i18n/index.js';
 // through the registry - and a readout that prints its own message ids because
 // of who called it is a bug in the widget, not in the caller.
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
+
+registerMessages('en', EN_TABLES);
+registerMessages('es', ES_TABLES);
 
 ensureDeferredMessages().catch(() => {});
 
@@ -616,6 +621,15 @@ const BANDS = [
   },
 ];
 
+const LAMBDA = [0.4, 5];
+// The sodium line is 0.012 μm wide, so a coarse grid turns it into an alias
+// spike and invents features that are not in the model.
+const spectrumSamples = c =>
+  Array.from({ length: 721 }, (_, i) => {
+    const lam = LAMBDA[0] + ((LAMBDA[1] - LAMBDA[0]) * i) / 720;
+    return { lam, d: c.at(lam).depth };
+  });
+
 const SPECTRUM = {
   id: 'spectrum',
   get title() {
@@ -760,6 +774,30 @@ const SPECTRUM = {
       },
     ];
   },
+  table(v) {
+    const c = this.compute(v);
+    const samples = spectrumSamples(c);
+    const depth = `${t('transitW.transitDepth')} (ppm)`;
+    return [
+      {
+        caption: t('transitW.transitDepth'),
+        columns: [
+          {
+            name: `${t('transitW.wavelength')} (μm)`,
+            values: samples.map(s => s.lam),
+          },
+          { name: depth, values: samples.map(s => s.d * 1e6) },
+        ],
+      },
+      {
+        caption: t('transitW.table.flat'),
+        columns: [
+          { name: `${t('transitW.wavelength')} (μm)`, values: LAMBDA },
+          { name: depth, values: LAMBDA.map(() => c.flat * 1e6) },
+        ],
+      },
+    ];
+  },
   draw(canvas, v) {
     const { ctx, w } = surface(canvas, 250);
     const c = this.compute(v);
@@ -775,16 +813,8 @@ const SPECTRUM = {
     const pw = w - padL - padR;
     const ph = 250 - padT - padB;
 
-    const lo = 0.4;
-    const hi = 5;
-    const samples = [];
-    // The sodium line is 0.012 μm wide, so a coarse grid turns it into an alias
-    // spike and invents features that are not in the model.
-    const N = 720;
-    for (let i = 0; i <= N; i++) {
-      const lam = lo + ((hi - lo) * i) / N;
-      samples.push({ lam, d: c.at(lam).depth });
-    }
+    const [lo, hi] = LAMBDA;
+    const samples = spectrumSamples(c);
     let dMin = Infinity;
     let dMax = -Infinity;
     for (const s of samples) {

@@ -440,6 +440,45 @@ export function spectrumFacts(v) {
 
 const lineName = l => t(`lightW.line.${l.id}`);
 
+/** The window of the spectrum the canvas draws: its range, the sample indices in it, and the value drawn at each. */
+function spectrumTrace(f) {
+  const { x, y } = f.data;
+  const zoom = f.view === 'zoom';
+  const [lo, hi] = zoom
+    ? [f.restA - 70, f.restA + 70]
+    : OVERVIEW[f.synthetic ? 'synthetic' : 'real'];
+  const idx = [];
+  for (let i = 0; i < x.length; i++) if (x[i] >= lo && x[i] <= hi) idx.push(i);
+  const peak = Math.max(...idx.map(i => y[i]));
+  let norm = i => y[i] / peak;
+  if (zoom && f.m) {
+    const { c0, c1, reference } = f.m.continuum;
+    norm = i => y[i] / (c0 + c1 * (x[i] - reference));
+  }
+  return { lo, hi, idx, norm };
+}
+
+/** What the spectrum canvas draws, as a table: each sample in view and the value drawn. */
+function spectrumTable(v) {
+  const f = spectrumFacts(v);
+  if (!f.data || !f.line) return [];
+  const { idx, norm } = spectrumTrace(f);
+  return [
+    {
+      caption: t(`lightW.sp.src.${f.id}`),
+      columns: [
+        { name: t('lightW.sp.axisX'), values: idx.map(i => f.data.x[i]) },
+        {
+          name: t(
+            f.view === 'zoom' ? 'lightW.sp.axisYZoom' : 'lightW.sp.axisYAll'
+          ),
+          values: idx.map(norm),
+        },
+      ],
+    },
+  ];
+}
+
 function drawSpectrum(canvas, v) {
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(270, 200));
@@ -462,29 +501,14 @@ function drawSpectrum(canvas, v) {
     g.fillText(t('lightW.loading'), r.x + r.w / 2, r.y + r.h / 2);
     return;
   }
-  const { x, y } = f.data;
-  const lo =
-    f.view === 'zoom'
-      ? f.restA - 70
-      : OVERVIEW[f.synthetic ? 'synthetic' : 'real'][0];
-  const hi =
-    f.view === 'zoom'
-      ? f.restA + 70
-      : OVERVIEW[f.synthetic ? 'synthetic' : 'real'][1];
+  const { lo, hi, idx, norm } = spectrumTrace(f);
+  const { x } = f.data;
   const X = lam => r.x + ((lam - lo) / (hi - lo)) * r.w;
-  const idx = [];
-  for (let i = 0; i < x.length; i++) if (x[i] >= lo && x[i] <= hi) idx.push(i);
   // The vertical scale: flux over the continuum fit when measuring, and flux
   // over its own largest value in view otherwise (a display choice; shape only).
-  let norm = i => y[i];
-  let top = Math.max(...idx.map(i => y[i]));
-  let bottom = 0;
-  if (f.view === 'zoom' && f.m) {
-    const { c0, c1, reference } = f.m.continuum;
-    norm = i => y[i] / (c0 + c1 * (x[i] - reference));
-    top = 1.15;
-    bottom = Math.min(0.3, Math.min(...idx.map(norm)) - 0.05);
-  } else top *= 1.08;
+  const fit = f.view === 'zoom' && f.m;
+  const top = fit ? 1.15 : 1.08;
+  const bottom = fit ? Math.min(0.3, Math.min(...idx.map(norm)) - 0.05) : 0;
   const Y = val => r.y + r.h - ((val - bottom) / (top - bottom)) * r.h;
 
   if (f.view === 'zoom' && f.m) {
@@ -631,6 +655,7 @@ const SPECTRUM = {
   ],
 
   draw: drawSpectrum,
+  table: spectrumTable,
 
   readout(v) {
     const f = spectrumFacts(v);
@@ -752,16 +777,12 @@ const kfSetup = v => ({
 /** Everything the demonstrator shows for one setting. Pure, for the tests. */
 export const kirchhoffView = v => kirchhoffFacts(kfSetup(v));
 
-function drawKirchhoff(canvas, v) {
-  const colors = palette();
-  const { ctx: g, w, h } = surface(canvas, responsiveHeight(270, 200));
+/** The curves the demonstrator draws: the wavelengths, what the detector sees, and the cloud's own blackbody beside it when there is one. */
+function kirchhoffTrace(v) {
   const f = kirchhoffView(v);
   const s = kfSetup(v);
   const zoom = v.view >= 0.5;
-  const r = { x: 44, y: 22, w: w - 56, h: h - 56 };
   const [lo, hi] = zoom ? [f.rest - 70, f.rest + 70] : KF_VIEW;
-  const X = lam => r.x + ((lam - lo) / (hi - lo)) * r.w;
-  const cloud = s.mode !== 'source';
   const B = (lam, T) =>
     kirchhoffIntensity(lam, { ...s, Ts: T, mode: 'source' });
   const lams = [];
@@ -775,11 +796,46 @@ function drawKirchhoff(canvas, v) {
     curve = lams.map(l => kirchhoffIntensity(l, s) / c(l));
   } else {
     curve = lams.map(l => kirchhoffIntensity(l, s));
-    if (cloud) ref = lams.map(l => B(l, s.Tc));
+    if (s.mode !== 'source') ref = lams.map(l => B(l, s.Tc));
+    // Scaled to the largest in view, as the axis says.
+    const peak = Math.max(...curve, ...(ref || [0]));
+    curve = curve.map(y => y / peak);
+    ref = ref && ref.map(y => y / peak);
   }
-  const top = zoom
-    ? Math.max(1.15, Math.max(...curve) * 1.08)
-    : Math.max(...curve, ...(ref || [0])) * 1.08;
+  return { f, s, zoom, lo, hi, lams, curve, ref };
+}
+
+/** What the demonstrator draws, as a table: each wavelength, the curve, and the cloud's own blackbody when it is drawn. */
+function kirchhoffTable(v) {
+  const { s, zoom, lams, curve, ref } = kirchhoffTrace(v);
+  return [
+    {
+      caption: t(`lightW.kf.mode.${s.mode}`),
+      columns: [
+        { name: t('lightW.sp.axisX'), values: lams },
+        {
+          name: t(
+            zoom
+              ? s.mode === 'cloud'
+                ? 'lightW.kf.axisYCloud'
+                : 'lightW.kf.axisYZoom'
+              : 'lightW.kf.axisYAll'
+          ),
+          values: curve,
+        },
+        ...(ref ? [{ name: t('lightW.kf.table.cloud'), values: ref }] : []),
+      ],
+    },
+  ];
+}
+
+function drawKirchhoff(canvas, v) {
+  const colors = palette();
+  const { ctx: g, w, h } = surface(canvas, responsiveHeight(270, 200));
+  const { f, s, zoom, lo, hi, lams, curve, ref } = kirchhoffTrace(v);
+  const r = { x: 44, y: 22, w: w - 56, h: h - 56 };
+  const X = lam => r.x + ((lam - lo) / (hi - lo)) * r.w;
+  const top = zoom ? Math.max(1.15, Math.max(...curve) * 1.08) : 1.08;
   const Y = val => r.y + r.h - (val / top) * r.h;
   g.strokeStyle = colors.grid;
   g.lineWidth = 1;
@@ -931,6 +987,7 @@ const KIRCHHOFF = {
   ],
 
   draw: drawKirchhoff,
+  table: kirchhoffTable,
 
   readout(v) {
     const f = kirchhoffView(v);

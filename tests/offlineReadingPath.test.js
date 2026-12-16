@@ -48,6 +48,10 @@ const OPT_IN = new Map([
     'the ring a step draws round an object, for steps that point at one',
   ],
   [
+    'js/plot/seriesTable.js',
+    'the table of the points a chart draws, opened from the chart disclosure by a press',
+  ],
+  [
     'js/orbitGeometryOverlay.js',
     'the orbit geometry toggle in the inspector, an explicit click',
   ],

@@ -35,6 +35,7 @@ import { formatNumber, withUnit } from './format.js';
 import { chartColors } from './observationChart.js';
 import { surface, responsiveHeight, TYPE } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
+import { foldedCurve, tables } from './exoplanetTables.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them rather than
 // from the registry, because a lesson, a share link, an authoring preview or a
@@ -861,6 +862,9 @@ const planetCharacterization = {
       ctx.textAlign = 'left';
     });
   },
+  table(v) {
+    return tables.planet(this.compute(v));
+  },
   readout(v) {
     const c = this.compute(v);
     // Deliberately hedged language. Bulk density narrows the possibilities; it
@@ -1349,9 +1353,6 @@ const surveySchedule = {
 // the pipeline version and the week.
 // =============================================================================
 
-/** How many binned points to draw across the folded light curve. */
-const LC_BINS = 60;
-
 /**
  * The integration the white-noise control is quoted for.
  *
@@ -1627,6 +1628,9 @@ const transitNoise = {
       floorShare: total > 0 ? floor / total : 0,
     };
   },
+  table(v) {
+    return tables.noise(v, this.compute(v));
+  },
   readout(v) {
     const c = this.compute(v);
     return [
@@ -1740,8 +1744,8 @@ const transitNoise = {
 
     // --- Right: what the folded light curve actually looks like ---
     drawFrame(ctx, right, { x: t('exoW.phaseAxis'), y: '' }, th);
-    // Half the plot window is transit, so the box is visible if anything is.
-    const inTransit = i => i >= LC_BINS * 0.35 && i < LC_BINS * 0.65;
+    const lc = foldedCurve(v, c);
+    const px = p => right.x + 3 + (right.w - 6) * p.phase;
     const span = Math.max(c.depth, c.total * 3) * 1.6 || 1;
     const yOf = ppm =>
       right.y + right.h * 0.35 + (ppm / span) * (right.h * 0.5);
@@ -1754,14 +1758,10 @@ const transitNoise = {
 
     // The noise on each binned point is the total, because each bin holds the
     // same share of the observing time as the budget assumed.
-    const seed = Math.round(v.depth + v.white * 7 + v.ntransits * 13);
     ctx.fillStyle = th.ink;
-    for (let i = 0; i < LC_BINS; i++) {
-      const x = right.x + 3 + ((right.w - 6) * i) / (LC_BINS - 1);
-      const signal = inTransit(i) ? c.depth : 0;
-      const y = yOf(signal + gaussianAt(seed, i) * c.total);
+    for (const p of lc) {
       ctx.beginPath();
-      ctx.arc(x, y, 1.7, 0, TAU);
+      ctx.arc(px(p), yOf(p.ppm), 1.7, 0, TAU);
       ctx.fill();
     }
 
@@ -1771,12 +1771,7 @@ const transitNoise = {
     ctx.setLineDash([4, 3]);
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    for (let i = 0; i < LC_BINS; i++) {
-      const x = right.x + 3 + ((right.w - 6) * i) / (LC_BINS - 1);
-      const y = yOf(inTransit(i) ? c.depth : 0);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
+    lc.forEach((p, i) => ctx[i ? 'lineTo' : 'moveTo'](px(p), yOf(p.truth)));
     ctx.stroke();
     ctx.setLineDash([]);
 

@@ -134,4 +134,16 @@ export const ES_SKY = {
   'skyW.row.key': 'Cuándo cuenta una estrella como utilizable',
   'skyW.plan.key':
     'dentro de la oscuridad astronómica, con masa de aire igual o menor que el límite, y al menos a la distancia mínima de la Luna siempre que la Luna esté en el cielo',
+  'skyW.table.hour': 'Horas después del mediodía, UT',
+  'skyW.table.sun': 'Altura del Sol (°)',
+  'skyW.table.alt': 'Altura de la estrella (°)',
+  'skyW.table.alt0': 'Altura de la estrella la primera noche (°)',
+  'skyW.table.day': 'Días después del 1 de enero de 2025',
+  'skyW.table.since': 'Días desde el inicio del semestre',
+  'skyW.table.ut': 'Horas después de las 0 h UT de la fecha',
+  'skyW.table.ok': 'Celdas dibujadas en verde (1 = dibujada): utilizable',
+  'skyW.table.moon':
+    'Celdas dibujadas en naranja (1 = dibujada): demasiado cerca de la Luna',
+  'skyW.table.low':
+    'Celdas dibujadas en gris tenue (1 = dibujada): sobre el horizonte pero demasiado baja',
 };

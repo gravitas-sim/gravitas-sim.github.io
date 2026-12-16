@@ -23,13 +23,18 @@ import {
   MONO,
   TYPE,
 } from './widgetCanvas.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_TABLES } from './i18n/en.tables.js';
+import { ES_TABLES } from './i18n/es.tables.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them, because a
 // lesson, a share link, an authoring preview or a test can import this file
 // directly and never reach the registry.
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
 import { captureToNotebook } from './widgetRuntime.js';
+
+registerMessages('en', EN_TABLES);
+registerMessages('es', ES_TABLES);
 
 ensureDeferredMessages().catch(() => {});
 
@@ -80,6 +85,27 @@ function positionsAt(facts, years) {
     b: { x: facts.r2 * c, y: facts.r2 * s },
     angle,
   };
+}
+
+/** A trail table: the years, then x and y of each `[name, points]` trail (points carry `t`); none before a point exists. */
+function trailTable(caption, trails) {
+  const [[, first]] = trails;
+  return first.length
+    ? [
+        {
+          caption,
+          columns: [
+            { name: t('binW.yearsElapsed'), values: first.map(p => p.t) },
+            ...trails.flatMap(([name, pts]) =>
+              ['x', 'y'].map(axis => ({
+                name: t('binW.t.col', { name, axis }),
+                values: pts.map(p => p[axis]),
+              }))
+            ),
+          ],
+        },
+      ]
+    : [];
 }
 
 /** Draw a star with a soft glow, sized by mass but never smaller than legible. */
@@ -381,8 +407,8 @@ const BINARY = {
     bin.years += dt * YEARS_PER_SECOND;
     const f = this.facts(v, spec);
     const p = positionsAt(f, bin.years);
-    bin.trailA.push(p.a);
-    bin.trailB.push(p.b);
+    bin.trailA.push({ ...p.a, t: bin.years });
+    bin.trailB.push({ ...p.b, t: bin.years });
     while (bin.trailA.length > TRAIL_POINTS) {
       bin.trailA.shift();
       bin.trailB.shift();
@@ -515,6 +541,21 @@ const BINARY = {
       });
     }
     return rows;
+  },
+  table(v, ctx, spec = {}) {
+    const want = spec.rows || ['distances'];
+    // Positions give the arms, so only a step that prints them gets them.
+    if (
+      spec.trails === false ||
+      !(want.includes('distances') || want.includes('wobble'))
+    )
+      return [];
+    if (bin.key !== this.key(v, spec)) this.reset(v, { spec });
+    const [a, b] = spec.planet ? ['star', 'planet'] : ['a', 'b'];
+    return trailTable(t('binW.t.trails'), [
+      [t(`binW.t.${a}`), bin.trailA],
+      [t(`binW.t.${b}`), bin.trailB],
+    ]);
   },
   draw(canvas, v, ctx2, spec = {}) {
     const H = responsiveHeight(304, 248);
@@ -769,9 +810,14 @@ const BINARY_COMPARE = {
     pair.years += dt * YEARS_PER_SECOND;
     PAIR_SYSTEMS.forEach((sys, i) => {
       const f = binaryFacts(sys.m1, sys.m2, sys.sep);
-      pair.trails[i].push(positionsAt(f, pair.years).b);
+      pair.trails[i].push({ ...positionsAt(f, pair.years).b, t: pair.years });
       while (pair.trails[i].length > 220) pair.trails[i].shift();
     });
+  },
+  table() {
+    return PAIR_SYSTEMS.flatMap((sys, i) =>
+      trailTable(sys.label, [[t('binW.t.b'), pair.trails[i]]])
+    );
   },
   readout() {
     return [
@@ -1261,6 +1307,24 @@ const VISUAL_BINARY = {
           return t('binW.orbitSizeOnceTheOrbit');
         },
         value: '19.8 AU',
+      },
+    ];
+  },
+  table(v) {
+    const { points } = this.compute(v);
+    return [
+      {
+        caption: t('binW.t.sirius'),
+        columns: [
+          {
+            name: t('binW.t.year'),
+            values: points.map((p, i) => 1900 + 5 * i),
+          },
+          ...['x', 'y'].map(axis => ({
+            name: t('binW.t.col', { name: t('binW.t.companion'), axis }),
+            values: points.map(p => p[axis]),
+          })),
+        ],
       },
     ];
   },

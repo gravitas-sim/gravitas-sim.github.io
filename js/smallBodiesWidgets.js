@@ -210,6 +210,37 @@ export function beltView(v) {
   };
 }
 
+const baselineAt = f =>
+  Array.from(f.hist.centers, a => f.survey.baseline.density(a));
+
+/** What the belt canvas draws: the count and the baseline in each bin, and the resonance windows. */
+function beltTable(v) {
+  const f = beltView(v);
+  if (!f?.ok) return [];
+  const [counts, base, wins] = t('sbW.b.legend').split(' · ');
+  const axis = t('sbW.b.axis');
+  return [
+    {
+      caption: `${counts} · ${base}`,
+      columns: [
+        { name: axis, values: Array.from(f.hist.centers) },
+        { name: counts, values: Array.from(f.hist.counts) },
+        { name: base, values: baselineAt(f) },
+      ],
+    },
+    {
+      caption: wins,
+      columns: [
+        { name: axis, values: f.survey.gaps.map(g => g.centerAu) },
+        {
+          name: t('sbW.table.half'),
+          values: f.survey.gaps.map(g => g.halfWidthAu),
+        },
+      ],
+    },
+  ];
+}
+
 function drawBelt(canvas, v) {
   const f = beltView(v);
   const colors = palette();
@@ -233,10 +264,10 @@ function drawBelt(canvas, v) {
   const X = a =>
     left + ((a - BELT.loAu) / (BELT.hiAu - BELT.loAu)) * (right - left);
   const counts = f.hist.counts;
-  const base = f.survey.baseline;
+  const base = baselineAt(f);
   let ymax = 1;
   for (let k = 0; k < counts.length; k++) {
-    ymax = Math.max(ymax, counts[k], base.density(f.hist.centers[k]));
+    ymax = Math.max(ymax, counts[k], base[k]);
   }
   ymax = Math.ceil((ymax * 1.08) / 10) * 10;
   const Y = c => bottom - (c / ymax) * (bottom - top);
@@ -259,8 +290,8 @@ function drawBelt(canvas, v) {
   g.beginPath();
   for (let k = 0; k < counts.length; k++) {
     const a = f.hist.centers[k];
-    if (k) g.lineTo(X(a), Y(base.density(a)));
-    else g.moveTo(X(a), Y(base.density(a)));
+    if (k) g.lineTo(X(a), Y(base[k]));
+    else g.moveTo(X(a), Y(base[k]));
   }
   g.stroke();
   g.lineWidth = 1;
@@ -380,6 +411,7 @@ const BELT_GAPS = {
     },
   ],
   draw: drawBelt,
+  table: beltTable,
   readout(v) {
     const f = beltView(v);
     if (!f) return [statusRow()];
@@ -615,6 +647,51 @@ export function spinView(v) {
   return { ...hit, showTruth: (v.truth ?? 0) >= 0.5 };
 }
 
+const foldPeriod = f => (f.rot.status === 'ok' ? f.rot.periodHours : null);
+const phaseOf = (ts, P) => Array.from(ts, x => (((x - ts[0]) * 24) / P) % 1);
+
+/** What the spin canvas draws: the data, the periodogram, and the data folded at the rotation period (two turns). */
+function spinTable(v) {
+  const f = spinView(v);
+  const [, spectrum, fold] = t('sbW.s.legend').split(' · ');
+  const [time, mag] = t('sbW.s.axis.time').split(' · ');
+  const { t: ts, m: ms } = f.lc;
+  const out = [
+    {
+      caption: t('sbW.s.axis.time'),
+      columns: [
+        { name: time, values: Array.from(ts) },
+        { name: mag, values: Array.from(ms) },
+      ],
+    },
+    {
+      caption: spectrum,
+      columns: [
+        {
+          name: t('sbW.s.axis.period'),
+          values: Array.from(f.grid, d => d * 48),
+        },
+        { name: spectrum, values: Array.from(f.spectrum) },
+      ],
+    },
+  ];
+  const P = foldPeriod(f);
+  if (P) {
+    const ph = phaseOf(ts, P);
+    out.push({
+      caption: fold,
+      columns: [
+        {
+          name: t('sbW.s.axis.phase'),
+          values: [...ph, ...ph.map(x => x + 1)],
+        },
+        { name: mag, values: [...ms, ...ms] },
+      ],
+    });
+  }
+  return out;
+}
+
 function drawSpin(canvas, v) {
   const f = spinView(v);
   const colors = palette();
@@ -685,7 +762,7 @@ function drawSpin(canvas, v) {
     else g.moveTo(x, y);
   });
   g.stroke();
-  const P = f.rot.status === 'ok' ? f.rot.periodHours : null;
+  const P = foldPeriod(f);
   g.fillStyle = colors.muted;
   g.textAlign = 'center';
   for (const hr of [3, 6, 12, 24])
@@ -707,10 +784,10 @@ function drawSpin(canvas, v) {
     const Y2 = m =>
       p2.top +
       ((m - (mlo - pad)) / (mhi - mlo + 2 * pad)) * (p2.bottom - p2.top);
+    const phase = phaseOf(ts, P);
     for (let rep = 0; rep < 2; rep++)
       for (let i = 0; i < ts.length; i++) {
-        const ph = (((ts[i] - t0) * 24) / P) % 1;
-        const x = left + ((ph + rep) / 2) * (right - left);
+        const x = left + ((phase[i] + rep) / 2) * (right - left);
         g.fillRect(x - 1, Y2(ms[i]) - 1, 2, 2);
       }
   }
@@ -804,6 +881,7 @@ const SPIN_CURVE = {
     },
   ],
   draw: drawSpin,
+  table: spinTable,
   readout(v) {
     const f = spinView(v);
     const r = f.rot;

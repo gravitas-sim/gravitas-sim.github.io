@@ -243,17 +243,24 @@ export function owed(rows) {
   );
   const deferredTable = new Set(record.tables.deferred.ids);
   const deferredNumbers = new Set(record.tables.numbers.ids);
+  const diagrams = new Set(record.tables.diagram.ids);
   const problems = [];
   for (const r of rows) {
-    if (r.plot && !r.table && !deferredTable.has(r.id))
+    if (r.plot && !r.table && !deferredTable.has(r.id) && !diagrams.has(r.id))
       problems.push(`${r.id}: plotted points and no table, and not deferred`);
     if (r.table && deferredTable.has(r.id))
       problems.push(`${r.id}: has a table and is still listed as deferred`);
-    if (!r.plot && r.absentCount && !deferredNumbers.has(r.id))
+    if (
+      !r.plot &&
+      r.absentCount &&
+      !r.table &&
+      !deferredNumbers.has(r.id) &&
+      !diagrams.has(r.id)
+    )
       problems.push(
         `${r.id}: numbers on the canvas no readout prints, not listed`
       );
-    if (!r.absentCount && deferredNumbers.has(r.id))
+    if (!r.absentCount && deferredNumbers.has(r.id) && !r.table)
       problems.push(
         `${r.id}: listed for numbers on the canvas, and none is left`
       );

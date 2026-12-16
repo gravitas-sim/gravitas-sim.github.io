@@ -194,9 +194,7 @@ export function attach(chart, host, fill = false, table = false) {
     return current;
   }
 
-  // The table of the points (./seriesTable.js), made when the disclosure is
-  // open and redrawn only when what is drawn has changed, so a reader moving
-  // along a row of it is not put back at the first.
+  // The table (./seriesTable.js): drawn when the disclosure is open, redrawn only on a change.
   let tview = null;
   let tsig = '';
   function drawTable() {
@@ -292,9 +290,7 @@ export function attach(chart, host, fill = false, table = false) {
     if (document.visibilityState !== 'visible') stop(false);
   };
 
-  // The first description is carried before anyone asks for it. A chart that
-  // already has focus (a reader who came by Tab while this layer was loading)
-  // shows its disclosure now, not on the next visit.
+  // A chart that already has focus shows its disclosure now.
   refresh();
   if (svg.contains(document.activeElement)) reveal();
   return {

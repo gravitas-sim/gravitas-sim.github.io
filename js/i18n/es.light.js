@@ -124,6 +124,7 @@ export const ES_LIGHT = {
   'lightW.kf.axisYAll': 'brillo, escalado al mayor de la vista',
   'lightW.kf.axisYZoom': 'brillo ÷ el continuo junto a la línea',
   'lightW.kf.axisYCloud': 'brillo ÷ el cuerpo negro de la propia nube',
+  'lightW.kf.table.cloud': 'cuerpo negro de la propia nube, a la misma escala',
   'lightW.kf.value.kind':
     'Calculado: una nube uniforme de hidrógeno delante de un cuerpo negro, con la ecuación de transferencia',
   'lightW.kf.row.sees': 'Lo que ve el detector',

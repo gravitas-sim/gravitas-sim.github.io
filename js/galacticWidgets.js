@@ -203,6 +203,26 @@ function drawSolar(canvas, v) {
   g.fillText(t('galW.sm.skyNote'), 8, h - 18);
 }
 
+/** What the Sun's-motion canvas draws, as a table: each star, where the picture puts it. */
+function solarTable(v) {
+  if (!data) return [];
+  const vel = solarView(data.solar, v).velocities;
+  const sky = isOn(v.view);
+  return [
+    {
+      caption: t(sky ? 'galW.sm.view.sky' : 'galW.sm.view.uv'),
+      columns: [
+        sky
+          ? { name: t('galW.rd.axisL'), values: vel.map(s => s.l) }
+          : { name: t('galW.sm.axisU'), values: vel.map(s => s.U) },
+        sky
+          ? { name: t('galW.sm.axisB'), values: vel.map(s => s.b) }
+          : { name: t('galW.sm.axisV'), values: vel.map(s => s.V) },
+      ],
+    },
+  ];
+}
+
 const SOLAR = {
   id: 'solar-motion',
   get title() {
@@ -271,6 +291,7 @@ const SOLAR = {
     },
   ],
   draw: drawSolar,
+  table: solarTable,
   readout(v) {
     if (!data)
       return [{ label: t('galW.row.source'), value: t('galW.loading') }];
@@ -370,6 +391,56 @@ export function diskView(points, v) {
 
 const oortWeight = v => (isOn(v.weight) ? 'none' : 'distance');
 
+/** The fitted curve of the Oort view, as drawn: [l, y] every 3 degrees. */
+const oortCurve = o =>
+  Array.from({ length: 121 }, (_, i) => [
+    i * 3,
+    o.A * Math.cos((2 * i * 3 * Math.PI) / 180) + o.B,
+  ]);
+
+/** The rotation-curve view's radii, kpc, and a model speed at each. */
+const RADII = Array.from({ length: 104 }, (_, i) => (i + 1) / 4);
+const speedCurve = (f, key) => RADII.map(r => speedsAt(r, f.model)[key]);
+
+/** What the rotating-disk canvas draws, as tables: the points with their uncertainties, then the curves. */
+function diskTable(v) {
+  if (!data) return [];
+  const oort = !isOn(v.view);
+  const o = oort ? oortView(oortWeight(v)) : null;
+  const f = oort ? null : diskView(data.rotation, v);
+  const pts = oort ? o.points : data.rotation;
+  const [kx, ky] = oort ? ['l', 'y'] : ['r', 'v'];
+  const [x, y] = oort
+    ? ['galW.rd.axisL', 'galW.rd.axisY']
+    : ['galW.rd.axisR', 'galW.rd.axisV'];
+  const curve = oort ? oortCurve(o) : null;
+  return [
+    {
+      caption: t(oort ? 'galW.rd.view.oort' : 'galW.rd.view.curve'),
+      columns: [
+        { name: t(x), values: pts.map(q => q[kx]) },
+        { name: t(y), values: pts.map(q => q[ky]) },
+        { name: t('galW.table.err'), values: pts.map(q => q.err) },
+      ],
+    },
+    {
+      caption: t('galW.table.curve'),
+      columns: oort
+        ? [
+            { name: t(x), values: curve.map(c => c[0]) },
+            { name: t(y), values: curve.map(c => c[1]) },
+          ]
+        : [
+            { name: t(x), values: RADII },
+            ...['total', 'visible', 'halo'].map(k => ({
+              name: t(`galW.rd.table.${k}`),
+              values: speedCurve(f, k),
+            })),
+          ],
+    },
+  ];
+}
+
 function drawDisk(canvas, v) {
   if (!data) return loadingNote(canvas);
   if (!isOn(v.view)) {
@@ -389,11 +460,10 @@ function drawDisk(canvas, v) {
     g.strokeStyle = colors.accent;
     g.lineWidth = 2;
     g.beginPath();
-    for (let l = 0; l <= 360; l += 3) {
-      const y = o.A * Math.cos((2 * l * Math.PI) / 180) + o.B;
-      if (l === 0) g.moveTo(X(l), Y(y));
+    oortCurve(o).forEach(([l, y], i) => {
+      if (i === 0) g.moveTo(X(l), Y(y));
       else g.lineTo(X(l), Y(y));
-    }
+    });
     g.stroke();
     for (const q of o.points) {
       g.strokeStyle = colors.ink;
@@ -415,12 +485,10 @@ function drawDisk(canvas, v) {
     g.lineWidth = width;
     g.setLineDash(dash);
     g.beginPath();
-    for (let i = 1; i <= 104; i++) {
-      const r = i / 4;
-      const y = speedsAt(r, f.model)[key];
-      if (i === 1) g.moveTo(X(r), Y(y));
-      else g.lineTo(X(r), Y(y));
-    }
+    speedCurve(f, key).forEach((y, i) => {
+      if (i === 0) g.moveTo(X(RADII[0]), Y(y));
+      else g.lineTo(X(RADII[i]), Y(y));
+    });
     g.stroke();
     g.setLineDash([]);
   };
@@ -533,6 +601,7 @@ const DISK = {
     },
   ],
   draw: drawDisk,
+  table: diskTable,
   readout(v) {
     if (!data)
       return [{ label: t('galW.row.source'), value: t('galW.loading') }];
@@ -641,6 +710,38 @@ export function clusterView(rows, v) {
   return { ...base, means: m };
 }
 
+const cmKeys = v => (isOn(v.view) ? ['bp', 'g'] : ['pmRa', 'pmDec']);
+
+/** What the cluster canvas draws, as a table: every star where the picture puts it, and whether it is drawn as a member. */
+function clusterTable(v) {
+  if (!data) return [];
+  const cmd = isOn(v.view);
+  const fit = membersOf(isOn(v.dims) ? 3 : 2);
+  const names = cmd
+    ? ['galW.cm.axisC', 'galW.cm.axisG']
+    : ['galW.cm.axisPmRa', 'galW.cm.axisPmDec'];
+  const [kx, ky] = cmKeys(v);
+  // A star with no color is nowhere on the diagram, so it is not a row.
+  const at = data.cluster
+    .map((row, i) => i)
+    .filter(i => Number.isFinite(data.cluster[i][kx] + data.cluster[i][ky]));
+  return [
+    {
+      caption: t(cmd ? 'galW.cm.view.cmd' : 'galW.cm.view.pm'),
+      columns: [
+        ...[kx, ky].map((k, i) => ({
+          name: t(names[i]),
+          values: at.map(j => data.cluster[j][k]),
+        })),
+        {
+          name: t('galW.cm.table.member'),
+          values: at.map(j => (fit.p[j] >= v.threshold ? 1 : 0)),
+        },
+      ],
+    },
+  ];
+}
+
 function drawCluster(canvas, v) {
   if (!data) return loadingNote(canvas);
   const dims = isOn(v.dims) ? 3 : 2;
@@ -657,7 +758,8 @@ function drawCluster(canvas, v) {
         280
       );
   const { g, X, Y, colors } = p;
-  const at = row => (cmd ? [X(row.bp), Y(row.g)] : [X(row.pmRa), Y(row.pmDec)]);
+  const [kx, ky] = cmKeys(v);
+  const at = row => [X(row[kx]), Y(row[ky])];
   g.globalAlpha = 0.45;
   rows.forEach((row, i) => {
     if (fit.p[i] >= v.threshold) return;
@@ -741,6 +843,7 @@ const CLUSTER = {
     },
   ],
   draw: drawCluster,
+  table: clusterTable,
   readout(v) {
     if (!data)
       return [{ label: t('galW.row.source'), value: t('galW.loading') }];

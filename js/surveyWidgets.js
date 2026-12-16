@@ -256,6 +256,66 @@ const howRow = () => ({
 // Who gets counted
 // -----------------------------------------------------------------------------
 
+const col = (key, values) => ({ name: t(key), values });
+/** One two-column table: `x` and `y` are [catalog key, values]. */
+const pair = (caption, [xk, xs], [yk, ys]) => ({
+  caption,
+  columns: [col(xk, xs), col(yk, ys)],
+});
+
+/** The limit line of the wedge: the absolute magnitude that just reaches the limit at each distance. */
+const limitLine = limit =>
+  Array.from({ length: 99 }, (_, i) => [
+    20 + 10 * i,
+    limit - 5 * Math.log10((20 + 10 * i) / 10),
+  ]);
+/** The cumulative counts of every star and of the counted ones, by apparent magnitude. */
+const cumulativeOf = f => {
+  const grid = Array.from({ length: 37 }, (_, i) => 6 + i / 2);
+  return [
+    cumulativeCounts(f.obs.universe.m, grid),
+    cumulativeCounts(
+      Array.from(f.obs.index, i => f.obs.mObs[i]),
+      grid
+    ),
+  ];
+};
+
+/** What the counts canvas draws: each star (counted, missed) and the limit; or the cumulative counts, as logarithms. */
+function countsTable(v) {
+  const f = countsView(v);
+  const u = f.obs.universe;
+  const [counted, missed, limit] = t('svyW.c.legend').split(' · ');
+  const D = 'svyW.c.axisD';
+  const M = 'svyW.c.axisM';
+  const stars = seen => {
+    const i = Array.from({ length: u.n }, (_, k) => k).filter(
+      k => !!f.obs.detected[k] === seen
+    );
+    return pair(
+      seen ? counted : missed,
+      [D, i.map(k => u.d[k])],
+      [M, i.map(k => u.M[k])]
+    );
+  };
+  const line = limitLine(v.limit);
+  const tables = isOn(v.view)
+    ? cumulativeOf(f).map((rows, k) => {
+        const shown = rows.filter(r => r.n >= 1);
+        return pair(
+          k ? counted : t('svyW.table.all'),
+          ['svyW.c.axisMag', shown.map(r => r.m)],
+          ['svyW.c.axisN', shown.map(r => Math.log10(r.n))]
+        );
+      })
+    : [
+        stars(true),
+        stars(false),
+        pair(limit, [D, line.map(p => p[0])], [M, line.map(p => p[1])]),
+      ];
+  return tables.filter(x => x.columns[0].values.length);
+}
+
 function drawCounts(canvas, v) {
   const f = countsView(v);
   const u = f.obs.universe;
@@ -275,23 +335,16 @@ function drawCounts(canvas, v) {
     g.strokeStyle = colors.warn;
     g.lineWidth = 2;
     g.beginPath();
-    for (let d = 20; d <= 1000; d += 10) {
-      const M = v.limit - 5 * Math.log10(d / 10);
-      if (d === 20) g.moveTo(X(d), Y(M));
-      else g.lineTo(X(d), Y(M));
-    }
+    limitLine(v.limit).forEach(([d, M], i) => {
+      if (i) g.lineTo(X(d), Y(M));
+      else g.moveTo(X(d), Y(M));
+    });
     g.stroke();
     legend(g, p.r, colors, 'svyW.c.legend');
     p.done();
     return;
   }
-  const grid = [];
-  for (let m = 6; m <= 24; m += 0.5) grid.push(m);
-  const all = cumulativeCounts(u.m, grid);
-  const seen = cumulativeCounts(
-    Array.from(f.obs.index, i => f.obs.mObs[i]),
-    grid
-  );
+  const [all, seen] = cumulativeOf(f);
   const p = plot(canvas, [6, 24], [0, 4], ['svyW.c.axisMag', 'svyW.c.axisN']);
   const { g, X, Y, colors } = p;
   const line = (rows, hue) => {
@@ -370,6 +423,7 @@ const COUNTS = {
     },
   ],
   draw: drawCounts,
+  table: countsTable,
   readout(v) {
     const f = countsView(v);
     return [
@@ -418,6 +472,26 @@ const COUNTS = {
 // -----------------------------------------------------------------------------
 // Why the bright ones win
 // -----------------------------------------------------------------------------
+
+/** What the bias canvas draws: how much brighter the counted stars are than all, in each shell. */
+function biasTable(v) {
+  const shells = biasView(v).shells.filter(s => Number.isFinite(s.bias));
+  const show = (key, k) =>
+    col(
+      key,
+      shells.map(s => k(s))
+    );
+  return [
+    {
+      caption: t('svyW.b.axisD'),
+      columns: [
+        show('svyW.table.from', s => s.from),
+        show('svyW.table.to', s => s.to),
+        show('svyW.table.brighter', s => -s.bias),
+      ],
+    },
+  ];
+}
 
 function drawBias(canvas, v) {
   const f = biasView(v);
@@ -514,6 +588,7 @@ const BIAS = {
     },
   ],
   draw: drawBias,
+  table: biasTable,
   readout(v) {
     const f = biasView(v);
     const rows = [
@@ -578,6 +653,63 @@ const BIAS = {
 // The completeness curve
 // -----------------------------------------------------------------------------
 
+/** The ends of a corrected bin's bar, as logarithms. */
+const barOf = b => [
+  Math.log10(b.fixedPhi + b.sigmaPhi),
+  Math.log10(Math.max(b.fixedPhi - b.sigmaPhi, b.fixedPhi / 50)),
+];
+
+/** What the completeness canvas draws: the model and the measured share by apparent magnitude; or the luminosity function (truth, raw, corrected with its bar). */
+function completenessTable(v) {
+  const f = completenessView(v);
+  if (isOn(v.view)) {
+    const shown = f.curve.filter(r => r.stars >= 15);
+    return [
+      pair(
+        t('svyW.table.model'),
+        ['svyW.k.axisMag', f.curve.map(r => r.m)],
+        ['svyW.k.axisF', f.curve.map(r => Math.min(1, r.model))]
+      ),
+      pair(
+        t('svyW.table.share'),
+        ['svyW.k.axisMag', shown.map(r => r.m)],
+        ['svyW.k.axisF', shown.map(r => r.fraction)]
+      ),
+    ];
+  }
+  const [truth, raw, fixed] = t('svyW.k.legend').split(' · ');
+  const series = (caption, key, extra = []) => {
+    const bins = f.bins.filter(b => b[key] > 0);
+    return {
+      caption: `${caption}: ${t('svyW.k.axisPhi')}`,
+      columns: [
+        col(
+          'svyW.k.axisM',
+          bins.map(b => b.M)
+        ),
+        col(
+          'svyW.k.axisPhi',
+          bins.map(b => Math.log10(b[key]))
+        ),
+        ...extra.map(([k, i]) =>
+          col(
+            k,
+            bins.map(b => barOf(b)[i])
+          )
+        ),
+      ],
+    };
+  };
+  return [
+    series(truth, 'truth'),
+    series(raw, 'rawPhi'),
+    series(fixed, 'fixedPhi', [
+      ['svyW.table.up', 0],
+      ['svyW.table.down', 1],
+    ]),
+  ];
+}
+
 function drawCompleteness(canvas, v) {
   const f = completenessView(v);
   if (isOn(v.view)) {
@@ -639,8 +771,7 @@ function drawCompleteness(canvas, v) {
     }
     if (b.fixedPhi > 0) {
       dot(g, X(b.M), Y(Math.log10(b.fixedPhi)), 4, colors.accent);
-      const up = Math.log10(b.fixedPhi + b.sigmaPhi);
-      const dn = Math.log10(Math.max(b.fixedPhi - b.sigmaPhi, b.fixedPhi / 50));
+      const [up, dn] = barOf(b);
       g.strokeStyle = colors.accent;
       g.lineWidth = 1.5;
       g.beginPath();
@@ -739,6 +870,7 @@ const COMPLETENESS = {
     },
   ],
   draw: drawCompleteness,
+  table: completenessTable,
   readout(v) {
     const f = completenessView(v);
     const b8 = f.bins[5];

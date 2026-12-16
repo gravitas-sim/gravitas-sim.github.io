@@ -40,7 +40,9 @@
 // =============================================================================
 
 import { grouped } from './format.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_TABLES } from './i18n/en.tables.js';
+import { ES_TABLES } from './i18n/es.tables.js';
 import { loadBuiltin } from './platform/resolver.js';
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
 
@@ -59,6 +61,9 @@ import {
   bandDepth,
   vacuumToAir,
 } from './stellar/spectrumIndex.js';
+
+registerMessages('en', EN_TABLES);
+registerMessages('es', ES_TABLES);
 
 // -----------------------------------------------------------------------------
 // The data, when it arrives
@@ -251,12 +256,82 @@ function drawFeature(g, r, colors, win, feature, label) {
   }
 }
 
-/** One spectrum, scaled to its own maximum in the window. */
-function drawCurve(g, r, colors, win, spec, stroke, emphasis) {
+/** One spectrum over a window: air wavelengths and the flux scaled to its own maximum there, or null when it has none. */
+function curveIn(win, spec) {
   const { i0, i1 } = sampleRange(win.from, win.to);
   let peak = 0;
   for (let i = i0; i <= i1; i++) if (spec.flux[i] > peak) peak = spec.flux[i];
-  if (!(peak > 0)) return;
+  if (!(peak > 0)) return null;
+  const air = [];
+  const flux = [];
+  for (let i = i0; i <= i1; i++) {
+    // The window is quoted in air and the grid is vacuum; converting the
+    // wavelength back rather than the window keeps the axis labels the numbers
+    // a reader will look up.
+    air.push(vacuumToAir(lambdaAt(i)));
+    flux.push(spec.flux[i] / peak);
+  }
+  return { air, flux };
+}
+
+/** The features whose bands the window marks. */
+const bandsIn = win =>
+  SPECTRAL_FEATURES.filter(f => !win.feature || win.feature === f.id);
+
+/** What a spectra canvas draws in a window: each curve (wavelength from the window's start) and the bands marked, as tables. */
+function windowTables(win, curves, marks) {
+  const drawn = curves.flatMap(([name, s]) => {
+    const c = curveIn(win, s);
+    return c ? [{ name, values: c.flux, air: c.air }] : [];
+  });
+  const [first] = drawn;
+  // Only the samples inside the window: the canvas clips the one or two beyond it.
+  const rows =
+    first?.air.flatMap((a, i) => (a >= win.from && a <= win.to ? [i] : [])) ??
+    [];
+  const from = t('specW.table.from', { from: win.from });
+  const bands = marks
+    ? bandsIn(win)
+        .filter(f => f.line[1] > win.from && f.line[0] < win.to)
+        .map(f => ({
+          caption: t('specW.table.band', {
+            feature: t(`specW.feature.${f.id}`),
+          }),
+          columns: [
+            {
+              name: from,
+              values: [
+                Math.max(f.line[0], win.from) - win.from,
+                Math.min(f.line[1], win.to) - win.from,
+              ],
+            },
+          ],
+        }))
+    : [];
+  return first
+    ? [
+        {
+          caption: t('specW.axis.flux'),
+          columns: [
+            {
+              name: from,
+              values: rows.map(i => first.air[i] - win.from),
+            },
+            ...drawn.map(({ name, values }) => ({
+              name,
+              values: rows.map(i => values[i]),
+            })),
+          ],
+        },
+        ...bands,
+      ]
+    : bands;
+}
+
+/** One spectrum, scaled to its own maximum in the window. */
+function drawCurve(g, r, colors, win, spec, stroke, emphasis) {
+  const c = curveIn(win, spec);
+  if (!c) return;
   const span = win.to - win.from;
   g.save();
   g.beginPath();
@@ -267,16 +342,12 @@ function drawCurve(g, r, colors, win, spec, stroke, emphasis) {
   g.globalAlpha = emphasis ? 1 : 0.62;
   g.setLineDash(stroke.dash);
   g.beginPath();
-  for (let i = i0; i <= i1; i++) {
-    // The window is quoted in air and the grid is vacuum; converting the
-    // wavelength back rather than the window keeps the axis labels the numbers
-    // a reader will look up.
-    const air = vacuumToAir(lambdaAt(i));
+  c.air.forEach((air, k) => {
     const x = r.x + ((air - win.from) / span) * r.w;
-    const y = r.y + r.h - (spec.flux[i] / peak) * (r.h - 8) - 4;
-    if (i === i0) g.moveTo(x, y);
-    else g.lineTo(x, y);
-  }
+    const y = r.y + r.h - c.flux[k] * (r.h - 8) - 4;
+    if (k) g.lineTo(x, y);
+    else g.moveTo(x, y);
+  });
   g.stroke();
   g.setLineDash([]);
   g.globalAlpha = 1;
@@ -390,18 +461,15 @@ const SPECTRA_COMPARE = {
     // is labeled - at that width a label is unreadable and the bands are two
     // pixels wide. In a feature window the one feature is marked and named.
     if (spec.marks !== false) {
-      for (const f of SPECTRAL_FEATURES) {
-        const inWindow = !win.feature || win.feature === f.id;
-        if (inWindow) {
-          drawFeature(
-            g,
-            r,
-            colors,
-            win,
-            f,
-            win.feature ? t(`specW.feature.${f.id}`) : ''
-          );
-        }
+      for (const f of bandsIn(win)) {
+        drawFeature(
+          g,
+          r,
+          colors,
+          win,
+          f,
+          win.feature ? t(`specW.feature.${f.id}`) : ''
+        );
       }
     }
 
@@ -422,6 +490,15 @@ const SPECTRA_COMPARE = {
     }
     legend(g, r, colors, entries);
   },
+
+  table: (v, ctx, spec = {}) =>
+    data
+      ? windowTables(
+          windowAt(v.window),
+          allSpectra().map((s, i) => [nameOf(s, i, v.named >= 0.5), s]),
+          spec.marks !== false
+        )
+      : [],
 
   readout(v) {
     const rows = [];
@@ -582,10 +659,8 @@ const SPECTRA_IDENTIFY = {
     const revealed = v.reveal >= 0.5;
     const r = { x: 44, y: 10, w: w - 56, h: h - 34 };
     frame(g, r, colors, win);
-    for (const f of SPECTRAL_FEATURES) {
-      if (!win.feature || win.feature === f.id) {
-        drawFeature(g, r, colors, win, f, t(`specW.feature.${f.id}`));
-      }
+    for (const f of bandsIn(win)) {
+      drawFeature(g, r, colors, win, f, t(`specW.feature.${f.id}`));
     }
     drawCurve(g, r, colors, win, s, STROKES[0], true);
     legend(g, r, colors, [
@@ -599,6 +674,17 @@ const SPECTRA_IDENTIFY = {
         emphasis: true,
       },
     ]);
+  },
+
+  table(v) {
+    if (!data) return [];
+    const s = data.decodeSpectrum(SPECTRA_IDENTIFY.spectrumFor(v));
+    const tag = ID_TAGS[Math.round(v.star ?? 1) - 1];
+    const name =
+      v.reveal >= 0.5
+        ? t('specW.name.class', { letter: s.letter, sub: s.subClass })
+        : t('specW.name.idTag', { tag });
+    return windowTables(windowAt(v.window ?? 1), [[name, s]], true);
   },
 
   readout(v) {

@@ -543,6 +543,13 @@ export function snrView(v) {
   };
 }
 
+/** The exposures the curves are drawn at, and the signal-to-noise there: this star in this camera, then from its own photons alone. */
+const snrCurves = a =>
+  Array.from({ length: 121 }, (_, i) => {
+    const tt = 10 ** ((i / 120) * Math.log10(3600));
+    return [tt, snrAt(a.p, tt), Math.sqrt(a.p.rate * tt)];
+  });
+
 function drawSnr(canvas, v) {
   const a = snrView(v);
   const p = plot(
@@ -555,24 +562,24 @@ function drawSnr(canvas, v) {
       logY: true,
     }
   );
-  const curve = (fn, color, dash) => {
+  const rows = snrCurves(a);
+  const curve = (k, color, dash) => {
     p.g.strokeStyle = color;
     p.g.lineWidth = 2;
     p.g.setLineDash(dash);
     p.g.beginPath();
-    for (let i = 0; i <= 120; i++) {
-      const tt = 10 ** ((i / 120) * Math.log10(3600));
-      const x = p.X(tt);
-      const y = p.Y(Math.max(fn(tt), 1e-3));
+    rows.forEach((r, i) => {
+      const x = p.X(r[0]);
+      const y = p.Y(Math.max(r[k], 1e-3));
       if (i === 0) p.g.moveTo(x, y);
       else p.g.lineTo(x, y);
-    }
+    });
     p.g.stroke();
     p.g.setLineDash([]);
   };
-  curve(tt => snrAt(a.p, tt), p.colors.accent, []);
+  curve(1, p.colors.accent, []);
   // The ideal: no sky, dark or read noise, only the star's own photons.
-  curve(tt => Math.sqrt(a.p.rate * tt), p.colors.muted, [5, 4]);
+  curve(2, p.colors.muted, [5, 4]);
   p.g.strokeStyle = p.colors.warn;
   p.g.lineWidth = 1.5;
   p.g.beginPath();
@@ -675,6 +682,20 @@ const SNR = {
     },
   ],
   draw: drawSnr,
+  table(v) {
+    const rows = snrCurves(snrView(v));
+    const col = (k, name) => ({ name, values: rows.map(r => r[k]) });
+    return [
+      {
+        caption: t('detW.s.axisSnr'),
+        columns: [
+          col(0, t('detW.s.axisT')),
+          col(1, t('detW.s.axisSnr')),
+          col(2, t('detW.s.t.ideal')),
+        ],
+      },
+    ];
+  },
   readout(v) {
     const a = snrView(v);
     const T = a.terms;
@@ -804,51 +825,50 @@ export function seriesView(v) {
   return out;
 }
 
-function drawSeries(canvas, v) {
-  const s = seriesView(v);
+/** What the series plot draws: the times, the values with their errors, and the best sine at 201 times for the difference. */
+function seriesPlot(s, v) {
   const mode = clamp(v.mode, 0, 3);
-  const y =
-    mode === 0
-      ? s.instrumental.V
-      : mode === 1
-        ? s.instrumental.C1
-        : mode === 2
-          ? s.red.dm
-          : s.red.check;
-  const sig =
-    mode >= 2 ? (mode === 2 ? s.red.dmSigma : s.red.checkSigma) : null;
+  const y = [s.instrumental.V, s.instrumental.C1, s.red.dm, s.red.check][mode];
+  const sig = [null, null, s.red.dmSigma, s.red.checkSigma][mode];
+  const times = s.red.times;
+  const f = s.fit;
+  const end = times[times.length - 1];
+  const sine = Array.from({ length: mode === 2 ? 201 : 0 }, (_, i) => {
+    const arg = (2 * Math.PI * ((i / 200) * end)) / f.period;
+    return [(i / 200) * end, f.c + f.a * Math.sin(arg) + f.b * Math.cos(arg)];
+  });
+  return { mode, y, sig, times, end, sine };
+}
+
+function drawSeries(canvas, v) {
+  const { mode, y, sig, times, end, sine } = seriesPlot(seriesView(v), v);
   const lo = Math.min(...y);
   const hi = Math.max(...y);
   const pad = 0.1 * (hi - lo || 0.05);
-  const t = s.red.times;
   const p = plot(
     canvas,
-    [0, t[t.length - 1]],
+    [0, end],
     [hi + pad, lo - pad],
     ['detW.d.axisT', mode < 2 ? 'detW.d.axisInst' : 'detW.d.axisDiff']
   );
-  for (let i = 0; i < t.length; i++) {
+  for (let i = 0; i < times.length; i++) {
     if (sig) {
       p.g.strokeStyle = p.colors.muted;
       p.g.beginPath();
-      p.g.moveTo(p.X(t[i]), p.Y(y[i] - sig[i]));
-      p.g.lineTo(p.X(t[i]), p.Y(y[i] + sig[i]));
+      p.g.moveTo(p.X(times[i]), p.Y(y[i] - sig[i]));
+      p.g.lineTo(p.X(times[i]), p.Y(y[i] + sig[i]));
       p.g.stroke();
     }
-    dot(p.g, p.X(t[i]), p.Y(y[i]), 3, p.colors.accent);
+    dot(p.g, p.X(times[i]), p.Y(y[i]), 3, p.colors.accent);
   }
-  if (mode === 2) {
-    const f = s.fit;
+  if (sine.length) {
     p.g.strokeStyle = p.colors.warn;
     p.g.lineWidth = 2;
     p.g.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const tt = (i / 200) * t[t.length - 1];
-      const arg = (2 * Math.PI * tt) / f.period;
-      const yy = f.c + f.a * Math.sin(arg) + f.b * Math.cos(arg);
+    sine.forEach(([tt, yy], i) => {
       if (i === 0) p.g.moveTo(p.X(tt), p.Y(yy));
       else p.g.lineTo(p.X(tt), p.Y(yy));
-    }
+    });
     p.g.stroke();
   }
   p.done();
@@ -934,6 +954,30 @@ const DIFF = {
     },
   ],
   draw: drawSeries,
+  table(v) {
+    const { mode, y, sig, times, sine } = seriesPlot(seriesView(v), v);
+    const axisY = t(mode < 2 ? 'detW.d.axisInst' : 'detW.d.axisDiff');
+    const columns = [
+      { name: t('detW.d.axisT'), values: Array.from(times) },
+      { name: axisY, values: Array.from(y) },
+    ];
+    if (sig)
+      columns.push({ name: t('detW.d.t.sigma'), values: Array.from(sig) });
+    return [
+      { caption: t(`detW.d.mode.${mode}`), columns },
+      ...(sine.length
+        ? [
+            {
+              caption: t('detW.d.t.sine'),
+              columns: [
+                { name: t('detW.d.axisT'), values: sine.map(r => r[0]) },
+                { name: axisY, values: sine.map(r => r[1]) },
+              ],
+            },
+          ]
+        : []),
+    ];
+  },
   readout(v) {
     const s = seriesView(v);
     const f = s.fit;

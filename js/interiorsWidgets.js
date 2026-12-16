@@ -249,7 +249,6 @@ const howRow = key => ({ label: t('intW.row.how'), value: t(key) });
 // The polytrope explorer
 // -----------------------------------------------------------------------------
 
-/** The four curves of the polytrope plot: what each reads off a row, its colour, width and dash. */
 const polytropeCurves = f => [
   [r => r.rho / f.star.rhoCentral, c => c.accent, 2.5],
   [r => r.p / f.star.pCentral, c => c.warn, 2],
@@ -257,7 +256,6 @@ const polytropeCurves = f => [
   [r => r.m, c => c.grid, 2],
 ];
 
-/** What the polytrope plot draws: each curve against the radius, the words of its legend. */
 function polytropeTable(v) {
   const f = polytropeView(v);
   const names = t('intW.p.legend').split(' · ');
@@ -465,7 +463,6 @@ const POLYTROPE = {
 // The white-dwarf mass-radius relation
 // -----------------------------------------------------------------------------
 
-/** What the white-dwarf plot draws: every dwarf of the relation, and the reader's own (the readout's). */
 function dwarfTable(v) {
   const f = dwarfView(v);
   const curve = curveFor(f.muE);
@@ -645,7 +642,6 @@ const DWARF = {
 
 const QUANTITY_KEYS = ['L', 'R', 'tau'];
 
-/** What the scaling plot draws as marks: each model star's mass and the quantity (the predicted lines are not listed). */
 function scalingTable(v) {
   const f = scalingView(v);
   return [
