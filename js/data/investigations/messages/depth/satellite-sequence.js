@@ -5,7 +5,7 @@ export default {
   h82zvk:
     '{0} días y {1} radios de Júpiter, {2} millones de km. La tercera ley de Kepler convierte estos dos números en una masa.',
   '1lvddqp':
-    'Elige Ganímedes ({0}) con el muestreo diseñado ({1}), y lee «Período» y «Amplitud».',
+    'Elige Ganímedes ({0}) con el muestreo diseñado ({1}), y lee «Periodo» y «Amplitud».',
   cifiog:
     'Las cuatro ya concuerdan (chi cuadrado {0} con {1} grados de libertad, p = {2}: cuatro lunas comparten una media, lo que deja tres grados de libertad. La prueba se supera cuando el azar por sí solo daría un valor así de grande o mayor más de una vez de cada cien, y aquí lo daría una vez de cada diez, más o menos. Con la corrección desactivada, la misma prueba da {3}, un valor que el azar da una vez de cada once mil, más o menos), y la media, {4} ± {5} millones, está un {6} por ciento por encima del valor de JPL para el planeta: {7} de sus propias incertidumbres. El abultamiento de Júpiter eleva el GM aparente de cada luna en un {8} por ciento para Ío, y mucho menos para Calisto, y las masas de las propias lunas añaden un poco: no se quitan, y caben en lo que queda.',
   '1xxnjml':

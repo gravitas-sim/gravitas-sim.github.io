@@ -2119,13 +2119,6 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
     },
     {
       title: 'Por qué el telescopio pequeño necesita tanto más',
-      feedback: {
-        close:
-          'Cerca. Divide la exposición del telescopio de 0,35 m entre la del de 1,0 m.',
-        'wrong-order-of-magnitude':
-          'Un factor de decenas, no de centenas ni de unos pocos: las dos exposiciones están entre cientos y miles de segundos.',
-        off: 'exposición del telescopio de 0,35 m ÷ exposición del telescopio de 1,0 m.',
-      },
       body: 'El telescopio de 1,0 m recoge 0,785 metros cuadrados de luz; el de 0,35 m, con su obstrucción central, 0,066: 11,9 veces menos. Divide la exposición que necesita el pequeño entre la que pide el mayor.',
       prompt:
         '¿Cuántas veces más tiempo necesita el telescopio de 0,35 m que el de 1,0 m para esta estrella?',
@@ -2174,12 +2167,6 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
     },
     {
       title: 'Cuánto cielo contiene una imagen',
-      feedback: {
-        close: 'Cerca. Divide el área mayor entre la menor.',
-        'wrong-order-of-magnitude':
-          'Cerca de diez, no cien ni uno: los dos campos se diferencian en un factor de unos doce.',
-        off: 'campo de la cámara de 0,35 m en grados cuadrados ÷ campo de la cámara de 1,0 m.',
-      },
       body: 'La cámara del telescopio de 0,35 m ve un campo de 1,9 por 1,2 grados (2,28 grados cuadrados). La cámara del telescopio de 1,0 m ve 26,5 minutos de arco por lado (26,5 ÷ 60 = 0,442 grados; 0,195 grados cuadrados).',
       prompt:
         '¿Cuántas imágenes de la cámara de 1,0 m hacen falta para cubrir el campo de una imagen de la cámara de 0,35 m?',
@@ -2328,13 +2315,6 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_DEEPER_ES = {
   steps: [
     {
       title: 'Luz por campo',
-      feedback: {
-        close:
-          'Cerca. Divide cada campo entre la exposición que tomaste para él, y luego divide la tasa de Rubin entre la del telescopio de 1,0 m.',
-        'wrong-order-of-magnitude':
-          'Miles, no decenas: el cociente de las exposiciones y el cociente de los campos se multiplican.',
-        off: '(campo de Rubin ÷ su exposición) ÷ (campo del de 1,0 m ÷ su exposición).',
-      },
       body: 'Para muchos apuntados, lo que importa es cuánto cielo sondea un telescopio en el tiempo que gasta: el campo que ve de una vez, dividido entre la exposición que necesita un campo. Usa las exposiciones que tomaste para el telescopio de 1,0 m y para Rubin en <em>Una estrella, tres instalaciones</em>. Los campos son los de la biblioteca: Rubin 9,6 grados cuadrados, el telescopio de 1,0 m 0,195.\n\n<em>¿Profundo o ancho?</em> lleva la misma idea a la elección entre un sondeo profundo y uno ancho.',
       prompt:
         '¿Cuántas veces más deprisa sondea el cielo Rubin que el telescopio de 1,0 m, a la misma profundidad?',
@@ -2384,12 +2364,6 @@ export const THE_SKY_BACKGROUND_ES = {
     },
     {
       title: 'El cielo frente a la estrella',
-      feedback: {
-        close:
-          'Cerca. Eleva 10 a 0,4 veces la diferencia entre la estrella y el cielo de todo el círculo.',
-        'wrong-order-of-magnitude': 'Cerca de dieciséis, no cien ni tres.',
-        off: '10^(0,4 × (magnitud de la estrella − magnitud del cielo en la abertura)); el cielo en la abertura es el brillo superficial menos 2,5 × log₁₀(área).',
-      },
       body: 'El planificador mide una estrella en un círculo cuyo radio es el control <strong>Radio de la apertura</strong> por el seeing. Lee el brillo del cielo (magnitudes por segundo de arco cuadrado) y el seeing en la fila «De la biblioteca de instrumentos», y el radio de la apertura en el control. La estrella es de magnitud 23.\n\nUna magnitud por segundo de arco cuadrado es el brillo de un segundo de arco cuadrado; el círculo entero contiene más.',
       prompt:
         '¿Cuántas veces más luz da el cielo dentro de la abertura que la estrella?',
@@ -2437,11 +2411,6 @@ export const THE_SKY_BACKGROUND_ES = {
     },
     {
       title: 'Tres magnitudes',
-      feedback: {
-        close: 'Cerca. Exposición total nueva ÷ 79,8.',
-        'wrong-order-of-magnitude': 'Más de diez veces, menos de cien.',
-        off: 'exposición con el cielo 3 magnitudes más brillante ÷ exposición con el cielo oscuro.',
-      },
       body: 'Pon <strong>Cielo más brillante en</strong> en <strong>3</strong>, el cielo de un lugar 16 veces más brillante que un sitio oscuro, y lee la exposición total.',
       prompt:
         '¿Cuántas veces mayor es la exposición que con el cielo oscuro (79,8 segundos)?',
@@ -2500,11 +2469,6 @@ export const THE_SKY_BACKGROUND_ES = {
     },
     {
       title: 'El cielo es más brillante en el rojo',
-      feedback: {
-        close: 'Cerca. El cielo más brillante tiene la magnitud más pequeña.',
-        'wrong-order-of-magnitude': 'Un factor de unos cinco.',
-        off: '10 elevado a 0,4 veces la diferencia de las dos magnitudes.',
-      },
       body: 'El brillo propio del aire es más intenso a longitudes de onda mayores. Elige <strong>Rubin, g</strong> y luego <strong>Rubin, i</strong>, y lee el brillo del cielo, en magnitudes por segundo de arco cuadrado, en la fila «De la biblioteca de instrumentos» de cada una.',
       prompt:
         '¿Cuántas veces más luz da un segundo de arco cuadrado de cielo en i que en g?',
@@ -2724,12 +2688,6 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
     },
     {
       title: 'Un plan supone noches despejadas',
-      feedback: {
-        close: 'Cerca. (previstas − ejecutadas) ÷ previstas, en porcentaje.',
-        'wrong-order-of-magnitude':
-          'Decenas por ciento, no unos pocos ni todas.',
-        off: 'visitas perdidas ÷ visitas previstas, × 100.',
-      },
       body: 'Un plan para una noche no dice nada de las nubes. El <strong>planificador de estrategia</strong> de las investigaciones de estrategia de observación reparte tres visitas por noche en una quincena y saca el tiempo de una cadena declarada (el 60 por ciento de las noches despejadas, con persistencia). Lee su fila <strong>Visitas</strong>: cuántas visitas se ejecutaron de cuántas planificadas.',
       prompt:
         '¿Qué parte de las visitas planificadas se llevó el tiempo, en por ciento?',
@@ -2840,11 +2798,6 @@ export const A_NIGHT_AT_THE_TELESCOPE_DEEPER_ES = {
   steps: [
     {
       title: 'El mismo plan con una Luna brillante',
-      feedback: {
-        close: 'Cerca. La nueva exposición total ÷ 59,3.',
-        'wrong-order-of-magnitude': 'Cerca de dos, no seis ni uno.',
-        off: 'exposición con el cielo más brillante ÷ 59,3.',
-      },
       body: 'Supón que la Luna estuviera sobre el horizonte y hiciera el cielo <strong>2 magnitudes</strong> más brillante (pon <strong>Cielo más brillante en</strong> en 2: un desplazamiento de ejercicio, no un modelo de luz lunar). Lee la nueva exposición total.',
       prompt:
         '¿Cuántas veces mayor es la exposición que con el cielo oscuro (59,3 segundos)?',
@@ -2854,11 +2807,6 @@ export const A_NIGHT_AT_THE_TELESCOPE_DEEPER_ES = {
     },
     {
       title: 'Dividir la exposición',
-      feedback: {
-        close: 'Cerca. Divide el nuevo total entre 59,3.',
-        'wrong-order-of-magnitude': 'Un poco más de uno, no dos.',
-        off: 'exposición de dos fotogramas ÷ exposición de uno.',
-      },
       body: 'Devuelve el cielo a oscuro y pon el número de <strong>exposiciones</strong> en 2 (un telescopio puede no poder tomar una sola imagen larga). Lee el total.',
       prompt:
         '¿Cuántas veces mayor es el total que con una exposición (59,3 segundos)?',
@@ -2886,11 +2834,6 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
     },
     {
       title: 'Paso 2: la incertidumbre de una magnitud',
-      feedback: {
-        close: 'Cerca. 1,0857 ÷ la señal a ruido.',
-        'wrong-order-of-magnitude': 'Un par de centésimas de magnitud.',
-        off: '1,0857 ÷ 49,45.',
-      },
       body: 'La fila <strong>Predicho para la abertura de la propia imagen</strong> del planificador da los electrones de la estrella, su ruido y la señal a ruido. Una incertidumbre fraccionaria del flujo δF ÷ F es una incertidumbre en la magnitud de 2,5 ÷ ln 10 = 1,0857 veces eso. La incertidumbre fraccionaria es la inversa de la señal a ruido.',
       prompt:
         '¿Cuál es la incertidumbre de una sigma de la magnitud instrumental, con la señal a ruido predicha del planificador, en magnitudes?',
@@ -2900,12 +2843,6 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
     },
     {
       title: 'Paso 3: de electrones a una magnitud',
-      feedback: {
-        close: 'Cerca. Recuerda las 0,02 magnitudes que añadió el aire.',
-        'wrong-order-of-magnitude':
-          'Una estrella débil: una estrella de magnitud 0 da mil millones de electrones por segundo, y esta da unos cien.',
-        off: '−2,5 log₁₀(tasa ÷ punto cero), menos la extinción.',
-      },
       body: 'La exposición fue de 59,3 segundos, así que la estrella entregó 5101 ÷ 59,3 = 86,0 electrones por segundo. Una estrella de magnitud 0 da, en esta configuración, <strong>3,50 × 10⁹</strong> electrones por segundo en el cenit (la abertura de 1,0 m a través de V con el rendimiento aportado). La magnitud observada es −2,5 log₁₀ del cociente. Con una masa de aire de 1,1 el aire ha atenuado la estrella 0,2 × 0,1 = 0,02 magnitudes, que se restituyen.',
       prompt: '¿Qué magnitud da la traza para la estrella?',
       hints: [
@@ -2925,11 +2862,6 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
     },
     {
       title: 'Paso 5: el total',
-      feedback: {
-        close: 'Cerca. Eleva al cuadrado, suma, saca la raíz.',
-        'wrong-order-of-magnitude': 'Unas dos centésimas de magnitud.',
-        off: '√(0,02195² + 0,008²).',
-      },
       body: 'Dos incertidumbres independientes: el término de fotones de la estrella del paso 2 y el de la calibración del paso 4.',
       prompt:
         '¿Cuál es la incertidumbre total de una sigma de la magnitud calibrada?',

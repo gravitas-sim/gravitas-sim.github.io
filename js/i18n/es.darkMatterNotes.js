@@ -21,7 +21,7 @@ export const ES_DARKMATTERNOTES = {
   'dmW.noteDiscAndHalo':
     'Disco más halo. El disco aporta la curva interior, el halo aporta la exterior, y entre los dos se ajustan. No hay versión de esto sin el halo.',
   'dmW.noteFitTarget':
-    'Los puntos rosas con barras de error son una curva de rotación construida a partir de los parámetros publicados de NGC 3198, con una dispersión fija añadida para que el ajuste tenga una respuesta correcta. Tu tarea es reproducirlos. El disco es lo que puedes ver; el halo, lo que no. Prueba primero el disco solo.',
+    'Los puntos rosas con barras de error son una curva de rotación construida a partir de los parámetros publicados de NGC 3198, con una dispersión fija añadida para que el ajuste tenga una respuesta correcta. Tu objetivo es reproducirlos. El disco es lo que puedes ver; el halo, lo que no. Prueba primero el disco solo.',
   'dmW.noteCircularStar':
     'Una estrella lanzada en una órbita circular a la velocidad que le da una galaxia real. El anillo discontinuo es de donde partió. Apaga el halo mientras corre.',
   'dmW.noteNoHaloStar':

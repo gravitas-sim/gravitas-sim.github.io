@@ -69,9 +69,9 @@ export const ES_INFERENCE = {
   'obs.fit.refuse.tooManyEvaluations':
     'Harían falta unas {evaluations} evaluaciones del modelo, más de las que se piden a este dispositivo ({max}). Fija algunos parámetros o deja fuera los perfiles.',
   'obs.fit.refuse.periodRangeTooWide':
-    'El intervalo de períodos requiere unos {trials} períodos de prueba; redúcelo (como máximo {max}).',
+    'El intervalo de periodos requiere unos {trials} periodos de prueba; redúcelo (como máximo {max}).',
   'obs.fit.refuse.tooSlow':
-    'Tardaría unos {seconds} s en este dispositivo, más de lo que se le pide ({max} s como máximo). Fija algunos parámetros, reduce el intervalo de períodos o deja fuera los perfiles.',
+    'Tardaría unos {seconds} s en este dispositivo, más de lo que se le pide ({max} s como máximo). Fija algunos parámetros, reduce el intervalo de periodos o deja fuera los perfiles.',
   'obs.fit.estimate':
     'Unos {seconds} s en este dispositivo, y hasta {most} s si el ajuste converge despacio: {evaluations} evaluaciones del modelo sobre {rows} filas.',
   'obs.fit.res.caption':
@@ -124,9 +124,9 @@ export const ES_INFERENCE = {
   'obs.fit.warn.noExposure':
     'No se indica exposición, así que cada punto se modela como un instante.',
   'obs.fit.warn.timeUnitAssumed':
-    'La columna de tiempo no indica una unidad de tiempo, así que la búsqueda del período la tomó en días.',
+    'La columna de tiempo no indica una unidad de tiempo, así que la búsqueda del periodo la tomó en días.',
   'obs.fit.eb.tc': 'Tiempo de conjunción primaria',
-  'obs.fit.eb.P': 'Período',
+  'obs.fit.eb.P': 'Periodo',
   'obs.fit.eb.rsum': 'Suma de radios sobre la órbita, (R1+R2)/a',
   'obs.fit.eb.k': 'Cociente de radios R2/R1',
   'obs.fit.eb.inc': 'Inclinación',
@@ -145,7 +145,7 @@ export const ES_INFERENCE = {
   'obs.fit.ld1': 'Oscurecimiento del limbo u1, ambas estrellas',
   'obs.fit.ld2': 'Oscurecimiento del limbo u2, ambas estrellas',
   'obs.fit.param.t0': 'Instante de mitad de tránsito',
-  'obs.fit.param.P': 'Período',
+  'obs.fit.param.P': 'Periodo',
   'obs.fit.param.k': 'Cociente de radios Rp/R*',
   'obs.fit.param.aRs': 'Distancia escalada a/R*',
   'obs.fit.param.b': 'Parámetro de impacto',

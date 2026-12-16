@@ -47,11 +47,11 @@ export default {
     },
     'the-same-question-for-planets': {
       title: 'La misma pregunta para planetas',
-      body: 'El panel de abajo contiene un sondeo sintético de planetas. Eliges una casilla de radio del planeta y una de período orbital, y lista los planetas hallados en esa casilla y cuántos de ese tipo podía haber hallado el sondeo. Un sondeo de planetas tiene el mismo problema con dos causas más de fallo. Un planeta solo se ve si su órbita cruza nuestra línea de visión, que es cuestión de geometría y es más raro cuanto más ancha es la órbita, y solo si la búsqueda saca su caída del ruido de la estrella, que depende de la estrella y de cuántos tránsitos contiene su duración. La completitud de una casilla es las dos probabilidades multiplicadas y sumadas sobre las estrellas, y una tasa es los listados divididos entre ella, que es la corrección de la segunda investigación hecha para planetas. El sondeo es de 2000 estrellas.',
+      body: 'El panel de abajo contiene un sondeo sintético de planetas. Eliges una casilla de radio del planeta y una de periodo orbital, y lista los planetas hallados en esa casilla y cuántos de ese tipo podía haber hallado el sondeo. Un sondeo de planetas tiene el mismo problema con dos causas más de fallo. Un planeta solo se ve si su órbita cruza nuestra línea de visión, que es cuestión de geometría y es más raro cuanto más ancha es la órbita, y solo si la búsqueda saca su caída del ruido de la estrella, que depende de la estrella y de cuántos tránsitos contiene su duración. La completitud de una casilla es las dos probabilidades multiplicadas y sumadas sobre las estrellas, y una tasa es los listados divididos entre ella, que es la corrección de la segunda investigación hecha para planetas. El sondeo es de 2000 estrellas.',
     },
     'what-the-count-becomes': {
       title: 'En qué se convierte la cuenta',
-      body: 'La casilla de 1 a 2 radios terrestres y 8 a 16 días lista 10 planetas, y el sondeo lista 82 planetas por cada planeta por estrella ahí. Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de período</strong> en 128 a 256 para ver una casilla que el sondeo apenas podía ver.',
+      body: 'La casilla de 1 a 2 radios terrestres y 8 a 16 días lista 10 planetas, y el sondeo lista 82 planetas por cada planeta por estrella ahí. Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de periodo</strong> en 128 a 256 para ver una casilla que el sondeo apenas podía ver.',
       prompt:
         '¿Qué necesita un sondeo de planetas que no necesitaba uno de estrellas?',
       options: [

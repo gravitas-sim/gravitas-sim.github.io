@@ -112,7 +112,7 @@ export default {
       ],
       feedback: {
         close: 'Cerca. Resta primero los recíprocos y solo después invierte.',
-        off: 'El período sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos períodos.',
+        off: 'El periodo sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos periodos.',
       },
       title: '¿Cada cuánto alcanza la Tierra a Marte?',
       body: 'Usa tus dos periodos medidos en 1/S = 1/P₁ − 1/P₂, con P₁ el más corto. Trabaja en días.',
@@ -398,7 +398,7 @@ export default {
       ],
       feedback: {
         close: 'Cerca. Resta primero los recíprocos y solo después invierte.',
-        off: 'El período sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos períodos.',
+        off: 'El periodo sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos periodos.',
       },
       misconceptions: [
         {

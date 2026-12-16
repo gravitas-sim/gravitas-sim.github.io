@@ -51,7 +51,10 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
       title: 'Dónde la parte de la estrella llega a la mitad',
       body: `La incertidumbre de la densidad tiene dos fuentes: los datos propios del planeta (el tránsito y las velocidades) y la masa y el radio declarados de la estrella. El panel se abre con la estrella tomada como exacta, así que solo cuentan los datos. Sube juntas la <strong>incertidumbre de la masa</strong> y la <strong>incertidumbre del radio</strong> de la estrella, un paso cada vez, y mira la parte de la varianza de la densidad que es de la estrella. Busca el ajuste en el que la parte de la estrella se acerca más a la de los datos, que es una mitad.`,
       fields: [
-        { label: 'La incertidumbre de la estrella (masa y radio puestos a ella) donde su parte se acerca más a la mitad' },
+        {
+          label:
+            'La incertidumbre de la estrella (masa y radio puestos a ella) donde su parte se acerca más a la mitad',
+        },
       ],
     },
     'record-density': {
@@ -157,7 +160,8 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
     'place-among-the-planets': {
       title: 'Dónde está entre los planetas',
       body: `Busca el punto del Júpiter caliente sintético y su caja entre los puntos verdes de los planetas del Sistema Solar, y lee su fila <em>Densidad</em> frente a las líneas. <em>¿De qué está hecho?</em> lee qué dice una densidad sobre la composición; aquí la pregunta es dónde pone a este planeta entre los planetas que conocemos.`,
-      prompt: '¿Qué afirmación apoya su lugar entre los planetas del Sistema Solar?',
+      prompt:
+        '¿Qué afirmación apoya su lugar entre los planetas del Sistema Solar?',
       options: [
         'Su densidad media está por debajo de la de cualquier planeta del Sistema Solar, la de Saturno incluida: es un tipo de planeta que el Sistema Solar no tiene',
         'Es un gemelo de Júpiter, porque tiene casi la misma masa',
@@ -204,8 +208,9 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
     },
     'truth-beside-the-count': {
       title: 'El listado junto a la verdad',
-      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de período orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
-      prompt: '¿Qué muestran las cuatro casillas sobre el listado de un sondeo?',
+      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de periodo orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
+      prompt:
+        '¿Qué muestran las cuatro casillas sobre el listado de un sondeo?',
       options: [
         'El listado es una medida razonable de la verdad donde el sondeo buscó a fondo y una mala donde apenas podía ver: la casilla de planetas pequeños en los periodos más largos es la más lejana de la verdad',
         'El listado coincide con la verdad en todas las casillas, porque un sondeo lista todos los planetas que hay',

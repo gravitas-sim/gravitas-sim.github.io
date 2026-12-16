@@ -122,13 +122,13 @@ export default {
     },
     'why-it-failed': {
       hints: [
-        'Divide el tiempo entre mediciones por el período orbital.',
+        'Divide el tiempo entre mediciones por el periodo orbital.',
         'Ambos están en días. Cuenta las órbitas completas que caben; lo que sobra es una fracción de órbita.',
       ],
       feedback: {
         close:
           'Cerca. Los dos tiempos son casi iguales: ¿a qué número entero de órbitas se redondea su cociente?',
-        off: 'Divide el intervalo entre mediciones por el período, en la misma unidad.',
+        off: 'Divide el intervalo entre mediciones por el periodo, en la misma unidad.',
       },
       title: 'Por qué falló',
       body: 'El periodo orbital del planeta es de 3,5247 días. El calendario B toma una medida cada 3,52 días.',
@@ -237,10 +237,16 @@ export default {
       body: `Una profundidad es solo la mitad de la pregunta. La otra mitad es
              todo lo demás que hace oscilar el brillo medido de una estrella, y
              este instrumento lo pone todo uno al lado del otro.
-             \n\nEmpieza con un caso real del extremo fácil: un Júpiter caliente
-             de los que Kepler estuvo mirando cuatro años. 6.400 partes por
-             millón de profundidad, un tránsito de cuatro horas, y seiscientos de
-             ellos.
+             \n\nEmpieza con un caso real del extremo fácil: HAT-P-7 b, un Júpiter
+             caliente que Kepler estuvo mirando cuatro años. La profundidad
+             medida es de <strong>5900 partes por millón</strong>, el tránsito
+             dura unas cuatro horas, y hubo seiscientos de ellos.
+             \n\nTres términos de ruido, y se comportan de manera distinta. El
+             ruido blanco es independiente de un punto al siguiente. El segundo
+             está correlacionado dentro de un mismo tránsito, pero es
+             independiente de un tránsito al siguiente. El tercero está ligado a
+             la propia observación y no baja nunca al promediar. Cuál es cuál
+             lo decide todo lo que sigue.
              \n\nLas barras de la izquierda son las contribuciones al ruido. La
              línea verde es la profundidad. El panel de la derecha es el aspecto
              que tendría de verdad la curva de luz plegada.`,
@@ -249,16 +255,16 @@ export default {
         note: 'El control de ruido blanco es la dispersión de un intervalo de una hora, y baja como la raíz cuadrada del tiempo total en tránsito. El segundo término baja como la raíz cuadrada del número de tránsitos, no del tiempo. El tercero no baja en absoluto. La profundidad y la duración son medidas; los tres números de ruido son ilustrativos.',
       },
       checklist: [
-        'Lee la cifra de profundidad sobre ruido bajo la curva de luz: unas 355',
+        'Lee la cifra de profundidad sobre ruido bajo la curva de luz: unas 587',
         'Fíjate en lo lejos que queda la línea verde de profundidad respecto de cada barra de ruido',
         'Arrastra el número de tránsitos de 600 a 1 y mira qué le pasa al cociente',
-        'Ahora vuelve a subirlo por encima de 600 y fíjate en lo poco que mejora',
+        'Ahora vuelve a subirlo por encima de 600 y fíjate en lo poco que mejora, y lee la fila del suelo persistente para ver por qué',
       ],
-      tip: 'Un cociente de 355 no es una detección marginal que se discuta. Este es el régimen en el que las preguntas interesantes son sobre el planeta y no sobre si existe.',
+      tip: 'Un cociente de 587 no es una detección marginal que se discuta. Este es el régimen en el que las preguntas interesantes son sobre el planeta y no sobre si existe. Casi todo el ruido que queda aquí es el término persistente, y por eso más tránsitos dejaron de comprar nada.',
     },
     'the-same-planet-from-the-ground': {
       title: 'El mismo planeta, desde tierra',
-      body: `Coge ese planeta idéntico -misma estrella, mismas 6.400 ppm de
+      body: `Coge ese planeta idéntico -misma estrella, mismas 5900 ppm de
              profundidad, mismo tránsito de cuatro horas- y obsérvalo con un buen
              telescopio pequeño desde la superficie de la Tierra en vez de desde
              el espacio.
@@ -266,19 +272,19 @@ export default {
              pone atravesando masas de aire cambiantes, y el detector se calienta
              y se enfría a lo largo de la noche.`,
       prompt:
-        'Observando el mismo tránsito de 6.400 ppm desde tierra en vez de desde el espacio, esperas que la profundidad sobre ruido caiga de 355 a aproximadamente:',
+        'Observando el mismo tránsito de 5900 ppm desde tierra, durante tres noches, en vez de desde el espacio, esperas que la profundidad sobre ruido caiga de 587 a aproximadamente:',
       options: [
         '250: la atmósfera cuesta algo, pero no mucho',
         '100: una penalización seria, y aun así una detección fácil',
-        '2,5: de la certeza a la discusión',
+        '4: de la certeza a la discusión',
         '0,1: completamente invisible',
       ],
-      because: `Unas 2,5, que es un factor de ciento cuarenta. El planeta no ha
-                cambiado, ni tampoco su profundidad; lo que ha cambiado es un
-                suelo por debajo de la medida que ninguna cantidad de paciencia
-                elimina. Los sondeos desde tierra sí encontraron Júpiteres
-                calientes, pero tuvieron que observar miles de estrellas durante
-                años para lograrlo, y esta es la razón.`,
+      because: `Unas 4, que es un factor de ciento cincuenta. El planeta no ha
+                cambiado, ni tampoco su profundidad; lo que ha cambiado es que
+                la deriva de la atmósfera de una noche a otra es ahora el
+                término mayor del presupuesto. Tres noches no son muchas, sin
+                embargo: la pantalla siguiente pregunta qué pasa con trescientas,
+                y la respuesta no es la que daba esta investigación antes.`,
     },
     'the-floor': {
       title: '¿Hasta dónde llega la paciencia?',
@@ -426,15 +432,16 @@ export default {
     },
     'what-would-it-take': {
       title: '¿Qué haría falta?',
-      body: `La gemela de la Tierra se queda en 0,54 -la caída es más o menos la
-             mitad de la incertidumbre que la mide- y cien veces más observación
-             la lleva a 1,2 y no más allá.`,
+      body: `La gemela de la Tierra se queda en 0,6 -la caída es menor que la
+             incertidumbre que la mide-. Cien veces más observación la lleva a
+             2,5, y su techo -lo que alcanzaría una observación ilimitada- es
+             2,8. No es cero, y tampoco es una detección.`,
       prompt:
         'Para convertir eso en una detección, lo que de verdad tendría que cambiar es:',
       options: [
         'Más tránsitos, hasta que gane la ley de la raíz cuadrada',
         'Un tránsito más largo, para que cada evento aporte más datos',
-        'Un suelo de ruido correlacionado más bajo: un instrumento más estable, o una estrella más tranquila',
+        'Un suelo persistente más bajo: un instrumento más estable, o un sistemático mejor caracterizado',
         'Nada: un tránsito de 84 ppm está por debajo de cualquier medida posible',
       ],
       because: `El suelo persistente. Es lo que limita esta medida por mucho que se
@@ -449,7 +456,7 @@ export default {
     },
     'what-you-decided-before-you': {
       title: 'Lo que decidiste antes de mirar',
-      body: 'Dos métodos, y la misma investigación dos veces.\n\nDoce medidas. Un instrumento. Un planeta, que estuvo ahí todo el tiempo.\n\nEl calendario A estableció, más allá de toda duda razonable, que la velocidad de esta estrella no es constante, a lo largo de un ciclo que muestreó de principio a fin. Eso no es lo mismo que haber detectado un planeta: es la prueba sobre la que un planeta pasa a ser, con diferencia, la mejor explicación, una vez que se demuestra que la variación se repite con un periodo definido y se descartan las demás causas.\n\nEl calendario B, con once veces el intervalo total y ni una medida menos, no pudo establecer ni siquiera eso. No está vacío: acota cuán grande pudo ser la oscilación de velocidad de la estrella en las dos fases que llegó a visitar, y esa es una restricción real aunque estrecha. Lo que no puede es decir nada sobre las otras ocho décimas del ciclo, que es donde vive este planeta.\n\nNinguno de los dos resultados es un fallo de los datos. Ambos se decidieron meses antes, cuando alguien escribió una cadencia. El calendario de observación forma parte del experimento y, como el resto del experimento, puede diseñarse bien o mal antes de que llegue un solo fotón.\n\nLa mitad de los tránsitos hizo el mismo planteamiento con otro mando. Un planeta, una profundidad, y una detección a 355 sigmas o una discusión a 2,5 dependiendo por completo de lo que hubiera por debajo de la medida. Y mientras que el fallo de la velocidad radial podía repararse observando de otra manera, el fotométrico en general no: pasado el suelo de ruido correlacionado, más noches compran más datos con la misma precisión y nada más. Una gemela de la Tierra no es indetectable en principio: es indetectable con ese instrumento, alrededor de esa estrella, y mejorar cualquiera de las tres cosas es un proyecto distinto de tener paciencia.\n\nQue es el resumen honesto de las dos mitades. La pregunta \u00ab¿puedes detectar este planeta?\u00bb nunca trata solo del planeta.',
+      body: 'Dos métodos, y la misma investigación dos veces.\n\nDoce medidas. Un instrumento. Un planeta, que estuvo ahí todo el tiempo.\n\nEl calendario A estableció, más allá de toda duda razonable, que la velocidad de esta estrella no es constante, a lo largo de un ciclo que muestreó de principio a fin. Eso no es lo mismo que haber detectado un planeta: es la prueba sobre la que un planeta pasa a ser, con diferencia, la mejor explicación, una vez que se demuestra que la variación se repite con un periodo definido y se descartan las demás causas.\n\nEl calendario B, con once veces el intervalo total y ni una medida menos, no pudo establecer ni siquiera eso. No está vacío: acota cuán grande pudo ser la oscilación de velocidad de la estrella en las dos fases que llegó a visitar, y esa es una restricción real aunque estrecha. Lo que no puede es decir nada sobre las otras ocho décimas del ciclo, que es donde vive este planeta.\n\nNinguno de los dos resultados es un fallo de los datos. Ambos se decidieron meses antes, cuando alguien escribió una cadencia. El calendario de observación forma parte del experimento y, como el resto del experimento, puede diseñarse bien o mal antes de que llegue un solo fotón.\n\nLa mitad de los tránsitos hizo el mismo planteamiento con otro mando. Un planeta, una profundidad, y una detección a 587 sigmas o una discusión a 4 dependiendo por completo de lo que hubiera por debajo de la medida. Y mientras que el fallo de la velocidad radial podía repararse observando de otra manera, el fotométrico en general no: pasado el suelo de ruido correlacionado, más noches compran más datos con la misma precisión y nada más. Una gemela de la Tierra no es indetectable en principio: es indetectable con ese instrumento, alrededor de esa estrella, y mejorar cualquiera de las tres cosas es un proyecto distinto de tener paciencia.\n\nQue es el resumen honesto de las dos mitades. La pregunta \u00ab¿puedes detectar este planeta?\u00bb nunca trata solo del planeta.',
       tip: 'Los sondeos reales se protegen del fallo de la velocidad radial con espaciados deliberadamente irregulares, varias longitudes geográficas y comprobando cualquier periodo candidato frente a la cadencia que lo encontró. Del fotométrico se protegen yendo al espacio, eligiendo estrellas tranquilas y modelando el ruido correlacionado en vez de fingir que se promediará solo.',
     },
   },

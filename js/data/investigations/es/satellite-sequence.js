@@ -8,9 +8,9 @@ export const WEIGHING_JUPITER = {
     'Cuatro lunas, un ritmo de observación que puede medirlas y la tercera ley de Kepler',
   objectives: [
     'Identificar las cuatro lunas galileanas noche tras noche, con las efemérides como comprobación, y leer a qué distancia de Júpiter está cada una',
-    'Hallar el período y el radio de órbita de una luna a partir de una sinusoide ajustada a sus distancias en el tiempo',
-    'Decir por qué una imagen por noche no puede dar el período de Ío, y qué muestreo sí puede',
-    'Convertir un período y un radio en la masa de Júpiter con la tercera ley de Kepler, y decir qué incluye la incertidumbre',
+    'Hallar el periodo y el radio de órbita de una luna a partir de una sinusoide ajustada a sus distancias en el tiempo',
+    'Decir por qué una imagen por noche no puede dar el periodo de Ío, y qué muestreo sí puede',
+    'Convertir un periodo y un radio en la masa de Júpiter con la tercera ley de Kepler, y decir qué incluye la incertidumbre',
   ],
   steps: [
     {
@@ -42,44 +42,44 @@ export const WEIGHING_JUPITER = {
       ],
     },
     {
-      title: 'El período de Ío y su distancia',
-      body: 'Cada imagen da una distancia medida para cada luna. El instrumento las ha reunido: la distancia de Ío a Júpiter frente al tiempo, con la sinusoide que mejor se ajusta. Deja el muestreo en <strong>1</strong>, la secuencia diseñada, y lee el <strong>período</strong> de Ío en días y su <strong>amplitud</strong> en radios de Júpiter. La amplitud es la mayor distancia de Ío a Júpiter, que para una órbita circular vista de canto es el radio de la órbita.',
+      title: 'El periodo de Ío y su distancia',
+      body: 'Cada imagen da una distancia medida para cada luna. El instrumento las ha reunido: la distancia de Ío a Júpiter frente al tiempo, con la sinusoide que mejor se ajusta. Deja el muestreo en <strong>1</strong>, la secuencia diseñada, y lee el <strong>periodo</strong> de Ío en días y su <strong>amplitud</strong> en radios de Júpiter. La amplitud es la mayor distancia de Ío a Júpiter, que para una órbita circular vista de canto es el radio de la órbita.',
       fields: [
-        { label: 'Período de Ío' },
+        { label: 'Periodo de Ío' },
         { label: 'Radio de la órbita de Ío' },
       ],
     },
     {
       title: '¿Y si tuvieras una imagen por noche?',
-      body: 'La mayoría de quienes observan Júpiter toman una imagen por noche, a la misma hora. Ío da la vuelta en 1,77 días. Toma solo las 30 imágenes de una por noche y pide el período de Ío.',
+      body: 'La mayoría de quienes observan Júpiter toman una imagen por noche, a la misma hora. Ío da la vuelta en 1,77 días. Toma solo las 30 imágenes de una por noche y pide el periodo de Ío.',
       prompt:
-        'El período hallado para Ío con imágenes de una por noche sería&hellip;',
+        'El periodo hallado para Ío con imágenes de una por noche sería&hellip;',
       options: [
         'unos 1,77 días, el verdadero',
         'unos 0,9 días, la mitad del verdadero',
         'unos 2,3 días',
-        'ningún período: los puntos se dispersarían',
+        'ningún periodo: los puntos se dispersarían',
       ],
       hints: [
         'Calcula qué fracción de su órbita completa Ío entre la imagen de una noche y la de la siguiente. ¿Qué movimiento parecen darle solo las imágenes?',
       ],
       because:
-        'Unos 2,3 días. Una imagen cada día ve la luna a 0,565 vueltas al día como si diera 1 − 0,565 = 0,435 vueltas al día, un período de 2,30 días, y nada en las imágenes dice cuál es el correcto. El paso siguiente lo muestra.',
+        'Unos 2,3 días. Una imagen cada día ve la luna a 0,565 vueltas al día como si diera 1 − 0,565 = 0,435 vueltas al día, un periodo de 2,30 días, y nada en las imágenes dice cuál es el correcto. El paso siguiente lo muestra.',
     },
     {
       title: 'Ío con una imagen por noche',
-      body: 'Pon el muestreo en <strong>0</strong>: una vez por noche, con los períodos buscados mayores de 2 días. Lee el período de Ío.',
-      fields: [{ label: 'Período de Ío con imágenes de una por noche' }],
+      body: 'Pon el muestreo en <strong>0</strong>: una vez por noche, con los periodos buscados mayores de 2 días. Lee el periodo de Ío.',
+      fields: [{ label: 'Periodo de Ío con imágenes de una por noche' }],
     },
     {
       title: 'Lo que dio una imagen por noche',
       compare:
-        'Pon el período que leíste con las imágenes de una por noche junto al que predijiste, y junto a los 1,77 días de las imágenes horarias.',
-      body: 'Entre la imagen de una noche y la de la siguiente, Ío da 0,565 de una órbita. Imágenes separadas un día no pueden distinguir eso de que Ío gire en sentido contrario 1 &minus; 0,565 = 0,435 de una órbita al día, que es un período de 2,30 días, el que halló el ajuste. El ajuste es limpio, y un ajuste limpio no comprueba que el período sea el de Ío: nada en estas imágenes dice cuál es el correcto. Europa, Ganímedes y Calisto tardan más de dos días en dar la vuelta, así que el mismo muestreo acierta con sus períodos. Solo las imágenes horarias, que ven moverse a Ío dentro de una noche, distinguen el alias de la luna.',
+        'Pon el periodo que leíste con las imágenes de una por noche junto al que predijiste, y junto a los 1,77 días de las imágenes horarias.',
+      body: 'Entre la imagen de una noche y la de la siguiente, Ío da 0,565 de una órbita. Imágenes separadas un día no pueden distinguir eso de que Ío gire en sentido contrario 1 &minus; 0,565 = 0,435 de una órbita al día, que es un periodo de 2,30 días, el que halló el ajuste. El ajuste es limpio, y un ajuste limpio no comprueba que el periodo sea el de Ío: nada en estas imágenes dice cuál es el correcto. Europa, Ganímedes y Calisto tardan más de dos días en dar la vuelta, así que el mismo muestreo acierta con sus periodos. Solo las imágenes horarias, que ven moverse a Ío dentro de una noche, distinguen el alias de la luna.',
     },
     {
       title: 'Lo que has deducido',
-      body: 'Identificaste las lunas con las efemérides como comprobación, viste a Ganímedes moverse 0,9 radios de Júpiter en dos horas y ajustaste Ío: 1,77 días a 5,9 radios de Júpiter. Y viste por qué importa el ritmo de observación: muestreado una vez por noche, Ío da una respuesta limpia, 2,3 días, que es falsa. Las noches horarias son lo que hace medible a Ío. Las imágenes eran sintéticas, hechas con las posiciones reales de las lunas; una noche real añadiría nubes, deriva y píxeles malos. Los pasos más profundos pesan Júpiter con estos períodos y radios.',
+      body: 'Identificaste las lunas con las efemérides como comprobación, viste a Ganímedes moverse 0,9 radios de Júpiter en dos horas y ajustaste Ío: 1,77 días a 5,9 radios de Júpiter. Y viste por qué importa el ritmo de observación: muestreado una vez por noche, Ío da una respuesta limpia, 2,3 días, que es falsa. Las noches horarias son lo que hace medible a Ío. Las imágenes eran sintéticas, hechas con las posiciones reales de las lunas; una noche real añadiría nubes, deriva y píxeles malos. Los pasos más profundos pesan Júpiter con estos periodos y radios.',
     },
   ],
 };

@@ -253,7 +253,7 @@ export const THE_TURNING_SUN = {
     'Catorce días de imágenes, un grupo de manchas seguido a través del disco y la rotación del Sol a partir de él',
   objectives: [
     'Leer la latitud y la longitud de una mancha en una imagen del Sol, con la incertidumbre de colocarla, y decir por qué una cerca del borde se lee peor',
-    'Seguir un grupo de manchas durante días hasta una velocidad y un período de rotación, y corregirlo por el movimiento propio de la Tierra',
+    'Seguir un grupo de manchas durante días hasta una velocidad y un periodo de rotación, y corregirlo por el movimiento propio de la Tierra',
     'Decir qué es una mancha solar y por qué las manchas a distintas latitudes giran a distinta velocidad',
     'Decir qué pueden y qué no pueden mostrar dos grupos sobre cómo gira el Sol, y por qué dos latitudes no pueden fijar tres coeficientes',
   ],
@@ -299,17 +299,17 @@ export const THE_TURNING_SUN = {
     },
     'track-the-group': {
       title: 'El seguimiento completo',
-      body: 'Elige <strong>G1</strong> con el primer día 1 y el último día 9. El segundo instrumento toma todas las marcas de G1 que no están demasiado cerca del borde (seis días) y ajusta una recta a la longitud frente al tiempo. Lee la <strong>velocidad sinódica</strong>, la velocidad vista desde la Tierra, con su incertidumbre, y el <strong>período sinódico</strong>: lo que tarda una vuelta de 360 grados a esa velocidad.',
+      body: 'Elige <strong>G1</strong> con el primer día 1 y el último día 9. El segundo instrumento toma todas las marcas de G1 que no están demasiado cerca del borde (seis días) y ajusta una recta a la longitud frente al tiempo. Lee la <strong>velocidad sinódica</strong>, la velocidad vista desde la Tierra, con su incertidumbre, y el <strong>periodo sinódico</strong>: lo que tarda una vuelta de 360 grados a esa velocidad.',
       fields: [
         { label: 'Velocidad sinódica de G1 (grados por día)' },
-        { label: 'El período sinódico' },
+        { label: 'El periodo sinódico' },
       ],
     },
     'longer-or-shorter': {
-      title: 'El período propio del Sol',
+      title: 'El periodo propio del Sol',
       body: 'Tus 27,3 días son el tiempo desde que una mancha nos mira hasta que la misma mancha vuelve a mirarnos.',
       prompt:
-        'El período de rotación propio del Sol, respecto de las estrellas, será&hellip;',
+        'El periodo de rotación propio del Sol, respecto de las estrellas, será&hellip;',
       options: [
         'menor que 27,3 días: la Tierra ha avanzado, así que la mancha tiene que girar algo más de una vuelta para volver a mirarnos',
         'mayor que 27,3 días: el movimiento de la Tierra arrastra la mancha hacia atrás',
@@ -323,10 +323,10 @@ export const THE_TURNING_SUN = {
     },
     'the-sidereal-period': {
       title: 'Respecto de las estrellas',
-      body: 'Suma el movimiento propio de la Tierra, unos 0,96 grados al día a lo largo del ecuador del Sol, a la velocidad sinódica. Lee la <strong>velocidad sideral</strong> y el <strong>período sideral</strong>.',
+      body: 'Suma el movimiento propio de la Tierra, unos 0,96 grados al día a lo largo del ecuador del Sol, a la velocidad sinódica. Lee la <strong>velocidad sideral</strong> y el <strong>periodo sideral</strong>.',
       fields: [
         { label: 'Velocidad sideral de G1 (grados por día)' },
-        { label: 'El período sideral' },
+        { label: 'El periodo sideral' },
       ],
     },
     'what-is-a-spot': {
@@ -353,7 +353,7 @@ export const THE_TURNING_SUN = {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'Has leído el lugar de una mancha en el Sol a partir de una imagen plana, con una incertidumbre, has seguido a G1 durante seis días hasta 13,17 &plusmn; 0,06 grados al día vista desde la Tierra, y lo has corregido por el movimiento de la Tierra hasta 14,13 &plusmn; 0,06 respecto de las estrellas, un período de 25,5 días. Una mancha es una zona más fría de la superficie y pertenece a ella. Dos límites que conviene recordar: las imágenes son de vista previa, así que estas son lecturas didácticas y no astrometría, y G1 es un grupo pequeño, así que esto es una sola latitud. Los pasos más profundos siguen a un segundo grupo a otra latitud y preguntan qué pueden y qué no pueden mostrar dos grupos.',
+      body: 'Has leído el lugar de una mancha en el Sol a partir de una imagen plana, con una incertidumbre, has seguido a G1 durante seis días hasta 13,17 &plusmn; 0,06 grados al día vista desde la Tierra, y lo has corregido por el movimiento de la Tierra hasta 14,13 &plusmn; 0,06 respecto de las estrellas, un periodo de 25,5 días. Una mancha es una zona más fría de la superficie y pertenece a ella. Dos límites que conviene recordar: las imágenes son de vista previa, así que estas son lecturas didácticas y no astrometría, y G1 es un grupo pequeño, así que esto es una sola latitud. Los pasos más profundos siguen a un segundo grupo a otra latitud y preguntan qué pueden y qué no pueden mostrar dos grupos.',
     },
   },
 };

@@ -7,12 +7,12 @@ export default {
   '1psu645':
     'Pon la imagen en {0}, lee la distancia en la fila de Ganímedes, luego pon la imagen en {1} y resta.',
   o9qk2v:
-    'Ío da una vuelta en {0} días, a {1} radios de Júpiter, unos {2} km del centro de Júpiter. El período es el que ve la Tierra, y en qué se diferencia del verdadero es la pregunta de los pasos siguientes.',
+    'Ío da una vuelta en {0} días, a {1} radios de Júpiter, unos {2} km del centro de Júpiter. El periodo es el que ve la Tierra, y en qué se diferencia del verdadero es la pregunta de los pasos siguientes.',
   lerh3l:
-    'Elige Ío ({0}) con el muestreo diseñado ({1}), y lee «Período» y «Amplitud».',
+    'Elige Ío ({0}) con el muestreo diseñado ({1}), y lee «Periodo» y «Amplitud».',
   '1cr7gcl':
-    'Una sinusoide limpia con un buen ajuste. El paso siguiente pone el período que leíste junto a lo que predijiste.',
-  pwwaz: 'Elige Ío ({0}), pon el muestreo en {1}, y lee «Período».',
+    'Una sinusoide limpia con un buen ajuste. El paso siguiente pone el periodo que leíste junto a lo que predijiste.',
+  pwwaz: 'Elige Ío ({0}), pon el muestreo en {1}, y lee «Periodo».',
   '1e6c6qd':
     'Esa Q da un alejamiento más lento de lo que mide la telemetría láser. Una Q menor es una marea que pierde más energía: prueba más baja, y lee «Alejamiento de la Luna ahora».',
   '1wm5dbx':

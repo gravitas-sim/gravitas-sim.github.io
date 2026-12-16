@@ -303,7 +303,7 @@ export default {
     },
     {
       title: 'Cinco radios de una vez',
-      body: 'Has ejecutado dos configuraciones a mano y has leido cuatro numeros del panel cada vez. Hacerlo tres veces mas no te va a ensenar nada que no te ensenaran las dos primeras, asi que lo hara el panel.\n\nAbre <strong>Barrer el radio inicial</strong> al final del panel de Ejecucion Planeta Binario. Ejecuta el mismo experimento de veinte periodos en <strong>0,12, 0,15, 0,18, 0,22 y 0,30</strong> separaciones, con las masas, la excentricidad, la semilla, el integrador y el paso exactamente como estan ahora. Lo unico que cambia entre ensayos es donde empieza el planeta.\n\nLa frontera publicada esta en 0,177. Comprometete antes de ejecutarlo.',
+      body: 'Has ejecutado dos configuraciones a mano y has leido cuatro numeros del panel cada vez. Hacerlo tres veces mas no te va a ensenar nada que no te ensenaran las dos primeras, así que lo hara el panel.\n\nAbre <strong>Barrer el radio inicial</strong> al final del panel de Ejecucion Planeta Binario. Ejecuta el mismo experimento de veinte periodos en <strong>0,12, 0,15, 0,18, 0,22 y 0,30</strong> separaciones, con las masas, la excentricidad, la semilla, el integrador y el paso exactamente como estan ahora. Lo unico que cambia entre ensayos es donde empieza el planeta.\n\nLa frontera publicada esta en 0,177. Comprometete antes de ejecutarlo.',
       prompt: '¿Cual de estas cosas esperas que muestren los cinco ensayos?',
       options: [
         'Supervivencia por debajo de 0,177 y expulsion por encima, de forma nitida',
@@ -322,7 +322,7 @@ export default {
     },
     {
       title: 'Lee los cinco ensayos',
-      body: 'Lee esto de la tabla. Todos los ensayos corrieron los mismos veinte periodos, asi que los resultados son comparables entre si y con las dos ejecuciones que hiciste a mano.',
+      body: 'Lee esto de la tabla. Todos los ensayos corrieron los mismos veinte periodos, así que los resultados son comparables entre si y con las dos ejecuciones que hiciste a mano.',
       fields: [
         { label: 'Ensayos que seguian ahi al final' },
         { label: 'Mayor radio inicial que sobrevivio' },
@@ -340,7 +340,7 @@ export default {
         'Porque los ensayos se ejecutaron en orden aleatorio',
       ],
       because:
-        'Una linea entre 0,22 y 0,30 diria que todo lo intermedio sobrevive hasta cierto cruce y es expulsado despues. Holman y Wiegert encontraron islas de ambas cosas a los dos lados de su linea ajustada: la transicion no es nitida ni monotona en el radio. Cinco muestras de un sistema asi son cinco hechos sobre cinco radios.\n\nPara probar más radios y más semillas, abre el <strong>Laboratorio de planeta en binaria</strong> en la página Experimentos, /experiments/. Pregunta: ¿Hasta qué distancia de la estrella A puede empezar un planeta y seguir con ella?',
+        'Una linea entre 0,22 y 0,30 diria que todo lo intermedio sobrevive hasta cierto cruce y es expulsado despues. Holman y Wiegert encontraron islas de ambas cosas a los dos lados de su linea ajustada: la transicion no es nitida ni monotona en el radio. Cinco muestras de un sistema así son cinco hechos sobre cinco radios.\n\nPara probar más radios y más semillas, abre el <strong>Laboratorio de planeta en binaria</strong> en la página Experimentos, /experiments/. Pregunta: ¿Hasta qué distancia de la estrella A puede empezar un planeta y seguir con ella?',
       tip: 'La tercera opcion no es la razon: un resultado es una categoria, y las categorias se grafican perfectamente. Lo que no admiten es interpolacion.',
     },
     {

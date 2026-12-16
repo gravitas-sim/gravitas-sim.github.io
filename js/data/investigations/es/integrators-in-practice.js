@@ -15,8 +15,8 @@ export default {
       body: `¿Cuánta energía pierde cada manera de dar un paso en un sistema real, y qué recupera un paso menor? Para averiguarlo ejecutarás un cuaderno de Python revisado en la página de cálculo.
              \n\nUn integrador convierte fuerzas en una trayectoria dando pasos pequeños. Gravitas usa por defecto el <strong>Euler simpléctico</strong> y ofrece en los Ajustes el <strong>Verlet de velocidad</strong> y el <strong>Runge-Kutta de cuarto orden</strong>. Un cuarto método, el <strong>Euler explícito</strong> que casi todos escriben primero, no está en la aplicación, y el cuaderno lo añade para que veas por qué.
              \n\nLa medida es la <strong>deriva de energía</strong>: tras la ejecución, 100 &times; (la energía total ahora &minus; la energía total al principio) sobre el tamaño de la energía inicial, en porcentaje. En un sistema cerrado la respuesta exacta es cero, así que cualquier deriva es del método.
-             \n\nEl sistema es <strong>Kepler-16</strong>, dos estrellas y un planeta que gira alrededor de ambas, tal como lo construye la plantilla del Constructor de sistemas orbitales. El cuaderno lee el archivo guardado por el Constructor, toma un paso igual al período del par más cercano dividido por un número que tú fijas, y dura tres períodos de la órbita más ancha.
-             \n\nAbre la página de cálculo en <strong>/compute/</strong> de este sitio. Solo funciona con conexión y la primera vez descarga unos 19 MB de Python, cuando pulsas el botón; no se instala nada. Elige el cuaderno <strong>Cuatro integradores en un mismo sistema</strong> y deja su entrada de ejemplo, el archivo de Kepler-16, y sus dos ajustes en 3 períodos y 500 pasos. Todavía no pulses Ejecutar.`,
+             \n\nEl sistema es <strong>Kepler-16</strong>, dos estrellas y un planeta que gira alrededor de ambas, tal como lo construye la plantilla del Constructor de sistemas orbitales. El cuaderno lee el archivo guardado por el Constructor, toma un paso igual al periodo del par más cercano dividido por un número que tú fijas, y dura tres periodos de la órbita más ancha.
+             \n\nAbre la página de cálculo en <strong>/compute/</strong> de este sitio. Solo funciona con conexión y la primera vez descarga unos 19 MB de Python, cuando pulsas el botón; no se instala nada. Elige el cuaderno <strong>Cuatro integradores en un mismo sistema</strong> y deja su entrada de ejemplo, el archivo de Kepler-16, y sus dos ajustes en 3 periodos y 500 pasos. Todavía no pulses Ejecutar.`,
     },
     {
       title: 'Cuál pierde más',
@@ -33,7 +33,7 @@ export default {
     },
     {
       title: 'Ejecútalo: las cuatro derivas',
-      body: `Esta es la <strong>ejecución de referencia</strong>: toda elección posterior de esta investigación se compara con ella, así que conserva sus ajustes, 3 períodos y 500 pasos. Pulsa <strong>Iniciar el entorno</strong>, espera, y luego <strong>Ejecutar el cuaderno</strong>. Lee la deriva de cada método y el número de pasos que dio, e introdúcelos aquí. La página muestra las derivas en porcentaje.`,
+      body: `Esta es la <strong>ejecución de referencia</strong>: toda elección posterior de esta investigación se compara con ella, así que conserva sus ajustes, 3 periodos y 500 pasos. Pulsa <strong>Iniciar el entorno</strong>, espera, y luego <strong>Ejecutar el cuaderno</strong>. Lee la deriva de cada método y el número de pasos que dio, e introdúcelos aquí. La página muestra las derivas en porcentaje.`,
       fields: [
         { label: 'Euler explícito' },
         { label: 'Euler simpléctico' },
@@ -69,7 +69,7 @@ export default {
     },
     {
       title: 'Predice el efecto del paso',
-      body: `Tu próxima ejecución cambia el número de pasos: elegirás 250, 438, 750 o 1000 pasos por período en lugar de 500, siempre con 3 períodos. Llama <em>cociente de pasos</em> al nuevo número dividido entre 500: 2 para 1000 pasos, y 0,5 para 250, que es un paso más largo. La <em>mejora</em> de un método es su deriva de 500 pasos dividida por su nueva deriva, así que por encima de uno significa que el cambio ayudó y por debajo de uno, que perjudicó. El Verlet de velocidad es un método de segundo orden y el Runge-Kutta 4 uno de cuarto orden.`,
+      body: `Tu próxima ejecución cambia el número de pasos: elegirás 250, 438, 750 o 1000 pasos por periodo en lugar de 500, siempre con 3 periodos. Llama <em>cociente de pasos</em> al nuevo número dividido entre 500: 2 para 1000 pasos, y 0,5 para 250, que es un paso más largo. La <em>mejora</em> de un método es su deriva de 500 pasos dividida por su nueva deriva, así que por encima de uno significa que el cambio ayudó y por debajo de uno, que perjudicó. El Verlet de velocidad es un método de segundo orden y el Runge-Kutta 4 uno de cuarto orden.`,
       prompt:
         '¿Cómo se comparará la mejora de cada método con el cociente de pasos, cualquiera que sea el número que elijas?',
       options: [
@@ -83,10 +83,10 @@ export default {
     },
     {
       title: 'Elige el segundo paso',
-      body: `Elige un segundo número de pasos del menú: <strong>250</strong>, <strong>438</strong>, <strong>750</strong> o <strong>1000</strong> pasos por período. En la página de cálculo pon <strong>pasos</strong> en tu elección, deja los períodos en 3 y ejecuta de nuevo; una ejecución tarda más cuantos más pasos tiene. 1000 es el paso reducido a la mitad, y 438 es el paso que da la propia aplicación. Cualquiera que elijas pone a prueba tu predicción.
+      body: `Elige un segundo número de pasos del menú: <strong>250</strong>, <strong>438</strong>, <strong>750</strong> o <strong>1000</strong> pasos por periodo. En la página de cálculo pon <strong>pasos</strong> en tu elección, deja los periodos en 3 y ejecuta de nuevo; una ejecución tarda más cuantos más pasos tiene. 1000 es el paso reducido a la mitad, y 438 es el paso que da la propia aplicación. Cualquiera que elijas pone a prueba tu predicción.
              \n\nIntroduce tu elección, las derivas que dio esa ejecución para el Verlet de velocidad y el Runge-Kutta 4, y para cada método la deriva de la ejecución de referencia de 500 pasos dividida por la deriva de esta ejecución, como cociente positivo. Un cociente mayor que uno significa que el paso menor ayudó; menor que uno, que perjudicó.`,
       fields: [
-        { label: 'Pasos por período de tu segunda ejecución' },
+        { label: 'Pasos por periodo de tu segunda ejecución' },
         { label: 'Verlet de velocidad, tu segunda ejecución' },
         { label: 'Runge-Kutta 4, tu segunda ejecución' },
         { label: 'Verlet de velocidad: deriva de 500 pasos entre esta deriva' },
@@ -97,7 +97,7 @@ export default {
       title: 'Frente a la aplicación',
       compare:
         'Estas son las mejoras para el número de pasos que elegiste, frente a tu predicción. Para el Verlet de velocidad la mejora es el cuadrado del cociente de pasos, cualquiera que hayas elegido: eso es el orden del método mostrándose. La del Runge-Kutta 4 es una potencia mayor de él.',
-      body: `Los tres esquemas del cuaderno son los tres de la aplicación, así que el propio motor de Gravitas puede compararse con ellos. El motor da su propio paso de 0,0278 unidades de tiempo, que es el período del par más cercano dividido por unos <strong>438</strong>. Pon <strong>pasos</strong> en 438, deja los períodos en 3 y ejecuta de nuevo; si elegiste 438 en el paso anterior, ya tienes esta ejecución. Introduce las derivas del Verlet de velocidad, del Runge-Kutta 4 y del Euler simpléctico.`,
+      body: `Los tres esquemas del cuaderno son los tres de la aplicación, así que el propio motor de Gravitas puede compararse con ellos. El motor da su propio paso de 0,0278 unidades de tiempo, que es el periodo del par más cercano dividido por unos <strong>438</strong>. Pon <strong>pasos</strong> en 438, deja los periodos en 3 y ejecuta de nuevo; si elegiste 438 en el paso anterior, ya tienes esta ejecución. Introduce las derivas del Verlet de velocidad, del Runge-Kutta 4 y del Euler simpléctico.`,
       fields: [
         { label: 'Verlet de velocidad, 438 pasos' },
         { label: 'Runge-Kutta 4, 438 pasos' },
@@ -131,7 +131,7 @@ export default {
     },
     {
       title: 'Qué número creer con seis órbitas',
-      body: `Ejecuta el cuaderno una vez más con <strong>períodos</strong> en <strong>6</strong> y <strong>pasos</strong> de nuevo en <strong>500</strong>. Pon la deriva de cada método ahora junto a su deriva en la ejecución de referencia, que tenía 3 períodos y los mismos pasos.`,
+      body: `Ejecuta el cuaderno una vez más con <strong>periodos</strong> en <strong>6</strong> y <strong>pasos</strong> de nuevo en <strong>500</strong>. Pon la deriva de cada método ahora junto a su deriva en la ejecución de referencia, que tenía 3 periodos y los mismos pasos.`,
       prompt:
         '¿La deriva con seis órbitas de qué método seguirías creyendo como tamaño de su error?',
       options: [

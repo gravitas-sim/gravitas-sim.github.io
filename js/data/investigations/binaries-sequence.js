@@ -1194,7 +1194,7 @@ export const TWO_STARS_ECLIPSING_DEEPER_ES = {
       body: 'El ajuste da R1/a = 0,1085 y R2/a = 0,0814, no radios en kilómetros.',
       prompt: '¿Por qué no puede dar kilómetros la curva de luz?',
       options: [
-        'La curva registra cuánto tarda cada estrella en cruzar a la otra como fracción del período, lo que fija tamaños relativos a la órbita; el tamaño de la órbita necesita las velocidades de las estrellas',
+        'La curva registra cuánto tarda cada estrella en cruzar a la otra como fracción del periodo, lo que fija tamaños relativos a la órbita; el tamaño de la órbita necesita las velocidades de las estrellas',
         'El telescopio no es lo bastante grande para medir kilómetros',
         'El oscurecimiento del limbo oculta el tamaño',
         'Los kilómetros necesitan la distancia a las estrellas, y el modelo no la tiene',
@@ -1211,7 +1211,7 @@ export const TWO_STARS_ECLIPSING_DEEPER_ES = {
         'Una estrella que cruza a la otra durante un tiempo t a una velocidad v recorre una distancia v t. ¿Qué mide la curva de luz, t o v?',
       ],
       because:
-        'La curva de luz da tiempos: cuánto dura el eclipse y cuánto dura la órbita. Una duración sobre un período es una longitud sobre una circunferencia, así que los tamaños salen como fracciones de la órbita. El tamaño de la órbita en kilómetros es la velocidad de las estrellas por el período, y las velocidades salen de los desplazamientos Doppler de sus espectros. Con ellas una fracción se vuelve un radio y, con la tercera ley de Kepler, salen las masas. Eso es la siguiente investigación de este tipo.',
+        'La curva de luz da tiempos: cuánto dura el eclipse y cuánto dura la órbita. Una duración sobre un periodo es una longitud sobre una circunferencia, así que los tamaños salen como fracciones de la órbita. El tamaño de la órbita en kilómetros es la velocidad de las estrellas por el periodo, y las velocidades salen de los desplazamientos Doppler de sus espectros. Con ellas una fracción se vuelve un radio y, con la tercera ley de Kepler, salen las masas. Eso es la siguiente investigación de este tipo.',
     },
     {
       title: 'La prueba de residuos',

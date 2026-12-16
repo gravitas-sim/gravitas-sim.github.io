@@ -45,7 +45,7 @@ export const ES_MISSIONEVIDENCE = {
     'El vuelo directo parte del centro de la Tierra (1) o de la órbita (0)',
   'mle.q.vinf.departure': 'Velocidad de exceso hiperbólico en la salida',
   'mle.q.vinf.arrival': 'Velocidad de exceso hiperbólico en la llegada',
-  'mle.q.capture.period': 'Período de la órbita de captura',
+  'mle.q.capture.period': 'Periodo de la órbita de captura',
   'mle.q.dv.total': 'Delta-v total',
   'mle.q.propellant.earthOrbit':
     'Propelente de los impulsos en órbita terrestre',
