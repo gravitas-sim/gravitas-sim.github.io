@@ -91,6 +91,8 @@ export default {
       title: 'Con qué rapidez gira cada uno',
       body: 'Un periodo es incómodo de comparar directamente. Conviértelo en una velocidad angular: una vuelta completa son 360°, así que un planeta cubre 360 ÷ P grados cada día.\n\nPulsa <strong>Tomar la lectura</strong> junto a cada periodo para traer el valor que muestra el panel; las tres velocidades se calculan solas.',
       fields: [
+        { label: 'Tierra: periodo orbital', unit: 'días' },
+        { label: 'Marte: periodo orbital', unit: 'días' },
         { label: 'Tierra: grados por día', unit: '°/día' },
         { label: 'Marte: grados por día', unit: '°/día' },
         {
@@ -110,7 +112,7 @@ export default {
       ],
       feedback: {
         close: 'Cerca. Resta primero los recíprocos y solo después invierte.',
-        off: 'El período sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos períodos.',
+        off: 'El periodo sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos periodos.',
       },
       title: '¿Cada cuánto alcanza la Tierra a Marte?',
       body: 'Usa tus dos periodos medidos en 1/S = 1/P₁ − 1/P₂, con P₁ el más corto. Trabaja en días.',
@@ -396,7 +398,7 @@ export default {
       ],
       feedback: {
         close: 'Cerca. Resta primero los recíprocos y solo después invierte.',
-        off: 'El período sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos períodos.',
+        off: 'El periodo sinódico es uno entre la diferencia de las dos tasas, no la diferencia de los dos periodos.',
       },
       misconceptions: [
         {

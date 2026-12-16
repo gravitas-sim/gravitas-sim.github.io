@@ -261,7 +261,7 @@ export default {
                estudiante que escriba «B nunca puede cruzar» se ha excedido
                exactamente en la distancia de la que trata esta actividad: la
                ventana son dos periodos, y la advertencia bajo la tabla lo dice.`,
-      tip: 'Todo se dibuja y se cita en el sistema rotante, el mismo en el que se dibuja la región sombreada, asi que los caminos y los muros están en las mismas coordenadas.',
+      tip: 'Todo se dibuja y se cita en el sistema rotante, el mismo en el que se dibuja la región sombreada, así que los caminos y los muros están en las mismas coordenadas.',
     },
     {
       title: 'Una tercera pregunta',

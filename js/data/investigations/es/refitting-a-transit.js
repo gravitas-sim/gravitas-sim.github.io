@@ -18,9 +18,9 @@ export default {
     },
     {
       title: 'Qué tan cerca estarán',
-      body: `Antes de ejecutarlo. El ajuste del panel de esta curva de luz dio un período de 3,52454 días, con una incertidumbre de 0,00003.`,
+      body: `Antes de ejecutarlo. El ajuste del panel de esta curva de luz dio un periodo de 3,52454 días, con una incertidumbre de 0,00003.`,
       prompt:
-        'El cuaderno dará cada número ajustado. Comparados con los del panel, su período y su tamaño de planeta serán&hellip;',
+        'El cuaderno dará cada número ajustado. Comparados con los del panel, su periodo y su tamaño de planeta serán&hellip;',
       options: [
         'idénticos en todos los dígitos, porque es el mismo modelo con los mismos puntos',
         'iguales hasta una pequeña fracción de una barra de error, porque es el mismo mínimo alcanzado por otro camino',
@@ -32,9 +32,9 @@ export default {
     },
     {
       title: 'Ejecútalo: cinco números y el chi cuadrado',
-      body: `Pulsa <strong>Iniciar el entorno</strong>, espera, y luego <strong>Ejecutar el cuaderno</strong>. Lee las cantidades que devuelve e introdúcelas aquí: el período, el cociente de radios planeta-estrella, el tamaño de la órbita en radios estelares, el parámetro de impacto y el chi cuadrado reducido.`,
+      body: `Pulsa <strong>Iniciar el entorno</strong>, espera, y luego <strong>Ejecutar el cuaderno</strong>. Lee las cantidades que devuelve e introdúcelas aquí: el periodo, el cociente de radios planeta-estrella, el tamaño de la órbita en radios estelares, el parámetro de impacto y el chi cuadrado reducido.`,
       fields: [
-        { label: 'Período' },
+        { label: 'Periodo' },
         { label: 'Rp/R*' },
         { label: 'a/R*' },
         { label: 'Parámetro de impacto' },
@@ -133,7 +133,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: `Ajustar el mismo modelo a los mismos puntos por otro camino dio el mismo mínimo: un período de 3,52454 días y un Rp/R* de 0,1193, hasta unas milésimas de una barra de error de los del panel. Lo que un camino distinto sí cambia es lo que puedes decir de la incertidumbre. El sigma de la covarianza es una parábola, el intervalo de perfil sigue el valle, y para el parámetro de impacto difieren en una quinta parte de la anchura y en la simetría.
+      body: `Ajustar el mismo modelo a los mismos puntos por otro camino dio el mismo mínimo: un periodo de 3,52454 días y un Rp/R* de 0,1193, hasta unas milésimas de una barra de error de los del panel. Lo que un camino distinto sí cambia es lo que puedes decir de la incertidumbre. El sigma de la covarianza es una parábola, el intervalo de perfil sigue el valle, y para el parámetro de impacto difieren en una quinta parte de la anchura y en la simetría.
              \n\nEl otro punto es lo que un ajuste mantiene fijo. Fijar el oscurecimiento del limbo redujo la barra de error de Rp/R* a un tercio y movió el valor tres de las nuevas barras: la incertidumbre del número fijo no desapareció, salió de la tabla. Y los sigmas cuentan solo ruido blanco, en una curva de luz cuyo ruido no lo es: lo que el intervalo no cubre es el ruido correlacionado y todo lo que el modelo supone. La ejecución es tuya para conservarla: su cápsula registra el hash del cuaderno y el de la curva de luz, así que un informe puede citarla.`,
     },
   ],

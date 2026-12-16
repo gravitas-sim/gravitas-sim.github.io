@@ -11,7 +11,7 @@ export const ES_VARIABLESII = {
   // ---- período, luminosidad y metalicidad
   'v2W.p.title': 'Cefeidas y metalicidad',
   'v2W.p.note':
-    'Cefeidas de la Gran Nube de Magallanes y de otras dos galaxias (Riess et al. 2022). La relación período-luminosidad puede llevar un término por el contenido de metales del gas en que se formaron las estrellas; el coeficiente y el [O/H] de las galaxias son valores citados, no medidos aquí. Más brillante es más arriba.',
+    'Cefeidas de la Gran Nube de Magallanes y de otras dos galaxias (Riess et al. 2022). La relación periodo-luminosidad puede llevar un término por el contenido de metales del gas en que se formaron las estrellas; el coeficiente y el [O/H] de las galaxias son valores citados, no medidos aquí. Más brillante es más arriba.',
   'v2W.p.control.host': 'Galaxia que se mide',
   'v2W.p.host.0': 'NGC 4258',
   'v2W.p.host.1': 'M101',
@@ -29,7 +29,7 @@ export const ES_VARIABLESII = {
   'v2W.p.preset.cited': 'NGC 4258, con el término',
   'v2W.p.preset.left': 'NGC 4258, sin el término',
   'v2W.p.preset.m101': 'M101, con el término',
-  'v2W.p.axisP': 'log10 del período, días',
+  'v2W.p.axisP': 'log10 del periodo, días',
   'v2W.p.axisM': 'brillo, menos la magnitud Wesenheit',
   'v2W.p.axisDz': '[O/H] de la galaxia por encima del de la GNM, dex',
   'v2W.p.axisShift': 'cambio del módulo de distancia, mag',
@@ -68,11 +68,11 @@ export const ES_VARIABLESII = {
     'fuera del intervalo de [O/H] que abarca la calibración citada: la corrección es una extrapolación',
   'v2W.p.status.missing': 'sin metalicidad: sin corrección',
   'v2W.p.a.model':
-    'Un término lineal en [O/H], igual en todos los períodos; los valores de las galaxias son medias de sus campos de cefeidas; no se modelan el apiñamiento ni las mezclas',
+    'Un término lineal en [O/H], igual en todos los periodos; los valores de las galaxias son medias de sus campos de cefeidas; no se modelan el apiñamiento ni las mezclas',
   // ---- rasgos
   'v2W.f.title': 'Los rasgos de una curva de luz',
   'v2W.f.note':
-    'Curvas de luz reales de TESS, plegadas con el período de toda la serie. Usa solo los primeros días y mira qué números de forma pueden sostener aún los datos y cuáles no. Más brillante es más arriba.',
+    'Curvas de luz reales de TESS, plegadas con el periodo de toda la serie. Usa solo los primeros días y mira qué números de forma pueden sostener aún los datos y cuáles no. Más brillante es más arriba.',
   'v2W.f.control.star': 'Estrella',
   'v2W.f.star.0': 'SU Dra',
   'v2W.f.star.1': 'Eta Aql',
@@ -93,9 +93,9 @@ export const ES_VARIABLESII = {
   'v2W.f.reason.phase-gap':
     'un hueco de más de un tercio de ciclo en las fases',
   'v2W.f.reason.points': 'demasiados pocos puntos para los armónicos pedidos',
-  'v2W.f.reason.period': 'sin período',
+  'v2W.f.reason.period': 'sin periodo',
   'v2W.f.reason.harmonics': 'menos de tres armónicos',
-  'v2W.f.row.period': 'Período (de toda la serie)',
+  'v2W.f.row.period': 'Periodo (de toda la serie)',
   'v2W.f.row.cycles': 'Ciclos en la parte usada',
   'v2W.f.row.mean': 'Magnitud media',
   'v2W.f.row.amplitude': 'Amplitud, de pico a pico',
@@ -109,19 +109,19 @@ export const ES_VARIABLESII = {
   'v2W.f.v.detected': '{n} de 3',
   'v2W.f.v.withdrawn': 'retirado',
   'v2W.f.a.model':
-    'Una serie de tres armónicos con el período de toda la serie; errores propagados a primer orden desde la covarianza del ajuste; los puntos se tratan como independientes',
+    'Una serie de tres armónicos con el periodo de toda la serie; errores propagados a primer orden desde la covarianza del ajuste; los puntos se tratan como independientes',
   // ---- ambigüedad
   'v2W.a.title': 'Qué tipo de variable: y cuándo no decirlo',
   'v2W.a.note':
     'Una muestra SINTÉTICA etiquetada de 120 estrellas, 24 de cada tipo, medidas como se mide una curva de luz real. A una estrella se le da una clase solo si bastantes de sus cinco vecinas más próximas coinciden; las demás se dejan abiertas.',
   'v2W.a.control.features': 'Medidas usadas',
-  'v2W.a.features.0': 'período',
+  'v2W.a.features.0': 'periodo',
   'v2W.a.features.1': 'P + amp.',
   'v2W.a.features.2': 'P + amp. + R21',
   'v2W.a.control.votes': 'Vecinas que deben coincidir (de 5)',
-  'v2W.a.preset.default': 'Período y amplitud, 4 de 5',
-  'v2W.a.preset.strict': 'Solo el período, 5 de 5',
-  'v2W.a.axisP': 'log10 del período, días',
+  'v2W.a.preset.default': 'Periodo y amplitud, 4 de 5',
+  'v2W.a.preset.strict': 'Solo el periodo, 5 de 5',
+  'v2W.a.axisP': 'log10 del periodo, días',
   'v2W.a.axisA': 'log10 de la amplitud, mag',
   'v2W.a.legend.open': 'Abiertas (sin clase automática)',
   'v2W.a.class.rrab': 'RRab',

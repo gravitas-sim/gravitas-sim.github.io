@@ -293,9 +293,10 @@ export default {
              sube, y lee a cuánto ha caído cuando llega a la órbita de la
              estación.`,
       checklist: [
-        'Mira cómo la nave sube hasta lo alto de su arco',
-        'Mira cómo cae la velocidad según sube',
-        'Anota la velocidad al llegar a 2,5 UA',
+        'Activa la vigilancia de eventos de abajo, para que la simulación se detenga en lo alto del arco',
+        'Mira cómo la nave sube y cómo cae la velocidad según sube',
+        'Lee la velocidad y la distancia a las que se detuvo',
+        'Compara la distancia con la órbita de la estación, a 2,5 UA',
       ],
     },
     'read-the-arc': {

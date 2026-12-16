@@ -46,7 +46,7 @@ export const ES_LAB3DEVIDENCE = {
   'l3e.q.Omega': 'longitud del nodo ascendente',
   'l3e.q.omega': 'argumento del periapsis',
   'l3e.q.M': 'anomalía media',
-  'l3e.q.period': 'período',
+  'l3e.q.period': 'periodo',
   'l3e.q.across': 'separación transversal a la línea de visión',
   'l3e.q.along': 'separación a lo largo de la línea de visión',
   'l3e.q.sightInclination': 'línea de visión, ángulo polar',

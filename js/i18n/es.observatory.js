@@ -218,7 +218,7 @@ export const ES_OBSERVATORY = {
   'obs.note.normalize':
     'Se dividió {column}, y su incertidumbre, por la mediana, {median} {unit}: ahora los valores son relativos.',
   'obs.note.fold':
-    'Plegado con un período de {period} {unit} desde una época de {epoch}: el eje es ahora la fase, de −0,5 a 0,5.',
+    'Plegado con un periodo de {period} {unit} desde una época de {epoch}: el eje es ahora la fase, de −0,5 a 0,5.',
   'obs.note.bin':
     'Se promediaron {rows} filas en {bins} intervalos de {width} {unit}. La incertidumbre de cada intervalo combina la de sus puntos; se dejaron fuera {masked} filas enmascaradas.',
   'obs.note.binScatter':
@@ -307,7 +307,7 @@ export const ES_OBSERVATORY = {
   'obs.crop.max': 'hasta',
   'obs.crop.go': 'Recortar',
   'obs.normalize.go': 'Dividir por la mediana',
-  'obs.fold.period': 'Período',
+  'obs.fold.period': 'Periodo',
   'obs.fold.epoch': 'Época (un instante de mitad de tránsito)',
   'obs.fold.go': 'Plegar',
   'obs.bin.width': 'Anchura del intervalo',

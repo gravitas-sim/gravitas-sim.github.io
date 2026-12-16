@@ -468,7 +468,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
     'larger-is-easier': gone(
       'which-bins-are-missed',
       'At periods of 32 to 64 days, how the efficiency for planets of 0.5 to 1 Earth radii compares with that for 4 to 8 Earth radii (81 percent against 20).',
-      'Con períodos de 32 a 64 días, cómo se compara la eficiencia para planetas de 0,5 a 1 radio terrestre con la de 4 a 8 radios terrestres (81 por ciento frente a 20).'
+      'Con periodos de 32 a 64 días, cómo se compara la eficiencia para planetas de 0,5 a 1 radio terrestre con la de 4 a 8 radios terrestres (81 por ciento frente a 20).'
     ),
     'efficiency-ratio': gone(
       null,
@@ -1294,7 +1294,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
     },
     {
       title: 'El listado junto a la verdad',
-      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de período orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
+      body: `Activa <strong>Mostrar las tasas verdaderas</strong>. Para cada una de las cuatro casillas del paso anterior, fija <strong>Casilla de radio del planeta</strong> y <strong>Casilla de periodo orbital</strong> y compara los planetas que listó el sondeo con la tasa verdadera.`,
       prompt:
         '¿Qué muestran las cuatro casillas sobre el listado de un sondeo?',
       options: [

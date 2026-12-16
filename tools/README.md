@@ -141,6 +141,7 @@ current, and the orchestrator checks it.
 | `i18n-labels.mjs` | Do the labels say the same thing every time, in both languages? |  |
 | `i18n-ledger.mjs` | The translation-freshness ledger: what a translation was written against |  |
 | `i18n-sources.mjs` | Where the translations are, read as pairs of English and translated text |  |
+| `i18n-structure.mjs` | Structure diff: does a Spanish step ask what the English step asks? | `npm run i18n:structure` |
 | `i18n-surfaces.mjs` | Which surfaces are English only, and is that a decision or an accident? |  |
 | `image-import-cases.mjs` | The image import's cases, bounds and thresholds (Prompt 188) |  |
 | `image-marks-bytes.mjs` | The marks instrument's bytes and requests against the gate (Prompt 179) | `npm run image-marks:bytes` |

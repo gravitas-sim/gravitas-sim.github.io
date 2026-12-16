@@ -28,7 +28,7 @@ export const PLANET_OR_NOT_ES = {
         'Una prueba solo puede descartar lo que podía ver. Lee lo que dice cada prueba que podía ver.',
       ],
       because:
-        'No rechazado, y no validado. Cada prueba descartó un tipo de falso positivo: estrellas desiguales con el doble del período, una binaria en el objetivo con un segundo eclipse, una vecina que se atenúa. Un candidato que sobrevive no se ha demostrado planeta; no se ha demostrado otra cosa con estas pruebas y estos datos. El panel nunca dice planeta.',
+        'No rechazado, y no validado. Cada prueba descartó un tipo de falso positivo: estrellas desiguales con el doble del periodo, una binaria en el objetivo con un segundo eclipse, una vecina que se atenúa. Un candidato que sobrevive no se ha demostrado planeta; no se ha demostrado otra cosa con estas pruebas y estos datos. El panel nunca dice planeta.',
       misconceptions: [
         {
           say: 'Una lista superada no es validación. Aprobar significa que cada prueba buscó un tipo de falso positivo y no encontró ninguno que pudiera ver. Un planeta se confirma con otra evidencia, una masa medida por ejemplo, o con un argumento estadístico de que ningún falso positivo es probable.',
@@ -40,7 +40,7 @@ export const PLANET_OR_NOT_ES = {
     },
     'which-test-catches': {
       title: 'Qué prueba debería atrapar a B',
-      body: `El candidato B todavía no está abierto: el panel sigue mostrando A. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo período real es el doble del que muestra el candidato. Decide antes de abrirlo.`,
+      body: `El candidato B todavía no está abierto: el panel sigue mostrando A. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo periodo real es el doble del que muestra el candidato. Decide antes de abrirlo.`,
       prompt: '¿Qué prueba debería atraparlo?',
       options: [
         'Solo un telescopio mayor podría atraparlo',
@@ -49,10 +49,10 @@ export const PLANET_OR_NOT_ES = {
         'Ninguna: una pareja de estrellas atenúa como un planeta',
       ],
       hints: [
-        'Una pareja eclipsante tiene dos tipos de eclipse. ¿Cuál cuenta el período del candidato como caída uno y cuál como caída dos?',
+        'Una pareja eclipsante tiene dos tipos de eclipse. ¿Cuál cuenta el periodo del candidato como caída uno y cuál como caída dos?',
       ],
       because:
-        'Las profundidades impares y pares. Una pareja de estrellas desiguales tiene un eclipse profundo y uno somero. Tomadas a la mitad de su período real, una de cada dos caídas es profunda y las demás someras, y los tránsitos de un planeta no alternan. La prueba compara las dos profundidades con sus incertidumbres.',
+        'Las profundidades impares y pares. Una pareja de estrellas desiguales tiene un eclipse profundo y uno somero. Tomadas a la mitad de su periodo real, una de cada dos caídas es profunda y las demás someras, y los tránsitos de un planeta no alternan. La prueba compara las dos profundidades con sus incertidumbres.',
     },
     'deep-and-shallow': {
       title: 'Lee los veredictos de B',
@@ -68,7 +68,7 @@ export const PLANET_OR_NOT_ES = {
         'Cuenta los veredictos que dicen suspendida. La prueba del segundo eclipse se aprueba cuando podía haber visto uno y no lo vio.',
       ],
       because:
-        'Dos pruebas lo rechazan. Con el período del candidato, los dos eclipses de la pareja son las caídas impares y pares y el segundo eclipse es el otro tipo de caída, no uno nuevo media órbita después, así que la prueba 2 se aprueba. La prueba impar-par y las imágenes lo rechazan cada una por su cuenta: una prueba distinta llega al mismo rechazo por otro camino.',
+        'Dos pruebas lo rechazan. Con el periodo del candidato, los dos eclipses de la pareja son las caídas impares y pares y el segundo eclipse es el otro tipo de caída, no uno nuevo media órbita después, así que la prueba 2 se aprueba. La prueba impar-par y las imágenes lo rechazan cada una por su cuenta: una prueba distinta llega al mismo rechazo por otro camino.',
       misconceptions: [
         {
           say: 'La prueba del segundo eclipse mira media órbita después de la caída que muestra el candidato. El segundo eclipse de esta pareja ya es una de las caídas del candidato, así que no hay nada a media órbita: esa prueba se aprueba, y hace bien.',
@@ -107,10 +107,10 @@ export const PLANET_OR_NOT_ES = {
         'Que las imágenes se habrían aprobado',
       ],
       hints: [
-        'Dos estrellas iguales con el doble del período: todas las caídas tienen la misma profundidad y no hay segundo eclipse a la mitad del período.',
+        'Dos estrellas iguales con el doble del periodo: todas las caídas tienen la misma profundidad y no hay segundo eclipse a la mitad del periodo.',
       ],
       because:
-        'D son dos estrellas iguales con el doble del período, junto al objetivo. Todas las caídas tienen la misma profundidad, así que las profundidades impares y pares coinciden, y no hay nada a la mitad del período, así que la prueba del segundo eclipse se aprueba. Solo las imágenes pueden decir que la luz que baja no está en el objetivo, y no se tomó ninguna. Una prueba que no se hizo no es una prueba aprobada.',
+        'D son dos estrellas iguales con el doble del periodo, junto al objetivo. Todas las caídas tienen la misma profundidad, así que las profundidades impares y pares coinciden, y no hay nada a la mitad del periodo, así que la prueba del segundo eclipse se aprueba. Solo las imágenes pueden decir que la luz que baja no está en el objetivo, y no se tomó ninguna. Una prueba que no se hizo no es una prueba aprobada.',
       misconceptions: [
         {
           say: 'Ninguna prueba suspendió porque las dos que se hicieron no pueden ver este tipo de falso positivo, y la que podía no se hizo. La ausencia de fallo no es evidencia cuando la prueba no podía fallar.',
@@ -140,7 +140,7 @@ export const PLANET_OR_NOT_ES = {
     },
     'what-the-checklist-says': {
       title: 'Lo que dice la lista',
-      body: `Un candidato a tránsito se verifica con pruebas que buscan cada una un falso positivo: las profundidades impares y pares para estrellas desiguales con el doble del período, un segundo eclipse para una binaria en el objetivo, y el lugar donde baja la luz para la binaria de una vecina. Una prueba responde aprobada, suspendida o <strong>no concluyente</strong>; solo se aprueba cuando podía haber visto lo que busca. Un candidato que ninguna prueba rechaza no está validado, y algunos candidatos no se pueden decidir con los datos disponibles. Los datos de aquí son sintéticos: la verificación real añade el ruido propio del detector, sistemáticos y más de una vecina.`,
+      body: `Un candidato a tránsito se verifica con pruebas que buscan cada una un falso positivo: las profundidades impares y pares para estrellas desiguales con el doble del periodo, un segundo eclipse para una binaria en el objetivo, y el lugar donde baja la luz para la binaria de una vecina. Una prueba responde aprobada, suspendida o <strong>no concluyente</strong>; solo se aprueba cuando podía haber visto lo que busca. Un candidato que ninguna prueba rechaza no está validado, y algunos candidatos no se pueden decidir con los datos disponibles. Los datos de aquí son sintéticos: la verificación real añade el ruido propio del detector, sistemáticos y más de una vecina.`,
     },
   },
 };
@@ -295,7 +295,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
       prompt:
         'Nombra dos tipos de falso positivo que estas pruebas pasarían, di por qué ninguna de las tres puede verlos, y di qué necesita un planeta validado que una lista superada no tiene.',
       rubric:
-        'Crédito por dos de: dos estrellas iguales con el doble del período sin imágenes (la prueba impar-par y la del segundo eclipse no pueden verlo), una vecina dentro del radio de exclusión de las imágenes, una binaria excéntrica cuyo segundo eclipse no está a media órbita (la búsqueda es en 0,5), un candidato demasiado ruidoso para cualquier prueba; y por decir que la validación necesita evidencia independiente, como una masa medida o un argumento estadístico sobre los falsos positivos que quedan. No califique la extensión.',
+        'Crédito por dos de: dos estrellas iguales con el doble del periodo sin imágenes (la prueba impar-par y la del segundo eclipse no pueden verlo), una vecina dentro del radio de exclusión de las imágenes, una binaria excéntrica cuyo segundo eclipse no está a media órbita (la búsqueda es en 0,5), un candidato demasiado ruidoso para cualquier prueba; y por decir que la validación necesita evidencia independiente, como una masa medida o un argumento estadístico sobre los falsos positivos que quedan. No califique la extensión.',
       rubricCriteria: [
         {
           name: 'Nombra falsos positivos que las pruebas no ven',

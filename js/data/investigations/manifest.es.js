@@ -744,7 +744,7 @@ export const MANIFEST = [
     id: 'two-periodograms',
     title: 'Dos periodogramas',
     subtitle:
-      'Un periodograma de Lomb-Scargle y uno de mínimos cuadrados de caja de la misma curva de luz, calculados con Astropy en Python, y qué puede afirmar un período sacado de un periodograma',
+      'Un periodograma de Lomb-Scargle y uno de mínimos cuadrados de caja de la misma curva de luz, calculados con Astropy en Python, y qué puede afirmar un periodo sacado de un periodograma',
     duration: '30-40 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/two-periodograms.webp',
@@ -1151,9 +1151,9 @@ export const MANIFEST = [
   },
   {
     id: 'why-the-period-is-wrong',
-    title: 'Por qué el período sale mal',
+    title: 'Por qué el periodo sale mal',
     subtitle:
-      'Por qué mirar una vez por noche no distingue un período de sus alias, cómo diseñar una cadencia que sí, y cuánto cuesta un plan',
+      'Por qué mirar una vez por noche no distingue un periodo de sus alias, cómo diseñar una cadencia que sí, y cuánto cuesta un plan',
     duration: '12-22 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-the-period-is-wrong.webp',
@@ -1348,7 +1348,7 @@ export const MANIFEST = [
     id: 'the-metallicity-term',
     title: 'El término de metalicidad',
     subtitle:
-      'Añade el contenido de metales de una galaxia a la relación período-luminosidad de las cefeidas, mira qué hace a una distancia y a su error, y mira dónde deja de estar comprobado el término citado',
+      'Añade el contenido de metales de una galaxia a la relación periodo-luminosidad de las cefeidas, mira qué hace a una distancia y a su error, y mira dónde deja de estar comprobado el término citado',
     duration: '8-12 min',
     level: 'Upper-level astronomy',
     thumbnail: 'images/investigations/the-metallicity-term.webp',

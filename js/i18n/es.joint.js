@@ -40,7 +40,7 @@ export const ES_JOINT = {
   'jointW.row.class': 'Lo que dice la densidad',
   'jointW.row.assumes': 'Qué supone',
   'jointW.v.system':
-    'Sintético: una curva de luz de cuatro tránsitos y 30 velocidades de dos instrumentos, ajustadas juntas con un período y una época (fluctuación {j} m/s, ji cuadrado {c} con {d} grados de libertad). No es una estrella real.',
+    'Sintético: una curva de luz de cuatro tránsitos y 30 velocidades de dos instrumentos, ajustadas juntas con un periodo y una época (fluctuación {j} m/s, ji cuadrado {c} con {d} grados de libertad). No es una estrella real.',
   'jointW.v.star':
     'Masa {m} masas solares más o menos {sm} por ciento, radio {r} radios solares más o menos {sr} por ciento, correlación {rho}. Fuente: declarada para esta investigación (una entrada tipo catálogo para una estrella sintética).',
   'jointW.v.mass':

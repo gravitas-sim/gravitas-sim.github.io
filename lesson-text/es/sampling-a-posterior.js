@@ -13,12 +13,12 @@ export default {
     'what-a-sampler-does': {
       title: 'Qué hace un muestreador',
       body: `Cuando se mantienen fijos algunos números de un ajuste, ¿cuánto de la respuesta es de los datos y cuánto de la elección del valor fijo? Lo averiguarás eligiendo uno. Un ajuste pregunta qué valores hacen más probables los datos, y cuán ancho es ese valle de chi cuadrado. Una <strong>posterior</strong> hace otra pregunta: dados los datos y lo que se creía antes de ellos (una <strong>a priori</strong>), ¿cuán probable es cada valor? Se responde sacando muchas muestras de esa distribución y leyendo los intervalos de las muestras.
-             \n\nEl cuaderno muestrea el tamaño del planeta, Rp/R*, y el parámetro de impacto del tránsito de HD 209458 con un <strong>muestreador de conjunto afín-invariante</strong>, escrito solo en NumPy: cuatro grupos independientes de ocho caminantes, cada uno proponiendo un paso a lo largo de la recta hacia otro caminante de su grupo, aceptado según el cociente de la posterior. La época, el período y el oscurecimiento del limbo se mantienen fijos, en los valores que halló el panel de ajuste del Observatorio, y también a/R*, en un valor que elegirás. La a priori es uniforme. El cuaderno también calcula la posterior exacta en una rejilla, para comprobar el muestreador, y el intervalo de perfil del mismo problema de dos parámetros, para compararlo.
+             \n\nEl cuaderno muestrea el tamaño del planeta, Rp/R*, y el parámetro de impacto del tránsito de HD 209458 con un <strong>muestreador de conjunto afín-invariante</strong>, escrito solo en NumPy: cuatro grupos independientes de ocho caminantes, cada uno proponiendo un paso a lo largo de la recta hacia otro caminante de su grupo, aceptado según el cociente de la posterior. La época, el periodo y el oscurecimiento del limbo se mantienen fijos, en los valores que halló el panel de ajuste del Observatorio, y también a/R*, en un valor que elegirás. La a priori es uniforme. El cuaderno también calcula la posterior exacta en una rejilla, para comprobar el muestreador, y el intervalo de perfil del mismo problema de dos parámetros, para compararlo.
              \n\nAbre la página de cálculo en <strong>/compute/</strong> de este sitio. Solo funciona con conexión y la primera vez descarga unos 9 MB de Python, cuando pulsas el botón. Elige el cuaderno <strong>Muestrear la posterior de un tránsito</strong> y deja su entrada de ejemplo y su número de pasos. La ejecución tarda aproximadamente un minuto. Todavía no pulses Ejecutar.`,
     },
     'pick-the-ratio-predict-the-width': {
       title: 'Elige el tamaño de la órbita, predice la anchura',
-      body: `El paso siguiente te hace mantener fijo el tamaño de la órbita, a/R*, en un valor de un menú: <strong>8</strong>, <strong>8,5</strong>, <strong>9,21</strong> o <strong>10</strong>. Solo Rp/R* y el parámetro de impacto siguen libres. El panel de ajuste, con a/R*, la época, el período, el oscurecimiento del limbo y la línea de base también libres, halló Rp/R* = 0,1193 con una incertidumbre de 0,0016.`,
+      body: `El paso siguiente te hace mantener fijo el tamaño de la órbita, a/R*, en un valor de un menú: <strong>8</strong>, <strong>8,5</strong>, <strong>9,21</strong> o <strong>10</strong>. Solo Rp/R* y el parámetro de impacto siguen libres. El panel de ajuste, con a/R*, la época, el periodo, el oscurecimiento del limbo y la línea de base también libres, halló Rp/R* = 0,1193 con una incertidumbre de 0,0016.`,
       prompt:
         'Sea cual sea el valor que fijes, el intervalo del 68 por ciento del cuaderno para Rp/R* será&hellip;',
       options: [
@@ -82,7 +82,7 @@ export default {
       body: `La incertidumbre del panel de ajuste para Rp/R* es 0,0016. El intervalo que hallaste es más o menos 0,00014, una docena de veces menor, con la misma curva de luz, sea cual sea el a/R* que fijaste.`,
       prompt: '¿Por qué?',
       options: [
-        'El panel reajusta la época, el período, a/R* y el oscurecimiento del limbo en cada valor de Rp/R*, así que su incertidumbre pasa a la de Rp/R*; aquí se mantienen fijos, lo que oculta su incertidumbre y no la elimina',
+        'El panel reajusta la época, el periodo, a/R* y el oscurecimiento del limbo en cada valor de Rp/R*, así que su incertidumbre pasa a la de Rp/R*; aquí se mantienen fijos, lo que oculta su incertidumbre y no la elimina',
         'El cuaderno usa más datos',
         'Un muestreador es siempre más preciso que un ajuste',
         'Las barras de error del cuaderno se hicieron menores',
@@ -99,7 +99,7 @@ export default {
         'La investigación anterior fijó el oscurecimiento del limbo y el sigma de Rp/R* cayó a un tercio.',
       ],
       because:
-        'Un intervalo está condicionado a lo que se mantiene fijo. Fijar la época, el período, a/R* y el oscurecimiento del limbo hace el intervalo de Rp/R* unas doce veces más estrecho, y ninguno se conoce tan bien. El a/R* que fijaste movió la mediana muchas semianchuras del intervalo, y la anchura no lo notó. Estrecho no es lo mismo que conocido.',
+        'Un intervalo está condicionado a lo que se mantiene fijo. Fijar la época, el periodo, a/R* y el oscurecimiento del limbo hace el intervalo de Rp/R* unas doce veces más estrecho, y ninguno se conoce tan bien. El a/R* que fijaste movió la mediana muchas semianchuras del intervalo, y la anchura no lo notó. Estrecho no es lo mismo que conocido.',
     },
     'refuse-a-short-run': {
       title: 'Una ejecución demasiado corta',
@@ -128,7 +128,7 @@ export default {
     'what-you-worked-out': {
       title: 'Lo que has deducido',
       body: `Un muestreador sacó 128.000 valores de Rp/R* y del parámetro de impacto con a/R* fijo donde elegiste, e informó de intervalos tan anchos como los intervalos de perfil del mismo problema, porque el problema es casi gaussiano en estos dos números. Las muestras coinciden con una rejilla de la posterior exacta, y el muestreador se ha comprobado con problemas de respuesta exacta.
-             \n\nLo que el intervalo no cubre: está condicionado a la época, el período, el oscurecimiento del limbo y el a/R* que fijaste, y es unas doce veces más estrecho que el del panel de ajuste por eso. Mover el a/R* fijo movió la mediana muchas semianchuras del intervalo y apenas cambió su anchura, así que un intervalo estrecho no es un valor conocido. Y un muestreador que no corre lo bastante lo dice y no da nada, que es el comportamiento que vale la pena pedir a cualquiera. La ejecución es tuya para conservarla: su cápsula registra el hash del cuaderno y el de la curva de luz, así que un informe puede citarla.`,
+             \n\nLo que el intervalo no cubre: está condicionado a la época, el periodo, el oscurecimiento del limbo y el a/R* que fijaste, y es unas doce veces más estrecho que el del panel de ajuste por eso. Mover el a/R* fijo movió la mediana muchas semianchuras del intervalo y apenas cambió su anchura, así que un intervalo estrecho no es un valor conocido. Y un muestreador que no corre lo bastante lo dice y no da nada, que es el comportamiento que vale la pena pedir a cualquiera. La ejecución es tuya para conservarla: su cápsula registra el hash del cuaderno y el de la curva de luz, así que un informe puede citarla.`,
     },
   },
 };

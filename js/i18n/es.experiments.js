@@ -98,7 +98,7 @@ export const ES_EXPERIMENTS = {
   'exp.param.assist_v_infinity':
     'Velocidad de aproximación (unidades de simulación)',
   'exp.metric.distance_to_primary': 'Distancia media a la primaria',
-  'exp.metric.orbital_period': 'Período orbital',
+  'exp.metric.orbital_period': 'Periodo orbital',
   'exp.metric.closest_approach': 'Máximo acercamiento',
   'exp.metric.speed': 'Rapidez media',
   'exp.metric.separation': 'Separación media',

@@ -102,10 +102,10 @@ export const ES_LAB3DLAB = {
   'l3.read.relative': '{b} respecto de {a}: {v}; la distancia cambia a {rate}.',
   'l3.read.angle': 'El ángulo en {v} entre {a} y {b}: {angle}.',
   'l3.read.elements':
-    '{a} alrededor de {p}: a = {sma}, e = {e}, i = {i}, período {period}.',
+    '{a} alrededor de {p}: a = {sma}, e = {e}, i = {i}, periodo {period}.',
   'l3.read.unbound': '{a} no está ligado a {p}: e = {e}, i = {i}.',
   'l3.read.radial':
-    '{a} se mueve en una trayectoria radial alrededor de {p}, en línea recta entre ambos: a = {sma}, e = 1, energía {energy}. Su plano, nodo, periastro y fase no están definidos para una trayectoria radial, y no tiene período de repetición.',
+    '{a} se mueve en una trayectoria radial alrededor de {p}, en línea recta entre ambos: a = {sma}, e = 1, energía {energy}. Su plano, nodo, periastro y fase no están definidos para una trayectoria radial, y no tiene periodo de repetición.',
   'l3.read.noPrimary': '{a} es el cuerpo más pesado: aquí no orbita nada.',
 
   'l3.legend.frame.barycentric': 'Marco: baricéntrico.',
@@ -162,7 +162,7 @@ export const ES_LAB3DLAB = {
   'l3.col.i': 'Inclinación',
   'l3.col.Omega': 'Nodo ascendente',
   'l3.col.omega': 'Argumento del periastro',
-  'l3.col.period': 'Período',
+  'l3.col.period': 'Periodo',
   'l3.col.unbound': 'no ligado',
   'l3.col.radial': 'no definido para una trayectoria radial',
   'l3.conserved':

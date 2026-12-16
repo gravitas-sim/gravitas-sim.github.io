@@ -172,7 +172,7 @@ export const ES_LAB3DGUIDES = {
     'Compara de nuevo las columnas. Los elementos son respecto del primario, esté la vista en el marco que esté.',
   'gd.l3-planes.flat.title': 'Lo que un modelo plano conserva, y lo que pierde',
   'gd.l3-planes.flat.text':
-    'Un modelo 2-D de esta órbita es su vista de frente. Conserva exactamente el tamaño, la forma y el período: a, e y el período no dependen de la inclinación. Pierde la inclinación y el nodo, es decir, dónde está la órbita. Para una sola órbita estudiada por sí misma, un modelo plano basta; en cuanto importa un segundo plano, el de referencia, un observador u otra órbita, ya no.',
+    'Un modelo 2-D de esta órbita es su vista de frente. Conserva exactamente el tamaño, la forma y el periodo: a, e y el periodo no dependen de la inclinación. Pierde la inclinación y el nodo, es decir, dónde está la órbita. Para una sola órbita estudiada por sí misma, un modelo plano basta; en cuanto importa un segundo plano, el de referencia, un observador u otra órbita, ya no.',
   'gd.l3-planes.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-planes.limits.text':
     'Masas puntuales bajo la gravedad newtoniana, integradas por el núcleo validado. Los elementos son osculadores: la órbita de dos cuerpos que seguirían ahora las posiciones y velocidades. Aquí permanecen fijos; con un tercer cuerpo derivarían. Las medidas son las cuatro cifras significativas de la tabla.',
@@ -262,7 +262,7 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-eclipse.flat.title':
     'Lo que un modelo plano conserva, y lo que pierde',
   'gd.l3-eclipse.flat.text':
-    'Un modelo 2-D no tiene un afuera: su observador está en el plano, y entonces toda órbita eclipsa, o por encima de él, y entonces ninguna. Si una órbita real eclipsa lo deciden décimas de grado fuera de ese plano. Un modelo plano sigue siendo correcto para lo que no depende de la inclinación: el período, el tamaño de la órbita y los momentos de la conjunción.',
+    'Un modelo 2-D no tiene un afuera: su observador está en el plano, y entonces toda órbita eclipsa, o por encima de él, y entonces ninguna. Si una órbita real eclipsa lo deciden décimas de grado fuera de ese plano. Un modelo plano sigue siendo correcto para lo que no depende de la inclinación: el periodo, el tamaño de la órbita y los momentos de la conjunción.',
   'gd.l3-eclipse.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-eclipse.limits.text':
     'La estrella y el planeta son esferas de radio fijo, usadas para los contactos y el dibujo; el núcleo no modela la luz, el oscurecimiento hacia el borde ni el tiempo finito que dura un tránsito. Aquí un eclipse es geometría: la separación en el cielo frente a la suma de los radios.',
@@ -519,37 +519,37 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-elements.predict-period.title':
     'Predice: cambia el tamaño de la órbita',
   'gd.l3-elements.predict-period.text':
-    'Vas a cambiar el semieje mayor a por un valor tuyo, dejando lo demás igual. ¿Cómo cambiará el período con él?',
-  'gd.l3-elements.predict-period.opt.same': 'El período no cambia',
-  'gd.l3-elements.predict-period.opt.p1': 'El período cambia en proporción a a',
+    'Vas a cambiar el semieje mayor a por un valor tuyo, dejando lo demás igual. ¿Cómo cambiará el periodo con él?',
+  'gd.l3-elements.predict-period.opt.same': 'El periodo no cambia',
+  'gd.l3-elements.predict-period.opt.p1': 'El periodo cambia en proporción a a',
   'gd.l3-elements.predict-period.opt.p15':
-    'El período cambia como a elevada a 1,5',
+    'El periodo cambia como a elevada a 1,5',
   'gd.l3-elements.predict-period.opt.p2':
-    'El período cambia como a al cuadrado',
+    'El periodo cambia como a al cuadrado',
   'gd.l3-elements.choose-a.title': 'Elige un tamaño tuyo',
   'gd.l3-elements.choose-a.text':
     'Elige un valor tuyo para a, entre 0,4 y 4 y al menos 0,25 distinto del valor con que empezó. Escríbelo en el campo de a y pulsa Aplicar. La ejecución continúa desde este instante sobre la órbita nueva; solo cambia el planeta, que conserva su inclinación, su forma y su lugar a lo largo de la órbita. Anota tu valor: lo compararás con el anterior.',
   'gd.l3-elements.choose-a.ok': 'La órbita tiene un semieje mayor nuevo.',
   'gd.l3-elements.choose-a.no':
     'Ese es el valor inicial, está demasiado cerca de él o queda fuera del intervalo. Elige una a entre 0,4 y 4 que difiera al menos 0,25 del valor con que empezó, escríbela en el campo de a y pulsa Aplicar.',
-  'gd.l3-elements.period-of-a.title': 'Tu período nuevo',
+  'gd.l3-elements.period-of-a.title': 'Tu periodo nuevo',
   'gd.l3-elements.period-of-a.text':
-    'Lee el período en el instrumento. ¿Cuánto vale, en tiempo de código? (Con a = 1, al empezar, era 2π, unos 6,28.) Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,1. La necesitarás para tu reflexión final.',
+    'Lee el periodo en el instrumento. ¿Cuánto vale, en tiempo de código? (Con a = 1, al empezar, era 2π, unos 6,28.) Antes de comprobar, pregúntate qué limita esta lectura: las cifras que muestra el instrumento, o la tolerancia del laboratorio para el paso, 0,1. La necesitarás para tu reflexión final.',
   'gd.l3-elements.period-of-a.ok':
-    'Correcto. Guarda los dos períodos y los dos valores de a para el paso siguiente.',
+    'Correcto. Guarda los dos periodos y los dos valores de a para el paso siguiente.',
   'gd.l3-elements.period-of-a.no':
-    'No del todo. Lee el período en el instrumento de órbita, después de pulsar Aplicar.',
+    'No del todo. Lee el periodo en el instrumento de órbita, después de pulsar Aplicar.',
   'gd.l3-elements.period-power.title': '¿Qué predicción era la correcta?',
   'gd.l3-elements.period-power.text':
-    'Divide tu período nuevo entre el anterior, 2π, y tu a nueva entre la anterior, 1. Para tu propio par, ¿qué potencia del cociente de los valores de a da el cociente de los períodos?',
-  'gd.l3-elements.period-power.opt.same': 'El período no cambió',
+    'Divide tu periodo nuevo entre el anterior, 2π, y tu a nueva entre la anterior, 1. Para tu propio par, ¿qué potencia del cociente de los valores de a da el cociente de los periodos?',
+  'gd.l3-elements.period-power.opt.same': 'El periodo no cambió',
   'gd.l3-elements.period-power.opt.p1': 'En proporción a a',
   'gd.l3-elements.period-power.opt.p15': 'Como a elevada a 1,5',
   'gd.l3-elements.period-power.opt.p2': 'Como a al cuadrado',
   'gd.l3-elements.period-power.ok':
-    'Correcto: el período va como a elevada a 1,5, que es la tercera ley de Kepler, T² ∝ a³. Una órbita mayor es más lenta de dos maneras, un camino más largo y una velocidad menor, y por eso el período crece más deprisa que el tamaño.',
+    'Correcto: el periodo va como a elevada a 1,5, que es la tercera ley de Kepler, T² ∝ a³. Una órbita mayor es más lenta de dos maneras, un camino más largo y una velocidad menor, y por eso el periodo crece más deprisa que el tamaño.',
   'gd.l3-elements.period-power.no':
-    'Compara tus dos cocientes, el de los períodos y el de los valores de a. Prueba cada opción con tu propio par: ¿qué potencia del segundo cociente da el primero?',
+    'Compara tus dos cocientes, el de los periodos y el de los valores de a. Prueba cada opción con tu propio par: ¿qué potencia del segundo cociente da el primero?',
   'gd.l3-elements.choose-e.title': 'Aliárgala',
   'gd.l3-elements.choose-e.text':
     'Elige un valor tuyo para e, entre 0,1 y 0,9 y al menos 0,15 distinto del valor con que empezó. Escríbelo en el campo de e y pulsa Aplicar. La órbita conserva su tamaño y su inclinación y se alarga más o menos.',
@@ -646,13 +646,13 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-elements.flat.title':
     'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-elements.flat.text':
-    'Un modelo 2-D tiene cuatro de estos números: a, e, ω (desde la dirección de referencia) y M. No tiene i, porque no hay hacia dónde inclinarse, ni Ω, porque una órbita plana no tiene nodo. Un modelo plano acierta, pues, con el tamaño, la forma, el período y el momento de una órbita, y no puede decir cómo se vería desde fuera una órbita inclinada ni cómo giraría.',
+    'Un modelo 2-D tiene cuatro de estos números: a, e, ω (desde la dirección de referencia) y M. No tiene i, porque no hay hacia dónde inclinarse, ni Ω, porque una órbita plana no tiene nodo. Un modelo plano acierta, pues, con el tamaño, la forma, el periodo y el momento de una órbita, y no puede decir cómo se vería desde fuera una órbita inclinada ni cómo giraría.',
   'gd.l3-elements.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-elements.limits.text':
     'Los elementos aquí son osculadores: la órbita de dos cuerpos que seguiría el planeta si la atracción de todo lo demás cesara en este instante. En el modo de ejecución solo Kepler esa es exactamente la órbita que se sigue para siempre. En el modo de ejecución N cuerpos, los demás cuerpos atraen al planeta y los elementos se desplazan; el editor cambia solo el cuerpo que eliges y lo que lo orbita. La estrella y todos los demás cuerpos quedan bit a bit como estaban.',
   'gd.l3-elements.reflect.title': 'Tu reflexión',
   'gd.l3-elements.reflect.text':
-    'Escribe unas frases con tus propias palabras. ¿Qué valores elegiste para los elementos, y por qué? ¿Qué observaste que hacía cada uno a la órbita, y qué potencia llevó tu par de tamaños a tu par de períodos? ¿Qué deduces sobre lo que controla cada uno de los seis números, y sobre lo que le pasa a Ω cuando una órbita es plana? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
+    'Escribe unas frases con tus propias palabras. ¿Qué valores elegiste para los elementos, y por qué? ¿Qué observaste que hacía cada uno a la órbita, y qué potencia llevó tu par de tamaños a tu par de periodos? ¿Qué deduces sobre lo que controla cada uno de los seis números, y sobre lo que le pasa a Ω cuando una órbita es plana? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 
   // --- l3-frames
   'gd.l3-frames.title': 'Cambiar de marco',
@@ -756,7 +756,7 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Lee i del planeta b, con el cielo del observador elegido.',
   'gd.l3-frames.flat.title': 'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-frames.flat.text':
-    'Un modelo plano tiene un solo plano, así que un marco solo se puede girar dentro de él: el periapsis ω se mueve con los ejes y nada más. Con un tercer eje, la elección del plano decide qué significa una inclinación, y una inclinación publicada es solo un número hasta que se nombra el plano desde el que se mide. El modelo sigue acertando con los tamaños, las formas, los períodos y el lugar del planeta en su órbita; esas cosas no dependen del marco.',
+    'Un modelo plano tiene un solo plano, así que un marco solo se puede girar dentro de él: el periapsis ω se mueve con los ejes y nada más. Con un tercer eje, la elección del plano decide qué significa una inclinación, y una inclinación publicada es solo un número hasta que se nombra el plano desde el que se mide. El modelo sigue acertando con los tamaños, las formas, los periodos y el lugar del planeta en su órbita; esas cosas no dependen del marco.',
   'gd.l3-frames.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-frames.limits.text':
     'Los planos aquí son ejes fijos, girados al leer. El plano invariable se calcula a partir del momento angular de los cuerpos respecto de su centro de masa; el plano ecuatorial usa la oblicuidad de J2000 y vale solo para sistemas en unidades solares. El modo de ejecución solo Kepler mantiene fija cada órbita, así que no puede mostrar que los planetas se tiran de los planos el uno al otro. En el modo de ejecución N cuerpos el nodo del planeta b gira en el plano invariable, retrocediendo unos 1,27 grados cada 100 órbitas del planeta interior, algo que una ejecución solo Kepler no puede mostrar.',
@@ -880,7 +880,7 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Lee «Mitad de la cuerda a través del círculo de contacto» en la tabla del cielo.',
   'gd.l3-seen.flat.title': 'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-seen.flat.text':
-    'Un modelo plano tiene al observador en el plano o por encima de él. En el plano, toda órbita se ve de canto y toda órbita eclipsa; por encima, toda órbita es una elipse de frente con la forma de la verdadera. Ninguno tiene una elipse aparente distinta de la órbita verdadera, una estrella descentrada ni un tránsito que va y viene con el periapsis. Un modelo plano sigue acertando con los períodos y con los momentos de las conjunciones.',
+    'Un modelo plano tiene al observador en el plano o por encima de él. En el plano, toda órbita se ve de canto y toda órbita eclipsa; por encima, toda órbita es una elipse de frente con la forma de la verdadera. Ninguno tiene una elipse aparente distinta de la órbita verdadera, una estrella descentrada ni un tránsito que va y viene con el periapsis. Un modelo plano sigue acertando con los periodos y con los momentos de las conjunciones.',
   'gd.l3-seen.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-seen.limits.text':
     'La órbita aparente se calcula a partir de la órbita de dos cuerpos como una proyección geométrica: sin tiempo de viaje de la luz, sin aberración estelar, sin movimiento propio y sin oscurecimiento del borde. Los cuerpos son esferas de radio fijo usadas solo para el contacto. El cielo aquí es una dirección elegida a mano; la dirección de un observador real es en sí misma una medición con una incertidumbre.',
@@ -996,10 +996,10 @@ export const ES_LAB3DGUIDES = {
   // --- l3-resonant
   'gd.l3-resonant.title': 'Pares resonantes',
   'gd.l3-resonant.summary':
-    'Dos planetas con períodos en la razón 2 a 1: qué hace, durante cientos de órbitas, el ángulo que une sus órbitas, algo que solo puede mostrar una ejecución en la que los planetas se atraen entre sí.',
-  'gd.l3-resonant.intro.title': 'Dos períodos, una razón sencilla',
+    'Dos planetas con periodos en la razón 2 a 1: qué hace, durante cientos de órbitas, el ángulo que une sus órbitas, algo que solo puede mostrar una ejecución en la que los planetas se atraen entre sí.',
+  'gd.l3-resonant.intro.title': 'Dos periodos, una razón sencilla',
   'gd.l3-resonant.intro.text':
-    'Los planetas cuyos períodos están en una razón de números enteros pequeños se encuentran una y otra vez en los mismos lugares, y las atracciones se suman. El argumento resonante φ = 2λ(exterior) − λ(interior) − ϖ(interior) combina sus longitudes medias λ y la longitud del periapsis del planeta interior ϖ. Si circula, dando toda la vuelta, el par no está enganchado; si libra, oscilando de un lado a otro de un valor, sí lo está. Dos planetas de 3 × 10⁻⁴ de la masa de la estrella están cerca de la razón 2:1. La ejecución es de N cuerpos: la libración es el efecto de la atracción mutua de los planetas, y hace falta una ventana de 600 órbitas del planeta interior, 24 000 tics, para ver cuál de las dos cosas hace el par.',
+    'Los planetas cuyos periodos están en una razón de números enteros pequeños se encuentran una y otra vez en los mismos lugares, y las atracciones se suman. El argumento resonante φ = 2λ(exterior) − λ(interior) − ϖ(interior) combina sus longitudes medias λ y la longitud del periapsis del planeta interior ϖ. Si circula, dando toda la vuelta, el par no está enganchado; si libra, oscilando de un lado a otro de un valor, sí lo está. Dos planetas de 3 × 10⁻⁴ de la masa de la estrella están cerca de la razón 2:1. La ejecución es de N cuerpos: la libración es el efecto de la atracción mutua de los planetas, y hace falta una ventana de 600 órbitas del planeta interior, 24 000 tics, para ver cuál de las dos cosas hace el par.',
   'gd.l3-resonant.predict.title': 'Predice: ¿qué hará el argumento resonante?',
   'gd.l3-resonant.predict.text':
     'Durante las 600 órbitas siguientes del planeta interior, ¿qué hará el argumento resonante? Puede oscilar de un lado a otro de un valor, dar toda la vuelta o apenas cambiar.',
@@ -1016,13 +1016,13 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-resonant.panel.text':
     'Pulsa «Editor de órbitas y vista del cielo». En «Un par resonante», elige el planeta b como cuerpo interior, el planeta c como exterior y 2 para la resonancia; la sección lee el argumento resonante ahora y el intervalo que ha recorrido.',
   'gd.l3-resonant.panel.ok': 'El par resonante está preparado.',
-  'gd.l3-resonant.ratio.title': 'La razón de los períodos',
+  'gd.l3-resonant.ratio.title': 'La razón de los periodos',
   'gd.l3-resonant.ratio.text':
-    '¿Cuánto vale el período del planeta c dividido entre el del planeta b?',
+    '¿Cuánto vale el periodo del planeta c dividido entre el del planeta b?',
   'gd.l3-resonant.ratio.ok':
-    'Correcto: 2. El planeta c está situado de modo que su período es el doble del de b; la atracción de cada uno sobre el otro lo desplaza muy poco, y de eso está hecha la resonancia.',
+    'Correcto: 2. El planeta c está situado de modo que su periodo es el doble del de b; la atracción de cada uno sobre el otro lo desplaza muy poco, y de eso está hecha la resonancia.',
   'gd.l3-resonant.ratio.no':
-    'No del todo. Divide el período del planeta c entre el del planeta b, según el instrumento de órbita.',
+    'No del todo. Divide el periodo del planeta c entre el del planeta b, según el instrumento de órbita.',
   'gd.l3-resonant.window.title': 'Reproduce la ventana',
   'gd.l3-resonant.window.text':
     'Pon la velocidad en ×256 y reproduce hasta que el planeta b haya dado 600 vueltas. Esta es la ventana: lo bastante larga para ver el ángulo en sus extremos más de una vez, si los tiene.',
@@ -1044,28 +1044,28 @@ export const ES_LAB3DGUIDES = {
     'No del todo. Resta las dos lecturas que guardaste y divide la diferencia entre dos.',
   'gd.l3-resonant.period.title': '¿Cuánto dura una oscilación?',
   'gd.l3-resonant.period.text':
-    'El tiempo del punto alto al bajo es media libración. ¿Cuánto vale el período de libración, en órbitas del planeta interior?',
+    'El tiempo del punto alto al bajo es media libración. ¿Cuánto vale el periodo de libración, en órbitas del planeta interior?',
   'gd.l3-resonant.period.ok':
-    'Correcto, para los dos momentos que guardaste. Medido en toda la ventana, a partir de todas sus oscilaciones, el período de libración es de unas 112 órbitas, y media oscilación tomada entre dos momentos es más burda. En cualquier caso la oscilación es lenta frente a las órbitas mismas: los planetas dan más de cien vueltas mientras el ángulo va y vuelve una vez.',
+    'Correcto, para los dos momentos que guardaste. Medido en toda la ventana, a partir de todas sus oscilaciones, el periodo de libración es de unas 112 órbitas, y media oscilación tomada entre dos momentos es más burda. En cualquier caso la oscilación es lenta frente a las órbitas mismas: los planetas dan más de cien vueltas mientras el ángulo va y vuelve una vez.',
   'gd.l3-resonant.period.no':
-    'No del todo. Toma el tiempo entre los dos momentos guardados, duplícalo y divídelo entre el período del planeta interior.',
+    'No del todo. Toma el tiempo entre los dos momentos guardados, duplícalo y divídelo entre el periodo del planeta interior.',
   'gd.l3-resonant.outcome.title': '¿Qué predicción era la correcta?',
   'gd.l3-resonant.outcome.text': '¿Qué hizo el argumento resonante?',
   'gd.l3-resonant.outcome.opt.librates': 'Osciló de un lado a otro de un valor',
   'gd.l3-resonant.outcome.opt.circulates': 'Dio toda la vuelta',
   'gd.l3-resonant.outcome.opt.still': 'Apenas cambió',
   'gd.l3-resonant.outcome.ok':
-    'Correcto: libró, con una amplitud de unos 0,55 rad y un período de unas 112 órbitas. El par está en la resonancia 2:1.',
+    'Correcto: libró, con una amplitud de unos 0,55 rad y un periodo de unas 112 órbitas. El par está en la resonancia 2:1.',
   'gd.l3-resonant.outcome.no':
     'Compara los dos puntos que guardaste: uno por encima de 0, otro por debajo, y ninguno cerca de ±π.',
   'gd.l3-resonant.window-periods.title':
     '¿Cuántas oscilaciones caben en la ventana?',
   'gd.l3-resonant.window-periods.text':
-    'Divide las 600 órbitas de la ventana entre tu período de libración.',
+    'Divide las 600 órbitas de la ventana entre tu periodo de libración.',
   'gd.l3-resonant.window-periods.ok':
-    'Correcto, para tu período. Con el período medido en toda la ventana, 112 órbitas, la ventana contiene unas 5,3 oscilaciones, así que un período medido a partir de media oscilación queda comprobado por varias más.',
+    'Correcto, para tu periodo. Con el periodo medido en toda la ventana, 112 órbitas, la ventana contiene unas 5,3 oscilaciones, así que un periodo medido a partir de media oscilación queda comprobado por varias más.',
   'gd.l3-resonant.window-periods.no':
-    'No del todo. Divide 600 entre el período de libración que hallaste.',
+    'No del todo. Divide 600 entre el periodo de libración que hallaste.',
   'gd.l3-resonant.kepler-open.title':
     'El mismo par, en el modo de ejecución solo Kepler',
   'gd.l3-resonant.kepler-open.text':
@@ -1085,19 +1085,19 @@ export const ES_LAB3DGUIDES = {
   'gd.l3-resonant.why.opt.pull':
     'Los planetas no se atraen entre sí en este modo',
   'gd.l3-resonant.why.opt.short': 'La ejecución es demasiado corta',
-  'gd.l3-resonant.why.opt.ratio': 'Los períodos no están en la razón 2 a 1',
+  'gd.l3-resonant.why.opt.ratio': 'Los periodos no están en la razón 2 a 1',
   'gd.l3-resonant.why.ok':
     'Correcto. Una libración es el efecto de la atracción mutua de los planetas; sin ella, las órbitas son fijas y el ángulo no puede cambiar. Por eso una libración solo se pide en el modo de ejecución N cuerpos.',
   'gd.l3-resonant.why.no':
-    'Los períodos están en la razón 2 a 1, y la ejecución fue suficientemente larga en el modo N cuerpos. ¿Qué deja fuera una ejecución solo Kepler?',
+    'Los periodos están en la razón 2 a 1, y la ejecución fue suficientemente larga en el modo N cuerpos. ¿Qué deja fuera una ejecución solo Kepler?',
   'gd.l3-resonant.flat.title':
     'Lo que un modelo plano conserva y lo que pierde',
   'gd.l3-resonant.flat.text':
     'Un modelo plano puede contener una resonancia: el argumento no necesita una tercera dimensión, y una ejecución plana de N cuerpos libra igual. Lo que no puede contener es la inclinación, así que se pierden las resonancias de inclinación (las que involucran a los nodos) y el intercambio de inclinación entre un par de planetas.',
   'gd.l3-resonant.limits.title': 'Dónde se detiene el modelo',
   'gd.l3-resonant.limits.text':
-    'La libración aquí es una propiedad del movimiento integrado de dos masas de 3 × 10⁻⁴ alrededor de una estrella, y la ventana es el tiempo que necesita esa ejecución, 600 órbitas: otra razón de masas u otra excentricidad tiene otra ventana. El argumento resonante se construye con elementos osculadores, así que lleva su oscilación de período corto. El núcleo no tiene mareas, relatividad ni gas, que dan forma a los pares resonantes reales.',
+    'La libración aquí es una propiedad del movimiento integrado de dos masas de 3 × 10⁻⁴ alrededor de una estrella, y la ventana es el tiempo que necesita esa ejecución, 600 órbitas: otra razón de masas u otra excentricidad tiene otra ventana. El argumento resonante se construye con elementos osculadores, así que lleva su oscilación de periodo corto. El núcleo no tiene mareas, relatividad ni gas, que dan forma a los pares resonantes reales.',
   'gd.l3-resonant.reflect.title': 'Tu reflexión',
   'gd.l3-resonant.reflect.text':
-    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste que hacía el argumento resonante en el modo de ejecución N cuerpos y en el modo solo Kepler? ¿Qué deduces sobre por qué solo uno de ellos puede mostrar una libración, y sobre lo que los dos momentos que elegiste pueden y no pueden decirte del tamaño y del período de la oscilación? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
+    'Escribe unas frases con tus propias palabras. ¿Qué pusiste o elegiste en este laboratorio, y qué observaste que hacía el argumento resonante en el modo de ejecución N cuerpos y en el modo solo Kepler? ¿Qué deduces sobre por qué solo uno de ellos puede mostrar una libración, y sobre lo que los dos momentos que elegiste pueden y no pueden decirte del tamaño y del periodo de la oscilación? ¿Y cuán seguro estás de cada valor que mediste, y por qué: las cifras que muestra el instrumento, la tolerancia que permite un paso, u otra cosa? Tu docente lee esto en tu informe; nadie lo califica.',
 };

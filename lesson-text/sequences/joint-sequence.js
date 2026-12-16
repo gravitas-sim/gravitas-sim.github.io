@@ -125,7 +125,7 @@ export const WHAT_IS_IT_MADE_OF_DEEPER_ES = {
     },
     'match-the-stars-density': {
       title: 'Mueve la estrella hasta que encaje',
-      body: `El tránsito mide también la densidad de la estrella, a partir del período y el tamaño de la órbita. El panel viene preparado con la estrella
+      body: `El tránsito mide también la densidad de la estrella, a partir del periodo y el tamaño de la órbita. El panel viene preparado con la estrella
              declarada en 1,60 radios solares, una estrella que no encaja. Mueve el <strong>radio estelar declarado</strong> hasta que la fila
              <em>¿Encaja la estrella con el tránsito?</em> diga que la estrella declarada y el tránsito difieren en menos de 1 sigma, y deja los demás
              controles. Escribe el radio en el que te quedaste y toma la <strong>densidad</strong> del planeta alrededor de esa estrella.`,
@@ -150,7 +150,7 @@ export const WHAT_IS_IT_MADE_OF_DEEPER_ES = {
         'Uno de los dos números sale de los datos del panel y el otro se escribió. ¿En qué supuesto se apoya también la comparación?',
       ],
       because:
-        'La estrella declarada y el tránsito discrepan, así que al menos uno falla. El tránsito mide la densidad de la estrella a partir del tamaño y el período de la órbita, con una incertidumbre, así que una estrella declarada muy lejos de ella es la primera sospechosa; una órbita excéntrica movería también el valor del tránsito, y el panel supone una circular. El planeta sigue a la estrella alrededor de la cual se mide.',
+        'La estrella declarada y el tránsito discrepan, así que al menos uno falla. El tránsito mide la densidad de la estrella a partir del tamaño y el periodo de la órbita, con una incertidumbre, así que una estrella declarada muy lejos de ella es la primera sospechosa; una órbita excéntrica movería también el valor del tránsito, y el panel supone una circular. El planeta sigue a la estrella alrededor de la cual se mide.',
       misconceptions: [
         {
           say: 'Un valor de catálogo también puede estar mal, y la densidad de la estrella que da un tránsito se mide con los datos que se tienen; ninguno está exento, pero el del tránsito tiene detrás la órbita del propio planeta.',
@@ -170,7 +170,7 @@ export const RADIAL_VELOCITY_DEEPER_ES = {
       title: 'La estrella en la densidad',
       body: `Los 0,33 g/cm³ que acabas de leer tomaron la estrella como dada. No lo era: el radio es el cociente de radios del tránsito por el radio de la
              estrella, la masa necesita la masa de la estrella, y la densidad necesita ambas. El panel de abajo ajusta juntos un tránsito y treinta
-             velocidades de un Júpiter caliente sintético de este tamaño, con un período y una época para ambos, y lleva la incertidumbre declarada
+             velocidades de un Júpiter caliente sintético de este tamaño, con un periodo y una época para ambos, y lleva la incertidumbre declarada
              de la estrella al planeta (<em>¿De qué está hecho?</em> lleva este panel más lejos). Dos cosas más que hace el ajuste y tu lectura no: deja la órbita ser excéntrica (las velocidades fijan entonces
              <em>e</em> y la duración del tránsito se mueve con ella), y deja que las velocidades se dispersen más de lo que dicen sus barras de
              error, la <em>fluctuación</em>.`,

@@ -68,7 +68,7 @@ const $ = id => document.getElementById(id);
 const ENGLISH_ONLY = ['/validation/', '/model/', '/instructors/'];
 const marked = (text, href) =>
   language() === 'es' && ENGLISH_ONLY.some(p => href.startsWith(p))
-    ? `${text} (en inglés)`
+    ? tr('teach.link.englishOnly', { text })
     : text;
 
 /** The Spanish lesson catalog, fetched with the Spanish strings. */

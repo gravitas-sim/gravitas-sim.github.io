@@ -120,6 +120,13 @@ export default {
     {
       title: 'Confirma el calendario',
       body: 'Abre <strong>Velocidad Radial</strong> en la lista de Herramientas y marca <strong>Campaña de observación sintética</strong>. Pon <strong>Incertidumbre 8 m/s</strong>, <strong>Semilla de ruido twelve-1</strong> y <strong>Calendario: Tiempos explícitos</strong>.\n\nAhora vuelve al planificador, ponlo en <em>Repartidas, el mejor momento</em>, y copia la lista de épocas de la última fila de la lectura al campo <strong>Lista de épocas</strong> del calendario. Déjalo correr y apunta el mejor periodo.\n\nDespués cambia el planificador a <em>Repartidas, ambos extremos</em>, copia la nueva lista en el mismo campo y ejecútalo otra vez. Deja todo lo demás exactamente como estaba.\n\nEl ruido va indexado por el <em>número</em> de época, así que la primera medida de la segunda campaña recibe el mismo sorteo que la primera medida de la primera. Las dos campañas se diferencian en los doce tiempos y en nada más.',
+      checklist: [
+        'Pon el planificador en Repartidas, el mejor momento y copia su lista de épocas',
+        'Pégala en Lista de épocas, ejecuta y apunta el mejor periodo',
+        'Pon el planificador en Repartidas, ambos extremos y copia la lista nueva',
+        'Pégala, ejecuta otra vez y apunta el segundo mejor periodo',
+        'Comprueba que la semilla, la incertidumbre y el número de épocas son los mismos en las dos ejecuciones',
+      ],
       tip: 'Dos campañas en vez del modo Comparar del panel: la comparación comparte una única lista de épocas entre los dos brazos, así que no puede poner dos calendarios explícitos distintos uno al lado del otro. Ejecutarlos en secuencia con la misma semilla es la versión controlada de lo mismo.',
     },
     {

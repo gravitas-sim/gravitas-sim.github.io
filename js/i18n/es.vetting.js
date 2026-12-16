@@ -64,7 +64,7 @@ export const ES_VETTING = {
     'el objetivo está demasiado cerca del borde de la imagen',
   'vetW.row.candidate': 'Candidato',
   'vetW.v.candidate':
-    '{c}: {n} puntos de la curva de luz cada 3 minutos, {s} por ciento de ruido por punto, con un período de {p} d; {f}',
+    '{c}: {n} puntos de la curva de luz cada 3 minutos, {s} por ciento de ruido por punto, con un periodo de {p} d; {f}',
   'vetW.v.frames': '{n} imágenes de un recorte de 17 por 17 píxeles',
   'vetW.v.noFrames': 'no se tomaron imágenes',
   'vetW.row.oddEven': 'Prueba 1: profundidades impar y par',
@@ -98,11 +98,11 @@ export const ES_VETTING = {
   'vetW.truth.clean':
     'Un planeta: una caída de una estrella que tiene un planeta, nada más.',
   'vetW.truth.alternating':
-    'Una mezcla: una binaria de dos estrellas desiguales, detrás o junto al objetivo, con el doble del período. Sus eclipses más profundos son las caídas impares y los más someros las pares; su luz es el 2 por ciento del total.',
+    'Una mezcla: una binaria de dos estrellas desiguales, detrás o junto al objetivo, con el doble del periodo. Sus eclipses más profundos son las caídas impares y los más someros las pares; su luz es el 2 por ciento del total.',
   'vetW.truth.secondary':
-    'Una binaria en el propio objetivo, con el período mostrado: su segundo eclipse está media órbita después, con la mitad de la profundidad del primario.',
+    'Una binaria en el propio objetivo, con el periodo mostrado: su segundo eclipse está media órbita después, con la mitad de la profundidad del primario.',
   'vetW.truth.twin':
-    'Una mezcla: una binaria de dos estrellas iguales con el doble del período. Todas las caídas tienen la misma profundidad y no hay segundo eclipse a la mitad del período: la curva de luz no puede distinguirla de un planeta.',
+    'Una mezcla: una binaria de dos estrellas iguales con el doble del periodo. Todas las caídas tienen la misma profundidad y no hay segundo eclipse a la mitad del periodo: la curva de luz no puede distinguirla de un planeta.',
   'vetW.truth.twin-frames':
     'La misma mezcla, con imágenes: la binaria es una vecina a 1,6 píxeles del objetivo.',
   'vetW.truth.faint':
