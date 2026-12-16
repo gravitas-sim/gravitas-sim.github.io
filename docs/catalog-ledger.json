@@ -86,7 +86,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student runs the planet where it starts and then at 0.30 of the separation and sees when it leaves; the departure cannot be read from a paragraph.",
+        "Q2": "The route is a chosen set of the lesson's steps, five run (the opening run, the prediction, the run, the reading and the written choice); the teaching page orders them.",
+        "Q3": "The route, the sheet and the teaching page call the starting radius, the binary periods completed and the close encounters with Star B by the same words.",
+        "Q4": "Not applicable: the steps come from the lesson, so the student's decisions are recorded in the lesson's own row.",
+        "Q5": "There is no deeper route; the guided format, the lab and the full investigation are the deeper ones."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -120,7 +126,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The room commits to where the planet moves fastest and then sees the motion; the prediction cannot be settled by reading.",
+        "Q2": "A front-of-room format inside the guided format: the leader opens the prediction and the room commits before anything moves; the teaching page gives the timings.",
+        "Q3": "The card and the teaching page call the format a demonstration and the screens by their step names, not by numbers.",
+        "Q4": "Not applicable: the demonstration assesses the prediction and nobody measures or types.",
+        "Q5": "There is no deeper route; the route, the guided format and the lab are the deeper ones."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -154,7 +166,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student shapes an ellipse with the slider, predicts, and reads the speed and the distance at the two extremes with the event watch; the ratio cannot be read from a paragraph.",
+        "Q2": "Each step names its instrument and the closing transfer is a question answered by explanation, as the text says; the sheet follows the steps in the order they run.",
+        "Q3": "The format, the sheet and the teaching page use the same words for the closest and the furthest point and the ratio of the two speeds.",
+        "Q4": "Not applicable: the steps come from the lesson, so the student's decisions are recorded in the lesson's own row.",
+        "Q5": "The lab is the deeper format."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -188,7 +206,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds where the star sits and what is at the empty focus, predicts, measures at both extremes and sees the equal areas; none of it can be read from a paragraph.",
+        "Q2": "The steps name the orbit geometry panel, the inspector and the event watch; the sheet follows the steps in three groups.",
+        "Q3": "The lab, the sheet and the teaching page use the same words for the focus, the separation and the speeds; the text no longer says two orbits are compared.",
+        "Q4": "Not applicable: the steps come from the lesson, so the student's decisions are recorded in the lesson's own row.",
+        "Q5": "The lab is the deepest of the four formats; it states the Newton form of the third law in a read step and leaves the third-law measurements out."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -222,7 +246,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts where the planet moves fastest, runs it and reads the speed and the distance at both extremes; the ratio cannot be read from a paragraph.",
+        "Q2": "The route is a chosen set of the lesson's steps; the closing claims only the speed ratio, and the sheet follows the steps in the order they run.",
+        "Q3": "The route, the sheet and the teaching page call the speeds, the distances and the ratio by the same words.",
+        "Q4": "Not applicable: the steps come from the lesson, so the student's decisions are recorded in the lesson's own row.",
+        "Q5": "The guided format and the lab are the deeper formats."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -262,7 +292,13 @@
           "note": "The lesson has no step asking which of temperature, luminosity and radius is measured and which derived, and an activity may not add one; the objective now names what the route does. Left for the lesson's owner."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student reads two radii off the comparison card and places a point on the diagram by its temperature and luminosity; the diagram's backwards axis cannot be read from a paragraph.",
+        "Q2": "The route includes the diagram step the sideways step reads, and the objective names what the route does; the sheet follows the steps in order.",
+        "Q3": "The route, the sheet and the teaching page call the radius, the temperature and the luminosity by the same words; the hotter side of the diagram is named.",
+        "Q4": "Not applicable: the steps come from the lesson, so the student's decisions are recorded in the lesson's own row.",
+        "Q5": "There is no deeper route; the full investigation is the deeper one."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -301,7 +337,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student through the semester's investigations; the work is in the lessons, which are covered row by row, and the readings are optional.",
+        "Q2": "Each item names its lesson, reading or dataset; the dataset items carry a task and a question in both languages and the lesson pins are current.",
+        "Q3": "Readings are titled as readings and the not-yet readings say what the chapter covers and that there is no investigation.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The lessons carry their own deeper depths; the course adds none."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -335,7 +377,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student to the investigations and to one reading and two datasets; the work is in the lessons, which are covered row by row.",
+        "Q2": "Each item names its lesson, reading or dataset, and a dataset item carries a task and a question in both languages.",
+        "Q3": "Readings are titled as readings (Reading: / Lectura:) and the dataset notes use Task: and Question:.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The lessons carry their own deeper depths; the course adds none."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -369,7 +417,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student to the investigations and the datasets of the observing unit; the data work is guided by the investigation named in each dataset note.",
+        "Q2": "Each dataset item carries a task, a question the data can answer and the title of the guided investigation that teaches it; the notes hold no address.",
+        "Q3": "Readings are titled as readings and the dataset notes use Task: and Question: in both languages.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The lessons carry their own deeper depths; the course adds none."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -403,7 +457,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student through the Solar System investigations; the work is in the lessons, which are covered row by row, and the readings are optional.",
+        "Q2": "Each item names its lesson or reading; the nine readings carry one course objective each and the lesson pins are current.",
+        "Q3": "Readings are titled as readings and the not-yet readings say what the chapter covers and that there is no investigation.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The lessons carry their own deeper depths; the course adds none."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -437,7 +497,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student through the stellar investigations; items on retired ids are left out because the survivor is already in the course.",
+        "Q2": "Each item names its investigation or reading; the readings carry one objective each and the notes say what the chapter covers.",
+        "Q3": "Readings are titled as readings, the notes drop the wording about tests and results, and the unit of readings with no investigation says it is optional.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The lessons carry their own deeper depths; the course adds none."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -471,7 +537,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The course sends the student through the upper-level units; the guides of the celestial mechanics unit are on the optional paths, which D-R4-425-04 records for the maintainer.",
+        "Q2": "Each item names its investigation, guide, reading or dataset; the dataset items carry a task and a question, and the windows, budgets and libration note names the four investigations by their titles.",
+        "Q3": "Readings are titled as readings and the notes agree with the unit beside them.",
+        "Q4": "Not applicable: a course is a set of assignments over lessons covered row by row; the readings are unmarked and the dataset items carry a task and a question.",
+        "Q5": "The guides are on the intro or advanced path; none is core."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -505,7 +577,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student runs eight starting radii at once and reads how far out the planet survives; the pattern cannot be read from a paragraph.",
+        "Q2": "The lab opens on a one-sentence question and a look-for line, and Use the first run fills the form with a range inside the lab's own limits.",
+        "Q3": "The question, the look-for line, the Library summary and the page use the same words for the starting radius and the mean distance to the primary.",
+        "Q4": "Not applicable: the lab runs one fixed first run and the optional expectation line is kept in the downloaded result only and is not marked.",
+        "Q5": "Not applicable: the lab has a single path."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -539,7 +617,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student runs seven orbits round a close binary at once and reads what the planet does at each; the pattern cannot be read from a paragraph.",
+        "Q2": "The lab opens on a one-sentence question and a look-for line, and Use the first run fills the form with a range inside the lab's own limits.",
+        "Q3": "The question, the look-for line, the Library summary and the page use the same words for the planet's orbit and the binary.",
+        "Q4": "Not applicable: the lab runs one fixed first run and the optional expectation line is kept in the downloaded result only and is not marked.",
+        "Q5": "Not applicable: the lab has a single path."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -573,7 +657,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student sweeps the impact parameter and reads the mean speed in two tables, and decides whether the change is a step-size error; the answer cannot be read from a paragraph.",
+        "Q2": "The guided sweep says predict, sweep, repeat at the finest step and choose what the two tables show; each look-for line says the mean speed is not the speed after the pass.",
+        "Q3": "The question, the look-for line and the page use the same words for the impact parameter and the mean speed.",
+        "Q4": "The student chooses what the two tables show (a step-size error would shrink; these do not move); the optional expectation line is kept in the downloaded result only.",
+        "Q5": "The finest step, 1/120 s, is the deeper run; the outcome and deflection observable is deferred (D-R4-422P-02)."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -607,7 +697,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student runs eight impact parameters at once and reads the mean speed; the pattern cannot be read from a paragraph.",
+        "Q2": "The lab opens on a one-sentence question and a look-for line, and Use the first run fills the form with a range inside the lab's own limits; the look-for line says the mean speed is not the speed after the pass.",
+        "Q3": "The question, the look-for line, the Library summary and the page use the same words for the impact parameter and the mean speed.",
+        "Q4": "Not applicable: the lab runs one fixed first run and the optional expectation line is kept in the downloaded result only and is not marked.",
+        "Q5": "Not applicable: the lab has a single path."
+      },
       "leak": {
         "L1": "HOLDS: no answer box with a cue or placeholder (source searched).",
         "L2": "",
@@ -5012,7 +5108,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student starts the three-body run, reads the eccentricity and inclination at the start and at the cycle peak, and finds what the cycle trades; the exchange cannot be read from a paragraph.",
+        "Q2": "Each step names the instrument and the moment to read (the start, the peak), and the intro states the wait at x256 (about 12 seconds); the step that reads the peak asks what limits the reading.",
+        "Q3": "The intro, the panels and the answers use eccentricity, inclination and the kernel reference case in the same words; the intro no longer states the inclination before it is read.",
+        "Q4": "Not applicable: the student predicts what happens to the eccentricity, chooses what the outcome shows, reads the start and the peak and says whether the kept quantity is the same; a wrong turn is a wrong comparison of the two readings. Not applicable as a ledger flag: the guide's own choose and answer steps check these, and the assignment builder reads the decision flag only for lesson steps of type measure and explore, which a guide has none of; the flag is left unset so that the instructor materials input js/data/teachLedger.js does not move (the six guides closed earlier set it).",
+        "Q5": "The advanced path asks the peak eccentricity the lowest-order theory predicts and what happens below the critical inclination, an inference from the kept quantity."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
         "L2": "",
@@ -5207,7 +5309,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student reads how far and for how long a resonant angle swings in the lab; the swing cannot be read from a paragraph.",
+        "Q2": "The steps name the panel and the window to open, and the amplitude step asks what limits the reading; the intro, summary and window text no longer say how many swings the window holds.",
+        "Q3": "The prediction, the panels and the answers use the same words for the angle, the ratio and the window; the prediction and its options no longer state the starting angle.",
+        "Q4": "Not applicable: the student predicts how the angle behaves, reads the ratio, the amplitude and the period from the window, and chooses what the outcome shows; a wrong turn is a wrong reading of the window. Not applicable as a ledger flag: the guide's own choose and answer steps check these, and the assignment builder reads the decision flag only for lesson steps of type measure and explore, which a guide has none of; the flag is left unset so that the instructor materials input js/data/teachLedger.js does not move (the six guides closed earlier set it).",
+        "Q5": "The advanced path adds the number of periods the window holds, read from the window."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
         "L2": "",
@@ -5324,7 +5432,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student compares the mutual inclination of two orbits at the start and at the cycle peak in the lab; the change cannot be read from a paragraph.",
+        "Q2": "Each step names the instrument and the two orbits it opens; the step that reads the peak asks what limits the reading, and a final read step points to the Kozai guide for the arithmetic.",
+        "Q3": "The steps, the panels and the report use the inclinations from the invariable plane and the mutual inclination in the same words.",
+        "Q4": "Not applicable: the student predicts, chooses which planet lies nearer the invariable plane and reads the mutual inclination at both moments; a wrong turn is a wrong comparison of two readings. Not applicable as a ledger flag: the guide's own choose and answer steps check these, and the assignment builder reads the decision flag only for lesson steps of type measure and explore, which a guide has none of; the flag is left unset so that the instructor materials input js/data/teachLedger.js does not move (the six guides closed earlier set it).",
+        "Q5": "The guide has no deeper path; the arithmetic on the kept moments was retired here and is asked in the Kozai guide."
+      },
       "leak": {
         "L1": "HOLDS: its steps carry no field hint or step placeholder, and its panels print no expected value in an empty box (source searched).",
         "L2": "",
@@ -14216,7 +14330,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; it holds the variable-star listings after the pulsation lesson.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14250,7 +14370,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the last entry, Integrators in Practice, says it is online only and about 19 MB.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14284,7 +14410,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the three variable-star repeats are not here and the blurb points to Galaxies and the universe.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14318,7 +14450,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the prerequisite of the planet-search guide is listed in the curation file.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14352,7 +14490,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the prerequisite of the variable-star guide is listed in the curation file.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14386,7 +14530,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the schedule lesson is in Observing and measuring.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14420,7 +14570,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; it comes after Light and stars and holds the two planet-method lessons before the schedule lessons.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14454,7 +14610,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; it comes after Planets and the Sun and The sky.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14488,7 +14650,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note; the two entries whose prerequisites are in other sequences stay there.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14522,7 +14690,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title and a short note; the eclipse guide comes before the guide that lists it as a prerequisite.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
@@ -14556,7 +14730,13 @@
       "scene_class": null,
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "A sequence lists investigations in a reading order; the work is in the investigations, which are covered row by row.",
+        "Q2": "Each entry gives its title, depth and a short note, and any prerequisite from another sequence is named in the entry.",
+        "Q3": "The blurb and the entry notes use the same words as the investigations' own titles.",
+        "Q4": "Not applicable: a sequence is an ordered list of investigations covered row by row; the order is checked for uncovered prerequisite edges by tests/sequenceEdges.test.js.",
+        "Q5": "Each investigation's depths are its own; the sequence marks the depth an entry is taken at."
+      },
       "leak": {
         "L1": "HOLDS: no answer box of its own; its lessons are covered row by row.",
         "L2": "",
