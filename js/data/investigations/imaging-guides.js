@@ -237,6 +237,8 @@ const EXPECTATIONS = {
       'Earth is about 0.100 arcsecond from its star at ten parsecs and a phase angle of 90 degrees (one AU at ten parsecs), taken from the panel after the prediction.',
     'verdict-and-its-floor':
       'The 2.4 m example says not observable with this instrument: Earth is 2.1 λ/D out, inside the example’s 3 λ/D inner working angle, a number that belongs to the instrument and is separate from λ/D.',
+    'read-the-contrast':
+      'Earth, phase angle 90 degrees, the 6 m visible instrument: reflected contrast 1.18 × 10⁻¹⁰ (within 0.05 in those units). A reading taken at other settings draws a warning to take it again.',
   },
   architectures: {
     'read-the-median-planet':

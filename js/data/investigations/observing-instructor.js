@@ -534,6 +534,8 @@ const EXPECTATIONS = {
     'adding-in-quadrature': 'A total of 0.0234 magnitude (within 0.0012).',
     'halve-it':
       '59.3 s (within 1.2) and 191 s (within 4): 3.2 times longer, not 4.',
+    'sweep-the-goal':
+      'Las Cumbres 1.0 m, V, brightness 19, one exposure, airmass 1.1. Total exposure at goal 50: 59.3 (within 1.2). Lowest goal at which the Warnings row names flat fielding: 105 (within 2). Total exposure there: 209.1 (within 6). The student’s decision is where to stop raising the goal.',
   },
 };
 

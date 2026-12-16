@@ -78,12 +78,14 @@ describe('the five investigations', () => {
     }
   });
 
-  test('every sid is unique, every expectation and flow block names a core step', () => {
+  test('every sid is unique, every flow block names a core step and every expectation a step of the lesson', () => {
     for (const l of OBSERVING) {
       const sids = l.steps.map(s => s.sid);
       expect(new Set(sids).size).toBe(sids.length);
+      // An expectation may name a deeper step of the same lesson.
+      const laid = [...sids, ...DEPTH[l.id].steps.map(s => s.sid)];
       for (const sid of Object.keys(INSTRUCTOR.expectations[l.id]))
-        expect(sids).toContain(sid);
+        expect(laid).toContain(sid);
       expect(INSTRUCTOR.flow[l.id]).toHaveLength(4);
       for (const b of INSTRUCTOR.flow[l.id]) {
         expect(sids).toContain(b.from);
