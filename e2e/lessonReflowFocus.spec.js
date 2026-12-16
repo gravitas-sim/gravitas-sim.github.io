@@ -27,7 +27,7 @@
 // alone, a real device. See ACCESSIBILITY_CONFORMANCE.md.
 // =============================================================================
 
-/* global innerHeight */
+/* global innerHeight, requestAnimationFrame */
 import { test, expect } from './fixtures.js';
 import { open } from './sweepOpen.js';
 import { LESSON_PILOTS, openLessonStep } from '../tools/visual-criteria.mjs';
@@ -46,6 +46,19 @@ const SPACING = `
   }
 `;
 const applySpacing = page => page.addStyleTag({ content: SPACING });
+
+/** Two frames on and no transition or animation still running: the layout is at rest. */
+async function settled(page) {
+  await page.evaluate(
+    () =>
+      new Promise(done =>
+        requestAnimationFrame(() => requestAnimationFrame(() => done()))
+      )
+  );
+  await page.waitForFunction(() =>
+    document.getAnimations().every(a => a.playState !== 'running')
+  );
+}
 
 /** Where text is clipped by its container, and where two text boxes overlap. */
 function measureSpacing(rootSelector) {
@@ -191,7 +204,7 @@ test.describe('text spacing (1.4.12) on the lesson layout', () => {
           await page.setViewportSize(size);
           await openLessonStep(page, { ...pilot, language });
           await applySpacing(page);
-          await page.waitForTimeout(300);
+          await settled(page);
           const m = await page.evaluate(measureSpacing, '#investigationPanel');
           expect(m.missing).toBeUndefined();
           expect(m.clipped, 'clipped containers').toEqual([]);
@@ -202,7 +215,7 @@ test.describe('text spacing (1.4.12) on the lesson layout', () => {
         await page.setViewportSize(size);
         await finishKepler(page, language);
         await applySpacing(page);
-        await page.waitForTimeout(300);
+        await settled(page);
         const m = await page.evaluate(
           measureSpacing,
           '#investigationFinishContent'
@@ -216,7 +229,7 @@ test.describe('text spacing (1.4.12) on the lesson layout', () => {
         await page.setViewportSize(size);
         await open(page, '/my-work/', language);
         await applySpacing(page);
-        await page.waitForTimeout(300);
+        await settled(page);
         const m = await page.evaluate(measureSpacing, 'main');
         expect(m.missing).toBeUndefined();
         expect(m.clipped, 'clipped containers').toEqual([]);
@@ -236,7 +249,7 @@ test.describe('text spacing (1.4.12) on the lesson layout', () => {
             f.click();
         });
         await applySpacing(page);
-        await page.waitForTimeout(600);
+        await settled(page);
         const m = await page.evaluate(measureSpacing, '#settingsPanel');
         expect(m.clipped, 'clipped containers').toEqual([]);
         expect(m.overlaps, 'overlapping text').toEqual([]);
@@ -551,7 +564,7 @@ test.describe('the Settings dialog by keyboard', () => {
         await page.keyboard.press('Enter');
       await expect(first).toHaveAttribute('aria-expanded', 'false');
       // The fold hides its controls from the Tab order when its transition ends.
-      await page.waitForTimeout(900);
+      await settled(page);
       const folded = await page.evaluate(() => {
         const section = document.querySelector('.settings-section.collapsed');
         return [...section.querySelectorAll('.settings-section-content *')]
