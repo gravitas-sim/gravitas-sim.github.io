@@ -85,7 +85,7 @@ const roundTo = (x, figures) => Number(toPrecisionOnce.call(x, figures));
  * same jsdom Jest gives the tests, so the two recordings see one environment.
  * Jest's own jsdom is left alone.
  */
-async function ensureBrowser() {
+export async function ensureBrowser() {
   const g = globalThis;
   if (g.window?.document?.documentElement && g.getComputedStyle) return;
   const { JSDOM } = await import('jsdom');
@@ -111,7 +111,7 @@ async function ensureBrowser() {
 }
 
 /** A fetch that reads the repository, for the data packs behind a family. */
-function localFetch(url) {
+export function localFetch(url) {
   const file = path.join(ROOT, String(url).split('?')[0].replace(/^\/+/, ''));
   try {
     const body = readFileSync(file);
@@ -141,7 +141,7 @@ function localFetch(url) {
 // --- A stand-in canvas ----------------------------------------------------------
 
 /** A 2-D context that keeps the text it is asked to paint, and does nothing else. */
-function fakeContext(texts, canvasOf) {
+export function fakeContext(texts, canvasOf) {
   const gradient = () => ({ addColorStop() {} });
   const set = {};
   return new Proxy(set, {
@@ -572,7 +572,7 @@ function rowKeysOf(entry) {
 /**
  * Every `tool` spec a lesson step gives a widget, by widget id, in each locale.
  */
-async function harvestSpecs() {
+export async function harvestSpecs() {
   const reg = await load('js/data/investigations/registry.js');
   const { withDepth } = await load('js/investigations/depth.js');
   const byLocale = {};
