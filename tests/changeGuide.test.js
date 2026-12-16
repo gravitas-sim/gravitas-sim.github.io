@@ -85,6 +85,7 @@ describe('the change guide', () => {
         expect(flat).toContain(letters(s.from));
         if (s.to) expect(flat).toContain(letters(s.to));
       }
+      for (const s of r.removed) expect(flat).toContain(letters(s.id));
     }
   });
 
@@ -99,7 +100,10 @@ describe('the change guide', () => {
   test('lists a line under assignments to check for each revised or retired step', () => {
     const lines = record.rows
       .filter(rowNeedsCheck)
-      .reduce((n, r) => n + r.revised.length + r.retired.length, 0);
+      .reduce(
+        (n, r) => n + r.revised.length + r.retired.length + r.removed.length,
+        0
+      );
     expect(lines).toBeGreaterThan(0);
     expect(text).toContain(`${lines} lines in all`);
   });

@@ -635,7 +635,8 @@ export function rowChanged(row) {
 }
 
 /** The investigations an instructor should check an assignment against. */
-export const rowNeedsCheck = row => row.revised.length + row.retired.length > 0;
+export const rowNeedsCheck = row =>
+  row.revised.length + row.retired.length + row.removed.length > 0;
 
 /** The lines that tell an instructor what to do, by what the row records. */
 export function changeDoLines(row) {
@@ -645,6 +646,11 @@ export function changeDoLines(row) {
       'An assignment, course pin or submission made before a revised step still names the earlier step. ' +
         'The answer stays readable and shows as answered in an earlier version; it is not marked again against the new step. ' +
         'The assignment tells you in words that the step was revised and offers the new step.'
+    );
+  if (row.removed.length)
+    out.push(
+      'A removed step has no record of a successor. An assignment that named it drops the step; ' +
+        'a saved answer to it stays readable as answered in an earlier version.'
     );
   if (row.retired.length)
     out.push(
@@ -726,7 +732,7 @@ export function changeGuide(record, { version = '' } = {}) {
   const guides = record.rows.filter(r => r.kind === 'guide');
   const check = record.rows.filter(rowNeedsCheck);
   const lineCount = check.reduce(
-    (n, r) => n + r.revised.length + r.retired.length,
+    (n, r) => n + r.revised.length + r.retired.length + r.removed.length,
     0
   );
 
@@ -773,6 +779,12 @@ export function changeGuide(record, { version = '' } = {}) {
         s.from,
         'no successor; no longer asked',
         s.release,
+      ]),
+      ...r.removed.map(s => [
+        r.title,
+        s.id,
+        'removed; no successor recorded',
+        'not recorded',
       ]),
     ]),
     size: 8,

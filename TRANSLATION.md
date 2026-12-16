@@ -147,7 +147,7 @@ declared English only carries none; every declaration names a path that exists, 
 reason and where it was decided.
 
 Declared today: the sandboxed compute frame; the general instructor documents
-(adopter's guide, curriculum map, the observatory, 3-D and mission guides, the
+(adopter's guide, curriculum map, change guide, the observatory, 3-D and mission guides, the
 activity guides and worksheets); the printed user manual; the SDK documentation;
 the repository's Markdown documents (except a `.es.md` twin); and the messages
 the validation groups compute. The model and validation pages are not declared:
