@@ -2,14 +2,14 @@ import { describe, test, expect } from '@jest/globals';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { withAllDepths } from '../js/investigations/depthAll.js';
 import { RETIRED_INVESTIGATIONS } from '../js/data/retiredInvestigations.js';
+import { toWinAnsi } from '../js/pdf.js';
 import {
   changeGuide,
   changeLines,
+  renderDocuments,
   rowChanged,
   rowNeedsCheck,
-} from '../js/instructorDocs.js';
-import { toWinAnsi } from '../js/pdf.js';
-import { renderDocuments } from '../tools/build-instructor-materials.js';
+} from '../tools/build-instructor-materials.js';
 import { build, readRecord, SUITES } from '../tools/build-revision-record.mjs';
 
 const record = readRecord();

@@ -127,7 +127,7 @@ made before the change. It is generated and holds no per-investigation prose:
   and from the Library's sequence order. `--check` works it out again.
   `tests/changeGuide.test.js` holds the same, and that every retired step id and
   every investigation appears.
-- `changeGuide` in `js/instructorDocs.js` writes the document from the record:
+- `changeGuide` in `tools/build-instructor-materials.js` writes the document from the record:
   an index of the assignments to check, each investigation in Library order with
   the steps revised (old and new id, what the task was, what the student now
   does), retired, added and removed, the time band and depths before and after,
