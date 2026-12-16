@@ -11,6 +11,7 @@ import {
   verifyRelease,
 } from '../tools/verify-release.mjs';
 import {
+  DATA_INPUTS,
   MANIFEST_PATH,
   sourceDigestFor,
 } from '../tools/instructor-freshness.mjs';
@@ -275,6 +276,12 @@ function withSources(dir, builder = 'export const answer = 42;\n') {
     path.join(dir, 'tools', 'build-instructor-materials.js'),
     builder
   );
+  // The data inputs the documents read beside the import closure: a missing
+  // one must stay a refusal, so the throwaway tree carries a minimal copy.
+  for (const input of DATA_INPUTS) {
+    mkdirSync(path.dirname(path.join(dir, input)), { recursive: true });
+    writeFileSync(path.join(dir, input), '{}\n');
+  }
   const { digest, files, sources } = sourceDigestFor(dir);
   writeFileSync(
     path.join(dir, MANIFEST_PATH),

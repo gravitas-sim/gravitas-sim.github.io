@@ -31,7 +31,7 @@ import { promisify } from 'node:util';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import * as real from '../tools/instructor-fixture.mjs';
-import { sourcePathsFor } from '../tools/instructor-freshness.mjs';
+import { DATA_INPUTS, sourcePathsFor } from '../tools/instructor-freshness.mjs';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const scratch = [];
@@ -53,6 +53,7 @@ function copyOfClosure() {
   const root = tempDir();
   const files = [
     ...sourcePathsFor(REPO),
+    ...DATA_INPUTS,
     'tools/instructor-fixture.mjs',
     'package.json',
   ];
@@ -263,7 +264,7 @@ describe('the digest the stamp records', () => {
     // tests/instructorDigest.test.js proves that closure equals what Node
     // loads during a --fixture build, so equality here is completeness.
     expect(Object.keys(real.expectedStamp().sources).sort()).toEqual(
-      sourcePathsFor(REPO)
+      [...sourcePathsFor(REPO), ...DATA_INPUTS].sort()
     );
     // And the private copy every other test builds in is that closure.
     expect(sourcePathsFor(SANDBOX)).toEqual(sourcePathsFor(REPO));
@@ -286,7 +287,7 @@ describe('the digest the stamp records', () => {
     // ...and a one-byte change to any one of them, each in turn, is noticed.
     const baseline = expectedStamp(root).sourceDigest;
     const { baselines, unnoticed } = await unnoticedChanges(
-      sourcePathsFor(REPO),
+      [...sourcePathsFor(REPO), ...DATA_INPUTS],
       2
     );
     // Every shard measured against the same digest the verdict above used.
