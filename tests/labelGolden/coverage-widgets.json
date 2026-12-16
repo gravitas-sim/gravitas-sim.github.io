@@ -1,6 +1,6 @@
 {
  "family": "js/*Widgets.js",
- "calls": 134,
+ "calls": 133,
  "reached": 97,
  "unreached": [
   "js/binaryWidgets.js:1153:52",
@@ -11,7 +11,6 @@
   "js/gwWidgets.js:945:31",
   "js/gwWidgets.js:948:29",
   "js/gwWidgets.js:949:37",
-  "js/powerLawWidgets.js:199:52",
   "js/resonanceWidgets.js:1013:33",
   "js/resonanceWidgets.js:1014:40",
   "js/resonanceWidgets.js:1021:34",

@@ -196,7 +196,7 @@ const REFINEMENT = {
     return rows.length
       ? [
           {
-            caption: `Force-law exponent n = ${v.n.toFixed(2)}`,
+            caption: `Force-law exponent n = ${Math.round(v.n * 100) / 100}`,
             columns: [
               { name: 'Timestep dt', values: rows.map(r => r.dt) },
               { name: 'Measured precession (°)', values: rows.map(r => r.deg) },

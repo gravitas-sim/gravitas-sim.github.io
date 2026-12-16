@@ -1,4 +1,5 @@
 // The strain and frequency series the gravitational-wave panels draw, and the tables of them (instrument access).
+import { fixed } from './format.js';
 import { t } from './i18n/index.js';
 import { noiseAt, observedAt } from './gwLab.js';
 
@@ -147,8 +148,8 @@ export function realTable(spec, v, timelineOf) {
     }
   );
   const axis = t('gwW.real.axis', {
-    a: win[0].toFixed(2),
-    b: win[1].toFixed(2),
+    a: fixed(win[0], 2),
+    b: fixed(win[1], 2),
   });
   return [seriesTable(t('gwW.real.title'), [col(axis, time), ...strips])];
 }
