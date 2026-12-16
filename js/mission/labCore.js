@@ -17,7 +17,7 @@
 // =============================================================================
 
 import { MISSION_API } from './api.js';
-import { PACK, DATA } from '../data/ephemeris/solarSystem2025.js';
+import { pack } from './labPack.js';
 import { JD_J2000, createEphemeris } from './ephemeris.js';
 import { computeMission, statesFrom } from './solar.js';
 import { createWindow, windowProblems } from './window.js';
@@ -30,7 +30,7 @@ const running = new Map();
 const early = new Set();
 const tick = () => new Promise(ok => setTimeout(ok, 0));
 let eph = null;
-const ephemeris = () => (eph ??= createEphemeris(PACK, DATA));
+const ephemeris = () => (eph ??= createEphemeris(pack().pack, pack().data));
 
 const errorOf = (id, err) => ({
   type: 'error',
@@ -141,7 +141,10 @@ export async function handle(msg, post, now = () => performance.now()) {
       type: 'result',
       id: msg.id,
       result: result.ok
-        ? { ...result, pack: { id: PACK.id, version: PACK.version } }
+        ? {
+            ...result,
+            pack: { id: pack().pack.id, version: pack().pack.version },
+          }
         : result,
     });
   } catch (err) {
