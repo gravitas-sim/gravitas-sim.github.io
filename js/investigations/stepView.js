@@ -6,7 +6,7 @@
 // listeners. Folded in here to keep the lesson routes' request count.
 // =============================================================================
 
-import { formatNumber } from '../format.js';
+import { fixed, formatNumber } from '../format.js';
 import { evidenceFrom } from '../data/investigations/provenance.js';
 import { getLocale, t } from '../i18n/index.js';
 import { markHeld, predictionState } from '../lesson/held.js';
@@ -958,9 +958,9 @@ export function parseFieldNumber(raw, locale) {
 
 /** A computed field's text, in the reader's convention. */
 export const formatFieldNumber = (value, decimals, locale) =>
-  Number.isFinite(value)
-    ? value.toFixed(decimals).replace('.', decimalSeparatorFor(locale))
-    : '';
+  // The formatter writes '' for a number it cannot write, and the true
+  // minus for a negative one, which parseFieldNumber reads back.
+  fixed(value, decimals, locale);
 
 // --- Persistence: the saved record and the save status (Prompt 139 part C) ----
 // The engine's state comes through the host it binds once; this module owns
