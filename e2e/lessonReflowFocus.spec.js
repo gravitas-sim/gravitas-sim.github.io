@@ -27,7 +27,7 @@
 // alone, a real device. See ACCESSIBILITY_CONFORMANCE.md.
 // =============================================================================
 
-/* global document, getComputedStyle */
+/* global innerHeight */
 import { test, expect } from './fixtures.js';
 import { open } from './sweepOpen.js';
 import { LESSON_PILOTS, openLessonStep } from '../tools/visual-criteria.mjs';
