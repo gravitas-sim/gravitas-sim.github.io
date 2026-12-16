@@ -4510,6 +4510,10 @@
       position: sticky;
       bottom: 0;
       background: var(--panel-bg);
+      /* Its buttons keep their touch height; the rows above give back the
+         padding so the step has more of the sheet. */
+      padding-top: var(--space-2);
+      padding-bottom: var(--space-2);
     }
   }
   @media (max-width: 900px) {
