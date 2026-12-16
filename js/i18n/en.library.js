@@ -130,6 +130,7 @@ export const EN_LIBRARY = {
   'lib.prereq.met': 'Ones I am ready for',
   'lib.filter.sequence': 'Sequence',
   'lib.filter.sequence.any': 'Any sequence',
+  'lib.toc': 'On this page',
   'lib.start.title': 'Where to start',
   'lib.start.note': 'Up to two for each way in.',
   'lib.pathways.title': 'Sequences and courses',

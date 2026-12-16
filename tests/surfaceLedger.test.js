@@ -12,6 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import {
   checkLedger,
+  closureProblems,
   fileOfPath,
   globTest,
   scanDialogs,
@@ -350,6 +351,122 @@ describe('the scans', () => {
   });
 });
 
+describe('closing the ledger: what each disposition still has to show', () => {
+  const closed = (id, over) =>
+    row(id, 'dialog', {
+      job: 'workspace',
+      disposition: 'REVIEWED CLEAR',
+      redesign: 'NOT APPLICABLE',
+      reason: 'Read against the family.',
+      evidence: ['docs/a.md'],
+      ...over,
+    });
+  const problems = (rows, extra = {}) =>
+    closureProblems({
+      ledger: { rows },
+      registerIds: new Set(['D-R4-497-01']),
+      measuredIds: new Set(['page:a#page']),
+      fileExists: f => f === 'docs/a.md',
+      ...extra,
+    });
+
+  test('a ledger of closed rows passes', () => {
+    expect(
+      problems([
+        closed('c1'),
+        closed('c2', { evidence: ['D-R4-497-01', 'measured:page:a#page'] }),
+        closed('r1', {
+          disposition: 'REVISED',
+          redesign: 'LANDED',
+          evidence: [],
+          measures: { before: 'y 900', after: 'y 400' },
+        }),
+        closed('d1', {
+          disposition: 'DEFERRED',
+          redesign: 'FOUNDATIONS ONLY',
+          decider: 'maintainer',
+          decision: 'D-R4-497-01',
+        }),
+        closed('n1', {
+          disposition: 'NOT A SURFACE',
+          kind: 'not-a-surface',
+          evidence: [],
+        }),
+      ])
+    ).toEqual([]);
+  });
+
+  test('an OPEN row is red', () => {
+    expect(codes(problems([row('o1', 'dialog')]))).toEqual(['open-row']);
+  });
+
+  test('a REVISED row without both measures is red, and the baseline excuses it only while it is listed', () => {
+    const r = closed('r1', {
+      disposition: 'REVISED',
+      redesign: 'LANDED',
+      evidence: [],
+    });
+    expect(codes(problems([r]))).toEqual(['revised-no-measures']);
+    expect(
+      codes(problems([{ ...r, measures: { before: 'y 900', after: '' } }]))
+    ).toEqual(['revised-no-measures']);
+    expect(problems([r], { baseline: ['r1'] })).toEqual([]);
+    expect(
+      codes(
+        problems([{ ...r, measures: { before: 'a', after: 'b' } }], {
+          baseline: ['r1'],
+        })
+      )
+    ).toEqual(['baseline-stale']);
+    expect(codes(problems([closed('c1')], { baseline: ['c1'] }))).toEqual([
+      'baseline-stale',
+    ]);
+  });
+
+  test('a REVIEWED CLEAR row needs evidence, and each reference must resolve', () => {
+    expect(codes(problems([closed('c1', { evidence: [] })]))).toEqual([
+      'clear-no-evidence',
+    ]);
+    expect(
+      codes(problems([closed('c1', { evidence: ['docs/gone.md'] })]))
+    ).toEqual(['evidence-unresolved']);
+    expect(
+      codes(problems([closed('c1', { evidence: ['D-R4-999-01'] })]))
+    ).toEqual(['evidence-unresolved']);
+    expect(
+      codes(problems([closed('c1', { evidence: ['measured:page:b#page'] })]))
+    ).toEqual(['evidence-unresolved']);
+  });
+
+  test('a DEFERRED row needs a decider; with FOUNDATIONS ONLY it also needs the register row (checkLedger)', () => {
+    const d = closed('d1', {
+      disposition: 'DEFERRED',
+      redesign: 'FOUNDATIONS ONLY',
+      decision: 'D-R4-497-01',
+    });
+    expect(codes(problems([d]))).toEqual(['deferred-no-decider']);
+    expect(problems([{ ...d, decider: 'maintainer' }])).toEqual([]);
+  });
+
+  test('a NOT A SURFACE row needs its reason', () => {
+    expect(
+      codes(
+        problems([
+          closed('n1', {
+            disposition: 'NOT A SURFACE',
+            kind: 'not-a-surface',
+            reason: ' ',
+          }),
+        ])
+      )
+    ).toEqual(['not-a-surface-no-reason']);
+  });
+
+  test('the committed ledger has no OPEN row', () => {
+    expect(ledger.rows.filter(r => r.disposition === 'OPEN')).toEqual([]);
+  });
+});
+
 describe('the committed ledger and the real tree', () => {
   test('the tool agrees with the tree and its two files are current', () => {
     const out = execFileSync('node', ['tools/surface-ledger.mjs', '--check'], {
@@ -389,21 +506,27 @@ describe('the committed ledger and the real tree', () => {
     ).toBe(6);
   });
 
-  test('the ten pages missing from the sitemap each carry a reason', () => {
+  test('of the ten pages once missing from the sitemap, five are listed and five carry a reason', () => {
+    const listed = ['catalog', 'glossary', 'library', 'sky-lab', 'validation'];
+    const kept = [
+      'compute',
+      'evaluation',
+      'instructors',
+      'my-work',
+      'submissions',
+    ];
     const reasons = ledger.rows.filter(r => r.sitemap_reason);
-    expect(reasons.map(r => r.locator.nav).sort()).toEqual(
-      [
-        'catalog',
-        'compute',
-        'evaluation',
-        'glossary',
-        'instructors',
-        'library',
-        'my-work',
-        'sky-lab',
-        'submissions',
-        'validation',
-      ].sort()
+    expect(reasons.map(r => r.locator.nav).sort()).toEqual(kept);
+    const sitemap = readFileSync('sitemap.xml', 'utf8');
+    const paths = { 'sky-lab': 'sky' };
+    for (const nav of listed)
+      expect(sitemap).toContain(
+        `<loc>https://gravitas-sim.online/${paths[nav] ?? nav}/</loc>`
+      );
+    for (const nav of ['my-work', 'instructors', 'compute'])
+      expect(sitemap).not.toContain(`gravitas-sim.online/${nav}/`);
+    expect(sitemap).not.toContain(
+      'gravitas-sim.online/instructors/submissions/'
     );
   });
 

@@ -475,7 +475,9 @@ test.describe('every reader can reach every action', () => {
     expect(focus.inPanel, 'focus is not stranded in the closed dialog').toBe(
       false
     );
-    expect(['settingsBtn', '', 'BODY']).toContain(focus.id || 'BODY');
+    // The menu button is the next best place: it is what opens the menu that
+    // holds the trigger (js/dialog.js), and the page body is no longer where it goes.
+    expect(['settingsBtn', 'mobileMenuToggle']).toContain(focus.id);
   });
 });
 
@@ -509,7 +511,9 @@ test.describe('the small-screen way out', () => {
     expect(focus.inPanel, 'focus is not stranded in the closed dialog').toBe(
       false
     );
-    expect(['settingsBtn', '', 'BODY']).toContain(focus.id || 'BODY');
+    // The menu button is the next best place: it is what opens the menu that
+    // holds the trigger (js/dialog.js), and the page body is no longer where it goes.
+    expect(['settingsBtn', 'mobileMenuToggle']).toContain(focus.id);
   });
 });
 

@@ -44,6 +44,24 @@
 // from acquiring an import back up to the coordinator.
 // =============================================================================
 
+/**
+ * Put focus on the nearest control that opens a menu or section holding `el`
+ * and can take focus now (a hidden one refuses it).
+ */
+function focusController(el) {
+  for (let a = el.parentElement; a; a = a.parentElement) {
+    if (!a.id) continue;
+    for (const c of document.querySelectorAll(
+      `[aria-controls~="${CSS.escape(a.id)}"]`
+    )) {
+      if (c.closest('[inert],[hidden]')) continue;
+      c.focus?.({ preventScroll: true });
+      if (document.activeElement === c) return true;
+    }
+  }
+  return false;
+}
+
 /** Everything that can hold focus, in document order. */
 const FOCUSABLE = [
   'a[href]',
@@ -378,6 +396,9 @@ export function closeDialog(
   const trigger = returnFocus && record.trigger;
   if (trigger && typeof trigger.focus === 'function' && trigger.isConnected) {
     trigger.focus({ preventScroll: true });
+    // Hidden behind a collapsed menu, the trigger refuses focus: the control
+    // that opens the menu holding it is where the reader was.
+    if (document.activeElement !== trigger) focusController(trigger);
   }
   if (panel.contains(document.activeElement)) {
     document.activeElement?.blur?.();

@@ -212,6 +212,9 @@ const ALL_KEYS = [
   'reason',
   'sitemap_reason',
   'decision',
+  'decider',
+  'evidence',
+  'measures',
   'note',
   'measure',
 ];
@@ -243,6 +246,9 @@ export function buildLedger(seed, existing) {
       reason: k.reason ?? s.reason ?? '',
       sitemap_reason: k.sitemap_reason ?? s.sitemap_reason ?? '',
       decision: k.decision ?? s.decision ?? '',
+      decider: k.decider ?? s.decider ?? '',
+      evidence: k.evidence ?? s.evidence ?? [],
+      measures: k.measures ?? s.measures ?? null,
       note: s.note ?? '',
       measure: s.measure ?? [],
     };
@@ -251,7 +257,7 @@ export function buildLedger(seed, existing) {
   return {
     format: 'gravitas.surface-ledger/1',
     about:
-      'One row per published surface of the product (Roadmap IV, Appendix E): every page, generated family, route parameter, dialog, mode and shared region. Whether a page is in the sitemap or the offline tour, its walk row, outline record, gate id and destination are read from their own files and are in the Markdown view, not here. The definition columns come from tools/surface-ledger-seed.json; disposition, redesign, reason, sitemap_reason and decision are written by the prompt that closes the row. A row is OPEN until its owner closes it; DEFERRED with redesign FOUNDATIONS ONLY needs a decision row of the register.',
+      'One row per published surface of the product (Roadmap IV, Appendix E): every page, generated family, route parameter, dialog, mode and shared region. Whether a page is in the sitemap or the offline tour, its walk row, outline record, gate id and destination are read from their own files and are in the Markdown view, not here. The definition columns come from tools/surface-ledger-seed.json; disposition, redesign, reason, sitemap_reason, decision, decider, evidence and measures are written by the prompt that closes the row. A row is OPEN until its owner closes it, and the check fails on an OPEN row: REVISED needs measures (before and after) and redesign LANDED, REVIEWED CLEAR needs evidence that resolves, DEFERRED needs a reason and a decider (and, with redesign FOUNDATIONS ONLY, a decision row of the register), NOT A SURFACE needs a reason.',
     vocabularies: {
       kinds: [...KINDS],
       jobs: [...JOBS],
@@ -571,6 +577,112 @@ export function checkLedger({ ledger, inventory, registerIds }) {
   return problems;
 }
 
+// --- Closing the ledger --------------------------------------------------------
+
+/** Rows redesigned before the before-and-after rule: each owner fills its own, and the list only shrinks. */
+export const BASELINE_PATH = 'tools/surface-ledger-baseline.json';
+
+const nonEmpty = v => String(v ?? '').trim().length > 0;
+
+/**
+ * What a ledger with no OPEN row still has to show, row by row.
+ *
+ * - OPEN is not an answer: it fails.
+ * - REVISED carries `measures` with a `before` and an `after`, and its redesign
+ *   is LANDED (the combination rule in checkLedger). A row listed in the
+ *   baseline predates the rule and is excused only while it is listed.
+ * - REVIEWED CLEAR carries `evidence`: at least one reference, each of which
+ *   resolves (a file in the tree, a register row, a measured state).
+ * - DEFERRED carries a reason and a `decider`; with redesign FOUNDATIONS ONLY
+ *   it also names the register row that records the maintainer's deferral
+ *   (checkLedger holds that one).
+ * - NOT A SURFACE carries a reason.
+ *
+ * @param {object} args
+ * @param {object} args.ledger - The ledger
+ * @param {Set<string>} [args.registerIds] - The register's row ids
+ * @param {Set<string>} [args.measuredIds] - The ids of the measured states on record
+ * @param {(ref: string) => boolean} [args.fileExists] - Whether a path is in the tree
+ * @param {string[]} [args.baseline] - Rows excused from `measures`
+ * @returns {{code: string, id: string, message: string}[]} Problems
+ */
+export function closureProblems({
+  ledger,
+  registerIds,
+  measuredIds,
+  fileExists = () => true,
+  baseline = [],
+}) {
+  const problems = [];
+  const add = (code, id, message) => problems.push({ code, id, message });
+  const excused = new Set(baseline);
+  const resolves = ref => {
+    const r = String(ref).trim();
+    if (!r) return false;
+    if (/^D-[A-Z0-9]+(-[A-Z0-9]+)*-\d{2}$/.test(r))
+      return registerIds === undefined || registerIds.has(r);
+    if (r.startsWith('measured:'))
+      return measuredIds === undefined || measuredIds.has(r.slice(9));
+    return fileExists(r.replace(/[#?].*$/, ''));
+  };
+  for (const row of ledger.rows ?? []) {
+    const d = row.disposition;
+    if (d === 'OPEN')
+      add(
+        'open-row',
+        row.id,
+        `${row.id} is OPEN: give it REVISED, REVIEWED CLEAR, DEFERRED or NOT A SURFACE`
+      );
+    if (d === 'REVISED' && !excused.has(row.id)) {
+      const m = row.measures ?? {};
+      if (!nonEmpty(m.before) || !nonEmpty(m.after))
+        add(
+          'revised-no-measures',
+          row.id,
+          `${row.id} is REVISED with no before and after measures (measures.before, measures.after)`
+        );
+    }
+    if (d === 'REVIEWED CLEAR') {
+      const ev = row.evidence ?? [];
+      if (!ev.length)
+        add(
+          'clear-no-evidence',
+          row.id,
+          `${row.id} is REVIEWED CLEAR with no evidence reference`
+        );
+      for (const ref of ev)
+        if (!resolves(ref))
+          add(
+            'evidence-unresolved',
+            row.id,
+            `${row.id}: the evidence "${ref}" is not a file in the tree, a register row or a measured state`
+          );
+    }
+    if (d === 'DEFERRED' && !nonEmpty(row.decider))
+      add(
+        'deferred-no-decider',
+        row.id,
+        `${row.id} is DEFERRED with no decider (who decides)`
+      );
+    if (d === 'NOT A SURFACE' && !nonEmpty(row.reason))
+      add(
+        'not-a-surface-no-reason',
+        row.id,
+        `${row.id} is NOT A SURFACE with no reason`
+      );
+  }
+  for (const id of baseline) {
+    const row = (ledger.rows ?? []).find(r => r.id === id);
+    if (!row || row.disposition !== 'REVISED' || row.measures)
+      add(
+        'baseline-stale',
+        id,
+        `${id} is excused from before and after measures in ${BASELINE_PATH} but is no longer REVISED without them: remove it from the list`
+      );
+  }
+  return problems;
+}
+
 // --- The view ------------------------------------------------------------------
 
 const cell = v =>
@@ -685,7 +797,7 @@ export function renderView(ledger, inventory) {
     '',
     `Every published surface has one row in [\`surface-ledger.json\`](surface-ledger.json): ${rows.length} rows. A page is located by its navigation id, a generated family by its generator and file count, a route family by its parameter and the files that read it, a dialog by its element and opener. This is a record of what exists and who closes it, not a judgment of design.`,
     '',
-    '- A row is OPEN until its owner closes it (REVISED, REVIEWED CLEAR, DEFERRED or NOT A SURFACE). A row is DEFERRED with redesign FOUNDATIONS ONLY only on a recorded deferral of that redesign by the maintainer; without one it stays OPEN.',
+    '- No row is OPEN: the check fails on one. A row is REVISED (with before and after measures and the redesign landed), REVIEWED CLEAR (with evidence that resolves), DEFERRED (with a reason and a decider) or NOT A SURFACE (with its reason). A row is DEFERRED with redesign FOUNDATIONS ONLY only on a recorded deferral of that redesign by the maintainer.',
     '- The sitemap, offline-tour, walk, outline, gate and destination columns are read from their own files each time this view is written; they are not stored in the JSON.',
     '- `npm run surface-ledger:check` fails when a page, a route parameter or a dialog has no row. `npm run surface-ledger:measure` measures page length in a browser and writes [`surface-measurements.json`](surface-measurements.json).',
     '',
@@ -702,6 +814,30 @@ export function renderView(ledger, inventory) {
     '| Disposition | Rows |',
     '| --- | ---: |',
     ...DISPOSITIONS.map(d => `| ${d} | ${dispositions.get(d) ?? 0} |`),
+    '',
+    '## Rows by disposition and closing prompt',
+    '',
+    `| Closing prompt | ${DISPOSITIONS.join(' | ')} |`,
+    `| --- | ${DISPOSITIONS.map(() => '---:').join(' | ')} |`,
+    ...OWNERS.map(
+      o =>
+        `| ${o} | ${DISPOSITIONS.map(d => rows.filter(r => r.owner === o && r.disposition === d).length).join(' | ')} |`
+    ),
+    '',
+    '### Deferred redesigns',
+    '',
+    ...(() => {
+      const deferred = rows.filter(r => r.disposition === 'DEFERRED');
+      return deferred.length
+        ? [
+            '| Id | Decider | Register row |',
+            '| --- | --- | --- |',
+            ...deferred.map(
+              r => `| \`${r.id}\` | ${cell(r.decider)} | ${cell(r.decision)} |`
+            ),
+          ]
+        : ['No row is deferred.'];
+    })(),
     '',
   ];
   for (const kind of KINDS) {
@@ -786,11 +922,33 @@ export async function runCheck(root = ROOT) {
     ? JSON.parse(readFileSync(ledgerFile, 'utf8'))
     : null;
   const next = buildLedger(seed, committed);
+  const registerIds = registerRowIds(root);
   const problems = checkLedger({
     ledger: committed ?? next,
     inventory,
-    registerIds: registerRowIds(root),
+    registerIds,
   });
+  const baselineFile = path.join(root, BASELINE_PATH);
+  const measurementsFile = path.join(root, 'docs/surface-measurements.json');
+  problems.push(
+    ...closureProblems({
+      ledger: committed ?? next,
+      registerIds,
+      measuredIds: existsSync(measurementsFile)
+        ? new Set(
+            JSON.parse(readFileSync(measurementsFile, 'utf8')).rows.map(
+              r => r.id
+            )
+          )
+        : undefined,
+      fileExists: f =>
+        inventory.tracked.includes(f) ||
+        inventory.tracked.some(t => t.startsWith(`${f.replace(/\/$/, '')}/`)),
+      baseline: existsSync(baselineFile)
+        ? JSON.parse(readFileSync(baselineFile, 'utf8')).revisedWithoutMeasures
+        : [],
+    })
+  );
   if (!committed)
     problems.unshift({
       code: 'bad-row',

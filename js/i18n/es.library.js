@@ -128,6 +128,7 @@ export const ES_LIBRARY = {
   'lib.prereq.met': 'Los que ya puedo hacer',
   'lib.filter.sequence': 'Secuencia',
   'lib.filter.sequence.any': 'Cualquier secuencia',
+  'lib.toc': 'En esta página',
   'lib.start.title': 'Por dónde empezar',
   'lib.start.note': 'Hasta dos para cada manera de entrar.',
   'lib.pathways.title': 'Secuencias y cursos',

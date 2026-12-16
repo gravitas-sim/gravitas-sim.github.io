@@ -16,6 +16,7 @@
         "navigation:Breadcrumb",
         "main",
         "region",
+        "navigation:On this page",
         "contentinfo"
       ]
     },
@@ -218,6 +219,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
+        "navigation:On this page",
         "region+",
         "navigation:Also in Learn",
         "contentinfo"
@@ -347,6 +350,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]

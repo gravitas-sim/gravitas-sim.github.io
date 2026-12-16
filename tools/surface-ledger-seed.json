@@ -44,7 +44,7 @@
       "template": "ui-page is-wide",
       "owner": 488,
       "supporting": [455],
-      "note": "The catalogue family's direction is chosen (register row D-R4-DIRECTION-02); this row stays OPEN on the sitemap, see its reason.",
+      "note": "The catalogue family's direction is chosen (register row D-R4-DIRECTION-02); the Library is listed in the sitemap (D-R4-497-02).",
       "sitemap_reason": "No recorded reason: the page has no robots exclusion and the hand-written part of sitemap.xml does not list it. The closing prompt decides whether to list it or to record why not. It is one of the five destinations.",
       "measure": [
         {
@@ -804,7 +804,7 @@
       "template": "doc-main",
       "owner": 454,
       "supporting": [],
-      "note": "FOUNDATIONS ONLY: navigation landed (an opening with three tasks, a contents list of every section kept reachable, one internal order for the core sections); the reference family's direction is not chosen, so the row stays OPEN.",
+      "note": "The reference family's direction is chosen as built on this page (D-R4-DIRECTION-03).",
       "measure": [
         {
           "id": "page",
@@ -926,7 +926,7 @@
       "template": null,
       "owner": 490,
       "supporting": [],
-      "note": "Each lesson batch (content prompts) also changes this surface without closing it.",
+      "note": "The lesson family's redesign is deferred (D-R4-497-03); lesson batches change content on it without redesigning it.",
       "measure": [
         {
           "id": "page",
@@ -1094,7 +1094,7 @@
       "template": null,
       "owner": 497,
       "supporting": [334, 335, 456],
-      "note": "Each lesson batch (content prompts) also changes this surface without closing it."
+      "note": "The lesson family's redesign is deferred (D-R4-497-03); lesson batches change content on it without redesigning it."
     },
     {
       "id": "route:activity",
