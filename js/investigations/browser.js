@@ -463,8 +463,45 @@ function renderEmpty(filtered) {
   }
 }
 
+// What a redraw replaces, and the way to find the same control in the new
+// markup: a card, a row of a sequence, or an objectives disclosure.
+const REPLACED =
+  '[data-investigation],[data-sequence-lesson],[data-objectives]>summary';
+const keyOf = el =>
+  JSON.stringify([
+    el.localName,
+    el.closest('[data-seq]')?.dataset.seq,
+    el.dataset.investigation ??
+      el.dataset.sequenceLesson ??
+      el.parentNode.dataset.objectives,
+  ]);
+
+/**
+ * A redraw never drops focus that was inside the dialog: the same control, else
+ * the first card, else the search box.
+ * @param {?string} key - keyOf() of the control that had it, '' for one the
+ *   redraw does not replace, null when focus was outside the dialog
+ */
+function keepFocus(key) {
+  if (key === null || els.browserContent.contains(document.activeElement))
+    return;
+  const same = [...els.browserContent.querySelectorAll(REPLACED)].find(
+    el => keyOf(el) === key
+  );
+  (same || els.list.querySelector('.inv-card') || els.search)?.focus({
+    preventScroll: true,
+  });
+}
+
 export function renderBrowser() {
   if (!els.list) return;
+  const here = document.activeElement;
+  const held = here?.closest?.(REPLACED);
+  const key = els.browserContent?.contains(here)
+    ? held
+      ? keyOf(held)
+      : ''
+    : null;
   const shared = sharedLevel();
   const narrowed = isFiltered(browserFilters);
   const rows = filterCatalog(MANIFEST, browserFilters, progressFor);
@@ -520,6 +557,7 @@ export function renderBrowser() {
   });
 
   renderEmpty(rows);
+  keepFocus(key);
 }
 
 /**
@@ -654,20 +692,9 @@ export async function openBrowser() {
   // the common cases: English, or any second open.
   //
   // It resolves after the open even when the catalog is already here, and the
-  // redraw replaces the card that has focus. So the same card takes it back:
-  // the first, on an ordinary open.
+  // redraw replaces the card that has focus; renderBrowser gives it back.
   lessonCatalogReady()
-    .then(() => {
-      if (!isBrowserOpen()) return;
-      const card = document.activeElement?.closest?.('[data-investigation]');
-      renderBrowser();
-      if (card)
-        els.list
-          ?.querySelector(
-            `[data-investigation="${CSS.escape(card.dataset.investigation)}"]`
-          )
-          ?.focus({ preventScroll: true });
-    })
+    .then(() => isBrowserOpen() && renderBrowser())
     .catch(() => {
       /* the English catalog is already on screen; that is the fallback */
     });
