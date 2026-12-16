@@ -1,5 +1,5 @@
 {
-  "about": "The workflows e2e/mobileSweep.spec.js walks by touch (Prompt 283), at a phone (375 x 812) and a tablet (768 x 1024), in English and in Spanish: the ten student workflows of ACCESSIBILITY_CONFORMANCE.md, five instrument workflows and one lesson instrument workflow (L1: a lesson that docks an instrument over a quiet canvas). Each is a few real taps, an observable result and no sideways scroll. tests/touchTargets.test.js holds this list to the spec's. `sizes` lists where a long computation runs: the cluster fit runs at the phone in English and at the tablet in Spanish, so both sizes and both languages are covered without four fits.",
+  "about": "The workflows e2e/mobileSweep.spec.js walks by touch (Prompt 283), at a phone (375 x 812) and a tablet (768 x 1024), in English and in Spanish: the ten student workflows of ACCESSIBILITY_CONFORMANCE.md, five instrument workflows one lesson instrument workflow (L1: a lesson that docks an instrument over a quiet canvas) and seven central tasks of revised lessons (T1 to T7: one lesson for each scene class and instrument family named in the PR; a slider is moved by a tap and then by a key, so no task is drag-only). Each is a few real taps, an observable result and no sideways scroll. tests/touchTargets.test.js holds this list to the spec's. `sizes` lists where a long computation runs: the cluster fit runs at the phone in English and at the tablet in Spanish, so both sizes and both languages are covered without four fits.",
   "workflows": [
     { "id": "S1", "name": "Start from the front door and open an investigation", "surface": "/#investigations" },
     { "id": "S2", "name": "Run and change a sandbox scenario: open the scenario browser", "surface": "/" },
@@ -15,6 +15,13 @@
     { "id": "N2", "name": "A photometry batch: measure all marks", "surface": "/observatory/" },
     { "id": "N3", "name": "A spectrum line measurement: fit H-beta for a velocity", "surface": "/observatory/" },
     { "id": "N4", "name": "A porkchop choice: compute the window and choose a cell", "surface": "/mission/" },
+    { "id": "T1", "name": "Setup scenario: change an orbit's shape (Kepler's Laws) by a tap on the eccentricity slider, then a key", "surface": "/#investigation=keplers-laws", "sizes": ["phone:en", "tablet:es"] },
+    { "id": "T2", "name": "Engine-integrated star pair: set a star's mass on the instrument's slider (Weighing the Stars)", "surface": "/#investigation=weighing-stars", "sizes": ["phone:es", "tablet:en"] },
+    { "id": "T3", "name": "Engine-integrated hole: choose a mass on the instrument's slider (Black Holes by the Numbers)", "surface": "/#investigation=black-holes" },
+    { "id": "T4", "name": "Model-owned binary: change a mass and hear the waveform change (Listening to Spacetime)", "surface": "/#investigation=listening-to-spacetime", "sizes": ["phone:en", "tablet:es"] },
+    { "id": "T5", "name": "Shelf of model stars: size the star on the instrument's slider (A Universe of Stars)", "surface": "/#investigation=a-universe-of-stars", "sizes": ["phone:es", "tablet:en"] },
+    { "id": "T6", "name": "Finish a lesson: Next on the last step opens the finish dialog, and its close is within reach", "surface": "/#investigation=keplers-laws", "sizes": ["phone:en", "tablet:es"] },
+    { "id": "T7", "name": "A 3-D guide: make the first choice by finger and read the answer", "surface": "/3d/?guide=l3-planes&path=intro", "sizes": ["phone:en", "tablet:es"] },
     { "id": "N5", "name": "A cluster fit: fit NGC 2420", "surface": "/observatory/?open=ngc2420-segue", "sizes": ["phone:en", "tablet:es"] },
     { "id": "L1", "name": "A lesson instrument beside its step: mark the Moon's disc by touch", "surface": "/#investigation=measuring-the-moon" }
   ]

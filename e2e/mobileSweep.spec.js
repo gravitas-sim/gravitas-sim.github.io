@@ -683,6 +683,94 @@ async function tapAt(page, locator, fx, fy) {
   await page.touchscreen.tap(box.x + box.width * fx, box.y + box.height * fy);
 }
 
+// The revised lessons' central tasks (tools/mobile-workflows.json, T1 to T7).
+// A slider is moved by a tap at each end of its track and then by a key, which
+// is the non-drag way to a fine value; each must change the value it holds
+// (a key on a slider already at its end changes nothing, so the tap comes
+// first). The step's picture or instrument stays whole above the sheet.
+const TASK_WALKS = [
+  {
+    id: 'T1',
+    lesson: 'keplers-laws',
+    sid: 'change-the-shape',
+    subject: 'scene',
+    slider: '#investigationEcc',
+  },
+  {
+    id: 'T2',
+    lesson: 'weighing-stars',
+    sid: 'try-it',
+    subject: 'instrument',
+    slider: '#invTool-m1',
+  },
+  {
+    id: 'T3',
+    lesson: 'black-holes',
+    sid: 'choose-three-masses',
+    subject: 'instrument',
+    slider: '#invTool-mass',
+  },
+  {
+    id: 'T4',
+    lesson: 'listening-to-spacetime',
+    sid: 'predict-heavier',
+    subject: 'instrument',
+    slider: '#invTool-m1',
+  },
+  {
+    id: 'T5',
+    lesson: 'a-universe-of-stars',
+    sid: 'three-stars-no-labels',
+    subject: 'instrument',
+    slider: '#invTool-size',
+  },
+  {
+    id: 'T6',
+    lesson: 'keplers-laws',
+    sid: 'where-this-leaves-you',
+    subject: 'scene',
+  },
+];
+
+/** Tap a slider near each end of its track, then press a key: each changes it. */
+async function slideByFinger(page, selector) {
+  const slider = page.locator(selector);
+  await slider.scrollIntoViewIfNeeded();
+  await tapAt(page, slider, 0.1, 0.5);
+  const low = await slider.inputValue();
+  await tapAt(page, slider, 0.9, 0.5);
+  const high = await slider.inputValue();
+  expect(high, 'a tap near the far end moves the slider').not.toBe(low);
+  await slider.focus();
+  await page.keyboard.press('ArrowLeft');
+  expect(await slider.inputValue(), 'a key moves it by a step').not.toBe(high);
+}
+
+/** The last step's Next opens the finish dialog, and its close is within a thumb's reach. */
+async function finishLesson(page) {
+  await page.locator('#investigationNext').tap();
+  await expect(page.locator('#investigationFinishContent')).toBeVisible();
+  await expect(page.locator('#investigationFinishClose')).toBeInViewport();
+  await page.locator('#investigationFinishClose').tap();
+  await expect(page.locator('#investigationFinishContent')).toBeHidden();
+}
+
+/** A 3-D guide's first choice, made by finger and answered. */
+async function choosePlane(page) {
+  await open(page, '/3d/?guide=l3-planes&path=intro', page.__locale);
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
+    timeout: 30_000,
+  });
+  await page.locator('#l3-guide-next').tap();
+  await page.locator('input[name="l3-guide-choice"]').first().tap();
+  await page.locator('#l3-guide-choose').tap();
+  await expect(page.locator('#l3-guide-say')).not.toBeEmpty();
+}
+
+const LISTED = JSON.parse(
+  readFileSync('tools/mobile-workflows.json', 'utf8')
+).workflows;
+
 const WORKFLOWS = [
   {
     id: 'S1',
@@ -903,6 +991,27 @@ const WORKFLOWS = [
       await expect(field).toHaveValue(/\d/);
     },
   },
+  // The revised lessons' central tasks, one per scene class and family, walked
+  // by touch (T1 to T7; tools/mobile-workflows.json says which lesson and why).
+  ...TASK_WALKS.map(w => ({
+    id: w.id,
+    async run(page) {
+      await openLessonStep(page, {
+        lesson: w.lesson,
+        sid: w.sid,
+        language: page.__locale,
+        subject: w.subject,
+      });
+      if (w.slider) await slideByFinger(page, w.slider);
+      if (w.id === 'T6') await finishLesson(page);
+    },
+  })),
+  {
+    id: 'T7',
+    async run(page) {
+      await choosePlane(page);
+    },
+  },
   {
     id: 'N5',
     heavy: true,
@@ -930,6 +1039,10 @@ for (const size of SIZES) {
       for (const locale of LOCALES) {
         // The cluster fit is a long computation: one size per language.
         if (w.heavy && (size.id === 'phone') !== (locale === 'en')) continue;
+        // A walk that names where it runs (`sizes` in the workflow file).
+        const where = LISTED.find(x => x.id === w.id)?.sizes;
+        if (!w.heavy && where && !where.includes(`${size.id}:${locale}`))
+          continue;
         test(`${w.id}, ${locale}`, async ({ page, app }) => {
           page.__locale = locale;
           await w.run(page, app);
