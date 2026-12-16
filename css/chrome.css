@@ -2260,11 +2260,16 @@
       grid-column: 2;
       grid-row: 2;
       align-self: center;
-      padding: var(--space-2);
+      padding: 0 var(--space-2);
     }
+    /* The title wraps rather than being cut, and two lines at this leading
+       are no taller than the close button beside them, so a wrapped title
+       costs the step no room at the default size. Larger text or the
+       text-spacing overrides set their own line height and the row grows. */
     #investigationTitle {
       min-width: 0;
       overflow-wrap: anywhere;
+      line-height: 1.2;
     }
     #investigationSubtitle {
       display: none;
