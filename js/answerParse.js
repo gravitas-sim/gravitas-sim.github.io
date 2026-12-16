@@ -357,9 +357,7 @@ function readGroupedDigits(digits, decimal, grouping) {
     return { ok: true, canonical: `${parts[0] || '0'}.${parts[1]}` };
   }
 
-  // The other separator. Well-formed grouping is grouping; anything else is a
-  // decimal point written in the other convention, which is worth accepting -
-  // a Spanish speaker typing 3.14 into an English interface means pi.
+  // The other separator: well-formed grouping, else a decimal point.
   if (isWellGrouped(digits, sep)) {
     return { ok: true, canonical: parts.join('') };
   }
@@ -368,13 +366,12 @@ function readGroupedDigits(digits, decimal, grouping) {
   return { ok: true, canonical: `${parts[0] || '0'}.${parts[1]}` };
 }
 
-/** Whether a digit string is grouped in threes: 1,234,567 but not 12,34 or 0,910. */
+/** Whether a digit string is grouped in threes: 1,234,567 but not 12,34. */
 function isWellGrouped(digits, sep) {
   if (!digits.includes(sep)) return true;
   const parts = digits.split(sep);
   if (parts.length < 2) return false;
-  // A leading zero is never a thousands group: "0.910" and "0,910" are
-  // nine hundred and ten thousandths under either convention.
+  // No group starts with 0
   if (!/^[1-9]\d{0,2}$/.test(parts[0])) return false;
   return parts.slice(1).every(p => /^\d{3}$/.test(p));
 }

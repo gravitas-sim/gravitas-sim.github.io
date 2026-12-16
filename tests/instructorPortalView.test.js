@@ -265,7 +265,7 @@ describe('the view', () => {
     // English, and the Spanish button says so.
     const general = $('generalResources').querySelector('.res-card');
     expect(text(general.querySelector('h3'))).toBe('Adopter’s Guide');
-    expect(general.querySelector('h3 [lang="en"]')).not.toBeNull();
+    expect(general.querySelector('h3').lang).toBe('en');
     expect(text(general.querySelector('button'))).toBe(
       'Descargar Adopter’s Guide (PDF, en inglés)'
     );

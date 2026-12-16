@@ -4,6 +4,7 @@
 // truth, and what the reading is not evidence for. Pure: every argument is data
 // the caller has already read out of the live world.
 
+import { fixed } from '../format.js';
 import { t as translate } from '../i18n/index.js';
 import {
   KIND,
@@ -14,7 +15,6 @@ import {
   provenanceOf,
   quantity,
   say,
-  fx,
 } from './entry.js';
 
 export { withContext } from './entry.js';
@@ -276,7 +276,7 @@ export function fromRvFit({ analysis, report, provenance = {} }) {
         kind: KIND.MEASURED,
         note: t('nb.rv.mcTopFamily', {
           period: top.period.median.toPrecision(5),
-          pct: fx(100 * top.fraction, 1),
+          pct: fixed(Number(100 * top.fraction), 1),
         }),
       })
     );
@@ -698,7 +698,7 @@ export function fromBinarySweep({ report, prediction = '', provenance = {} }) {
     t('nb.binarySweep.line', {
       value: tr.value,
       outcome: t(`binarySweep.outcome.${tr.outcome}`),
-      done: fx(tr.periodsDone ?? 0, 1),
+      done: fixed(Number(tr.periodsDone ?? 0), 1),
       asked: tr.periodsAsked ?? '—',
     })
   );
@@ -1032,8 +1032,8 @@ export function fromAssistComparison({
               which: t(`nb.assist.ab.which.${which}`),
               b: enc.value,
               outcome: t(`assist.encounter.${enc.outcome}`),
-              turn: fx(Math.abs(enc.deflectionDeg ?? 0), 2),
-              change: fx(enc.speedChange ?? 0, 4),
+              turn: fixed(Number(Math.abs(enc.deflectionDeg ?? 0)), 2),
+              change: fixed(Number(enc.speedChange ?? 0), 4),
             })
           ),
       ].join('\n'),
@@ -1051,7 +1051,7 @@ export function fromAssistComparison({
         ...(sides
           ? [
               t('nb.assist.ab.limit.notMirrored', {
-                ratio: fx(sides.speedChangeRatio ?? 0, 2),
+                ratio: fixed(Number(sides.speedChangeRatio ?? 0), 2),
               }),
             ]
           : []),
@@ -1176,8 +1176,8 @@ export function fromAssistSweep({ report, prediction = '', provenance = {} }) {
           t('nb.assist.sweep.line', {
             b: enc.value,
             outcome: t(`assist.encounter.${enc.outcome}`),
-            turn: fx(Math.abs(enc.deflectionDeg ?? 0), 2),
-            change: fx(enc.speedChange ?? 0, 4),
+            turn: fixed(Number(Math.abs(enc.deflectionDeg ?? 0)), 2),
+            change: fixed(Number(enc.speedChange ?? 0), 4),
           })
         ),
       ].join('\n'),
@@ -1223,8 +1223,8 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
       unit: t('nb.chaosPair.simSeconds'),
       kind: KIND.MEASURED,
       note: t('nb.chaosPair.intervalNote', {
-        a: fx(report.a.span ?? 0, 1),
-        b: fx(report.b.span ?? 0, 1),
+        a: fixed(Number(report.a.span ?? 0), 1),
+        b: fixed(Number(report.b.span ?? 0), 1),
       }),
     }),
     // The step the engine took, not the one the settings asked for. The whole
@@ -1249,9 +1249,9 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
         unit: t('nb.chaosPair.simSeconds'),
         kind: KIND.MEASURED,
         note: t('nb.chaosPair.tauNote', {
-          r2: fx(v.r2 ?? 0, 3),
-          from: fx(v.window?.from ?? 0, 1),
-          to: fx(v.window?.to ?? 0, 1),
+          r2: fixed(Number(v.r2 ?? 0), 3),
+          from: fixed(Number(v.window?.from ?? 0), 1),
+          to: fixed(Number(v.window?.to ?? 0), 1),
         }),
       }),
       quantity({
@@ -1271,7 +1271,7 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
         unit: '',
         kind: KIND.MEASURED,
         note: t(`nb.chaosPair.behavior.${v.behavior}`, {
-          r2: fx(v.linearR2 ?? 0, 3),
+          r2: fixed(Number(v.linearR2 ?? 0), 3),
         }),
       })
     );
@@ -1287,7 +1287,7 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
         kind: KIND.MEASURED,
         note: refinement.resolved
           ? t('nb.chaosPair.controlsResolved', {
-              spread: fx((refinement.spread ?? 0) * 100, 1),
+              spread: fixed(Number((refinement.spread ?? 0) * 100), 1),
             })
           : t('nb.chaosPair.controlsUnresolved'),
       })
@@ -1338,12 +1338,12 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
           : t('nb.chaosPair.evidenceNoPerturbation'),
         exponential
           ? t('nb.chaosPair.evidenceExponential', {
-              tau: fx(v.tau, 2),
-              efolds: fx(v.efolds ?? 0, 1),
+              tau: fixed(Number(v.tau), 2),
+              efolds: fixed(Number(v.efolds ?? 0), 1),
             })
           : t('nb.chaosPair.evidenceOther', {
               behavior: t(`nb.chaosPair.behavior.${v?.behavior || 'none'}`, {
-                r2: fx(v?.linearR2 ?? 0, 3),
+                r2: fixed(Number(v?.linearR2 ?? 0), 3),
               }),
             }),
       ].join('\n'),
@@ -1360,8 +1360,8 @@ export function fromChaosPair({ report, prediction = '', provenance = {} }) {
         ...(exponential
           ? [
               t('nb.chaosPair.limit.window', {
-                from: fx(v.window?.from ?? 0, 1),
-                to: fx(v.window?.to ?? 0, 1),
+                from: fixed(Number(v.window?.from ?? 0), 1),
+                to: fixed(Number(v.window?.to ?? 0), 1),
               }),
             ]
           : []),
@@ -1409,8 +1409,8 @@ export function fromNeckPair({ report, prediction = '', provenance = {} }) {
       unit: '',
       kind: KIND.MEASURED,
       note: t('nb.neckPair.speedNote', {
-        a: fx(a.conditions.appliedDirection ?? 0, 1),
-        b: fx(b.conditions.appliedDirection ?? 0, 1),
+        a: fixed(Number(a.conditions.appliedDirection ?? 0), 1),
+        b: fixed(Number(b.conditions.appliedDirection ?? 0), 1),
       }),
     }),
     quantity({
@@ -1440,7 +1440,7 @@ export function fromNeckPair({ report, prediction = '', provenance = {} }) {
     ].map(([which, arm]) =>
       figureSeries({
         label: t(`nb.neckPair.series.${which}`, {
-          deg: fx(arm.conditions.direction ?? 0, 0),
+          deg: fixed(Number(arm.conditions.direction ?? 0), 0),
         }),
         kind: KIND.MEASURED,
         style: 'points',
@@ -1472,16 +1472,16 @@ export function fromNeckPair({ report, prediction = '', provenance = {} }) {
       evidence: [
         t('nb.neckPair.evidence', {
           periods: report.periods ?? 0,
-          a: fx(a.conditions.direction ?? 0, 0),
-          b: fx(b.conditions.direction ?? 0, 0),
+          a: fixed(Number(a.conditions.direction ?? 0), 0),
+          b: fixed(Number(b.conditions.direction ?? 0), 0),
         }),
         t(a.path?.crossed ? 'nb.neckPair.crossed' : 'nb.neckPair.notCrossed', {
           which: 'A',
-          t: fx(a.path?.firstCrossing ?? 0, 1),
+          t: fixed(Number(a.path?.firstCrossing ?? 0), 1),
         }),
         t(b.path?.crossed ? 'nb.neckPair.crossed' : 'nb.neckPair.notCrossed', {
           which: 'B',
-          t: fx(b.path?.firstCrossing ?? 0, 1),
+          t: fixed(Number(b.path?.firstCrossing ?? 0), 1),
         }),
       ].join('\n'),
       limitations: [
@@ -1598,8 +1598,8 @@ export function fromGwObservation({
     if (snapshot.excerpted) {
       limitations.push(
         t('nb.gw.limit.excerpt', {
-          window: fx(snapshot.windowSeconds, 1),
-          full: fx(snapshot.fullBandSeconds, 0),
+          window: fixed(Number(snapshot.windowSeconds), 1),
+          full: fixed(Number(snapshot.fullBandSeconds), 0),
         })
       );
     }
@@ -1609,7 +1609,7 @@ export function fromGwObservation({
     ) {
       limitations.push(
         t('nb.gw.limit.velocity', {
-          v: fx(snapshot.vOverCAtCursor, 2),
+          v: fixed(Number(snapshot.vOverCAtCursor), 2),
         })
       );
     }

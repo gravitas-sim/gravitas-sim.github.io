@@ -958,8 +958,8 @@ export function parseFieldNumber(raw, locale) {
 
 /** A computed field's text, in the reader's convention. */
 export const formatFieldNumber = (value, decimals, locale) =>
-  // The formatter writes '' for a number it cannot write, and the true
-  // minus for a negative one, which parseFieldNumber reads back.
+  // '' when not finite
+  //
   fixed(value, decimals, locale);
 
 // --- Persistence: the saved record and the save status (Prompt 139 part C) ----
