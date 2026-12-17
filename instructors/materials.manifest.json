@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "1409f3dfa7bc48af585eb04dfa5533e9a9672c42d1009b77c3b6c31c0f0aa675",
+  "sourceDigest": "73ef88d98ee0743c1816c1df5308fb2e65727dce2595ea4f641706e02a5ec758",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -44,7 +44,7 @@
     "js/data/activityTeaching.js": "423c5e06da8213b025c7ce410d59f80b20b82805ad50712eb5685f51aa0f00d5",
     "js/data/exoplanetAnswerKey.js": "6a9d9a9d79558e75503413e21140656af47b614dd0d57de8b21a88b25fa78fdd",
     "js/data/instructorContent.es.js": "471a388f9e2abfbe837cdad387388f52f0a547d2ae5f466e66fa5680866d5d3c",
-    "js/data/instructorContent.js": "0b6ec15bccc61ca63e390227b2cf9748eb6f84347f3144123fb435b513a3023e",
+    "js/data/instructorContent.js": "20489708fcdea6861caeb69886ff6c5c6a6fb2e8a47ff4b9f0191cdee65d1c59",
     "js/data/instructorExpectations.es.js": "5ec751fabe0ed60f692799c260ab8f383ffae25379c4b426efdd4351e0ae00ee",
     "js/data/instructorExpectations.js": "1e5a8e92c9ad387328eacf27df67a3668d6e0cc32963c66fe4db210f1cc45b46",
     "js/data/instructorFlow.es.js": "f1c087e5240114351245f6a7fa7ad9b3efd269ec6d415183fd945ac95534fd86",
@@ -224,7 +224,7 @@
     "js/data/investigations/es/why-rings.js": "dd3acd16e0a700bc4e4759831ffe5b2487efbf885ba902b094ff517d61f42fa7",
     "js/data/investigations/es/why-the-bright-ones-win.js": "f495bc3e3a504ba1388e9c7aadfc4cb2ff6f402e85a49f5280ab24ee43b2f235",
     "js/data/investigations/exoplanet-sequence.js": "d912710b9b59a95c308b980defc7ae0e524f44b70ddf140873631daafebd0b5f",
-    "js/data/investigations/exposure-sequence.js": "b6c8bc7d1fa662eae332f05508d294a9efeec0551b73e1b620ac65072e9eef9d",
+    "js/data/investigations/exposure-sequence.js": "5e569938b3e06f14821acec3585f195eb50bfad4c4188b40ce1c367ab1eb9b07",
     "js/data/investigations/extending-an-experiment.js": "8dfe71c6f5b23c75f0ba0406a4193018ce42536197638f51d701ebf89c440729",
     "js/data/investigations/from-photons-sequence.js": "b48951edf2a632491eb062eea917d5697b51c6d4ed6c93dff8d4bde234a9f46b",
     "js/data/investigations/gaia-instructor.js": "59a752f8efb22e7fa8a80b03af8fe5661526f81fb764ef46d52ba4a89de4cd81",
