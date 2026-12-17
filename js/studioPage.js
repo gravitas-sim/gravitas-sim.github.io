@@ -841,7 +841,10 @@ function instrumentsSection(d) {
   const box = (list, key) => {
     const set = el(
       'fieldset',
-      { id: `st-${key}`, className: 'ui-choices' },
+      {
+        id: key === 'open' ? 'st-open-panels' : `st-${key}`,
+        className: 'ui-choices',
+      },
       el('legend', {}, t(`studio.field.${key}`))
     );
     for (const id of list) {
@@ -968,7 +971,7 @@ function fieldFor(path) {
     return `st-body-${m[1]}-${m[2]}`;
   if (path.startsWith('system')) return 'st-system';
   if (path.startsWith('tags')) return 'st-tags';
-  if (path.startsWith('open')) return 'st-open';
+  if (path.startsWith('open')) return 'st-open-panels';
   if (path.startsWith('tools')) return 'st-tools';
   if (path.startsWith('camera')) return 'st-zoom';
   if (path.startsWith('observer')) return 'st-inclination';

@@ -164,6 +164,12 @@ html:lang(es) .gs-en {
 .gs-foot a {
   color: var(--text-secondary);
 }
+.gs-brand,
+.gs-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 
 @media (min-width: 768px) {
   .gs-toggle {
@@ -207,13 +213,10 @@ html:lang(es) .gs-en {
   .gs-shell button,
   .gs-shell select,
   .gs-brand,
+  .gs-foot a,
   .gs-nav a {
     box-sizing: border-box;
     min-height: 44px;
-  }
-  .gs-brand {
-    display: flex;
-    align-items: center;
   }
 }
 
