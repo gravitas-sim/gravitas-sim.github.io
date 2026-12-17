@@ -147,19 +147,34 @@ function draw(canvas, v) {
   g.fillText(t('telW.legend.frame'), ox + 6, 6);
   if (view.config.scene === 'field') {
     const f = r.stars.find(s => s.role === 'faint');
+    const cx = ox + (f.x + 0.5) * k;
+    const cy = (f.y + 0.5) * k;
+    const cr = Math.max(9, 3 * r.truth.combinedFwhmPx * k);
     g.strokeStyle = colors.warn;
     g.setLineDash([4, 3]);
     g.beginPath();
-    g.arc(
-      ox + (f.x + 0.5) * k,
-      (f.y + 0.5) * k,
-      Math.max(9, 3 * r.truth.combinedFwhmPx * k),
-      0,
-      2 * Math.PI
-    );
+    g.arc(cx, cy, cr, 0, 2 * Math.PI);
     g.stroke();
     g.setLineDash([]);
-    g.fillText(t('telW.legend.faint'), ox + 6, 22);
+    // The note takes the first corner the circle does not reach, so it never
+    // lies across the ring it names.
+    const text = t('telW.legend.faint');
+    const tw = g.measureText(text).width;
+    const lh = TYPE.TICK + 2;
+    const at = [
+      [ox + 6, 22],
+      [ox + side - 6 - tw, 22],
+      [ox + 6, side - 6 - lh],
+      [ox + side - 6 - tw, side - 6 - lh],
+    ];
+    const clear = ([x, y]) =>
+      Math.hypot(
+        cx - Math.max(x, Math.min(cx, x + tw)),
+        cy - Math.max(y, Math.min(cy, y + lh))
+      ) >
+      cr + 3;
+    const [lx, ly] = at.find(clear) ?? at[0];
+    g.fillText(text, lx, ly);
   } else {
     drawCut(g, view, colors, ox, side + 6, side, plot - 8);
   }

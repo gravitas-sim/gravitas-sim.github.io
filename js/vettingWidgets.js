@@ -16,7 +16,7 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_VETTING } from './i18n/en.vetting.js';
 import { ES_VETTING } from './i18n/es.vetting.js';
-import { fixed } from './format.js';
+import { atUncertainty, fixed } from './format.js';
 import { chartHost, sized } from './plot/mount.js';
 import { PRESETS, runOf, plotsOf, ratesOf } from './vettingField.js';
 
@@ -189,8 +189,8 @@ const CHECKLIST = {
               r: t(`vetW.reason.${o.reason}`),
               a: pct(o.odd.depth),
               b: pct(o.even.depth),
-              d: pct(o.difference),
-              s: pct(o.sigma),
+              d: atUncertainty(100 * o.difference, 100 * o.sigma),
+              s: atUncertainty(100 * o.sigma, 100 * o.sigma),
               z: fixed(o.z, 1),
               m: pct(o.minDetectableDifference),
               q: fixed(100 * (o.minDetectableDifference / o.meanDepth), 0),
@@ -208,8 +208,8 @@ const CHECKLIST = {
             ? t('vetW.v.secondary', {
                 v: verdictWord(sc.verdict),
                 r: t(`vetW.reason.${sc.reason}`),
-                d: pct(sc.depth),
-                s: pct(sc.sigma),
+                d: atUncertainty(100 * sc.depth, 100 * sc.sigma),
+                s: atUncertainty(100 * sc.sigma, 100 * sc.sigma),
                 u: pct(sc.upperLimit),
                 q: fixed(100 * (sc.upperLimit / sc.primary.depth), 0),
               })
