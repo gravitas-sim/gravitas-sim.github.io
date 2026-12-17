@@ -164,6 +164,12 @@ html:lang(es) .gs-en {
 .gs-foot a {
   color: var(--text-secondary);
 }
+.gs-brand,
+.gs-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
 
 @media (min-width: 768px) {
   .gs-toggle {
@@ -191,7 +197,7 @@ html:lang(es) .gs-en {
   .gs-nav > ul {
     flex-direction: column;
   }
-  /* Without the script the destinations stay in view, sharing rows. */
+  /* No script: destinations stay in view. */
   .gs-shell:not(.gs-js) .gs-nav > ul {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
@@ -202,18 +208,15 @@ html:lang(es) .gs-en {
   }
 }
 
-/* Touch: controls and destination links are 44 px (WCAG 2.5.5). */
+/* Touch: 44 px targets (WCAG 2.5.5). */
 @media (pointer: coarse) {
   .gs-shell button,
   .gs-shell select,
   .gs-brand,
+  .gs-foot a,
   .gs-nav a {
     box-sizing: border-box;
     min-height: 44px;
-  }
-  .gs-brand {
-    display: flex;
-    align-items: center;
   }
 }
 
