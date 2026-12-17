@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'Un sondeo que se desvanece',
-      body: 'Un sondeo real no cuenta todas las estrellas por encima de su límite. La fracción que halla baja a medida que las estrellas se debilitan: la <strong>curva de completitud</strong>. En este instrumento es una curva que vale el 50 por ciento en una magnitud y cae en una anchura indicada.\n\nLa otra imagen es la <strong>función de luminosidad</strong>: cuántas estrellas hay por parsec cúbico en cada magnitud absoluta. Como las estrellas son sintéticas, conocemos la verdadera (gris). La cuenta <em>bruta</em> (un cuadrado abierto) solo divide las estrellas contadas de cada intervalo entre el volumen del cono; el valor <em>corregido</em> (un punto, con su error de Poisson) pondera cada estrella contada por 1 ÷ el volumen en que pudo contarse.',
+      body: 'Un sondeo real no cuenta todas las estrellas por encima de su límite. La fracción que halla baja a medida que las estrellas se debilitan: la <strong>curva de completitud</strong>. En este instrumento es una curva que vale el 50 por ciento en una magnitud y cae en una anchura indicada.\n\nLa otra imagen es la <strong>función de luminosidad</strong>: cuántas estrellas hay por parsec cúbico en cada magnitud absoluta. Como las estrellas son sintéticas, conocemos la verdadera (gris). La cuenta <em>bruta</em> (un cuadrado abierto, que se dibuja después de tu predicción) solo divide las estrellas contadas de cada intervalo entre el volumen del cono; el valor <em>corregido</em> (un punto, con su error de Poisson) pondera cada estrella contada por 1 ÷ el volumen en que pudo contarse.',
     },
     {
       title: '¿Cuánto pierde una cuenta bruta?',

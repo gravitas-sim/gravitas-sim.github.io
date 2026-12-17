@@ -16,6 +16,8 @@
 // =============================================================================
 
 const SC = (values = {}) => ({ id: 'survey-counts', values });
+/** Until the means are read, the panel does not print the mean of the counted stars. */
+const SCH = (values = {}) => ({ ...SC(values), withhold: ['meanCounted'] });
 
 const WHO_GETS_COUNTED = {
   id: 'who-gets-counted',
@@ -58,7 +60,7 @@ const WHO_GETS_COUNTED = {
              1,000&nbsp;parsecs. Because we made them, we know every star the
              survey missed. A real survey never does. Gray dots are missed
              stars, colored dots are counted; the orange line is the limit.`,
-      tool: SC({ limit: 14, view: 0 }),
+      tool: SCH({ limit: 14, view: 0 }),
     },
     {
       sid: 'predict-what-is-missed',
@@ -80,7 +82,7 @@ const WHO_GETS_COUNTED = {
       ],
       because:
         'The faint ones. A star looks faint when it is intrinsically faint or far away, and red dwarfs are both the commonest and the faintest stars, so they are what a shallow survey loses. The next steps measure how many.',
-      tool: SC({ limit: 14, view: 0 }),
+      tool: SCH({ limit: 14, view: 0 }),
     },
     {
       sid: 'count-a-shallow-survey',
@@ -108,7 +110,7 @@ const WHO_GETS_COUNTED = {
             'Set “Magnitude limit” to 14, then read “Stars counted” and “Share of the stars counted”.',
         };
       },
-      tool: SC({ limit: 14, view: 0 }),
+      tool: SCH({ limit: 14, view: 0 }),
     },
     {
       sid: 'count-a-deep-survey',
@@ -138,7 +140,7 @@ const WHO_GETS_COUNTED = {
           message: 'Set “Magnitude limit” to 18 and read the two rows again.',
         };
       },
-      tool: SC({ limit: 18, view: 0 }),
+      tool: SCH({ limit: 18, view: 0 }),
     },
     {
       sid: 'what-the-deep-survey-misses',
@@ -168,7 +170,7 @@ const WHO_GETS_COUNTED = {
       ],
       because:
         'All of them. A star of absolute magnitude 8 reaches the limit of 18 only at 1,000 parsecs, the edge of the cone, so every star brighter than that is counted wherever it is. What a deep survey loses is the intrinsically faint end of the population, which is also the largest.',
-      tool: SC({ limit: 18, view: 0 }),
+      tool: SCH({ limit: 18, view: 0 }),
     },
     {
       sid: 'reach-of-your-limit',
@@ -241,7 +243,7 @@ const WHO_GETS_COUNTED = {
             'Check the arithmetic: d = 10 pc × 10 raised to ((limit − M) ÷ 5), with M = 4.74 for the Sun-like star and 10 for the red dwarf, then compare with “A star like the Sun is lost beyond” and “A red dwarf is lost beyond”.',
         };
       },
-      tool: { ...SC({ limit: 14, view: 0 }) },
+      tool: { ...SCH({ limit: 14, view: 0 }) },
     },
     {
       sid: 'predict-the-shallow-mean',
@@ -258,7 +260,7 @@ const WHO_GETS_COUNTED = {
              instrument.`,
       prompt:
         'The mean absolute magnitude of the counted stars at limit 14 will be about',
-      tool: SC({ limit: 14, view: 0 }),
+      tool: SCH({ limit: 14, view: 0 }),
     },
     {
       sid: 'predict-the-deep-mean',
@@ -270,7 +272,7 @@ const WHO_GETS_COUNTED = {
       body: `Now the survey with a limit of <strong>18</strong>.`,
       prompt:
         'The mean absolute magnitude of the counted stars at limit 18 will be about',
-      tool: SC({ limit: 18, view: 0 }),
+      tool: SCH({ limit: 18, view: 0 }),
     },
     {
       sid: 'read-the-two-means',

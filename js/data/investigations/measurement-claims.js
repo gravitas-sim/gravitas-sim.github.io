@@ -18,16 +18,25 @@ const FM = (values = {}, hide = ['offset', 'truth'], start = null) => ({
   hide,
   ...(start ? { start } : {}),
 });
-const CR = (values = {}, hide = ['case', 'form', 'rate', 'repeats']) => ({
+/** `withhold`: the readings a prediction step keeps off the panel, rows by id and the marks that draw them ('hits', 'curve'). */
+const CR = (
+  values = {},
+  hide = ['case', 'form', 'rate', 'repeats'],
+  withhold = null
+) => ({
   id: 'coverage-repeats',
   values,
   hide,
+  ...(withhold ? { withhold } : {}),
 });
-const PR = (values = {}, hide = ['terms']) => ({
+const PR = (values = {}, hide = ['terms'], withhold = null) => ({
   id: 'profile-refusal',
   values,
   hide,
+  ...(withhold ? { withhold } : {}),
 });
+const COUNT = ['hits', 'coverage', 'se'];
+const LIMITS = ['curve', 'low1', 'low2', 'high'];
 /** A field read from the instrument row `tool` by Take reading (a reading with its provenance, not a typed number). */
 const TAKE = (id, label, tool, extra = {}) => ({
   id,
@@ -116,9 +125,9 @@ export const WHAT_IS_A_MEASUREMENT = {
              take, how blurred the star is, and when to stop.
              \n\nBecause we made the frame, we know where the star really is.
              A real frame never tells you that. The truth is hidden for now.
-             Five marks are shown, each as its position in pixels (x, y) in the
-             list under the picture, and the ring is their mean.`,
-      tool: FM({ n: 5, blur: 4 }),
+             One mark is shown, its position in pixels (x, y) in the
+             list under the picture, and the ring is the mean of the marks.`,
+      tool: FM({ n: 1, blur: 4 }),
     },
     {
       sid: 'predict-the-marks',
@@ -155,7 +164,7 @@ export const WHAT_IS_A_MEASUREMENT = {
       hints: ['Look at where the crosses sit on the blurred spot.'],
       because:
         'Scattered a little. The star is a blur several pixels wide, so even a careful mark lands a little to one side or the other, and no single mark is the truth. The spread is a property of the marking. The next step measures it.',
-      tool: FM({ n: 5, blur: 4 }),
+      tool: FM({ n: 1, blur: 4 }),
     },
     {
       sid: 'read-the-spread',
@@ -564,8 +573,8 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
              <strong>synthetic</strong> and the true value is known (10.0). The
              picture shows the first forty of a seeded ensemble of repeats:
              each bar is the interval one repeat stated, the line is the truth.
-             Bars that miss it are drawn dashed. The readout counts all of them.`,
-      tool: CR({ case: 0, k: 1, repeats: 2000 }),
+             The steps after your prediction mark the bars that miss it and count them.`,
+      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, COUNT),
     },
     {
       sid: 'predict-one-sigma',
@@ -573,7 +582,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       reveal: 'coverage-at-one-sigma',
       title: 'How many repeats hold the truth?',
       body: `The instrument really scatters by 1.0, and each repeat states
-             “± 1.0”: an honest claim. Among 2000 repeats, count those whose interval
+             “± 1.0”: an honest claim. Among 2000 repeats, think of those whose interval
              holds the true value.`,
       prompt: 'The share that hold the truth will be about&hellip;',
       options: [
@@ -605,7 +614,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       ],
       because:
         'About two thirds. An interval of one sigma either side holds the truth for 68 percent of repeats when the stated sigma is the real scatter. The next step counts them.',
-      tool: CR({ case: 0, k: 1, repeats: 2000 }),
+      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, COUNT),
     },
     {
       sid: 'coverage-at-one-sigma',
@@ -715,12 +724,11 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       ],
       because:
         'Much lower. Every repeat is shifted by more than the interval is wide, so most intervals miss the truth: the error bar describes the scatter and says nothing about the offset. The next step counts.',
-      tool: CR({ case: 1, k: 1, repeats: 2000 }, [
-        'case',
-        'form',
-        'rate',
-        'repeats',
-      ]),
+      tool: CR(
+        { case: 1, k: 1, repeats: 2000 },
+        ['case', 'form', 'rate', 'repeats'],
+        COUNT
+      ),
     },
     {
       sid: 'biased-coverage',
@@ -911,12 +919,11 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       ],
       because:
         'Near 95 percent, never below it by construction. Counts come in whole numbers, so the coverage cannot be tuned to exactly 95, and the 2000 repeats add a wobble of their own. The next step counts.',
-      tool: CR({ case: 3, repeats: 2000, rate: 3 }, [
-        'case',
-        'k',
-        'form',
-        'repeats',
-      ]),
+      tool: CR(
+        { case: 3, repeats: 2000, rate: 3 },
+        ['case', 'k', 'form', 'repeats'],
+        COUNT
+      ),
     },
     {
       sid: 'upper-limit-coverage',
@@ -1031,8 +1038,9 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
              \n\nThe <strong>profile</strong> asks: for each trial mass, what is the best fit
              when the tilt is free to take whatever value fits best? Where the
              fit costs nothing more than its best, the mass is allowed. The
-             data are <strong>synthetic</strong>, and the true mass and tilt are not stated.`,
-      tool: PR({ case: 0, mass: 2 }),
+             data are <strong>synthetic</strong>, and the true mass and tilt are not stated.
+             The profile is drawn once you have said what the data allow.`,
+      tool: PR({ case: 0, mass: 1 }, undefined, LIMITS),
     },
     {
       sid: 'predict-the-mass',
@@ -1071,7 +1079,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
       ],
       because:
         'The mass is at least about the product and could be much larger, since a smaller s needs a larger m to give the same product. The next steps measure the limit.',
-      tool: PR({ case: 0, mass: 2 }),
+      tool: PR({ case: 0, mass: 1 }, undefined, LIMITS),
     },
     {
       sid: 'try-a-mass',

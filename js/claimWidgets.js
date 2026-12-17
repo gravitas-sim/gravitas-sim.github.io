@@ -38,6 +38,8 @@ import {
   palette,
   TYPE,
   typeAt,
+  holds,
+  unheld,
 } from './widgetCanvas.js';
 
 registerMessages('en', EN_CLAIM);
@@ -468,7 +470,7 @@ export function coverageView(v) {
   };
 }
 
-function drawCoverage(canvas, v) {
+function drawCoverage(canvas, v, _ctx, spec) {
   const f = coverageView(v);
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(280, 220));
@@ -488,11 +490,14 @@ function drawCoverage(canvas, v) {
   g.lineWidth = 1;
   g.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
   const step = r.h / shown.length;
+  // A step that withholds the count draws every bar alike: the dashed ones are the count.
+  const blind = holds(spec, 'hits');
   shown.forEach((row, i) => {
     const y = r.y + step * (i + 0.5);
-    g.strokeStyle = row.hit ? colors.accent : colors.warn;
-    g.lineWidth = row.hit ? 1.5 : 2.5;
-    g.setLineDash(row.hit ? [] : [5, 3]);
+    const hit = row.hit || blind;
+    g.strokeStyle = hit ? colors.accent : colors.warn;
+    g.lineWidth = hit ? 1.5 : 2.5;
+    g.setLineDash(hit ? [] : [5, 3]);
     g.beginPath();
     g.moveTo(X(row.lo), y);
     g.lineTo(X(Math.min(row.hi, hi)), y);
@@ -506,7 +511,7 @@ function drawCoverage(canvas, v) {
       g.stroke();
     }
     g.setLineDash([]);
-    g.fillStyle = row.hit ? colors.accent : colors.warn;
+    g.fillStyle = hit ? colors.accent : colors.warn;
     g.fillRect(X(row.est) - 2, y - 2, 4, 4);
   });
   g.setLineDash([]);
@@ -596,7 +601,7 @@ const COVERAGE = {
     },
   ],
   draw: drawCoverage,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = coverageView(v);
     const pct = x => `${fix(100 * x, 1)} %`;
     const rows = [
@@ -623,9 +628,19 @@ const COVERAGE = {
         value: t('claimW.c.value.upper'),
       });
     rows.push(
-      { label: t('claimW.c.row.hits'), value: String(f.hits), emphasis: true },
-      { label: t('claimW.c.row.coverage'), value: pct(f.frac), emphasis: true },
-      { label: t('claimW.c.row.coverageSe'), value: pct(f.se) }
+      {
+        id: 'hits',
+        label: t('claimW.c.row.hits'),
+        value: String(f.hits),
+        emphasis: true,
+      },
+      {
+        id: 'coverage',
+        label: t('claimW.c.row.coverage'),
+        value: pct(f.frac),
+        emphasis: true,
+      },
+      { id: 'se', label: t('claimW.c.row.coverageSe'), value: pct(f.se) }
     );
     if (f.kind === 'parallax')
       rows.push({
@@ -646,7 +661,7 @@ const COVERAGE = {
       },
       { label: t('claimW.row.how'), value: t('claimW.c.value.how') }
     );
-    return rows;
+    return unheld(spec, rows);
   },
 };
 
@@ -776,7 +791,7 @@ export function lineFit(terms = 2) {
   };
 }
 
-function drawProfile(canvas, v) {
+function drawProfile(canvas, v, _ctx, spec) {
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(280, 220));
   const r = { x: 48, y: 12, w: w - 62, h: h - 44 };
@@ -794,10 +809,14 @@ function drawProfile(canvas, v) {
       ((Math.log(m) - Math.log(m0)) / (Math.log(m1) - Math.log(m0))) * r.w;
     const top = 10;
     const Y = c => r.y + r.h - (Math.min(c, top) / top) * r.h;
-    for (const [rise, label] of [
-      [1, '1'],
-      [3.84, '3.84'],
-    ]) {
+    // A step that withholds the curve draws the axes and the trial point only: the curve is the limits.
+    const curve = !holds(spec, 'curve');
+    for (const [rise, label] of curve
+      ? [
+          [1, '1'],
+          [3.84, '3.84'],
+        ]
+      : []) {
       g.strokeStyle = colors.grid;
       g.setLineDash([4, 3]);
       g.beginPath();
@@ -811,7 +830,7 @@ function drawProfile(canvas, v) {
     g.strokeStyle = colors.accent;
     g.lineWidth = 2;
     g.beginPath();
-    for (let i = 0; i <= 200; i++) {
+    for (let i = 0; i <= (curve ? 200 : -1); i++) {
       const m = m0 * (m1 / m0) ** (i / 200);
       const { chi2 } = profileAt(m);
       if (i === 0) g.moveTo(X(m), Y(chi2));
@@ -917,7 +936,7 @@ const PROFILE = {
     },
   ],
   draw: drawProfile,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const rows = [
       {
         label: t('claimW.row.source'),
@@ -940,15 +959,18 @@ const PROFILE = {
           emphasis: true,
         },
         {
+          id: 'low1',
           label: t('claimW.p.row.low1'),
           value: t('claimW.p.value.lower', { m: fix(lowerMass(1), 2) }),
           emphasis: true,
         },
         {
+          id: 'low2',
           label: t('claimW.p.row.low2'),
           value: t('claimW.p.value.lower', { m: fix(lowerMass(3.84), 2) }),
         },
         {
+          id: 'high',
           label: t('claimW.p.row.high'),
           value: t('claimW.p.value.none'),
           emphasis: true,
@@ -988,7 +1010,7 @@ const PROFILE = {
       );
     }
     rows.push({ label: t('claimW.row.how'), value: t('claimW.p.value.how') });
-    return rows;
+    return unheld(spec, rows);
   },
 };
 

@@ -809,7 +809,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fb5c6ab8245091bc3975cbfc7d9c573fb950531d94ec2bfeaefad823cae57a31"
+      "hash": "a12f4c87b376a02fa5594b3a91682896cddc2c12e095f62fbd5a9e10595e83d2"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -2294,7 +2294,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "058bcf07a05374ac61a0689fb49910c168141727de6b3c09bafc879149cdc155"
+      "hash": "dd8e828a64587b4deeef20677c9639c7406f87911be615353fe646464e3e04fc"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3966,7 +3966,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2b2dbf343e59928619c7900290872fe35104f400092f2ac995abde62640d3268"
+      "hash": "47fa238f4e2c63b908bc5fca28fe0bbac2ee663e487f6bd02d56fa95400bd4d6"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -6067,7 +6067,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "5225cb64f2ba76cffb358e514c00b94145dbc06319fd97fad7ad6f35c86f29b7",
+      "hash": "597300870fcca21ef114d005e9ad06cbb5fb05b80ae149d2b5f2bbac899572ec",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -9155,7 +9155,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "be1617191ccad844cb026eb8d500d91c7b4760a66cd0a65c9c02a0643c30b788"
+      "hash": "1625753c93b5627cc2445621984073978393e9fca2c310910e07e4e9483f61c7"
     },
     {
       "id": "investigation:the-expanding-universe",
@@ -12118,7 +12118,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "0e8270d16222a7c433475d88732f28a3117024f5b747fb2ca5c2daedfa3bfb59"
+      "hash": "91dfa85016962b111fe6ad3bc8875c91b97a520d51d08a8f003f3e436eb75dd9"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -12351,7 +12351,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "69cff0b6dc91267d885ece03dd1922d3d74f7a637982c24a798805cde2ad3bbb"
+      "hash": "1a1f07208c5bef1f09337cdabd975d63825c4303a063546fb7b17f03c029bfab"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -12610,7 +12610,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a46e10ea400b30d30c4539352ff196799f5a8022e3eb15db81b6c88895a9b1d4"
+      "hash": "21a45b30b3488eb51b4e2ae14ff2648aa1ffc78d55bd0809f4ce364ba2d67c15"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -12706,7 +12706,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e2e488255c2ab5cf1de95723a94db39f5a7c75aa8cb69dfea0349f8210ee88c3"
+      "hash": "677d62554fc8c47f41dd8dc37c14f1655df325d493a194e31f2a7f4267b2ee6d"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -13204,7 +13204,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d2a867a2f8bf7c57446cfdbfdad803f84d06b0fab59bdb58f05a8be9089af10a"
+      "hash": "fb4755e3fbfb0d778d01c42686d3e6d40d8654dc7a8d8d568fa54cdc8d8c0cb8"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -13625,7 +13625,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f03e51150a0cb054918ce26f6aa932f1aaa89f0981f077457444d5d9caffa0ce"
+      "hash": "553df6586dbb5dc18d0df7d566a9b6e445ca48c7a7badaf6ad93f2899fd6e9cb"
     },
     {
       "id": "investigation:who-gets-counted",
@@ -13733,7 +13733,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "fe7c51c22a1390faa7ffcda5627805d0e4f90a1e8ca0b547ad99e986d4f8c207"
+      "hash": "e1c7e0090d07699ad7fcc1876f8e54156abe3a9239ea697d8cdf12b1be3ae1aa"
     },
     {
       "id": "investigation:why-rings",
@@ -13940,7 +13940,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "eb95d9546fb70f4d6fb3ea43bcc603962b8a087aaaeffb60777102ae817d08e4"
+      "hash": "06f6551c5f409bce299b95f9db25ecf3f1081f5458bc929846b3c8e1910ea8be"
     },
     {
       "id": "investigation:why-the-period-is-wrong",

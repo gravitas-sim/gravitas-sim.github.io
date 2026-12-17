@@ -62,7 +62,7 @@ export default {
         close: 'Close. The volume goes as the distance cubed.',
         off: 'Volume factor = (new distance ÷ old distance)³.',
       },
-      tool: SC({ limit: 14, view: 0 }),
+      tool: { ...SC({ limit: 14, view: 0 }), withhold: ['meanCounted'] },
     },
     {
       sid: 'real-drift',
