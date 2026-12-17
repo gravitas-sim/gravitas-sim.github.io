@@ -138,7 +138,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
   },
   objectives: [
     'Say what an Einstein ring is and when a lens makes one',
-    'Measure the Einstein radius of a star and of a galaxy, and see why they differ by a factor of a million',
+    'Measure the Einstein radius of a star and of a galaxy, and see why the galaxy’s ring is about six hundred times larger on the sky',
     'Use the size of a ring to find the mass inside it',
     'Find the two images of an off-axis source and their magnifications, for a point mass and for a galaxy',
     'Say why most lensed galaxies are seen as arcs rather than rings',

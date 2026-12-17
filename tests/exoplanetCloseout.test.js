@@ -306,7 +306,7 @@ describe('The Transit That Was a Star: the numbers the steps state', () => {
     expect(g.truth.blend).toBe(true);
     expect(near(g.truth.separation, 0.15, 1e-9)).toBe(true);
   });
-  test('the dilution panel: 2.0 becomes 2.37 R-earth at one magnitude, 38.7 percent of the light at half a magnitude, 1 percent at 4.2', () => {
+  test('the dilution panel: 2.0 becomes 2.36 R-earth at one magnitude, 38.7 percent of the light at half a magnitude, 1 percent at 4.2', () => {
     const f = dm => 10 ** (-0.4 * dm);
     answers('the-diluted-radius', 2.0 * Math.sqrt(1 + f(1)));
     expect(near(2.0 * Math.sqrt(1 + f(1)), 2.4, 0.04)).toBe(true);

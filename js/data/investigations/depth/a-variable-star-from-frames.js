@@ -49,11 +49,11 @@ export default {
       body: `The best sine has a period of 0.1223 day.`,
       prompt: 'The period, in hours',
       unit: 'h',
-      answer: 2.93,
+      answer: 2.94,
       tolerance: 0.1,
       hints: ['Multiply the days by 24.'],
       worked:
-        '0.1223 × 24 = 2.93 hours. The 40 frames, 11 minutes apart, cover about 7.2 hours, so the run holds only about two and a half cycles, and a period fitted to so few cycles is the least certain number in the table, which prints no error for it.',
+        '0.1223 × 24 = 2.94 hours. The 40 frames, 11 minutes apart, cover about 7.2 hours, so the run holds only about two and a half cycles, and a period fitted to so few cycles is the least certain number in the table, which prints no error for it.',
       feedback: {
         close: 'Close. Multiply the days by 24.',
         'wrong-order-of-magnitude':

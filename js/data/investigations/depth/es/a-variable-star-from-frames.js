@@ -22,7 +22,7 @@ export default {
       prompt: 'El periodo, en horas',
       hints: ['Multiplica los días por 24.'],
       worked:
-        '0,1223 × 24 = 2,93 horas. Las 40 imágenes, separadas 11 minutos, cubren cerca de 7,2 horas, así que la serie contiene solo unos dos ciclos y medio, y un periodo ajustado a tan pocos ciclos es el número menos seguro de la tabla, que no imprime error para él.',
+        '0,1223 × 24 = 2,94 horas. Las 40 imágenes, separadas 11 minutos, cubren cerca de 7,2 horas, así que la serie contiene solo unos dos ciclos y medio, y un periodo ajustado a tan pocos ciclos es el número menos seguro de la tabla, que no imprime error para él.',
       feedback: {
         close: 'Casi. Multiplica los días por 24.',
         'wrong-order-of-magnitude':

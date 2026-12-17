@@ -4,8 +4,8 @@
 export default {
   '1q4iset':
     'Unos {0} gramos por centímetro cúbico, con un margen de {1} (el {2} por ciento del valor): bastante por debajo de los {3} de Júpiter y muy por debajo de la roca. La incertidumbre es parte de la respuesta, y no es pequeña.',
-  ap8m2u:
-    'Tres planetas listados, y una tasa de unos {0} por estrella: el recuento es pequeño y el sondeo vio solo una quinta parte de lo que había, así que la tasa es grande y su rango es amplio. Unos pocos listados en una casilla que el sondeo apenas podía ver no son un planeta raro.',
+  lv75su:
+    'Tres planetas listados, y una tasa de unos {0} por estrella. El sondeo pierde la mayoría de los planetas aquí por partida doble: solo un {1} por ciento de los planetas en estas órbitas transita, y recupera una quinta parte de ellos, así que lista un {2} por ciento de ellos. La tasa es grande y su rango amplio: unos pocos listados en una casilla que el sondeo apenas podía ver no son un planeta raro.',
   '1im6fti':
     'Elige el radio de {0} a {1}, el periodo de {2} a {3} días, la primera semilla, y lee el número de planetas listados y la tasa: {4} planetas y unos {5} por estrella.',
   '8pv0tm':
