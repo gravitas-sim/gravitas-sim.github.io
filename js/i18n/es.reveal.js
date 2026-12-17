@@ -4,8 +4,6 @@ export const ES_REVEAL = {
   'reveal.head': 'Tu predicción y tus lecturas',
   'reveal.after': 'La comparación aparece cuando respondes.',
   'reveal.shown': 'Ahora se muestra una comparación, en la región «{head}».',
-  'reveal.desc':
-    'Tu predicción, tu estimación y cada lectura que tomaste, con cómo la tomaste, y luego la comparación.',
   'reveal.est.value': 'Tu estimación',
   'reveal.est.low': 'El valor más bajo que esperas',
   'reveal.est.high': 'El valor más alto que esperas',

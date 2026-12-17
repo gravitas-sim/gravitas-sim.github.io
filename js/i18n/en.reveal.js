@@ -4,8 +4,6 @@ export const EN_REVEAL = {
   'reveal.head': 'Your prediction and your readings',
   'reveal.after': 'A comparison appears after you answer.',
   'reveal.shown': 'A comparison is now shown, in the region “{head}”.',
-  'reveal.desc':
-    'Your prediction, your estimate and each reading you took, with how it was taken, then the comparison.',
   'reveal.est.value': 'Your estimate',
   'reveal.est.low': 'Lowest you expect',
   'reveal.est.high': 'Highest you expect',

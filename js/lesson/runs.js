@@ -292,9 +292,7 @@ function table(step, rows) {
           .join('')}</tr>`
     )
     .join('');
-  return `<div class="inv-plot-table-wrap"><p class="visually-hidden" id="invRunsDesc">${escape(
-    t('inv.run.desc', { param: step.variation.label })
-  )}</p><table class="inv-plot-table" aria-describedby="invRunsDesc"><caption>${escape(
+  return `<div class="inv-plot-table-wrap"><table class="inv-plot-table"><caption>${escape(
     t('inv.run.caption', { param: step.variation.label })
   )}</caption><thead><tr><th scope="col">${escape(t('inv.run.col'))}</th><th scope="col">${escape(
     step.variation.label

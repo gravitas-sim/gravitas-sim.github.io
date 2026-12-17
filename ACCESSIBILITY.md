@@ -666,14 +666,15 @@ comparison is announced once, with the student's own estimate and readings.
 | Interval reading | "Reading taken: Mean level, mean 5.25, 4 points, standard error 0.63." | "Interval reading kept: Mean level, from 3 to 6." |
 | Reveal with evidence | the whole box read aloud, including the author's sentence | "A comparison is now shown, in the region “Your prediction and your readings”." then the student's own estimate and readings |
 | Linked selection | "Point: x 3, y 4" | "Selected: Point 2." (the numbers are in the table) |
-| Replay | "Replay: at the event." only | "Replay started…", "Replay: at the event.", "Replay finished." or "Replay stopped." |
-| Rewind to here | "Drops later history." | "Rewound to this frame. Later history is discarded and cannot be replayed." |
+| Replay | "Replay: at the event." only | "Replay started.", "Replay: at the event.", "Replay finished." or "Replay stopped." |
+| Rewind to here | "Drops later history." | "Rewound to this frame. Later history is discarded." |
 | Controlled run | "Run A finished: Period 3.2." | "Run A saved. 1 of 3 runs made." |
 | Lowered sheet | "Sheet lowered. The scene is in view." | adds where focus is, and a different sentence when an answer box raised it |
 
-The runs table and the comparison box each have a hidden description of what
-their columns and rows hold, not what the numbers mean. No description was
-added to a table plot (D-R10-280-05).
+The runs table is named by its caption ("Runs: <setting>, and what each run
+read"), which says what its columns hold, and the comparison box is a region
+named by its heading; neither describes what the numbers mean. No description
+was added to a table plot (D-R10-280-05).
 
 **No screen-reader session was run for any of this.** The words are checked by
 scripted tests (`tests/instrumentAnnouncements.test.js` and the walks in

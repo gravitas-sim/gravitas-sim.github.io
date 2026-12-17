@@ -125,8 +125,6 @@ export const ES_OPENING = {
   'inv.run.empty': 'Aún no hay ejecuciones.',
   'inv.run.caption': 'Ejecuciones: {param}, y lo que leyó cada una',
   'inv.run.col': 'Ejecución',
-  'inv.run.desc':
-    'Primera columna: la ejecución. Segunda: el valor de {param} que usó. Las demás: lo que leyó cada ejecución.',
   'inv.span.for': 'Intervalo para: {what}',
   'inv.span.title': 'Lectura de un intervalo',
   'inv.span.from': 'Desde',

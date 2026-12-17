@@ -115,7 +115,7 @@ export function verdict(step, c, predicted) {
   const inside = said ? fellInside(said, readings[0]?.value) : null;
   if (inside !== null)
     rows.push(escape(t(inside ? 'reveal.inside' : 'reveal.outside')));
-  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" aria-describedby="invVerdictDesc" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4><p class="visually-hidden" id="invVerdictDesc">${escape(t('reveal.desc'))}</p>${rows.map(row).join('')}${why ? `<p class="inv-because">${prose(why)}</p>` : ''}</section>`;
+  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4>${rows.map(row).join('')}${why ? `<p class="inv-because">${prose(why)}</p>` : ''}</section>`;
 }
 
 /** The tray's markup, once its module has arrived ('' until then, and where a step has nothing to cite). */

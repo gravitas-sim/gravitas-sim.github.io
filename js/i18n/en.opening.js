@@ -128,8 +128,6 @@ export const EN_OPENING = {
   'inv.run.empty': 'No runs yet.',
   'inv.run.caption': 'Runs: {param}, and what each run read',
   'inv.run.col': 'Run',
-  'inv.run.desc':
-    'First column: the run. Second: the {param} that run used. The rest: what each run read.',
   'inv.span.for': 'Interval for: {what}',
   'inv.span.title': 'Interval reading',
   'inv.span.from': 'From',
