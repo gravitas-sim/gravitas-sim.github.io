@@ -236,6 +236,32 @@ describe('the point-mass lens at large source separation', () => {
   test('the inner image at y = 1e9 is about -1e-9, not zero', () => {
     expect(rel(pointImages(1e9).x[1], -1e-9)).toBeLessThan(1e-12);
   });
+  test('the inner magnification keeps its digits at large y and matches the subtracted form at moderate y', () => {
+    // Independent 80-digit BigInt evaluation of -(f - 1/2), f = (y^2+2)/(2 y s).
+    const S = 10n ** 80n;
+    const isqrt = n => {
+      let x = n;
+      let z = (x + 1n) / 2n;
+      while (z < x) {
+        x = z;
+        z = (x + n / x) / 2n;
+      }
+      return x;
+    };
+    for (const y of [10, 1e4, 1e9]) {
+      const Y = BigInt(y);
+      const s = isqrt((Y * Y + 4n) * S * S);
+      const mu = -(((Y * Y + 2n) * S * S) / (2n * Y * s) - S / 2n);
+      expect(rel(pointImages(y).mu[1], Number(mu) / 1e80)).toBeLessThan(1e-14);
+    }
+    expect(pointImages(1e9).mu[1]).toBeLessThan(0);
+    expect(pointImages(1e9).mu[1]).not.toBe(0);
+    for (let y = 0.1; y <= 10; y *= 1.3) {
+      const f = (y * y + 2) / (2 * y * Math.hypot(y, 2));
+      expect(rel(pointImages(y).mu[1], -(f - 0.5))).toBeLessThan(1e-11);
+    }
+    expect(pointImages(0).mu[1]).toBe(-Infinity);
+  });
   test('negative y is outside the documented domain (y >= 0); its result is unchanged and the callers pass |y|', () => {
     expect(Number.isFinite(pointImages(-1).x[0])).toBe(true);
     expect(pointImages(-1).x[0]).toBeGreaterThan(0);

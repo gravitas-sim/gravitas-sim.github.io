@@ -98,7 +98,8 @@ export function pointImages(y) {
   const f = y > 0 ? (y * y + 2) / (2 * y * s) : Infinity;
   return {
     x: [xp, xm],
-    mu: [f + 0.5, -(f - 0.5)],
+    // f - 1/2 cancels once y >> 2; (y^2+2)^2 - y^2 s^2 = 4 gives it directly.
+    mu: [f + 0.5, y > 0 ? -2 / (y * s * (y * y + 2 + y * s)) : -Infinity],
     total: y > 0 ? 2 * f : Infinity,
   };
 }
