@@ -27,7 +27,6 @@ import {
   typedNumber,
 } from '../answerParse.js';
 import {
-  CLOSE_TOLERANCES,
   answerClass,
   feedbackFor,
   helpStages,
@@ -37,6 +36,7 @@ import {
   nextHintStage,
 } from '../answerFeedback.js';
 import { command, state } from '../appState.js';
+import { wrongWords } from './separatorHint.js';
 import {
   drop,
   get,
@@ -175,16 +175,6 @@ export function revealModule(m) {
   });
   return (slots.reveal = m);
 }
-
-// A wrong answer typed as 1,155 or 1.155 and a thousand times off the key reads
-// right the other way: it is the mark to check, and the number is not said.
-export const separatorSlip = (step, { value: v }, raw, tol) =>
-  /^\s*[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/.test(raw) &&
-  [1e3, 1e-3].some(
-    k =>
-      Math.abs(v * k - step.answer) <=
-      CLOSE_TOLERANCES * Math.abs(tol) * (1 + 1e-9) + 1e-12
-  );
 
 /**
  * The markup of one step, as the parts renderStep joins.
@@ -438,9 +428,7 @@ export function stepMarkup(step, c) {
       const missed = matchMisconception(step, graded.value, tol);
       const said = missed
         ? misconceptionText(missed)
-        : separatorSlip(step, graded, saved, tol)
-          ? t('inv.answer.separator')
-          : feedbackFor(step, answerClass(step, graded, tol));
+        : wrongWords(step, graded, saved, tol);
       // A named mistake and the author's words for a kind of miss are different
       // claims, and are told apart: only the first says what the student did.
       const named = said

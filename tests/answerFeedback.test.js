@@ -12,7 +12,7 @@ import {
   matchMisconception,
   nextHintStage,
 } from '../js/answerFeedback.js';
-import { separatorSlip } from '../js/investigations/stepView.js';
+import { separatorSlip } from '../js/investigations/separatorHint.js';
 import { gradeAnswer, toleranceFor } from '../js/answerCheck.js';
 import { EN_OPENING } from '../js/i18n/en.opening.js';
 import { ES_OPENING } from '../js/i18n/es.opening.js';

@@ -275,7 +275,7 @@ const UNIT_FACTORS = [
 const UNIT_REASONS = ['incompatibleUnit', 'unknownUnit', 'unitNotAllowed'];
 
 /** A near miss is within this many tolerances of the answer. */
-export const CLOSE_TOLERANCES = 3;
+const CLOSE_TOLERANCES = 3;
 
 /**
  * Which class of outcome a graded numeric answer is.
