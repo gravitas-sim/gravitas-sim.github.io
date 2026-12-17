@@ -518,8 +518,11 @@ export async function expectDerived(
     await expect(box, `the step works out "${field}"`).toBeVisible();
     expect(await box.evaluate(el => el.readOnly)).toBe(true);
     await expect.poll(() => box.inputValue(), { timeout: 5_000 }).not.toBe('');
+    // The box shows a true minus sign (U+2212), which Number() does not read.
     const got = Number(
-      String(await box.inputValue()).replace(/[^0-9.eE+-]/g, '')
+      String(await box.inputValue())
+        .replaceAll('−', '-')
+        .replace(/[^0-9.eE+-]/g, '')
     );
     expect(Number.isFinite(got), `"${field}" worked out to a number`).toBe(
       true
