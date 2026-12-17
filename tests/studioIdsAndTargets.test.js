@@ -8,15 +8,15 @@ describe('studio element ids', () => {
     const ids = [...html.matchAll(/\sid="([^"$]+)"/g)].map(m => m[1]);
     const script = read('js/studioPage.js');
     // The starting-panels fieldset is built in the script, not the page.
-    expect(script).toContain("'st-open-panels'");
-    ids.push('st-open-panels', 'st-tools');
+    expect(script).toContain("'st-open-set'");
+    ids.push('st-open-set', 'st-tools-set');
     const seen = new Set();
     const dupes = ids.filter(id => seen.has(id) || !seen.add(id));
     expect(dupes).toEqual([]);
   });
 
   it('sends open.* validation errors to the panels, not the toolbar button', () => {
-    expect(read('js/studioPage.js')).toContain("return 'st-open-panels'");
+    expect(read('js/studioPage.js')).toContain("return 'st-open-set'");
   });
 });
 
