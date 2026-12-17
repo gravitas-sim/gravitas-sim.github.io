@@ -117,7 +117,7 @@ const INSIDE_A_STAR = {
         'Water is 1 g/cm³ and lead is 11 g/cm³: a gas that is squeezed by the weight of a whole star is much denser than either.',
       ],
       because:
-        'About fifty times the average. The n = 3 polytrope has a central density of 54 times the mean, which is 76 g/cm³, seven times lead. The next step reads it.',
+        'About fifty times the average. The n = 3 polytrope has a central density about fifty times the mean, several times that of lead. The next step reads it.',
       tool: PT(SUN),
     },
     {
@@ -228,7 +228,7 @@ const INSIDE_A_STAR = {
         'Ask what each change does to the weight pressing on the center, and what it does to how far that weight is from it.',
       ],
       because:
-        'Equally hot, about twice the Sun’s: both centers read 23.5 million kelvin. More mass means more weight to hold up, and a smaller radius puts that weight closer in, and the temperature responds to the two in the same proportion. The next step lets you move one at a time and see it for yourself.',
+        'Equally hot, about twice the Sun’s: both centers read the same. More mass means more weight to hold up, and a smaller radius puts that weight closer in, and the temperature responds to the two in the same proportion. The next step lets you move one at a time and see it for yourself.',
       tool: PT(SUN),
     },
     {

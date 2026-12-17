@@ -29,7 +29,7 @@ export default {
         'El agua es 1 g/cm³ y el plomo 11 g/cm³: un gas comprimido por el peso de toda una estrella es mucho más denso que ambos.',
       ],
       because:
-        'Unas cincuenta veces la media. El politropo n = 3 tiene una densidad central 54 veces la media, que son 76 g/cm³, siete veces la del plomo. El paso siguiente la lee.',
+        'Unas cincuenta veces la media. El politropo n = 3 tiene una densidad central de unas cincuenta veces la media, varias veces la del plomo. El paso siguiente la lee.',
     },
     'the-suns-center': {
       title: 'El centro del Sol, como politropo',
@@ -62,7 +62,7 @@ export default {
         'Pregúntate qué hace cada cambio al peso que presiona el centro, y qué hace a lo lejos que está ese peso del centro.',
       ],
       because:
-        'Igual de calientes, unas dos veces el del Sol: los dos centros marcan 23,5 millones de kelvin. Más masa significa más peso que sostener, y un radio menor acerca ese peso al centro, y la temperatura responde a los dos en la misma proporción. El paso siguiente te deja mover uno cada vez y verlo por ti mismo.',
+        'Igual de calientes, unas dos veces el del Sol: los dos centros marcan lo mismo. Más masa significa más peso que sostener, y un radio menor acerca ese peso al centro, y la temperatura responde a los dos en la misma proporción. El paso siguiente te deja mover uno cada vez y verlo por ti mismo.',
     },
     'choose-the-settings': {
       title: 'Cuatro ajustes a tu elección',

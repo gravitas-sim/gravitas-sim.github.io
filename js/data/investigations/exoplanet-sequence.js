@@ -154,7 +154,7 @@ export const ONE_PLANET_EVERY_METHOD = {
       type: 'read',
       title: 'Two methods, one planet',
       body: `A planet that passes in front of its star dims it, and the dip is the planet&rsquo;s area as a
-             fraction of the star&rsquo;s: a radius <em>ratio</em> of 0.118, a depth of 1.40 percent, a shape
+             fraction of the star&rsquo;s: a radius <em>ratio</em> of 0.118, a depth that follows from it, a shape
              that gives how big the orbit is in stellar radii (9.04) and a period of 3.52 days. The same planet
              tugs its star back and forth, and the velocity curve gives an amplitude of 85.6 meters per second.
              \n\nNeither gives what we most want to know about the planet&rsquo;s makeup. A density needs a mass
@@ -525,7 +525,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
         {
           id: 'twin',
           option: 1,
-          say: 'Jupiter is denser (1.33 g/cm³) and smaller. A planet of Jupiter’s mass but much larger radius is a different object.',
+          say: 'Jupiter is denser and smaller. A planet of Jupiter’s mass but much larger radius is a different object.',
         },
         {
           id: 'heavy',
@@ -570,7 +570,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
         'A survey has to see the dip at least a few times, and a small planet’s dip is shallow.',
       ],
       because:
-        'Small planets on long periods: their dips are shallow and fall too seldom for the survey to see them often. Any bin of such planets is mostly missed, so a short listing there is weak evidence of how many exist.',
+        'Small planets on long periods: their dips are shallow and fall too seldom for the survey to see them often, so the survey should list the smallest share of the planets there.',
       tool: GRID({ radius: 1, period: 3, truth: 0 }),
     },
     {
@@ -1097,7 +1097,7 @@ export const ONE_PLANET_EVERY_METHOD_ES = {
   steps: [
     {
       title: 'Dos métodos, un planeta',
-      body: `Un planeta que pasa delante de su estrella la atenúa, y la caída es el área del planeta como fracción de la de la estrella: una <em>razón</em> de radios de 0,118, una profundidad del 1,40 por ciento, una forma que da el tamaño de la órbita en radios estelares (9,04) y un periodo de 3,52 días. El mismo planeta tira de su estrella a un lado y a otro, y la curva de velocidades da una amplitud de 85,6 metros por segundo.
+      body: `Un planeta que pasa delante de su estrella la atenúa, y la caída es el área del planeta como fracción de la de la estrella: una <em>razón</em> de radios de 0,118, una profundidad que se sigue de ella, una forma que da el tamaño de la órbita en radios estelares (9,04) y un periodo de 3,52 días. El mismo planeta tira de su estrella a un lado y a otro, y la curva de velocidades da una amplitud de 85,6 metros por segundo.
              \n\nNinguno da lo que más queremos saber de la composición del planeta. Una densidad necesita una masa y un radio, y cada uno necesita a la <em>estrella</em>: la razón está en radios estelares, y la amplitud es una masa solo con la masa de la estrella dentro. El panel es el ajuste conjunto de los dos conjuntos de datos para un Júpiter caliente <strong>sintético</strong> (con un periodo como el de HD 209458 b, para que las respuestas se conozcan), con la incertidumbre de la estrella en los controles.`,
     },
     {
@@ -1261,7 +1261,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
         'Su densidad media está cerca de la línea de 0,3, por debajo de la de Saturno, el planeta más ligero del Sistema Solar. Por masa se parece a Júpiter y por densidad a ninguno de nuestros planetas: un planeta tan grande y tan ligero es un tipo que el Sistema Solar no tiene. Una densidad dice a qué familia pertenece un planeta, no de qué está hecho.',
       misconceptions: [
         {
-          say: 'Júpiter es más denso (1,33 g/cm³) y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
+          say: 'Júpiter es más denso y más pequeño. Un planeta de la masa de Júpiter pero de radio mucho mayor es otro objeto.',
         },
         {
           say: 'La masa sola no es densidad: este planeta es pesado y muy grande, y el gran volumen da la densidad baja.',
@@ -1290,7 +1290,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST_ES = {
         'Un sondeo tiene que ver la caída al menos unas cuantas veces, y la caída de un planeta pequeño es poco profunda.',
       ],
       because:
-        'Planetas pequeños en periodos largos: sus caídas son poco profundas y ocurren con demasiada poca frecuencia para que el sondeo las vea a menudo. En cualquier casilla de ese tipo casi todos se pierden, así que un listado corto allí es una prueba débil de cuántos existen.',
+        'Planetas pequeños en periodos largos: sus caídas son poco profundas y ocurren con demasiada poca frecuencia para que el sondeo las vea a menudo, así que el sondeo debería listar la menor parte de los planetas que hay allí.',
     },
     {
       title: 'El listado junto a la verdad',

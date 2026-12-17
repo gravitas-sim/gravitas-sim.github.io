@@ -742,8 +742,8 @@ describe('A Lens Passing By: three lenses and the choice of fit', () => {
       );
     const text = step('a-lens-passing-by', 'the-truth-of-the-event').body;
     expect(text).toMatch(/25 days/);
-    expect(text).toMatch(/25\.2 ± 0\.7/);
-    expect(text).toMatch(/17\.4 ± 0\.06/);
+    expect(text).toMatch(/25\.17 ± 0\.65/);
+    expect(text).toMatch(/17\.408 ± 0\.064/);
     near(d.free.sigma.tE, 0.65, 0.01);
     near(d.held.sigma.tE, 0.0645, 0.001);
     // L4: no hint of the free-fit step gives an error bar
