@@ -5044,6 +5044,7 @@
     font-variant-numeric: tabular-nums;
     text-align: right;
     color: var(--text-primary);
+    overflow-wrap: anywhere;
   }
   .inv-tool-row.is-emphasis > :last-child {
     color: var(--accent);
@@ -5089,6 +5090,7 @@
   }
   .inv-tool-actions {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-2);
     margin-top: var(--space-3);
   }

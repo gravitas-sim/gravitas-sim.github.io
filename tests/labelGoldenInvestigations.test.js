@@ -121,12 +121,12 @@ describe('the recording', () => {
 describe('coverage', () => {
   test('every toFixed and toPrecision call in the family ran, or is listed with its reason', () => {
     expect(all.sites).toEqual(familySites());
-    expect(all.sites).toHaveLength(12);
+    expect(all.sites).toHaveLength(9);
     const reached = new Set(all.reached);
     const unreached = all.sites.filter(s => !reached.has(s));
     expect(unreached.map(lineOf).sort()).toEqual(Object.keys(UNREACHED).sort());
     expect(readJson(COVERAGE_FILE)).toEqual(coverageOf(all));
-    expect(coverageOf(all)).toMatchObject({ calls: 12, reached: 8 });
+    expect(coverageOf(all)).toMatchObject({ calls: 9, reached: 5 });
   });
 
   test('nothing is counted that is not in the family', () => {
@@ -178,7 +178,7 @@ describe('what the recording can tell apart', () => {
         expect(swapped.call(x, d)).toBe(fixed(x, d));
   });
 
-  test('a naive swap changes the plots and the computed fields and nothing else; that is why the sites move one by one', async () => {
+  test('a naive swap of the sites that stayed changes no surface; the ones that wrote a hyphen moved one by one', async () => {
     Number.prototype.toFixed = swapped;
     let moved;
     try {
@@ -189,29 +189,35 @@ describe('what the recording can tell apart', () => {
     const changed = Object.keys(all.surfaces).filter(
       name => serialize(moved.surfaces[name]) !== serialize(all.surfaces[name])
     );
-    // plotView.js (the plot table: a negative point, and the
-    // slope) and stepView.js (the field text) write a hyphen or a "NaN" a swap
-    // would change; the ellipse readout, the archive label and the crowding
-    // note never see a negative or a non-finite number and print the same.
-    expect(changed).toEqual(['plots', 'fieldNumbers']);
+    // The three sites that wrote a hyphen (plotView.js: the plot table and the
+    // slope; stepView.js: the field text) now call fixed(), so a swap of the
+    // rest changes nothing: the ellipse readout, the archive label and the
+    // crowding note never see a negative or a non-finite number.
+    expect(changed).toEqual([]);
   }, 600000);
 
-  test('the sites that stay do see a hyphen or a non-finite number', () => {
+  test('the sites that moved write the true minus and nothing for a number that is not finite', () => {
     const cells = Object.values(all.surfaces.plots.en)
       .flatMap(l => Object.values(l))
       .flatMap(s => Object.values(s.variants))
       .flatMap(v => v.samples)
       .flatMap(sample => sample.table);
-    expect(cells.some(c => c.startsWith('-'))).toBe(true);
+    expect(cells.some(c => c.startsWith('\u2212'))).toBe(true);
+    // An exponent form is toExponential's, which still writes its hyphen.
+    expect(cells.some(c => c.startsWith('-') && !/e/.test(c))).toBe(false);
     const slopes = Object.values(all.surfaces.plots.en)
       .flatMap(l => Object.values(l))
       .flatMap(s => Object.values(s.variants))
       .flatMap(v => v.samples)
       .flatMap(sample => sample.slope)
       .filter(x => x.startsWith('slope'));
-    expect(slopes.some(x => x.startsWith('slope -'))).toBe(true);
+    expect(slopes.some(x => x.startsWith('slope \u2212'))).toBe(true);
     const fields = all.surfaces.fieldNumbers.en[2];
-    expect(fields.some(([, out]) => out.startsWith('-'))).toBe(true);
+    expect(fields.some(([, out]) => out.startsWith('\u2212'))).toBe(true);
+    // A value that rounds to zero carries no sign, which fixed() says.
+    expect(fields.some(([, out]) => /^[-\u2212]0[.,]?0*$/.test(out))).toBe(
+      false
+    );
     expect(fields.find(([x]) => x === 'NaN')[1]).toBe('');
   });
 
@@ -222,12 +228,7 @@ describe('what the recording can tell apart', () => {
     // surfaces. The two in fixtures.js are as eligible and wait for a request
     // (js/format.js is not loaded by /observatory/ at start).
     const at = site => all.hazards[site] ?? { hyphen: false, nonFinite: false };
-    for (const site of [
-      'js/investigations/plotView.js:27:9',
-      'js/investigations/plotView.js:431:14',
-      'js/investigations/stepView.js:964:13',
-      'js/observatory/guides/core.js:406:27',
-    ])
+    for (const site of ['js/observatory/guides/core.js:406:27'])
       expect(at(site).hyphen).toBe(true);
     // The archive panel's link is a URL, which wants a hyphen: it stays.
     for (const site of [
@@ -239,7 +240,20 @@ describe('what the recording can tell apart', () => {
       expect(at(site)).toEqual({ hyphen: false, nonFinite: false });
   });
 
-  test('the four sites that moved now call fixed()', () => {
+  test('the three sites that wrote a hyphen call fixed()', () => {
+    const source = file => readFileSync(path.join(ROOT, file), 'utf8');
+    expect(source('js/investigations/plotView.js')).toMatch(/: fixed\(n, 3\)/);
+    expect(source('js/investigations/plotView.js')).toMatch(
+      /n: fixed\(slope, 3\)/
+    );
+    expect(source('js/investigations/stepView.js')).toMatch(
+      /fixed\(value, decimals, locale\)/
+    );
+    expect(source('js/investigations/plotView.js')).not.toMatch(/toFixed/);
+    expect(source('js/investigations/stepView.js')).not.toMatch(/toFixed/);
+  });
+
+  test('the four sites that moved before now call fixed()', () => {
     const lines = (file, ...numbers) =>
       readFileSync(path.join(ROOT, file), 'utf8')
         .split('\n')

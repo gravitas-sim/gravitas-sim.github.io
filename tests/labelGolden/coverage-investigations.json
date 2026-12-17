@@ -1,7 +1,7 @@
 {
  "family": "js/investigations/*, js/lesson/*, js/observatory/**, js/observatoryPage.js",
- "calls": 12,
- "reached": 8,
+ "calls": 9,
+ "reached": 5,
  "unreached": [
   "js/observatory/fitPanel.js:755:64",
   "js/observatory/guidePanel.js:344:53",
@@ -9,15 +9,6 @@
   "js/observatoryPage.js:542:50"
  ],
  "hazards": {
-  "js/investigations/plotView.js:27:9": [
-   "hyphen"
-  ],
-  "js/investigations/plotView.js:431:14": [
-   "hyphen"
-  ],
-  "js/investigations/stepView.js:964:13": [
-   "hyphen"
-  ],
   "js/observatory/guides/core.js:406:27": [
    "hyphen",
    "non-finite"

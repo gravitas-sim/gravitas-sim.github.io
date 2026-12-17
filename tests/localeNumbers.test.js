@@ -102,10 +102,14 @@ describe('what a student types is read in both marks', () => {
   });
 
   test('the same keystrokes mean different things where the marks differ', () => {
-    // "0,910" is 0.91 in Spanish and nine hundred and ten in English, which
-    // is why the locale an answer was typed in is recorded with it.
+    // "1,234" is 1.234 in Spanish and one thousand two hundred and thirty-four
+    // in English, which is why the locale an answer was typed in is recorded
+    // with it. A whole part of zero is no thousands group, so "0,910" is
+    // 0.91 in both.
+    expect(parseNumber('1,234', 'es').value).toBe(1.234);
+    expect(parseNumber('1,234', 'en').value).toBe(1234);
     expect(parseNumber('0,910', 'es').value).toBe(0.91);
-    expect(parseNumber('0,910', 'en').value).toBe(910);
+    expect(parseNumber('0,910', 'en').value).toBe(0.91);
   });
 
   test('what the formatter writes in a locale the parser reads back', () => {

@@ -3,7 +3,7 @@
 // of the plot's points is shared by the plot, its table, the object chips and
 // the scene, as the Observatory shares one among its views.
 
-import { tickLabel } from '../format.js';
+import { fixed, tickLabel } from '../format.js';
 import { registerMessages, t } from '../i18n/index.js';
 import { EN_LINKED } from '../i18n/en.linked.js';
 import { ES_LINKED } from '../i18n/es.linked.js';
@@ -24,7 +24,7 @@ const UNITS_TALL = 380;
 const digits = n =>
   Math.abs(n) >= 1000 || (Math.abs(n) < 0.01 && n !== 0)
     ? n.toExponential(3)
-    : n.toFixed(3);
+    : fixed(n, 3);
 
 /**
  * Least-squares slope with a free intercept, for log-log axes. None where the
@@ -428,7 +428,7 @@ function fitMark(v, g, st, { sx, sy }, slope, b0, say) {
   const lean = Math.abs((ey - my) / (ex - mx || 1));
   const k = v.k;
   const words = t('inv.plot.slope', {
-    n: slope.toFixed(3).replace('-0.000', '0.000'),
+    n: fixed(slope, 3),
   });
   say(words, {
     x: slope >= 0 ? ex : ex + 8 * k,
