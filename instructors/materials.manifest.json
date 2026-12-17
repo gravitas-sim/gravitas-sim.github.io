@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "c9c278343fc6c57e5ad3182da14109fbf85dbf680fbd0368fce5588f7cef377c",
+  "sourceDigest": "1409f3dfa7bc48af585eb04dfa5533e9a9672c42d1009b77c3b6c31c0f0aa675",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -33,7 +33,7 @@
     "js/answerFeedback.js": "58d9af7f55c57d0b19c7fba6b9d44266899d6998b3caf9d6f7eb6bfeb8724370",
     "js/answerKey.js": "7fb8befbfd74a856eafcab4c85e32f2f17a337492e716f1aa0b8b04ce6f508c1",
     "js/answerKeyDocument.js": "ed0455b86585f0ae534c94d270ba9b9b79b2e0328f978239b9ffe1341e073720",
-    "js/answerParse.js": "9dc1abf8bbbd783ed607fefc194b53fbf156f4d6853460f1b1fd4606ebd61925",
+    "js/answerParse.js": "1ed94db9fdb733c280367e80d4060c2680cc07b310c997a4454cad14c58d5ad4",
     "js/assignments/assessed.js": "e84f162164efd0182bd615801c16ecdf34cb0cc54462e94d935bfcedde0bdfd2",
     "js/assignments/assignment.js": "2da22cba1c7d35861e8366c3adea21782d6c77200a36863e1c186859d252c857",
     "js/authoring/instructorSchema.js": "e53fac3d680fd804ee5341004c86652bceb01c30015bb50c347a6356b6d9e002",

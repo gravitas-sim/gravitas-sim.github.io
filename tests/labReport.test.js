@@ -153,11 +153,13 @@ describe('the steps a student reached', () => {
 });
 
 describe('a number typed under another convention', () => {
-  // "0,910" is the case that tells the two apart: 0.910 in Spanish, and
-  // nine hundred and ten in English, where the comma groups thousands.
+  // "1,000" is the case that tells the two apart: one in Spanish, and a
+  // thousand in English, where the comma groups thousands. (A value below one,
+  // "0,910", reads as nine hundred and ten thousandths in either: a thousands
+  // group never starts with a zero, tests/answerParse.test.js.)
   const typed = () => {
     const responses = {};
-    recordAnswer(responses, key('weighing-another-star'), '0,910', 'es');
+    recordAnswer(responses, key('weighing-another-star'), '1,000', 'es');
     return responses;
   };
   const visited = new Set(kepler.steps.map(s => s.sid));
@@ -171,7 +173,7 @@ describe('a number typed under another convention', () => {
       report({ responses, visited, locale: 'en' }),
       'weighing-another-star'
     );
-    expect(says).toMatch(/0,910/);
+    expect(says).toMatch(/1,000/);
     expect(says).toMatch(/Result\s*correct/);
     expect(says).not.toMatch(/incorrect/);
   });

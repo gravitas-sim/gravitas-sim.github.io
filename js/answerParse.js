@@ -357,9 +357,7 @@ function readGroupedDigits(digits, decimal, grouping) {
     return { ok: true, canonical: `${parts[0] || '0'}.${parts[1]}` };
   }
 
-  // The other separator. Well-formed grouping is grouping; anything else is a
-  // decimal point written in the other convention, which is worth accepting -
-  // a Spanish speaker typing 3.14 into an English interface means pi.
+  // The other separator: well-formed grouping, else a decimal point.
   if (isWellGrouped(digits, sep)) {
     return { ok: true, canonical: parts.join('') };
   }
@@ -373,7 +371,8 @@ function isWellGrouped(digits, sep) {
   if (!digits.includes(sep)) return true;
   const parts = digits.split(sep);
   if (parts.length < 2) return false;
-  if (!/^\d{1,3}$/.test(parts[0])) return false;
+  // No group starts with 0
+  if (!/^[1-9]\d{0,2}$/.test(parts[0])) return false;
   return parts.slice(1).every(p => /^\d{3}$/.test(p));
 }
 

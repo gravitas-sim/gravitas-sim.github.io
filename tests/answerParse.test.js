@@ -554,3 +554,33 @@ describe('a number written into a field a student edits', () => {
     expect(fieldText(null, 'en')).toBe('');
   });
 });
+
+// =============================================================================
+// A value below one with three decimals
+//
+// "0,91" cannot tell the conventions apart, because two decimals are never a
+// thousands group. "0,910" and "0.910" can: a single separator with three
+// digits after it is grouping to a reader of the other convention, unless the
+// whole part is zero, which no thousands group is.
+// =============================================================================
+
+describe('a value below one with three decimals', () => {
+  test.each([
+    ['0,910', 0.91],
+    ['0.910', 0.91],
+    ['0,005', 0.005],
+    ['0.005', 0.005],
+    ['-0,250', -0.25],
+    ['\u22120.250', -0.25],
+  ])('%p is %p under either convention', (text, value) => {
+    for (const locale of ['en', 'es']) {
+      expect(parseNumber(text, locale)).toMatchObject({ ok: true, value });
+      expect(typedNumber(text, locale)).toBe(value);
+    }
+  });
+
+  test('a grouped number keeps its meaning under the locale', () => {
+    expect(parseNumber('1.234', 'es').value).toBe(1234);
+    expect(parseNumber('1,234', 'en').value).toBe(1234);
+  });
+});
