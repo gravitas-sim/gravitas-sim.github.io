@@ -10,6 +10,7 @@ import { ES_LINKED } from '../i18n/es.linked.js';
 import { PAD, createPlot, scales } from '../plot/plot.js';
 import { createSelection, interact } from '../plot/select.js';
 import { createTable } from '../plot/table.js';
+import { announce } from '../notify.js';
 import { fitSlope } from './figures.js';
 
 registerMessages('en', EN_LINKED);
@@ -108,7 +109,7 @@ function build(svg, els, scene) {
     k: 1,
   };
   const hooks = {
-    announce: text => (live.textContent = text),
+    announce: text => announce(text, true, live),
     describe: i => describeRow(v, i),
     number: tickLabel,
     labels: { notStated: '' },
@@ -212,7 +213,11 @@ function changed(v, source) {
   if (!p) return;
   const role = rowRole(v, p);
   if (source !== 'scene' && role) v.scene?.selectRole(role);
-  v.live.textContent = describeRow(v, v.rows.indexOf(p));
+  announce(
+    t('inv.plot.selected', { point: p.label || String(v.rows.indexOf(p) + 1) }),
+    true,
+    v.live
+  );
   // A point or a row that is chosen takes the reader to the form row it is.
   if (source === 'plot') {
     const id = v.fields[p.row]?.find(fid =>

@@ -759,6 +759,14 @@ export const IDLE_TIER = [
     'instrument tables and pointing',
     /^(js\/plot\/seriesTable\.js|js\/investigations\/toolPointer\.js|js\/i18n\/(en|es)\.tablewords\.js)$/,
   ],
+  [
+    // The window around a step's event (Replay, Rewind to here) and its words:
+    // fetched when a step with a pause-at-event watch opens, which fails soft
+    // (the step keeps its text and the readout). Idle, so that the words this
+    // prompt added to it do not grow the first visit.
+    'lesson event window',
+    /^(js\/investigations\/eventWindow\.js|js\/i18n\/(en|es)\.eventWindow\.js)$/,
+  ],
   ['three.js', /^vendor\/three\//],
   [
     '3-D lab',

@@ -6,6 +6,7 @@ export const ES_LINKED = {
   'inv.plot.slope': 'pendiente {n}',
   'inv.plot.missing': 'sin valor',
   'inv.plot.read': '{point}: {xl} {x}, {yl} {y}',
+  'inv.plot.selected': 'Seleccionado: {point}.',
   'inv.plot.described':
     '{n} puntos; {xl} va de {lo} a {hi}. Las flechas mueven entre los puntos y Intro elige uno.',
   'inv.point.label': 'Mira aquí: {name}',

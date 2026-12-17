@@ -244,12 +244,9 @@ const note = raw => {
     : '';
 };
 
-/** The words a reading is announced in, and the field it fills. */
-const said = (f, text) =>
-  t('inv.take.done', {
-    what: plain(f.label),
-    value: `${text}${f.unit ? ` ${f.unit}` : ''}`,
-  });
+/** The words a reading is announced in: what was kept and where from, never its value. */
+const said = (f, row) =>
+  t('inv.take.done', { what: plain(f.label), from: plain(row.label) });
 
 /** The step's reading buttons: one after each field that has a `source`. */
 export function takeRow(step, f, c) {
@@ -421,7 +418,7 @@ function takeField(host, el, fid) {
         },
       },
     ],
-    said(f, text),
+    said(f, row),
     `[data-take="${fid}"]`
   );
 }
@@ -533,7 +530,11 @@ function mount(host) {
               ? Math.round(s.se * 10 ** places(s.se)) / 10 ** places(s.se)
               : undefined,
         })),
-        t('inv.span.done', { what: plain(fields[0]?.label), ...text }),
+        t('inv.span.done', {
+          what: plain(fields[0]?.label),
+          lo: edge(s.lo),
+          hi: edge(s.hi),
+        }),
         `[data-span="${sid}"] [data-take-span]`
       );
     });

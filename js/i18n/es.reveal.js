@@ -2,6 +2,8 @@
 // estudiante, y de una predicción por estimación, en español.
 export const ES_REVEAL = {
   'reveal.head': 'Tu predicción y tus lecturas',
+  'reveal.after': 'La comparación aparece cuando respondes.',
+  'reveal.shown': 'Ahora se muestra una comparación, en la región «{head}».',
   'reveal.est.value': 'Tu estimación',
   'reveal.est.low': 'El valor más bajo que esperas',
   'reveal.est.high': 'El valor más alto que esperas',

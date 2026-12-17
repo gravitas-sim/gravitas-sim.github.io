@@ -338,7 +338,9 @@ describe('a step that takes readings', () => {
       b: 'Alpha',
       t: 12.5,
     });
-    expect(said()).toBe('Reading taken: Period, 3.2504 d.');
+    // What was kept and from where, never the value.
+    expect(said()).toBe('Reading kept: Period from Period.');
+    expect(said()).not.toMatch(/3\.25/);
     expect(body.querySelector('[data-src]').textContent).toBe(
       'Taken from Period.'
     );
@@ -426,9 +428,8 @@ describe('a step that takes readings', () => {
       b: 6,
       n: 4,
     });
-    expect(said()).toContain(
-      'Reading taken: Mean level, mean 5.25, 4 points, standard error 0.63'
-    );
+    // The interval the student chose, not what it gave.
+    expect(said()).toBe('Interval reading kept: Mean level, from 3 to 6.');
     await new Promise(r => setTimeout(r, 30));
     expect(sink.length).toBe(3);
     const mean = sink[0].make({ fromReading }, {});

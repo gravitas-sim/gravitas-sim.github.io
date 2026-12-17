@@ -18,7 +18,12 @@ export const ES_EVENTWINDOW = {
   'window.limit':
     'El evento es más antiguo que la grabación (los últimos {frames} fotogramas, unos {seconds} s de ejecución, {span} aquí). Activa otra vez para atrapar el siguiente.',
   'window.armAgain': 'Activar otra vez',
+  'window.replayStarted': 'Repetición iniciada.',
   'window.atEvent': 'Repetición: en el evento.',
+  'window.replayDone': 'Repetición terminada.',
+  'window.replayStopped': 'Repetición detenida.',
+  'window.rewound':
+    'Se retrocedió a este fotograma. Se descartó el historial posterior.',
   'window.jumped':
     'Se muestra el fotograma del evento. DIRECTO devuelve la escena.',
   'window.replayHelp':

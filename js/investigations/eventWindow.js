@@ -136,12 +136,17 @@ export function replay() {
     tl.scrubTo(at);
     host.announce(say('window.jumped'));
   } else {
+    host.announce(say('window.replayStarted'));
     tl.scrubTo(Math.min(tl.getFrameCount() - 1, at + LEAD_FRAMES));
     // As long after the event as before it, or to live if that is sooner.
     tl.startReplay({
       until: 2 * event.clock - Math.min(event.clock, tl.getSimClock()),
       mark: event.clock,
       onMark: () => host.announce(say('window.atEvent')),
+      onEnd: ranOut =>
+        host.announce(
+          say(ranOut ? 'window.replayDone' : 'window.replayStopped')
+        ),
     });
   }
   draw();
@@ -152,7 +157,7 @@ export function rewind() {
   if (!step?.pauseAt?.rewind || !host.timeline.isScrubbing()) return;
   host.timeline.rewindToHere();
   ours = false;
-  host.announce(host.t('transport.rewind.hint'));
+  host.announce(say('window.rewound'));
   draw();
 }
 

@@ -2,6 +2,8 @@
 // prediction, in English. Fetched with js/investigations/reveal.js.
 export const EN_REVEAL = {
   'reveal.head': 'Your prediction and your readings',
+  'reveal.after': 'A comparison appears after you answer.',
+  'reveal.shown': 'A comparison is now shown, in the region “{head}”.',
   'reveal.est.value': 'Your estimate',
   'reveal.est.low': 'Lowest you expect',
   'reveal.est.high': 'Highest you expect',

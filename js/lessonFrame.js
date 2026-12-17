@@ -329,7 +329,10 @@ export function setPeek(on, said = true) {
   peek = on;
   paint();
   refit(true);
-  if (said) hooks.announce(words()[peek ? 2 : 3]);
+  if (said)
+    hooks.announce(
+      words()[peek ? 2 : document.activeElement === button ? 3 : 4]
+    );
   hooks.save();
 }
 
