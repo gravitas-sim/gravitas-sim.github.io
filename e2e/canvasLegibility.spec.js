@@ -206,7 +206,11 @@ async function labelsOn(page) {
 async function openPanel(page, app, { lesson, step }) {
   await page.addInitScript(RECORDER);
   await app.boot({ url: `/?author=${lesson}&step=${step}` });
-  await expect(page.locator('#investigationPanel')).toBeVisible();
+  // At a pixel ratio of 2 a busy machine can take more than ten seconds to
+  // reach the step: the wait is for the panel, not for a speed.
+  await expect(page.locator('#investigationPanel')).toBeVisible({
+    timeout: 30_000,
+  });
   await expect(page.locator('#investigationToolCanvas')).toBeVisible();
   // A repaint with the recorder in place, and two frames for anything that
   // draws itself on a timer.
