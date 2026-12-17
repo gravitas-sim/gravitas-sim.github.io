@@ -156,28 +156,44 @@ function draw(canvas, v) {
     g.arc(cx, cy, cr, 0, 2 * Math.PI);
     g.stroke();
     g.setLineDash([]);
-    // The note takes the first corner the circle does not reach, so it never
-    // lies across the ring it names.
     const text = t('telW.legend.faint');
-    const tw = g.measureText(text).width;
-    const lh = TYPE.TICK + 2;
-    const at = [
-      [ox + 6, 22],
-      [ox + side - 6 - tw, 22],
-      [ox + 6, side - 6 - lh],
-      [ox + side - 6 - tw, side - 6 - lh],
-    ];
-    const clear = ([x, y]) =>
-      Math.hypot(
-        cx - Math.max(x, Math.min(cx, x + tw)),
-        cy - Math.max(y, Math.min(cy, y + lh))
-      ) >
-      cr + 3;
-    const [lx, ly] = at.find(clear) ?? at[0];
+    const [lx, ly] = noteCorner(
+      { cx, cy, cr },
+      g.measureText(text).width,
+      ox,
+      side
+    );
     g.fillText(text, lx, ly);
   } else {
     drawCut(g, view, colors, ox, side + 6, side, plot - 8);
   }
+}
+
+/**
+ * Where the note beside the dashed ring goes: the first of four corners of the
+ * picture that the ring does not reach, so it never lies across the ring it
+ * names. The text is `tw` wide; the first corner is the old top-left place.
+ * @param {{cx: number, cy: number, cr: number}} ring - Centre and radius
+ * @param {number} tw - Text width
+ * @param {number} ox - Left edge of the picture
+ * @param {number} side - Width and height of the picture
+ * @returns {[number, number]} Left and top of the text
+ */
+export function noteCorner({ cx, cy, cr }, tw, ox, side) {
+  const lh = TYPE.TICK + 2;
+  const at = [
+    [ox + 6, 22],
+    [ox + side - 6 - tw, 22],
+    [ox + 6, side - 6 - lh],
+    [ox + side - 6 - tw, side - 6 - lh],
+  ];
+  const clear = ([x, y]) =>
+    Math.hypot(
+      cx - Math.max(x, Math.min(cx, x + tw)),
+      cy - Math.max(y, Math.min(cy, y + lh))
+    ) >
+    cr + 3;
+  return at.find(clear) ?? at[0];
 }
 
 /** The row through the pair against the model's summed profile, as one small plot. */
