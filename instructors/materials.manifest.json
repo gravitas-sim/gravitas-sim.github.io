@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "8f42baaa23dc5b7e9499659d95a7f69b7c8fd70dfa49a69fab6697959ceca47f",
+  "sourceDigest": "bab98a3633fd3fa51d4d23b5f0552a823d141c41e0d0f3560a3f31cca1f2161f",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -371,7 +371,7 @@
     "tools/build-instructor-materials.js": "aaef0a17f901c0208eddc552666f6f4b383725208ba2baa3b91dadd6ef21f412",
     "tools/instructor-freshness.mjs": "e10bca302d08e15f72dec5969aa26e02233c0c71a6773c5799c95ed237d7e77e",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a",
-    "docs/revision-record.json": "333cdf9b63346553453eac328b8b7f5798cf4d100b960c2aa6590f2ca7fe0630"
+    "docs/revision-record.json": "78d7f6e72d868a97a7678fff353001862909c384aae017cb235558085a24db5f"
   },
-  "contentDigest": "7943646c0d289563dc89f27ea6b0896eb34a5d105d5b5a98418c6d058f128a93"
+  "contentDigest": "41f682c28ed7086f4fef7772cef4c9d161534b44d5c0a5b764face5ad225cfd8"
 }
