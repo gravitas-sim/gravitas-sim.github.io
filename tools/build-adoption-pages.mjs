@@ -116,7 +116,7 @@ const W = {
   bandStatement: [TB.STATEMENT.en, TB.STATEMENT.es],
   objectivesMap: [
     'To map these to your own course outcomes, write them as course objectives in the course builder and add your outcomes there: the printable activity list prints the matrix of outcomes against the items. The mapping is yours; it is not evidence that students attained an outcome.',
-    'Para asociarlos con los resultados de su propio curso, escríbalos como objetivos del curso en el creador de cursos y añada allí sus resultados: la lista de actividades imprimible imprime la matriz de resultados contra los elementos. La asociación es suya; no es evidencia de que el estudiantado alcanzara un resultado.',
+    'Para asociarlos con los resultados de su propio curso, escríbalos como objetivos del curso en el constructor de cursos y añada allí sus resultados: la lista de actividades imprimible imprime la matriz de resultados contra los elementos. La asociación es suya; no es evidencia de que el estudiantado alcanzara un resultado.',
   ],
   alignOnly: [
     'OpenStax Astronomy 2e is the only textbook aligned here. Another is added only when it has a public table of contents that can be cited; none has been checked yet.',
@@ -238,9 +238,9 @@ const W = {
   ],
   embedNone: [
     'It runs in a lab of its own, which has no embeddable figure. The figure builder makes one from any simulation state:',
-    'Se ejecuta en un laboratorio propio, sin figura insertable. El creador de figuras la hace a partir de cualquier estado de la simulación:',
+    'Se ejecuta en un laboratorio propio, sin figura insertable. El constructor de figuras la hace a partir de cualquier estado de la simulación:',
   ],
-  embedBuilder: ['Open the figure builder', 'Abrir el creador de figuras'],
+  embedBuilder: ['Open the figure builder', 'Abrir el constructor de figuras'],
   materials: ['Instructor materials', 'Materiales docentes'],
   materialsNote: [
     'The instructor notes with the answer key is behind the instructor passphrase. The topic, placement, prior knowledge and wrong turns above are the public part.',
@@ -1531,7 +1531,7 @@ function guidePage(S) {
         ol([
           `${lead('Choose a course and press the button.', 'Elija un curso y pulse el botón.')} ${T(
             'On the Teach page, “Use as is” opens the course builder with that course. Name the term, and Gravitas pins every investigation to today’s version, gives each activity a fresh code and shows the link for your students, the course file to keep and what, if anything, changed under the course.',
-            'En la página Enseñar, «Usar tal cual» abre el creador de cursos con ese curso. Escriba el periodo y Gravitas fija cada investigación a la versión de hoy, da un código nuevo a cada actividad y muestra el enlace para sus estudiantes, el archivo del curso que debe guardar y qué cambió, si cambió algo, en el curso.'
+            'En la página Enseñar, «Usar tal cual» abre el constructor de cursos con ese curso. Escriba el periodo y Gravitas fija cada investigación a la versión de hoy, da un código nuevo a cada actividad y muestra el enlace para sus estudiantes, el archivo del curso que debe guardar y qué cambió, si cambió algo, en el curso.'
           )} ${a('/teaching/#minimal', 'Teach: one course in fifteen minutes', 'Enseñar: un curso en quince minutos')}.`,
           `${lead('Give students the link.', 'Dé el enlace al estudiantado.')} ${T(
             'The same panel opens the distribution kit: a code to scan, a handout in English and Spanish, and notes for Canvas, Moodle and Blackboard.',
@@ -1548,7 +1548,7 @@ function guidePage(S) {
         ]) +
         P(
           'Next term, open last term’s course file in the course builder and choose Start a new term: fresh codes, today’s investigations and a list of what changed, while last term’s file and links keep working. On the review page, Archive saves last term’s reports and your marks as one file and clears the page. Nothing a student made is deleted.',
-          'El periodo siguiente, abra el archivo del curso del periodo pasado en el creador de cursos y elija Empezar un periodo nuevo: códigos nuevos, las investigaciones de hoy y una lista de lo que cambió, mientras el archivo y los enlaces del periodo pasado siguen funcionando. En la revisión de entregas, Archivar guarda las entregas del periodo pasado y sus calificaciones en un solo archivo y limpia la página. No se borra nada de lo que hizo el estudiantado.'
+          'El periodo siguiente, abra el archivo del curso del periodo pasado en el constructor de cursos y elija Empezar un periodo nuevo: códigos nuevos, las investigaciones de hoy y una lista de lo que cambió, mientras el archivo y los enlaces del periodo pasado siguen funcionando. En la revisión de entregas, Archivar guarda las entregas del periodo pasado y sus calificaciones en un solo archivo y limpia la página. No se borra nada de lo que hizo el estudiantado.'
         ) +
         P(
           `For a course platform, Gravitas ${statusStatement('en')}. ${reportCaveat('en')}`,
@@ -1614,8 +1614,8 @@ function guidePage(S) {
       list([
         `${lead('A course.', 'Un curso.')} ${T(
           'The course builder orders investigations and activities into one course with one link, and the Library has ready-made courses to start from, including one aligned to OpenStax Astronomy 2e. A course can be saved as a file and reopened next term.',
-          'El creador de cursos ordena investigaciones y actividades en un solo curso con un solo enlace, y la Biblioteca tiene cursos ya preparados para empezar, incluido uno alineado con OpenStax Astronomy 2e. Un curso puede guardarse como archivo y reabrirse el semestre siguiente.'
-        )} ${a('/studio/course/', 'Course builder', 'Creador de cursos')}, ${a('/course/', 'Courses', 'Cursos')}.`,
+          'El constructor de cursos ordena investigaciones y actividades en un solo curso con un solo enlace, y la Biblioteca tiene cursos ya preparados para empezar, incluido uno alineado con OpenStax Astronomy 2e. Un curso puede guardarse como archivo y reabrirse el semestre siguiente.'
+        )} ${a('/studio/course/', 'Course builder', 'Constructor de cursos')}, ${a('/course/', 'Courses', 'Cursos')}.`,
         `${lead('Depth.', 'Profundidad.')} ${T(
           `${deep} of the ${total} investigations come at three depths: core, quantitative and advanced. You can set the depth in an activity or a course, and a student can choose it too. A deeper step never changes the scenario or the model, only what is asked.`,
           `${deep} de las ${total} investigaciones tienen tres profundidades: principal, cuantitativa y avanzada. Puede fijar la profundidad en una actividad o en un curso, y el estudiante también puede elegirla. Un paso más profundo nunca cambia el escenario ni el modelo, solo lo que se pregunta.`
@@ -1630,7 +1630,7 @@ function guidePage(S) {
         )} ${a('/evaluation/', 'Classroom evidence kit', 'Kit de evidencia de aula')}.`,
         `${lead('Make your own.', 'Cree las suyas.')} ${T(
           'The Investigation Composer, the Scenario Studio and the figure builder make new material that travels as a link, with nothing to install and no pull request.',
-          'El Compositor de investigaciones, el Estudio de escenarios y el creador de figuras producen material nuevo que viaja como un enlace, sin instalar nada y sin una solicitud de cambios.'
+          'El Compositor de investigaciones, el Estudio de escenarios y el constructor de figuras producen material nuevo que viaja como un enlace, sin instalar nada y sin una solicitud de cambios.'
         )} ${a('/studio/lesson/', 'Investigation Composer', 'Compositor de investigaciones')}, ${a('/studio/', 'Scenario Studio', 'Estudio de escenarios')}, ${a('/figure/', 'Figure builder', 'Creador de figuras')}.`,
       ])
     ),

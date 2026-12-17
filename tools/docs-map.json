@@ -602,6 +602,14 @@
       "student": false
     },
     {
+      "file": "INTERFACE_VOCABULARY.md",
+      "kind": "feature",
+      "purpose": "One word for each thing across the student interface, in English and Spanish: the table, the four names that were said two ways and what was left alone.",
+      "owner": 436,
+      "added": "2026-12-17",
+      "student": false
+    },
+    {
       "file": "INTERIORS.md",
       "kind": "feature",
       "purpose": "Interiors I: density, gravity, escape speed, equilibrium temperature, density classes and compression correction of the planets, with uncertainties and validation (Prompt 203 Part A).",

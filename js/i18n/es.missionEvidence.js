@@ -106,7 +106,7 @@ export const ES_MISSIONEVIDENCE = {
   'mle.link.heading': 'Un enlace que abre este plan',
   'mle.link.label': 'Enlace',
   'mle.link.hint':
-    'Quien lo abra obtiene el laboratorio con este plan en el editor. El creador de figuras hace una figura incrustada a partir de él.',
+    'Quien lo abra obtiene el laboratorio con este plan en el editor. El constructor de figuras hace una figura incrustada a partir de él.',
   'mle.link.copy': 'Copiar el enlace',
   'mle.link.copied': 'Copiado.',
   'mle.link.manual': 'Selecciona el enlace y cópialo.',

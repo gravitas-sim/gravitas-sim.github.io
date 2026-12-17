@@ -24,7 +24,7 @@ export const ES_COURSEHOME = {
   'courseHome.empty.example':
     'Abrir el curso de ejemplo: astronomía introductoria',
   'courseHome.empty.builder':
-    'Crear un curso en el creador de paquetes de curso',
+    'Crear un curso en el constructor de paquetes de curso',
   'courseHome.refused.heading': 'Este curso no se puede abrir',
   'courseHome.refused.text':
     'El enlace o el archivo no es un curso que Gravitas pueda leer. Puede que se haya cortado al copiarlo. Pide de nuevo el enlace o el archivo del curso.',
@@ -56,7 +56,7 @@ export const ES_COURSEHOME = {
   'courseHome.kind.dataset': 'Datos',
   'courseHome.kind.guide': 'Laboratorio 3D',
   'courseHome.kind.reading': 'Lectura',
-  'courseHome.kind.pack': 'Investigación del instructor',
+  'courseHome.kind.pack': 'Investigación del docente',
   'courseHome.open.lesson': 'Abrir la investigación',
   'courseHome.open.assignment': 'Abrir la actividad',
   'courseHome.open.scenario': 'Abrir la simulación',
@@ -80,11 +80,11 @@ export const ES_COURSEHOME = {
   'courseHome.access.open': 'De lectura libre en línea.',
   'courseHome.access.library': 'A través de tu biblioteca.',
   'courseHome.access.print': 'Impreso.',
-  'courseHome.keep': 'Conservar en mis colecciones',
+  'courseHome.keep': 'Guardar en mi colección',
   'courseHome.keep.done':
-    'Conservada en este dispositivo. Está en la Biblioteca y en Mi trabajo.',
-  'courseHome.keep.dropped': 'Ya no se conserva.',
-  'courseHome.keep.failed': 'Este navegador no la guardó.',
+    'Guardada en este dispositivo. Está en la Biblioteca y en Mi trabajo.',
+  'courseHome.keep.dropped': 'Quitada.',
+  'courseHome.keep.failed': 'No se pudo guardar. Libera espacio.',
   'courseHome.week': 'Abrir como primera semana en el inicio',
   'courseHome.made':
     'Versión {version} de este curso, hecha con la plataforma {platform} de Gravitas.',
