@@ -641,6 +641,7 @@ const slipRow = (step, id) =>
  * the fields were left; handed back as words when a reading was taken (it is announced with the reading).
  */
 function judgeReadings(taken) {
+  let state;
   const h = bound;
   const step = h?.currentStep();
   const id = h?.stepId();
@@ -662,7 +663,7 @@ function judgeReadings(taken) {
     !own.length ||
     !own.every(f => String(r[at(f)] ?? '').trim()) ||
     (!taken && !edited.has(id)) ||
-    predictionState(h.steps(), step, h.visited(), r) === 'uncommitted'
+    (state = predictionState(h.steps(), step, h.visited(), r)) === 'uncommitted'
   )
     return '';
   const set = JSON.stringify(own.map(f => [r[at(f)], r[`${at(f)}:src`]]));
@@ -674,7 +675,7 @@ function judgeReadings(taken) {
     const old = done.get(set);
     if (old) slips.set(id, old);
     showSlip(old);
-    return taken ? old : '';
+    return taken && state !== 'committed' ? old : '';
   }
   h.attempts()[id] = (h.attempts()[id] || 0) + 1;
   let said = '';
@@ -706,8 +707,9 @@ function judgeReadings(taken) {
   done.set(set, said);
   h.save();
   showSlip(said);
-  if (!taken) announce(said);
-  return said;
+  // The slip is the author's reading of the result: spoken once the result is shown, shown on screen before.
+  if (!taken && state !== 'committed') announce(said);
+  return taken && state === 'committed' ? '' : said;
 }
 
 const setAreaSweepWedges = command('setAreaSweepWedges');

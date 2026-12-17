@@ -335,13 +335,7 @@ function commit(host, writes, announced, again) {
   renderStep();
   // The panel is redrawn, so the reader's place is put back on the button pressed.
   host.body.querySelector(again)?.focus();
-  // The slip a reading shows is the author's reading of it: spoken once the result is shown, not before.
-  const slip = kit.judge(true);
-  const held =
-    host.steps &&
-    kit.predictionState(host.steps(), host.step, host.visited(), responses) ===
-      'committed';
-  kit.announce(`${announced} ${held ? '' : slip}`.trim());
+  kit.announce(`${announced} ${kit.judge(true)}`.trim());
   for (const w of writes)
     keep(host, { ...w, value: kit.parseNumber(w.text, w.locale).value });
 }

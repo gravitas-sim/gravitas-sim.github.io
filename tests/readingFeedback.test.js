@@ -388,7 +388,25 @@ describe('a measure step that names slips', () => {
     ).not.toContain('data-slip');
   });
 
+  test('after the prediction is committed and before the result, the slip is shown and not spoken', () => {
+    // 'pred' is answered and 'read' not yet reached: the author's reading of the result stays held.
+    paint();
+    type('6.5');
+    leave();
+    expect(attempts[id()]).toBe(1);
+    expect(said()).toBe('');
+    expect(slip().hidden).toBe(false);
+    expect(slip().textContent).toContain('two orbits');
+    bodies[0] = { name: 'Jove' };
+    paint();
+    body.querySelector('[data-take="p"]').click();
+    expect(said()).toBe('Reading kept: Period from Period.');
+    expect(slip().textContent).toContain('another planet');
+    bodies[0] = { name: 'Mars' };
+  });
+
   test('typing counts and says nothing; leaving the fields counts once and names the slip', () => {
+    visited.add('read');
     paint();
     type('6');
     type('6.5');
@@ -444,12 +462,14 @@ describe('a measure step that names slips', () => {
 
   test('a reading taken is a try; a slip judged on provenance is announced with it', () => {
     ctx().bodies; // a role is a body the reading was taken from
+    visited.add('read');
     bodies[0] = { name: 'Jove' };
     paint();
     body.querySelector('[data-take="p"]').click();
     expect(responses[`${id()}:p`]).toBe('3.2504');
     expect(attempts[id()]).toBe(1);
-    expect(said()).toMatch(/^Reading taken: Period, 3\.2504 d\./);
+    expect(said()).toMatch(/^Reading kept: Period from Period\./);
+    expect(said()).not.toMatch(/3\.25/);
     expect(said()).toContain(
       'That reading is of another planet. You can try again.'
     );
