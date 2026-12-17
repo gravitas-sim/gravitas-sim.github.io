@@ -4,9 +4,9 @@
 // The registry (js/units/registry.js) names a dimension and a factor for every
 // unit, but not what a dimension is made of: it cannot say that a velocity
 // times a time is a length. This is that table. Every registry dimension is
-// written as exponents of the SI base units (and of three things that are not
-// SI: counts, pixels and the logarithmic or simulation quantities), with the
-// factor from the registry's base unit into the coherent SI unit of those
+// written as exponents of the SI base units (and of four things that are not
+// SI: counts, pixels, steradians and the logarithmic or simulation
+// quantities), with the factor from the registry's base unit into the coherent SI unit of those
 // exponents. A value is then held in coherent SI while it is computed, so a
 // kilometer over a meter is 1000 without any conversion code, and it is
 // written back in a registry unit at the end.
@@ -33,13 +33,14 @@ export const AXES = Object.freeze([
   'K',
   'ct',
   'px',
+  'sr',
   'mag',
   'dex',
   'sim',
   'dm',
 ]);
 /** The first of the axes that are not multiplicative. */
-const OPAQUE_FROM = 6;
+const OPAQUE_FROM = 7;
 
 const vec = o => AXES.map(a => o[a] ?? 0);
 export const ZERO = vec({});
@@ -52,10 +53,10 @@ export const ZERO = vec({});
 export const DIMS = Object.freeze({
   ratio: [ZERO, 1],
   angle: [ZERO, 1],
-  // One arcsec^2 in steradians, which are dimensionless.
-  'solid-angle': [ZERO, (Math.PI / 648000) ** 2],
+  // One arcsec^2 in steradians: an axis of its own, so a density is not a count.
+  'solid-angle': [vec({ sr: 1 }), (Math.PI / 648000) ** 2],
   // A count per arcsec^2, in counts per steradian.
-  'per-solid-angle': [vec({ ct: 1 }), 1 / (Math.PI / 648000) ** 2],
+  'per-solid-angle': [vec({ ct: 1, sr: -1 }), 1 / (Math.PI / 648000) ** 2],
   time: [vec({ s: 1 }), 1],
   length: [vec({ m: 1 }), 1],
   frequency: [vec({ s: -1 }), 1],
@@ -78,11 +79,11 @@ export const DIMS = Object.freeze({
 });
 
 /** Whether a dimension vector has a non-multiplicative axis. */
-export const isOpaque = v => v.some((e, i) => e !== 0 && i >= OPAQUE_FROM);
-export const isZero = v => v.every(e => e === 0);
+export const isOpaque = v => v.some((e, i) => e && i >= OPAQUE_FROM);
+export const isZero = v => v.every(e => !e);
 export const sameDim = (a, b) => a.every((e, i) => e === b[i]);
 export const addDim = (a, b, k = 1) => a.map((e, i) => e + k * b[i]);
-export const scaleDim = (a, p) => a.map(e => e * p + 0);
+export const scaleDim = (a, p) => a.map(e => e * p);
 /** Whether every exponent is a whole or a half number. */
 export const halfSteps = v =>
   v.every(e => Math.abs(e * 2 - Math.round(e * 2)) < 1e-9);
@@ -95,9 +96,9 @@ export const halfSteps = v =>
  */
 export function showDim(v) {
   const parts = v
-    .map((e, i) => (e === 0 ? '' : e === 1 ? AXES[i] : `${AXES[i]}^${e}`))
+    .map((e, i) => e && (e === 1 ? AXES[i] : `${AXES[i]}^${e}`))
     .filter(Boolean);
-  return parts.length ? parts.join(' ') : '1';
+  return parts.join(' ') || '1';
 }
 
 /**
@@ -169,8 +170,8 @@ export function parseUnitText(text) {
     }
     const m = /^\s*(.+?)(?:\^(-?\d))?\s*$/.exec(part);
     const f = m && unitIdOf(m[1]);
-    if (f === undefined || f === null || UNITS[f].factor === null) return null;
-    const p = sign * (m[2] === undefined ? 1 : Number(m[2]));
+    if (UNITS[f]?.factor == null) return null;
+    const p = sign * Number(m[2] ?? 1);
     dim = addDim(dim, DIMS[UNITS[f].dim][0], p);
     mult *= multOf(f) ** p;
     // A "/" divides the factor that follows it, not everything after it.

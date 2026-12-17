@@ -427,6 +427,33 @@ describe('dimensions and units', () => {
     expect(code('v * t + a', I)).toBe(null);
   });
 
+  test('a solid angle has its own dimension: a density is not a count', () => {
+    const rho = num(314, 'sources/deg2');
+    const n = num(100, 'count');
+    const area = num(10, 'deg2');
+    expect(code('rho + n', { rho, n })).toBe('dimension');
+    expect(code('n - rho', { rho, n })).toBe('dimension');
+    expect(code('area + n', { area, n })).toBe('dimension');
+    expect(code('area + 1', { area })).toBe('dimension');
+    expect(code('rho + rho', { rho })).toBe(null);
+    expect(code('area + area', { area })).toBe(null);
+    // A count over an area is a density, and a density over a count is not a count.
+    const d = evaluate('n / area', { n, area });
+    expect(d.info.dimension).toBe('ct sr^-1');
+    expect(d.info.unit).toBe('sources/deg2');
+    expect(d.value).toBeCloseTo(10, 12);
+    expect(code('rho + n / area', { rho, n, area })).toBe(null);
+    expect(V('rho * area', { rho, area })).toBeCloseTo(3140, 9);
+    expect(evaluate('rho * area', { rho, area }).info.unit).toBe('count');
+    // The conversion is unchanged: one per square degree is (180/pi)^2 per steradian.
+    expect(multOf('sources/deg2')).toBeCloseTo((180 / Math.PI) ** 2, 9);
+    expect(V('to(area, "arcsec2")', { area })).toBeCloseTo(1.296e8, 0);
+    expect(V('to(n / area, "sources/deg2")', { n, area })).toBeCloseTo(10, 12);
+    expect(code('to(n / area, "count")', { n, area })).toBe('conversion');
+    expect(code('to(area, "count")', { area })).toBe('conversion');
+    expect(showDim(DIMS['solid-angle'][0])).toBe('sr');
+  });
+
   test('products, quotients and powers keep their dimensions', () => {
     const km = evaluate('to(v * t, "AU")', I);
     expect(km.value).toBeCloseTo((30e3 * 3 * 86400) / UNITS.AU.factor, 12);
