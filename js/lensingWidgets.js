@@ -1003,7 +1003,7 @@ const PASSING = {
             e: atErr(fixed, r.sigma.tE, r.sigma.tE),
             u: 'd',
           }),
-          text: take(r.tE),
+          text: atErr(fixed, r.tE, r.sigma.tE),
           emphasis: true,
         },
         {
@@ -1014,7 +1014,7 @@ const PASSING = {
             e: atErr(fixed, r.sigma.u0, r.sigma.u0),
             u: '',
           }),
-          text: take(r.u0),
+          text: atErr(fixed, r.u0, r.sigma.u0),
         },
         {
           id: `${blend}Chi`,

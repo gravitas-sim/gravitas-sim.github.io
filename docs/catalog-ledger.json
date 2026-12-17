@@ -940,7 +940,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "fee07300aeb01852d5331bdeab982cfd3ab31c940b08ce5b3a650ffc0c488855"
+      "hash": "2ccf36cac24b1905eaa42d678c1f4aae84b3273d234596c49fe40c76013d74ae"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -1466,7 +1466,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "befe38ba9290fc4a60dc480bfad4d928474d09dc785cf73d66feff4dc50fe997"
+      "hash": "3458f4f3cba2216c748a788254a20e65c59079d3b5bb91be35d65d58cac0e5af"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -1817,7 +1817,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "db92a770623a8f003ce56c94cae16eb7ec53654ecc9304aaa37f5d1e9553e5c5"
+      "hash": "b5acd759fa2abd1c1988093c6ba85a9f7cedd303aa3a51777e2b9792db58ce63"
     },
     {
       "id": "investigation:color-and-temperature",
@@ -2649,7 +2649,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "2d071f8878391909d746ab98d1556edaa77d2a07c0fd716f2a8d2e4c00946441"
+      "hash": "361b11620f49415cad0fbdbe742fc4dd9e8ae67eee67eecc768c48142399a259"
     },
     {
       "id": "investigation:exo-dilution",
@@ -6188,7 +6188,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bbf363bbb0497835634db176aaaa327f054af104fec91869f5cdf2b26502544a",
+      "hash": "7027e86fe9069d16c196e0d1e8809427dc16ec0f926d5eab9574578687e2f44a",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -8892,7 +8892,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "b9ae02d116b8e129b69dd2283f1b405b519630f85db21f11f27034e7dbd06740"
+      "hash": "a9e1f9b3fe98be7fefb6f46f933e421f51546b84dedb9870742767f146aa959a"
     },
     {
       "id": "investigation:the-beat-of-a-star",
@@ -9261,7 +9261,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "86d30a912a6c465987541af3a97362e35dc52d0b318a50f175bfe7543447cb75"
+      "hash": "181fbb66e02cbb10b92fed9dbd939d0883d6824a3d8c8c2ac70f0f428b0f8957"
     },
     {
       "id": "investigation:the-first-rung",
@@ -9782,7 +9782,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "977961aa5bf1566f702fb557a3c6988311a2b80e4ab7cc065fae9a2af9a37996"
+      "hash": "1eb18104228514225aebcadd2f8c450e5d6d8da792ea7622e4c3d614bf95d726"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -10076,7 +10076,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "46bbfdc743feccc3122fe82fdf3ee0355ed8ec80c9281eb137d01b40784f0467"
+      "hash": "382dcd044fecf757506c669814a3f91effd0fca9c9fa7f7aebd0235fd7c827fb"
     },
     {
       "id": "investigation:the-sky-background",
@@ -10372,7 +10372,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "26f56790c40488fa2cf833a3c426bcc268b6dd0d2fafdc0aea19b1472742d08c"
+      "hash": "ed2e95047d541b90fcd0d720b7c02869adb74355e4a675c7969a6783a320d664"
     },
     {
       "id": "investigation:the-suns-power",
@@ -13322,7 +13322,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "246f7edcc8a00ac138e787f18c5a1f801a6309c170af680e715ca0a2c94717d4"
+      "hash": "b7365e22e1685677bb9419c4b4e65314cf2610893817a6307a0e1d2523062745"
     },
     {
       "id": "investigation:which-instrument-for-which-question",

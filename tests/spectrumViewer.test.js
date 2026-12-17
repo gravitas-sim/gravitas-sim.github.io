@@ -204,7 +204,13 @@ describe('the viewer', () => {
     expect(fake[0].value).toMatch(/^Computed/);
     expect(fake.some(r => /catalog/i.test(r.label))).toBe(false);
     // The hidden speed is never in a student's readout.
-    expect(fake.map(r => r.value).join(' ')).not.toMatch(/-142\b|−142\b/);
+    // The hidden value itself (-142 km/s, in either minus), not a measurement that
+    // happens to start with the same digits: -142.6 is what the star measures.
+    const hidden = /[−-]142(?:\.0+)?(?![\d.])/;
+    expect(hidden.test('-142 km/s')).toBe(true);
+    expect(hidden.test('\u2212142.0 km/s')).toBe(true);
+    expect(hidden.test('-142.6 ± 4.8 km/s')).toBe(false);
+    expect(fake.map(r => r.value).join(' ')).not.toMatch(hidden);
   });
 
   test('the whole-spectrum view lists the deepest dips with the line list’s names', async () => {
