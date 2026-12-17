@@ -170,7 +170,7 @@ their ceilings:
 <!--fact-block:moduleSizes-->
 | Module | Lines | Ceiling |
 | --- | ---: | ---: |
-| `js/data/instructorContent.js` | 6,767 | 6,767 |
+| `js/data/instructorContent.js` | 6,690 | 6,690 |
 | `js/i18n/es.rest.js` | 3,514 | 3,514 |
 | `js/i18n/en.rest.js` | 3,140 | 3,140 |
 | `js/data/investigations/observing-sequence.js` | 2,971 | 2,971 |
