@@ -10,10 +10,11 @@
 //
 // M is a standard star's catalogue magnitude, X its airmass, C its catalogue
 // colour index. Z1 is the zero point AT UNIT AIRMASS, the exposure kernel's
-// convention (snr.js extinctionMag = k (X - 1)); the zero point outside the
-// atmosphere is Z0 = Z1 - k. k is the first-order ATMOSPHERIC extinction in
-// magnitudes per airmass; c the colour term; k2 the extinction's own dependence
-// on colour (optional). Atmospheric extinction is not the interstellar
+// convention (snr.js extinctionMag = k (X - 1)). The equation is also
+// (Z1 + k) - k X + c C, so its intercept at X = 0 and C = 0, the zero point
+// outside the atmosphere, is Z0 = Z1 + k. k is the first-order ATMOSPHERIC
+// extinction in magnitudes per airmass; c the colour term; k2 the extinction's
+// own dependence on colour (optional). Atmospheric extinction is not the interstellar
 // extinction of the radiation kernel: different cause, different units, never
 // added to it.
 //
@@ -35,7 +36,7 @@ import { chi2Sf, normalQuantile, tQuantile } from '../statistics/special.js';
 
 const { Math, Number, Set, Map } = globalThis;
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 export const MODEL_ID = 'photometric-calibration/linear';
 
 /** The stated limits (thresholds.json "constants"). */
@@ -422,10 +423,12 @@ export function solveNight(observations, options = {}) {
   if (!atMean && (withK || fixedK)) {
     const i = idx.Z1;
     const j = idx.k;
+    // The design vector at X = 0 is (1, 1) on the (Z1, k) columns (k's column is -(X - 1)), so the
+    // variance of Z1 + k is S00 + S11 + 2 S01. A held k adds no variance.
     parameters.Z0 = param(
-      get('Z1') - parameters.k.value,
+      get('Z1') + parameters.k.value,
       withK
-        ? Math.sqrt(cov[i][i] + cov[j][j] - 2 * cov[i][j])
+        ? Math.sqrt(cov[i][i] + cov[j][j] + 2 * cov[i][j])
         : Math.sqrt(cov[i][i]),
       'derived'
     );

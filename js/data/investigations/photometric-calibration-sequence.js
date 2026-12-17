@@ -272,8 +272,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       title: 'The zero point',
       body: `Read the <em>Zero point at airmass 1</em> row, <strong>Z1</strong>: the
              calibrated magnitude of a star that gives one electron per second, observed at
-             airmass 1. Read the extinction too; the instrument gives the zero point
-             <em>outside</em> the atmosphere, Z1 minus <em>k</em>.`,
+             airmass 1. Read the extinction too; the zero point <em>outside</em> the
+             atmosphere is Z1 plus <em>k</em>.`,
       fields: [
         {
           id: 'z',
@@ -286,7 +286,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
           id: 'z0',
           label: 'Zero point outside the atmosphere',
           unit: 'mag',
-          compute: v => v.z - v.k,
+          compute: v => v.z + v.k,
           decimals: 3,
         },
       ],
@@ -296,7 +296,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
           return {
             level: 'ok',
             message:
-              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 24.590. Z1 is the one that goes with measurements, which are made through the air, and it is the zero point at airmass 1 that the calibration equation uses.',
+              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 25.016 with 0.005: no star was seen there, so it is an extrapolation and less sure. Z1 is the one that goes with measurements, which are made through the air, and it is the zero point at airmass 1 that the calibration equation uses.',
           };
         }
         return {
@@ -969,7 +969,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
   steps: [
     {
       title: 'El punto cero',
-      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el instrumento da el punto cero <em>fuera</em> de la atmósfera, Z1 menos <em>k</em>.',
+      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el punto cero <em>fuera</em> de la atmósfera es Z1 más <em>k</em>.',
       fields: [
         {
           label: 'Punto cero a masa de aire 1, Z1',

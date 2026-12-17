@@ -60,7 +60,12 @@ describe('the numbers the lesson states', () => {
     const z = step('the-zero-point');
     const v = { z: r(s.Z1.value, 3), k: r(s.k.value, 3) };
     v.z0 = z.fields[2].compute(v);
-    expect(v.z0).toBeCloseTo(24.59, 2);
+    // outside the atmosphere is Z1 + k (the intercept at X = 0), not Z1 - k
+    expect(v.z0).toBeCloseTo(25.016, 3);
+    expect(v.z0).toBeCloseTo(s.Z0.value, 2);
+    // its uncertainty is the larger one: the covariance of Z1 and k enters with a plus sign
+    expect(s.Z0.sigma).toBeCloseTo(0.0053, 4);
+    expect(s.Z0.sigma).toBeGreaterThan(s.Z1.sigma);
     expect(z.validate(v).level).toBe('ok');
     expect(z.validate({ z: 23, k: 0.2 }).level).toBe('error');
   });

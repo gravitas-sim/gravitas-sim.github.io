@@ -98,7 +98,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
   steps: {
     'the-zero-point': {
       title: 'El punto cero',
-      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el instrumento da el punto cero <em>fuera</em> de la atmósfera, Z1 menos <em>k</em>.',
+      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el punto cero <em>fuera</em> de la atmósfera es Z1 más <em>k</em>.',
       fields: [
         {
           label: 'Punto cero a masa de aire 1, Z1',

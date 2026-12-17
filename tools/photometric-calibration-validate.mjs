@@ -227,7 +227,7 @@ function a5() {
     Math.abs(one.m) <= l.tight &&
       Math.abs(hundred.m + 5) <= l.tight &&
       rel(pct.sigma, (2.5 / Math.LN10) * 0.01) <= l.relMax &&
-      Math.abs(z0 - (sol.parameters.Z1.value - sol.parameters.k.value)) <=
+      Math.abs(z0 - (sol.parameters.Z1.value + sol.parameters.k.value)) <=
         l.tight &&
       zs.parameters.Z1.status === 'constrained' &&
       zs.parameters.k.status === 'not-constrained' &&
