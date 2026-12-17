@@ -734,6 +734,93 @@ const CONTENT = {
   },
 };
 
+// The instructor entry of A Variable Star from the Frames, moved here whole out of
+// instructorContent.js, which sits at its line ceiling. instructorContent.js
+// spreads it last, as it was, so the order of the guides is unchanged.
+export const FROM_FRAMES_CONTENT = {
+  'a-variable-star-from-frames': {
+    topic:
+      'Differential photometry of forty calibrated synthetic frames: removing the cloud with a comparison star, a check star as the precision, and a sine fit with an error',
+    difficulty: 'Introductory (synthetic data)',
+    placement:
+      'After What a CCD Records, in a unit on observing or variable stars. It supports OpenStax Astronomy 2e chapter 6.',
+    overview:
+      'Students see a variable star measured alone wander by 0.070 mag over forty frames because thin cloud dims every star at once (the comparison star alone wanders in step). Against the comparison, the check star scatters by 0.0088 mag, 8.0 times less. The variable against the comparison shows a smooth variation: period 0.1223 d, amplitude 0.0417 ± 0.0018 mag, more than twenty errors and four to five times the check star’s scatter. The depths turn 0.0088 mag into 0.81 percent, the period into 2.93 hours, count 23 errors, and compare the uncalibrated night with the truth manifest (mean 0.313 against 0.346 mag).',
+    priorKnowledge: [
+      'What a CCD Records',
+      'Magnitudes',
+      'The idea of a period',
+    ],
+    keyConcepts: [
+      {
+        heading: 'A common factor cancels in a ratio',
+        body: 'Cloud multiplies every star in a frame by the same factor; a comparison star divides it out, which a star measured alone cannot do.',
+      },
+      {
+        heading: 'A check star measures the precision',
+        body: 'A star that does not vary, measured exactly like the target, shows how much scatter noise alone gives.',
+      },
+      {
+        heading: 'A detection is an amplitude against its noise',
+        body: 'The fitted amplitude is many errors from zero and several times the check star’s scatter, and it repeats with a period.',
+      },
+    ],
+    features: [
+      {
+        name: 'Differential photometry instrument (detector family)',
+        text: 'Forty synthetic frames reduced with the same camera’s calibration set: the variable alone, the comparison alone, the variable against the comparison with the sine fit, and the check star, with the truth manifest on request.',
+      },
+      {
+        name: 'Truth manifest',
+        text: 'The series’ true period (0.12 d), amplitude (0.04 mag) and mean difference are shown when asked, to compare each calibration level with the truth.',
+      },
+      {
+        name: 'Depth',
+        text: 'Quantitative: the scatter as a percent of the light and the period in hours. Advanced: the amplitude in errors and the uncalibrated night against the truth.',
+      },
+    ],
+    misconceptions: [
+      {
+        claim: 'The comparison star cancels the variable star too.',
+        response:
+          'The cloud multiplies both stars; the variable’s own change belongs to it alone and stays in the ratio.',
+      },
+      {
+        claim: 'A fit always finds a real signal.',
+        response:
+          'A sine fit to noise returns a small amplitude; compare it with the check star’s scatter and its own error.',
+      },
+      {
+        claim: 'Calibration does not matter for differential photometry.',
+        response:
+          'The scatter hardly changes, but the mean is off by 0.03 mag without it, as the truth manifest shows.',
+      },
+      {
+        claim: 'The period is known exactly.',
+        response:
+          'The run holds two and a half cycles, so it is good to about two percent.',
+      },
+    ],
+    teachingNotes: [
+      'The frames are synthetic: the variable is a perfect sine, the comparison and check stars are perfectly steady, there are no color terms and no pointing drift, and the cloud has no color.',
+      'The comparison and check stars are not guaranteed steady in a real night; checking that is part of the method.',
+      'The cosmic-ray step changes nothing in this series, which has none; the instrument still offers the level.',
+      'The fit scans trial periods between 0.05 and 0.3 day for the smallest chi-square; with only two and a half cycles in the run, the period error is about two percent.',
+    ],
+    discussion: [
+      'What if the comparison star turned out to vary?',
+      'Why is the check star a different star from the comparison?',
+      'How many more frames would halve the error of the period?',
+    ],
+    extensions: [
+      'Continue with Transit Photometry, the same method for a dip.',
+      'Fold the light curve on the fitted period and ask what shape the variable has.',
+    ],
+    modelNotes:
+      'js/kernels/detector/pipeline.js (reduceSeries) and lightcurve.js (the sine fit); js/detectorWidgets.js (diff-photometry). The numbers an investigation asks for are recomputed in tests/calibrationLessons.test.js.',
+  },
+};
+
 const FLOW = {
   'plan-an-exposure': [
     {
