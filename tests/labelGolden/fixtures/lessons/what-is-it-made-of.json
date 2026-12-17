@@ -28,7 +28,7 @@
     "validate": {"calls":232,"distinct":2,"digest":"6f1447ae23be1f97","samples":[null,{"level":"error","message":"These readings are not those of a star stated at 1.30 solar radii with everything else as it opened. Set the stated stellar radius, leave the other controls, and take the radius and the density from the panel."}]}
    },
    "the-stars-share-of-density": {
-    "validate": {"calls":232,"distinct":2,"digest":"60bad86796038794","samples":[null,{"level":"error","message":"Set both stellar uncertainties to 8 percent and read the density row: plus or minus 0.088 g/cm³, of which the star holds 82 percent."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"7feee8ff9f69fe3a","samples":[null,{"level":"error","message":"Set both stellar uncertainties to 8 percent, then read the density row for its plus or minus and the star’s share of its variance."}]}
    },
    "match-the-stars-density": {
     "validate": {"calls":232,"distinct":3,"digest":"8f19d6c9072e79ac","samples":[null,{"level":"error","message":"At that radius the stated star is still 1 sigma or more from the transit. Move the stated stellar radius until the row says the difference is less than 1, and enter the radius you stopped at."},{"level":"error","message":"Take the density with the stated radius left where you entered it: the planet’s density depends on the star it is measured around."}]}

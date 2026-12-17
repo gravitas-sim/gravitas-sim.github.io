@@ -8129,7 +8129,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "c4bae083b1c741cbf84b065125cdd0ea0d64c33d1d5df0ac7de5c30270db071d",
+      "hash": "3bb9a5e5a2735c87db2b4f144daf45eb484b0f423af09be53b604c17c085c278",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -12749,16 +12749,6 @@
         {
           "ref": "D-R4-396-02",
           "owner": 396,
-          "note": "Step the-stars-share-of-density: the field for the star’s share of the density’s variance (82 percent) has no row on the joint-fit panel to be read from (the panel prints the mass’s share only), and the panel opens with both stellar uncertainties already at the 8 percent the body asks the student to set, so the density’s 0.088 is on screen. Fixing it needs a panel row or a reworded task: a lesson and instrument edit."
-        },
-        {
-          "ref": "D-R4-396-03",
-          "owner": 396,
-          "note": "Step what-the-density-says: the feedback for “nothing else is this light” says water ice is another way to be as light as this planet (0.365 g/cm³); ice is about 0.9 g/cm³ or denser, so it reads as wrong at this density (the class statement below 1.8 is general). A question of science for the maintainer, with D-R4-396-03’s open question."
-        },
-        {
-          "ref": "D-R4-396-02",
-          "owner": 396,
           "note": "Step what-you-can-now-say: states that the star holds about half the radius’s and the density’s uncertainty, a share no panel prints at the stated star (52 and 46 percent in tests/jointLessons.test.js). The deeper step the-stars-share-of-density does not name the choice the student makes (depth/decision, held in tools/lesson-standard-ratchet.json)."
         }
       ],
@@ -12771,7 +12761,7 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. The two captured fields of move-the-star and the captured density of match-the-stars-density carry no `want`.",
-        "L2": "HOLDS for the move: the mechanical rule judges move-the-star neutral (the panel opens at the stated star of 1.15, with radius 1.325 and density 0.365, not the 1.50 and 0.252 the step asks for), match-the-stars-density opens at the prepared 1.60 and says so, and which-was-wrong opens at the same 1.60. DOES NOT HOLD: (1) the-stars-share-of-density has its panel’s values at 8 percent for both stellar uncertainties, the setting its body asks the student to make, so the density’s one-sigma row already prints 0.088, the answer to its first field (the mechanical rule leaves the step unmapped); (2) the reading steps print their answers by design: whose-uncertainty’s Mass row already says the star holds 87 percent of the variance, and where-on-the-diagram’s Density row prints 0.365 ± 0.050 beside the lines. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L2": "HOLDS for the move: the mechanical rule judges move-the-star neutral (the panel opens at the stated star of 1.15, with radius 1.325 and density 0.365, not the 1.50 and 0.252 the step asks for), match-the-stars-density opens at the prepared 1.60 and says so, and which-was-wrong opens at the same 1.60. HOLDS for the share step since D-R4-AUD-101-01: the-stars-share-of-density opens at 3.5 and 2 percent, not the 8 percent its body asks for, so the panel no longer prints its 0.088 or its 82 percent before the student sets it, and its failure message prints neither. DOES NOT HOLD: (2) the reading steps print their answers by design: whose-uncertainty’s Mass row already says the star holds 87 percent of the variance, and where-on-the-diagram’s Density row prints 0.365 ± 0.050 beside the lines. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
         "L3": "HOLDS for the held prediction: its explanation (13 percent larger, the density 0.69 of what it was) is shown at move-the-star beside the student’s own readings, which is where the prediction meets the evidence, and its question and options no longer carry the readings 0.25 and 1.50 (D-R4-396-02). The distractor text of what-the-density-says is the open question below. Read from the step definitions and from laying the two depths out in node (the deeper steps hang after what-the-density-says and before the closing read); not walked as a student.",
         "L4": "DOES NOT HOLD in two places. (1) The field of the-stars-share-of-density that asks for the share of the density’s variance that is the star’s (82 percent) has no panel row to be read from: the joint-fit panel prints only the mass’s share (94 percent at 8 percent) and the density’s total uncertainty, and the 82 appears only in the validators’ messages, the error message among them (“of which the star holds 82 percent”); the student can find it only by setting both stellar uncertainties to 0, reading 0.037 and working out one minus the square of the ratio. (2) The closing read says the star holds “about half the radius’s and the density’s” uncertainty, which no panel prints at the stated star (tests/jointLessons.test.js computes 52 and 46 percent). The numbers the student is asked for in the move-the-star, whose-uncertainty and where-on-the-diagram steps are not printed in a body, option or hint before the step asks for them.",
         "L5": "The instructor text (INSTRUCTOR in js/data/investigations/joint-sequence.js, the module the student’s lesson loads) is not rendered by any lesson view; whether the production build drops the unused export was not checked. The self-weight claim was dropped from the instructor text in a later fix. The authored misconception texts show with wrong-answer feedback only: whose-uncertainty (only-radius), what-the-density-says (hydrogen) and which-was-wrong (catalog, input). SCIENCE QUESTION, for the maintainer: what-the-density-says keys “volatile-rich, below 1.8 g/cm³; it cannot tell hydrogen and helium from water ice” as right and “a gas giant of hydrogen and helium: nothing else is this light” as wrong, and its feedback says water ice is another way to be this light. The class statement holds for the whole class below 1.8, but the planet is at 0.365 g/cm³, and water or ice is about 0.9 g/cm³ or denser before compression (a textbook figure, not checked against a source in this pull request), so the feedback reads as wrong for this planet. D-R4-396-03 already holds a related question for the maintainer."
@@ -12786,7 +12776,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the student moves the star and the density moves (register D-R4-396-02 and -03; PR 936, with a later fix to the instructor text). a-bigger-star, a choice whose options printed the readings, is retired with successor move-the-star (a measure step by reading capture, the panel opening at the stated star); a-star-that-does-not-fit is retired with successor match-the-stars-density (the student moves the stated radius until the star agrees with the transit’s); which-was-wrong is inserted; the self-weight sentence is removed from the density’s explanation and from the panel’s line (D-R4-396-03); the canvas is quiet. Both retirements are in the module’s `retired` map with the 3.1 wording in both languages. Defects found on the read are in L2, L4 and L5 and open_items and are not repaired here; the walk column stays NOT RUN.",
+      "reason": "FOCUSED: the student moves the star and the density moves (register D-R4-396-02 and -03; PR 936, with a later fix to the instructor text). a-bigger-star, a choice whose options printed the readings, is retired with successor move-the-star (a measure step by reading capture, the panel opening at the stated star); a-star-that-does-not-fit is retired with successor match-the-stars-density (the student moves the stated radius until the star agrees with the transit’s); which-was-wrong is inserted; the self-weight sentence is removed from the density’s explanation and from the panel’s line (D-R4-396-03); the canvas is quiet. Both retirements are in the module’s `retired` map with the 3.1 wording in both languages. Defects found on the read are in L2, L4 and L5 and open_items and are not repaired here; the walk column stays NOT RUN. D-R4-AUD-101-01 then replaced what-the-density-says with what-this-density-needs (the first defect named in D-R4-412-14, item 2) and moved the opening of the-stars-share-of-density off its answer.",
       "step_revisions": [
         {
           "sid": "a-radius-and-a-mass",
@@ -12810,13 +12800,16 @@
         },
         {
           "sid": "what-the-density-says",
-          "change": "REWORDED: the sentence that a large planet is denser, or lower in density, because of its own weight is removed from the explanation in English and Spanish, and the same claim from the line the mass-radius panel printed (D-R4-396-03); the staged star is removed (PR 936)."
+          "change": "REWORDED: the sentence that a large planet is denser, or lower in density, because of its own weight is removed from the explanation in English and Spanish, and the same claim from the line the mass-radius panel printed (D-R4-396-03); the staged star is removed (PR 936). REPLACED by what-this-density-needs (D-R4-AUD-101-01): water ice is about 0.92 g/cm³ before any squeezing, so a planet of 0.365 g/cm³ needs a large envelope of hydrogen and helium, and the density cannot say how much heavy material is inside; the line the panel prints says so in both languages. what-the-density-says is in the `retired` map with this successor, 3.1, in both languages."
         },
         {
           "sid": "what-you-can-now-say",
           "change": "REVISED: the staged star is removed; no wording changed (PR 936)."
         },
-        { "sid": "the-stars-share-of-density", "change": "KEPT as it was." },
+        {
+          "sid": "the-stars-share-of-density",
+          "change": "REWORDED (D-R4-AUD-101-01): the panel opens at 3.5 and 2 percent instead of the 8 percent the body asks the student to set, and the failure message no longer prints the two answers; the task and the fields are unchanged."
+        },
         {
           "sid": "match-the-stars-density",
           "change": "REPLACES a-star-that-does-not-fit: the panel opens at 1.60 solar radii, a prepared mis-statement the body says so, and the student moves the stated radius until the star agrees with the transit’s within 1 sigma (1.05 to 1.20), enters it and takes the density there. a-star-that-does-not-fit is in the `retired` map with this successor (PR 936)."
@@ -12828,7 +12821,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "47a8c9ed3b421f8c342e9cacdcd8622238c0c854521211f7644a6553839e3287"
+      "hash": "c34de988f9f11a95d112eb0d4fd30ac80aee7f900acc3fccf4d075e1f57d4f44"
     },
     {
       "id": "investigation:what-kinds-of-planets-exist",

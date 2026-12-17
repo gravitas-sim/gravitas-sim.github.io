@@ -66,6 +66,11 @@ export const WHAT_IS_IT_MADE_OF = {
       'Set the stated stellar radius to 1.60 solar radii and read how far the stated star is from the transit, in sigma, and the planet’s density around that star.',
       'Pon el radio estelar declarado en 1,60 radios solares y lee a cuántas sigmas está la estrella declarada del tránsito, y la densidad del planeta alrededor de esa estrella.'
     ),
+    'what-the-density-says': gone(
+      'what-this-density-needs',
+      'Read the line What the density says and say what a bulk density of 0.36 g/cm³ tells you about what the planet is made of, which of four options.',
+      'Lee la línea Lo que dice la densidad y di qué puede decir sobre de qué está hecho el planeta la densidad media de 0,36 g/cm³, entre cuatro opciones.'
+    ),
   },
   objectives: [
     'Say why a planet’s radius, mass and density each depend on the star’s radius and mass, and how',
@@ -204,30 +209,35 @@ export const WHAT_IS_IT_MADE_OF = {
       tool: MR(),
     },
     {
-      sid: 'what-the-density-says',
+      sid: 'what-this-density-needs',
       type: 'question',
       kind: 'choice',
       title: 'What the density says',
       body: `Read the line <em>What the density says</em>.`,
       prompt:
-        'What can the bulk density tell you about what the planet is made of?',
+        'What does this planet’s bulk density say about what it is made of?',
       options: [
-        'That it is a gas giant of hydrogen and helium: nothing else is this light',
-        'That it is volatile-rich, below 1.8 g/cm³; it cannot tell hydrogen and helium from water ice, and other evidence would be needed',
-        'That it is rocky',
+        'That it is nothing but hydrogen and helium',
+        'That it needs a large envelope of hydrogen and helium, because water ice and rock are denser than this; how much heavy material is inside, the density cannot say',
+        'That it is mostly water ice',
         'Nothing at all',
       ],
       answer: 1,
       hints: [
-        'The line says what class a density below 1.8 belongs to, and what it cannot tell apart.',
+        'The line gives the density of water ice before any squeezing. Compare it with the planet’s density in the density row.',
       ],
       because:
-        'A density below 1.8 g/cm³ is volatile-rich by convention, and the class cannot tell hydrogen and helium from water ice. It says something and not everything.',
+        'Water ice is about 0.92 g/cm³ before any squeezing, and a planet’s weight squeezes it denser; this planet is 0.365, so it is not ice, and rock is denser still. It needs a large envelope of hydrogen and helium. How much heavy material is inside, the density cannot say: it gives a class, not a recipe.',
       misconceptions: [
         {
-          id: 'hydrogen',
+          id: 'only-gas',
           option: 0,
-          say: 'Hydrogen and helium are one way to be this light and water ice at a lower pressure is another; a density alone cannot choose. The class is a convention on one number.',
+          say: 'The density says hydrogen and helium make up most of the volume, not that nothing else is there: a heavy core under a bigger envelope gives the same average density.',
+        },
+        {
+          id: 'ice',
+          option: 2,
+          say: 'Water ice is about 0.92 g/cm³ before any squeezing and this planet is 0.365: ice cannot be this light.',
         },
       ],
       tool: MR(),
@@ -251,7 +261,7 @@ export const WHAT_IS_IT_MADE_OF_DEEPER = {
   steps: [
     {
       sid: 'the-stars-share-of-density',
-      after: 'what-the-density-says',
+      after: 'what-this-density-needs',
       depth: 'quantitative',
       type: 'measure',
       title: 'The star’s share of the density',
@@ -283,10 +293,10 @@ export const WHAT_IS_IT_MADE_OF_DEEPER = {
         return {
           level: 'error',
           message:
-            'Set both stellar uncertainties to 8 percent and read the density row: plus or minus 0.088 g/cm³, of which the star holds 82 percent.',
+            'Set both stellar uncertainties to 8 percent, then read the density row for its plus or minus and the star’s share of its variance.',
         };
       },
-      tool: JOINT({ massPct: 5, radiusPct: 5 }),
+      tool: JOINT({ massPct: 3, radiusPct: 2 }),
     },
     {
       sid: 'match-the-stars-density',
@@ -469,21 +479,24 @@ export const WHAT_IS_IT_MADE_OF_ES = {
       title: 'Lo que dice la densidad',
       body: `Lee la línea <em>Lo que dice la densidad</em>.`,
       prompt:
-        '¿Qué puede decir la densidad media sobre de qué está hecho el planeta?',
+        '¿Qué dice la densidad media de este planeta sobre de qué está hecho?',
       options: [
-        'Que es un gigante gaseoso de hidrógeno y helio: nada más es tan ligero',
-        'Que es rico en volátiles, por debajo de 1,8 g/cm³; no distingue hidrógeno y helio del hielo de agua, y haría falta otra evidencia',
-        'Que es rocoso',
+        'Que no es más que hidrógeno y helio',
+        'Que necesita una gran envoltura de hidrógeno y helio, porque el hielo de agua y la roca son más densos que esto; cuánto material pesado hay dentro, la densidad no lo dice',
+        'Que es sobre todo hielo de agua',
         'Nada en absoluto',
       ],
       hints: [
-        'La línea dice a qué clase pertenece una densidad por debajo de 1,8, y qué no distingue.',
+        'La línea da la densidad del hielo de agua antes de comprimirlo. Compárala con la densidad del planeta en la fila de la densidad.',
       ],
       because:
-        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Dice algo y no todo.',
+        'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo, y el peso de un planeta lo comprime aún más; este planeta tiene 0,365, así que no es hielo, y la roca es aún más densa. Necesita una gran envoltura de hidrógeno y helio. Cuánto material pesado hay dentro, la densidad no lo dice: da una clase, no una receta.',
       misconceptions: [
         {
-          say: 'El hidrógeno y el helio son una manera de ser así de ligero y el hielo de agua a menor presión es otra; una densidad sola no puede elegir. La clase es una convención sobre un número.',
+          say: 'La densidad dice que el hidrógeno y el helio son casi todo el volumen, no que no haya nada más: un núcleo pesado bajo una envoltura mayor da la misma densidad media.',
+        },
+        {
+          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero.',
         },
       ],
     },
@@ -719,7 +732,7 @@ const CONTENT = {
     topic:
       'A planet’s radius, mass and density from a transit and velocities fitted together, with the star’s stated mass and radius inside every uncertainty: how much of each uncertainty is the star’s, what a mis-stated star does to the planet, a star whose density disagrees with the transit’s, and what a bulk density can and cannot say about composition.',
     difficulty:
-      'Introductory (the radius is a ratio times the star’s radius, the mass needs the star’s mass, the density needs both; the star’s share of the uncertainty; a density below 1.8 g/cm³ is volatile-rich and cannot tell hydrogen and helium from water ice); majors (read the star’s share of the density at 8 percent stated uncertainty, and a star 3.2 sigma from the transit).',
+      'Introductory (the radius is a ratio times the star’s radius, the mass needs the star’s mass, the density needs both; the star’s share of the uncertainty; a density below 1.8 g/cm³ is volatile-rich, a density as low as this planet’s needs hydrogen and helium, and none says how much heavy material is inside); majors (read the star’s share of the density at 8 percent stated uncertainty, and a star 3.2 sigma from the transit).',
     placement:
       'After Finding Planets by Their Tug, whose last steps combine a transit radius and a velocity mass into a density; before a unit on planetary interiors or on occurrence. It pairs with the upper depth of that investigation, which carries the same panel.',
     overview:
@@ -740,7 +753,7 @@ const CONTENT = {
       },
       {
         heading: 'A density is a hint, not a composition',
-        body: 'Below 1.8 g/cm³ is volatile-rich by convention, and hydrogen and helium cannot be told from water ice by density. No composition curve is drawn: none was supplied.',
+        body: 'Below 1.8 g/cm³ is volatile-rich by convention. Water ice is about 0.92 g/cm³ before any squeezing, so 0.365 needs a large envelope of hydrogen and helium; near 1.3, where Jupiter and Uranus are, a density cannot tell them from water ice. No composition curve is drawn: none was supplied.',
       },
     ],
     features: [
@@ -776,9 +789,9 @@ const CONTENT = {
           'They give how fast the star moves. The planet that moves it so depends on how heavy the star is, as the two thirds power of its mass.',
       },
       {
-        claim: 'A low density means hydrogen and helium.',
+        claim: 'A low density means nothing but hydrogen and helium.',
         response:
-          'Water ice at low pressure is also light, and a density alone cannot choose; the class is a convention.',
+          'At 0.365 g/cm³ water ice and rock are ruled out, so hydrogen and helium dominate; how much heavy material is inside, a density cannot say.',
       },
     ],
     teachingNotes: [
@@ -797,7 +810,7 @@ const CONTENT = {
       'Set the stellar uncertainties to 0 and say what the panel’s numbers are then, and why the fit does not report them.',
     ],
     assessment:
-      'Core: the prediction, the student’s own move of the star (the radius about 1.50 Jupiter radii and the density about 0.25 g/cm³, taken from the panel at a stated radius of 1.30), and the three choices (the star holds most of the mass variance; the nearest line is 0.3 g/cm³; a low density cannot tell hydrogen and helium from water ice). Quantitative: the density’s uncertainty at 8 percent (0.088 within 0.006) and the star’s share (82 percent within 3); a stated radius between 1.05 and 1.20 where the star agrees with the transit, with the density taken there; and which of the stated star and the transit to doubt.',
+      'Core: the prediction, the student’s own move of the star (the radius about 1.50 Jupiter radii and the density about 0.25 g/cm³, taken from the panel at a stated radius of 1.30), and the three choices (the star holds most of the mass variance; the nearest line is 0.3 g/cm³; this density needs hydrogen and helium, and does not say how much heavy material is inside). Quantitative: the density’s uncertainty at 8 percent (0.088 within 0.006) and the star’s share (82 percent within 3); a stated radius between 1.05 and 1.20 where the star agrees with the transit, with the density taken there; and which of the stated star and the transit to doubt.',
     modelNotes:
       'js/inference/jointPlanet.js, js/inference/jointModel.js, js/jointField.js, js/jointWidgets.js, JOINT_INFERENCE.md. The thresholds are tests/fixtures/joint-inference/thresholds.json, committed before the model; the oracle is tools/joint-inference-oracle/oracle.py (numpy, scipy, batman).',
   },
@@ -821,9 +834,9 @@ const FLOW = {
       text: 'The star holds most of the mass’s uncertainty, and the planet’s point on the radius–mass diagram sits near the 0.3 g/cm³ line.',
     },
     {
-      from: 'what-the-density-says',
+      from: 'what-this-density-needs',
       to: 'what-you-can-now-say',
-      text: 'A density below 1.8 g/cm³ cannot tell hydrogen and helium from water ice, and the summary of what the joint fit can and cannot say.',
+      text: 'A density this low needs a large envelope of hydrogen and helium and does not give how much heavy material is inside, and the summary of what the joint fit can and cannot say.',
     },
   ],
 };

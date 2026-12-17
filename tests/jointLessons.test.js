@@ -27,6 +27,7 @@ import {
   WHAT_IS_IT_MADE_OF_DEEPER_ES as DEEP_ES,
   RADIAL_VELOCITY_DEEPER as TUG_DEEP,
   RADIAL_VELOCITY_DEEPER_ES as TUG_DEEP_ES,
+  INSTRUCTOR,
 } from '../js/data/investigations/joint-sequence.js';
 
 const MR_ROWS = () =>
@@ -48,6 +49,9 @@ const planetOf = sid => {
     radiusValue: v.starRadius,
   });
 };
+
+/** The planet with both stellar uncertainties at 8 percent: the setting the student makes, not the one the step opens at. */
+const at8 = () => planetFrom({ massPct: 8, radiusPct: 8, correlation: 0.5 });
 
 describe('the numbers the steps quote', () => {
   test('a star stated 13 percent too large: radius up 13 percent, density down by nearly a third, mass unchanged', () => {
@@ -82,7 +86,7 @@ describe('the numbers the steps quote', () => {
   });
 
   test('at 8 percent the density is good to 0.088 g/cm3 and the star holds 82 percent', () => {
-    const p = planetOf('the-stars-share-of-density');
+    const p = at8();
     expect(p.rhoP.sigma).toBeCloseTo(0.088, 3);
     expect(100 * p.rhoP.share).toBeCloseTo(82, 0);
     expect(p.rhoP.sigmaFit).toBeCloseTo(0.037, 3);
@@ -123,9 +127,120 @@ describe('the numbers the steps quote', () => {
   });
 });
 
+/* What a density of 0.365 g/cm3 can say: run inside the test of the retired steps. */
+// Water ice Ih at 0 C and 1 atm is 0.9168 g/cm3 (International Critical Tables, as cited in the Journal of Glaciology).
+const ICE = 0.917;
+const MJUP = 1.89813e27;
+const RJUP = 7.1492e7;
+
+const checkIce = () => {
+  const p = planetFrom({ massPct: 5, radiusPct: 3.5, correlation: 0.5 });
+  const rho = p.rhoP.value;
+  expect(rho).toBeCloseTo(0.365, 2);
+  expect((ICE - rho) / p.rhoP.sigma).toBeGreaterThan(10);
+  expect(ICE).toBeGreaterThan(rho + 5 * p.rhoP.sigma);
+  const mass = p.Mp.value * MJUP;
+  const radiusOfIce = Math.cbrt((3 * mass) / (4 * Math.PI * ICE * 1000));
+  expect(radiusOfIce / RJUP).toBeCloseTo(0.974, 2);
+  expect((radiusOfIce / (p.Rp.value * RJUP)) ** 3).toBeCloseTo(0.4, 1);
+};
+
+const checkDensityStep = () => {
+  const q = step('what-this-density-needs');
+  expect(q.options[q.answer]).toMatch(/envelope of hydrogen and helium/);
+  expect(q.options[q.answer]).toMatch(/cannot say/);
+  expect(q.misconceptions.map(m => m.option)).toEqual([0, 2]);
+  expect(q.options[2]).toMatch(/water ice/);
+  for (const text of [
+    q.because,
+    ...q.misconceptions.map(m => m.say),
+    JSON.stringify(INSTRUCTOR.content),
+  ])
+    expect(text).not.toMatch(/another way to be/);
+  expect(q.because).toMatch(/0\.92 g\/cm³/);
+  // The line the step has the student read says the same, at this density.
+  const line = MR_ROWS().find(r => /^What the density says/.test(r.label));
+  expect(line.value).toMatch(/Water ice is about 0\.92 g\/cm3/);
+  expect(line.value).toMatch(/Jupiter, Uranus/);
+};
+
+const checkRetiredDensityStep = () => {
+  const r = LESSON.retired['what-the-density-says'];
+  expect(r.to).toBe('what-this-density-needs');
+  expect(r.release).toBe('3.1');
+  expect(r.was.en).toBeTruthy();
+  expect(r.was.es).toBeTruthy();
+  const ids = new Set([...LESSON.steps, ...DEEP.steps].map(s => s.sid));
+  expect(ids.has('what-the-density-says')).toBe(false);
+  expect(ids.has(r.to)).toBe(true);
+  expect(DEEP.steps[0].after).toBe(r.to);
+};
+
+/* No step of the lesson opens on its answer: run inside the test of the validators. */
+const own = [...LESSON.steps, ...DEEP.steps];
+const stateOfStep = sid => {
+  const v = step(sid).tool.values;
+  return {
+    massPct: SIGMA_STEPS[v.massPct],
+    radiusPct: SIGMA_STEPS[v.radiusPct],
+    correlation: v.correlation,
+    massValue: v.starMass,
+    radiusValue: v.starRadius,
+  };
+};
+
+const checkShareOpening = () => {
+  const s = step('the-stars-share-of-density');
+  const v = stateOfStep(s.sid);
+  expect(v.massPct).not.toBe(8);
+  expect(v.radiusPct).not.toBe(8);
+  const p = planetOf(s.sid);
+  // What the opening panel shows fails the step's own check.
+  expect(s.validate({ a: p.rhoP.sigma, b: 100 * p.rhoP.share }).level).toBe(
+    'error'
+  );
+  const message = s.validate({ a: 1, b: 1 }).message;
+  expect(message).not.toMatch(/0\.088|82/);
+  expect(message).toMatch(/8 percent/);
+};
+
+const checkOpenings = () => {
+  const at = sid => {
+    const s = stateOfStep(sid);
+    const p = planetFrom(s);
+    return {
+      'move-the-star': { radius: p.Rp.value, rho: p.rhoP.value },
+      'the-stars-share-of-density': {
+        a: p.rhoP.sigma,
+        b: 100 * p.rhoP.share,
+      },
+      'match-the-stars-density': {
+        rad: s.radiusValue,
+        rho: p.rhoP.value,
+      },
+    }[sid];
+  };
+  const measured = own.filter(s => s.type === 'measure');
+  expect(measured.map(s => s.sid)).toEqual([
+    'move-the-star',
+    'the-stars-share-of-density',
+    'match-the-stars-density',
+  ]);
+  for (const s of measured) {
+    expect([s.sid, s.validate(at(s.sid)).level]).toEqual([s.sid, 'error']);
+    for (const f of s.fields ?? [])
+      if (f.want)
+        expect(
+          s.validate({ a: 1, b: 1, rad: 1, rho: 1 }).message ?? ''
+        ).not.toContain(f.want);
+  }
+};
+
 describe('the steps', () => {
-  test('the validators accept the readings the panel gives and refuse others', () => {
-    const p8 = planetOf('the-stars-share-of-density');
+  test('the validators accept the readings the panel gives and refuse others, and no step of the lesson opens on its answer', () => {
+    checkShareOpening();
+    checkOpenings();
+    const p8 = at8();
     ok('the-stars-share-of-density', {
       a: p8.rhoP.sigma,
       b: 100 * p8.rhoP.share,
@@ -210,7 +325,10 @@ describe('the steps', () => {
     expect(step('which-was-wrong').answer).toBe(0);
   });
 
-  test('the retired steps name their successors, and the instrument carries no claim about a planet’s own weight', () => {
+  test('the retired steps name their successors, and the density step says what 0.365 g/cm3 can say, in the step and on the instrument', () => {
+    checkIce();
+    checkDensityStep();
+    checkRetiredDensityStep();
     expect(LESSON.retired['a-bigger-star'].to).toBe('move-the-star');
     expect(LESSON.retired['a-star-that-does-not-fit'].to).toBe(
       'match-the-stars-density'
@@ -218,7 +336,7 @@ describe('the steps', () => {
     const ids = new Set([...LESSON.steps, ...DEEP.steps].map(s => s.sid));
     expect(ids.has('a-bigger-star')).toBe(false);
     expect(ids.has('a-star-that-does-not-fit')).toBe(false);
-    expect(step('what-the-density-says').because).not.toMatch(/own weight/);
+    expect(step('what-this-density-needs').because).not.toMatch(/own weight/);
     const rows = MR_ROWS();
     expect(
       rows.find(r => /^What the density says/.test(r.label)).value

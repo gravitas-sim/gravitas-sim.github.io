@@ -72,7 +72,7 @@ cent. A star stated at 1.60 solar radii is 3.2 sigma from the transit's density 
 ## What a bulk density does and does not say
 
 A density below 1.8 g/cm3 is called volatile-rich, 1.8 to 3 rock and ice, above 3 rocky: a convention on the number
-(`compositionClass`, Prompt 203). It cannot tell hydrogen and helium from water ice. (An earlier sentence about the effect of a planet's own weight on its
+(`compositionClass`, Prompt 203). Near 1.3 g/cm3, where Jupiter and Uranus are, it cannot tell hydrogen and helium from water ice; water ice is about 0.92 g/cm3 before any squeezing (0.9168 at 0 C and 1 atm, the International Critical Tables value as the Journal of Glaciology cites it), so a planet of 0.365 g/cm3 is not water ice and needs a large envelope of hydrogen and helium, and the density does not say how much heavy material is inside. (An earlier sentence about the effect of a planet's own weight on its
 density was removed: this diagram draws lines of constant bulk density, not of composition, so it cannot settle it.) **No composition curve is drawn**: none was
 supplied and none is typed from memory. The mass-radius diagram carries only lines of constant density, labelled
 as that, and the Solar System's planets from the Prompt 203 table.
