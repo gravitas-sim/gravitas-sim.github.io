@@ -2471,7 +2471,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3b648799743f35c309068fd0f4b793c0a8674a11353fd53684350755c8259a18",
+      "hash": "4a9303278cedc96dc3336f2d5bd2b71571bdd2ff8f216980b200d89eb359ad4b",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -12275,7 +12275,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "16382ca53f056177c7eabef2589d617604bf6a088d067e1b4f237ae48d86b232"
+      "hash": "dfeac563108659f56921ee8d97981c051cd07ccfb0ee024817d3235d21a27920"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",
@@ -13315,7 +13315,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "4791f03bc63aa5b698c83a50edc4529b690df147ea5c9a64298bef007265186e"
+      "hash": "124a896f9812ce11a82e3e5b3912fedb76d3b493c8db77285ce5aab1fcedc095"
     },
     {
       "id": "investigation:which-instrument-for-which-question",
@@ -14029,7 +14029,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "01fb9d677ada24af3afd803054472cacccd5d7491527dc6cbd6ecbc3e4bec72c"
+      "hash": "d1065d7d11d006a35df1c61efbd4a13c2c6f0eba6dc4e2d9e0c1bfb10849ecb0"
     },
     {
       "id": "investigation:why-two-lines-become-one",

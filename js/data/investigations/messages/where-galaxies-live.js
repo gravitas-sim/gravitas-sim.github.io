@@ -40,10 +40,10 @@ export default {
     'Un recuento de galaxias es un número entero, de al menos {0}: no puede ser negativo ni una fracción. Vuelve a leer «Galaxias contadas» de cada capa.',
   msef4k:
     'Una densidad y una dispersión son siempre mayores que cero. Vuelve a leer las densidades en el panel y calcula cada dispersión a partir de su recuento.',
-  '6gtm4d':
-    'Una densidad es un recuento entre el volumen de su capa: {0} megapársecs cúbicos de {1} a {2} y {3} de {4} a {5}. Estas densidades y recuentos no encajan con esos volúmenes: toma cada par de su propia capa.',
-  '1th6n1h':
-    'Cerca: {0} galaxias por millón de megapársecs cúbicos a partir de {1} galaxias ({2} por ciento). Lejos: {3} a partir de {4} ({5} por ciento). La densidad cercana es {6} veces la lejana, una diferencia de {7} con una dispersión de {8} a partir de los dos recuentos: son {9} veces la dispersión, no más de lo que el azar del recuento podría producir. Vuelve a leer las dos capas.',
   '1dw0a3w':
     'Cerca: {0} galaxias por millón de megapársecs cúbicos a partir de {1} galaxias ({2} por ciento). Lejos: {3} a partir de {4} ({5} por ciento). La densidad cercana es {6} veces la lejana, una diferencia de {7} con una dispersión de {8} a partir de los dos recuentos: la caída es {9} veces la dispersión, demasiado grande para un accidente del recuento. Lo que la hace caer todavía no está en estos números.',
+  eybwla:
+    'Una densidad es un recuento entre el volumen de su capa: {0} megapársecs cúbicos de {1} a {2} y {3} de {4} a {5}. Esto no encaja: toma cada par de su propia capa.',
+  otnar2:
+    'La densidad cercana es {0} veces la lejana, una caída de solo {1} veces la dispersión de los dos recuentos: el azar del recuento bastaría para eso. Vuelve a leer las dos capas.',
 };

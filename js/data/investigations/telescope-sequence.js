@@ -301,14 +301,14 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER = {
           return {
             level: 'ok',
             message:
-              'About 0.767 arcseconds, give or take 0.003: the three reference stars fix the width well, and the panel prints each to the place the uncertainty sets. It is the width of the model the tool fits (a Moffat profile) to this frame, so it contains the seeing, the aperture’s pattern and the fit’s own shape.',
+              'About 0.767 arcseconds, give or take 0.003: the three reference stars fix the width well. It is the width of the model the tool fits (a Moffat profile) to this frame, so it contains the seeing, the aperture’s pattern and the fit’s own shape.',
           };
         }
         if (near(v.w, 0.767, 0.01)) {
           return {
             level: 'error',
             message:
-              'The width is right, but an uncertainty is never zero, and here it is a few thousandths of an arcsecond: take it from the number after the ± in the same row.',
+              'The width is right, but an uncertainty is never zero: take it from the number after the ± in the same row.',
           };
         }
         return {

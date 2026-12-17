@@ -763,7 +763,7 @@ describe('Where Galaxies Live', () => {
       expect(run({ ...v, ...bad }).level).toBe('error');
     // Each pair has to fit its own shell's volume: the near pair read in the far shell does not.
     expect(run({ ...v, far: v.near, farN: v.nearN }).message).toMatch(
-      /volumes/
+      /shell’s volume/
     );
     // The densities the counts give, swapped: a rise, which is not a fall.
     expect(run({ ...v, near: v.far, far: v.near }).level).toBe('error');

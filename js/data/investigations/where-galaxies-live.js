@@ -333,7 +333,7 @@ const WHERE_GALAXIES_LIVE = {
           return {
             level: 'error',
             message:
-              'A density is a count over the volume of its shell: 5,810 cubic megaparsecs at 100 to 125 and 44,600 at 300 to 325. These densities and counts do not fit those volumes: take each pair from its own shell.',
+              'A density is a count over its shell’s volume: 5,810 cubic megaparsecs at 100 to 125 and 44,600 at 300 to 325. These do not fit: take each pair from its own shell.',
           };
         const want = n => 100 / Math.sqrt(n);
         const bad = [
@@ -360,7 +360,7 @@ const WHERE_GALAXIES_LIVE = {
         if (fall < 3)
           return {
             level: 'error',
-            message: `${head}: that is ${tenths(fall)} times the scatter, not more than counting could make by chance. Read the two shells again.`,
+            message: `The near density is ${tenths(v.near / v.far)} times the far one, a fall of only ${tenths(fall)} times the scatter of the two counts: counting alone could make that. Read the two shells again.`,
           };
         return {
           level: 'ok',

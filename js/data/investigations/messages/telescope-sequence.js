@@ -30,8 +30,8 @@ export default {
     'Unos {0} centímetros. Más allá, un telescopio en tierra con {1} segundo de arco de seeing está limitado por el seeing; el cruce se desplaza a aperturas mayores a medida que el seeing mejora (unos {2} cm con {3} segundos de arco).',
   '111be1j':
     'Usa un seeing de {0} y una longitud de onda de {1}: {2} × {3} / ({4}/{5}) metros.',
-  pn2ass:
-    'Unos {0} segundos de arco, con una incertidumbre de unos {1}: las tres estrellas de referencia fijan bien la anchura, y el panel imprime cada valor en el lugar que fija la incertidumbre. Es la anchura del modelo que la herramienta ajusta (un perfil de Moffat) a esta imagen, así que contiene el seeing, el patrón de la apertura y la propia forma del ajuste.',
-  '1xj15ks':
-    'La anchura es correcta, pero una incertidumbre nunca es cero, y aquí es de unas milésimas de segundo de arco: tómala del número que sigue al ± en la misma fila.',
+  '4i1a3o':
+    'Unos {0} segundos de arco, con una incertidumbre de unos {1}: las tres estrellas de referencia fijan bien la anchura. Es la anchura del modelo que la herramienta ajusta (un perfil de Moffat) a esta imagen, así que contiene el seeing, el patrón de la apertura y la propia forma del ajuste.',
+  '1nzqed4':
+    'La anchura es correcta, pero una incertidumbre nunca es cero: tómala del número que sigue al ± en la misma fila.',
 };
