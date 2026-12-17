@@ -777,15 +777,13 @@ function validateStep(step, id) {
         slots.field?.readings(responses, id, step)
       ) || null
     );
-    // An error over a number typed as one mark and three digits says how it was read.
+    // An error says how a one-mark, three-digit number was read.
     const read = (step.fields || [])
-      .map(f => [f, readNote(vals[`${f.id}_text`], vals[f.id])])
-      .filter(([, n]) => n);
-    return said?.level === 'error' && read.length
-      ? {
-          ...said,
-          message: `${said.message} ${read.map(([f, n]) => `${f.label}: ${n}`).join(' ')}`,
-        }
+      .map(f => readNote(vals[`${f.id}_text`], vals[f.id]))
+      .filter(Boolean)
+      .join(' ');
+    return said?.level === 'error' && read
+      ? { ...said, message: `${said.message} ${read}` }
       : said;
   } catch (err) {
     console.warn(err);

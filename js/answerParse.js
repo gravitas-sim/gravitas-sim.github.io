@@ -288,14 +288,11 @@ export function parseNumber(raw, locale = 'en') {
   const [, sign, digitsRaw, exponent, restRaw] = match;
   const rest = String(restRaw || '').trim();
 
-  // A space is a thousands group, and only where it makes clean groups of
-  // three: "1 234" is a number, "1 2" and "12 3456" are two to be retyped.
+  // A space groups thousands: "1 234" yes, "1 2" no (retype).
   const digits = digitsRaw.replace(SPACES, '');
   if (
     digits !== digitsRaw &&
-    !/^[1-9]\d{0,2}(?:[\u0020\u00a0\u2007\u202f]\d{3})+(?:[.,]\d*)?$/.test(
-      digitsRaw
-    )
+    !/^[1-9]\d{0,2}(?:\s\d{3})+(?:[.,]\d*)?$/.test(digitsRaw)
   )
     return { ok: false, reason: PARSE_FAILURE.AMBIGUOUS_SEPARATOR };
   const parsed = readGroupedDigits(digits, decimal, grouping, exponent);
@@ -326,7 +323,7 @@ export function parseNumber(raw, locale = 'en') {
  * @param {string} digits - Digits and separators, no spaces
  * @param {string} decimal - The locale's decimal separator
  * @param {string} grouping - The other one
- * @param {string} [exponent] - The exponent typed, if any: a mark before one is a decimal
+ * @param {string} [exponent] - Typed after the mark: then it is a decimal
  */
 function readGroupedDigits(digits, decimal, grouping, exponent) {
   const hasDecimal = digits.includes(decimal);
@@ -367,8 +364,7 @@ function readGroupedDigits(digits, decimal, grouping, exponent) {
     return { ok: true, canonical: `${parts[0] || '0'}.${parts[1]}` };
   }
 
-  // The other separator: well-formed grouping, else a decimal point. A mark
-  // before an exponent ("1.234e-5") is always a decimal point.
+  // The other separator: grouping, else decimal (always, before an exponent).
   if (exponent === undefined && isWellGrouped(digits, sep)) {
     return { ok: true, canonical: parts.join('') };
   }

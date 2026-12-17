@@ -9,19 +9,22 @@ import { answerClass, feedbackFor } from '../answerFeedback.js';
 /** The slack of a near miss: the three tolerances answerClass calls close. */
 const NEAR = 3;
 
+/** 1,155 or 1.155: reads two ways. */
+const MARK = /^\s*[+-]?[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/;
+
 /** Whether a wrong answer reads right with its mark read the other way. */
 export const separatorSlip = (step, { value: v }, raw, tol) =>
-  /^\s*[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/.test(raw) &&
+  MARK.test(raw) &&
   [1e3, 1e-3].some(
     k =>
       Math.abs(v * k - step.answer) <= NEAR * Math.abs(tol) * (1 + 1e-9) + 1e-12
   );
 
-/** How a number typed as one mark and three digits was read, said in full. */
-export const readNote = (raw, value) =>
-  /^\s*[+-]?[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/.test(raw) && Number.isFinite(value)
+/** How that was read. */
+export const readNote = (raw, v) =>
+  MARK.test(raw) && Number.isFinite(v)
     ? t('inv.answer.readAs', {
-        value: String(value).replace('.', getLocale() === 'es' ? ',' : '.'),
+        value: v.toLocaleString(getLocale(), { useGrouping: false }),
       })
     : '';
 
