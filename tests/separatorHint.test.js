@@ -58,7 +58,8 @@ describe('a wrong answer that is a separator slip says so', () => {
     expect(html).toContain(HINT.en['inv.answer.separator']);
     // The answer box shows what was typed; the feedback says nothing of the key.
     const said = /<p class="inv-feedback[^>]*>.*?<\/p>/s.exec(html)[0];
-    expect(said).not.toMatch(/\d/);
+    // It says how the typed number was read, never what the key is.
+    expect(said).not.toContain(String(answer));
   });
 
   test('a plain miss and a right answer do not', () => {

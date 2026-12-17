@@ -288,8 +288,14 @@ export function parseNumber(raw, locale = 'en') {
   const [, sign, digitsRaw, exponent, restRaw] = match;
   const rest = String(restRaw || '').trim();
 
+  // A space groups thousands: "1 234" yes, "1 2" no (retype).
   const digits = digitsRaw.replace(SPACES, '');
-  const parsed = readGroupedDigits(digits, decimal, grouping);
+  if (
+    digits !== digitsRaw &&
+    !/^[1-9]\d{0,2}(?:\s\d{3})+(?:[.,]\d*)?$/.test(digitsRaw)
+  )
+    return { ok: false, reason: PARSE_FAILURE.AMBIGUOUS_SEPARATOR };
+  const parsed = readGroupedDigits(digits, decimal, grouping, exponent);
   if (!parsed.ok) return parsed;
 
   // One literal, parsed once. Reading the mantissa and then multiplying by a
@@ -317,8 +323,9 @@ export function parseNumber(raw, locale = 'en') {
  * @param {string} digits - Digits and separators, no spaces
  * @param {string} decimal - The locale's decimal separator
  * @param {string} grouping - The other one
+ * @param {string} [exponent] - Typed after the mark: then it is a decimal
  */
-function readGroupedDigits(digits, decimal, grouping) {
+function readGroupedDigits(digits, decimal, grouping, exponent) {
   const hasDecimal = digits.includes(decimal);
   const hasGrouping = digits.includes(grouping);
 
@@ -357,8 +364,8 @@ function readGroupedDigits(digits, decimal, grouping) {
     return { ok: true, canonical: `${parts[0] || '0'}.${parts[1]}` };
   }
 
-  // The other separator: well-formed grouping, else a decimal point.
-  if (isWellGrouped(digits, sep)) {
+  // The other separator: grouping, else decimal (always, before an exponent).
+  if (exponent === undefined && isWellGrouped(digits, sep)) {
     return { ok: true, canonical: parts.join('') };
   }
   if (parts.length > 2)
