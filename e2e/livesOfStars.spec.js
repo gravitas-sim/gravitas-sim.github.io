@@ -308,7 +308,11 @@ test.describe('the playback behaves under a student', () => {
     app,
   }) => {
     test.slow();
-    await toStep(page, app, 18);
+    // Entered through saved progress, as a returning student does: the replay
+    // is of this screen's own track, so answering the 17 screens before it
+    // added load and no assertion. (Switching tracks, which needs the screen
+    // before it played, still walks.)
+    await openLesson(page, app, { resumeAt: 18 });
     const readout = page.locator('#investigationToolReadout');
     await expect(readout).toContainText(/white dwarf/i);
     const atEnd = await readout.innerText();
@@ -332,7 +336,8 @@ test.describe('the playback behaves under a student', () => {
     app,
   }) => {
     test.slow();
-    await toStep(page, app, 29);
+    // Entered through saved progress: the screen's readout is its own model's.
+    await openLesson(page, app, { resumeAt: 29 });
     await readoutSaying(page, /black hole/i, /no photosphere/i, /Sukhbold/);
   });
 });
@@ -414,8 +419,7 @@ test.describe('the lesson survives the things a student does to it', () => {
     app,
   }) => {
     test.slow();
-    await openLesson(page, app);
-    for (let i = 1; i < 27; i++) await answerAndAdvance(page, i);
+    await openLesson(page, app, { resumeAt: 27 });
     // Screen 27 is the neutron star: an endpoint that is quoted, not computed.
     const capture = page.locator(
       '#investigationTool [data-tool-action="capture"]'
