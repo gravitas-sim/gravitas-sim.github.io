@@ -28,6 +28,8 @@ export const setKit = k => {
 // Typed and not yet committed, by step, so a redraw does not empty the boxes; and the step whose box was last announced.
 const draft = {};
 let arrived = '';
+// The step whose uncommitted estimate was last told that its comparison waits.
+let waited = '';
 // The evidence tray beside a written answer, fetched with the first short-answer step (js/investigations/tray.js).
 let trayModule = null;
 let trayFailed = false;
@@ -113,7 +115,7 @@ export function verdict(step, c, predicted) {
   const inside = said ? fellInside(said, readings[0]?.value) : null;
   if (inside !== null)
     rows.push(escape(t(inside ? 'reveal.inside' : 'reveal.outside')));
-  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4>${rows.map(row).join('')}${why ? `<p class="inv-because">${prose(why)}</p>` : ''}</section>`;
+  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" aria-describedby="invVerdictDesc" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4><p class="visually-hidden" id="invVerdictDesc">${escape(t('reveal.desc'))}</p>${rows.map(row).join('')}${why ? `<p class="inv-because">${prose(why)}</p>` : ''}</section>`;
 }
 
 /** The tray's markup, once its module has arrived ('' until then, and where a step has nothing to cite). */
@@ -147,10 +149,19 @@ export function bind(h, body) {
   if (!shown) arrived = '';
   else if (arrived !== id) {
     arrived = id;
-    kit.announce(shown.textContent);
+    // That a comparison is shown and where, then the student's own number and reading: only here, at the reveal.
+    const own = [...shown.querySelectorAll('.inv-verdict-mark')]
+      .map(p => p.textContent.trim())
+      .join(' ');
+    kit.announce(`${t('reveal.shown', { head: t('reveal.head') })} ${own}`);
   }
   const box = body.querySelector('[data-estimate]');
-  if (!box) return;
+  if (!box) return void (waited = '');
+  // A prediction not yet committed: say once that the comparison waits for the answer.
+  if (box.querySelector('[data-est-commit]') && waited !== id) {
+    waited = id;
+    kit.announce(t('reveal.after'));
+  }
   const boxes = [...box.querySelectorAll('[data-est]')];
   const commit = () => {
     const raw = boxes.map(b => b.value.trim());

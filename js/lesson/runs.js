@@ -276,7 +276,6 @@ export async function start(h, index) {
 /** A saved reading's label and value in the language now in use. */
 const label = x => String(K.lessonText(x.l)).replace(/<[^>]*>/g, '');
 const value = x => String(K.lessonText(x.x));
-const said = rec => rec.r.map(x => `${label(x)} ${value(x)}`).join('; ');
 
 /** The table of runs, empty when there are none. */
 function table(step, rows) {
@@ -293,7 +292,9 @@ function table(step, rows) {
           .join('')}</tr>`
     )
     .join('');
-  return `<div class="inv-plot-table-wrap"><table class="inv-plot-table"><caption>${escape(
+  return `<div class="inv-plot-table-wrap"><p class="visually-hidden" id="invRunsDesc">${escape(
+    t('inv.run.desc', { param: step.variation.label })
+  )}</p><table class="inv-plot-table" aria-describedby="invRunsDesc"><caption>${escape(
     t('inv.run.caption', { param: step.variation.label })
   )}</caption><thead><tr><th scope="col">${escape(t('inv.run.col'))}</th><th scope="col">${escape(
     step.variation.label
@@ -410,7 +411,13 @@ export function mount(h) {
       h.save();
       chosen.delete(id);
       paint(`[data-run-row="${n + 1}"]`);
-      announce(t('inv.run.done', { run: letter(n), readings: said(record) }));
+      announce(
+        t('inv.run.done', {
+          run: letter(n),
+          n: n + 1,
+          of: step.variation.values.length,
+        })
+      );
     });
     on('[data-run-cancel]', () => {
       release();

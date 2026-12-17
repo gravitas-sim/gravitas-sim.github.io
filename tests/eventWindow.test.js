@@ -316,6 +316,13 @@ describe('Replay', () => {
     expect(announced.filter(m => m === 'Replay: at the event.')).toHaveLength(
       1
     );
+    // Started, then at the event, then finished: three distinct things said, in that order.
+    const said = announced.filter(m => /^Replay[ :]/.test(m));
+    expect(said.map(m => m.split('.')[0])).toEqual([
+      'Replay started',
+      'Replay: at the event',
+      'Replay finished',
+    ]);
   });
 
   test('a cancelled replay leaves everything as it found it', async () => {
@@ -327,6 +334,7 @@ describe('Replay', () => {
     // Escape, Pause or the LIVE button: all of them are Return to live.
     timeline.returnToLive();
     expect(snapshot()).toEqual(before);
+    expect(announced.at(-1)).toMatch(/^Replay stopped/);
   });
 
   test('leaving the step mid-replay puts the live scene back', async () => {
@@ -406,7 +414,7 @@ describe('Rewind to here', () => {
     expect(physics.getSimulationTime()).toBe(shown);
     expect(timeline.getFrameCount()).toBeLessThan(frames);
     expect(timeline.recordedFrames().every(f => f.t <= shown)).toBe(true);
-    expect(announced.at(-1)).toBe('transport.rewind.hint');
+    expect(announced.at(-1)).toMatch(/Later history is discarded/);
   });
 
   test('is not offered where the step does not allow it', async () => {

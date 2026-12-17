@@ -18,7 +18,13 @@ export const EN_EVENTWINDOW = {
   'window.limit':
     'The event is older than the recording (the last {frames} frames, about {seconds} s of running, {span} here). Arm again to catch the next one.',
   'window.armAgain': 'Arm again',
+  'window.replayStarted':
+    'Replay started. It plays to just after the event, then the live scene comes back.',
   'window.atEvent': 'Replay: at the event.',
+  'window.replayDone': 'Replay finished. The live scene is back.',
+  'window.replayStopped': 'Replay stopped. The live scene is back.',
+  'window.rewound':
+    'Rewound to this frame. Later history is discarded and cannot be replayed.',
   'window.jumped': 'Showing the frame at the event. LIVE puts the scene back.',
   'window.replayHelp':
     'Replay plays the frames around the event, then puts the live scene back exactly. Comma and period step; Escape stops. Particles are not recorded.',

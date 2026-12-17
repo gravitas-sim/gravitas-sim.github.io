@@ -123,6 +123,9 @@ let replayClock = 0;
 // A lesson's replay may end short of live and say when it passes the event.
 let replayEnd = Infinity;
 let replayMark = null;
+// Told once when a lesson's replay ends: true when it ran out, false when it was stopped.
+let replayDone = null;
+let replayRanOut = false;
 
 let ui = null;
 
@@ -139,6 +142,8 @@ export function resetTimeline() {
   held = null;
   replaying = false;
   replayMark = null;
+  replayDone = null;
+  replayRanOut = false;
   capacity = MAX_FRAMES;
   syncUI();
 }
@@ -380,6 +385,8 @@ function endHistory() {
   scrubbing = false;
   replaying = false;
   replayMark = null;
+  replayDone = null;
+  replayRanOut = false;
   scrubOffset = 0;
   held = null;
   lastCaptureAt = -Infinity;
@@ -485,8 +492,11 @@ export function stepForward() {
 /** Back to the held live moment, clock and pause state; nothing is dropped. */
 export function returnToLive() {
   if (!scrubbing) return;
+  const done = replaying ? replayDone : null;
+  const ranOut = replayRanOut;
   restoreHeld();
   endHistory();
+  done?.(ranOut);
 }
 
 /** The shown frame becomes the world; later frames are dropped. */
@@ -502,16 +512,23 @@ export function rewindToHere() {
 /**
  * Play the frames forward at the current speed to live, from the frame shown (or
  * the oldest). A lesson may end it at `until` (the held moment still comes back)
- * and be told once at `mark` (onMark). The transport passes its click event,
+ * and be told once at `mark` (onMark) and once when it ends (onEnd). The transport passes its click event,
  * which names none of these.
  */
-export function startReplay({ until = Infinity, mark = NaN, onMark } = {}) {
+export function startReplay({
+  until = Infinity,
+  mark = NaN,
+  onMark,
+  onEnd,
+} = {}) {
   if (frameCount < 2) return false;
   if (!scrubbing) scrubTo(frameCount - 1);
   replaying = true;
   replayClock = getSimulationTime();
   replayEnd = until;
   replayMark = typeof onMark === 'function' ? { t: mark, run: onMark } : null;
+  replayDone = typeof onEnd === 'function' ? onEnd : null;
+  replayRanOut = false;
   syncUI();
   return true;
 }
@@ -524,6 +541,7 @@ function advanceReplay(dtSim) {
     run();
   }
   if (replayClock >= Math.min(held.clock, replayEnd)) {
+    replayRanOut = true;
     returnToLive();
     return;
   }
