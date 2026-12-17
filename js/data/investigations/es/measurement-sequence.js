@@ -14,7 +14,7 @@ export const WHAT_IS_A_MEASUREMENT = {
   steps: [
     {
       title: 'Una estrella, marcada una y otra vez',
-      body: 'Una medición de dónde está una estrella empieza con una marca sobre una imagen. El cuadro del instrumento es <strong>sintético</strong>: se puso una estrella en una posición que elegimos, se la desenfocó como la desenfoca un telescopio y se le dio un poco de ruido de cielo. Las marcas <strong>se hacen por ti</strong>: un programa coloca cada una como lo haría una persona cuidadosa, en el centro de la mancha borrosa. Tú decides cuántas marcas tomar, cuán desenfocada está la estrella y cuándo parar.\n\nComo hicimos el cuadro, sabemos dónde está realmente la estrella. Un cuadro real nunca lo dice. Por ahora la verdad está oculta. Se muestran cinco marcas, cada una con su posición en píxeles (x, y) en la lista bajo la imagen, y el anillo es su media.',
+      body: 'Una medición de dónde está una estrella empieza con una marca sobre una imagen. El cuadro del instrumento es <strong>sintético</strong>: se puso una estrella en una posición que elegimos, se la desenfocó como la desenfoca un telescopio y se le dio un poco de ruido de cielo. Las marcas <strong>se hacen por ti</strong>: un programa coloca cada una como lo haría una persona cuidadosa, en el centro de la mancha borrosa. Tú decides cuántas marcas tomar, cuán desenfocada está la estrella y cuándo parar.\n\nComo hicimos el cuadro, sabemos dónde está realmente la estrella. Un cuadro real nunca lo dice. Por ahora la verdad está oculta. Se muestra una marca, con su posición en píxeles (x, y) en la lista bajo la imagen, y el anillo es la media de las marcas.',
     },
     {
       title: '¿Coincidirán las marcas?',
@@ -203,11 +203,11 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   steps: [
     {
       title: 'Una afirmación que puedes comprobar',
-      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Las barras que la fallan se dibujan discontinuas. La tabla cuenta todas.',
+      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Los pasos que siguen a tu predicción marcan las barras que la fallan y las cuentan.',
     },
     {
       title: '¿Cuántas repeticiones contienen la verdad?',
-      body: 'El instrumento realmente se dispersa 1,0, y cada repetición declara «± 1,0»: una afirmación honesta. Entre 2000 repeticiones, cuenta las que tienen el valor verdadero en su intervalo.',
+      body: 'El instrumento realmente se dispersa 1,0, y cada repetición declara «± 1,0»: una afirmación honesta. Entre 2000 repeticiones, piensa en las que tienen el valor verdadero en su intervalo.',
       prompt: 'La parte que contiene la verdad será aproximadamente&hellip;',
       options: [
         'dos tercios (68 por ciento)',
@@ -379,7 +379,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
   steps: [
     {
       title: 'Dos parámetros, una medición',
-      body: 'El bamboleo de una estrella mide el tirón de un planeta invisible a lo largo de nuestra línea de visión. Eso fija el producto de la masa <em>m</em> del planeta y el seno de la inclinación de su órbita, <em>s</em> (1 para una órbita vista de canto, casi 0 vista de frente). Supón que los datos dan <strong>m s = 0,85 ± 0,06</strong> masas de Júpiter. Fijan ese producto y, hasta donde llegan, nada más.\n\nEl <strong>perfil</strong> pregunta: para cada masa de prueba, ¿cuál es el mejor ajuste cuando la inclinación puede tomar el valor que mejor ajuste? Donde el ajuste no cuesta más que el mejor, la masa está permitida. Los datos son <strong>sintéticos</strong>, y no se declaran la masa ni la inclinación verdaderas.',
+      body: 'El bamboleo de una estrella mide el tirón de un planeta invisible a lo largo de nuestra línea de visión. Eso fija el producto de la masa <em>m</em> del planeta y el seno de la inclinación de su órbita, <em>s</em> (1 para una órbita vista de canto, casi 0 vista de frente). Supón que los datos dan <strong>m s = 0,85 ± 0,06</strong> masas de Júpiter. Fijan ese producto y, hasta donde llegan, nada más.\n\nEl <strong>perfil</strong> pregunta: para cada masa de prueba, ¿cuál es el mejor ajuste cuando la inclinación puede tomar el valor que mejor ajuste? Donde el ajuste no cuesta más que el mejor, la masa está permitida. Los datos son <strong>sintéticos</strong>, y no se declaran la masa ni la inclinación verdaderas. El perfil se dibuja cuando hayas dicho qué permiten los datos.',
     },
     {
       title: '¿Qué dicen los datos sobre la masa?',

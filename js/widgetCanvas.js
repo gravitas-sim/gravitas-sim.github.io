@@ -143,6 +143,12 @@ export const atErr = (fx, value, sigma) => {
   return fx(Math.round(value / 10 ** p) * 10 ** p, Math.max(0, -p));
 };
 
+/** Whether a step withholds `id` (`withhold: [ids]`): a prediction step keeps the readings that answer it off the panel. */
+export const holds = (spec, id) => Boolean(spec?.withhold?.includes(id));
+
+/** The rows a step shows: those it does not withhold by id. */
+export const unheld = (spec, rows) => rows.filter(r => !holds(spec, r.id));
+
 /** "value ± error", both at the place the error sets. */
 export const withErr = (fx, value, sigma) =>
   `${atErr(fx, value, sigma)} ± ${atErr(fx, sigma, sigma)}`;

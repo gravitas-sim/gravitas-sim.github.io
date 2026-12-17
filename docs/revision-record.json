@@ -5422,7 +5422,9 @@
         "the-beat",
         "what-an-eccentricity-does"
       ],
-      "setupChanged": [],
+      "setupChanged": [
+        { "id": "a-wave", "title": "A second planet", "kind": "prediction" }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7471,6 +7473,16 @@
           "kind": "measure"
         },
         {
+          "id": "a-star-on-a-frame",
+          "title": "One star, marked again and again",
+          "kind": "read"
+        },
+        {
+          "id": "predict-the-marks",
+          "title": "Will the marks agree?",
+          "kind": "prediction"
+        },
+        {
           "id": "read-the-spread",
           "title": "The mean and the spread",
           "kind": "measure"
@@ -7504,8 +7516,33 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": ["a-claim-to-check", "an-asymmetric-interval"],
-      "setupChanged": [],
+      "reworded": [
+        "a-claim-to-check",
+        "an-asymmetric-interval",
+        "predict-one-sigma"
+      ],
+      "setupChanged": [
+        {
+          "id": "a-claim-to-check",
+          "title": "A claim you can check",
+          "kind": "read"
+        },
+        {
+          "id": "predict-one-sigma",
+          "title": "How many repeats hold the truth?",
+          "kind": "prediction"
+        },
+        {
+          "id": "predict-the-biased-instrument",
+          "title": "A small plus-or-minus from a biased instrument",
+          "kind": "prediction"
+        },
+        {
+          "id": "predict-the-upper-limit",
+          "title": "When nothing is seen well enough to measure",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7535,8 +7572,19 @@
         }
       ],
       "removed": [{ "id": "the-95-percent-bound-by-hand" }],
-      "reworded": ["try-a-small-mass"],
-      "setupChanged": [],
+      "reworded": ["a-product-not-two-numbers", "try-a-small-mass"],
+      "setupChanged": [
+        {
+          "id": "a-product-not-two-numbers",
+          "title": "Two parameters, one measurement",
+          "kind": "read"
+        },
+        {
+          "id": "predict-the-mass",
+          "title": "What do the data say about the mass?",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -8430,7 +8478,33 @@
         { "id": "volume-per-magnitude" }
       ],
       "reworded": ["the-same-question-for-planets", "what-you-worked-out"],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "a-survey-counts-what-it-sees",
+          "title": "A census of the sky",
+          "kind": "read"
+        },
+        {
+          "id": "count-a-deep-survey",
+          "title": "Go four magnitudes deeper",
+          "kind": "measure"
+        },
+        {
+          "id": "count-a-shallow-survey",
+          "title": "Count a shallow survey",
+          "kind": "measure"
+        },
+        {
+          "id": "predict-what-is-missed",
+          "title": "What does a shallow survey miss?",
+          "kind": "prediction"
+        },
+        {
+          "id": "what-the-deep-survey-misses",
+          "title": "What is in the other half?",
+          "kind": "question"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -8480,8 +8554,19 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["a-survey-that-fades"],
+      "setupChanged": [
+        {
+          "id": "a-survey-that-fades",
+          "title": "A survey that fades out",
+          "kind": "read"
+        },
+        {
+          "id": "predict-the-raw-count",
+          "title": "How much does a raw count lose?",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

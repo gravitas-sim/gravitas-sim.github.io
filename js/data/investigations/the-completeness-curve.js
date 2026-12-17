@@ -10,7 +10,13 @@
 // (tools/authoring/surveyModels.mjs).
 // =============================================================================
 
-const CC = (values = {}) => ({ id: 'completeness-lf', values });
+const CC = (values = {}, withhold = null) => ({
+  id: 'completeness-lf',
+  values,
+  ...(withhold ? { withhold } : {}),
+});
+/** Until the raw counts are read, the panel keeps their rows and their open squares off. */
+const RAW = ['raw8', 'raw10', 'raw'];
 const SHARP = { limit: 20, m50: 20, width: 0.3, view: 0 };
 const FADE = { limit: 20, m50: 17, width: 0.5, view: 0 };
 const POOR = { limit: 17, m50: 16, width: 1, view: 1 };
@@ -52,11 +58,11 @@ const THE_COMPLETENESS_CURVE = {
              \n\nThe other picture is the <strong>luminosity function</strong>: how many stars
              there are per cubic parsec at each absolute magnitude. Because the
              stars are synthetic, we know the true one (gray). The
-             <em>raw</em> count (an open square) just divides the stars counted in each bin by the
+             <em>raw</em> count (an open square, drawn after your prediction) just divides the stars counted in each bin by the
              volume of the cone; the <em>corrected</em> value (a dot, with its
              Poisson error) weights each counted star by 1 ÷ the volume in which
              it could have been counted.`,
-      tool: CC(SHARP),
+      tool: CC(SHARP, RAW),
     },
     {
       sid: 'predict-the-raw-count',
@@ -84,7 +90,7 @@ const THE_COMPLETENESS_CURVE = {
       ],
       because:
         'About half. Even with a sharp edge, a star of absolute magnitude 11 is lost beyond 630 parsecs, inside a cone 1,000 parsecs deep. The next step reads the number.',
-      tool: CC(SHARP),
+      tool: CC(SHARP, RAW),
     },
     {
       sid: 'raw-against-truth',
