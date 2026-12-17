@@ -10,7 +10,7 @@ export default {
         'β = ((1 + z)² − 1) ÷ ((1 + z)² + 1).',
       ],
       worked:
-        '(1,1)² = 1,21, así que β = 0,21 ÷ 2,21 = 0,0950, que son 0,0950 × 299.792 = 28.487 km/s. La fórmula de corrimientos pequeños da c × 0,1 = 29.979 km/s, un 5 por ciento de más.',
+        '(1,1)² = 1,21, así que β = 0,21 ÷ 2,21, así que v = 0,095023 × 299.792 = 28.487 km/s. La fórmula de corrimientos pequeños da c × 0,1 = 29.979 km/s, un 5 por ciento de más.',
       feedback: {
         close:
           'Casi. Usa la fórmula relativista, no c × z, que da 29.979 km/s.',

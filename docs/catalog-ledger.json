@@ -1273,7 +1273,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d30264d8dafcd2e0d81c977e2db0126271be987022e4c23ea7f55ff9678d509f"
+      "hash": "0c51349e6cd415e4e2eadcdc551b5b0c8a880f0cd7df30c36387f07db0e9b1d2"
     },
     {
       "id": "investigation:architectures",
@@ -2649,7 +2649,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "fda3eb26446767488aa7dc4763cfc4d9651231cc10a656f261c3995711a0bc42"
+      "hash": "b1eef3904eb61d38cfb614fe16d5e092553df2c4c1c9f097fbc823969f82745b"
     },
     {
       "id": "investigation:exo-dilution",
@@ -5717,7 +5717,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "434fa0bbfc3c14bf215868df668cee95d21a8e7c2477a21746b0fb9f151b3748"
+      "hash": "84c4ec5ee467ad5dc5d6e1f9486dc518153da392618914f4a2f364608c14306b"
     },
     {
       "id": "investigation:listening-to-spacetime",
@@ -6642,7 +6642,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "b6cf9698c7c801841f0dfd8e2585fabb897f0f446e6228146f85b5bef79e87e6"
+      "hash": "ec76b2f77d376f27e0dd1153a0ef4dd991a941ed633b0788c6fb37f72e62c472"
     },
     {
       "id": "investigation:orbital-energy",
@@ -7286,7 +7286,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "f9886f04642048372898d7585f03fa27e38415dacad0b7f0e663d7077efc4702"
+      "hash": "fcd94c9e4882a1041f1ea143f5c2afc068c83f363993cf2f8a9249c05a7813a0"
     },
     {
       "id": "investigation:pop-age",
@@ -10578,7 +10578,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "febec3c5c1c615e2bc00038890712a1ab01fa214d448ae1587a3dde959cde936"
+      "hash": "e185fda1785955b28729aff7b7d07b607dcab865793e7ec0de7b78d322879d53"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -11234,7 +11234,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6ac6ac82b0d65d38acd83098f2408528984aacf87cd5833d05894b1d625e3e85"
+      "hash": "a2643be515ae89a8ab110a72595572c5942903db792fa324be73306ac880408a"
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -12190,7 +12190,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "87a56ff616c0580aed15b8a67a1a262c51583b57a15a49be090095f0f508ddb9"
+      "hash": "a04a6feae68dc5dda9ff16cd232ab5da1afbbf9b63e5840182acafeeb4e59ce3"
     },
     {
       "id": "investigation:what-a-telescope-resolves",
@@ -12940,7 +12940,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "31b240a8bb1e3c3563559473725d6f156b7c343f168ba598fe92dfc15f18ea8c"
+      "hash": "379f50dc29302afcb32f5a0504ef71290b6aa32ca645c6e4895d428c5eaea534"
     },
     {
       "id": "investigation:when-a-star-explodes",

@@ -42,7 +42,7 @@ export default {
         'Divide the first by the second, then multiply by 100. Check it against the demonstrator’s row for the cloud’s own blackbody.',
       ],
       worked:
-        'e^(21,917 ÷ 8,000) − 1 = e^2.740 − 1 = 14.48 and e^(21,917 ÷ 4,000) − 1 = e^5.479 − 1 = 238.9, so the fraction is 14.48 ÷ 238.9 = 0.0607, or 6.07 %. A thick line does not reach zero: it stops at the cloud’s own brightness.',
+        'e^(21,917 ÷ 8,000) − 1 = e^2.740 − 1 = 14.48 and e^(21,917 ÷ 4,000) − 1 = e^5.479 − 1 = 238.7, so the fraction is 14.48 ÷ 238.7 = 0.0607, or 6.07 %. A thick line does not reach zero: it stops at the cloud’s own brightness.',
       feedback: {
         close:
           'Close. The cloud, the cooler one, is in the denominator: it is the larger exponential, so the answer is a small fraction.',

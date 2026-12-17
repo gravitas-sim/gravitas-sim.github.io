@@ -5,7 +5,7 @@ export default {
     'La geometría de la lente fuerte, y un anillo como manera de pesar una lente',
   objectives: [
     'Decir qué es un anillo de Einstein y cuándo lo hace una lente',
-    'Medir el radio de Einstein de una estrella y de una galaxia, y ver por qué el anillo de la galaxia es unas seiscientas veces mayor en el cielo',
+    'Medir el radio de Einstein de una estrella y de una galaxia, y ver por qué el de la galaxia es unas 600 veces mayor',
     'Usar el tamaño de un anillo para hallar la masa que hay dentro',
     'Hallar las dos imágenes de una fuente descentrada y sus amplificaciones, para una masa puntual y para una galaxia',
     'Decir por qué la mayoría de las galaxias con lente se ven como arcos y no como anillos',

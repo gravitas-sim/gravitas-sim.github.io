@@ -38,6 +38,7 @@ import {
 } from '../js/data/investigations/exoplanet-sequence.js';
 import { SEQUENCES } from '../js/data/investigations/sequences.js';
 import { DISCOVERY } from '../js/data/investigations/discovery.js';
+import { SURVEY } from '../js/data/occurrenceSurvey.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LESSONS = [
@@ -88,7 +89,7 @@ for (const i of [0, 1, 3, 4, 6]) {
     truth: V.truthOf(i),
   };
 }
-const rec = (j, k) => { const r = O.binRecord({ seed: 1, j, k }); return { status: r.status, listed: r.listed, rate: r.rate, upper: r.upperLimit, E: r.E, eff: r.efficiency }; };
+const rec = (j, k) => { const r = O.binRecord({ seed: 1, j, k }); return { status: r.status, listed: r.listed, rate: r.rate, upper: r.upperLimit, E: r.E, G: r.G, eff: r.efficiency }; };
 out.occ = { smallLong: rec(5, 0), emptyThorough: rec(1, 3), emptyBlind: rec(7, 0), eff: [0, 1, 2, 3, 4].map(k => O.efficiencyRow(k)) };
 out.occ.bins = { period: [5, 1, 7, 0].map(j => O.periodRange(j)), radius: [0, 3, 4].map(k => O.radiusRange(k)) };
 const w = S.planView({ site: 0, target: 0, nights: 10, pClear: 0.6, seed: 3 });
@@ -253,6 +254,32 @@ describe('What Kinds of Planets Exist?: the numbers the steps state', () => {
     ok('a-rate-from-few', { listed: r.listed, rate: r.rate });
     bad('a-rate-from-few', { listed: 30, rate: r.rate });
     expect(near(r.rate, 0.347, 0.001)).toBe(true);
+  });
+  test('the rate step names both selection effects with the figures of its own bin: about 2 percent transit, about a fifth of those recovered, about 0.4 percent of all', () => {
+    const r = F.occ.smallLong;
+    const transit = (100 * r.G) / SURVEY.stars; // geometry, among all planets of the bin
+    const recovered = r.E / r.G; // detection, among the transiting ones
+    const overall = (100 * r.E) / SURVEY.stars; // the product, among all planets
+    expect(near(transit, 2, 0.1)).toBe(true);
+    expect(near(recovered, 0.2, 0.001)).toBe(true);
+    expect(near(overall, 0.4, 0.05)).toBe(true);
+    // the rate is the count over the effective stars, times the stated reliability
+    expect(near((3 * 0.88) / r.E, r.rate, 1e-9)).toBe(true);
+    const m = step('a-rate-from-few').validate({
+      listed: 3,
+      rate: 0.35,
+    }).message;
+    expect(m).toMatch(
+      /only about 2 percent of planets on these orbits transit/
+    );
+    expect(m).toMatch(/recovers about a fifth of those/);
+    expect(m).toMatch(/about 0\.4 percent/);
+  });
+  test('the diluted radius is 2.36, the stated inputs rounded once, in the target and in the worked answer', () => {
+    const r = 2.0 * Math.sqrt(1 + 10 ** -0.4);
+    expect(step('the-diluted-radius').answer).toBe(Number(r.toFixed(2)));
+    expect(Number((2.0 * 1.18).toFixed(2))).toBe(2.36);
+    expect(step('the-diluted-radius').worked).toContain('= 2.36 R⊕');
   });
   test('two empty bins: an upper limit of 0.012 at a yield of 242, and not constrained at 1.3', () => {
     const a = F.occ.emptyThorough;

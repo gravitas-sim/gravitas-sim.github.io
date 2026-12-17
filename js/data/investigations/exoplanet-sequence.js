@@ -634,7 +634,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
           return {
             level: 'ok',
             message:
-              'Three planets listed, and a rate of about 0.35 per star. The survey misses most planets here twice over: only about 2 percent of planets on these orbits transit, and it recovers about a fifth of those, so it lists about 0.4 percent of them. The rate is large and its range wide: a few listings in a bin the survey could hardly see is not a rare planet.',
+              'Three planets listed, and a rate of about 0.35 per star. The survey misses planets twice over: only about 2 percent of planets on these orbits transit, and it recovers about a fifth of those, so it lists about 0.4 percent. The rate is large and its range wide: a few listings in a bin the survey could hardly see is not a rare planet.',
           };
         }
         return {
