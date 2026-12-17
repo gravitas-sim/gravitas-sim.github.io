@@ -188,7 +188,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
           say: 'G pasa todas las pruebas y es una mezcla. Aprobar significa que no se halló nada que la prueba pudiera ver, y esta mezcla está por debajo de lo que las imágenes pueden ver.',
         },
         {
-          say: 'Un desplazamiento de 0,17 píxeles es 2 sigma, no 3,44; la incertidumbre de la posición es de unos 0,09 píxeles, así que un desplazamiento tan pequeño no es un rechazo.',
+          say: 'El desplazamiento es de unas 2 sigma, no 3,44: la incertidumbre de la posición no es pequeña junto a él, así que un desplazamiento tan pequeño no es un rechazo.',
         },
       ],
     },
@@ -206,10 +206,10 @@ export const PLANET_OR_NOT_DEEPER_ES = {
         'La línea impar-par dice cuán grande una diferencia podía haber visto. ¿Es el 20 por ciento de la profundidad mayor que eso?',
       ],
       because:
-        'Sin decidir. La prueba impar-par se aprobó porque las dos profundidades coincidieron dentro del ruido, pero el panel dice que solo podía haber visto una diferencia de un 37 por ciento de la profundidad; la diferencia real es del 20 por ciento, que no podía ver. La prueba del segundo eclipse no pudo decidir. Ninguna prueba suspendió y las aprobaciones son débiles: el informe es que los datos no pueden decidir.',
+        'Sin decidir. La prueba impar-par se aprobó porque las dos profundidades coincidieron dentro del ruido, pero el panel dice que solo podía haber visto una diferencia grande; la diferencia real es del 20 por ciento, que no podía ver. La prueba del segundo eclipse no pudo decidir. Ninguna prueba suspendió y las aprobaciones son débiles: el informe es que los datos no pueden decidir.',
       misconceptions: [
         {
-          say: 'La aprobación es real, pero solo dice que no hay una diferencia mayor que un 37 por ciento de la profundidad. Una diferencia del 20 por ciento pasa a menudo esta prueba con este ruido.',
+          say: 'La aprobación es real, pero solo dice que no hay una diferencia mayor que la que la prueba podía ver. Una diferencia del 20 por ciento pasa a menudo esta prueba con este ruido.',
         },
       ],
     },

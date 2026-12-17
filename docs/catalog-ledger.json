@@ -940,7 +940,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "2ccf36cac24b1905eaa42d678c1f4aae84b3273d234596c49fe40c76013d74ae"
+      "hash": "c97ca4375df02c88548ff0d87372ff083636100ed1cce9686730bbe8d4c38505"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -2649,7 +2649,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "361b11620f49415cad0fbdbe742fc4dd9e8ae67eee67eecc768c48142399a259"
+      "hash": "fda3eb26446767488aa7dc4763cfc4d9651231cc10a656f261c3995711a0bc42"
     },
     {
       "id": "investigation:exo-dilution",
@@ -4534,7 +4534,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "873ee34c4674b7b0232009b0189b044429888ce146a2f3661219f9af1d1bd18e"
+      "hash": "75a2e4e2452a6f7d0aa69633d841ffbae57275aa8a19fee681b8de37bf37a015"
     },
     {
       "id": "investigation:integrators-in-practice",
@@ -6642,7 +6642,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "70c4e5ca01404753350ef32273276ec023b7d37ae42b216f2b4818f5fbf9b0f7"
+      "hash": "b6cf9698c7c801841f0dfd8e2585fabb897f0f446e6228146f85b5bef79e87e6"
     },
     {
       "id": "investigation:orbital-energy",
@@ -7221,7 +7221,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "0bb6b93b711c74c131ad7360372fee3df1d442de36c28c7a3fb40f39eaeee39b"
+      "hash": "f5dec60ec603f38289d8ec4b3988653627c82f03345aaff86ee8254f8eb2d672"
     },
     {
       "id": "investigation:planning-a-transit-campaign",
@@ -7286,7 +7286,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "3113b05c6175351b65115c8611f11ac77bf1a7109febe8464812f43699cd1c8f"
+      "hash": "f9886f04642048372898d7585f03fa27e38415dacad0b7f0e663d7077efc4702"
     },
     {
       "id": "investigation:pop-age",
@@ -9261,7 +9261,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "181fbb66e02cbb10b92fed9dbd939d0883d6824a3d8c8c2ac70f0f428b0f8957"
+      "hash": "30952773167ec94dc3fd6b66ca2083c0045ac88fd881e586e4d0f70f6fc8afb5"
     },
     {
       "id": "investigation:the-first-rung",
@@ -10372,7 +10372,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ed2e95047d541b90fcd0d720b7c02869adb74355e4a675c7969a6783a320d664"
+      "hash": "ba0d24de6b4726a44e6ee1d77d174e758e9053048369396cd0ac3537fb8d954b"
     },
     {
       "id": "investigation:the-suns-power",
@@ -10578,7 +10578,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "0f7114ad32f25d27ea02df28b9b8f4b61378f9d835979019812f2d9f353c7806"
+      "hash": "febec3c5c1c615e2bc00038890712a1ab01fa214d448ae1587a3dde959cde936"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -12947,7 +12947,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "bf0db9091b6c3b578fc4ed03bf484aa9b96bb122e2d4b856aaf819c8708db90c"
+      "hash": "31b240a8bb1e3c3563559473725d6f156b7c343f168ba598fe92dfc15f18ea8c"
     },
     {
       "id": "investigation:when-a-star-explodes",
