@@ -436,15 +436,22 @@ export const WHY_THE_PERIOD_IS_WRONG_DEEPER = {
              uncertainty, from the Cramer-Rao bound for the epochs and the noise.`,
       fields: [
         { id: 'p', label: 'Period found', unit: 'd', want: '0.8004' },
-        { id: 's', label: 'Its uncertainty', unit: 'd', want: '0.0002' },
+        { id: 's', label: 'Its uncertainty', unit: 'd', want: '0.00023' },
       ],
       validate: v => {
         if (![v.p, v.s].every(Number.isFinite)) return null;
-        if (near(v.p, 0.8004, 0.0006) && near(v.s, 0.0002, 0.0002)) {
+        if (near(v.p, 0.8004, 0.0006) && v.s >= 0.0001 && v.s <= 0.0004) {
           return {
             level: 'ok',
             message:
               '0.8004 days, give or take 0.0002: the right lobe, and the uncertainty is a small fraction of the gap to the nearest alias (3.2 days away). The truth, 0.8, is 1.6 standard errors off, which an honest interval allows about one time in ten.',
+          };
+        }
+        if (near(v.p, 0.8004, 0.0006)) {
+          return {
+            level: 'error',
+            message:
+              'The period is right, but an uncertainty is never zero, and here it is a few ten-thousandths of a day: take it from the number after the ± in the same row.',
           };
         }
         return {

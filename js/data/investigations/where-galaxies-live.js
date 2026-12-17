@@ -306,6 +306,35 @@ const WHERE_GALAXIES_LIVE = {
               'The matter density used for the distances was changed between readings, which moves the shells. Put it back and take the four readings again at one setting.',
           };
         }
+        // A count is a whole number of galaxies, at least one; a density and a scatter are above zero.
+        if (![v.nearN, v.farN].every(n => Number.isInteger(n) && n > 0))
+          return {
+            level: 'error',
+            message:
+              'A count of galaxies is a whole number, at least 1: it cannot be negative or a fraction. Read “Galaxies counted” for each shell again.',
+          };
+        if (![v.near, v.far, v.nearErr, v.farErr].every(x => x > 0))
+          return {
+            level: 'error',
+            message:
+              'A density and a scatter are both above zero. Read the densities from the panel again and work out each scatter from its count.',
+          };
+        // At any matter density a shell of the strip has the same volume: its count over its density.
+        const sr = (120 * 0.5 * Math.PI ** 2) / 180 ** 2;
+        const vol = r => (sr / 3) * ((r + 25) ** 3 - r ** 3);
+        if (
+          [
+            [v.nearN, v.near, 100],
+            [v.farN, v.far, 300],
+          ].some(
+            ([n, d, r]) => Math.abs((n / d) * 1e6 - vol(r)) > 0.03 * vol(r)
+          )
+        )
+          return {
+            level: 'error',
+            message:
+              'A density is a count over the volume of its shell: 5,810 cubic megaparsecs at 100 to 125 and 44,600 at 300 to 325. These densities and counts do not fit those volumes: take each pair from its own shell.',
+          };
         const want = n => 100 / Math.sqrt(n);
         const bad = [
           ['nearErr', v.nearN, 'near'],
@@ -324,21 +353,18 @@ const WHERE_GALAXIES_LIVE = {
             message: `The scatter of a count N is √N, which is ${tenths(100 / Math.sqrt(n))} percent of N = ${n} when written as 100 ÷ √N. Check the ${bad[2]} shell’s figure against its own count.`,
           };
         }
-        if (
-          oms.length === 4 &&
-          Math.abs(v.near / v.nearN - v.far / v.farN) < 1
-        ) {
+        // The contrast and the scatter the two counts give it.
+        const sigma = Math.hypot(v.near * v.nearErr, v.far * v.farErr) / 100;
+        const fall = (v.near - v.far) / sigma;
+        const head = `Near: ${v.near} galaxies per million cubic megaparsecs from ${v.nearN} galaxies (${tenths(v.nearErr)} percent). Far: ${v.far} from ${v.farN} (${tenths(v.farErr)} percent). The near density is ${tenths(v.near / v.far)} times the far one, a difference of ${Math.round(v.near - v.far)} with a scatter of ${Math.round(sigma)} from the two counts`;
+        if (fall < 3)
           return {
             level: 'error',
-            message:
-              'Both densities are in the same proportion to their counts: take the density and the count from the same shell for each pair.',
+            message: `${head}: that is ${tenths(fall)} times the scatter, not more than counting could make by chance. Read the two shells again.`,
           };
-        }
-        const ratio = v.near / v.far;
-        const combined = Math.hypot(v.nearErr, v.farErr);
         return {
           level: 'ok',
-          message: `Near: ${v.near} galaxies per million cubic megaparsecs from ${v.nearN} galaxies (${tenths(v.nearErr)} percent). Far: ${v.far} from ${v.farN} (${tenths(v.farErr)} percent). The far shell is ${tenths(ratio)} times thinner, and the counts’ scatter together is about ${Math.round(combined)} percent: a fall this large is not an accident of counting. What makes it fall is not in these numbers yet.`,
+          message: `${head}: the fall is ${tenths(fall)} times the scatter, too large for an accident of counting. What makes it fall is not in these numbers yet.`,
         };
       },
       tool: WEDGE(DENSITY, HOLD),

@@ -329,6 +329,12 @@ const THE_ROTATING_DISK = {
       ],
       validate: (v, ctx, rd) => {
         if (![v.hand, v.handDisc].every(Number.isFinite)) return null;
+        if (v.handDisc <= 0 || v.hand <= 0)
+          return {
+            level: 'error',
+            message:
+              'A disk has a mass above zero, and a reduced χ² is never below zero. Take both readings from the panel again.',
+          };
         if (rd?.hand?.s && rd.hand.s.vh > 0)
           return {
             level: 'error',
