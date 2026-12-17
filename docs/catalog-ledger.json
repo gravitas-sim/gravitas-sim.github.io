@@ -940,7 +940,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "c97ca4375df02c88548ff0d87372ff083636100ed1cce9686730bbe8d4c38505"
+      "hash": "c2ce951d9c79687eb299d471c6b7124a35dc1217fff9710c7fede27ffba2acd7"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -1037,7 +1037,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "db3ad1352ebf6ffb52d875af6fd719046463198f8f441d56848c1e9a32d7d33a"
+      "hash": "34e0824eed478038343e35a2041d07d03ecf449938d6df704f109a7494588050"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1466,7 +1466,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "3458f4f3cba2216c748a788254a20e65c59079d3b5bb91be35d65d58cac0e5af"
+      "hash": "5a73f35de87080945fa9e88e2e362673ea3ba710ff0e2b32211a09f3e661e11e"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -2393,7 +2393,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d630d1c2edfe26e69bcf3e212b0070d8a23c514f3b93ad35ae8de2d65e02b3ec"
+      "hash": "9072f6de333b9304622b6191e00ed59cd9ba3541941b87157530664e075d464b"
     },
     {
       "id": "investigation:design-the-schedule",
@@ -2471,7 +2471,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "68884e944cde0fba2f2d9fbc935978052486b334c584d4ce83eda1796f4a8580",
+      "hash": "4a9303278cedc96dc3336f2d5bd2b71571bdd2ff8f216980b200d89eb359ad4b",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -4038,7 +4038,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3cfe788d9009c2ed54c12d83a050d165c181f1a7dd45dac9898394baf9c6af33"
+      "hash": "bbddf3f95a6951c852b54983cd259f0ae8826b582d3e433c3bdfb699975b2939"
     },
     {
       "id": "investigation:how-fast-does-the-star-spin",
@@ -7286,7 +7286,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "fcd94c9e4882a1041f1ea143f5c2afc068c83f363993cf2f8a9249c05a7813a0"
+      "hash": "1975634e96d7b5b6b1fca95a806f5dc2dc3dc044b32a16c324e68b6b775f1c55"
     },
     {
       "id": "investigation:pop-age",
@@ -8003,7 +8003,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6b46bf4aa6ae046dc444c532fbd2c4a809fbb18ab32eba90a834b7b324600f86"
+      "hash": "ef74e82af76223fca863730e7c8a5ed5a2e9e1fc917b97a93fc26eb36ce7240d"
     },
     {
       "id": "investigation:radial-velocity",
@@ -8694,7 +8694,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d65b2cced6d4bfd4dc67e8fdc0b3ef7f8a669f244ef1dd9cb819a745fd297ce5"
+      "hash": "ad2984f7a6dacd18884ce52888a84c12b0c7a9883b3908b3020d840d577d7f93"
     },
     {
       "id": "investigation:spectra-tell-temperature-and-gravity",
@@ -8892,7 +8892,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a9e1f9b3fe98be7fefb6f46f933e421f51546b84dedb9870742767f146aa959a"
+      "hash": "e8e14cee9dd0a0840764fcf3e30f4338ab7f6a132d0d53c9b1da0345f9a4654d"
     },
     {
       "id": "investigation:the-beat-of-a-star",
@@ -9458,7 +9458,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "cc28e0269517ab382f7cff832a6ad912e8603e5d952f46ab024455fcf83ace6f"
+      "hash": "685fa654e705d3143080515b18c35bd9cb7119c982325ff52e27803ffb089a19"
     },
     {
       "id": "investigation:the-limit",
@@ -9782,7 +9782,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "1eb18104228514225aebcadd2f8c450e5d6d8da792ea7622e4c3d614bf95d726"
+      "hash": "1067da5cd97796b5a6aac6a45f0922e9c4f9bec3a1c4f5adda7f84b09db764c5"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -11493,7 +11493,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f196a0ca4cb20b9e62617802cdb621e4c488f11540b658631f8fdd3388d6e681"
+      "hash": "c1ed4729439099bd8f1f111b83a3cfa3c88f0eb1c03b8a7c4628e8225214a238"
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -11584,7 +11584,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c6f1e5cb744e05b20e92d4423cbb32a12e8707204a61947f3a4506e362d6c756"
+      "hash": "ecc0024915c365b784368b035c33d89534b11f9c1c7ded0305a3e2f0f7561516"
     },
     {
       "id": "investigation:wanderers-on-the-sky",
@@ -12275,7 +12275,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "6b2bf0ca0fce7625923ef140bba1f1f2a609528eea309721996a23baf332c280"
+      "hash": "dfeac563108659f56921ee8d97981c051cd07ccfb0ee024817d3235d21a27920"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",
@@ -13315,7 +13315,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "b7365e22e1685677bb9419c4b4e65314cf2610893817a6307a0e1d2523062745"
+      "hash": "124a896f9812ce11a82e3e5b3912fedb76d3b493c8db77285ce5aab1fcedc095"
     },
     {
       "id": "investigation:which-instrument-for-which-question",
@@ -14029,7 +14029,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ba2bcf3b4e32576d094f0af4944b0dd7fa377800cad25771fbf59790c0187eec"
+      "hash": "d1065d7d11d006a35df1c61efbd4a13c2c6f0eba6dc4e2d9e0c1bfb10849ecb0"
     },
     {
       "id": "investigation:why-two-lines-become-one",
