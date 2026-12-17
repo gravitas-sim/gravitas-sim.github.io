@@ -97,7 +97,7 @@ export function drawCollections(host, c) {
   for (const { pack } of have.received) {
     const title = pick(pack.title);
     parts.push(
-      `<section class="lib-collection" data-collection="${escape(pack.id)}"><h3>${escape(title)}</h3>${list(pack, false)}<p><button type="button" class="ui-button" data-drop="${escape(pack.id)}" aria-label="${escape(t('lib.collections.drop', { title }))}">${escape(t('lib.collections.dropShort'))}</button></p></section>`
+      `<section class="lib-collection" data-collection="${escape(pack.id)}"><h3>${escape(title)}</h3>${list(pack, false)}<p><button type="button" class="ui-button" data-drop="${escape(pack.id)}" aria-label="${escape(t('lib.collections.remove', { title }))}">${escape(t('lib.collections.removeShort'))}</button></p></section>`
     );
   }
   host.innerHTML = parts.join('');

@@ -58,7 +58,7 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-orbit.explain.title': 'Con tus palabras',
   'gd.ml-orbit.explain.body':
     '¿Qué cuesta más aquí, subir al depósito o girar el plano 5 grados, y cómo dependió de la altitud que elegiste? Di qué limita el coste que leíste en la tabla, y una cosa que este modelo deja fuera.',
-  'gd.ml-orbit.explain.ok': 'Anotado para tu profesor.',
+  'gd.ml-orbit.explain.ok': 'Anotado para tu docente.',
 
   'gd.ml-window.title': 'Rumbo a Marte: la ventana de lanzamiento',
   'gd.ml-window.summary':
@@ -112,7 +112,7 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-window.explain.title': 'Con tus palabras',
   'gd.ml-window.explain.body':
     '¿Cuánto costó tu elección de día, y por qué el día más barato no siempre es el que hay que elegir? Di qué limita los números que leíste en la ventana, y una cosa que una misión real tendría en cuenta y la ventana deja fuera.',
-  'gd.ml-window.explain.ok': 'Anotado para tu profesor.',
+  'gd.ml-window.explain.ok': 'Anotado para tu docente.',
 
   'gd.ml-cruise.title':
     'En el camino: la cónica empalmada frente al vuelo directo',
@@ -158,7 +158,7 @@ export const ES_MISSIONLABGUIDES = {
   'gd.ml-cruise.explain.title': 'Explícalo',
   'gd.ml-cruise.explain.body':
     'Con tus palabras: ¿por qué la nave de la cónica empalmada falla Marte, y por qué los diseñadores de misiones siguen partiendo de una cónica empalmada? Di qué limita el error que leíste.',
-  'gd.ml-cruise.explain.ok': 'Anotado para tu profesor.',
+  'gd.ml-cruise.explain.ok': 'Anotado para tu docente.',
   'gd.ml-cruise.explain.rubric':
     'Para el profesor, sin calificar: una respuesta completa nombra dos cosas. La cónica empalmada termina la atracción de la Tierra en la esfera de influencia y empieza allí la del Sol, mientras que una salida real siente ambas, así que la llegada se mueve millones de km; y los diseñadores siguen partiendo de ella porque es exacta en su propio modelo, barata de explorar y el punto de partida del vuelo integrado. Una buena respuesta dice también qué limita el error leído: las cifras mostradas.',
   'gd.ml-cruise.correct.title': 'Corrige la trayectoria',

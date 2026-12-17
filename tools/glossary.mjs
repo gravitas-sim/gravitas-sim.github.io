@@ -300,7 +300,7 @@ export const LABELS = [
     id: 'course-builder',
     kind: 'navigation',
     en: 'Course-package builder',
-    es: 'Creador de paquetes de curso',
+    es: 'Constructor de paquetes de curso',
     ids: ['course.title'],
   },
   {

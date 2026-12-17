@@ -151,7 +151,7 @@ export const EN_BUILDER = {
   'builder.mine': 'Save to My work',
   'builder.mine.saved': 'Saved {name} to My work.',
   'builder.mine.failed':
-    'This browser would not keep it. Free some room, or save it as a file.',
+    'This browser could not save it. Free some room, or save it as a file.',
   'builder.mine.default': 'My system',
   'builder.file.saved': 'Saved {file}.',
 

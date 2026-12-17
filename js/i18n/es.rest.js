@@ -1147,7 +1147,7 @@ export const ES_REST = {
   'nb.action.delete': 'Eliminar «{title}»',
   'nb.confirm.delete':
     '¿Eliminar «{title}»? La medición no se puede volver a tomar en un mundo que ya ha cambiado, y esto no se puede deshacer.',
-  'nb.draft.heading': 'Guardar esta medición',
+  'nb.draft.heading': 'Guardar esta lectura',
   'nb.draft.hint':
     'Los números ya están congelados, así que puedes tomarte tu tiempo con las palabras: cambiar la simulación ahora no alterará lo capturado.',
   'nb.draft.save': 'Guardarla',
@@ -2897,7 +2897,7 @@ export const ES_REST = {
   'nb.source.stellar-lab': 'Laboratorio estelar',
   'nb.source.lesson-reading': 'Lectura de una investigación',
   'nb.reading.note': 'Tal como se imprime: {text}',
-  'nb.source.sandbox-reading': 'Lectura del laboratorio libre',
+  'nb.source.sandbox-reading': 'Lectura de la simulación libre',
   'nb.sandboxReading.what': 'Medido: {what}.',
   'nb.sandboxReading.resolution':
     'Colocado con una resolución de {resolution} con este zoom.',

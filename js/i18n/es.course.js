@@ -8,7 +8,7 @@
 // =============================================================================
 
 export const ES_COURSE = {
-  'course.title': 'Creador de paquetes de curso',
+  'course.title': 'Constructor de paquetes de curso',
   'course.intro':
     'Arma un curso con lo que tiene Gravitas: investigaciones, actividades recortadas de ellas, simulaciones, datos y lecturas, en unidades, con objetivos, tiempos, caminos opcionales introductorios y avanzados, y notas para estudiantes y docentes en inglés y español. Comprueba de qué depende el curso y fija cada investigación, para que un curso archivado pueda decir con qué se hizo. No hace falta ninguna cuenta: el curso es un archivo y un enlace.',
   'course.toolbar.label': 'Archivo del curso',
@@ -128,7 +128,7 @@ export const ES_COURSE = {
   'course.kind.scenario': 'Simulación',
   'course.kind.dataset': 'Datos',
   'course.kind.reading': 'Lectura',
-  'course.kind.pack': 'Investigación del instructor',
+  'course.kind.pack': 'Investigación del docente',
   'course.kind.guide': 'Investigación de un laboratorio',
   'course.path.core': 'Principal',
   'course.path.intro': 'Introductorio',
