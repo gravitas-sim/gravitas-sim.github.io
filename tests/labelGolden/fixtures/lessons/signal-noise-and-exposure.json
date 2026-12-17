@@ -82,7 +82,7 @@
     "validate": {"calls":232,"distinct":2,"digest":"348a717ee058e427","samples":[null,{"level":"error","message":"Set “a dark site”, a 5 pixel radius, and read “Faintest star at signal-to-noise 5” for 60 seconds and for 240 seconds; subtract."}]}
    },
    "test-the-pairs": {
-    "validate": {"calls":242,"distinct":4,"digest":"5e2d067b4e5b8bbb","samples":[null,{"level":"error","message":"Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again."},{"level":"error","message":"A share of the noise squared is between 0 and 100 percent. Read each pair’s share from the panel again. You can try again."},{"level":"error","message":"None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again."}]}
+    "validate": {"calls":242,"distinct":4,"digest":"27cfdd765a7194e8","samples":[null,{"level":"error","message":"Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again."},{"level":"error","message":"A share of the noise squared is above 0 and below 100 percent: the read noise, the star and the sky each add some. Read each pair’s share again. You can try again."},{"level":"error","message":"None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again."}]}
    }
   },
   "es": "same"

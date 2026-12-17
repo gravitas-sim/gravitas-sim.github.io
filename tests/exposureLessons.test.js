@@ -152,7 +152,7 @@ describe('Signal, Noise and Exposure: the new upper-depth steps', () => {
     expect(v(s(15, 60), s(19, 300), s(16, 60)).level).toBe('error');
     expect(v(s(15, 60), s(19, 300), s(16, 60)).message).toMatch(/none/i);
   });
-  test('a share of the noise squared is between 0 and 100 percent', () => {
+  test('a share of the noise squared is above 0 and below 100 percent', () => {
     const test = dstep('test-the-pairs');
     const v = (a, b, c) => test.validate({ first: a, second: b, third: c });
     // Impossible shares do not show that the pairs reach both sides.
@@ -161,14 +161,24 @@ describe('Signal, Noise and Exposure: the new upper-depth steps', () => {
       [-5, 10, 77],
       [77, 10, 100.5],
       [77, 10, 105],
+      [77, 10, 100],
+      [0, 10, 77],
     ]) {
       const r = v(...bad);
       expect(r.level).toBe('error');
-      expect(r.message).toMatch(/between 0 and 100 percent/);
+      expect(r.message).toMatch(/above 0 and below 100 percent/);
     }
-    // The ends themselves and the plain case still read as before.
+    // The read noise, the star and the sky each add some: the instrument never prints an end.
+    for (const [m, e] of [
+      [19, 10],
+      [15, 60],
+      [13, 5],
+    ]) {
+      const s = share({ mag: m, exposure: e, radius: 3, sky: 0 }, 'read');
+      expect(s).toBeGreaterThan(0);
+      expect(s).toBeLessThan(100);
+    }
     expect(v(77, 10, 45).level).toBe('ok');
-    expect(v(100, 0, 45).level).toBe('ok');
   });
   test('the read-noise crossover is where the sky and dark variance equal it', () => {
     const a = snrView({ mag: 19, exposure: 10, radius: 3, sky: 0 });

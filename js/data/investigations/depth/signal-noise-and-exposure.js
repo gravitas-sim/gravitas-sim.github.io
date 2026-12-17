@@ -186,11 +186,11 @@ export default {
       validate: v => {
         const shares = [v.first, v.second, v.third];
         if (!shares.every(Number.isFinite)) return null;
-        if (shares.some(x => x < 0 || x > 100))
+        if (shares.some(x => x <= 0 || x >= 100))
           return {
             level: 'error',
             message:
-              'A share of the noise squared is between 0 and 100 percent. Read each pair’s share from the panel again. You can try again.',
+              'A share of the noise squared is above 0 and below 100 percent: the read noise, the star and the sky each add some. Read each pair’s share again. You can try again.',
           };
         if (new Set(shares).size < 3) {
           return {
