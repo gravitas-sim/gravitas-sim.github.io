@@ -11,7 +11,11 @@ import {
   hintsFor,
   matchMisconception,
   nextHintStage,
+  separatorSlip,
 } from '../js/answerFeedback.js';
+import { gradeAnswer, toleranceFor } from '../js/answerCheck.js';
+import { EN_OPENING } from '../js/i18n/en.opening.js';
+import { ES_OPENING } from '../js/i18n/es.opening.js';
 
 // =============================================================================
 // Staged hints and named mistakes
@@ -246,5 +250,76 @@ describe('a wrong option can name its misconception', () => {
     );
     expect(matchMisconception(c, 1, 0)).toBeNull();
     expect(matchMisconception(c, 2, 0)).toBeNull();
+  });
+});
+
+describe('a separator that reads two ways is pointed out, not decoded', () => {
+  const slip = (answer, typed, locale, tolerance) => {
+    const st = { kind: 'numeric', answer, tolerance };
+    const graded = gradeAnswer(st, typed, { locale });
+    return separatorSlip(st, graded, typed, toleranceFor(st));
+  };
+
+  test('a number a thousand times too small is pointed out, in either locale', () => {
+    // 1.155 meant as a decimal, and 1,155 meant as thousands, against a key of 1155.
+    expect(slip(1155, '1.155', 'en', 5)).toBe(true);
+    expect(slip(1155, '1,155', 'es', 5)).toBe(true);
+    expect(slip(1200, '1,200', 'es', 10)).toBe(true);
+    expect(slip(50000, '50,000', 'es', 100)).toBe(true);
+  });
+
+  test('a number a thousand times too large is pointed out, in either locale', () => {
+    expect(slip(1.155, '1,155', 'en', 0.005)).toBe(true);
+    expect(slip(1.155, '1.155', 'es', 0.005)).toBe(true);
+    expect(slip(7.226, '7,226 ', 'en', 0.01)).toBe(true);
+  });
+
+  test('nothing else is: a right answer, a plain miss, another shape of number', () => {
+    expect(slip(1155, '1155', 'en', 5)).toBe(false);
+    expect(slip(1.155, '1.155', 'en', 0.005)).toBe(false);
+    expect(slip(1155, '1.300', 'en', 5)).toBe(false);
+    expect(slip(1155, '1,300', 'en', 5)).toBe(false);
+    expect(slip(12, '1.155', 'en', 0.1)).toBe(false);
+    // A leading zero is a decimal in both locales, never a thousands mark.
+    expect(slip(910, '0,910', 'es', 5)).toBe(false);
+    expect(slip(910, '0.910', 'en', 5)).toBe(false);
+    // More marks, more digits or other text are a different slip, or none.
+    expect(slip(1155.5, '1,155.5', 'en', 0.1)).toBe(false);
+    expect(slip(1155, '1.155e3', 'en', 5)).toBe(false);
+    expect(slip(1155000, '1.155.000', 'en', 5)).toBe(false);
+    expect(slip(1155, '1.1555', 'en', 5)).toBe(false);
+    expect(slip(1155, 'about 1.155', 'en', 5)).toBe(false);
+  });
+
+  test('a step with no number to compare, or an unreadable answer, is left alone', () => {
+    const st = { kind: 'numeric', answer: undefined, tolerance: 1 };
+    expect(
+      separatorSlip(st, { status: 'incorrect', value: 1.155 }, '1.155', 1)
+    ).toBe(false);
+    expect(
+      separatorSlip(
+        { answer: 1155 },
+        { status: 'unreadable', value: null },
+        '1.155',
+        1
+      )
+    ).toBe(false);
+  });
+
+  test('it changes no class, and the words never carry a number', () => {
+    const st = { kind: 'numeric', answer: 1155, tolerance: 5 };
+    const graded = gradeAnswer(st, '1.155', { locale: 'en' });
+    expect(answerClass(st, graded, 5)).toBe('wrong-order-of-magnitude');
+    expect(FEEDBACK_CLASSES).not.toContain('separator');
+    for (const words of [
+      EN_OPENING['inv.answer.separator'],
+      ES_OPENING['inv.answer.separator'],
+    ]) {
+      expect(words).toEqual(expect.any(String));
+      expect(words).not.toMatch(/\d/);
+    }
+    expect(EN_OPENING['inv.answer.separator']).toBe(
+      'Check the separator: write the number without thousands marks, or use one decimal mark.'
+    );
   });
 });

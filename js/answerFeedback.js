@@ -314,6 +314,35 @@ export function answerClass(step, graded, tolerance) {
 }
 
 /**
+ * Whether a wrong answer is one the separator explains: typed as one or three
+ * digits, a single mark and three more (1,155 or 1.155), and about a thousand
+ * times too small or too large. The mark is a thousands mark in one reading and
+ * a decimal mark in the other, which is a locale's choice and not the number's,
+ * so the student is told to check it. Nothing is said of the right number.
+ *
+ * @param {object} step - Step definition
+ * @param {{status: string, value: ?number}} graded - From gradeAnswer
+ * @param {string} raw - What was typed
+ * @param {number} tolerance - What the step accepts, from toleranceFor
+ * @returns {boolean}
+ */
+export function separatorSlip(step, graded, raw, tolerance) {
+  const a = step?.answer;
+  const v = graded?.value;
+  return (
+    graded.status === 'incorrect' &&
+    Number.isFinite(a) &&
+    Number.isFinite(v) &&
+    /^\s*[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/.test(raw) &&
+    [1e3, 1e-3].some(
+      k =>
+        Math.abs(v * k - a) <=
+        CLOSE_TOLERANCES * Math.abs(tolerance) * (1 + 1e-9) + 1e-12
+    )
+  );
+}
+
+/**
  * The text a step authored for an outcome class, if it did.
  * @param {object} step - Step definition
  * @param {?string} cls - From answerClass

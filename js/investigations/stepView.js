@@ -29,6 +29,7 @@ import {
 import {
   answerClass,
   feedbackFor,
+  separatorSlip,
   helpStages,
   helpTaken,
   hintsFor,
@@ -427,7 +428,9 @@ export function stepMarkup(step, c) {
       const missed = matchMisconception(step, graded.value, tol);
       const said = missed
         ? misconceptionText(missed)
-        : feedbackFor(step, answerClass(step, graded, tol));
+        : separatorSlip(step, graded, saved, tol)
+          ? t('inv.answer.separator')
+          : feedbackFor(step, answerClass(step, graded, tol));
       // A named mistake and the author's words for a kind of miss are different
       // claims, and are told apart: only the first says what the student did.
       const named = said

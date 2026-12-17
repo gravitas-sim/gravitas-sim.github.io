@@ -756,6 +756,8 @@ export const ES_OPENING = {
     'Eso no es un número que pueda leer. Funcionan los dígitos, un separador decimal y un exponente como 3e5 o 3×10^5.',
   'inv.answer.ambiguous':
     'No puedo saber cuál separador es el decimal. Escríbelo con un solo separador decimal, o usa un espacio entre los millares.',
+  'inv.answer.separator':
+    'Revisa el separador: escribe el número sin separadores de millares, o usa un solo separador decimal.',
   'inv.answer.unknownUnit': 'No reconozco la unidad «{unit}».',
   'inv.answer.wrongDimension':
     '«{unit}» es una unidad de {got}, y esta respuesta debería ser una magnitud de {want}.',

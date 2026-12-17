@@ -771,6 +771,8 @@ export const EN_OPENING = {
     'That is not a number I can read. Digits, a decimal point and an exponent like 3e5 or 3×10^5 all work.',
   'inv.answer.ambiguous':
     'I cannot tell which separator is the decimal point. Write it with one decimal separator, or use a space between thousands.',
+  'inv.answer.separator':
+    'Check the separator: write the number without thousands marks, or use one decimal mark.',
   'inv.answer.unknownUnit': 'I do not recognize the unit “{unit}”.',
   'inv.answer.wrongDimension':
     '“{unit}” is a unit of {got}, and this answer should be a {want}.',
