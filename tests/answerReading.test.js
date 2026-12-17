@@ -1,5 +1,6 @@
 import { describe, test, expect, beforeAll, afterAll } from '@jest/globals';
 import { parseNumber } from '../js/answerParse.js';
+import { readings } from '../js/investigations/separatorHint.js';
 import { part } from '../js/investigations/engineParts.js';
 import { stepMarkup } from '../js/investigations/stepView.js';
 import { loadInvestigation } from '../js/data/investigations/registry.js';
@@ -88,6 +89,17 @@ describe('the wrong answer says how it was read, in both languages', () => {
   test('an unambiguous wrong number adds nothing', () => {
     setLocale('en');
     expect(said(html(step, '7.5', 'en'))).not.toContain('Read as');
+  });
+
+  test('a measurement error says how a typed field was read', async () => {
+    await setLocale('es');
+    const fields = [{ id: 'z' }, { id: 'k' }];
+    const vals = { z: 24803, z_text: '24.803', k: 0.213, k_text: '0,213' };
+    expect(readings({ level: 'error' }, { fields }, vals)).toBe(
+      ' Leído como 24803.'
+    );
+    expect(readings({ level: 'ok' }, { fields }, vals)).toBe('');
+    expect(readings(null, { fields }, vals)).toBe('');
   });
 
   test('the number fields name their question and unit', () => {

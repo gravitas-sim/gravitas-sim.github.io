@@ -35,7 +35,7 @@ import {
   storageKey,
   subtitleOf,
 } from './investigations/stepView.js';
-import { readNote } from './investigations/separatorHint.js';
+import { readings } from './investigations/separatorHint.js';
 // The public readers of the saved record, as they were exported from here.
 export { getStudentName } from './investigations/progressSchema.js';
 import { getLocale, t, onLocaleChange } from './i18n/index.js';
@@ -48,8 +48,7 @@ import {
   setProse,
 } from './lessonMarkup.js';
 import { SCENARIO_IDS, scenarioId } from './scenarios.js';
-// The loaders, not the barrel (every lesson) or the registry (every card):
-// opening one lesson fetches that one.
+// The loaders, not the barrel or the registry: opening a lesson fetches that one.
 import {
   MOVED_INTO,
   gradedSteps,
@@ -144,9 +143,8 @@ import {
 } from './lightCurve.js';
 import { encodePayload, parseDocument, shareUrl } from './shareState.js';
 import { payloadFromSetup } from './shareState.js';
-// From js/notify.js rather than through js/controls.js, which only re-exports
-// them: going through controls put this module in a cycle (controls
-// dynamic-imports the loader, the loader this) that a convenience re-export alone made.
+// From js/notify.js, not js/controls.js, which only re-exports them: that put
+// this module in a cycle (controls imports the loader, the loader this).
 import { toast, announce, loadFailed, refuseLink } from './notify.js';
 import { captureToNotebook, setEvidenceContext } from './widgetRuntime.js';
 import {
@@ -763,28 +761,18 @@ function recomputeFields(step, id) {
  * @returns {{level:string, message:string}|null} Feedback, or null
  */
 function validateStep(step, id) {
-  // An open-ended plan step (Prompt 215) is judged by the survey kernel: feasible for its goal, and
-  // what the student says it reaches consistent with the plan (js/surveyDesignPlan.js, loaded at open).
+  // A plan step is judged by the survey kernel for its goal (js/surveyDesignPlan.js).
   if (step.plan)
     return planModule?.planVerdict(step, fieldValues(step, id)) ?? null;
   if (!step.validate) return null;
   try {
-    const vals = fieldValues(step, id);
-    const said = (active.says ?? (v => v))(
+    return (active.says ?? (v => v))(
       step.validate(
-        vals,
+        fieldValues(step, id),
         probeContext(),
         slots.field?.readings(responses, id, step)
       ) || null
     );
-    // An error says how a one-mark, three-digit number was read.
-    const read = (step.fields || [])
-      .map(f => readNote(vals[`${f.id}_text`], vals[f.id]))
-      .filter(Boolean)
-      .join(' ');
-    return said?.level === 'error' && read
-      ? { ...said, message: `${said.message} ${read}` }
-      : said;
   } catch (err) {
     console.warn(err);
     return null;
@@ -1395,7 +1383,8 @@ function refreshMeasurements() {
   if (slot) {
     const result = validateStep(step, id);
     slot.className = `inv-check${result ? ` is-${result.level}` : ''}`;
-    slot.innerHTML = result ? prose(lessonText(result.message)) : '';
+    const note = readings(result, step, fieldValues(step, id));
+    slot.innerHTML = result ? prose(lessonText(result.message) + note) : '';
     slot.hidden = !result;
   }
 

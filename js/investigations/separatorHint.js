@@ -38,3 +38,13 @@ export const wrongWords = (step, graded, raw, tol) =>
   ]
     .filter(Boolean)
     .join(' ');
+
+/** What to add to a measurement error: how each such typed number was read. */
+export const readings = (result, { fields = [] }, vals) =>
+  result?.level === 'error'
+    ? fields
+        .map(f => readNote(vals[`${f.id}_text`], vals[f.id]))
+        .filter(Boolean)
+        .map(n => ` ${n}`)
+        .join('')
+    : '';
