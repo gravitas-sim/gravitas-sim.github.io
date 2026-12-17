@@ -761,7 +761,8 @@ function recomputeFields(step, id) {
  * @returns {{level:string, message:string}|null} Feedback, or null
  */
 function validateStep(step, id) {
-  // A plan step is judged by the survey kernel for its goal (js/surveyDesignPlan.js).
+  // A plan step is judged by the survey kernel: feasible for its goal, and what
+  // the student says it reaches consistent with it (js/surveyDesignPlan.js).
   if (step.plan)
     return planModule?.planVerdict(step, fieldValues(step, id)) ?? null;
   if (!step.validate) return null;
