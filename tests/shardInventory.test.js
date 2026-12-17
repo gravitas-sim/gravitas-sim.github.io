@@ -7,11 +7,14 @@ import process from 'node:process';
 import yaml from 'js-yaml';
 import { inOwnTransformCache } from '../tools/playwright-cache.mjs';
 import {
+  OWN_JOB_SPECS,
+  checkCoverage,
   parseListing,
   planShards,
   planDigest,
   readTimings,
   serialFiles,
+  shardedTests,
   shardSpan,
   withDurations,
 } from '../tools/e2e-shards.mjs';
@@ -31,6 +34,10 @@ import {
 // hands Playwright the plan's own lines and checks it reads them back as the
 // same tests. It lists rather than runs, which takes seconds. CI's coverage job
 // checks the same thing again after the fact, on what actually ran.
+//
+// The accessibility job runs two specs itself (OWN_JOB_SPECS), so what the
+// shards split is the listing without those, and the two together have to be the
+// whole listing again.
 // =============================================================================
 
 /** The shard count, from the workflow rather than a copy of it. */
@@ -63,9 +70,10 @@ describe('the planned shards cover the suite exactly once', () => {
   // share the machine's with a listing on another Jest worker, which once made
   // a whole inventory report e2e/spacetime.spec.js at its compiled line
   // numbers. tools/playwright-cache.mjs has the mechanism.
-  const { whole, plan, readBack, firstReadBack, compiled } =
+  const { listed, whole, plan, readBack, firstReadBack, compiled } =
     inOwnTransformCache(cacheEnv => {
-      const whole = parseListing(listing(cacheEnv));
+      const listed = parseListing(listing(cacheEnv));
+      const whole = shardedTests(listed);
       const plan = planShards(whole, timings, SHARDS, { serial });
       const all = path.join(dir, 'all.txt');
       writeFileSync(
@@ -78,6 +86,7 @@ describe('the planned shards cover the suite exactly once', () => {
       const first = path.join(dir, 'first.txt');
       writeFileSync(first, `${plan.shards[0].map(t => t.line).join('\n')}\n`);
       return {
+        listed,
         whole,
         plan,
         readBack: parseListing(listing(cacheEnv, ['--test-list', all])),
@@ -97,6 +106,38 @@ describe('the planned shards cover the suite exactly once', () => {
   test('the listing is not empty, which would pass everything else', () => {
     expect(whole.length).toBeGreaterThan(400);
     expect(new Set(lines(whole)).size).toBe(whole.length);
+  });
+
+  test('what the shards leave out is the accessibility job, and nothing else', () => {
+    const own = listed.filter(t => OWN_JOB_SPECS.includes(t.file));
+    for (const file of OWN_JOB_SPECS) {
+      expect(own.some(t => t.file === file)).toBe(true);
+    }
+    expect(lines([...whole, ...own]).sort()).toEqual(lines(listed).sort());
+    // That job runs the desktop Chromium project; a test of these files in any
+    // other project would be one nobody runs.
+    expect(own.filter(t => !t.line.startsWith('[chromium]'))).toEqual([]);
+  });
+
+  test('coverage fails on an accessibility test not run, or run twice', () => {
+    const own = listed.filter(t => OWN_JOB_SPECS.includes(t.file));
+    const shards = lines(whole);
+    const all = lines(listed);
+    expect(checkCoverage(listed, all)).toEqual({
+      missing: [],
+      extra: [],
+      repeated: [],
+    });
+    // The job gone, one test of it gone, and one a shard ran as well.
+    expect(checkCoverage(listed, shards).missing).toHaveLength(own.length);
+    const last = own[own.length - 1].line;
+    expect(
+      checkCoverage(
+        listed,
+        all.filter(l => l !== last)
+      ).missing
+    ).toEqual([last]);
+    expect(checkCoverage(listed, [...all, last]).repeated).toEqual([last]);
   });
 
   test('the shard count is the workflow matrix, and there is more than one', () => {

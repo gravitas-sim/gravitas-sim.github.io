@@ -1,6 +1,7 @@
 import { describe, test, expect, beforeAll } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
+import { OWN_JOB_SPECS } from '../tools/e2e-shards.mjs';
 
 // =============================================================================
 // The release gate, as a property of the workflow file
@@ -143,10 +144,43 @@ describe('the deploy job only runs behind the gate', () => {
     const download = coverage.steps.find(st =>
       (st.uses || '').includes('download-artifact')
     );
-    expect(download.with.pattern).toBe('blob-report-sources-*');
+    expect(download.with.pattern).toBe('blob-report-*');
     expect(gate.needs).toContain('e2e-coverage');
     const script = gate.steps.map(st => st.run || '').join('\n');
     expect(script).toMatch(/require e2e-coverage/);
+  });
+
+  test('the accessibility specs run in one job, and the coverage check needs its results', () => {
+    // The shards leave OWN_JOB_SPECS out, so this job is the only one that runs
+    // them. That is safe only while it runs each of them whole, hands its
+    // results over, and the coverage job waits for them.
+    const job = workflow.jobs.accessibility;
+    const parts = job.strategy.matrix.part;
+    expect(parts).toEqual(parts.map((_, i) => i + 1));
+    expect(job.strategy['fail-fast']).toBe(false);
+    const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'));
+    const ran = job.steps.flatMap(st => {
+      const script = (st.run || '').match(/^npm run (a11y:\S+)/)?.[1];
+      return script ? (scripts[script].match(/[\w.]+\.spec\.js/g) ?? []) : [];
+    });
+    expect(ran.sort()).toEqual([...OWN_JOB_SPECS].sort());
+
+    const uploads = job.steps.filter(st =>
+      String(st.with?.name ?? '').startsWith('blob-report-')
+    );
+    expect(uploads).toHaveLength(OWN_JOB_SPECS.length);
+    for (const upload of uploads) {
+      expect(upload.with['if-no-files-found']).toBe('error');
+      expect(String(upload.if)).toContain('!cancelled()');
+    }
+    // Both reports are merged from one folder, so their names must differ.
+    const names = job.steps
+      .map(st => st.env?.PLAYWRIGHT_BLOB_OUTPUT_NAME)
+      .filter(Boolean);
+    expect(new Set(names).size).toBe(OWN_JOB_SPECS.length);
+
+    expect(workflow.jobs['e2e-coverage'].needs).toContain('accessibility');
+    expect(gate.needs).toContain('accessibility');
   });
 
   test('a shard that produces no report is not a shard that passed', () => {
@@ -177,7 +211,7 @@ describe('the deploy job only runs behind the gate', () => {
     const download = report.steps.find(st =>
       (st.uses || '').includes('download-artifact')
     );
-    expect(download.with.pattern).toBe('blob-report-sources-*');
+    expect(download.with.pattern).toBe('blob-report-*');
   });
 
   test('each shard uploads under its own name', () => {
