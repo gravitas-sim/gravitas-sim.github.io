@@ -296,7 +296,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
           return {
             level: 'ok',
             message:
-              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 25.016 with 0.005: no star was seen there, so it is an extrapolation and less sure. Z1 is the one that goes with measurements, which are made through the air, and it is the zero point at airmass 1 that the calibration equation uses.',
+              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 25.016 with 0.005: no star was seen there, so it is an extrapolation and less sure. Z1 is the one that goes with measurements, which are made through the air.',
           };
         }
         return {
