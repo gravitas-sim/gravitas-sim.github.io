@@ -244,7 +244,7 @@ export const EN_OPENING = {
   'inv.finish.summary':
     'You have opened <strong>{visited} of {steps}</strong> steps and answered <strong>{answered} of {graded}</strong> questions.',
   'inv.finish.note':
-    'A report is only needed if you are submitting this for credit. If you are here for your own interest, you can simply close the panel: your progress is saved either way.',
+    'A report is only needed to submit this for credit. Otherwise, close the investigation: your progress is saved either way.',
   'inv.finish.name': 'Your name, as it should appear on the report',
   'inv.finish.namePh': 'e.g. Ada Lovelace',
   'inv.finish.nameErr': 'Enter a name so the report can be attributed to you.',

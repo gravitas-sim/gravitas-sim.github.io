@@ -240,7 +240,7 @@ export const ES_OPENING = {
   'inv.finish.summary':
     'Has abierto <strong>{visited} de {steps}</strong> pasos y has respondido <strong>{answered} de {graded}</strong> preguntas.',
   'inv.finish.note':
-    'Solo necesitas un informe si vas a entregar esto para una calificación. Si estás aquí por tu propio interés, puedes cerrar el panel: tu progreso se guarda de todos modos.',
+    'Solo necesitas un informe para entregar esto con calificación. Si no, cierra la investigación: tu progreso se guarda de todos modos.',
   'inv.finish.name': 'Tu nombre, tal como debe aparecer en el informe',
   'inv.finish.namePh': 'p. ej., Ada Lovelace',
   'inv.finish.nameErr':

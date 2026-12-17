@@ -80,9 +80,8 @@ export const EN_COURSEHOME = {
   'courseHome.keep': 'Save to my collection',
   'courseHome.keep.done':
     'Saved on this device. It is in the Library and in My work.',
-  'courseHome.keep.dropped': 'Removed from your collection.',
-  'courseHome.keep.failed':
-    'This browser could not save that. Free some room, then try again.',
+  'courseHome.keep.dropped': 'Removed.',
+  'courseHome.keep.failed': 'Could not save. Free some room.',
   'courseHome.week': 'Open as a first week on Home',
   'courseHome.made':
     'Version {version} of this course, made with Gravitas platform {platform}.',

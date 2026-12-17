@@ -83,9 +83,8 @@ export const ES_COURSEHOME = {
   'courseHome.keep': 'Guardar en mi colección',
   'courseHome.keep.done':
     'Guardada en este dispositivo. Está en la Biblioteca y en Mi trabajo.',
-  'courseHome.keep.dropped': 'Quitada de tu colección.',
-  'courseHome.keep.failed':
-    'Este navegador no pudo guardarla. Libera espacio e inténtalo de nuevo.',
+  'courseHome.keep.dropped': 'Quitada.',
+  'courseHome.keep.failed': 'No se pudo guardar. Libera espacio.',
   'courseHome.week': 'Abrir como primera semana en el inicio',
   'courseHome.made':
     'Versión {version} de este curso, hecha con la plataforma {platform} de Gravitas.',

@@ -58,7 +58,8 @@
         "rest:binarySweep.keep",
         "rest:gwW.action.capture",
         "rest:stelE.action.capture",
-        "rest:stelW.action.capture"
+        "rest:stelW.action.capture",
+        "catalog:cat.error.storage"
       ]
     },
     {
@@ -88,13 +89,7 @@
       "esHas": "quit",
       "enNot": "stop keeping|saved items|\\bdrop\\b",
       "esNot": "dejar de conservar|elementos guardados",
-      "keys": [
-        "library:lib.collections.remove",
-        "library:lib.collections.drop",
-        "library:lib.collections.dropShort",
-        "library:lib.save.removed",
-        "courseHome:courseHome.keep.dropped"
-      ]
+      "keys": ["library:lib.collections.remove", "library:lib.save.removed"]
     },
     {
       "id": "download-document",
@@ -168,8 +163,7 @@
         "rest:nb.source.sandbox-reading",
         "studio:studio.system3d.summary",
         "opening:inv.explore.keepHint",
-        "opening:inv.explore.kept",
-        "teaching:teach.pattern.inquiry.text"
+        "opening:inv.explore.kept"
       ]
     },
     {
@@ -188,7 +182,10 @@
         "opening:inv.reflect.note",
         "report:rp.writtenV",
         "report:rp.tokenNote",
-        "remix:remix.notice.opened"
+        "remix:remix.notice.opened",
+        "missionLabGuides:gd.ml-orbit.explain.ok",
+        "missionLabGuides:gd.ml-window.explain.ok",
+        "missionLabGuides:gd.ml-cruise.explain.ok"
       ]
     },
     {
