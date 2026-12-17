@@ -5,7 +5,7 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
   objectives: [
     'Decir cuál de dos cúmulos es más viejo por dónde sus estrellas dejan la secuencia principal',
     'Decir que una estrella al doble de distancia se ve cuatro veces más débil, y que el módulo de distancia es el mismo desplazamiento para todas las estrellas de un cúmulo',
-    'Leer la edad y la distancia que da un ajuste de isocronas, con el intervalo que declara',
+    'Leer la edad y la distancia que da un ajuste de isócronas, con el intervalo que declara',
     'Decir que el intervalo depende de la metalicidad y el enrojecimiento supuestos, y que cambiar la metalicidad mueve la edad muchas veces su ancho',
     'Decir qué significa una metalicidad de −0,5, y que las mismas estrellas dan otra edad y otra distancia cuando se supone otra metalicidad',
     'Decir por qué la diferencia entre las edades de dos cúmulos, ajustados igual, es más estable que cada edad',
@@ -86,7 +86,7 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
         'Cuánto se dispersaría la edad ajustada si se generara otra vez un cúmulo del mismo tipo y se ajustara igual, con todos los supuestos ciertos; unos dos de cada tres intervalos así contienen la edad verdadera',
         'Que la edad del cúmulo está seguro dentro de él',
         'Que la metalicidad se conoce con esa precisión',
-        'Que los modelos de isocronas son exactos',
+        'Que los modelos de isócronas son exactos',
       ],
       misconceptions: [
         {

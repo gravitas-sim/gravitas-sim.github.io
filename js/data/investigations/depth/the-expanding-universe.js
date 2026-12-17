@@ -30,7 +30,7 @@ export default {
       tolerance: 0.05,
       hints: ['977.8 ÷ 424.'],
       worked:
-        '977.8 ÷ 423.9 = 2.31 billion years: an age of the universe younger than the Earth, which Hubble’s contemporaries noticed. With 66.3 the same estimate is 14.7 billion years. A slope that was too large made a universe that was too young.',
+        '977.8 ÷ 424 = 2.31 billion years: an age of the universe younger than the Earth, which Hubble’s contemporaries noticed. With 66.3 the same estimate is 14.7 billion years. A slope that was too large made a universe that was too young.',
       feedback: {
         close: 'Close. Divide 977.8 by the slope.',
         'wrong-order-of-magnitude':

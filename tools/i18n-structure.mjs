@@ -17,6 +17,8 @@
 //   extra     a key the Spanish has and the English step does not
 //   markup    the multiset of tags or glossary marks differs, so the Spanish
 //             may carry an input, a link or a term the English does not
+//   feedback  a numeric-feedback text the English step authors and the Spanish
+//             step lacks (the student would read English after a wrong number)
 //   untranslated  words in the English step with no Spanish counterpart
 //
 //   node tools/i18n-structure.mjs                 print the summary
@@ -138,6 +140,12 @@ export function diffStep(en, es) {
       add('machinery', at, `${e} -> ${s}`);
   };
   walk(en, es, '', '');
+  // Numeric feedback is what a student reads after a wrong number. A step that
+  // authors it in English and has no Spanish counterpart would show English.
+  if (en?.feedback && typeof en.feedback === 'object')
+    for (const [k, v] of Object.entries(en.feedback))
+      if (typeof v === 'string' && v && !es?.feedback?.[k])
+        add('feedback', `.feedback.${k}`, 'authored feedback, no Spanish');
   return { diffs: out, untranslated, words, gaps };
 }
 

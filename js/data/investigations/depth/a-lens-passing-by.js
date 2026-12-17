@@ -257,7 +257,7 @@ export default {
       depth: 'advanced',
       type: 'read',
       title: 'What the event was made from',
-      body: `The synthetic event was made with a crossing time of <strong>25 days</strong>, a closest approach of 0.15 Einstein radii and a source share of 0.6. The free fit gave 25.2 ± 0.7 days, which recovers the crossing time within its error bar. The no-blend fit gave 17.4 ± 0.06 days: about eight days short, a confident wrong answer whose small error bar covers only the noise. A real event has no such answer to check against, which is why the chi-square and the assumption matter. This was a model curve with synthetic noise, so what it shows is how the fit behaves when the truth is known, not a result about any real star.`,
+      body: `The synthetic event was made with a crossing time of <strong>25 days</strong>, a closest approach of 0.15 Einstein radii and a source share of 0.6. The free fit gave 25.17 ± 0.65 days, which recovers the crossing time within its error bar. The no-blend fit gave 17.408 ± 0.064 days: about eight days short, a confident wrong answer whose small error bar covers only the noise. A real event has no such answer to check against, which is why the chi-square and the assumption matter. This was a model curve with synthetic noise, so what it shows is how the fit behaves when the truth is known, not a result about any real star.`,
       tool: LM(EVENT_GRID, { presets: false, rows: ['HeldTE', 'FreeTE'] }),
     },
     {

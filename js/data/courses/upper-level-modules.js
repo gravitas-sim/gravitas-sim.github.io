@@ -784,7 +784,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['exo'],
           needs: ['radial-velocity'],
           pin: {
-            fp: 'c95ec763',
+            fp: 'e4febf07',
             n: 7,
           },
         },

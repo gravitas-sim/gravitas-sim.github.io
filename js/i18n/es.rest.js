@@ -2111,7 +2111,7 @@ export const ES_REST = {
     'Encendido, y no suena nada. Es lo normal: el sonido está permitido, no iniciado.',
   'sound.state.long.playing': 'Encendido, y ahora mismo suena algo.',
   'sound.permission':
-    'Encender el sonido da permiso a la página para producirlo. No significa que algo esté sonando: el simulador está en silencio cuando nada orbita, y el laboratorio solo suena cuando se lo pides.',
+    'Encender el sonido da permiso a la página para producirlo. No significa que algo esté sonando: la simulación libre está en silencio cuando nada orbita, y el laboratorio solo suena cuando se lo pides.',
   'sound.turnOn': 'Encender el sonido',
   'sound.turnOff': 'Apagar el sonido',
   'sound.row.mode': 'Modo',

@@ -8,7 +8,7 @@ export default {
         'El tiempo 1 ÷ H₀ para la pendiente de Hubble, en miles de millones de años',
       hints: ['977,8 ÷ 424.'],
       worked:
-        '977,8 ÷ 423,9 = 2,31 miles de millones de años: una edad del universo menor que la de la Tierra, algo que notaron los contemporáneos de Hubble. Con 66,3 la misma estimación es de 14,7 miles de millones de años. Una pendiente demasiado grande daba un universo demasiado joven.',
+        '977,8 ÷ 424 = 2,31 miles de millones de años: una edad del universo menor que la de la Tierra, algo que notaron los contemporáneos de Hubble. Con 66,3 la misma estimación es de 14,7 miles de millones de años. Una pendiente demasiado grande daba un universo demasiado joven.',
       feedback: {
         close: 'Casi. Divide 977,8 entre la pendiente.',
         'wrong-order-of-magnitude':

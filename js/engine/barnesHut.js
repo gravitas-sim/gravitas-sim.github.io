@@ -126,7 +126,15 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   const dx = node.comx - tx;
   const dy = node.comy - ty;
   let distSq = dx * dx + dy * dy;
-  if (distSq === 0) return [0, 0, 0];
+  const r2 = distSq;
+  if (distSq === 0)
+    return [
+      0,
+      0,
+      !node.children && minDistSq > 0
+        ? (-1.5 * G * node.mass) / Math.sqrt(minDistSq)
+        : 0,
+    ];
   if (distSq < minDistSq) distSq = minDistSq;
   const dist = Math.sqrt(distSq);
   const size = Math.max(node.w, node.h);
@@ -137,7 +145,12 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   if (!node.children || (size / dist < theta && !holdsSelf)) {
     const inv = 1 / dist;
     const amag = (G * node.mass) / distSq;
-    const phi = -(G * node.mass) / dist; // Potential per unit mass
+    // Potential per unit mass: the one whose slope is the softened force, so
+    // inside R (distSq was raised to R^2) it is -G M (3 - r^2/R^2) / (2 R).
+    const phi =
+      r2 < distSq
+        ? (-G * node.mass * (3 - r2 / distSq)) / (2 * dist)
+        : -(G * node.mass) / dist;
     return [amag * dx * inv, amag * dy * inv, phi];
   }
 

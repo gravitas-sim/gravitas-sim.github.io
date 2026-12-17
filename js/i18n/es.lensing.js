@@ -156,8 +156,8 @@ export const ES_LENSING = {
     'Una de tus lentes tiene las proporciones correctas pero es demasiado grande. El tamaño del patrón lo fija el radio de Einstein, que depende de la masa y de la distancia.',
   'lessonFn.aboutAMilliarcsecondAt4Kiloparsecs178':
     'Alrededor de un milisegundo de arco: a 4 kiloparsecs son solo 4 unidades astronómicas. La imagen convencional no resuelve el anillo, así que una estrella suele actuar como lente cambiando el brillo.',
-  'lessonFn.aRingOfTwoThirdsOf231':
-    'Un anillo de dos tercios de segundo de arco, de 3 kiloparsecs de ancho en la lente, queda bien dentro de lo que resuelve el Telescopio Espacial Hubble. Una galaxia tiene mil millones de veces la masa de la estrella, y su anillo es seiscientas veces mayor en el cielo.',
+  'lessonFn.aRingOfTwoThirdsOf253':
+    'Un anillo de dos tercios de segundo de arco, de 3 kiloparsecs de radio (6 de ancho) en la lente, queda bien dentro de lo que resuelve el Telescopio Espacial Hubble. Una galaxia tiene cien mil millones de veces la masa de la estrella, y su anillo es seiscientas veces mayor en el cielo.',
   'lessonFn.about2510SolarMasses233':
     'Unas 2,5 × 10¹¹ masas solares. El anillo crece como la raíz cuadrada de la masa, así que un anillo 1,6 veces mayor (1,0 frente a 0,64) contiene 2,5 veces la masa. Un anillo es una escala en el cielo para una masa, medida sin saber de qué está hecha.',
   'lessonFn.bothSetsWereTakenWithAn110':

@@ -72,7 +72,7 @@ export default {
     },
     'the-truth-of-the-event': {
       title: 'De qué estaba hecho el suceso',
-      body: 'El suceso sintético se hizo con un tiempo de cruce de <strong>25 días</strong>, un máximo acercamiento de 0,15 radios de Einstein y una parte de la fuente de 0,6. El ajuste libre dio 25,2 ± 0,7 días, que recupera el tiempo de cruce dentro de su barra de error. El ajuste sin mezcla dio 17,4 ± 0,06 días: unos ocho días de menos, una respuesta equivocada y segura de sí cuya pequeña barra de error cubre solo el ruido. Un suceso real no tiene una respuesta con la que comprobar, y por eso importan el chi cuadrado y el supuesto. Esto fue una curva modelo con ruido sintético, así que muestra cómo se comporta el ajuste cuando se conoce la verdad, no un resultado sobre ninguna estrella real.',
+      body: 'El suceso sintético se hizo con un tiempo de cruce de <strong>25 días</strong>, un máximo acercamiento de 0,15 radios de Einstein y una parte de la fuente de 0,6. El ajuste libre dio 25,17 ± 0,65 días, que recupera el tiempo de cruce dentro de su barra de error. El ajuste sin mezcla dio 17,408 ± 0,064 días: unos ocho días de menos, una respuesta equivocada y segura de sí cuya pequeña barra de error cubre solo el ruido. Un suceso real no tiene una respuesta con la que comprobar, y por eso importan el chi cuadrado y el supuesto. Esto fue una curva modelo con ruido sintético, así que muestra cómo se comporta el ajuste cuando se conoce la verdad, no un resultado sobre ninguna estrella real.',
     },
     'what-would-settle-the-blend': {
       title: '¿Qué resolvería la mezcla?',

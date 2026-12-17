@@ -316,7 +316,7 @@ export const PLANET_OR_NOT_DEEPER = {
         {
           id: 'not-zero',
           option: 0,
-          say: 'An offset of 0.17 pixels is 2 sigma, not 3.44; the uncertainty of the position is about 0.09 pixels, so an offset this small is not a rejection.',
+          say: 'The offset is about 2 sigma, not 3.44: the uncertainty of the position is not small beside it, so an offset this small is not a rejection.',
         },
       ],
       tool: VET({ candidate: 6 }),
@@ -343,12 +343,12 @@ export const PLANET_OR_NOT_DEEPER = {
         'The odd-even line says how large a difference it could have seen. Is 20 percent of the depth bigger than that?',
       ],
       because:
-        'Undecided. The odd-even test passed because the two depths happened to agree within noise, but the panel says it could only have seen a difference of about 37 percent of the depth; the true difference is 20 percent, which it could not see. The second eclipse test could not decide. No test failed and the passes are weak: the report is that the data cannot decide.',
+        'Undecided. The odd-even test passed because the two depths happened to agree within noise, but the panel says it could only have seen a large difference; the true difference is 20 percent, which it could not see. The second eclipse test could not decide. No test failed and the passes are weak: the report is that the data cannot decide.',
       misconceptions: [
         {
           id: 'one-pass',
           option: 0,
-          say: 'The pass is real, but it says only that no difference larger than about 37 percent of the depth is there. A 20 percent difference passes this test often at this noise.',
+          say: 'The pass is real, but it says only that no difference larger than the test could see is there. A 20 percent difference passes this test often at this noise.',
         },
       ],
       tool: VET({ candidate: 7 }),
@@ -381,7 +381,7 @@ export const PLANET_OR_NOT_DEEPER = {
         return {
           level: 'error',
           message:
-            'Choose candidate H and read the odd and even depths line: it could see a difference of 0.43 percent, about 37 percent of the depth.',
+            'Choose candidate H and read the odd and even depths line: it gives the smallest difference the test could see, and the answer is that difference as a percent of the depth.',
         };
       },
       tool: VET({ candidate: 7 }),
@@ -765,7 +765,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
           say: 'G pasa todas las pruebas y es una mezcla. Aprobar significa que no se halló nada que la prueba pudiera ver, y esta mezcla está por debajo de lo que las imágenes pueden ver.',
         },
         {
-          say: 'Un desplazamiento de 0,17 píxeles es 2 sigma, no 3,44; la incertidumbre de la posición es de unos 0,09 píxeles, así que un desplazamiento tan pequeño no es un rechazo.',
+          say: 'El desplazamiento es de unas 2 sigma, no 3,44: la incertidumbre de la posición no es pequeña junto a él, así que un desplazamiento tan pequeño no es un rechazo.',
         },
       ],
     },
@@ -783,10 +783,10 @@ export const PLANET_OR_NOT_DEEPER_ES = {
         'La línea impar-par dice cuán grande una diferencia podía haber visto. ¿Es el 20 por ciento de la profundidad mayor que eso?',
       ],
       because:
-        'Sin decidir. La prueba impar-par se aprobó porque las dos profundidades coincidieron dentro del ruido, pero el panel dice que solo podía haber visto una diferencia de un 37 por ciento de la profundidad; la diferencia real es del 20 por ciento, que no podía ver. La prueba del segundo eclipse no pudo decidir. Ninguna prueba suspendió y las aprobaciones son débiles: el informe es que los datos no pueden decidir.',
+        'Sin decidir. La prueba impar-par se aprobó porque las dos profundidades coincidieron dentro del ruido, pero el panel dice que solo podía haber visto una diferencia grande; la diferencia real es del 20 por ciento, que no podía ver. La prueba del segundo eclipse no pudo decidir. Ninguna prueba suspendió y las aprobaciones son débiles: el informe es que los datos no pueden decidir.',
       misconceptions: [
         {
-          say: 'La aprobación es real, pero solo dice que no hay una diferencia mayor que un 37 por ciento de la profundidad. Una diferencia del 20 por ciento pasa a menudo esta prueba con este ruido.',
+          say: 'La aprobación es real, pero solo dice que no hay una diferencia mayor que la que la prueba podía ver. Una diferencia del 20 por ciento pasa a menudo esta prueba con este ruido.',
         },
       ],
     },
