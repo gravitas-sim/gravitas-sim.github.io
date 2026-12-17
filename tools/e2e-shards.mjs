@@ -28,12 +28,17 @@
 // test at a time - because a shard's wall time is not its sum divided by two
 // when a seven-minute test starts last.
 //
+// Two specs are left out of the split, because CI's accessibility job runs them
+// (OWN_JOB_SPECS below). They are left out of the PLAN only: `verify` still holds
+// the merged results, that job's included, to the whole listing.
+//
 // Three checks stand between the plan and a silent gap:
 //
 //   each shard asks Playwright which tests its list selects and refuses to run
 //   unless that is exactly the tests it planned (`plan`);
-//   the coverage job merges every shard's results and fails unless each listed
-//   test appears in them exactly once (`verify`);
+//   the coverage job merges the results of every shard and of the accessibility
+//   job, and fails unless each listed test appears in them exactly once
+//   (`verify`);
 //   tests/shardInventory.test.js proves the plan partitions the listing.
 //
 //   node tools/e2e-shards.mjs plan --of 12 --shard 3 --out shard-tests.txt
@@ -53,6 +58,29 @@ export const TIMINGS_FILE = path.join(REPO, 'tools', 'e2e-timings.json');
 
 /** Workers per shard: what playwright.config.js gives CI. */
 export const WORKERS = 2;
+
+/**
+ * The specs CI's accessibility job runs, which the shards therefore do not.
+ *
+ * Named by file, so a test added to one of them is expected of that job from the
+ * commit that adds it. Nothing is excused by being here: the coverage job fails
+ * when one of their tests is missing from the merged results, and when a shard
+ * ran it as well. tests/releaseWorkflow.test.js holds the job to this list.
+ */
+export const OWN_JOB_SPECS = [
+  'accessibility.spec.js',
+  'accessibilityManual.spec.js',
+];
+
+/**
+ * The listed tests the shards split between them.
+ *
+ * @param {Array<{file: string}>} listed - `parseListing` output
+ * @returns {Array<object>} Those whose file has no job of its own
+ */
+export function shardedTests(listed) {
+  return listed.filter(t => !OWN_JOB_SPECS.includes(t.file));
+}
 
 /** One test line of `--reporter=list --list`, which is also `--test-list`'s format. */
 const LISTED = /^\s*\[([^\]]+)\] › (\S+?):(\d+):(\d+) › (.+)$/;
@@ -351,7 +379,7 @@ function main(argv) {
     const { missing, extra, repeated } = checkCoverage(listed, ran);
     if (missing.length || extra.length || repeated.length) {
       console.error(
-        `The shards did not run the suite once: ${missing.length} listed tests missing, ${extra.length} not in the listing, ${repeated.length} run more than once.`
+        `The shards and the accessibility job did not run the suite once: ${missing.length} listed tests missing, ${extra.length} not in the listing, ${repeated.length} run more than once.`
       );
       for (const l of missing.slice(0, 30)) console.error(`  missing:  ${l}`);
       for (const l of extra.slice(0, 30)) console.error(`  extra:    ${l}`);
@@ -368,7 +396,8 @@ function main(argv) {
     console.error('Say how many shards: --of <n>.');
     return 2;
   }
-  const { shards, spans } = planShards(listed, readTimings(), count, {
+  const planned = shardedTests(listed);
+  const { shards, spans } = planShards(planned, readTimings(), count, {
     serial,
   });
   const digest = planDigest(shards);
@@ -380,7 +409,9 @@ function main(argv) {
         `shard ${String(k + 1).padStart(2)}: ${String(s.length).padStart(4)} tests, ${minutes(spans[k])} min predicted${est ? ` (${est} estimated)` : ''}`
       );
     });
-    console.log(`plan ${digest}, ${listed.length} tests`);
+    console.log(
+      `plan ${digest}, ${planned.length} tests (${listed.length - planned.length} more in the accessibility job)`
+    );
     return 0;
   }
 
@@ -409,7 +440,7 @@ function main(argv) {
       return 1;
     }
     console.log(
-      `Shard ${shard} of ${count}: ${mine.length} of ${listed.length} tests, ${minutes(spans[shard - 1])} min predicted (plan ${digest}; slowest shard ${minutes(Math.max(...spans))}).`
+      `Shard ${shard} of ${count}: ${mine.length} of ${planned.length} tests, ${minutes(spans[shard - 1])} min predicted (plan ${digest}; slowest shard ${minutes(Math.max(...spans))}).`
     );
     return 0;
   }

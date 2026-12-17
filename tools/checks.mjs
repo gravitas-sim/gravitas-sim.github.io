@@ -1073,10 +1073,10 @@ export const CI_EQUIVALENTS = {
   'npm run docs:check:build': 'docs-full',
   'node tools/check-links.mjs --root dist': 'links-dist',
   'node tools/validate-citation.mjs': 'citation',
-  // The accessibility job runs two specs that are already inside the full
-  // browser suite the gate runs, so `e2e-sources` covers them. Kept as its own
-  // CI job because it uploads its own report and can fail independently;
-  // recorded here so the equivalence is a decision rather than a gap.
+  // The accessibility job runs two specs of the browser suite. The gate runs the
+  // suite whole, so `e2e-sources` covers them there. In CI that job is the only
+  // one that runs them (OWN_JOB_SPECS in tools/e2e-shards.mjs), and the coverage
+  // job fails unless every one of their tests is in its results.
   // Development CI runs the permissive form and the gate runs `author:strict`.
   // Same checker over the same lessons; the gate additionally fails on
   // warnings. See the `author` entry for why the two differ.
@@ -1087,6 +1087,7 @@ export const CI_EQUIVALENTS = {
   'npm run a11y:axe -- --shard=${{ matrix.part }}/${{ strategy.job-total }}':
     'e2e-sources',
   'npm run a11y:manual': 'e2e-sources',
+  'npm run a11y:manual -- --reporter=github,blob,list': 'e2e-sources',
   // Sharded in CI, whole in the gate. Each shard plans its part of the suite
   // and runs it (tools/e2e-shards.mjs), and the coverage job checks the parts
   // add up to the whole - which the gate has by running the whole.
