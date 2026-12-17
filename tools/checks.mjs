@@ -827,6 +827,22 @@ export const CHECKS = [
     ci: 'checks',
     group: 'generated',
   },
+  // The stored engine runs (tests/fixtures/dynamics/engine-runs.json) record
+  // the digest of what they were run from: js/engine, the harness, the
+  // starting points and the generator. This compares that digest with the
+  // tree and replays nothing. The table went stale at #802 and nothing said
+  // so until a review did. A change to those inputs is followed by
+  // `node tools/dynamics-runs.mjs --write` on Node 22 (about twenty minutes on
+  // four cores), compared seed by seed, and stopped if any stored value moves.
+  {
+    id: 'engine-runs',
+    label: 'the stored engine runs match the engine',
+    command: ['node', 'tools/dynamics-runs.mjs', '--check'],
+    tier: 'quick',
+    ci: null,
+    why: 'CI runs the same comparison inside npm test (tests/dynamicsResults.test.js, "the table was written from the inputs as they stand"), so a workflow step would repeat it (D-R4-T4-CI-56)',
+    group: 'generated',
+  },
   // The counts that cost a test run to measure: how many jest tests there are,
   // how many browser tests, what a visitor downloads.
   //
