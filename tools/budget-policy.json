@@ -12,32 +12,32 @@
   ],
   "workflowCeilings": {
     "note": "PROPOSAL. Each value is today's ceiling, unchanged: classifying them as workflow ceilings moves nothing.",
-    "initialKb": 801.1,
+    "initialKb": 784.5,
     "deferredCoreKb": 1985.8,
     "routes": {
       "front-door": {
-        "kb": 2096.5,
-        "requests": 124
+        "kb": 2025.5,
+        "requests": 113
       },
       "sandbox": {
-        "kb": 2096.5,
-        "requests": 124
+        "kb": 2025.5,
+        "requests": 113
       },
       "kepler": {
-        "kb": 2655.9,
-        "requests": 157
+        "kb": 2524.7,
+        "requests": 138
       },
       "transit": {
-        "kb": 2661.0,
-        "requests": 157
+        "kb": 2529.8,
+        "requests": 138
       },
       "power-law": {
-        "kb": 2621.2,
-        "requests": 157
+        "kb": 2506.0,
+        "requests": 143
       },
       "largest-lesson": {
-        "kb": 3116.3,
-        "requests": 169
+        "kb": 2992.3,
+        "requests": 152
       },
       "observatory": "the Observatory with one observation open: read from tools/route-budgets.json"
     }

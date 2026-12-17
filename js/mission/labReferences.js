@@ -16,7 +16,7 @@
 // both tables into their documents (MISSION.md, MISSION_LAB.md).
 // =============================================================================
 
-import { PACK, DATA } from '../data/ephemeris/solarSystem2025.js';
+import { pack } from './labPack.js';
 import { CHECK } from '../data/ephemeris/solarSystem2025Check.js';
 import { toElements } from '../lab3d/elements.js';
 import { BODIES } from './bodies.js';
@@ -48,7 +48,8 @@ const measure = (name, value, expected, tolerance, unit = '') => ({
 
 let cached = null;
 /** The pack, decoded once. */
-export const ephemeris = () => (cached ??= createEphemeris(PACK, DATA));
+export const ephemeris = () =>
+  (cached ??= createEphemeris(pack().pack, pack().data));
 
 export const LAB_CASES = [
   {
@@ -61,7 +62,7 @@ export const LAB_CASES = [
     run() {
       const eph = ephemeris();
       const out = [];
-      for (const b of PACK.bodies) {
+      for (const b of pack().pack.bodies) {
         let pos = 0;
         let vel = 0;
         for (const r of checkRows(CHECK, b.id)) {
@@ -88,10 +89,10 @@ export const LAB_CASES = [
     why: 'Each segment is fitted on its own, so a seam could jump. The jump must be inside the body’s stated error, twice over (one error from each side).',
     run() {
       const out = [];
-      for (const b of PACK.bodies) {
+      for (const b of pack().pack.bodies) {
         let pos = 0;
         let vel = 0;
-        const { startJd, stopJd } = PACK.range;
+        const { startJd, stopJd } = pack().pack.range;
         for (let k = 1; k < b.segments - 1; k++) {
           const t = startJd + k * b.segmentDays;
           const before = ephemeris().stateAt(b.id, t - 1e-9);
@@ -131,7 +132,7 @@ export const LAB_CASES = [
     why: 'The dataset’s osculating orbit at 2025-01-01 is not the mean orbit: planets perturb each other by a few thousandths of a degree and a few parts in ten thousand of the axis. 0.02° and 0.2% are that with room, and would catch a wrong frame (the equator is 23.4° away) or a wrong unit at once. Jupiter’s axis is the system barycenter’s, perturbed by Saturn by about 0.5%, so its bound is 1%.',
     run() {
       const eph = ephemeris();
-      const jd = PACK.range.startJd;
+      const jd = pack().pack.range.startJd;
       const out = [];
       for (const [id, inc, a, tolA] of [
         ['venus', 3.39467605, 0.72333566, 0.002],

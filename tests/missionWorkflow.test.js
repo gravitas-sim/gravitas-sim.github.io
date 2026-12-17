@@ -15,6 +15,7 @@
 import { describe, test, expect, jest } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
+import '../tools/mission-pack.mjs';
 import { evaluate, load } from './fixtures/mission-lab-ii/legs.mjs';
 import {
   LEDGER_ROWS,
