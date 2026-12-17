@@ -68,7 +68,7 @@ export const WHAT_IS_IT_MADE_OF = {
     ),
     'what-the-density-says': gone(
       'what-this-density-needs',
-      'Read the line What the density says and say what the bulk density of 0.36 g/cm³ can tell you about what the planet is made of, which of four options.',
+      'Read the line What the density says and say what a bulk density of 0.36 g/cm³ tells you about what the planet is made of, which of four options.',
       'Lee la línea Lo que dice la densidad y di qué puede decir sobre de qué está hecho el planeta la densidad media de 0,36 g/cm³, entre cuatro opciones.'
     ),
   },
@@ -237,7 +237,7 @@ export const WHAT_IS_IT_MADE_OF = {
         {
           id: 'ice',
           option: 2,
-          say: 'Water ice is about 0.92 g/cm³ before any squeezing and this planet is 0.365: ice cannot be this light. Near 1.3, as Jupiter and Uranus are, water and hydrogen and helium can give the same density; here they cannot.',
+          say: 'Water ice is about 0.92 g/cm³ before any squeezing and this planet is 0.365: ice cannot be this light.',
         },
       ],
       tool: MR(),
@@ -496,7 +496,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
           say: 'La densidad dice que el hidrógeno y el helio son casi todo el volumen, no que no haya nada más: un núcleo pesado bajo una envoltura mayor da la misma densidad media.',
         },
         {
-          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero. Cerca de 1,3, como Júpiter y Urano, el agua y el hidrógeno y el helio pueden dar la misma densidad; aquí no.',
+          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero.',
         },
       ],
     },
@@ -753,7 +753,7 @@ const CONTENT = {
       },
       {
         heading: 'A density is a hint, not a composition',
-        body: 'Below 1.8 g/cm³ is volatile-rich by convention. Water ice is about 0.92 g/cm³ before any squeezing, so a density of 0.365 needs a large envelope of hydrogen and helium; near 1.3 g/cm³, where Jupiter and Uranus are, density cannot tell hydrogen and helium from water ice. No composition curve is drawn: none was supplied.',
+        body: 'Below 1.8 g/cm³ is volatile-rich by convention. Water ice is about 0.92 g/cm³ before any squeezing, so 0.365 needs a large envelope of hydrogen and helium; near 1.3, where Jupiter and Uranus are, a density cannot tell them from water ice. No composition curve is drawn: none was supplied.',
       },
     ],
     features: [
@@ -791,7 +791,7 @@ const CONTENT = {
       {
         claim: 'A low density means nothing but hydrogen and helium.',
         response:
-          'At 0.365 g/cm³ water ice and rock are ruled out as the bulk, so hydrogen and helium dominate; how much heavy material is inside, a density alone cannot say.',
+          'At 0.365 g/cm³ water ice and rock are ruled out, so hydrogen and helium dominate; how much heavy material is inside, a density cannot say.',
       },
     ],
     teachingNotes: [

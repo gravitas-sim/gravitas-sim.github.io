@@ -99,7 +99,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
           say: 'La densidad dice que el hidrógeno y el helio son casi todo el volumen, no que no haya nada más: un núcleo pesado bajo una envoltura mayor da la misma densidad media.',
         },
         {
-          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero. Cerca de 1,3, como Júpiter y Urano, el agua y el hidrógeno y el helio pueden dar la misma densidad; aquí no.',
+          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero.',
         },
       ],
     },

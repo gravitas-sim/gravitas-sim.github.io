@@ -1523,7 +1523,7 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 901;
 - **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** bigger-star-prediction → move-the-star, whose-uncertainty, where-on-the-diagram, what-the-density-says, what-you-can-now-say → move-the-star.
+- **Prediction loops:** bigger-star-prediction → move-the-star, whose-uncertainty, where-on-the-diagram, what-this-density-needs, what-you-can-now-say → move-the-star.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:joint-fit`, control joint-fit/starRadius, measures the planet's radius, mass and bulk density from the stored joint fit of a synthetic hot Jupiter when the star's stated radius changes: radius and density move with the star, the mass does not, and the density's uncertainty carries the star's share, evidence `none`, covered by `e2e/jointLesson.spec.js`.

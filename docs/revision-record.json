@@ -5303,6 +5303,14 @@
           "was": "Set the stated stellar radius to 1.60 solar radii and read how far the stated star is from the transit, in sigma, and the planet’s density around that star.",
           "nowTitle": "Move the star until it fits",
           "nowKind": "measure"
+        },
+        {
+          "from": "what-the-density-says",
+          "to": "what-this-density-needs",
+          "release": "3.1",
+          "was": "Read the line What the density says and say what a bulk density of 0.36 g/cm³ tells you about what the planet is made of, which of four options.",
+          "nowTitle": "What the density says",
+          "nowKind": "question"
         }
       ],
       "retired": [],
@@ -5315,7 +5323,13 @@
       ],
       "removed": [],
       "reworded": ["whose-uncertainty"],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "the-stars-share-of-density",
+          "title": "The star’s share of the density",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

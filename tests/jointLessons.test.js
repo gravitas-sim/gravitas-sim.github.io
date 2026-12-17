@@ -161,7 +161,7 @@ describe('what a density of 0.365 can say', () => {
     // The line the step has the student read says the same, at this density.
     const line = MR_ROWS().find(r => /^What the density says/.test(r.label));
     expect(line.value).toMatch(/Water ice is about 0\.92 g\/cm3/);
-    expect(line.value).toMatch(/Jupiter and Uranus/);
+    expect(line.value).toMatch(/Jupiter, Uranus/);
   });
 
   test('the revised step has a new id, the old one is retired to it in both languages', () => {
