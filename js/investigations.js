@@ -35,6 +35,7 @@ import {
   storageKey,
   subtitleOf,
 } from './investigations/stepView.js';
+import { readNote } from './investigations/separatorHint.js';
 // The public readers of the saved record, as they were exported from here.
 export { getStudentName } from './investigations/progressSchema.js';
 import { getLocale, t, onLocaleChange } from './i18n/index.js';
@@ -768,13 +769,24 @@ function validateStep(step, id) {
     return planModule?.planVerdict(step, fieldValues(step, id)) ?? null;
   if (!step.validate) return null;
   try {
-    return (active.says ?? (v => v))(
+    const vals = fieldValues(step, id);
+    const said = (active.says ?? (v => v))(
       step.validate(
-        fieldValues(step, id),
+        vals,
         probeContext(),
         slots.field?.readings(responses, id, step)
       ) || null
     );
+    // An error over a number typed as one mark and three digits says how it was read.
+    const read = (step.fields || [])
+      .map(f => [f, readNote(vals[`${f.id}_text`], vals[f.id])])
+      .filter(([, n]) => n);
+    return said?.level === 'error' && read.length
+      ? {
+          ...said,
+          message: `${said.message} ${read.map(([f, n]) => `${f.label}: ${n}`).join(' ')}`,
+        }
+      : said;
   } catch (err) {
     console.warn(err);
     return null;
