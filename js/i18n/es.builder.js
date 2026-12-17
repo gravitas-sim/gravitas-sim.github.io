@@ -148,7 +148,7 @@ export const ES_BUILDER = {
   'builder.mine': 'Guardar en Mi trabajo',
   'builder.mine.saved': 'Se guardó {name} en Mi trabajo.',
   'builder.mine.failed':
-    'Este navegador no lo guardó. Libera espacio o guárdalo como archivo.',
+    'Este navegador no pudo guardarlo. Libera espacio o guárdalo como archivo.',
   'builder.mine.default': 'Mi sistema',
   'builder.file.saved': 'Se guardó {file}.',
 

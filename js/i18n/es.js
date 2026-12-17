@@ -230,7 +230,7 @@ export const ES = {
   'rail.screenshot': 'Captura',
   'rail.record': 'Grabar clip',
   'rail.record.stop': 'Parar grab.',
-  'capture.caption.sandbox': 'Zona de pruebas de Gravitas',
+  'capture.caption.sandbox': 'Simulación libre de Gravitas',
   'capture.record.saved': 'Clip guardado: {s}, {mb} MB',
   'capture.record.cappedSize':
     'Clip guardado al alcanzar el límite de 80 MB: {mb} MB. Graba tramos más cortos para una secuencia más larga.',
@@ -315,8 +315,8 @@ export const ES = {
   'transport.scrubLive': 'En directo',
 
   // --- Front door ------------------------------------------------------------
-  'welcome.welcomeClose.hint': 'Cerrar y entrar en el laboratorio',
-  'welcome.welcomeClose.label': 'Cerrar y entrar en el laboratorio',
+  'welcome.welcomeClose.hint': 'Cerrar y entrar en la simulación libre',
+  'welcome.welcomeClose.label': 'Cerrar y entrar en la simulación libre',
 
   // --- Settings: dialog chrome -----------------------------------------------
   'settings.settingsCloseChip.hint':

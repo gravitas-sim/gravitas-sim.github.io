@@ -117,7 +117,7 @@ export const EN_OPENING = {
   'inv.run.go': 'Run {run}',
   'inv.run.change': 'Change {param}',
   'inv.run.running': 'Running {run}. The scene comes back after.',
-  'inv.run.done': 'Run {run} saved. {n} of {of} runs made.',
+  'inv.run.done': 'Run {run} kept. {n} of {of} runs made.',
   'inv.run.canceled': 'Run canceled. The scene is back as it was.',
   'inv.run.failed': 'The run did not finish. Try again.',
   'inv.run.none': 'There is no scene to run. Go back a step, then return.',
@@ -278,8 +278,8 @@ export const EN_OPENING = {
   'inv.card.loading': 'Loading…',
   'inv.card.review': 'Review investigation',
   'inv.card.start': 'Start investigation',
-  'inv.card.resume': 'Resume at step {n}',
-  'inv.card.complete': 'Complete',
+  'inv.card.resume': 'Continue at step {n}',
+  'inv.card.complete': 'Finished',
   'inv.card.seen': '{done} of {total} steps seen',
   'inv.card.report': 'Lab report',
   'inv.card.series': '{label}, investigation {index} of {of}',
@@ -287,7 +287,7 @@ export const EN_OPENING = {
   'failure.corrupt.body':
     'It has not been changed. Keep it, export a copy, or discard it once exported.',
   'failure.corrupt.keep': 'Keep it',
-  'failure.corrupt.export': 'Export a copy',
+  'failure.corrupt.export': 'Download a backup',
   'failure.corrupt.discard': 'Discard',
 
   // --- The browser's search and filters ---------------------------------------

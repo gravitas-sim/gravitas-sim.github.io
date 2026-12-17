@@ -128,7 +128,7 @@ export const ES_COURSE = {
   'course.kind.scenario': 'Simulación',
   'course.kind.dataset': 'Datos',
   'course.kind.reading': 'Lectura',
-  'course.kind.pack': 'Investigación del instructor',
+  'course.kind.pack': 'Investigación del docente',
   'course.kind.guide': 'Investigación de un laboratorio',
   'course.path.core': 'Principal',
   'course.path.intro': 'Introductorio',

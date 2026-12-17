@@ -49,13 +49,13 @@ export const ES_REPORT = {
   'rp.auto': 'Respuestas comprobadas automáticamente',
   'rp.autoV': '{right} de {total} correctas',
   'rp.written': 'Respuestas escritas',
-  'rp.writtenV': 'las corrige el profesor',
+  'rp.writtenV': 'las corrige el docente',
   'rp.code': 'Código de finalización',
   'rp.codeNote':
     'El código de finalización es una suma de comprobación de las respuestas anteriores. Cambia si se edita el informe, así que sirve para detectar alteraciones, pero se genera en el navegador y no prueba la autoría.',
   'rp.token': 'Código de entrega',
   'rp.tokenNote':
-    'Para el profesor. Suelta este PDF en la página de revisión de entregas, o copia el bloque de abajo y pégalo allí. Contiene las respuestas de este informe y nada más: ningún nombre aparte del de arriba, y ninguna prueba de autoría, que un navegador no puede dar.',
+    'Para el docente. Suelta este PDF en la página de revisión de entregas, o copia el bloque de abajo y pégalo allí. Contiene las respuestas de este informe y nada más: ningún nombre aparte del de arriba, y ninguna prueba de autoría, que un navegador no puede dar.',
   'rp.links': 'Reproducir esta investigación',
   'rp.linksNote':
     'Cada enlace de abajo vuelve a abrir exactamente la simulación usada en ese paso, para que las mediciones de este informe se puedan comprobar de forma independiente.',
@@ -95,7 +95,7 @@ export const ES_REPORT = {
   'led.ctx.guide': 'actividad {guide}',
   'led.ctx.observatory': 'el Observatorio',
   'led.ctx.experiments': 'el banco de experimentos',
-  'led.ctx.sandbox': 'el simulador libre',
+  'led.ctx.sandbox': 'la simulación libre',
   'led.ctx.lab3d': 'el laboratorio 3-D',
   'led.ctx.mission': 'el laboratorio de misiones',
   'led.ctx.compute': 'la página de cálculo',

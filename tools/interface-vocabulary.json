@@ -1,0 +1,217 @@
+{
+  "_": "One word per thing in the student interface. Each row names the keys that say it; tests/interfaceVocabulary.test.js fails when a key leaves its row's word or uses a word the row retires, in English and in Spanish. The table for readers is INTERFACE_VOCABULARY.md. A key is written catalog:key (the catalog is the middle part of js/i18n/en.<catalog>.js).",
+  "rows": [
+    {
+      "id": "keep-reading",
+      "means": "Hold a reading, a run or a world with the investigation you are in",
+      "en": "Keep",
+      "es": "Guardar",
+      "enHas": "\\bkee?p\\b|\\bkept\\b",
+      "esHas": "guard",
+      "enNot": "\\bsav(e|ed|ing)\\b",
+      "esNot": "conserv",
+      "keys": [
+        "keep:keep.group",
+        "keep:keep.row.name",
+        "keep:keep.row.short",
+        "keep:keep.row.text",
+        "keep:keep.btn.ruler",
+        "actionKeys:shortcut.act.keep",
+        "bodies:actions.name.keep",
+        "reading:keep.kept",
+        "opening:inv.take.done",
+        "opening:inv.span.done",
+        "opening:inv.run.done",
+        "opening:inv.explore.keep",
+        "opening:inv.world.kept"
+      ]
+    },
+    {
+      "id": "save",
+      "means": "Put something away on this device: My work, your collection, the notebook",
+      "en": "Save",
+      "es": "Guardar",
+      "enHas": "\\bsav(e|ed)\\b|\\bsave\\b",
+      "esHas": "guard",
+      "enNot": "\\bkee?p\\b|\\bkept\\b|\\bstore\\b",
+      "esNot": "conserv",
+      "keys": [
+        "js:share.mine.save",
+        "js:share.mine.saved",
+        "builder:builder.mine",
+        "builder:builder.mine.saved",
+        "builder:builder.mine.failed",
+        "experiments:exp.mine.save",
+        "experiments:exp.mine.saved",
+        "library:lib.save",
+        "library:lib.save.done",
+        "library:lib.save.failed",
+        "courseHome:courseHome.keep",
+        "courseHome:courseHome.keep.done",
+        "courseHome:courseHome.keep.failed",
+        "catalog:cat.error.storage",
+        "rest:nb.action.save",
+        "rest:nb.draft.heading",
+        "rest:nb.draft.save",
+        "rest:assist.exp.keep",
+        "rest:cr3bp.pair.keep",
+        "rest:binarySweep.keep",
+        "rest:gwW.action.capture",
+        "rest:stelE.action.capture",
+        "rest:stelW.action.capture"
+      ]
+    },
+    {
+      "id": "reading",
+      "means": "A value taken from an instrument",
+      "en": "reading",
+      "es": "lectura",
+      "enHas": "reading",
+      "esHas": "lectura",
+      "enNot": "measurement",
+      "esNot": "medici",
+      "keys": [
+        "opening:inv.take.default",
+        "opening:inv.take.name",
+        "keep:keep.group",
+        "keep:keep.row.name",
+        "rest:nb.draft.heading",
+        "opening:inv.span.done"
+      ]
+    },
+    {
+      "id": "remove-from-collection",
+      "means": "Take an entry out of your collection (the entry itself stays in the Library)",
+      "en": "Remove",
+      "es": "Quitar",
+      "enHas": "remove",
+      "esHas": "quit",
+      "enNot": "stop keeping|saved items|\\bdrop\\b",
+      "esNot": "dejar de conservar|elementos guardados",
+      "keys": [
+        "library:lib.collections.remove",
+        "library:lib.collections.drop",
+        "library:lib.collections.dropShort",
+        "library:lib.save.removed",
+        "courseHome:courseHome.keep.dropped"
+      ]
+    },
+    {
+      "id": "download-document",
+      "means": "Get a document the page makes for you: a report, a progress file, a token, a backup",
+      "en": "Download",
+      "es": "Descargar",
+      "enHas": "download",
+      "esHas": "descarg",
+      "enNot": "\\bexport",
+      "esNot": "exportar",
+      "keys": [
+        "opening:inv.report.download",
+        "opening:inv.report.downloadHtml",
+        "opening:inv.finish.progress",
+        "opening:inv.token.save",
+        "opening:failure.corrupt.export",
+        "js:inv.backup.download",
+        "reset:reset.ask.backup",
+        "rest:nb.action.download"
+      ]
+    },
+    {
+      "id": "continue",
+      "means": "Go on from where you left off",
+      "en": "Continue",
+      "es": "Continuar",
+      "enHas": "continue",
+      "esHas": "continu",
+      "enNot": "resume|pick up",
+      "esNot": "reanudar|retomar",
+      "keys": [
+        "library:lib.continue.title",
+        "library:lib.continue.last",
+        "library:lib.continue.assignment",
+        "courseHome:courseHome.continue",
+        "opening:inv.card.resume"
+      ]
+    },
+    {
+      "id": "finished",
+      "means": "An investigation that is over, and the action that ends it",
+      "en": "Finish",
+      "es": "Terminar",
+      "enHas": "finish",
+      "esHas": "termin",
+      "enNot": "complete",
+      "esNot": "complet",
+      "keys": [
+        "opening:inv.action.finish",
+        "opening:inv.finish.title",
+        "opening:inv.card.complete",
+        "guides:gd.finish"
+      ]
+    },
+    {
+      "id": "sandbox",
+      "means": "The free simulation opened from Explore (a recorded name: the first of the four)",
+      "en": "sandbox",
+      "es": "simulación libre",
+      "enHas": "sandbox",
+      "esHas": "simulación libre",
+      "enNot": "free simulation",
+      "esNot": "zona de pruebas|laboratorio libre|simulador libre|espacio de juego|modo libre|el sandbox",
+      "keys": [
+        "library:lib.format.sandbox",
+        "report:led.ctx.sandbox",
+        "submissions:sub.systems.open",
+        "js:welcome.welcomeClose.label",
+        "js:welcome.welcomeClose.hint",
+        "js:capture.caption.sandbox",
+        "rest:nb.source.sandbox-reading",
+        "studio:studio.system3d.summary",
+        "opening:inv.explore.keepHint",
+        "opening:inv.explore.kept",
+        "teaching:teach.pattern.inquiry.text"
+      ]
+    },
+    {
+      "id": "instructor",
+      "means": "The person who sets the work (a recorded name: the second of the four)",
+      "en": "instructor",
+      "es": "docente",
+      "enHas": "instructor",
+      "esHas": "docente",
+      "enNot": "teacher",
+      "esNot": "instructor|profesor",
+      "keys": [
+        "course:course.kind.pack",
+        "courseHome:courseHome.kind.pack",
+        "opening:inv.token.label",
+        "opening:inv.reflect.note",
+        "report:rp.writtenV",
+        "report:rp.tokenNote",
+        "remix:remix.notice.opened"
+      ]
+    },
+    {
+      "id": "figure-builder",
+      "means": "The page that makes an embedded figure (a recorded name: the third of the four)",
+      "en": "Figure builder",
+      "es": "Constructor de figuras",
+      "enHas": "figure builder",
+      "esHas": "constructor de figuras",
+      "enNot": "figure maker|figure creator",
+      "esNot": "creador de figuras",
+      "keys": ["figure:fig.main.label", "missionEvidence:mle.link.hint"]
+    },
+    {
+      "id": "course-builder",
+      "means": "The page that makes a course package (a recorded name: the fourth of the four)",
+      "en": "Course-package builder",
+      "es": "Creador de paquetes de curso",
+      "enHas": "course-package builder",
+      "esHas": "creador de paquetes de curso",
+      "enNot": "course builder|course maker",
+      "esNot": "constructor de (paquetes|cursos?)",
+      "keys": ["course:course.title", "courseHome:courseHome.empty.builder"]
+    }
+  ]
+}

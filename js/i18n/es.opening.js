@@ -250,7 +250,7 @@ export const ES_OPENING = {
     'El informe enumera cada pregunta, tus respuestas y cuáles de las comprobadas automáticamente coincidieron. También incluye enlaces que vuelven a abrir exactamente las simulaciones que usaste.',
   'inv.finish.progress': 'Descargar un archivo de progreso',
   'inv.token.show': 'Mostrar el código de entrega',
-  'inv.token.label': 'Código de entrega. Pégalo donde te lo pida tu profesor.',
+  'inv.token.label': 'Código de entrega. Pégalo donde te lo pida tu docente.',
   'inv.token.copy': 'Copiar',
   'inv.token.copied': 'Código de entrega copiado.',
   'inv.token.noCopy': 'No se pudo copiar. Selecciona el texto y cópialo tú.',
@@ -276,7 +276,7 @@ export const ES_OPENING = {
   'inv.card.review': 'Repasar la investigación',
   'inv.card.start': 'Empezar la investigación',
   'inv.card.resume': 'Continuar en el paso {n}',
-  'inv.card.complete': 'Completada',
+  'inv.card.complete': 'Terminada',
   'inv.card.seen': '{done} de {total} pasos vistos',
   'inv.card.report': 'Informe de laboratorio',
   'inv.card.series': '{label}, investigación {index} de {of}',
@@ -284,7 +284,7 @@ export const ES_OPENING = {
   'failure.corrupt.body':
     'No se ha modificado. Consérvalos, exporta una copia o descártalos una vez exportados.',
   'failure.corrupt.keep': 'Conservar',
-  'failure.corrupt.export': 'Exportar una copia',
+  'failure.corrupt.export': 'Descargar una copia',
   'failure.corrupt.discard': 'Descartar',
   'inv.filter.search.placeholder': 'Buscar por título, tema o materia',
   'inv.filter.query': 'Búsqueda',
@@ -777,7 +777,7 @@ export const ES_OPENING = {
   'inv.explain.open': '¿Qué estoy viendo?',
   'inv.hint.n': 'Pista {n} de {total}:',
   'inv.reflect.note':
-    'No se califica. Se guarda con tu trabajo para que lo lean tú y tu profesor.',
+    'No se califica. Se guarda con tu trabajo para que lo lean tú y tu docente.',
   'inv.hint.given': 'Pista mostrada.',
   'inv.hint.revealed': 'Explicación resuelta mostrada.',
   'inv.hint.taken': '{n} pista(s) usada(s)',
@@ -814,11 +814,11 @@ export const ES_OPENING = {
   // --- Lo que dice una lección sobre el mundo que guarda, y la copia que se puede explorar ---
 
   'inv.world.kept':
-    'Tu mundo se conserva. Vuelve cuando cierres la investigación.',
+    'Tu mundo se guarda. Vuelve cuando cierres la investigación.',
   'inv.world.empty':
     'Tu lienzo está vacío, así que no hay nada que devolver al cerrar la investigación.',
   'inv.world.failed':
-    'No se pudo conservar tu mundo, así que no volverá al cerrar la investigación.',
+    'No se pudo guardar tu mundo, así que no volverá al cerrar la investigación.',
   'inv.explore.button': 'Explorar esta escena libremente',
   'inv.explore.hint':
     'Juega con una copia de esta escena. Tus respuestas y tu progreso no se tocan.',
@@ -829,11 +829,11 @@ export const ES_OPENING = {
   'inv.explore.back': 'Volver a la investigación',
   'inv.explore.backHint':
     'Reabre la investigación en este paso con la escena exactamente como estaba.',
-  'inv.explore.keep': 'Conservar este mundo',
+  'inv.explore.keep': 'Guardar este mundo',
   'inv.explore.keepHint':
-    'Haz de este mundo tu espacio de juego. La investigación conserva su lugar.',
+    'Haz de este mundo tu simulación libre. La investigación conserva su lugar.',
   'inv.explore.kept':
-    'Este mundo es ahora tu espacio de juego. La investigación sigue donde la dejaste.',
+    'Este mundo es ahora tu simulación libre. La investigación sigue donde la dejaste.',
   'inv.explore.returned':
     'De vuelta en la investigación. La escena está como la dejaste.',
   'inv.explore.failed':

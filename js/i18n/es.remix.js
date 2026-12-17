@@ -23,5 +23,5 @@ export const ES_REMIX = {
   'remix.notice.tooLong':
     'Este enlace es demasiado largo para que el inicio te lleve de vuelta. Guarda el enlace, o el archivo, para abrir este trabajo otra vez.',
   'remix.notice.opened':
-    '«{title}» es la versión de un instructor de «{original}». La ciencia es la del original; las palabras y el orden son del instructor.',
+    '«{title}» es la versión de un docente de «{original}». La ciencia es la del original; las palabras y el orden son del docente.',
 };

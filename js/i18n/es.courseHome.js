@@ -56,7 +56,7 @@ export const ES_COURSEHOME = {
   'courseHome.kind.dataset': 'Datos',
   'courseHome.kind.guide': 'Laboratorio 3D',
   'courseHome.kind.reading': 'Lectura',
-  'courseHome.kind.pack': 'Investigación del instructor',
+  'courseHome.kind.pack': 'Investigación del docente',
   'courseHome.open.lesson': 'Abrir la investigación',
   'courseHome.open.assignment': 'Abrir la actividad',
   'courseHome.open.scenario': 'Abrir la simulación',
@@ -80,11 +80,12 @@ export const ES_COURSEHOME = {
   'courseHome.access.open': 'De lectura libre en línea.',
   'courseHome.access.library': 'A través de tu biblioteca.',
   'courseHome.access.print': 'Impreso.',
-  'courseHome.keep': 'Conservar en mis colecciones',
+  'courseHome.keep': 'Guardar en mi colección',
   'courseHome.keep.done':
-    'Conservada en este dispositivo. Está en la Biblioteca y en Mi trabajo.',
-  'courseHome.keep.dropped': 'Ya no se conserva.',
-  'courseHome.keep.failed': 'Este navegador no la guardó.',
+    'Guardada en este dispositivo. Está en la Biblioteca y en Mi trabajo.',
+  'courseHome.keep.dropped': 'Quitada de tu colección.',
+  'courseHome.keep.failed':
+    'Este navegador no pudo guardarla. Libera espacio e inténtalo de nuevo.',
   'courseHome.week': 'Abrir como primera semana en el inicio',
   'courseHome.made':
     'Versión {version} de este curso, hecha con la plataforma {platform} de Gravitas.',

@@ -77,11 +77,12 @@ export const EN_COURSEHOME = {
   'courseHome.access.open': 'Free to read online.',
   'courseHome.access.library': 'Through your library.',
   'courseHome.access.print': 'In print.',
-  'courseHome.keep': 'Keep in my collections',
+  'courseHome.keep': 'Save to my collection',
   'courseHome.keep.done':
-    'Kept on this device. It is in the Library and in My work.',
-  'courseHome.keep.dropped': 'No longer kept.',
-  'courseHome.keep.failed': 'This browser did not keep that.',
+    'Saved on this device. It is in the Library and in My work.',
+  'courseHome.keep.dropped': 'Removed from your collection.',
+  'courseHome.keep.failed':
+    'This browser could not save that. Free some room, then try again.',
   'courseHome.week': 'Open as a first week on Home',
   'courseHome.made':
     'Version {version} of this course, made with Gravitas platform {platform}.',

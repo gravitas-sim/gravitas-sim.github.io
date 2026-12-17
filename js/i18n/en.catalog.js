@@ -90,7 +90,7 @@ export const EN_CATALOG = {
   'cat.error.content':
     'Its data did not pass the checks, so it was not installed.',
   'cat.error.storage':
-    'This browser would not keep it. There may be no room left, or storage may be blocked.',
+    'This browser could not save it. There may be no room left, or storage may be blocked.',
   'cat.check.checksum': 'its checksum is not the one the catalog names',
   'cat.check.tooLarge': 'it is larger than a package may be',
   'cat.check.unpackedTooLarge': 'it unpacks to more than a package may',
