@@ -200,7 +200,7 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
       prompt: 'La edad de B menos la edad de A con 0, en gigaaños',
       hints: ['Resta las dos edades que tomaste con 0.'],
       worked:
-        '2,24 − 1,47 = 0,78 Gyr. El orden nunca cambió, B más viejo, pero el tamaño de la diferencia sí: 1,14 con −0,25 y 0,78 con 0. La diferencia es más estable que las edades, no exacta.',
+        '2,242 − 1,466 = 0,78 Gyr. El orden nunca cambió, B más viejo, pero el tamaño de la diferencia sí: 1,14 con −0,25 y 0,78 con 0. La diferencia es más estable que las edades, no exacta.',
       feedback: {
         close: 'Casi. Resta la edad de A a la de B, ambas con 0.',
         'wrong-order-of-magnitude':

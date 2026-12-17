@@ -5543,6 +5543,7 @@
       "reworded": [
         "a-dip-with-company",
         "how-faint-is-harmless",
+        "the-diluted-radius",
         "the-twin",
         "the-two-depths",
         "too-close-to-see"
@@ -7768,7 +7769,11 @@
         }
       ],
       "removed": [],
-      "reworded": ["predict-the-curve", "where-the-wander-comes-from"],
+      "reworded": [
+        "predict-the-curve",
+        "the-period-in-hours",
+        "where-the-wander-comes-from"
+      ],
       "setupChanged": [],
       "movedInto": [],
       "activities": []

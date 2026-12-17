@@ -11,7 +11,7 @@ export default {
         'Divide el primero entre el segundo y multiplica por 100. Compáralo con la fila del demostrador sobre el cuerpo negro de la propia nube.',
       ],
       worked:
-        'e^(21.917 ÷ 8.000) − 1 = e^2,740 − 1 = 14,48 y e^(21.917 ÷ 4.000) − 1 = e^5,479 − 1 = 238,9, así que la fracción es 14,48 ÷ 238,9 = 0,0607, o 6,07 %. Una línea espesa no llega a cero: se detiene en el brillo de la propia nube.',
+        'e^(21.917 ÷ 8.000) − 1 = e^2,740 − 1 = 14,48 y e^(21.917 ÷ 4.000) − 1 = e^5,479 − 1 = 238,7, así que la fracción es 14,48 ÷ 238,7 = 0,0607, o 6,07 %. Una línea espesa no llega a cero: se detiene en el brillo de la propia nube.',
       feedback: {
         close:
           'Casi. La nube, la más fría, va en el denominador: es la exponencial mayor, así que la respuesta es una fracción pequeña.',
