@@ -203,6 +203,7 @@ current, and the orchestrator checks it.
 | `migrate-expectations.mjs` | One-off: move the instructor expectations out of instructorContent.js into |  |
 | `migrate-flow.mjs` | One-off: move the investigation flow out of instructorContent.js into |  |
 | `mission-lab-key.mjs` | The mission lab's answer key: a reference run of every guide | `npm run mission:key` |
+| `mission-pack.mjs` | The mission lab's ephemeris pack, for Node callers |  |
 | `model-comparison-validate.mjs` | The model-comparison kernel against its committed thresholds (Prompt 261) | `npm run modelcompare:validate` |
 | `model-page-facts.mjs` | Input events from the top of the model page to three named facts | `npm run model-page:facts` |
 | `module-load-hook.mjs` | Write down every module Node loads |  |

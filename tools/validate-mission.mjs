@@ -16,6 +16,7 @@
 // =============================================================================
 
 import { readFileSync, writeFileSync } from 'node:fs';
+import './mission-pack.mjs';
 import { CASES, runCase } from '../js/mission/references.js';
 import { LAB_CASES } from '../js/mission/labReferences.js';
 
