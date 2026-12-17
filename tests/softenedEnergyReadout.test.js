@@ -26,6 +26,7 @@
 import { describe, test, expect, beforeEach } from '@jest/globals';
 import * as physics from '../js/physics.js';
 import { gravitational_acceleration } from '../js/engine/forces.js';
+import { barnesHutAccel } from '../js/engine/barnesHut.js';
 import {
   conservedQuantities,
   calculateGravitationalPotentialEnergy,
@@ -262,6 +263,47 @@ describe('the per-object energy readout uses the same pair potential', () => {
     const e = calculateObjectEnergy(b, 1, [a, b, c]);
     expect(e.pe / perUnit).toBeCloseTo(perObject(b), 9);
     expect(e.total).toBe(e.ke + e.pe);
+  });
+});
+
+describe('the Barnes-Hut worker potential feeds the same readout', () => {
+  const perUnit = joulesPerUnit(G);
+
+  // Three stars on the x axis, two of them inside R of the first. The worker's
+  // per-unit-mass potential, times the body's mass, is what the readout takes
+  // when the worker path is running (calculateTotalPotentialEnergy); the
+  // all-pairs sum is what it takes otherwise. They are one quantity.
+  test('phi * m equals the pair-sum energy of each object, inside and outside R', () => {
+    const a = star(0, M_SRC);
+    const b = star(2.5, M_TGT);
+    const c = star(4, 3);
+    const d = star(15, 2);
+    const objs = [a, b, c, d];
+    setBodyList('stars', objs);
+    bumpWorldGeneration();
+    const direct = objs.map(
+      o => calculateTotalPotentialEnergy(o, objs) / perUnit
+    );
+    const out = barnesHutAccel(
+      Float32Array.from(objs, o => o.pos.x),
+      Float32Array.from(objs, () => 0),
+      Float32Array.from(objs, o => o.mass),
+      Float32Array.from(objs, o => o.pos.x),
+      Float32Array.from(objs, () => 0),
+      Int32Array.from(objs, (_, i) => i),
+      0,
+      G,
+      R * R
+    );
+    updatePhysicsSettings(settings({ use_barnes_hut: true }));
+    objs.forEach((o, i) => {
+      o.cached_phi = out.phi[i];
+      const viaWorker = calculateTotalPotentialEnergy(o, objs) / perUnit;
+      expect(viaWorker).toBeCloseTo(out.phi[i] * o.mass, 9);
+      expect(
+        Math.abs(viaWorker - direct[i]) / Math.abs(direct[i])
+      ).toBeLessThan(1e-5);
+    });
   });
 });
 

@@ -10,6 +10,8 @@ import { URL } from 'node:url';
 import { readGrid } from '../js/dataKinds/grid.js';
 import { measureSatellite } from '../tools/dynamics-measure.mjs';
 import { runEngine } from '../tools/dynamics-runs.mjs';
+import { GRAPH } from '../tools/generate-graph.mjs';
+import { digest } from '../tools/generate.mjs';
 import { makeLab } from '../js/validation/harness.js';
 
 const read = name =>
@@ -72,6 +74,22 @@ describe('the pinned validation table', () => {
 });
 
 describe('the engine table is the engine', () => {
+  // The same question as `node tools/dynamics-runs.mjs --check`, asked without
+  // running the engine: hash the node's input files and compare the hash with
+  // the one the table recorded. A change to the engine, the harness, the
+  // starting points or the generator that was not followed by
+  // `node tools/dynamics-runs.mjs --write` fails here, in a fraction of a
+  // second, instead of sitting unseen until the next release.
+  test('the table was written from the inputs as they stand', () => {
+    const engine = read('engine-runs');
+    const node = GRAPH.find(n => n.id === 'dynamics-runs');
+    expect(engine.inputs.node).toBe(node.id);
+    expect(engine.inputs.paths).toEqual(node.inputs);
+    const recorded = engine.inputs.digest;
+    const now = digest(node);
+    expect({ stale: now !== recorded }).toEqual({ stale: false });
+  });
+
   test('both tables are valid gravitas.grid documents and the engine run of seed 101 reproduces its first snapshot', async () => {
     const engine = read('engine-runs');
     const gd = readGrid(engine.D);
