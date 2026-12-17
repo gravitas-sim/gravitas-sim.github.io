@@ -15,7 +15,6 @@
 // =============================================================================
 
 import { test, expect } from './fixtures.js';
-import { NEVER_PRECACHED } from '../tools/build-service-worker.mjs';
 
 test.describe('before the first press', () => {
   test('neither module is fetched and neither panel is in the page', async ({
@@ -199,18 +198,37 @@ test.describe('after the first visit, with no network', () => {
     errors,
   }, testInfo) => {
     testInfo.setTimeout(180_000);
-    // A scenario thumbnail the install leaves out on purpose (NEVER_PRECACHED,
-    // D-R10-89) answers 504 offline and the gallery shows its titled fallback.
-    // Those responses, matched by URL, are expected; any other error still fails.
-    let expected504 = 0;
+    // Two scenario thumbnails the install leaves out on purpose (NEVER_PRECACHED,
+    // D-R10-89) answer 504 offline and the gallery shows a titled fallback on
+    // each card. Exactly these two paths are expected; any other failure,
+    // including a 504 for another URL, still fails.
+    const EXPECTED = [
+      ['images/scenarios/ring-gap.webp', 'Ring Gap: a moon and a ring'],
+      [
+        'images/scenarios/roche-pass.webp',
+        'Roche Pass: a clump inside the limit',
+      ],
+    ];
+    const missed = new Set();
     page.on('response', res => {
       const path = new URL(res.url()).pathname.slice(1);
+      if (res.status() === 504 && path.startsWith('images/scenarios/'))
+        missed.add(path);
+    });
+    // Each expected failure is matched to its own URL: the console message's
+    // location names the resource, and the fixture's entry for it (pushed just
+    // before this handler runs) is the one removed.
+    page.on('console', msg => {
+      if (msg.type() !== 'error') return;
+      const path = new URL(msg.location().url || 'http://x/').pathname.slice(1);
+      if (!EXPECTED.some(([p]) => p === path)) return;
+      const last = errors.consoleErrors.length - 1;
       if (
-        res.status() === 504 &&
-        path.startsWith('images/scenarios/') &&
-        NEVER_PRECACHED.some(re => re.test(path))
+        last >= 0 &&
+        errors.consoleErrors[last] === msg.text() &&
+        /^Failed to load resource: .*status of 504\b/.test(msg.text())
       )
-        expected504 += 1;
+        errors.consoleErrors.splice(last, 1);
     });
     await app.boot();
     // The whole precache is in, so the two files the press fetches are too.
@@ -244,11 +262,15 @@ test.describe('after the first visit, with no network', () => {
     await page.keyboard.press('Escape');
     await page.locator('#loadScenarioBtn').click();
     await expect(page.locator('#scenarioListModal')).toBeVisible();
-    for (; expected504 > 0; expected504 -= 1) {
-      const i = errors.consoleErrors.findIndex(e =>
-        /^Failed to load resource: .*status of 504\b/.test(e)
-      );
-      if (i >= 0) errors.consoleErrors.splice(i, 1);
+    // The cards are lazy: bring both into view, then each shows its titled
+    // fallback and exactly those two paths were refused.
+    for (const [path, title] of EXPECTED) {
+      const slug = path.split('/').pop().replace('.webp', '');
+      const card = page.locator(`#scenarioListItems [data-scenario="${slug}"]`);
+      await card.scrollIntoViewIfNeeded();
+      await expect(card.locator('.sc-card-shot.is-missing')).toHaveCount(1);
+      await expect(card.locator('.sc-card-fallback-name')).toHaveText(title);
     }
+    expect([...missed].sort()).toEqual(EXPECTED.map(([p]) => p).sort());
   });
 });
