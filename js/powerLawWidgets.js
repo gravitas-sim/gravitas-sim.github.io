@@ -30,7 +30,7 @@ import {
   refinement,
   refinementRows,
 } from './powerLawLab.js';
-import { surface, responsiveHeight, MONO } from './widgetCanvas.js';
+import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
 
 /**
  * The exponent control, shared by all three instruments.
@@ -94,7 +94,7 @@ const label = (
   color = 'rgba(220,226,240,0.85)',
   align = 'left'
 ) => {
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = align;
   ctx.textBaseline = 'middle';
   ctx.fillStyle = color;

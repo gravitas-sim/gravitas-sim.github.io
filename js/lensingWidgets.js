@@ -15,7 +15,7 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LENSING } from './i18n/en.lensing.js';
 import { ES_LENSING } from './i18n/es.lensing.js';
-import { fixed, formatNumber, withUnit } from './format.js';
+import { atUncertainty, fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
@@ -998,8 +998,8 @@ const PASSING = {
           id: `${blend}TE`,
           label: t(`lensW.m.row.fit${blend}.tE`),
           value: t('lensW.m.value.pm', {
-            v: num(r.tE, 3),
-            e: num(r.sigma.tE, 2),
+            v: atUncertainty(r.tE, r.sigma.tE),
+            e: atUncertainty(r.sigma.tE, r.sigma.tE),
             u: 'd',
           }),
           text: take(r.tE),
@@ -1009,8 +1009,8 @@ const PASSING = {
           id: `${blend}U0`,
           label: t(`lensW.m.row.fit${blend}.u0`),
           value: t('lensW.m.value.pm', {
-            v: num(r.u0, 3),
-            e: num(r.sigma.u0, 2),
+            v: atUncertainty(r.u0, r.sigma.u0),
+            e: atUncertainty(r.sigma.u0, r.sigma.u0),
             u: '',
           }),
           text: take(r.u0),

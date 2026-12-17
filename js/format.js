@@ -263,15 +263,31 @@ export function withUncertainty(value, sigma, options = {}) {
   const { sig = 2, locale, interval = false } = options;
   if (!Number.isFinite(value)) return '-';
   if (!(sigma > 0)) return formatNumber(value, { locale });
-  const place = Math.floor(Math.log10(sigma)) - (sig - 1);
-  const decimals = Math.max(0, -place);
-  const round = x => Math.round(x / 10 ** place) * 10 ** place;
-  const show = x => typesetMinus(inLocale(x.toFixed(decimals), locale));
+  const show = x => atUncertainty(x, sigma, sig, locale);
   if (interval) {
     const sep = String(locale || '').startsWith('es') ? ';' : ',';
-    return `[${show(round(value - sigma))}${sep} ${show(round(value + sigma))}]`;
+    return `[${show(value - sigma)}${sep} ${show(value + sigma)}]`;
   }
-  return `${show(round(value))}${NBSP}±${NBSP}${show(round(sigma))}`;
+  return `${show(value)}${NBSP}±${NBSP}${show(sigma)}`;
+}
+
+/**
+ * One number written to the precision an uncertainty supports, where the
+ * caller lays out the "value ± error" text itself: the value and the error
+ * each pass through here with the same `sigma`. Without a usable `sigma` the
+ * value is written as `formatNumber` writes it.
+ * @param {number} value
+ * @param {number} sigma - The uncertainty that sets the last place
+ * @param {number} [sig] - The uncertainty's significant figures, default 2
+ * @param {string} [locale]
+ * @returns {string}
+ */
+export function atUncertainty(value, sigma, sig = 2, locale) {
+  if (!Number.isFinite(value)) return '-';
+  if (!(sigma > 0)) return formatNumber(value, { locale });
+  const place = Math.floor(Math.log10(sigma)) - (sig - 1);
+  const x = Math.round(value / 10 ** place) * 10 ** place;
+  return typesetMinus(inLocale(x.toFixed(Math.max(0, -place)), locale));
 }
 
 /**

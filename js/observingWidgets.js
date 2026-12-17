@@ -488,7 +488,7 @@ const PLANNER = {
       });
       ctx.stroke();
 
-      ctx.font = `${typeAt(10)}`;
+      ctx.font = typeAt();
       ctx.fillStyle = warn;
       ctx.textAlign = 'left';
       ctx.fillText(
@@ -497,7 +497,7 @@ const PLANNER = {
         gTop + 10
       );
       ctx.fillStyle = muted;
-      ctx.font = `${typeAt(10)}`;
+      ctx.font = typeAt();
       ctx.textAlign = 'center';
       for (const f of [0, 0.5, 1, 1.5, 2]) {
         ctx.fillText(fixed(f, 1), fx(f), gBottom + 12);

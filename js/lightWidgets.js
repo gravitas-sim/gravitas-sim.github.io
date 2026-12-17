@@ -15,7 +15,7 @@
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LIGHT } from './i18n/en.light.js';
 import { ES_LIGHT } from './i18n/es.light.js';
-import { fixed, formatNumber, withUnit } from './format.js';
+import { atUncertainty, fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
@@ -589,8 +589,8 @@ function drawSpectrum(canvas, v) {
   );
 }
 
-const pm = (v, e, unit, sig = 5) =>
-  `${formatNumber(v, { sig, sci: false })} ± ${formatNumber(e, { sig: 2, sci: false })} ${unit}`;
+const pm = (v, e, unit) =>
+  `${atUncertainty(v, e)} ± ${atUncertainty(e, e)} ${unit}`;
 
 const SPECTRUM = {
   id: 'spectrum-viewer',
@@ -726,7 +726,7 @@ const SPECTRUM = {
       },
       {
         label: t('lightW.sp.row.v'),
-        value: pm(m.velocity, m.velocityError, 'km/s', 3),
+        value: pm(m.velocity, m.velocityError, 'km/s'),
         emphasis: true,
       },
       { label: t('lightW.sp.row.ew'), value: pm(m.ew, m.ewError, 'Å') },
@@ -748,7 +748,7 @@ const SPECTRUM = {
         label: t('lightW.sp.row.catalog'),
         value: t('lightW.sp.value.catalog', {
           z: formatNumber(f.data.rec.z, { sig: 4, sci: false }),
-          v: pm(f.catalogKmS, f.catalogErrKmS, 'km/s', 3),
+          v: pm(f.catalogKmS, f.catalogErrKmS, 'km/s'),
         }),
       });
     }

@@ -20,8 +20,8 @@ import {
   surface,
   palette,
   responsiveHeight,
-  MONO,
   TYPE,
+  typeAt,
 } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
 // This family's labels are in the deferred half of the catalog; see the note
@@ -139,7 +139,7 @@ function drawGrid(ctx, cx, cy, scale, maxAu, box) {
   ctx.beginPath();
   ctx.rect(box.x, box.y, box.w, box.h);
   ctx.clip();
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (let au = 1; au <= maxAu; au++) {
@@ -648,7 +648,7 @@ const BINARY = {
       spec.planet ? '#b8875a' : STAR_B,
       scale / 40
     );
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
     ctx.fillStyle = STAR_A;
@@ -683,7 +683,7 @@ const BINARY = {
         0.06
       );
       ctx.fillStyle = SKY_MUTED;
-      ctx.font = `${TYPE.MIN}px ${MONO}`;
+      ctx.font = typeAt(TYPE.MIN);
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       label(
@@ -699,7 +699,7 @@ const BINARY = {
     ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
 
     // Corner captions
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = SKY_MUTED;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
@@ -908,7 +908,7 @@ const BINARY_COMPARE = {
       );
       ctx.restore();
 
-      ctx.font = `11px ${MONO}`;
+      ctx.font = typeAt();
       ctx.fillStyle = SKY_INK;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
@@ -926,7 +926,7 @@ const BINARY_COMPARE = {
       ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
     });
 
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = ink;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -1084,7 +1084,7 @@ const BALANCE = {
     ctx.lineTo(cx + 9, beamY + 16);
     ctx.closePath();
     ctx.fill();
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = MARKER;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -1141,7 +1141,7 @@ const BALANCE = {
       ctx.lineTo(w - 10, H - 78);
       ctx.stroke();
       ctx.fillStyle = muted;
-      ctx.font = `11px ${MONO}`;
+      ctx.font = typeAt();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'top';
       ctx.fillText(
@@ -1171,13 +1171,13 @@ const BALANCE = {
           );
         }
         ctx.fillStyle = ink;
-        ctx.font = `11px ${MONO}`;
+        ctx.font = typeAt();
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText(`${name}: ${count} M☉`, x, H - 24);
       };
       ctx.fillStyle = muted;
-      ctx.font = `11px ${MONO}`;
+      ctx.font = typeAt();
       ctx.textAlign = 'center';
       ctx.textBaseline = 'bottom';
       ctx.fillText(`${c.total} solar masses to share out`, cx, H - 50);
@@ -1371,7 +1371,7 @@ const VISUAL_BINARY = {
       ctx.fill();
       ctx.globalAlpha = 1;
       if (p.y % 20 === 0) {
-        ctx.font = `${TYPE.MIN}px ${MONO}`;
+        ctx.font = typeAt(TYPE.MIN);
         ctx.fillStyle = SKY_MUTED;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'middle';
@@ -1380,7 +1380,7 @@ const VISUAL_BINARY = {
     });
 
     drawStar(ctx, cx, cy, 2, STAR_A, 0.22);
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = STAR_A;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'bottom';
@@ -1390,7 +1390,7 @@ const VISUAL_BINARY = {
     ctx.strokeStyle = grid;
     ctx.lineWidth = 1;
     ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = SKY_MUTED;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';

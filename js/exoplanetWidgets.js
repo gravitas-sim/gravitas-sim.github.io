@@ -33,7 +33,7 @@ import { gaussianAt, phaseCoverage, surveyStats } from './rvSurvey.js';
 import { HD209458, SUN_JUPITER } from './data/exoplanetSystems.js';
 import { formatNumber, withUnit } from './format.js';
 import { chartColors } from './observationChart.js';
-import { surface, responsiveHeight, TYPE } from './widgetCanvas.js';
+import { surface, responsiveHeight, TYPE, typeAt } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
 import { foldedCurve, tables } from './exoplanetTables.js';
 // This family's labels are in the deferred half of the catalog; see the note
@@ -1711,7 +1711,7 @@ const transitNoise = {
     ];
     const scaleMax = Math.max(c.depth, ...terms.map(x => x.value)) * 1.15 || 1;
     const rowH = (left.h - 12) / (terms.length + 1);
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.font = typeAt();
 
     terms.forEach((term, i) => {
       const y = left.y + 8 + i * rowH;
@@ -1777,7 +1777,7 @@ const transitNoise = {
 
     ctx.fillStyle = th.muted;
     ctx.textAlign = 'left';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.font = typeAt();
     ctx.fillText(
       t('exoW.depthOverNoise', { ratio: formatNumber(c.ratio, { sig: 2 }) }),
       right.x + 4,

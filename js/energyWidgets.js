@@ -14,7 +14,7 @@
 // =============================================================================
 
 import { withUnit } from './format.js';
-import { surface, palette, responsiveHeight, MONO } from './widgetCanvas.js';
+import { surface, palette, responsiveHeight, typeAt } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them rather than
@@ -243,7 +243,7 @@ function drawEnergyBars(ctx, box, e, colors, opts = {}) {
     maxDown > 0 ? down / maxDown : Infinity
   );
 
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   const slot = w / bars.length;
   bars.forEach((b, i) => {
     const cx = x + slot * (i + 0.5);
@@ -283,7 +283,7 @@ function drawEnergyBars(ctx, box, e, colors, opts = {}) {
   ctx.lineTo(x + w, zero);
   ctx.stroke();
   ctx.fillStyle = ink;
-  ctx.font = `600 11px ${MONO}`;
+  ctx.font = typeAt(11, '600 ');
   ctx.textAlign = 'left';
   ctx.textBaseline = 'bottom';
   ctx.fillText('zero', x + 2, zero - 2);
@@ -660,7 +660,7 @@ const LAUNCH = {
 
     // Launch marker and scale
     ctx.fillStyle = SKY_MUTED;
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     label(
@@ -834,7 +834,7 @@ const LIVE_ENERGY = {
     const e = this.sample(ctx);
     if (!e) {
       g.fillStyle = muted;
-      g.font = `12px ${MONO}`;
+      g.font = typeAt(12);
       g.textAlign = 'center';
       g.textBaseline = 'middle';
       g.fillText('Click a planet in the simulation', w / 2, H / 2);
@@ -877,7 +877,7 @@ const LIVE_ENERGY = {
     line(history.pe, accent, 1.6);
     line(history.total, ink, 2.4);
 
-    g.font = `11px ${MONO}`;
+    g.font = typeAt();
     g.fillStyle = muted;
     g.textAlign = 'right';
     g.textBaseline = 'middle';
@@ -1008,7 +1008,7 @@ const ESCAPE_COMPARE = {
     const padR = 12;
     const barW = w - padL - padR;
     const rowH = Math.round((H - 30) / 4);
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
 
     c.rows.forEach((r, i) => {
       const y = 22 + i * rowH;
@@ -1292,7 +1292,7 @@ const SHAPES = {
     ctx.lineWidth = 1;
     ctx.strokeRect(box.x + 0.5, box.y + 0.5, box.w - 1, box.h - 1);
 
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     const legend = [
