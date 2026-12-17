@@ -311,9 +311,22 @@ for (const ratio of [1, 2]) {
               document.documentElement.removeAttribute('data-theme');
             else document.documentElement.setAttribute('data-theme', id);
             window.__labels = [];
+            window.__labelsSeen = -1;
             window.dispatchEvent(new Event('resize'));
           }, theme);
-          await page.waitForTimeout(350);
+          // Painted, and nothing more arriving between two looks.
+          await page.waitForFunction(
+            () => {
+              const n = window.__labels.filter(
+                l => l.canvas === 'investigationToolCanvas'
+              ).length;
+              const still = n > 0 && n === window.__labelsSeen;
+              window.__labelsSeen = n;
+              return still;
+            },
+            null,
+            { polling: 150 }
+          );
           const { width, height, boxes } = await labelsOn(page);
           expect(
             boxes.length,
