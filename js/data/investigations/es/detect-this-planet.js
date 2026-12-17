@@ -21,6 +21,10 @@ export default {
     'Explicar por qué más medidas a lo largo de un intervalo más largo pueden ser peores que menos medidas en uno más corto',
     'Enunciar qué establece, y qué no, un exceso de dispersión en un conjunto de datos de velocidad radial',
     'Decir qué descarta un conjunto de datos de velocidad radial plano, y qué deja abierto',
+    'Calcular la profundidad de un tránsito a partir de los radios del planeta y de la estrella, y compararla con un presupuesto de ruido fotométrico',
+    'Distinguir el ruido blanco, que se reduce al promediar con más observación, del ruido correlacionado, que no',
+    'Explicar por qué un planeta de periodo largo es difícil de encontrar aun cuando su tránsito es profundo y largo',
+    'Decir qué hace que un planeta sea indetectable con un instrumento dado y no solo difícil',
   ],
   steps: [
     {

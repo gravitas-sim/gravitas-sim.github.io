@@ -111,7 +111,7 @@ export default {
              duración solo se solapan donde las dos tienen datos, y una
              ejecución A que empezó donde fuera que hubiese derivado la
              simulación mientras leías no es el mismo inicio que el de la B. La
-             seccion informa de los dos intervalos para que veas que coinciden.
+             sección informa de los dos intervalos para que veas que coinciden.
 
              \n\nEl instrumento de abajo mide la distancia entre las dos
              ejecuciones: cuán separadas están las dos versiones del sistema,
@@ -310,9 +310,9 @@ export default {
     'measure-the-triple': {
       title: 'Mide el triple',
       body: `Ejecútalo. <strong>Preparar y ejecutar los dos</strong> otra vez:
-             la misma accion, en un escenario con una estrella mas. Cuarenta
+             la misma acción, en un escenario con una estrella más. Cuarenta
              segundos simulados cada una, los mismos 1500 km aplicados a
-             <strong>Alfa</strong> y nada mas distinto entre las dos
+             <strong>Alfa</strong> y nada más distinto entre las dos
              ejecuciones.
 
              \n\nTarda alrededor de un minuto. Esta vez fíjate sobre todo en la
@@ -327,7 +327,7 @@ export default {
         'Lee el paso medido, que necesitarás en el acto 4',
       ],
       rubric: `El par guiado ejecuta unos cuarenta segundos definidos con un
-               paso definido, así que todo el mundo deberia obtener la misma
+               paso definido, así que todo el mundo debería obtener la misma
                respuesta: un tiempo de crecimiento de unos <strong>8,3 segundos
                simulados</strong>, un ajuste log-lineal con r² de alrededor de
                0,99, ajustado entre unos 5 y 29 segundos, y un crecimiento total
@@ -469,16 +469,16 @@ export default {
              <strong>control numérico</strong> y pulsa <strong>Repetir como
              control</strong>; luego elige el otro y vuelve a pulsarlo.
 
-             \n\n<strong>La mitad del paso maximo.</strong> No la mitad de la
+             \n\n<strong>La mitad del paso máximo.</strong> No la mitad de la
              velocidad de reproducción: esa era la instrucción que daba antes
              esta investigación y no era fiable. El motor divide el avance de cada
-             fotograma en un numero maximo de trozos, ninguno mayor que un tope,
-             y cual de esos dos límites manda depende del escenario: donde el
+             fotograma en un número máximo de trozos, ninguno mayor que un tope,
+             y cuál de esos dos límites manda depende del escenario: donde el
              tope no es el que manda, reducir la velocidad a la mitad reduce el
-             numero de trozos y deja su tamaño igual. Así que el control reduce
-             a la mitad el paso que se <em>midio</em> que daba el motor, y la
-             sección informa de la medida nueva junto a la vieja. Miralo:
-             deberia ser la mitad.
+             número de trozos y deja su tamaño igual. Así que el control reduce
+             a la mitad el paso que se <em>midió</em> que daba el motor, y la
+             sección informa de la medida nueva junto a la vieja. Míralo:
+             debería ser la mitad.
 
              \n\n<strong>Otro integrador.</strong> De Euler simpléctico a Verlet
              de velocidades, o de Verlet a RK4: la misma comparación física,
@@ -490,7 +490,7 @@ export default {
              repeticiones cambiaron de verdad la aritmética, que es lo que un
              control tiene que hacer antes de que su acuerdo signifique algo.`,
       checklist: [
-        'Ejecuta el control «la mitad del paso maximo» y comprueba que el paso medido se redujo de verdad a la mitad',
+        'Ejecuta el control «la mitad del paso máximo» y comprueba que el paso medido se redujo de verdad a la mitad',
         'Ejecuta el control «otro integrador»',
         'Lee los tres tiempos de crecimiento y lo separados que están',
         'Lee el veredicto, y fíjate en que trata de la aritmética y no de la física',
