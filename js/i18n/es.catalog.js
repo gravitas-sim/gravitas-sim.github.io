@@ -87,7 +87,7 @@ export const ES_CATALOG = {
   'cat.error.content':
     'Sus datos no pasaron las comprobaciones, así que no se instaló.',
   'cat.error.storage':
-    'Este navegador no quiso guardarlo. Puede que no quede espacio o que el almacenamiento esté bloqueado.',
+    'Este navegador no pudo guardarlo. Puede que no quede espacio o que el almacenamiento esté bloqueado.',
   'cat.check.checksum':
     'su suma de verificación no es la que indica el catálogo',
   'cat.check.tooLarge': 'es más grande de lo que puede ser un paquete',

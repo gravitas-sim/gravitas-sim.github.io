@@ -78,7 +78,7 @@ test.describe('saved data the build cannot read', () => {
     await expect(discard).toBeDisabled();
     const [download] = await Promise.all([
       page.waitForEvent('download'),
-      dialog.getByRole('button', { name: 'Export a copy' }).click(),
+      dialog.getByRole('button', { name: 'Download a backup' }).click(),
     ]);
     expect(download.suggestedFilename()).toContain('unreadable');
     await expect(discard).toBeEnabled();

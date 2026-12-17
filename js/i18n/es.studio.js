@@ -102,7 +102,7 @@ export const ES_STUDIO = {
   'studio.system.remove': 'Quitar el sistema orbital',
   'studio.system3d.heading': 'Un sistema 3D',
   'studio.system3d.summary':
-    '{n} cuerpos en unidades {units}, para el laboratorio 3D. Ábrelo allí para ejecutarlo; el mundo propio del escenario en el Sandbox es aparte.',
+    '{n} cuerpos en unidades {units}, para el laboratorio 3D. Ábrelo allí para ejecutarlo; el mundo propio del escenario en la simulación libre es aparte.',
   'studio.system3d.remove': 'Quitar el sistema 3D',
   'studio.system3d.tooLong':
     'Este sistema 3D es demasiado largo para un enlace. Guarda el escenario y abre el archivo del sistema en el laboratorio 3D.',

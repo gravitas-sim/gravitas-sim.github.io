@@ -58,6 +58,10 @@ const snapshot = (page, { stageOwned = true } = {}) =>
     const { captureSandbox, surfaceClasses } =
       await import('/js/lessonScene.js');
     const { state, SETTINGS } = await import('/js/appState.js');
+    // A kept world carries its numbers to the share link's twelve digits, so
+    // the live view is read to the same: a view moved clear of the card or
+    // rescaled with the canvas is not a round number.
+    const { linkNumber } = await import('/js/shareState.js');
     const payload = captureSandbox();
     // How the settings are split between "as built" (d) and "changed since"
     // (a) is how the link is written, not what the settings are: the settings
@@ -71,7 +75,10 @@ const snapshot = (page, { stageOwned = true } = {}) =>
       settings: JSON.parse(JSON.stringify(SETTINGS)),
       selected: state.selectedObject?.object?.id ?? null,
       paused: state.paused,
-      camera: { zoom: state.zoom, pan: { ...state.pan } },
+      camera: {
+        zoom: linkNumber(state.zoom),
+        pan: { x: linkNumber(state.pan.x), y: linkNumber(state.pan.y) },
+      },
       surface: surfaceClasses(),
     };
   }, stageOwned);
@@ -264,6 +271,8 @@ test.describe('exploring a copy of a lesson scene', () => {
       selectBody(allBodies()[1]);
       state.paused = true;
     });
+    // The card moves the view clear of the body as it opens: read it after.
+    await expect(page.locator('#objectInspector')).toBeVisible();
     const lessonStep = await page
       .locator('#investigationBody .inv-step-title')
       .first()

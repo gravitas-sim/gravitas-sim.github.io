@@ -85,7 +85,7 @@ export const EN_REST = {
     'The two columns describe the same encounter at the same two moments. The left one cannot change, because the planet does no work on the spacecraft in the planet\u2019s own frame. The right one changes because a vector of fixed length has been rotated and then added to the planet\u2019s velocity. Nothing is created: momentum passes from the planet to the spacecraft, and the planet\u2019s recoil is tiny because it is so much heavier. With the star present the balance holds only approximately.',
   // --- The retained comparison, and the optional sweep ---------------------
   'assist.exp.cancel': 'Stop',
-  'assist.exp.keep': 'Keep in the notebook',
+  'assist.exp.keep': 'Save to notebook',
   'assist.exp.running': 'Pass {done} of {total}\u2026',
   'assist.exp.refused': 'It did not start ({reason}).',
   'assist.ab.title': 'Both sides, kept side by side',
@@ -199,7 +199,7 @@ export const EN_REST = {
     'The same tracer, in the same place, at the same speed in the rotating frame, sent two different ways. Same Jacobi constant, same open neck, everything else held. Two binary periods each.',
   'cr3bp.pair.run': 'Run both directions',
   'cr3bp.pair.cancel': 'Stop',
-  'cr3bp.pair.keep': 'Keep in the notebook',
+  'cr3bp.pair.keep': 'Save to notebook',
   'cr3bp.pair.invalid':
     'This needs a valid restricted three-body system with a tracer in it.',
   'cr3bp.pair.benchBusy':
@@ -1155,10 +1155,10 @@ export const EN_REST = {
   'nb.confirm.delete':
     'Delete “{title}”? The reading cannot be taken again from a world that has moved on, and this cannot be undone.',
 
-  'nb.draft.heading': 'Keep this reading',
+  'nb.draft.heading': 'Save this reading',
   'nb.draft.hint':
     'The numbers are already frozen, so you can take your time over the words — changing the simulation now will not alter what was captured.',
-  'nb.draft.save': 'Keep it',
+  'nb.draft.save': 'Save it',
   'nb.draft.discard': 'Discard',
 
   'nb.entry.results': 'What was recorded',
@@ -1698,7 +1698,7 @@ export const EN_REST = {
   'binarySweep.cancel': 'Stop',
   'binarySweep.recheck': 'Re-run at half the step',
   'binarySweep.recheckRun': 'Check it',
-  'binarySweep.keep': 'Keep in the notebook',
+  'binarySweep.keep': 'Save to notebook',
   'binarySweep.running': 'Trial {done} of {total}…',
   'binarySweep.done': '{n} trials, {periods} binary periods each, {seconds}s.',
   'binarySweep.refused': 'The sweep did not start ({reason}).',

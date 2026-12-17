@@ -224,7 +224,9 @@ test.describe('a collection travels by link', () => {
       await expect(keep).toBeVisible();
       await keep.click();
       await expect(keep).toHaveAttribute('aria-pressed', 'true');
-      await expect(student.locator('.ch-keep-note')).toContainText('Kept');
+      await expect(student.locator('.ch-keep-note')).toContainText(
+        'Saved on this device'
+      );
       expect(
         (await student.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY))
           .received[0].pack.id
