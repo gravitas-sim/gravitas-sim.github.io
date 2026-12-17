@@ -4,7 +4,7 @@
 // it changes when they do and only when they do - which is what makes the old
 // cache safe to delete on activate and safe to keep otherwise.
 //
-// Split three ways, and the split is what install enforces. The 1072 core
+// Split three ways, and the split is what install enforces. The 1073 core
 // entries are the shell, the modules, the stylesheets and the self-hosted
 // fonts and libraries: if any one of them cannot be fetched the install fails
 // and this version never activates, because a half-cached build is the mixed
@@ -752,6 +752,7 @@ self.__GRAVITAS_PRECACHE_CORE = [
   './js/investigations/restart.js',
   './js/investigations/retiredFrom.js',
   './js/investigations/reveal.js',
+  './js/investigations/separatorHint.js',
   './js/investigations/stepView.js',
   './js/investigations/tray.js',
   './js/investigations/trayCites.js',
@@ -2467,6 +2468,7 @@ self.__GRAVITAS_PRECACHE = [
   './js/investigations/restart.js',
   './js/investigations/retiredFrom.js',
   './js/investigations/reveal.js',
+  './js/investigations/separatorHint.js',
   './js/investigations/stepView.js',
   './js/investigations/toolPointer.js',
   './js/investigations/tray.js',
