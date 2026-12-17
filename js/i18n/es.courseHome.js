@@ -24,7 +24,7 @@ export const ES_COURSEHOME = {
   'courseHome.empty.example':
     'Abrir el curso de ejemplo: astronomía introductoria',
   'courseHome.empty.builder':
-    'Crear un curso en el creador de paquetes de curso',
+    'Crear un curso en el constructor de paquetes de curso',
   'courseHome.refused.heading': 'Este curso no se puede abrir',
   'courseHome.refused.text':
     'El enlace o el archivo no es un curso que Gravitas pueda leer. Puede que se haya cortado al copiarlo. Pide de nuevo el enlace o el archivo del curso.',

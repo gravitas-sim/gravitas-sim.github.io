@@ -203,11 +203,11 @@
       "id": "course-builder",
       "means": "The page that makes a course package (a recorded name: the fourth of the four)",
       "en": "Course-package builder",
-      "es": "Creador de paquetes de curso",
+      "es": "Constructor de paquetes de curso",
       "enHas": "course-package builder",
-      "esHas": "creador de paquetes de curso",
+      "esHas": "constructor de paquetes de curso",
       "enNot": "course builder|course maker",
-      "esNot": "constructor de (paquetes|cursos?)",
+      "esNot": "creador de (paquetes|cursos?)",
       "keys": ["course:course.title", "courseHome:courseHome.empty.builder"]
     }
   ]
