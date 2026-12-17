@@ -176,14 +176,16 @@ function renderGeneral() {
   for (const g of GENERAL) {
     const file = byId(g.id);
     if (!file) continue;
-    const btn = el(
-      'button',
-      'ui-button',
-      t('ipo.gen.download', { name: g.name() })
+    const btn = sentence(
+      el('button', 'ui-button'),
+      t('ipo.gen.download', { name: HOLE }),
+      g.name()
     );
     btn.type = 'button';
     btn.addEventListener('click', () => ctx.download(file));
-    general.append(card(g.name(), g.text(), btn));
+    const c = card(g.name(), g.text(), btn);
+    inEnglish(c.firstChild);
+    general.append(c);
   }
 
   general.append(

@@ -23,6 +23,36 @@ const flat = text =>
     .replace(/\s+/g, ' ')
     .trim();
 
+describe('a graded field typed with a comma or a point', () => {
+  test('a three-decimal value below one gets one verdict in both locales', () => {
+    // "0,91" cannot show a locale mix-up; "0,910" and "0.910" can.
+    let checked = 0;
+    for (const lesson of Object.values(INVESTIGATIONS)) {
+      for (const step of lesson.steps) {
+        if (step.kind !== 'numeric' || typeof step.answer !== 'number')
+          continue;
+        const text = Math.abs(step.answer).toFixed(3);
+        if (Math.abs(step.answer) >= 1 || !/^0\.\d{3}$/.test(text)) continue;
+        const sign = step.answer < 0 ? '-' : '';
+        const verdicts = new Set();
+        for (const locale of ['en', 'es']) {
+          for (const mark of ['.', ',']) {
+            verdicts.add(
+              checkAnswer(step, sign + text.replace('.', mark), { locale })
+            );
+          }
+        }
+        expect([step.sid, [...verdicts]]).toEqual([
+          step.sid,
+          [verdicts.values().next().value],
+        ]);
+        checked += 1;
+      }
+    }
+    expect(checked).toBeGreaterThan(8);
+  });
+});
+
 describe('the site and the answer key grade identically', () => {
   test('checkAnswer and gradeAnswer never disagree', () => {
     // The instructor materials call checkAnswer; the panel calls gradeAnswer.
