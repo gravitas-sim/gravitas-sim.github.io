@@ -6,8 +6,8 @@ export default {
     'Unas {0} magnitudes por masa de aire, así que una estrella con masa de aire {1} se ve unas {2} magnitudes, un tercio de magnitud, más débil que en el cenit. Muestra la verdad y la noche dice con qué se hizo: {3}. El ajuste halla {4} con una incertidumbre de {5}, la dispersión de los puntos hecha honesta.',
   '1ytpa50':
     'Lee el número de la fila «Extinción del aire, k» (la pendiente de la recta discontinua, unas {0} magnitudes por masa de aire); cuánto más débil se ve la estrella es k por {1}.',
-  '1tj8877':
-    'Z{0} es {1} con una incertidumbre de {2} magnitudes, y fuera de la atmósfera el punto cero es {3}. Z{4} es el que va con las medidas, que se hacen a través del aire, y es el punto cero a masa de aire {5} el que usa la ecuación de calibración.',
+  '1bazko5':
+    'Z{0} es {1} con una incertidumbre de {2} magnitudes, y fuera de la atmósfera el punto cero es {3} con {4}: allí no se vio ninguna estrella, así que es una extrapolación y menos segura. Z{5} es el que va con las medidas, que se hacen a través del aire.',
   gagswe:
     'Lee Z{0} en la fila «Punto cero a masa de aire {1}» (unos {2}) y k en la fila siguiente (unos {3}).',
   pdgafm:

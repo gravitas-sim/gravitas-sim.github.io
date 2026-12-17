@@ -57,7 +57,7 @@ describe('the committed thresholds', () => {
       'R2.site',
       'E1.authentic',
     ]);
-    expect(THR.amendments.map(a => a.id)).toEqual(['AM1', 'AM2']);
+    expect(THR.amendments.map(a => a.id)).toEqual(['AM1', 'AM2', 'AM3']);
   });
   test('the limits the kernel exports are the committed constants', () => {
     const c = THR.constants;
@@ -149,10 +149,14 @@ describe('the kernel’s public contract', () => {
       night.observations[0].m
     );
   });
-  test('the zero point is at unit airmass and the one outside the atmosphere differs by k', () => {
+  test('the zero point outside the atmosphere is Z1 + k: the equation is (Z1 + k) - k X + c C', () => {
     const s = K.solveNight(night.observations);
-    expect(s.parameters.Z0.value).toBeCloseTo(
-      s.parameters.Z1.value - s.parameters.k.value,
+    const P = s.parameters;
+    expect(P.Z0.value).toBeCloseTo(P.Z1.value + P.k.value, 12);
+    // the intercept is the variance of Z1 + k: the covariance enters with a plus sign
+    const C = s.cov;
+    expect(P.Z0.sigma).toBeCloseTo(
+      Math.sqrt(C[0][0] + C[1][1] + 2 * C[0][1]),
       12
     );
   });
@@ -204,5 +208,126 @@ describe('the kernel’s public contract', () => {
   test('the site adapter returns the library’s coefficient or nothing', () => {
     expect(A.siteExtinction('rubin', 'r').k).toBe(0.126);
     expect(A.siteExtinction('lco-1m0', 'V')).toBeNull();
+  });
+});
+
+// An independent night, built here by hand and solved by a least-squares routine written in
+// this file (normal equations on the columns 1, X, C, so the intercept IS the value at X = 0,
+// C = 0 with no Z1 and k algebra), not the validator's nights and not the kernel's columns.
+describe('the zero point outside the atmosphere against an independent fit', () => {
+  const TRUTH = { Z0: 25, k: 0.2, c: 0.04 };
+  // fixed noise, a hand-written list so no generator of the repository is involved
+  const NOISE = [
+    0.4, -1.1, 0.7, 0.2, -0.6, 1.3, -0.3, 0.9, -1.4, 0.1, 0.5, -0.8, 1.0, -0.2,
+    -0.9, 0.6, 1.2, -0.5, 0.3, -1.0, 0.8, -0.4, 0.0, 1.1, -1.2, 0.35, -0.15,
+    0.75, -0.65, 0.45,
+  ];
+  const colours = [-0.2, 0, 0.3, 0.6, 0.9, 1.2];
+  const build = (airmasses, noiseScale) =>
+    colours.flatMap((C, si) =>
+      airmasses.map((X, j) => {
+        const M = 11 + 0.5 * si;
+        const e = NOISE[(si * airmasses.length + j) % NOISE.length];
+        return {
+          id: `s${si}-${j}`,
+          star: `s${si}`,
+          X,
+          C,
+          M,
+          m: M - (TRUTH.Z0 - TRUTH.k * X + TRUTH.c * C) + 0.01 * noiseScale * e,
+          sigma: 0.01,
+          sigmaM: 0,
+        };
+      })
+    );
+  /** Weighted least squares by the normal equations: returns theta and (A' W A)^-1. */
+  function wls(A, y, w) {
+    const n = A[0].length;
+    const N = Array.from({ length: n }, () => new Array(n).fill(0));
+    const b = new Array(n).fill(0);
+    A.forEach((row, i) => {
+      for (let p = 0; p < n; p++) {
+        b[p] += w[i] * row[p] * y[i];
+        for (let q = 0; q < n; q++) N[p][q] += w[i] * row[p] * row[q];
+      }
+    });
+    const I = N.map((row, i) => [
+      ...row,
+      ...Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)),
+    ]);
+    for (let c = 0; c < n; c++) {
+      let piv = c;
+      for (let r = c + 1; r < n; r++)
+        if (Math.abs(I[r][c]) > Math.abs(I[piv][c])) piv = r;
+      [I[c], I[piv]] = [I[piv], I[c]];
+      const d = I[c][c];
+      for (let j = 0; j < 2 * n; j++) I[c][j] /= d;
+      for (let r = 0; r < n; r++) {
+        if (r === c) continue;
+        const f = I[r][c];
+        for (let j = 0; j < 2 * n; j++) I[r][j] -= f * I[c][j];
+      }
+    }
+    const cov = I.map(row => row.slice(n));
+    const theta = cov.map(row => row.reduce((a, v, j) => a + v * b[j], 0));
+    return { theta, cov };
+  }
+  const wide = build([1.05, 1.3, 1.6, 2.0, 2.3], 1);
+
+  test('a noise-free night returns the Z0 it was made with and Z1 = Z0 - k', () => {
+    const s = K.solveNight(build([1.05, 1.3, 1.6, 2.0, 2.3], 0));
+    expect(s.parameters.Z0.value).toBeCloseTo(TRUTH.Z0, 9);
+    expect(s.parameters.Z1.value).toBeCloseTo(TRUTH.Z0 - TRUTH.k, 9);
+    expect(s.parameters.k.value).toBeCloseTo(TRUTH.k, 9);
+  });
+  test('Z0 and its uncertainty equal the intercept of the independent fit', () => {
+    const s = K.solveNight(wide);
+    const fit = wls(
+      wide.map(o => [1, o.X, o.C]),
+      wide.map(o => o.M - o.m),
+      wide.map(o => 1 / o.sigma ** 2)
+    );
+    expect(s.scale).toBe(1);
+    expect(s.parameters.Z0.value).toBeCloseTo(fit.theta[0], 9);
+    expect(s.parameters.Z0.sigma).toBeCloseTo(Math.sqrt(fit.cov[0][0]), 9);
+    // the other two parameters of the same night agree as well (Z1 = a + b, k = -b)
+    expect(s.parameters.Z1.value).toBeCloseTo(fit.theta[0] + fit.theta[1], 9);
+    expect(s.parameters.k.value).toBeCloseTo(-fit.theta[1], 9);
+    // and the old sign is not within reach: Z1 - k is 2 k below
+    expect(
+      s.parameters.Z0.value - (s.parameters.Z1.value - s.parameters.k.value)
+    ).toBeCloseTo(2 * s.parameters.k.value, 9);
+    // the truth lies within three sigma of the intercept
+    expect(Math.abs(s.parameters.Z0.value - TRUTH.Z0)).toBeLessThan(
+      3 * s.parameters.Z0.sigma
+    );
+  });
+  test("with k held at a stated value, Z0 is Z1 plus that k and carries Z1's variance alone", () => {
+    const s = K.solveNight(wide, { fixed: { k: 0.2 } });
+    // M - m + k X = Z0 + c C: the intercept of a two-column fit
+    const fit = wls(
+      wide.map(o => [1, o.C]),
+      wide.map(o => o.M - o.m + 0.2 * o.X),
+      wide.map(o => 1 / o.sigma ** 2)
+    );
+    expect(s.parameters.Z0.value).toBeCloseTo(fit.theta[0], 9);
+    expect(s.parameters.Z0.sigma).toBeCloseTo(Math.sqrt(fit.cov[0][0]), 9);
+    expect(s.parameters.Z0.value).toBeCloseTo(s.parameters.Z1.value + 0.2, 12);
+  });
+  test('with k from a prior on a night too narrow to fix it, the prior row enters the intercept', () => {
+    const narrow = build([1.3, 1.34, 1.38, 1.42], 1);
+    const prior = { k: 0.2, sigma: 0.02 };
+    const s = K.solveNight(narrow, { extinctionPrior: prior });
+    expect(s.parameters.k.status).toBe('prior');
+    // the prior is one more observation of -k, the coefficient of X
+    const A = [...narrow.map(o => [1, o.X, o.C]), [0, 1, 0]];
+    const y = [...narrow.map(o => o.M - o.m), -prior.k];
+    const w = [...narrow.map(o => 1 / o.sigma ** 2), 1 / prior.sigma ** 2];
+    const fit = wls(A, y, w);
+    expect(s.parameters.Z0.value).toBeCloseTo(fit.theta[0], 9);
+    expect(s.parameters.Z0.sigma).toBeCloseTo(
+      Math.sqrt(fit.cov[0][0] * s.scale),
+      9
+    );
   });
 });
