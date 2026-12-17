@@ -78,25 +78,28 @@ export const WHAT_IS_IT_MADE_OF_ES = {
       because:
         'La densidad media del planeta es 0,36 g/cm³, la más cercana a la línea de 0,3, muy por debajo de la de Saturno. Es ligero para su tamaño: un planeta grande de poca masa.',
     },
-    'what-the-density-says': {
+    'what-this-density-needs': {
       title: 'Lo que dice la densidad',
       body: `Lee la línea <em>Lo que dice la densidad</em>.`,
       prompt:
-        '¿Qué puede decir la densidad media sobre de qué está hecho el planeta?',
+        '¿Qué dice la densidad media de este planeta sobre de qué está hecho?',
       options: [
-        'Que es un gigante gaseoso de hidrógeno y helio: nada más es tan ligero',
-        'Que es rico en volátiles, por debajo de 1,8 g/cm³; no distingue hidrógeno y helio del hielo de agua, y haría falta otra evidencia',
-        'Que es rocoso',
+        'Que no es más que hidrógeno y helio',
+        'Que necesita una gran envoltura de hidrógeno y helio, porque el hielo de agua y la roca son más densos que esto; cuánto material pesado hay dentro, la densidad no lo dice',
+        'Que es sobre todo hielo de agua',
         'Nada en absoluto',
       ],
       hints: [
-        'La línea dice a qué clase pertenece una densidad por debajo de 1,8, y qué no distingue.',
+        'La línea da la densidad del hielo de agua antes de comprimirlo. Compárala con la densidad del planeta en la fila de la densidad.',
       ],
       because:
-        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Dice algo y no todo.',
+        'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo, y el peso de un planeta lo comprime aún más; este planeta tiene 0,365, así que no es hielo, y la roca es aún más densa. Necesita una gran envoltura de hidrógeno y helio. Cuánto material pesado hay dentro, la densidad no lo dice: da una clase, no una receta.',
       misconceptions: [
         {
-          say: 'El hidrógeno y el helio son una manera de ser así de ligero y el hielo de agua a menor presión es otra; una densidad sola no puede elegir. La clase es una convención sobre un número.',
+          say: 'La densidad dice que el hidrógeno y el helio son casi todo el volumen, no que no haya nada más: un núcleo pesado bajo una envoltura mayor da la misma densidad media.',
+        },
+        {
+          say: 'El hielo de agua tiene unos 0,92 g/cm³ antes de comprimirlo y este planeta tiene 0,365: el hielo no puede ser tan ligero. Cerca de 1,3, como Júpiter y Urano, el agua y el hidrógeno y el helio pueden dar la misma densidad; aquí no.',
         },
       ],
     },

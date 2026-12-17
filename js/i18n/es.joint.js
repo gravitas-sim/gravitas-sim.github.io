@@ -58,7 +58,7 @@ export const ES_JOINT = {
   'jointW.v.rates':
     'En un conjunto sembrado de {n} sistemas cuyas estrellas se sortearon de su incertidumbre declarada, el intervalo de una sigma contuvo la verdad, con la estrella dentro y con la estrella tomada como exacta, el {m} y el {n2} por ciento de las veces para la masa, el {a} y el {b} por ciento para el radio y el {c} y el {d} por ciento para la densidad. Una sigma debería contenerla cerca del 68 por ciento de las veces; la estrella importa más para la masa.',
   'jointW.v.class':
-    '{c}: una convención sobre la densidad media (por debajo de 1,8 g/cm3 rica en volátiles, de 1,8 a 3 roca y hielo, por encima de 3 rocosa). No distingue hidrógeno y helio del hielo de agua.',
+    '{c}: una convención sobre la densidad media (por debajo de 1,8 g/cm3 rica en volátiles, de 1,8 a 3 roca y hielo, por encima de 3 rocosa). El hielo de agua tiene unos 0,92 g/cm3 antes de comprimirse, así que un planeta más ligero no es hielo de agua. Cerca de 1,3, como Júpiter y Urano, no distingue hidrógeno y helio del hielo de agua.',
   'jointW.class.rocky': 'Rocoso',
   'jointW.class.rock-ice': 'Roca y hielo',
   'jointW.class.volatile-rich': 'Rico en volátiles',

@@ -58,7 +58,7 @@ export const EN_JOINT = {
   'jointW.v.rates':
     'On a seeded ensemble of {n} systems whose stars were drawn from their stated uncertainty, the one-sigma interval held the truth, with the star inside it and with the star taken as exact, {m} and {n2} percent of the time for the mass, {a} and {b} percent for the radius and {c} and {d} percent for the density. One sigma should hold it about 68 percent of the time; the star matters most for the mass.',
   'jointW.v.class':
-    '{c}: a convention on bulk density (below 1.8 g/cm3 volatile-rich, 1.8 to 3 rock and ice, above 3 rocky). It cannot tell hydrogen and helium from water ice.',
+    '{c}: a convention on bulk density (below 1.8 g/cm3 volatile-rich, 1.8 to 3 rock and ice, above 3 rocky). Water ice is about 0.92 g/cm3 before any squeezing, so a planet lighter than that is not water ice. Near 1.3, as Jupiter and Uranus are, it cannot tell hydrogen and helium from water ice.',
   'jointW.class.rocky': 'Rocky',
   'jointW.class.rock-ice': 'Rock and ice',
   'jointW.class.volatile-rich': 'Volatile-rich',
