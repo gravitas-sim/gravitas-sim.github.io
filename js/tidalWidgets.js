@@ -22,7 +22,7 @@
 // computes a tide or a Roche limit for itself.
 // =============================================================================
 
-import { surface, responsiveHeight, MONO, TYPE } from './widgetCanvas.js';
+import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
 // This family's labels are in the deferred half of the catalog; see the note
 // in js/widgets.js. Registered from the module that renders them, because a
@@ -108,7 +108,7 @@ function halo(ctx, text, x, y) {
  * any of these panels exist.
  */
 function mono(ctx, size, color = MUTED) {
-  ctx.font = `${Math.max(TYPE.MIN, size)}px ${MONO}`;
+  ctx.font = typeAt(size);
   ctx.fillStyle = color;
 }
 

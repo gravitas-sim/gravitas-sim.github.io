@@ -13,13 +13,14 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_GALACTIC } from './i18n/en.galactic.js';
 import { ES_GALACTIC } from './i18n/es.galactic.js';
-import { atUncertainty, formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  withErr,
 } from './widgetCanvas.js';
 import { hammerAitoff } from './kernels/galactic/index.js';
 import {
@@ -58,9 +59,7 @@ export const galacticReady = loadGalacticPacks()
 
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const kms = (v, e) =>
-  e === undefined
-    ? withUnit(num(v), 'km/s')
-    : `${atUncertainty(v, e)} ± ${atUncertainty(e, e)} km/s`;
+  e === undefined ? withUnit(num(v), 'km/s') : `${withErr(fixed, v, e)} km/s`;
 const frameAt = v => FRAMES[Math.max(0, Math.min(2, Math.round(v.frame)))];
 const isOn = x => x >= 0.5;
 
@@ -621,19 +620,19 @@ const DISK = {
           id: 'A',
           text: num(o.A),
           label: t('galW.rd.row.A'),
-          value: `${atUncertainty(o.A, o.errA)} ± ${atUncertainty(o.errA, o.errA)} km/s/kpc`,
+          value: `${withErr(fixed, o.A, o.errA)} km/s/kpc`,
           emphasis: true,
         },
         {
           id: 'B',
           text: num(o.B),
           label: t('galW.rd.row.B'),
-          value: `${atUncertainty(o.B, o.errB)} ± ${atUncertainty(o.errB, o.errB)} km/s/kpc`,
+          value: `${withErr(fixed, o.B, o.errB)} km/s/kpc`,
           emphasis: true,
         },
         {
           label: t('galW.rd.row.omega'),
-          value: `${atUncertainty(o.omega, o.omegaErr)} ± ${atUncertainty(o.omegaErr, o.omegaErr)} km/s/kpc`,
+          value: `${withErr(fixed, o.omega, o.omegaErr)} km/s/kpc`,
         },
         { label: t('galW.rd.row.v0'), value: `${num(R0 * o.omega, 3)} km/s` },
         {
@@ -881,7 +880,7 @@ const CLUSTER = {
       { label: t('galW.cm.row.width'), value: `${num(f.sigmaPm, 2)} mas/yr` },
       {
         label: t('galW.cm.row.parallax'),
-        value: `${atUncertainty(mm.mean[2], mm.err[2])} ± ${atUncertainty(mm.err[2], mm.err[2])} mas`,
+        value: `${withErr(fixed, mm.mean[2], mm.err[2])} mas`,
       },
       {
         label: t('galW.cm.row.distance'),

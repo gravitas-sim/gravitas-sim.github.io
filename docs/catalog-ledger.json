@@ -940,7 +940,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "90b205575433f2ec6ad18a64376f109f30e9f287be3799c5c4adca66e1a99b91"
+      "hash": "fee07300aeb01852d5331bdeab982cfd3ab31c940b08ce5b3a650ffc0c488855"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -1208,7 +1208,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 717,
-      "hash": "a5269ee35c67b75a6f7b9fe3ab11ca723888c29741e4d996c2a12814f6aeb914"
+      "hash": "fd3e5180ee559508a6d06f6ad78a662bfdf8605a9cecae446004c6e6311fe883"
     },
     {
       "id": "investigation:a-variable-star-from-frames",
@@ -1466,7 +1466,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "83a3b9b1c5c449d57bae0ae3f8dd7d7467c102dc1811e3eff225d446da216006"
+      "hash": "befe38ba9290fc4a60dc480bfad4d928474d09dc785cf73d66feff4dc50fe997"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -1689,7 +1689,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 743,
-      "hash": "23f18ec1dd8b9add5bcb00dbb30f8fd6aabf65922ef19a90f93af7e81d9c5ec7"
+      "hash": "363352f98b29d1c228bed58c77dc6d06ac15e21b94534dc2dd3046db4f893978"
     },
     {
       "id": "investigation:butterfly-effect",
@@ -1739,7 +1739,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d63cbd8450adfe8436888de85419b09cc6eaa0e2ec3e7f467a17eb68018dfd06"
+      "hash": "90f189a6b6ca75ab851f820d67d6131a2e584acc3daccc08094bfa19bf1177a7"
     },
     {
       "id": "investigation:cluster-membership",
@@ -1817,7 +1817,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ccc55c2ef285495f55f624f4af138ab58a13a140889622c5bfd4ca4d6cd17153"
+      "hash": "db92a770623a8f003ce56c94cae16eb7ec53654ecc9304aaa37f5d1e9553e5c5"
     },
     {
       "id": "investigation:color-and-temperature",
@@ -1943,7 +1943,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "be75c1ca959db8944386c190a4985d1688a52b363ba9420fd4c0691c039adae4"
+      "hash": "98f401874e2904f137aca0ea11093e35ee8b5c1a3baa60fee5f660b8da81e518"
     },
     {
       "id": "investigation:comets-and-the-sun",
@@ -2546,7 +2546,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bccb33d0ad776793f1c98b3d8d7beb937e3af3e41645521b167329ff77d22038"
+      "hash": "6ebdf31010e76b5cc9027697e2e3350f2bfc7e59d1cce7d6d6743e64fe9f4d58"
     },
     {
       "id": "investigation:einstein-rings-and-arcs",
@@ -2649,7 +2649,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "44ea136263cd0cad0c12cf8ad5e9ba4cceae7a16ba8ad210d5990ddbc574c777"
+      "hash": "2d071f8878391909d746ab98d1556edaa77d2a07c0fd716f2a8d2e4c00946441"
     },
     {
       "id": "investigation:exo-dilution",
@@ -3587,7 +3587,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "81bced74bede5667095c5f89830ad82010ffbc893f380fff89d9a1c66f47380e"
+      "hash": "f93db22433ee5a337af5e8f9034dcd066a611bfa636e7b804d0fbed2caff7e42"
     },
     {
       "id": "investigation:gravity-assist",
@@ -5717,7 +5717,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "cfb76f94ac478d7f3629188a20054447ad8756650fac8d8bd658c7f169e64189"
+      "hash": "5278c1033a68cf6b99e65b0565eb4e16fabc4ee348999437f2be280da516ea16"
     },
     {
       "id": "investigation:listening-to-spacetime",
@@ -5943,7 +5943,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ca0700e36988bf83573b7733d7523c374264e026506494a23a4d06ec10bd79bd"
+      "hash": "afd8491983a85e241e0d65c0993906623b961592020398f90cf050309cbd8202"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -6188,7 +6188,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9fa6d308b94acab9d3d981a94589e8547b2c992caaa9e0745205dff9fac29209",
+      "hash": "bbf363bbb0497835634db176aaaa327f054af104fec91869f5cdf2b26502544a",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -6642,7 +6642,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "96845edcd349849f66e1e3b9ad078661b705f071a21151d283307cd9a409cbe9"
+      "hash": "70c4e5ca01404753350ef32273276ec023b7d37ae42b216f2b4818f5fbf9b0f7"
     },
     {
       "id": "investigation:orbital-energy",
@@ -6742,7 +6742,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3899dd6fc1da4990388454d4c1c41e240fec155eb8948cfdd740a3f1d7f7134e"
+      "hash": "f5262e49ef9973d5cf8972ae7ca880f860a5757b3a5582d8d6929082c8d75174"
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -7221,7 +7221,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "e77d3ab6dd8dd9567fe9b1fd0e09e9cb05ad3a5449eefa05b67dde92a32a5823"
+      "hash": "0bb6b93b711c74c131ad7360372fee3df1d442de36c28c7a3fb40f39eaeee39b"
     },
     {
       "id": "investigation:planning-a-transit-campaign",
@@ -7898,7 +7898,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "469dd11a4dfb1f9d7853c12b5ddca2a18c053e345ad761ed6a023de2f6893ac5"
+      "hash": "758030d76fdbb7bc694c26eddfb33e91329377bfab52c05c8cf86d0063e517e9"
     },
     {
       "id": "investigation:propose-an-observation",
@@ -8129,7 +8129,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "1c65b2126519818018a0eb923de13cc43bbd05b9c49eada3e2ddf1e286e45719",
+      "hash": "c4bae083b1c741cbf84b065125cdd0ea0d64c33d1d5df0ac7de5c30270db071d",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8892,7 +8892,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "e052acc4585b8c4472409e3a0bd3ed79f970ece00994339559a8cfe08c4f79f3"
+      "hash": "b9ae02d116b8e129b69dd2283f1b405b519630f85db21f11f27034e7dbd06740"
     },
     {
       "id": "investigation:the-beat-of-a-star",
@@ -9155,7 +9155,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "1285e8109e4572e22466cea6eba76f3dba275ed2b7ac7ccae2aa63726c97965e"
+      "hash": "be1617191ccad844cb026eb8d500d91c7b4760a66cd0a65c9c02a0643c30b788"
     },
     {
       "id": "investigation:the-expanding-universe",
@@ -9261,7 +9261,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "82b6fea50fd86049a31d9a0602c64d6e3b123b7132e4a7650d4b146a8e0f6a1d"
+      "hash": "86d30a912a6c465987541af3a97362e35dc52d0b318a50f175bfe7543447cb75"
     },
     {
       "id": "investigation:the-first-rung",
@@ -9782,7 +9782,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "973ebcd465075f8318d0de87856bfa28f229943b629fee1a28ff333d8c5bc69c"
+      "hash": "977961aa5bf1566f702fb557a3c6988311a2b80e4ab7cc065fae9a2af9a37996"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -10076,7 +10076,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "aad0cee9f0ff9105e99dd2e2b8a1d89818f79d2c36e9335f04e6f4c7f5a0b3c3"
+      "hash": "46bbfdc743feccc3122fe82fdf3ee0355ed8ec80c9281eb137d01b40784f0467"
     },
     {
       "id": "investigation:the-sky-background",
@@ -10372,7 +10372,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "68fc4e21c48c9c00cab82aca0eeebbb4fbfd4f80f680e683d9681a20c8213980"
+      "hash": "26f56790c40488fa2cf833a3c426bcc268b6dd0d2fafdc0aea19b1472742d08c"
     },
     {
       "id": "investigation:the-suns-power",
@@ -10578,7 +10578,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "763a3b59c0ab1c13312f408320360ff1a0f571493544b9c6825fd4e45b61c990"
+      "hash": "0f7114ad32f25d27ea02df28b9b8f4b61378f9d835979019812f2d9f353c7806"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -10884,7 +10884,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 698,
-      "hash": "3823513b7e6737ea2502ddda681e86434396921a5fb2d4cc9fdd3be14bf5d12e"
+      "hash": "b07980ea5c4f9ee72f9eba5a2d3a3aed25f35b5799f349b2e178f8e7b3836766"
     },
     {
       "id": "investigation:tides-that-move-the-moon",
@@ -11099,7 +11099,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9ea6dd09676a445bba85e5cb3e8ba56b697332c2ea41737c6e273283e8f3ffcc"
+      "hash": "255da01fcd5a6bc99d27a55cb0a05321c2fa1db492c80bad134dc8e18df4bb55"
     },
     {
       "id": "investigation:two-clusters-two-ages",
@@ -12190,7 +12190,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c07deb0cf8b4c426a194da73aa11df80ecc008b5d680d6a1acdb52d137194546"
+      "hash": "89ce3b5b057abc3930cfbd8db7cd15201dc565601a5a4aca40ccb21b076f75e5"
     },
     {
       "id": "investigation:what-a-telescope-resolves",
@@ -12275,7 +12275,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "568affd712902e63c1367f75ca3468c2be8de124359a04160f47e9c99f338956"
+      "hash": "ef4ec6420e16f0272780bb5e49064137f53e0c34ebbdc073454b11dbb0a61999"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",
@@ -13135,7 +13135,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "196211b0dbe4b90d00e52dea2e56d8789d0844b26043e85e89b4f870d2139c77"
+      "hash": "4d926e7e2e4f818a8949d60a634a98ad837fd4cc2ecf5a2143d86809a3a875d5"
     },
     {
       "id": "investigation:when-the-method-must-refuse",
@@ -13322,7 +13322,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "8458db362bd6d4b5184d6db20916475cfc4ac9396374ca258ad4c5e5184b3c66"
+      "hash": "246f7edcc8a00ac138e787f18c5a1f801a6309c170af680e715ca0a2c94717d4"
     },
     {
       "id": "investigation:which-instrument-for-which-question",
@@ -13740,7 +13740,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "5fb9955c945a24bf5c9933efd74db3288f4bb5e6431377c5a703a14d67bfb9af"
+      "hash": "fe7c51c22a1390faa7ffcda5627805d0e4f90a1e8ca0b547ad99e986d4f8c207"
     },
     {
       "id": "investigation:why-rings",
@@ -13947,7 +13947,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "6370c62425bb88d7f99889565792dd75c9633d1b2dc256dafb96ac181c9c54e6"
+      "hash": "eb95d9546fb70f4d6fb3ea43bcc603962b8a087aaaeffb60777102ae817d08e4"
     },
     {
       "id": "investigation:why-the-period-is-wrong",

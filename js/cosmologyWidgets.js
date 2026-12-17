@@ -22,13 +22,14 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_COSMOLOGY } from './i18n/en.cosmology.js';
 import { ES_COSMOLOGY } from './i18n/es.cosmology.js';
-import { atUncertainty, fixed, formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  withErr,
 } from './widgetCanvas.js';
 import { loadCosmologyData } from './cosmologyData.js';
 import {
@@ -314,10 +315,7 @@ const HUBBLE_LAW = {
       {
         id: 'h0',
         label: t('cosW.h.row.h0'),
-        value: withUnit(
-          `${atUncertainty(o.H0, o.sigmaH0Scaled)} ± ${atUncertainty(o.sigmaH0Scaled, o.sigmaH0Scaled)}`,
-          'km/s/Mpc'
-        ),
+        value: withUnit(withErr(fixed, o.H0, o.sigmaH0Scaled), 'km/s/Mpc'),
         text: plain(o.H0, 4),
         emphasis: true,
       },
@@ -332,7 +330,7 @@ const HUBBLE_LAW = {
       rows.push({
         label: t('cosW.h.row.h0line'),
         value: withUnit(
-          `${atUncertainty(f.line.H0, f.line.sigmaH0Scaled)} ± ${atUncertainty(f.line.sigmaH0Scaled, f.line.sigmaH0Scaled)}`,
+          withErr(fixed, f.line.H0, f.line.sigmaH0Scaled),
           'km/s/Mpc'
         ),
         emphasis: true,

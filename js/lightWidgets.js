@@ -15,13 +15,14 @@
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LIGHT } from './i18n/en.light.js';
 import { ES_LIGHT } from './i18n/es.light.js';
-import { atUncertainty, fixed, formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  withErr,
 } from './widgetCanvas.js';
 import {
   planckLambda,
@@ -589,8 +590,7 @@ function drawSpectrum(canvas, v) {
   );
 }
 
-const pm = (v, e, unit) =>
-  `${atUncertainty(v, e)} ± ${atUncertainty(e, e)} ${unit}`;
+const pm = (v, e, unit) => `${withErr(fixed, v, e)} ${unit}`;
 
 const SPECTRUM = {
   id: 'spectrum-viewer',

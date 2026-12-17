@@ -127,3 +127,22 @@ export const palette = () => ({
   warn: '#f2a65a',
   good: '#8de08a',
 });
+
+/**
+ * One number at the place its uncertainty sets (the uncertainty to two
+ * significant figures), so a reading is never printed finer than its "±". The
+ * display is corrected, not the stored reading. `fx` is `fixed` from
+ * js/format.js, passed in so this module stays free of imports.
+ * @param {Function} fx - `fixed(value, decimals)`
+ * @param {number} value
+ * @param {number} sigma - The uncertainty; without one the value gets two places
+ * @returns {string}
+ */
+export const atErr = (fx, value, sigma) => {
+  const p = sigma > 0 ? Math.floor(Math.log10(sigma)) - 1 : -2;
+  return fx(Math.round(value / 10 ** p) * 10 ** p, Math.max(0, -p));
+};
+
+/** "value ± error", both at the place the error sets. */
+export const withErr = (fx, value, sigma) =>
+  `${atErr(fx, value, sigma)} ± ${atErr(fx, sigma, sigma)}`;

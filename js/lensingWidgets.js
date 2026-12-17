@@ -15,13 +15,14 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LENSING } from './i18n/en.lensing.js';
 import { ES_LENSING } from './i18n/es.lensing.js';
-import { atUncertainty, fixed, formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  atErr,
 } from './widgetCanvas.js';
 import {
   AU_METERS,
@@ -998,8 +999,8 @@ const PASSING = {
           id: `${blend}TE`,
           label: t(`lensW.m.row.fit${blend}.tE`),
           value: t('lensW.m.value.pm', {
-            v: atUncertainty(r.tE, r.sigma.tE),
-            e: atUncertainty(r.sigma.tE, r.sigma.tE),
+            v: atErr(fixed, r.tE, r.sigma.tE),
+            e: atErr(fixed, r.sigma.tE, r.sigma.tE),
             u: 'd',
           }),
           text: take(r.tE),
@@ -1009,8 +1010,8 @@ const PASSING = {
           id: `${blend}U0`,
           label: t(`lensW.m.row.fit${blend}.u0`),
           value: t('lensW.m.value.pm', {
-            v: atUncertainty(r.u0, r.sigma.u0),
-            e: atUncertainty(r.sigma.u0, r.sigma.u0),
+            v: atErr(fixed, r.u0, r.sigma.u0),
+            e: atErr(fixed, r.sigma.u0, r.sigma.u0),
             u: '',
           }),
           text: take(r.u0),

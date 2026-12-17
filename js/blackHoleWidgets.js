@@ -24,7 +24,7 @@
 // Reaches start-up modules; so reaches all of them (js/instrumentStartup.js).
 import './instrumentStartup.js';
 import { fixed, withUnit } from './format.js';
-import { surface, responsiveHeight, MONO, typeAt } from './widgetCanvas.js';
+import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
 import { scaleBar as drawScaleBar } from './instruments.js';
 import { t } from './i18n/index.js';
 import {
@@ -166,7 +166,7 @@ function bar(ctx, x, y, w, h, color, alpha = 1) {
 function scaleBar(ctx, x, y, maxPx, metersPerPx) {
   drawScaleBar(ctx, x, y, maxPx, metersPerPx, {
     color: SKY_MUTED,
-    font: `11px ${MONO}`,
+    font: typeAt(),
   });
 }
 
