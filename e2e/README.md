@@ -144,11 +144,18 @@ whose long simulations would otherwise compete for the same cores. A shard that
 holds several of their tests still runs those one at a time. The single
 slowest test (`binary-star-planets`, about seven minutes) is now the floor.
 
+Two specs are not in the split: `accessibility.spec.js` and
+`accessibilityManual.spec.js` run in the accessibility job and nowhere else in
+CI (`OWN_JOB_SPECS` in `tools/e2e-shards.mjs`). The coverage job below counts
+that job's results too, so leaving one of their tests out fails the run.
+`npm run e2e` and the release gate run everything.
+
 Three things stand between the plan and a test nobody ran:
 
 - the plan step asks Playwright which tests its list selects and refuses to run
   unless that is exactly the tests it planned;
-- the **coverage job** merges every shard's results and fails unless each
+- the **coverage job** merges the results of every shard and of the
+  accessibility job and fails unless each
   listed test appears in them exactly once - the deploy gate requires it;
 - `tests/shardInventory.test.js` plans the split as CI does and holds it to the
   listing, mobile project included.

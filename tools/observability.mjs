@@ -767,7 +767,9 @@ async function main(argv) {
     let plan;
     if (rest.includes('--plan')) {
       const shards = await import('./e2e-shards.mjs');
-      const listed = shards.parseListing(shards.listTests());
+      const listed = shards.shardedTests(
+        shards.parseListing(shards.listTests())
+      );
       const count = option(rest, '--of') ? Number(option(rest, '--of')) : 20;
       const { spans } = shards.planShards(listed, shards.readTimings(), count, {
         serial: shards.serialFiles(),
