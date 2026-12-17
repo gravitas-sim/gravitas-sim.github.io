@@ -48,4 +48,6 @@ export default {
     'Cerca del {0} por ciento y una preferencia cercana a {1}: resuelto. Los tiempos irregulares dentro de una noche hacen lo que hacen las noches irregulares en la investigación: ningún alias puede ser tan alto como la verdad. También cuesta tres visitas en lugar de una, un coste que el panel del plan cuenta en horas.',
   '1p8vn39':
     'Panel de estrategia: cadencia «tres por noche», período {0}, {1} noches; lee la primera fila de alias.',
+  '1at2zur':
+    'El periodo es correcto, pero una incertidumbre nunca es cero, y aquí es de unas diezmilésimas de día: tómala del número que sigue al ± en la misma fila.',
 };

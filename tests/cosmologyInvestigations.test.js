@@ -316,6 +316,14 @@ describe('Standard Candles', () => {
     expect(run([0.1, 0.2, -0.1, 0.3]).level).toBe('ok');
     expect(run([0.05, 0.15, 0.25, -0.2], { pct: 4.4 }).level).toBe('ok');
   });
+  test('a Hubble constant at or below zero is not a reading', () => {
+    for (const h of ['h1', 'h2', 'h3', 'h4'])
+      for (const x of [-70, 0]) {
+        const r = run([0.1, 0.2, -0.1, 0.3], { [h]: x });
+        expect(r.level).toBe('error');
+        expect(r.message).toMatch(/above zero/);
+      }
+  });
   test('the retired steps name successors the lesson has', () => {
     const l = lesson(id);
     const ids = new Set(l.steps.map(s => s.sid));

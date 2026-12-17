@@ -224,4 +224,8 @@ export const ES_LENSING = {
     'Calcula n a partir de tus lecturas: n = log(tb ÷ ta) ÷ log(masa b ÷ masa a). Toma los dos logaritmos en la misma base.',
   'lessonFn.recordedKeepTheErrorBarsIn91':
     'Anotado. Ten a la vista las barras de error: el paso siguiente pregunta cuál de los dos ajustes creer.',
+  'lessonFn.aClosestApproachAndABending89':
+    'Un máximo acercamiento y una desviación son mayores que cero. Toma otra vez cada uno del panel.',
+  'lessonFn.aCrossingTimeIsAboveZero66':
+    'Un tiempo de cruce es mayor que cero. Toma otra vez cada uno del panel.',
 };

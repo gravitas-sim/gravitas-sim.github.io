@@ -10,4 +10,6 @@ export default {
     'Ninguno de tus tres pares tiene el ruido de lectura como una parte grande, así que ninguno muestra una medida limitada por la lectura. Toma uno con pocos electrones: una estrella más débil o una exposición más corta. Puedes intentarlo de nuevo.',
   '2zcl0m':
     'Todos tus pares están limitados por la lectura, así que ninguno muestra dónde deja de estarlo. Toma uno con más electrones: una estrella más brillante o una exposición más larga. Puedes intentarlo de nuevo.',
+  wg7c9n:
+    'Una parte del ruido al cuadrado está entre {0} y {1} por ciento. Vuelve a leer la parte de cada par en el panel. Puedes intentarlo de nuevo.',
 };

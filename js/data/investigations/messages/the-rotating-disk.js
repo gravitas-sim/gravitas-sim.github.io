@@ -28,4 +28,6 @@ export default {
     'El χ² reducido es mucho menor que el valor solo con estrellas, con un halo que lleva unos {0} km/s lejos. Sigue estando muy por encima de {1}: el modelo es sencillo (un bulbo puntual, un disco, una forma de halo) y los puntos se combinan a partir de trazadores distintos. Un buen ajuste muestra que basta con un halo, no que sea la única posibilidad.',
   '1mg5md3':
     'Elige «mejor ajuste, con halo» y toma «χ² reducido», «Rapidez del halo, lejos» y el total de la fila «A {0} kpc».',
+  '6fa2bh':
+    'Un disco tiene una masa mayor que cero, y un χ² reducido nunca es menor que cero. Vuelve a tomar las dos lecturas del panel.',
 };

@@ -299,6 +299,18 @@ describe('Propose an Observation: the plan step', () => {
       }).level
     ).toBe('ok');
   });
+  test('a negative depth or a negative number of sources is not a reading of the panel', () => {
+    const v = step('what-the-plan-reaches').validate;
+    expect(v({ d: 21.4, n: 80 }).level).toBe('ok');
+    expect(v({ d: 21.4, n: 0 }).level).toBe('ok');
+    for (const bad of [
+      { d: -21.4, n: 80 },
+      { d: 0, n: 80 },
+      { d: 21.4, n: -80 },
+    ])
+      expect(v(bad).level).toBe('error');
+    expect(v({ d: -3, n: 80 }).message).toMatch(/not negative/);
+  });
   test('a plan beyond the nights fails with the authored message, and a low threshold with its own', () => {
     const w = step('write-your-plan');
     const a = plan(2, 63);

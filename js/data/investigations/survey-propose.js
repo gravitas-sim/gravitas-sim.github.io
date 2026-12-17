@@ -128,6 +128,12 @@ export const PROPOSE_STEPS = [
     ],
     validate: v => {
       if (![v.d, v.n].every(Number.isFinite)) return null;
+      if (v.d <= 0 || v.n < 0)
+        return {
+          level: 'error',
+          message:
+            'A depth is a magnitude above zero and a number of sources is not negative. Take both readings from the panel again.',
+        };
       if (near(v.d, 19.18, 0.005) && near(v.n, 314, 0.5)) {
         return {
           level: 'error',

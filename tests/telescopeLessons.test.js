@@ -20,7 +20,11 @@ import {
   WHAT_A_TELESCOPE_RESOLVES_DEEPER_ES as DEEP_ES,
   INSTRUCTOR,
 } from '../js/data/investigations/telescope-sequence.js';
-import { telescopeView, EXPOSURES_S } from '../js/telescopeWidgets.js';
+import {
+  telescopeView,
+  EXPOSURES_S,
+  TELESCOPE_WIDGETS,
+} from '../js/telescopeWidgets.js';
 
 const THR = JSON.parse(
   readFileSync('tests/fixtures/telescopes/thresholds.json', 'utf8')
@@ -95,6 +99,31 @@ describe('the numbers the lesson states', () => {
     expect(r.validate({ mine: big.rayleighArcsec, panel: 0.69 }).level).toBe(
       'error'
     );
+  });
+  test('the width and its uncertainty print at the place the uncertainty sets, and a zero uncertainty is never the answer', () => {
+    const m = view(2);
+    expect(m.measuredFwhmArcsec).toBeCloseTo(0.76703, 4);
+    expect(m.measuredFwhmSigmaArcsec).toBeCloseTo(0.0032508, 6);
+    const w = TELESCOPE_WIDGETS[0];
+    const row = w
+      .readout({
+        ...Object.fromEntries(w.controls.map(c => [c.id, c.value])),
+        ...base,
+        aperture: 2,
+      })
+      .find(r => /measured fwhm/i.test(r.label));
+    // Two significant figures of the uncertainty set the digits of both.
+    expect(row.value).toBe('0.7670 ± 0.0033 arcsec');
+    expect(row.value).not.toMatch(/± 0\.00 /);
+    const ask = (w, s) => step(EN, 'measure-the-width').validate({ w, s });
+    expect(ask(0.767, 0.0033).level).toBe('ok');
+    expect(ask(0.77, 0.003).level).toBe('ok');
+    expect(ask(0.767, 0.0033).level).toBe('ok');
+    // The same width with no uncertainty, or one far too small or large, is not the reading.
+    for (const s of [0, 0.0001, 0.03, -0.003])
+      expect(ask(0.77, s).level).toBe('error');
+    expect(ask(0.77, 0).message).toMatch(/never zero/);
+    expect(ask(0.9, 0.003).level).toBe('error');
   });
   test('seeing sets a floor, space follows the aperture, and the crossover', () => {
     const w = (a, o) =>

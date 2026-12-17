@@ -223,6 +223,12 @@ const STANDARD_CANDLES = {
         const hs = ['h1', 'h2', 'h3', 'h4'];
         if (![...hs, 'chiA', 'chiB', 'pct'].every(id => Number.isFinite(v[id])))
           return null;
+        if (hs.some(id => v[id] <= 0))
+          return {
+            level: 'error',
+            message:
+              'A Hubble constant is above zero. Take each reading from the panel again.',
+          };
         const at = (id, key) => got[id]?.s?.[key];
         const shifts = hs.map(id => at(id, 'calib'));
         if (shifts.every(Number.isFinite)) {

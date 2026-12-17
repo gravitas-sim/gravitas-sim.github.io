@@ -10,8 +10,6 @@ export default {
     '{0}, {1} y {2} segundos. Duplicar la apertura cuadruplica el área, así que la misma luz llega en cerca de una cuarta parte del tiempo: la exposición necesaria baja con fuerza, aunque la lista de exposiciones es poco fina. El detector pone una estrella en la lista cuando la señal a ruido de la ecuación del CCD ronda {3}; la fila da ese número para cada ajuste.',
   hj35hf:
     'Cambia el campo a campo débil, pon el seeing en {0} y sube la exposición paso a paso hasta que la fila diga que la estrella aparece en la lista, para cada apertura.',
-  o6246y:
-    'Unos {0} segundos de arco, con una incertidumbre de unas pocas milésimas: las tres estrellas de referencia fijan bien la anchura. Es la anchura del modelo que la herramienta ajusta (un perfil de Moffat) a esta imagen, así que contiene el seeing, el patrón de la apertura y la propia forma del ajuste.',
   iusql3:
     'Pon la apertura en {0} cm y el seeing en {1} segundos de arco, y lee la fila «FWHM medido».',
   a6hvqf:
@@ -32,4 +30,8 @@ export default {
     'Unos {0} centímetros. Más allá, un telescopio en tierra con {1} segundo de arco de seeing está limitado por el seeing; el cruce se desplaza a aperturas mayores a medida que el seeing mejora (unos {2} cm con {3} segundos de arco).',
   '111be1j':
     'Usa un seeing de {0} y una longitud de onda de {1}: {2} × {3} / ({4}/{5}) metros.',
+  pn2ass:
+    'Unos {0} segundos de arco, con una incertidumbre de unos {1}: las tres estrellas de referencia fijan bien la anchura, y el panel imprime cada valor en el lugar que fija la incertidumbre. Es la anchura del modelo que la herramienta ajusta (un perfil de Moffat) a esta imagen, así que contiene el seeing, el patrón de la apertura y la propia forma del ajuste.',
+  '1xj15ks':
+    'La anchura es correcta, pero una incertidumbre nunca es cero, y aquí es de unas milésimas de segundo de arco: tómala del número que sigue al ± en la misma fila.',
 };

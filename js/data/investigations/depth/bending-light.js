@@ -67,6 +67,12 @@ export default {
       ),
       validate: (v, _ctx, how) => {
         if (![v.b1, v.a1, v.b2, v.a2].every(Number.isFinite)) return null;
+        if (Math.min(v.b1, v.a1, v.b2, v.a2) <= 0)
+          return {
+            level: 'error',
+            message:
+              'A closest approach and a bending are both above zero. Take each one from the panel again.',
+          };
         const s1 = how?.a1?.s;
         const s2 = how?.a2?.s;
         if (s1 && s2 && s1.logM !== s2.logM) {

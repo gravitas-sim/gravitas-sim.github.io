@@ -35,6 +35,7 @@ import { EN_SMALLBODIES } from './i18n/en.smallbodies.js';
 import { ES_SMALLBODIES } from './i18n/es.smallbodies.js';
 import { fixed } from './format.js';
 import {
+  atErr,
   surface,
   responsiveHeight,
   palette,
@@ -930,8 +931,14 @@ const SPIN_CURVE = {
     rows.push({
       label: t('sbW.s.row.period'),
       value: t('sbW.s.value.period', {
-        p: fix(r.periodHours, 3),
-        s: fix(r.sigmaHours, 3),
+        p:
+          r.sigmaHours > 0
+            ? atErr(fix, r.periodHours, r.sigmaHours)
+            : fix(r.periodHours, 3),
+        s:
+          r.sigmaHours > 0
+            ? atErr(fix, r.sigmaHours, r.sigmaHours)
+            : fix(r.sigmaHours, 3),
       }),
       emphasis: true,
     });
