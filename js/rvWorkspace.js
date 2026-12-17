@@ -31,7 +31,7 @@
 // independent frequencies searched that this tool has no way to justify.
 // =============================================================================
 
-import { surface, palette, responsiveHeight, MONO } from './widgetCanvas.js';
+import { surface, palette, responsiveHeight, typeAt } from './widgetCanvas.js';
 import {
   evaluateModel,
   foldOnPeriod,
@@ -525,7 +525,7 @@ function frame(ctx, box, p, title) {
   ctx.lineWidth = 1;
   ctx.strokeRect(box.x, box.y, box.w, box.h);
   ctx.fillStyle = p.muted;
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.fillText(title, box.x, box.y - 5);
 }
@@ -553,7 +553,7 @@ export function draw(canvas) {
 
   if (!a || a.tooFew) {
     ctx.fillStyle = p.muted;
-    ctx.font = `12px ${MONO}`;
+    ctx.font = typeAt(12);
     ctx.textAlign = 'center';
     ctx.fillText(t('rvfit.noData'), w / 2, height / 2);
     return;
@@ -684,7 +684,7 @@ export function drawPeriodogram(canvas) {
 
   if (!search?.grid?.length) {
     ctx.fillStyle = p.muted;
-    ctx.font = `12px ${MONO}`;
+    ctx.font = typeAt(12);
     ctx.textAlign = 'center';
     ctx.fillText(t('rvfit.noSearch'), w / 2, height / 2);
     return;
@@ -732,7 +732,7 @@ export function drawPeriodogram(canvas) {
   ctx.setLineDash([]);
 
   ctx.fillStyle = p.muted;
-  ctx.font = `10px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.fillText(
     `${formatNumber(search.bounds.minPeriod, { sig: 2 })} d`,

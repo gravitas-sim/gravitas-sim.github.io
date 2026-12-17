@@ -1943,7 +1943,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "98f401874e2904f137aca0ea11093e35ee8b5c1a3baa60fee5f660b8da81e518"
+      "hash": "7e5f94c0daa31c97772528677b587d169e1ffd5a2a9633c8af56858f346d66b1"
     },
     {
       "id": "investigation:comets-and-the-sun",
@@ -5717,7 +5717,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5278c1033a68cf6b99e65b0565eb4e16fabc4ee348999437f2be280da516ea16"
+      "hash": "434fa0bbfc3c14bf215868df668cee95d21a8e7c2477a21746b0fb9f151b3748"
     },
     {
       "id": "investigation:listening-to-spacetime",
@@ -12190,7 +12190,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "89ce3b5b057abc3930cfbd8db7cd15201dc565601a5a4aca40ccb21b076f75e5"
+      "hash": "87a56ff616c0580aed15b8a67a1a262c51583b57a15a49be090095f0f508ddb9"
     },
     {
       "id": "investigation:what-a-telescope-resolves",
@@ -12275,7 +12275,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ef4ec6420e16f0272780bb5e49064137f53e0c34ebbdc073454b11dbb0a61999"
+      "hash": "6b2bf0ca0fce7625923ef140bba1f1f2a609528eea309721996a23baf332c280"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",

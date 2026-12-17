@@ -44,7 +44,7 @@ import {
   openCollapsedOnPhone,
 } from './observationLayout.js';
 import { formatNumber, grouped } from './format.js';
-import { MONO } from './widgetCanvas.js';
+import { typeAt } from './widgetCanvas.js';
 import { captureToNotebook, snapshot } from './notebookBridge.js';
 import { t, onLocaleChange } from './i18n/index.js';
 import { ensureDeferredMessages } from './i18n/deferredMessages.js';
@@ -738,7 +738,7 @@ function renderSweepPlot() {
     pad.top +
     ((present.indexOf(outcome) + 0.5) / lanes) * (h - pad.top - pad.bottom);
 
-  ctx.font = `10px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
   for (const outcome of present) {

@@ -548,12 +548,10 @@ function drawSpectrum(canvas, v) {
     f.view === 'all'
       ? new Set((f.dips || []).map(d => d.line.id))
       : new Set([f.line.id]);
-  // The chosen line is named first; a neighbour whose name would run into one
-  // already drawn goes unnamed (its tick stays), not smaller.
-  const placed = [];
-  for (const L of [...lineList].sort(
-    (p, q) => (q.id === f.line.id) - (p.id === f.line.id)
-  )) {
+  // A name that would run into the last one drawn is left off (its tick
+  // stays): fewer labels, not smaller ones.
+  let last = -99;
+  for (const L of lineList) {
     if (!DIP_IDS.includes(L.id) && L.id !== f.line.id) continue;
     const lam = L.vacuum * 10;
     if (lam < lo || lam > hi) continue;
@@ -564,12 +562,11 @@ function drawSpectrum(canvas, v) {
     g.lineTo(X(lam), r.y + 8);
     g.stroke();
     g.setLineDash([]);
-    const half = g.measureText(lineName(L)).width / 2 + 3;
     if (
       named.has(L.id) &&
-      !placed.some(([lo2, hi2]) => X(lam) + half > lo2 && X(lam) - half < hi2)
+      Math.abs(X(lam) - last) > g.measureText(lineName(L)).width + 4
     ) {
-      placed.push([X(lam) - half, X(lam) + half]);
+      last = X(lam);
       g.fillStyle = colors.accent;
       g.fillText(lineName(L), X(lam), r.y + 10);
     }
