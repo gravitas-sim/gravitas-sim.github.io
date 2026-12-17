@@ -29,12 +29,10 @@
 //   pointing: they are predictions under stated assumptions.
 // =============================================================================
 
-import {
-  FROM_PHOTONS_TO_A_NUMBER,
-  FROM_PHOTONS_TO_A_NUMBER_DEEPER,
-  FROM_PHOTONS_TO_A_NUMBER_ES,
-  FROM_PHOTONS_TO_A_NUMBER_DEEPER_ES,
-} from './from-photons-sequence.js';
+import { FROM_PHOTONS_TO_A_NUMBER } from './from-photons-sequence.js';
+import { FROM_PHOTONS_TO_A_NUMBER_DEEPER } from './from-photons-sequence.js';
+import { FROM_PHOTONS_TO_A_NUMBER_ES } from './from-photons-sequence.js';
+import { FROM_PHOTONS_TO_A_NUMBER_DEEPER_ES } from './from-photons-sequence.js';
 
 export {
   FROM_PHOTONS_TO_A_NUMBER,
