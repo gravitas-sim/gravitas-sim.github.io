@@ -9,10 +9,10 @@
   "js/observatoryPage.js:542:50"
  ],
  "hazards": {
-  "js/investigations/plotView.js:26:9": [
+  "js/investigations/plotView.js:27:9": [
    "hyphen"
   ],
-  "js/investigations/plotView.js:426:14": [
+  "js/investigations/plotView.js:431:14": [
    "hyphen"
   ],
   "js/investigations/stepView.js:962:13": [

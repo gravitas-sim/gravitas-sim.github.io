@@ -223,8 +223,8 @@ describe('what the recording can tell apart', () => {
     // (js/format.js is not loaded by /observatory/ at start).
     const at = site => all.hazards[site] ?? { hyphen: false, nonFinite: false };
     for (const site of [
-      'js/investigations/plotView.js:26:9',
-      'js/investigations/plotView.js:426:14',
+      'js/investigations/plotView.js:27:9',
+      'js/investigations/plotView.js:431:14',
       'js/investigations/stepView.js:962:13',
       'js/observatory/guides/core.js:406:27',
     ])

@@ -643,6 +643,44 @@ accessibility practitioner and at least one blind or low-vision screen-reader
 user (Roadmap III, Appendix A), working from the description, the table and the
 sound on three charts.
 
+## Lesson interactions: what is announced, and when (Prompt 431)
+
+The captures, the reveal, the linked plot, the event window, controlled runs
+and the lowered sheet each announce what changed in the one polite region
+(`announce()` of `js/notify.js`; the linked plot's own region is written
+through it too). None announces a value, a direction or a verdict that its step
+has not yet earned.
+
+The held rule has two states. Before a prediction is committed
+(`predictionState` is `uncommitted`) the capture buttons and the run control
+are replaced by "Make your prediction first." and an uncommitted estimate says
+once, on arrival, "A comparison appears after you answer." After it is
+committed and before the reveal, the student's own readings, runs and tables
+are announced and reachable, and the authored interpretation stays held: a
+reading's slip message is shown but not spoken in that state. At the reveal the
+comparison is announced once, with the student's own estimate and readings.
+
+| Interaction | Before | Now |
+| --- | --- | --- |
+| Point reading | "Reading taken: Period, 3.2504 d." | "Reading kept: Period from Period." |
+| Interval reading | "Reading taken: Mean level, mean 5.25, 4 points, standard error 0.63." | "Interval reading kept: Mean level, from 3 to 6." |
+| Reveal with evidence | the whole box read aloud, including the author's sentence | "A comparison is now shown, in the region “Your prediction and your readings”." then the student's own estimate and readings |
+| Linked selection | "Point: x 3, y 4" | "Selected: Point 2." (the numbers are in the table) |
+| Replay | "Replay: at the event." only | "Replay started…", "Replay: at the event.", "Replay finished." or "Replay stopped." |
+| Rewind to here | "Drops later history." | "Rewound to this frame. Later history is discarded and cannot be replayed." |
+| Controlled run | "Run A finished: Period 3.2." | "Run A saved. 1 of 3 runs made." |
+| Lowered sheet | "Sheet lowered. The scene is in view." | adds where focus is, and a different sentence when an answer box raised it |
+
+The runs table and the comparison box each have a hidden description of what
+their columns and rows hold, not what the numbers mean. No description was
+added to a table plot (D-R10-280-05).
+
+**No screen-reader session was run for any of this.** The words are checked by
+scripted tests (`tests/instrumentAnnouncements.test.js` and the walks in
+`tests/readingCapture.test.js`, `tests/predictionEvidence.test.js`,
+`tests/eventWindow.test.js`); whether they read well aloud, in either language,
+is unknown, and the Spanish has not been read by a fluent speaker.
+
 ## The 3-D lab, the mission page and the net under them (Prompt 281)
 
 **The 3-D lab.** The lab's semantic scene was already there: the list of who
