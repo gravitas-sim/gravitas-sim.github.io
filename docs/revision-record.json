@@ -5422,7 +5422,9 @@
         "the-beat",
         "what-an-eccentricity-does"
       ],
-      "setupChanged": [],
+      "setupChanged": [
+        { "id": "a-wave", "title": "A second planet", "kind": "prediction" }
+      ],
       "movedInto": [],
       "activities": []
     },

@@ -17,6 +17,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_TTV } from './i18n/en.ttv.js';
 import { ES_TTV } from './i18n/es.ttv.js';
 import { fixed } from './format.js';
+import { atErr } from './widgetCanvas.js';
 import { chartHost, sized } from './plot/mount.js';
 import { NOISES_PPM, timingView, transitView } from './ttvField.js';
 
@@ -353,8 +354,8 @@ const TIMING = {
     rows.push({
       label: t('ttvW.o.row.clock'),
       value: t('ttvW.o.v.clock', {
-        p: fixed(a.ephemeris.P, 4),
-        s: fixed(a.ephemeris.sigmaP, 5),
+        p: atErr(fixed, a.ephemeris.P, a.ephemeris.sigmaP),
+        s: atErr(fixed, a.ephemeris.sigmaP, a.ephemeris.sigmaP),
       }),
     });
     rows.push({

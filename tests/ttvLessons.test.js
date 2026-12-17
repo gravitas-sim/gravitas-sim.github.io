@@ -70,6 +70,67 @@ describe('The Clock That Drifts: the numbers the steps state', () => {
     ok('the-beat', { a: p.eph[0].P, b: p.eph[1].P, c: p.superPeriod });
     bad('the-beat', { a: 10, b: 20.6, c: 100 });
   });
+  test('a constant error in the period is absorbed by the line, a period that changes by a fixed amount each orbit is not', () => {
+    // T_n = T0 + n P + n (n - 1) dP / 2: ten days, then ten days and fourteen minutes, and so on.
+    const times = (P, dP) =>
+      Array.from({ length: 100 }, (_, n) => n * P + (n * (n - 1) * dP) / 2);
+    expect(times(10, 0.01).slice(0, 4)).toEqual([0, 10, 20.01, 30.03]);
+    const residual = ts => {
+      const n = ts.length;
+      const x = ts.map((_, i) => i);
+      const mx = (n - 1) / 2;
+      const my = ts.reduce((a, b) => a + b, 0) / n;
+      const slope =
+        x.reduce((a, xi, i) => a + (xi - mx) * (ts[i] - my), 0) /
+        x.reduce((a, xi) => a + (xi - mx) ** 2, 0);
+      return Math.max(...ts.map((y, i) => Math.abs(y - my - slope * (i - mx))));
+    };
+    // a wrong constant period (10.003 for 10.000): the line takes all of it
+    expect(residual(times(10.003, 0))).toBeLessThan(1e-9);
+    // a period that grows by 0.01 d every orbit: a parabola, 0.01 d on every second difference, about 8 days from the best line across 100 transits
+    expect(residual(times(10, 0.01))).toBeCloseTo(8.085, 2);
+  });
+  test('the pair’s resonant phase turns once in the beat, 346.2114 days, while the two planets come into line 17.81 times', () => {
+    const [Pin, Pout] = [10.0003, 20.5955];
+    const beat = 1 / Math.abs(2 / Pout - 1 / Pin);
+    const synodic = 1 / (1 / Pin - 1 / Pout);
+    expect(beat).toBeCloseTo(346.2114, 4);
+    expect(synodic).toBeCloseTo(19.4391, 4);
+    expect(beat / synodic).toBeCloseTo(17.8101, 4);
+    // so the beat is not a whole number of conjunctions: the planets are not back in the same configuration
+    expect(
+      Math.abs(beat / synodic - Math.round(beat / synodic))
+    ).toBeGreaterThan(0.1);
+  });
+  test('the clock row prints the period at the place its error sets, and the error is not zero', () => {
+    const row = (system, planet) =>
+      TTV_WIDGETS[1]
+        .readout({ system, planet, span: 100, view: 0, zfree: 0.01 })
+        .find(r => /clock/i.test(r.label)).value;
+    const a = timingView({ system: 0, planet: 0 }).analysis.ephemeris;
+    expect(a.sigmaP).toBeCloseTo(1.1047e-6, 9);
+    expect(row(0, 0)).toBe('Period 10.0003169 days, plus or minus 0.0000011');
+    expect(row(0, 1)).toBe('Period 20.5954676 days, plus or minus 0.0000047');
+  });
+  test('the prediction step opens on the far pair with the system control hidden, so the wave is not on the screen', () => {
+    const s = step('a-wave');
+    expect(s.tool.values.system).toBe(2);
+    expect(s.tool.hide).toContain('system');
+    expect(s.reveal).toBe('read-the-wave');
+    const v = { ...s.tool.values };
+    const rows = TTV_WIDGETS[1].readout(v);
+    expect(rows.map(r => r.value).join(' ')).not.toMatch(
+      /345|4\.7 minutes|super/i
+    );
+    // the step that asks for the wave puts the pair back
+    expect(step('read-the-wave').tool.values.system).toBe(0);
+  });
+  test('no step says a steady change of period is absorbed, or that the pair returns to the same arrangement', () => {
+    const text = JSON.stringify([LESSON, DEEP, LESSON_ES, DEEP_ES]);
+    expect(text).not.toMatch(
+      /steady change of period|same arrangement|cambio constante del periodo|misma disposición/
+    );
+  });
   test('the near three-to-two pair: about 174 days both ways', () => {
     const t = timingView({ system: 1, planet: 0 });
     ok('a-different-pair', {

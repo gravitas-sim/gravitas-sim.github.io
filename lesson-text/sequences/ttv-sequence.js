@@ -48,7 +48,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
     },
     'a-wave': {
       title: 'Un segundo planeta',
-      body: 'Ahora un par cercano a una resonancia: un segundo planeta, más pesado que el primero, gira alrededor de la misma estrella en casi el doble de tiempo, veinte días y medio frente a diez. El par no está exactamente en dos a uno. El panel muestra el diagrama O-C del planeta interior.',
+      body: 'Ahora un par cercano a una resonancia: un segundo planeta, más pesado que el primero, gira alrededor de la misma estrella en casi el doble de tiempo, veinte días y medio frente a diez. El par no está exactamente en dos a uno. El panel sigue mostrando el par lejano del paso anterior; el paso siguiente lo cambia a este.',
       prompt: 'El diagrama O-C del planeta interior…',
       options: [
         'se quedará plano: el reloj de un planeta no se entera de sus vecinos',
@@ -60,7 +60,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'Una recta ya está quitada: el reloj con que se comparan los instantes es la mejor recta. ¿Qué tipo de cambio no podría absorber?',
       ],
       because:
-        'Una onda lenta. Un cambio constante del periodo es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la geometría del par, y eso es una onda cuya longitud es el tiempo que tarda el par en volver a la misma disposición.',
+        'Una onda lenta. Un error constante en el periodo supuesto es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la fase resonante del par, y eso es una onda cuya longitud es el tiempo que tarda esa fase en dar una vuelta.',
     },
     'read-the-wave': {
       title: 'Lee la onda',
@@ -78,7 +78,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'No puede decirlo: el registro es demasiado corto',
       ],
       hints: [
-        'La onda lenta viene de que el par va pasando despacio por la misma disposición. ¿Hay una deriva lenta así para estos dos periodos?',
+        'La onda lenta viene de que la fase resonante gira despacio. ¿Hay un giro lento así para estos dos periodos?',
       ],
       because:
         'Sin señal sobre el ruido. Con periodos que no están cerca de una razón simple la disposición de los dos planetas cambia deprisa y los tirones se compensan de una órbita a otra, de modo que los instantes se quedan a una fracción de minuto de la recta, por debajo del ruido de medio minuto. El vecino está ahí: simplemente no escribe una onda. Y el panel se niega a citar la relación para un par tan lejos de una resonancia de primer orden.',
@@ -99,7 +99,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
   steps: {
     'the-beat': {
       title: 'El pulso de dos relojes',
-      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. El par vuelve a la misma disposición cada <strong>1 / |j / P<sub>exterior</sub> &minus; (j &minus; 1) / P<sub>interior</sub>|</strong> días en un par cercano a la resonancia <em>j</em> a <em>j</em> &minus; 1. La resonancia dos a uno tiene j = 2. Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
+      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. La fase resonante da una vuelta cada <strong>1 / |j / P<sub>exterior</sub> &minus; (j &minus; 1) / P<sub>interior</sub>|</strong> días en un par cercano a la resonancia <em>j</em> a <em>j</em> &minus; 1. La resonancia dos a uno tiene j = 2. Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
       fields: [
         { label: 'Periodo interior' },
         { label: 'Periodo exterior' },
