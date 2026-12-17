@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 801.1,
+    limit: 784.5,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -173,7 +173,8 @@ const BUDGETS = [
       '\n\nThe black hole conventions (D-R4-BHCONV-CI-01): raised from 797.3 to 797.9 KB, the production build of the branch by the merge queue (head aae711d87): 817,010 bytes (797.86 KB), rounded up to 0.1 KB. The words and the drawing of the conventions load with the black hole renderer, but the choice of disc, the canvas sentences and the inspector list are start-up drawing code. Under the standing approval of 2026-10-10.' +
       '\n\nThe black hole conventions, loaded on selection (D-R4-BHCONV-CI-04): raised from 797.9 to 798.5 KB, the production build of the branch by CI (head 621584575): 817,628 bytes (798.46 KB), rounded up to 0.1 KB, which the local build of the merge queue matched. Taking the conventions out of the renderer fetch moved the two sentences the canvas description and the low-tier note need before any selection into the start-up catalogs, and the loader that fetches the conventions on demand is start-up code. Under the standing approval of 2026-10-10.' +
       '\n\nThe drawing style (D-R4-474-CI-01): raised from 798.5 to 800.6 KB, the production build of the branch by CI (head 8ce951829): 819,740 bytes (800.53 KB), rounded up to 0.1 KB, which the local build of the merge queue matched to the byte. The style module and the words of both languages are start-up code because the drawing authorities read the style when they draw; start-up goes from 61 to 62 files. Under the standing approval of 2026-10-10.' +
-      '\n\nThe small-body marks following the tier (D-R4-877-CI-01): raised from 800.6 to 801.1 KB, the production build of the branch by CI (head 136eea3e1): 820,247 bytes (801.02 KB), rounded up to 0.1 KB. The low-tier drawing helpers and the override the three drawers read are start-up code because the drawing authorities choose the marks when they draw. Under the standing approval of 2026-10-10.',
+      '\n\nThe small-body marks following the tier (D-R4-877-CI-01): raised from 800.6 to 801.1 KB, the production build of the branch by CI (head 136eea3e1): 820,247 bytes (801.02 KB), rounded up to 0.1 KB. The low-tier drawing helpers and the override the three drawers read are start-up code because the drawing authorities choose the marks when they draw. Under the standing approval of 2026-10-10.' +
+      '\n\nLowered from 801.1 to 784.5 KB (D-R4-439P-02): the production build of v4 at 34ade8fb1 reads 799,234 bytes (780.5 KB) on Node 22.23.5, Linux, and the ceiling is that measurement plus 0.5%, rounded up to 0.1 KB. The 21 KB between the old ceiling and the figure came from the single variable Inter file and the lesson route repairs. Nothing is raised.',
   },
   {
     id: 'deferred',

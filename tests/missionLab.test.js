@@ -20,6 +20,7 @@
 import { describe, test, expect } from '@jest/globals';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import '../tools/mission-pack.mjs';
 import { PACK, DATA } from '../js/data/ephemeris/solarSystem2025.js';
 import { CHECK } from '../js/data/ephemeris/solarSystem2025Check.js';
 import {

@@ -549,17 +549,13 @@
     {
       "page": "/mission/lab/",
       "html": "idle",
-      "requests": 34,
+      "requests": 35,
       "core": 7,
       "optional": 0,
-      "idle": 27,
+      "idle": 28,
       "never": 0,
       "runtime": 0,
       "outside": [
-        {
-          "path": "/js/data/ephemeris/solarSystem2025.js",
-          "tier": "idle"
-        },
         {
           "path": "/js/data/ephemeris/solarSystem2025Check.js",
           "tier": "idle"
@@ -613,6 +609,10 @@
           "tier": "idle"
         },
         {
+          "path": "/js/mission/labPack.js",
+          "tier": "idle"
+        },
+        {
           "path": "/js/mission/labReferences.js",
           "tier": "idle"
         },
@@ -662,6 +662,10 @@
         },
         {
           "path": "/js/missionLabPage.js",
+          "tier": "idle"
+        },
+        {
+          "path": "/sky/ephemeris.json",
           "tier": "idle"
         }
       ],

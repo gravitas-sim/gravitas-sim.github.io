@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import process from 'node:process';
 import { fileURLToPath, URL } from 'node:url';
 import { BODIES } from '../../../js/mission/bodies.js';
+import '../../../tools/mission-pack.mjs';
 import { JD_J2000, jdOfDate } from '../../../js/mission/ephemeris.js';
 import { hyperbolicBurn } from '../../../js/mission/patched.js';
 import { statesFrom } from '../../../js/mission/solar.js';

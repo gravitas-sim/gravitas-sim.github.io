@@ -184,6 +184,11 @@
     {
       "path": "js/data/ephemeris/solarSystem2025.js",
       "role": "data",
+      "offline": "none"
+    },
+    {
+      "path": "sky/ephemeris.json",
+      "role": "data",
       "offline": "idle"
     },
     {
