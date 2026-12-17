@@ -20,6 +20,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  atErr,
   withErr,
 } from './widgetCanvas.js';
 import { hammerAitoff } from './kernels/galactic/index.js';
@@ -306,7 +307,7 @@ const SOLAR = {
       { id: 'n', label: t('galW.sm.row.n'), value: String(f.n) },
       {
         id: 'U',
-        text: num(f.U),
+        text: atErr(fixed, f.U, f.errU),
         label: t('galW.sm.row.U'),
         value: kms(f.U, f.errU),
         emphasis: true,
@@ -319,14 +320,14 @@ const SOLAR = {
       },
       {
         id: 'V',
-        text: num(f.V),
+        text: f.frame === 'schonrich' ? num(f.V) : atErr(fixed, f.V, f.errV),
         label: t('galW.sm.row.V'),
         value: f.frame === 'schonrich' ? kms(f.V) : kms(f.V, f.errV),
         emphasis: true,
       },
       {
         id: 'W',
-        text: num(f.W),
+        text: atErr(fixed, f.W, f.errW),
         label: t('galW.sm.row.W'),
         value: kms(f.W, f.errW),
         emphasis: true,
@@ -618,14 +619,14 @@ const DISK = {
         { label: t('galW.rd.row.n'), value: String(o.n) },
         {
           id: 'A',
-          text: num(o.A),
+          text: atErr(fixed, o.A, o.errA),
           label: t('galW.rd.row.A'),
           value: `${withErr(fixed, o.A, o.errA)} km/s/kpc`,
           emphasis: true,
         },
         {
           id: 'B',
-          text: num(o.B),
+          text: atErr(fixed, o.B, o.errB),
           label: t('galW.rd.row.B'),
           value: `${withErr(fixed, o.B, o.errB)} km/s/kpc`,
           emphasis: true,

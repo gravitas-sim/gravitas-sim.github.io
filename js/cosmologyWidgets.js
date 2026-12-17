@@ -29,6 +29,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  atErr,
   withErr,
 } from './widgetCanvas.js';
 import { loadCosmologyData } from './cosmologyData.js';
@@ -316,7 +317,7 @@ const HUBBLE_LAW = {
         id: 'h0',
         label: t('cosW.h.row.h0'),
         value: withUnit(withErr(fixed, o.H0, o.sigmaH0Scaled), 'km/s/Mpc'),
-        text: plain(o.H0, 4),
+        text: atErr(fixed, o.H0, o.sigmaH0Scaled),
         emphasis: true,
       },
       {
