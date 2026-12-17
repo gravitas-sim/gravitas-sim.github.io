@@ -146,7 +146,7 @@ const THE_EXPANDING_UNIVERSE = {
       ],
       validate: (v, _ctx, got = {}) => {
         if (![v.h0, v.sigma].every(Number.isFinite)) return null;
-        if (Math.abs(v.h0 - 423.9) <= 3 && Math.abs(v.sigma - 42) <= 2.5) {
+        if (Math.abs(v.h0 - 424) <= 3 && Math.abs(v.sigma - 42) <= 2.5) {
           return {
             level: 'ok',
             message:

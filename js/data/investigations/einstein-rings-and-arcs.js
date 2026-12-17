@@ -257,7 +257,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
           return {
             level: 'ok',
             message:
-              'A ring of two thirds of an arcsecond, 3 kiloparsecs across at the lens, is well within what the Hubble Space Telescope resolves. A galaxy is a billion times the mass of the star, and its ring is six hundred times larger on the sky.',
+              'A ring of two thirds of an arcsecond, 3 kiloparsecs in radius (6 across) at the lens, is well within what the Hubble Space Telescope resolves. A galaxy is a hundred billion times the mass of the star, and its ring is six hundred times larger on the sky.',
           };
         }
         return {

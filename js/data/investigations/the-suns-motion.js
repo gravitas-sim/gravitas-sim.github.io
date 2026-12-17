@@ -524,8 +524,8 @@ const THE_SUNS_MOTION = {
               'The second value was not taken in the Schönrich frame. Set “Measure the Sun’s V against” to the LSR of Schönrich et al. and take V again.',
           };
         if (
-          Math.abs(v.stromberg - 3.77) <= 0.5 &&
-          Math.abs(v.schonrich - 12.24) <= 0.3
+          Math.abs(v.stromberg - 3.8) <= 0.5 &&
+          Math.abs(v.schonrich - 12.2) <= 0.3
         ) {
           return {
             level: 'ok',
