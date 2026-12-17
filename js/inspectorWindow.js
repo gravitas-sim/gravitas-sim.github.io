@@ -287,7 +287,7 @@ export const showObjectInspector = (object, type) => {
   // header and no maneuver or Follow row state for a tenth of a second.
   state.inspector_open = true;
   updateInspector();
-  if (!state.inspector_open) return; // the body left the simulation
+  if (!state.selectedObject) return; // the body left the simulation
 
   // Update current energy values immediately (even if energy tab isn't active)
   updateCurrentEnergyValues();
@@ -316,8 +316,6 @@ export const showObjectInspector = (object, type) => {
   if (!objectInspector.classList.contains('showUI')) {
     objectInspector.classList.add('showUI');
   }
-
-  state.inspector_open = true;
 
   // Clear anything a previous drag left behind, then dock. No transform is
   // applied at all - the old translate(-50%, -50%) centering is what the drag
