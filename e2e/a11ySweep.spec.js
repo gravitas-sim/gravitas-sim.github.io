@@ -1107,6 +1107,9 @@ for (const size of WIDTHS)
         const box = await pick.boundingBox();
         await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
         await expect.poll(() => selectedName(page)).toBe('Earth');
+        // The first panel opens before its words have loaded, and its buttons
+        // move when they arrive: press once it names the kind of body.
+        await expect(page.locator('#inspectorKind')).not.toBeEmpty();
         await pressAt(page, '#inspectorFollow');
         await expect(page.locator('#inspectorFollow')).toHaveAttribute(
           'aria-pressed',
