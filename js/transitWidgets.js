@@ -14,7 +14,7 @@
 // =============================================================================
 
 import { fixed, grouped, withUnit } from './format.js';
-import { token, surface } from './widgetCanvas.js';
+import { token, surface, typeAt } from './widgetCanvas.js';
 import { t } from './i18n/index.js';
 
 // This family's labels are in the deferred half of the catalog. Registered
@@ -162,7 +162,7 @@ function drawCurve(ctx, o) {
   ctx.setLineDash([]);
   if (label) {
     ctx.fillStyle = muted;
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(label, x + 6, y + 5);
@@ -306,7 +306,7 @@ const DEPTH_SIZE = {
     ctx.lineWidth = 1;
     ctx.stroke();
     ctx.fillStyle = muted;
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillText(`k = ${fixed(k, 4)}`, cx, cy + R + 14);
@@ -530,7 +530,7 @@ const GEOMETRY = {
     ctx.lineTo(cx + 26, yChord);
     ctx.stroke();
     ctx.fillStyle = warn;
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
     if (c.b > 0.04)
@@ -826,7 +826,7 @@ const SPECTRUM = {
     ctx.strokeStyle = grid;
     ctx.lineWidth = 1;
     ctx.strokeRect(padL + 0.5, padT + 0.5, pw - 1, ph - 1);
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.fillStyle = muted;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
@@ -1044,7 +1044,7 @@ const DILUTION = {
     ctx.setLineDash([]);
     ctx.globalAlpha = 1;
     ctx.fillStyle = muted;
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     // Centred under the ring, nudged right where the words are wider than it.
@@ -1078,7 +1078,7 @@ const DILUTION = {
 
     // Legend above the box, not inside it: the blended curve's baseline runs
     // along the top edge and was drawing straight through the labels.
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
     ctx.fillStyle = muted;
@@ -1327,7 +1327,7 @@ const RESOLVE = {
     ctx.moveTo(x0 + 10, y0 + size - 12);
     ctx.lineTo(x0 + 10 + barPx, y0 + size - 12);
     ctx.stroke();
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
@@ -1342,7 +1342,7 @@ const RESOLVE = {
     const tx = x0 + size + 18;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
-    ctx.font = '600 13px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt(13, '600 ');
     ctx.fillStyle = c.look === 'split' ? accent : '#f2a65a';
     const verdict =
       c.look === 'blended'
@@ -1351,7 +1351,7 @@ const RESOLVE = {
           ? 'Elongated'
           : 'Resolved';
     ctx.fillText(verdict, tx, y0 + 6);
-    ctx.font = '11px ui-monospace, SFMono-Regular, Menlo, monospace';
+    ctx.font = typeAt();
     ctx.fillStyle = muted;
     const lines =
       c.look === 'blended'

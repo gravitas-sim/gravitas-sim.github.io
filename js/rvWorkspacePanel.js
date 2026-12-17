@@ -35,7 +35,7 @@ import {
 } from './observationLayout.js';
 import { formatNumber } from './format.js';
 import { fnv1a32 } from './hash.js';
-import { surface, palette, responsiveHeight, MONO } from './widgetCanvas.js';
+import { surface, palette, responsiveHeight, typeAt } from './widgetCanvas.js';
 import { MC_LIMITS } from './inference/rvCircular.js';
 import { runMonteCarlo } from './inference/rvClient.js';
 import { t, onLocaleChange } from './i18n/index.js';
@@ -439,7 +439,7 @@ function frame(ctx, box, p, title) {
   ctx.strokeRect(box.x, box.y, box.w, box.h);
   if (!title) return;
   ctx.fillStyle = p.muted;
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.fillText(title, box.x, box.y - 5);
 }
@@ -573,7 +573,7 @@ function drawHistogram(canvas, hist, families, title, axisLabel) {
   const p = palette();
   if (!hist) {
     ctx.fillStyle = p.muted;
-    ctx.font = `12px ${MONO}`;
+    ctx.font = typeAt(12);
     ctx.textAlign = 'center';
     ctx.fillText(t('rvfit.mc.plot.none'), w / 2, h / 2);
     return;
@@ -607,7 +607,7 @@ function drawHistogram(canvas, hist, families, title, axisLabel) {
   });
 
   ctx.fillStyle = p.muted;
-  ctx.font = `10px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.fillText(fig(hist.lo, 4), box.x, box.y + box.h + 12);
   ctx.textAlign = 'right';

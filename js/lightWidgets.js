@@ -22,6 +22,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  withErr,
 } from './widgetCanvas.js';
 import {
   planckLambda,
@@ -547,6 +548,9 @@ function drawSpectrum(canvas, v) {
     f.view === 'all'
       ? new Set((f.dips || []).map(d => d.line.id))
       : new Set([f.line.id]);
+  // A name that would run into the last one drawn is left off (its tick
+  // stays): fewer labels, not smaller ones.
+  let last = -99;
   for (const L of lineList) {
     if (!DIP_IDS.includes(L.id) && L.id !== f.line.id) continue;
     const lam = L.vacuum * 10;
@@ -558,7 +562,11 @@ function drawSpectrum(canvas, v) {
     g.lineTo(X(lam), r.y + 8);
     g.stroke();
     g.setLineDash([]);
-    if (named.has(L.id)) {
+    if (
+      named.has(L.id) &&
+      Math.abs(X(lam) - last) > g.measureText(lineName(L)).width + 4
+    ) {
+      last = X(lam);
       g.fillStyle = colors.accent;
       g.fillText(lineName(L), X(lam), r.y + 10);
     }
@@ -589,8 +597,7 @@ function drawSpectrum(canvas, v) {
   );
 }
 
-const pm = (v, e, unit, sig = 5) =>
-  `${formatNumber(v, { sig, sci: false })} ± ${formatNumber(e, { sig: 2, sci: false })} ${unit}`;
+const pm = (v, e, unit) => `${withErr(fixed, v, e)} ${unit}`;
 
 const SPECTRUM = {
   id: 'spectrum-viewer',
@@ -726,7 +733,7 @@ const SPECTRUM = {
       },
       {
         label: t('lightW.sp.row.v'),
-        value: pm(m.velocity, m.velocityError, 'km/s', 3),
+        value: pm(m.velocity, m.velocityError, 'km/s'),
         emphasis: true,
       },
       { label: t('lightW.sp.row.ew'), value: pm(m.ew, m.ewError, 'Å') },
@@ -748,7 +755,7 @@ const SPECTRUM = {
         label: t('lightW.sp.row.catalog'),
         value: t('lightW.sp.value.catalog', {
           z: formatNumber(f.data.rec.z, { sig: 4, sci: false }),
-          v: pm(f.catalogKmS, f.catalogErrKmS, 'km/s', 3),
+          v: pm(f.catalogKmS, f.catalogErrKmS, 'km/s'),
         }),
       });
     }

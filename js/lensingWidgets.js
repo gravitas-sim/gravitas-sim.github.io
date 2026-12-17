@@ -22,6 +22,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  atErr,
 } from './widgetCanvas.js';
 import {
   AU_METERS,
@@ -998,8 +999,8 @@ const PASSING = {
           id: `${blend}TE`,
           label: t(`lensW.m.row.fit${blend}.tE`),
           value: t('lensW.m.value.pm', {
-            v: num(r.tE, 3),
-            e: num(r.sigma.tE, 2),
+            v: atErr(fixed, r.tE, r.sigma.tE),
+            e: atErr(fixed, r.sigma.tE, r.sigma.tE),
             u: 'd',
           }),
           text: take(r.tE),
@@ -1009,8 +1010,8 @@ const PASSING = {
           id: `${blend}U0`,
           label: t(`lensW.m.row.fit${blend}.u0`),
           value: t('lensW.m.value.pm', {
-            v: num(r.u0, 3),
-            e: num(r.sigma.u0, 2),
+            v: atErr(fixed, r.u0, r.sigma.u0),
+            e: atErr(fixed, r.sigma.u0, r.sigma.u0),
             u: '',
           }),
           text: take(r.u0),

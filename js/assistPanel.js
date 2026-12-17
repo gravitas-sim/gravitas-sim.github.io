@@ -31,7 +31,7 @@ import {
   openCollapsedOnPhone,
 } from './observationLayout.js';
 import { formatNumber } from './format.js';
-import { MONO } from './widgetCanvas.js';
+import { typeAt } from './widgetCanvas.js';
 import { captureToNotebook, snapshot } from './notebookBridge.js';
 import { simToAu, velocityUnitToMs } from './units.js';
 import { SOLAR_MASS_UNIT as SOLAR_MASS } from './physics.js';
@@ -976,7 +976,7 @@ function renderSweepPlot() {
   const yTurn = axis(turns);
   const yGain = axis(gains);
 
-  ctx.font = `10px ${MONO}`;
+  ctx.font = typeAt();
   ctx.strokeStyle = 'rgba(255,255,255,0.10)';
   ctx.beginPath();
   ctx.moveTo(pad.left, pad.top);

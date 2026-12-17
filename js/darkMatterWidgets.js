@@ -50,7 +50,7 @@ import {
   PACK as NGC3198_PACK,
   POINTS as NGC3198_POINTS,
 } from './data/ngc3198Synthetic.js';
-import { surface, responsiveHeight, MONO } from './widgetCanvas.js';
+import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
 import { fixed, scientific, withUnit } from './format.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_DARKMATTERNOTES } from './i18n/en.darkMatterNotes.js';
@@ -347,7 +347,7 @@ const SHAPES = {
     const cy = H / 2 - 8;
     const picR = Math.min(picW, H) * 0.36;
 
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     ctx.fillStyle = MUTED;
@@ -786,7 +786,7 @@ const NGC3198_OBSERVED = NGC3198_POINTS.map(p => ({
  */
 function syntheticLabel(ctx, box) {
   const text = t('dmW.syntheticCurve');
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';
   ctx.fillStyle = MUTED;
@@ -1077,7 +1077,7 @@ const FIT = {
 
     if (f.good) {
       ctx.fillStyle = C_TOTAL;
-      ctx.font = `bold 11px ${MONO}`;
+      ctx.font = typeAt(11, 'bold ');
       ctx.textAlign = 'right';
       // On a phone the marker would sit on the synthetic label, so there it
       // drops below it instead.
@@ -1361,7 +1361,7 @@ const FLYBY = {
     ctx.arc(sx, sy, 4, 0, 2 * Math.PI);
     ctx.fill();
 
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillStyle = f.withHalo ? C_HALO : WARN;
@@ -1608,7 +1608,7 @@ const VIRIAL = {
     }
     // Left-aligned rather than centered on the cluster: the caption is wider than
     // the picture beside it, and centring ran it off the left edge.
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = MUTED;
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
@@ -1649,7 +1649,7 @@ const VIRIAL = {
     // The gap, named.
     if (Number.isFinite(f.vsBaryons) && f.vsBaryons > 1.2) {
       ctx.fillStyle = f.correct ? C_DATA : WARN;
-      ctx.font = `bold 12px ${MONO}`;
+      ctx.font = typeAt(12, 'bold ');
       halo(
         ctx,
         `${fixed(f.vsBaryons, 0)}× more than there is`,
@@ -1657,7 +1657,7 @@ const VIRIAL = {
         top + 2 * barH + 62
       );
     }
-    ctx.font = `11px ${MONO}`;
+    ctx.font = typeAt();
     ctx.fillStyle = MUTED;
     halo(ctx, 'pale = hot gas, solid = galaxies', bx, top + 2 * barH + 82);
   },
@@ -1805,7 +1805,7 @@ const BUDGET = {
      * each rescale to the slice above them.
      */
     const row = (title, segs, total) => {
-      ctx.font = `11px ${MONO}`;
+      ctx.font = typeAt();
       ctx.fillStyle = MUTED;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'bottom';
@@ -1819,7 +1819,7 @@ const BUDGET = {
         ctx.fill();
         if (sw > 46) {
           ctx.fillStyle = '#0b0f18';
-          ctx.font = `bold 11px ${MONO}`;
+          ctx.font = typeAt(11, 'bold ');
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillText(s.label, x + sw / 2, y + barH / 2);
@@ -1879,7 +1879,7 @@ const BUDGET = {
     }
     if (f.layer >= 3) {
       ctx.fillStyle = C_DATA;
-      ctx.font = `bold 12px ${MONO}`;
+      ctx.font = typeAt(12, 'bold ');
       ctx.textAlign = 'left';
       ctx.textBaseline = 'top';
       halo(

@@ -18,7 +18,7 @@ import { registerMessages, t } from './i18n/index.js';
 import { EN_COMPARE } from './i18n/en.compare.js';
 import { ES_COMPARE } from './i18n/es.compare.js';
 import { formatNumber } from './format.js';
-import { surface, token } from './widgetCanvas.js';
+import { surface, palette, typeAt } from './widgetCanvas.js';
 import { CASES, caseObservation } from './compare/cases.js';
 import { CompareError, compareModel } from './compare/compare.js';
 import { stateFromExoplanet, withElement } from './compare/system.js';
@@ -96,9 +96,7 @@ const fluxRange = c => [
 function draw(canvas, v, _ctx, tool) {
   const { ctx, w } = surface(canvas, 260);
   const c = compute(this, v, tool);
-  const muted = token('--text-muted', '#8a8f9e');
-  const ink = token('--text', '#e6e9f2');
-  const accent = token('--accent', '#38bdf8');
+  const { ink, muted, accent } = palette();
   const warn = '#f2a65a';
   if (c.error) {
     ctx.fillStyle = muted;
@@ -115,7 +113,7 @@ function draw(canvas, v, _ctx, tool) {
   const topH = 150;
   const Y = y => 8 + (1 - (y - lo) / (hi - lo || 1)) * (topH - 12);
   ctx.fillStyle = muted;
-  ctx.font = '11px ui-monospace, Menlo, monospace';
+  ctx.font = typeAt();
   ctx.textAlign = 'right';
   ctx.fillText(formatNumber(hi, { sig: 4 }), x0 - 4, 14);
   ctx.fillText(formatNumber(lo, { sig: 4 }), x0 - 4, topH - 2);
