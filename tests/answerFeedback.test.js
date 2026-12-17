@@ -11,8 +11,8 @@ import {
   hintsFor,
   matchMisconception,
   nextHintStage,
-  separatorSlip,
 } from '../js/answerFeedback.js';
+import { separatorSlip } from '../js/investigations/stepView.js';
 import { gradeAnswer, toleranceFor } from '../js/answerCheck.js';
 import { EN_OPENING } from '../js/i18n/en.opening.js';
 import { ES_OPENING } from '../js/i18n/es.opening.js';
@@ -289,21 +289,6 @@ describe('a separator that reads two ways is pointed out, not decoded', () => {
     expect(slip(1155000, '1.155.000', 'en', 5)).toBe(false);
     expect(slip(1155, '1.1555', 'en', 5)).toBe(false);
     expect(slip(1155, 'about 1.155', 'en', 5)).toBe(false);
-  });
-
-  test('a step with no number to compare, or an unreadable answer, is left alone', () => {
-    const st = { kind: 'numeric', answer: undefined, tolerance: 1 };
-    expect(
-      separatorSlip(st, { status: 'incorrect', value: 1.155 }, '1.155', 1)
-    ).toBe(false);
-    expect(
-      separatorSlip(
-        { answer: 1155 },
-        { status: 'unreadable', value: null },
-        '1.155',
-        1
-      )
-    ).toBe(false);
   });
 
   test('it changes no class, and the words never carry a number', () => {

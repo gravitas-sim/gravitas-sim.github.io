@@ -27,9 +27,9 @@ import {
   typedNumber,
 } from '../answerParse.js';
 import {
+  CLOSE_TOLERANCES,
   answerClass,
   feedbackFor,
-  separatorSlip,
   helpStages,
   helpTaken,
   hintsFor,
@@ -175,6 +175,16 @@ export function revealModule(m) {
   });
   return (slots.reveal = m);
 }
+
+// A wrong answer typed as 1,155 or 1.155 and a thousand times off the key reads
+// right the other way: it is the mark to check, and the number is not said.
+export const separatorSlip = (step, { value: v }, raw, tol) =>
+  /^\s*[1-9]\d{0,2}[.,]\d{3}(?=\s|$)/.test(raw) &&
+  [1e3, 1e-3].some(
+    k =>
+      Math.abs(v * k - step.answer) <=
+      CLOSE_TOLERANCES * Math.abs(tol) * (1 + 1e-9) + 1e-12
+  );
 
 /**
  * The markup of one step, as the parts renderStep joins.
