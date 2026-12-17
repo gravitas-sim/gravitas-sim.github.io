@@ -127,13 +127,14 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   const dy = node.comy - ty;
   let distSq = dx * dx + dy * dy;
   const r2 = distSq;
-  if (distSq === 0)
+  // A leaf on the target pulls nothing but still has its softened potential. A
+  // cell whose centre of mass is on the target is never approximated (its
+  // bodies need not cancel); it is opened below.
+  if (distSq === 0 && !node.children)
     return [
       0,
       0,
-      !node.children && minDistSq > 0
-        ? (-1.5 * G * node.mass) / Math.sqrt(minDistSq)
-        : 0,
+      minDistSq > 0 ? (-1.5 * G * node.mass) / Math.sqrt(minDistSq) : 0,
     ];
   if (distSq < minDistSq) distSq = minDistSq;
   const dist = Math.sqrt(distSq);
@@ -142,7 +143,7 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   const holdsSelf = selfIdx >= 0 && containsPoint(node, tx, ty);
 
   // Leaf or Far Enough -> Approximation
-  if (!node.children || (size / dist < theta && !holdsSelf)) {
+  if (!node.children || (size / dist < theta && !holdsSelf && r2 > 0)) {
     const inv = 1 / dist;
     const amag = (G * node.mass) / distSq;
     // Potential per unit mass: the one whose slope is the softened force, so
