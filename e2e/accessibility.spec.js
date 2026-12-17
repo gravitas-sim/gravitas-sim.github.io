@@ -904,10 +904,17 @@ async function assertConfigured(page, locale, theme) {
     .toEqual({ theme: theme.id, lang: locale.id });
 }
 
-for (const surface of [...SURFACES, ...ROUTES]) {
-  test.describe(`axe: ${surface.name}`, () => {
-    for (const locale of LOCALES) {
-      for (const theme of ALL_THEMES) {
+// Order is cost. The a11y job runs this file in two Playwright `--shard` halves
+// that split the listing by test count, in listing order, and a surface costs
+// the same in every language and theme (each of the eight pairs measures about
+// 290 s of the 2,330 s in tools/e2e-timings.json). Listed surface by surface
+// the first half took 1,754 s and the second 576 s; listed pair by pair each
+// half holds every surface once, 1,160 s and 1,169 s. The test titles, and so
+// their recorded timings, are the same either way.
+for (const locale of LOCALES) {
+  for (const theme of ALL_THEMES) {
+    for (const surface of [...SURFACES, ...ROUTES]) {
+      test.describe(`axe: ${surface.name}`, () => {
         test(`${locale.label}, ${theme.label} theme`, async ({
           page,
           app,
@@ -953,7 +960,7 @@ for (const surface of [...SURFACES, ...ROUTES]) {
               .join('\n')
           ).toEqual([]);
         });
-      }
+      });
     }
-  });
+  }
 }
