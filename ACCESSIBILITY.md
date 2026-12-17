@@ -25,8 +25,8 @@ The scoped conformance report, a status for each WCAG 2.1 and 2.2 A and AA crite
 <!-- /a11y-shard:table -->
 
 The table above is written from `tools/a11y-shard.json` (`node tools/a11y-shard.mjs write`), and
-`tests/a11yNet.test.js` fails when it is stale. The first two run in the CI accessibility job, the
-rest in the sharded browser suite and the Jest job. The axe run uses the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
+`tests/a11yNet.test.js` fails when it is stale. The first two run in the CI accessibility job and
+only there, and CI's coverage job fails if any of their tests did not run; the rest in the sharded browser suite and the Jest job. The axe run uses the `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`,
 `wcag22aa` and `best-practice` rule sets, and **disables no rules** on any page of the
 site but one: `region` (content inside landmarks) is switched off for the preserved
 original-version page (`history-original`), which is kept as it was, with no shell
@@ -745,7 +745,8 @@ two themes and eight pages of the inventory had no run.) A spec named
 so does `npm run a11y` disagreeing with the file, a registered interaction
 surface with no keyboard walk, and the table "What is checked" above going
 stale: it is written from the configuration (`node tools/a11y-shard.mjs
-write`). The CI accessibility job runs the axe and manual specs; the walks,
+write`). The CI accessibility job runs the axe and manual specs, and no other
+job does; the walks,
 sweeps and descriptions run in the sharded browser suite, whose shards
 `tools/e2e-shards.mjs` plans by measured duration (a test it has not timed is
 planned at its file's median).

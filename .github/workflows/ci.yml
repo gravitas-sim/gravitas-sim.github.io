@@ -697,6 +697,11 @@ jobs:
     # shard drops from 18.7 to about 15.9 minutes; the step stop and the job
     # limit stay as they are, and the planner and its tests read the count from
     # the matrix below.
+    #
+    # 2026-12-17: the two specs the accessibility job runs (542 tests, about 40
+    # minutes of test time) are no longer planned here as well (D-R4-CI-09,
+    # maintainer decision). OWN_JOB_SPECS in tools/e2e-shards.mjs names them, and
+    # the coverage job requires every one of them from that job's results.
     timeout-minutes: 30
     strategy:
       # One shard failing must not cancel the others. A canceled shard tells
@@ -766,7 +771,7 @@ jobs:
     # requires every shard itself - so a merge that fails cannot turn a red
     # suite green, and this job succeeding says nothing about the tests.
     if: ${{ !cancelled() && !github.event.pull_request.draft }}
-    needs: [e2e]
+    needs: [e2e, accessibility]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -778,10 +783,10 @@ jobs:
 
       - run: npm ci
 
-      - name: Collect every shard's blob report
+      - name: Collect every blob report of the source suite
         uses: actions/download-artifact@v8
         with:
-          pattern: blob-report-sources-*
+          pattern: blob-report-*
           path: all-blob-reports
           merge-multiple: true
 
@@ -805,8 +810,12 @@ jobs:
     # crashed before uploading, a plan two shards computed differently, a list
     # line Playwright matched to nothing - each leaves a test missing or
     # doubled, and each fails here. Required by the ci job, unlike the report.
+    #
+    # The accessibility job's results are merged in and held to the same listing.
+    # It is the only job that runs its two specs, so an accessibility test it did
+    # not run is missing here, and one a shard ran too is doubled: both fail.
     if: ${{ !cancelled() && !github.event.pull_request.draft }}
-    needs: [e2e]
+    needs: [e2e, accessibility]
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
@@ -818,10 +827,10 @@ jobs:
 
       - run: npm ci
 
-      - name: Collect every shard's blob report
+      - name: Collect every blob report of the source suite
         uses: actions/download-artifact@v8
         with:
-          pattern: blob-report-sources-*
+          pattern: blob-report-*
           path: all-blob-reports
           merge-multiple: true
 
@@ -863,9 +872,12 @@ jobs:
         part: [1, 2]
     # Its own job rather than a line inside the browser suite. An accessibility
     # regression should be legible as one on the pull request rather than as
-    # "e2e failed", and this runs in parallel so it costs no wall-clock. The
-    # same specs also run inside `npm run e2e`; that is the safety net if this
-    # job is ever removed.
+    # "e2e failed", and this runs in parallel so it costs no wall-clock.
+    #
+    # In CI these specs run here and nowhere else. The safety net is the coverage
+    # job: it needs this job's blob reports and fails when any test of the two
+    # specs is not in them, so removing this job, a part of it or a step of it
+    # turns the run red. `npm run e2e` and the release gate still run everything.
     steps:
       - uses: actions/checkout@v7
 
@@ -885,6 +897,8 @@ jobs:
           browser: chromium
 
       - name: axe-core over every surface, both languages, both themes
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-axe-${{ matrix.part }}.zip
         run: npm run a11y:axe -- --shard=${{ matrix.part }}/${{ strategy.job-total }}
 
       # The lesson cards are drawn in Chromium and compared with what is
@@ -898,7 +912,32 @@ jobs:
       # description of the canvas. The half axe cannot see.
       - name: Keyboard, focus and the canvas description
         if: ${{ matrix.part == 2 }}
-        run: npm run a11y:manual
+        # Its own folder: a blob reporter empties the one it writes to, and the
+        # axe step's report is in the default one.
+        env:
+          PLAYWRIGHT_BLOB_OUTPUT_DIR: blob-report-manual
+          PLAYWRIGHT_BLOB_OUTPUT_NAME: report-a11y-manual.zip
+        run: npm run a11y:manual -- --reporter=github,blob,list
+
+      # What the coverage job reads. A missing file is an error here, and a
+      # missing test is an error there.
+      - name: Upload the axe blob report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-accessibility-axe-${{ matrix.part }}
+          path: blob-report
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Upload the keyboard blob report
+        if: ${{ !cancelled() && matrix.part == 2 }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: blob-report-accessibility-manual
+          path: blob-report-manual
+          retention-days: 7
+          if-no-files-found: error
 
       - name: Upload the report
         if: ${{ !cancelled() }}

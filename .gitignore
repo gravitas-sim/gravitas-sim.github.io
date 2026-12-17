@@ -43,6 +43,7 @@ coverage/
 /playwright-report/
 /test-results/
 /blob-report/
+/blob-report-manual/
 /playwright/.cache/
 
 # LaTeX build products. manual/*.tex and the PDF at the repository root are
