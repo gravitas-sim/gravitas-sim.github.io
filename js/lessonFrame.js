@@ -22,6 +22,7 @@ const MAX_FIT_ATTEMPTS = 24;
 const CROWD_POINTS = 12;
 
 const SHEET_PARTS = [
+  '#mobileMenuToggle',
   '#investigationPanel',
   '#investigationTool',
   '#investigationPlot',
