@@ -281,8 +281,13 @@ export const showObjectInspector = (object, type) => {
     state.inspectorUpdateInterval = null;
   }
 
-  // Initial update
+  // Initial update. The card counts as open from here, so the first fill runs
+  // now, before the panel is made visible, rather than on the first tick: with
+  // the flag still false it returned at once and the panel showed its empty
+  // header and no maneuver or Follow row state for a tenth of a second.
+  state.inspector_open = true;
   updateInspector();
+  if (!state.inspector_open) return; // the body left the simulation
 
   // Update current energy values immediately (even if energy tab isn't active)
   updateCurrentEnergyValues();
