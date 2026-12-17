@@ -10,59 +10,65 @@ Aggregate CI at or under 22 minutes (run created to last job completed) over 10 
 
 | Measure | Value |
 | --- | --- |
-| Green runs counted, since the 17-shard matrix | 1 of 10 |
-| Median wall time | 28.9 min |
-| Slowest wall time | 28.9 min |
-| Median runner-minutes | 376 |
+| Green runs counted, since the 17-shard matrix | 3 of 10 |
+| Median wall time | 33.9 min |
+| Slowest wall time | 36.6 min |
+| Median runner-minutes | 478 |
 | Baseline: the 10 green runs before it | median 39.9 min wall (slowest 221.5), 389 runner-minutes |
-| Jest tests, first record with counts to latest | 20677 to 20879 |
-| Verdict | NOT YET MET (1 runs counted; the median is 28.9 min) |
+| Jest tests, first record with counts to latest | 20677 to 25988 |
+| Verdict | NOT YET MET (3 runs counted; the median is 33.9 min) |
 
 ## The latest run
 
 | Run | Commit | Event | Result | Jobs | Queue | Wall | Runner-minutes | Longest job |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
-| 43169241344 | 59d82585 | push | success | 28 | 2 s | 28.9 min | 376 | Browser smoke tests (sources) 9/17 (21 min) |
+| 50075738629 | 0bc925fc | pull_request | success | 34 | 3 s | 33.9 min | 478 | Browser smoke tests (sources) 2/20 (23.1 min) |
 
-Source shards: 17 of them, test step 14.1 to 20.1 min, mean 17.1; longest over mean 1.176 (the planner's committed bound is 1.15).
+Source shards: 20 of them, test step 15.8 to 22.2 min, mean 18.7; longest over mean 1.184 (the planner's committed bound is 1.15).
 
-Counts: Jest 619 suites, 20879 tests, 0 failed; Playwright (sources) 4004 expected, 0 unexpected, 0 retried, 10 skipped.
+Counts: Jest 824 suites, 25988 tests, 0 failed; Playwright (sources) 5325 expected, 0 unexpected, 3 retried, 10 skipped.
 
-Flake ledger: 0 quarantined; 0 retried by name; pending acceptance 15 of 15 activated. Policy: D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1.
+Flake ledger: 0 quarantined; 3 retried by name (centralExperiments.spec.js > retrograde-motion: bracket each turn of the direction to Mars and time the loop @accepts:ce.retrograde-motion; sandboxWalkthrough.spec.js > load, select, follow, keep a reading, undo, share; worldHistory.spec.js > each one is reached, pressed and does what it says); pending acceptance 15 of 15 activated. Policy: D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1.
 
-Budget lines: initial 830 KB, deferred 3125.5 KB; 30 route ceilings; data plane packBytes 355265 of 355282 (ok), packGzipBytes 111422 of 111422 (ok), precacheFirstVisitGzipBytes 5417009 of 5417548 (ok), precacheIdleGzipBytes 1697439 of 1697439 (ok), workerConcurrencyLowEnd 2 of 2 (ok), workerMemoryBytesLowEnd 256000000 of 256000000 (ok), decodedImageBytesPerPage not measured of 67108864 (not measured), indexedDbAndCacheBytes 18508011 of 209715200 (ok).
+Budget lines: initial 784.5 KB, deferred 3707.6 KB; 30 route ceilings; data plane packBytes 355180 of 355282 (ok), packGzipBytes 111362 of 111422 (ok), precacheFirstVisitGzipBytes 5942487 of 5946382 (ok), precacheIdleGzipBytes 1725335 of 1730156 (ok), workerConcurrencyLowEnd 2 of 2 (ok), workerMemoryBytesLowEnd 256000000 of 256000000 (ok), decodedImageBytesPerPage not measured of 67108864 (not measured), indexedDbAndCacheBytes 18508011 of 209715200 (ok).
 
 <details><summary>Job durations in the latest run</summary>
 
 | Job | Minutes |
 | --- | ---: |
-| Browser smoke tests (sources) 9/17 | 21 |
-| Browser smoke tests (sources) 17/17 | 21 |
-| Browser smoke tests (sources) 5/17 | 20.4 |
-| Browser smoke tests (sources) 15/17 | 20.3 |
-| Browser smoke tests (sources) 2/17 | 20.3 |
-| Browser smoke tests (sources) 6/17 | 19.9 |
-| Accessibility (axe + keyboard) | 18.7 |
-| Browser smoke tests (sources) 7/17 | 17.5 |
-| Browser smoke tests (sources) 1/17 | 17.4 |
-| Browser smoke tests (sources) 8/17 | 17.3 |
-| Browser smoke tests (sources) 14/17 | 17 |
-| Browser smoke tests (sources) 16/17 | 17 |
-| Browser smoke tests (sources) 12/17 | 16.7 |
-| Browser smoke tests (sources) 4/17 | 16.7 |
-| Browser smoke tests (sources) 3/17 | 16.3 |
-| Browser smoke tests (sources) 11/17 | 15.6 |
-| Browser smoke tests (sources) 10/17 | 15.6 |
-| Browser smoke tests (sources) 13/17 | 14.8 |
-| Lint, tests and physics validation | 14 |
-| Browser smoke tests (production build) | 10.8 |
-| Engine compatibility (webkit) | 8.4 |
-| Engine compatibility (firefox) | 4.6 |
-| Production build | 0.7 |
-| Browser smoke tests (sources) coverage | 0.5 |
-| Browser smoke tests (sources) report | 0.4 |
+| Browser smoke tests (sources) 2/20 | 23.1 |
+| Browser smoke tests (sources) 10/20 | 23 |
+| Browser smoke tests (sources) 12/20 | 22.6 |
+| Browser smoke tests (sources) 5/20 | 22 |
+| Browser smoke tests (sources) 15/20 | 21.8 |
+| Browser smoke tests (sources) 19/20 | 21.7 |
+| Browser smoke tests (sources) 13/20 | 21.7 |
+| Browser smoke tests (sources) 9/20 | 20.4 |
+| Browser smoke tests (sources) 1/20 | 19.1 |
+| Browser smoke tests (sources) 20/20 | 19 |
+| Browser smoke tests (sources) 3/20 | 18.9 |
+| Browser smoke tests (sources) 18/20 | 18.8 |
+| Browser smoke tests (sources) 6/20 | 18.8 |
+| Browser smoke tests (sources) 17/20 | 18.7 |
+| Browser smoke tests (sources) 14/20 | 18.6 |
+| Browser smoke tests (sources) 11/20 | 18.2 |
+| Browser smoke tests (sources) 8/20 | 18.2 |
+| Browser smoke tests (sources) 16/20 | 17.4 |
+| Browser smoke tests (sources) 7/20 | 17.2 |
+| Browser smoke tests (sources) 4/20 | 16.4 |
+| Browser smoke tests (production build) | 15 |
+| Accessibility (axe + keyboard) 1/2 | 13.8 |
+| Unit and integration tests 2/3 | 10.2 |
+| Unit and integration tests 3/3 | 8.9 |
+| Unit and integration tests 1/3 | 7.2 |
+| Accessibility (axe + keyboard) 2/2 | 6.5 |
+| Lint and validation | 3.7 |
+| Production build | 0.9 |
+| Browser smoke tests (sources) report | 0.9 |
+| Unit and integration test totals | 0.7 |
+| Browser smoke tests (sources) coverage | 0.7 |
+| Pull-request class | 0.2 |
 | CI | 0.1 |
-| Pull-request class | 0 |
 | Record the CI cost | 0 |
 
 </details>
@@ -98,6 +104,8 @@ x is the run, oldest first; the table below names each.
 | 13 | 2026-11-11 | 43118191628 | success | 32.7 | 407 |  |  |
 | 14 | 2026-11-12 | 43130707229 | success | 34.6 | 408 | 20677 | 3984 |
 | 15 | 2026-11-12 | 43169241344 | success | 28.9 | 376 | 20879 | 4004 |
+| 16 | 2026-12-17 | 50048149032 | success | 36.6 | 483 | 25988 | 5328 |
+| 17 | 2026-12-17 | 50075738629 | success | 33.9 | 478 | 25988 | 5328 |
 
 ## What the wall time is made of
 
@@ -120,5 +128,7 @@ Measured on the first run of the 17-shard matrix on v3 (run 43169241344, push, 5
 {"schema":"gravitas.ci-observability/1","run":{"id":43104870921,"sha":"c70f5c2a","event":"push","conclusion":"success","createdAt":"2026-11-11T21:38:46Z"},"cost":{"jobs":31,"queueSeconds":2,"wallSeconds":2392,"runnerMinutes":416,"longestJob":{"name":"Lint, tests and physics validation","seconds":1434}},"shards":{"shards":20,"minSeconds":728,"maxSeconds":1079,"meanSeconds":928,"spread":1.162},"plan":null,"counts":{"jest":null,"playwright":null},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":[],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":830,"deferred":3125.4},"routes":30,"data":[{"key":"packBytes","measured":355265,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111422,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5415762,"ceiling":5415762,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1695847,"ceiling":1696781,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
 {"schema":"gravitas.ci-observability/1","run":{"id":43118191628,"sha":"b4ac1b70","event":"push","conclusion":"success","createdAt":"2026-11-11T23:13:47Z"},"cost":{"jobs":31,"queueSeconds":2,"wallSeconds":1964,"runnerMinutes":407,"longestJob":{"name":"Accessibility (axe + keyboard)","seconds":1439}},"shards":{"shards":20,"minSeconds":710,"maxSeconds":1121,"meanSeconds":915,"spread":1.225},"plan":null,"counts":{"jest":null,"playwright":null},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":[],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":830,"deferred":3125.4},"routes":30,"data":[{"key":"packBytes","measured":355265,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111422,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5415762,"ceiling":5415762,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1695847,"ceiling":1696781,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
 {"schema":"gravitas.ci-observability/1","run":{"id":43130707229,"sha":"4c856fa2","event":"push","conclusion":"success","createdAt":"2026-11-12T00:54:21Z"},"cost":{"jobs":31,"queueSeconds":3,"wallSeconds":2077,"runnerMinutes":408,"longestJob":{"name":"Accessibility (axe + keyboard)","seconds":1198}},"shards":{"shards":20,"minSeconds":689,"maxSeconds":1089,"meanSeconds":920,"spread":1.183},"plan":null,"counts":{"jest":{"suites":612,"suitesFailed":0,"tests":20677,"failed":0,"skipped":0,"source":"the documentation fact at v3 4c856fa2 (README.md, jestTests and jestSuites)"},"playwright":{"expected":3983,"unexpected":0,"flaky":1,"skipped":10}},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":["uiCoherence.spec.js > a toast names the type and it reaches the live region"],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":830,"deferred":3125.4},"routes":30,"data":[{"key":"packBytes","measured":355265,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111422,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5415762,"ceiling":5415762,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1695847,"ceiling":1696781,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
-{"schema":"gravitas.ci-observability/1","run":{"id":43169241344,"sha":"59d82585","event":"push","conclusion":"success","createdAt":"2026-11-12T06:35:54Z"},"cost":{"jobs":28,"queueSeconds":2,"wallSeconds":1732,"runnerMinutes":376,"longestJob":{"name":"Browser smoke tests (sources) 9/17","seconds":1262}},"jobs":{"Browser smoke tests (sources) 9/17":1262,"Browser smoke tests (sources) 17/17":1257,"Browser smoke tests (sources) 5/17":1223,"Browser smoke tests (sources) 15/17":1219,"Browser smoke tests (sources) 2/17":1215,"Browser smoke tests (sources) 6/17":1191,"Accessibility (axe + keyboard)":1119,"Browser smoke tests (sources) 7/17":1049,"Browser smoke tests (sources) 1/17":1043,"Browser smoke tests (sources) 8/17":1040,"Browser smoke tests (sources) 14/17":1018,"Browser smoke tests (sources) 16/17":1018,"Browser smoke tests (sources) 12/17":1003,"Browser smoke tests (sources) 4/17":1001,"Browser smoke tests (sources) 3/17":978,"Browser smoke tests (sources) 11/17":936,"Browser smoke tests (sources) 10/17":933,"Browser smoke tests (sources) 13/17":885,"Lint, tests and physics validation":842,"Browser smoke tests (production build)":647,"Engine compatibility (webkit)":505,"Engine compatibility (firefox)":273,"Production build":39,"Browser smoke tests (sources) coverage":28,"Browser smoke tests (sources) report":24,"CI":4,"Pull-request class":2,"Record the CI cost":0},"shards":{"shards":17,"minSeconds":845,"maxSeconds":1208,"meanSeconds":1028,"spread":1.176},"plan":null,"counts":{"jest":{"suites":619,"suitesFailed":0,"tests":20879,"failed":0,"skipped":0},"playwright":{"expected":4004,"unexpected":0,"flaky":0,"skipped":10}},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":[],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":830,"deferred":3125.5},"routes":30,"data":[{"key":"packBytes","measured":355265,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111422,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5417009,"ceiling":5417548,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1697439,"ceiling":1697439,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
+{"schema":"gravitas.ci-observability/1","run":{"id":43169241344,"sha":"59d82585","event":"push","conclusion":"success","createdAt":"2026-11-12T06:35:54Z"},"cost":{"jobs":28,"queueSeconds":2,"wallSeconds":1732,"runnerMinutes":376,"longestJob":{"name":"Browser smoke tests (sources) 9/17","seconds":1262}},"shards":{"shards":17,"minSeconds":845,"maxSeconds":1208,"meanSeconds":1028,"spread":1.176},"plan":null,"counts":{"jest":{"suites":619,"suitesFailed":0,"tests":20879,"failed":0,"skipped":0},"playwright":{"expected":4004,"unexpected":0,"flaky":0,"skipped":10}},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":[],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":830,"deferred":3125.5},"routes":30,"data":[{"key":"packBytes","measured":355265,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111422,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5417009,"ceiling":5417548,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1697439,"ceiling":1697439,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
+{"schema":"gravitas.ci-observability/1","run":{"id":50048149032,"sha":"e5d17b84","event":"pull_request","conclusion":"success","createdAt":"2026-12-17T12:02:17Z"},"cost":{"jobs":34,"queueSeconds":2,"wallSeconds":2196,"runnerMinutes":483,"longestJob":{"name":"Browser smoke tests (sources) 15/20","seconds":1370}},"shards":{"shards":20,"minSeconds":980,"maxSeconds":1312,"meanSeconds":1135,"spread":1.156},"plan":null,"counts":{"jest":{"suites":824,"suitesFailed":0,"tests":25988,"failed":0,"skipped":0},"playwright":{"expected":5328,"unexpected":0,"flaky":0,"skipped":10}},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":[],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":784.5,"deferred":3707.6},"routes":30,"data":[{"key":"packBytes","measured":355180,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111362,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5942487,"ceiling":5946382,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1726474,"ceiling":1730156,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
+{"schema":"gravitas.ci-observability/1","run":{"id":50075738629,"sha":"0bc925fc","event":"pull_request","conclusion":"success","createdAt":"2026-12-17T14:27:26Z"},"cost":{"jobs":34,"queueSeconds":3,"wallSeconds":2031,"runnerMinutes":478,"longestJob":{"name":"Browser smoke tests (sources) 2/20","seconds":1386}},"jobs":{"Browser smoke tests (sources) 2/20":1386,"Browser smoke tests (sources) 10/20":1380,"Browser smoke tests (sources) 12/20":1355,"Browser smoke tests (sources) 5/20":1320,"Browser smoke tests (sources) 15/20":1307,"Browser smoke tests (sources) 19/20":1302,"Browser smoke tests (sources) 13/20":1299,"Browser smoke tests (sources) 9/20":1222,"Browser smoke tests (sources) 1/20":1144,"Browser smoke tests (sources) 20/20":1139,"Browser smoke tests (sources) 3/20":1135,"Browser smoke tests (sources) 18/20":1127,"Browser smoke tests (sources) 6/20":1127,"Browser smoke tests (sources) 17/20":1119,"Browser smoke tests (sources) 14/20":1115,"Browser smoke tests (sources) 11/20":1089,"Browser smoke tests (sources) 8/20":1089,"Browser smoke tests (sources) 16/20":1041,"Browser smoke tests (sources) 7/20":1032,"Browser smoke tests (sources) 4/20":985,"Browser smoke tests (production build)":897,"Accessibility (axe + keyboard) 1/2":830,"Unit and integration tests 2/3":611,"Unit and integration tests 3/3":531,"Unit and integration tests 1/3":430,"Accessibility (axe + keyboard) 2/2":388,"Lint and validation":220,"Production build":55,"Browser smoke tests (sources) report":52,"Unit and integration test totals":44,"Browser smoke tests (sources) coverage":40,"Pull-request class":11,"CI":5,"Record the CI cost":0},"shards":{"shards":20,"minSeconds":945,"maxSeconds":1330,"meanSeconds":1123,"spread":1.184},"plan":null,"counts":{"jest":{"suites":824,"suitesFailed":0,"tests":25988,"failed":0,"skipped":0},"playwright":{"expected":5325,"unexpected":0,"flaky":3,"skipped":10}},"flakes":{"policy":"D-R10-02: a quarantine needs an owner, an expiry and a named external cause; retries stay at 1","quarantined":[],"retried":["centralExperiments.spec.js > retrograde-motion: bracket each turn of the direction to Mars and time the loop @accepts:ce.retrograde-motion","sandboxWalkthrough.spec.js > load, select, follow, keep a reading, undo, share","worldHistory.spec.js > each one is reached, pressed and does what it says"],"pending":{"registered":15,"activated":15}},"budgets":{"ceilingsKb":{"initial":784.5,"deferred":3707.6},"routes":30,"data":[{"key":"packBytes","measured":355180,"ceiling":355282,"status":"ok"},{"key":"packGzipBytes","measured":111362,"ceiling":111422,"status":"ok"},{"key":"precacheFirstVisitGzipBytes","measured":5942487,"ceiling":5946382,"status":"ok"},{"key":"precacheIdleGzipBytes","measured":1725335,"ceiling":1730156,"status":"ok"},{"key":"workerConcurrencyLowEnd","measured":2,"ceiling":2,"status":"ok"},{"key":"workerMemoryBytesLowEnd","measured":256000000,"ceiling":256000000,"status":"ok"},{"key":"decodedImageBytesPerPage","measured":null,"ceiling":67108864,"status":"not measured"},{"key":"indexedDbAndCacheBytes","measured":18508011,"ceiling":209715200,"status":"ok"}]}}
 -->

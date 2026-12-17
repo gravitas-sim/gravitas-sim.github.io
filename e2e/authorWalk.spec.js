@@ -172,7 +172,15 @@ for (const inv of lessons) {
           let painted = await canvasPainted(page, '#investigationToolCanvas');
           if (!painted.ok) {
             // An instrument that loads on demand (a lesson whose first steps
-            // show none) is still arriving: wait for it, then look again.
+            // show none) is still arriving: wait for it, then look again. The
+            // page says so itself (its note is a status region only while the
+            // instrument's family is being fetched), so the wait is for that
+            // to end, not for a fixed time a loaded runner can outrun; a fetch
+            // that never ends is still reported below as a widget that did not
+            // draw.
+            await expect(page.locator('#investigationToolNote'))
+              .not.toHaveAttribute('role', 'status', { timeout: 60_000 })
+              .catch(() => {});
             painted = await expect
               .poll(
                 async () =>
