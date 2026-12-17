@@ -112,10 +112,10 @@ function containsPoint(node, px, py) {
   );
 }
 
-// selfIdx is the target's own index in the source array, or -1 when the target
-// is not itself a gravity source. A body must not pull on itself: at a leaf we
-// skip it outright, and we never collapse a cell that still contains it into a
-// single center-of-mass term (which would fold its own mass into the result).
+// selfIdx is the target's own index in the source array, or -1 when it is not
+// a gravity source. A body must not pull on itself: at a leaf we skip it, and
+// we never collapse a cell that holds it, or whose center of mass is on the
+// target, into one term (that folds its own mass in, or drops the pull).
 function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   if (!node || node.mass === 0) return [0, 0, 0];
 
@@ -127,13 +127,11 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   const dy = node.comy - ty;
   let distSq = dx * dx + dy * dy;
   const r2 = distSq;
-  if (distSq === 0)
+  if (distSq === 0 && !node.children)
     return [
       0,
       0,
-      !node.children && minDistSq > 0
-        ? (-1.5 * G * node.mass) / Math.sqrt(minDistSq)
-        : 0,
+      minDistSq > 0 ? (-1.5 * G * node.mass) / Math.sqrt(minDistSq) : 0,
     ];
   if (distSq < minDistSq) distSq = minDistSq;
   const dist = Math.sqrt(distSq);
@@ -142,7 +140,7 @@ function computeAccelFromTree(node, tx, ty, theta, G, selfIdx, minDistSq) {
   const holdsSelf = selfIdx >= 0 && containsPoint(node, tx, ty);
 
   // Leaf or Far Enough -> Approximation
-  if (!node.children || (size / dist < theta && !holdsSelf)) {
+  if (!node.children || (size / dist < theta && !holdsSelf && r2)) {
     const inv = 1 / dist;
     const amag = (G * node.mass) / distSq;
     // Potential per unit mass: the one whose slope is the softened force, so
