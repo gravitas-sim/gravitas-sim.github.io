@@ -6,7 +6,7 @@
 // that file so the panels and the words they carry stay under its size ceiling.
 // =============================================================================
 
-import { MONO } from './widgetCanvas.js';
+import { typeAt } from './widgetCanvas.js';
 import { curvePoints } from './darkMatterTables.js';
 import { decimal, fixed, grouped, scientific, withUnit } from './format.js';
 
@@ -71,7 +71,7 @@ export function frame(ctx, box, range) {
   const X = v => x + (Math.max(0, Math.min(xMax, v)) / xMax) * w;
   const Y = v => y + h - (Math.max(0, Math.min(yMax, v)) / yMax) * h;
 
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.lineWidth = 1;
 
   // Gridlines first, so everything else draws over them.
@@ -162,7 +162,7 @@ export function curve(ctx, t, rMax, fn, color, opts = {}) {
  * @param {string} inside - Ink to use when the label fits inside
  */
 export function barLabel(ctx, text, x, y, barW, barH, inside = '#0b0f18') {
-  ctx.font = `bold 11px ${MONO}`;
+  ctx.font = typeAt(11, 'bold ');
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   const needed = ctx.measureText(text).width + 12;
@@ -186,7 +186,7 @@ export function key(ctx, x, y, color, label, dashed = false) {
   ctx.stroke();
   ctx.setLineDash([]);
   ctx.fillStyle = MUTED;
-  ctx.font = `11px ${MONO}`;
+  ctx.font = typeAt();
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillText(label, x + 21, y);

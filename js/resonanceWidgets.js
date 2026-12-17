@@ -43,8 +43,8 @@ import {
   surface,
   responsiveHeight,
   palette,
-  MONO,
   TYPE,
+  typeAt,
 } from './widgetCanvas.js';
 import { recorder, partition } from './resonance/recorder.js';
 import { state } from './appState.js';
@@ -364,7 +364,7 @@ function frame(g, box, colors, title) {
   g.lineWidth = 1;
   g.strokeRect(box.x, box.y, box.w, box.h);
   if (title) {
-    g.font = `11px ${MONO}`;
+    g.font = typeAt();
     g.fillStyle = colors.muted;
     g.textAlign = 'left';
     g.textBaseline = 'top';
@@ -374,7 +374,7 @@ function frame(g, box, colors, title) {
 
 /** Center a message in a box. */
 function message(g, w, h, colors, text) {
-  g.font = `12px ${MONO}`;
+  g.font = typeAt(12);
   g.fillStyle = colors.muted;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
@@ -502,7 +502,7 @@ const PERIODS = {
       g.fillStyle = i === 0 ? colors.accent : colors.grid;
       g.fillRect(box.x + 96, y + rowH * 0.25, barW, Math.max(4, rowH * 0.4));
 
-      g.font = `11px ${MONO}`;
+      g.font = typeAt();
       g.fillStyle = colors.ink;
       g.textAlign = 'left';
       g.textBaseline = 'middle';
@@ -517,7 +517,7 @@ const PERIODS = {
       );
     });
 
-    g.font = `${TYPE.MIN}px ${MONO}`;
+    g.font = typeAt(TYPE.MIN);
     g.fillStyle = colors.muted;
     g.textAlign = 'left';
     g.textBaseline = 'bottom';
@@ -800,7 +800,7 @@ function wrappedPlot(g, box, m, colors) {
     g.moveTo(x + 34, py(level));
     g.lineTo(x + w - 6, py(level));
     g.stroke();
-    g.font = `${TYPE.MIN}px ${MONO}`;
+    g.font = typeAt(TYPE.MIN);
     g.fillStyle = colors.muted;
     g.textAlign = 'right';
     g.textBaseline = 'middle';
@@ -874,7 +874,7 @@ function unwrappedPlot(g, box, m, colors) {
     g.fill();
   }
 
-  g.font = `${TYPE.MIN}px ${MONO}`;
+  g.font = typeAt(TYPE.MIN);
   g.fillStyle = colors.muted;
   g.textAlign = 'right';
   g.textBaseline = 'middle';
@@ -1094,7 +1094,7 @@ function dial(g, cx, cy, r, events, cluster, colors, label) {
     g.stroke();
   }
 
-  g.font = `11px ${MONO}`;
+  g.font = typeAt();
   g.fillStyle = colors.muted;
   g.textAlign = 'center';
   g.textBaseline = 'top';
@@ -1220,7 +1220,7 @@ const FRAME = {
     g.arc(X(1), Y(0), 4, 0, Math.PI * 2);
     g.fill();
 
-    g.font = `11px ${MONO}`;
+    g.font = typeAt();
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     for (const [name, p] of Object.entries(m.points)) {

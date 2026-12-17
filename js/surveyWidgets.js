@@ -13,13 +13,14 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_SURVEY } from './i18n/en.survey.js';
 import { ES_SURVEY } from './i18n/es.survey.js';
-import { formatNumber, withUnit } from './format.js';
+import { formatNumber, withUnit, fixed as fx } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  atErr,
 } from './widgetCanvas.js';
 import {
   makeUniverse,
@@ -787,7 +788,10 @@ function drawCompleteness(canvas, v) {
 const share = x => (Number.isFinite(x) ? num(100 * x, 3) + ' %' : '—');
 const fixed = b =>
   Number.isFinite(b.fixed)
-    ? t('svyW.k.value.fix', { r: num(b.fixed, 3), e: num(b.error, 2) })
+    ? t('svyW.k.value.fix', {
+        r: atErr(fx, b.fixed, b.error),
+        e: atErr(fx, b.error, b.error),
+      })
     : '—';
 
 const COMPLETENESS = {

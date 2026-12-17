@@ -34,7 +34,6 @@ import {
   surface,
   responsiveHeight,
   palette,
-  MONO,
   TYPE,
   typeAt,
 } from './widgetCanvas.js';
@@ -1560,7 +1559,7 @@ const STELLAR_COMPARE = {
         : rows;
     if (!withSun.length) {
       g.save();
-      g.font = `11px ${MONO}`;
+      g.font = typeAt();
       g.fillStyle = colors.muted;
       g.textAlign = 'center';
       g.textBaseline = 'middle';

@@ -206,7 +206,11 @@ async function labelsOn(page) {
 async function openPanel(page, app, { lesson, step }) {
   await page.addInitScript(RECORDER);
   await app.boot({ url: `/?author=${lesson}&step=${step}` });
-  await expect(page.locator('#investigationPanel')).toBeVisible();
+  // At a pixel ratio of 2 a busy machine can take more than ten seconds to
+  // reach the step: the wait is for the panel, not for a speed.
+  await expect(page.locator('#investigationPanel')).toBeVisible({
+    timeout: 30_000,
+  });
   await expect(page.locator('#investigationToolCanvas')).toBeVisible();
   // A repaint with the recorder in place, and two frames for anything that
   // draws itself on a timer.
@@ -217,56 +221,123 @@ async function openPanel(page, app, { lesson, step }) {
   await page.waitForTimeout(700);
 }
 
+/** The three questions of the header, asked of one panel's labels. */
+function assertLegible(boxes, width, height) {
+  expect(boxes.length, 'the panel drew some text').toBeGreaterThan(0);
+
+  // 1. Nothing below the shared floor, TYPE.MIN: 11 px, which is TICK.
+  // It was 10 until the plots went to reading size (criterion I-9).
+  const small = boxes
+    .filter(b => b.size > 0 && b.size < TYPE.MIN)
+    .map(b => `${b.size}px "${b.text.slice(0, 24)}"`);
+  expect(small, 'labels below the shared floor').toEqual([]);
+
+  // 2. Nothing drawn off the edge. A pixel of slack, because a centered
+  // label on the last tick legitimately sits on the boundary.
+  const off = boxes
+    .filter(b => b.x0 < -1 || b.x1 > width + 1 || b.y1 > height + 1)
+    .map(
+      b => `"${b.text.slice(0, 24)}" at ${Math.round(b.x0)},${Math.round(b.y0)}`
+    );
+  expect(off, `labels outside the ${width}x${height} canvas`).toEqual([]);
+
+  // 3. No label on top of another. The tolerance is two pixels in each
+  // direction: adjacent lines of a wrapped caption touch by a hair and
+  // that is not what this is looking for.
+  const hits = [];
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i];
+      const b = boxes[j];
+      const dx = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
+      const dy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
+      if (dx <= 2 || dy <= 2) continue;
+      // Several panels draw a label twice - once in the background color
+      // as a halo and once in ink - so that it stays readable over a
+      // filled shape. That is the technique working, not a collision.
+      const sameText = a.text === b.text;
+      const nearlyOnTopOfEachOther =
+        Math.abs(a.x0 - b.x0) < 3 && Math.abs(a.y0 - b.y0) < 3;
+      if (sameText && nearlyOnTopOfEachOther) continue;
+      hits.push(`"${a.text.slice(0, 20)}" over "${b.text.slice(0, 20)}"`);
+    }
+  }
+  expect(hits, 'labels drawn on top of each other').toEqual([]);
+}
+
 test.describe('instrument labels are legible', () => {
   for (const panel of PANELS) {
     test(`${panel.widget}`, async ({ page, app }) => {
       await openPanel(page, app, panel);
       const { width, height, boxes } = await labelsOn(page);
 
-      expect(boxes.length, 'the panel drew some text').toBeGreaterThan(0);
-
-      // 1. Nothing below the shared floor, TYPE.MIN: 11 px, which is TICK.
-      // It was 10 until the plots went to reading size (criterion I-9).
-      const small = boxes
-        .filter(b => b.size > 0 && b.size < TYPE.MIN)
-        .map(b => `${b.size}px "${b.text.slice(0, 24)}"`);
-      expect(small, 'labels below the shared floor').toEqual([]);
-
-      // 2. Nothing drawn off the edge. A pixel of slack, because a centered
-      // label on the last tick legitimately sits on the boundary.
-      const off = boxes
-        .filter(b => b.x0 < -1 || b.x1 > width + 1 || b.y1 > height + 1)
-        .map(
-          b =>
-            `"${b.text.slice(0, 24)}" at ${Math.round(b.x0)},${Math.round(b.y0)}`
-        );
-      expect(off, `labels outside the ${width}x${height} canvas`).toEqual([]);
-
-      // 3. No label on top of another. The tolerance is two pixels in each
-      // direction: adjacent lines of a wrapped caption touch by a hair and
-      // that is not what this is looking for.
-      const hits = [];
-      for (let i = 0; i < boxes.length; i++) {
-        for (let j = i + 1; j < boxes.length; j++) {
-          const a = boxes[i];
-          const b = boxes[j];
-          const dx = Math.min(a.x1, b.x1) - Math.max(a.x0, b.x0);
-          const dy = Math.min(a.y1, b.y1) - Math.max(a.y0, b.y0);
-          if (dx <= 2 || dy <= 2) continue;
-          // Several panels draw a label twice - once in the background color
-          // as a halo and once in ink - so that it stays readable over a
-          // filled shape. That is the technique working, not a collision.
-          const sameText = a.text === b.text;
-          const nearlyOnTopOfEachOther =
-            Math.abs(a.x0 - b.x0) < 3 && Math.abs(a.y0 - b.y0) < 3;
-          if (sameText && nearlyOnTopOfEachOther) continue;
-          hits.push(`"${a.text.slice(0, 20)}" over "${b.text.slice(0, 20)}"`);
-        }
-      }
-      expect(hits, 'labels drawn on top of each other').toEqual([]);
+      assertLegible(boxes, width, height);
     });
   }
 });
+
+// =============================================================================
+// Pixel ratios and themes
+// -----------------------------------------------------------------------------
+// The grid above runs at the browser project's own ratio and the default
+// theme. One panel from each family whose drawing moved onto the shared type
+// and reading helpers is repeated at ratios 1 and 2 and in the four themes. The
+// theme is switched in the page and the panel repainted, so a panel costs one
+// boot and four repaints, not four boots. The telescope panel is on the list
+// for its "faint star here" note (the placement itself is held by
+// tests/telescopeNote.test.js).
+// =============================================================================
+
+const THEMES = ['midnight', 'deep', 'observatory', 'daylight'];
+
+const FAMILY_PANELS = [
+  { widget: 'hubble-law', lesson: 'the-expanding-universe', step: 1 },
+  { widget: 'solar-motion', lesson: 'the-suns-motion', step: 1 },
+  { widget: 'lens-passing', lesson: 'a-lens-passing-by', step: 1 },
+  { widget: 'spectrum-viewer', lesson: 'lines-and-motion', step: 1 },
+  { widget: 'completeness-lf', lesson: 'the-completeness-curve', step: 1 },
+  { widget: 'telescope', lesson: 'what-a-telescope-resolves', step: 5 },
+];
+
+for (const ratio of [1, 2]) {
+  test.describe(`at pixel ratio ${ratio}, in every theme`, () => {
+    test.use({ deviceScaleFactor: ratio });
+    for (const panel of FAMILY_PANELS) {
+      test(`${panel.widget}`, async ({ page, app }) => {
+        await openPanel(page, app, panel);
+        for (const theme of THEMES) {
+          await page.evaluate(id => {
+            if (id === 'midnight')
+              document.documentElement.removeAttribute('data-theme');
+            else document.documentElement.setAttribute('data-theme', id);
+            window.__labels = [];
+            window.__labelsSeen = -1;
+            window.dispatchEvent(new Event('resize'));
+          }, theme);
+          // Painted, and nothing more arriving between two looks.
+          await page.waitForFunction(
+            () => {
+              const n = window.__labels.filter(
+                l => l.canvas === 'investigationToolCanvas'
+              ).length;
+              const still = n > 0 && n === window.__labelsSeen;
+              window.__labelsSeen = n;
+              return still;
+            },
+            null,
+            { polling: 150 }
+          );
+          const { width, height, boxes } = await labelsOn(page);
+          expect(
+            boxes.length,
+            `${theme}: the panel drew some text`
+          ).toBeGreaterThan(0);
+          assertLegible(boxes, width, height);
+        }
+      });
+    }
+  });
+}
 
 // =============================================================================
 // The main canvas (criterion I-9, label clause)

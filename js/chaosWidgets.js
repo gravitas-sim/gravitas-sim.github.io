@@ -35,7 +35,7 @@ import { ensureDeferredMessages } from './i18n/deferredMessages.js';
 
 ensureDeferredMessages().catch(() => {});
 
-import { surface, responsiveHeight, palette, MONO } from './widgetCanvas.js';
+import { surface, responsiveHeight, palette, typeAt } from './widgetCanvas.js';
 import {
   BEHAVIOR,
   CRITERIA,
@@ -140,7 +140,7 @@ function plot(g, box, series, opts) {
   g.lineWidth = 1;
   g.strokeRect(x, y, w, h);
 
-  g.font = `11px ${MONO}`;
+  g.font = typeAt();
   g.fillStyle = colors.muted;
   g.textAlign = 'left';
   g.textBaseline = 'top';
@@ -247,7 +247,7 @@ const DIVERGENCE = {
 
     g.clearRect(0, 0, w, H);
     if (!m.ready) {
-      g.font = `12px ${MONO}`;
+      g.font = typeAt(12);
       g.fillStyle = colors.muted;
       g.textAlign = 'center';
       g.textBaseline = 'middle';

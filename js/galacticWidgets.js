@@ -13,13 +13,15 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_GALACTIC } from './i18n/en.galactic.js';
 import { ES_GALACTIC } from './i18n/es.galactic.js';
-import { formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
   palette,
   TYPE,
   typeAt,
+  atErr,
+  withErr,
 } from './widgetCanvas.js';
 import { hammerAitoff } from './kernels/galactic/index.js';
 import {
@@ -58,7 +60,7 @@ export const galacticReady = loadGalacticPacks()
 
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const kms = (v, e) =>
-  e === undefined ? withUnit(num(v), 'km/s') : `${num(v)} ± ${num(e, 2)} km/s`;
+  e === undefined ? withUnit(num(v), 'km/s') : `${withErr(fixed, v, e)} km/s`;
 const frameAt = v => FRAMES[Math.max(0, Math.min(2, Math.round(v.frame)))];
 const isOn = x => x >= 0.5;
 
@@ -305,7 +307,7 @@ const SOLAR = {
       { id: 'n', label: t('galW.sm.row.n'), value: String(f.n) },
       {
         id: 'U',
-        text: num(f.U),
+        text: atErr(fixed, f.U, f.errU),
         label: t('galW.sm.row.U'),
         value: kms(f.U, f.errU),
         emphasis: true,
@@ -318,14 +320,14 @@ const SOLAR = {
       },
       {
         id: 'V',
-        text: num(f.V),
+        text: f.frame === 'schonrich' ? num(f.V) : atErr(fixed, f.V, f.errV),
         label: t('galW.sm.row.V'),
         value: f.frame === 'schonrich' ? kms(f.V) : kms(f.V, f.errV),
         emphasis: true,
       },
       {
         id: 'W',
-        text: num(f.W),
+        text: atErr(fixed, f.W, f.errW),
         label: t('galW.sm.row.W'),
         value: kms(f.W, f.errW),
         emphasis: true,
@@ -617,21 +619,21 @@ const DISK = {
         { label: t('galW.rd.row.n'), value: String(o.n) },
         {
           id: 'A',
-          text: num(o.A),
+          text: atErr(fixed, o.A, o.errA),
           label: t('galW.rd.row.A'),
-          value: `${num(o.A)} ± ${num(o.errA, 2)} km/s/kpc`,
+          value: `${withErr(fixed, o.A, o.errA)} km/s/kpc`,
           emphasis: true,
         },
         {
           id: 'B',
-          text: num(o.B),
+          text: atErr(fixed, o.B, o.errB),
           label: t('galW.rd.row.B'),
-          value: `${num(o.B)} ± ${num(o.errB, 2)} km/s/kpc`,
+          value: `${withErr(fixed, o.B, o.errB)} km/s/kpc`,
           emphasis: true,
         },
         {
           label: t('galW.rd.row.omega'),
-          value: `${num(o.omega)} ± ${num(o.omegaErr, 2)} km/s/kpc`,
+          value: `${withErr(fixed, o.omega, o.omegaErr)} km/s/kpc`,
         },
         { label: t('galW.rd.row.v0'), value: `${num(R0 * o.omega, 3)} km/s` },
         {
@@ -879,7 +881,7 @@ const CLUSTER = {
       { label: t('galW.cm.row.width'), value: `${num(f.sigmaPm, 2)} mas/yr` },
       {
         label: t('galW.cm.row.parallax'),
-        value: `${num(mm.mean[2], 3)} ± ${num(mm.err[2], 2)} mas`,
+        value: `${withErr(fixed, mm.mean[2], mm.err[2])} mas`,
       },
       {
         label: t('galW.cm.row.distance'),

@@ -12,6 +12,7 @@ import {
   fixed,
   withUncertainty,
 } from '../js/format.js';
+import { atErr, withErr } from '../js/widgetCanvas.js';
 
 describe('superscript', () => {
   test('renders each digit', () => {
@@ -212,6 +213,19 @@ describe('in the reader’s locale', () => {
     expect(fixed(-0.006, 2)).toBe('\u22120.01');
     expect(fixed(12345.678, 1, 'es')).toBe('12345,7');
     expect(fixed(Number.NaN, 2)).toBe('');
+  });
+
+  test('a value and its error each take the place the error sets', () => {
+    expect(atErr(fixed, 423.9, 42)).toBe('424');
+    expect(atErr(fixed, 42, 42)).toBe('42');
+    expect(atErr(fixed, 9.74, 1.04)).toBe('9.7');
+    expect(atErr(fixed, 1.04, 1.04)).toBe('1.0');
+    expect(atErr(fixed, 0.0007, 0.145)).toBe('0.00');
+    expect(withErr(fixed, 423.9, 42)).toBe('424 ± 42');
+    expect(withErr(fixed, 9.74, 1.04)).toBe('9.7 ± 1.0');
+    expect(atErr(fixed, 0.241, 5.6)).toBe('0.2');
+    expect(atErr(fixed, 3.5, 0)).toBe('3.50');
+    expect(atErr(fixed, Number.NaN, 1)).toBe('');
   });
 
   test('an uncertainty sets the precision of the value it goes with', () => {

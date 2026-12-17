@@ -128,16 +128,17 @@ function draw(canvas, v) {
   g.drawImage(pictureOf(view), ox, 0, side, side);
   g.lineWidth = 1.5;
   g.strokeStyle = colors.accent;
+  const rings = [];
   for (const s of view.sources ?? []) {
     if (s.placed?.role === 'pair') continue;
+    const ring = {
+      cx: ox + (s.x + 0.5) * k,
+      cy: (s.y + 0.5) * k,
+      cr: Math.max(6, 2.2 * r.truth.combinedFwhmPx * k),
+    };
+    rings.push(ring);
     g.beginPath();
-    g.arc(
-      ox + (s.x + 0.5) * k,
-      (s.y + 0.5) * k,
-      Math.max(6, 2.2 * r.truth.combinedFwhmPx * k),
-      0,
-      2 * Math.PI
-    );
+    g.arc(ring.cx, ring.cy, ring.cr, 0, 2 * Math.PI);
     g.stroke();
   }
   g.font = typeAt(TYPE.TICK);
@@ -147,22 +148,58 @@ function draw(canvas, v) {
   g.fillText(t('telW.legend.frame'), ox + 6, 6);
   if (view.config.scene === 'field') {
     const f = r.stars.find(s => s.role === 'faint');
+    const cx = ox + (f.x + 0.5) * k;
+    const cy = (f.y + 0.5) * k;
+    const cr = Math.max(9, 3 * r.truth.combinedFwhmPx * k);
     g.strokeStyle = colors.warn;
     g.setLineDash([4, 3]);
     g.beginPath();
-    g.arc(
-      ox + (f.x + 0.5) * k,
-      (f.y + 0.5) * k,
-      Math.max(9, 3 * r.truth.combinedFwhmPx * k),
-      0,
-      2 * Math.PI
-    );
+    g.arc(cx, cy, cr, 0, 2 * Math.PI);
     g.stroke();
     g.setLineDash([]);
-    g.fillText(t('telW.legend.faint'), ox + 6, 22);
+    const text = t('telW.legend.faint');
+    const [lx, ly] = noteCorner(
+      [...rings, { cx, cy, cr }],
+      g.measureText(text).width,
+      ox,
+      side
+    );
+    g.fillText(text, lx, ly);
   } else {
     drawCut(g, view, colors, ox, side + 6, side, plot - 8);
   }
+}
+
+/**
+ * Where the note beside the dashed ring goes: the first of four corners of the
+ * picture that no circle on it reaches, so it never lies across a ring. The text is `tw` wide; the first corner is the old top-left place.
+ * @param {{cx: number, cy: number, cr: number}[]} rings - Every circle on the
+ *   picture, as centre and radius
+ * @param {number} tw - Text width
+ * @param {number} ox - Left edge of the picture
+ * @param {number} side - Width and height of the picture
+ * @returns {[number, number]} Left and top of the text
+ */
+export function noteCorner(rings, tw, ox, side) {
+  const b = side - TYPE.TICK - 8;
+  const r = ox + side - 6 - tw;
+  const clear = ([x, y]) =>
+    rings.every(
+      c =>
+        Math.hypot(
+          c.cx - Math.max(x, Math.min(c.cx, x + tw)),
+          c.cy - Math.max(y, Math.min(c.cy, y + TYPE.TICK + 2))
+        ) >
+        c.cr + 3
+    );
+  return (
+    [
+      [ox + 6, 22],
+      [r, 22],
+      [ox + 6, b],
+      [r, b],
+    ].find(clear) ?? [ox + 6, 22]
+  );
 }
 
 /** The row through the pair against the model's summed profile, as one small plot. */
