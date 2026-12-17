@@ -32,7 +32,7 @@
  "steps": {
   "en": {
    "what-the-plan-reaches": {
-    "validate": {"calls":232,"distinct":2,"digest":"ace1672d8f55b0c5","samples":[null,{"level":"ok","message":"Both readings are taken. The depth is where half the sources are found, so a plan can find some sources fainter than it; the next two steps set them beside your ranges."}]}
+    "validate": {"calls":232,"distinct":3,"digest":"7cea5328264f6e5d","samples":[null,{"level":"ok","message":"Both readings are taken. The depth is where half the sources are found, so a plan can find some sources fainter than it; the next two steps set them beside your ranges."},{"level":"error","message":"A depth is a magnitude above zero and a number of sources is not negative. Take both readings from the panel again."}]}
    }
   },
   "es": "same"

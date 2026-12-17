@@ -324,6 +324,22 @@ describe('Bending Light: the readings and the decision', () => {
     near((1.98 - 0.875) / 0.12, 9.2, 0.1);
     near((1.61 - 0.875) / 0.3, 2.45, 0.1);
   });
+  test('the slope step and the crossing-time step refuse a reading at or below zero', () => {
+    const slope = step('bending-light', 'read-the-slope');
+    const ok = { b1: 1, a1: 1.75, b2: 100, a2: 0.0175 };
+    expect(check(slope, ok, {}).level).toBe('ok');
+    for (const bad of [{ a1: -1.75 }, { a2: 0 }, { b1: -1 }, { b2: 0 }]) {
+      const r = check(slope, { ...ok, ...bad }, {});
+      expect(r.level).toBe('error');
+      expect(r.message).toMatch(/above zero/);
+    }
+    const two = step('a-lens-passing-by', 'two-masses-one-crossing-time');
+    for (const bad of [{ ta: -3 }, { tb: 0 }]) {
+      const r = check(two, { ta: 10, tb: 20, n: 0.5, ...bad }, {});
+      expect(r.level).toBe('error');
+      expect(r.message).toMatch(/crossing time is above zero/);
+    }
+  });
   test('the slope step: two readings a decade apart give −1, a pair of masses or a close pair is refused', () => {
     const st = step('bending-light', 'read-the-slope');
     const a = bendingView({ logM: 0, logB: 0 }).arcsec;

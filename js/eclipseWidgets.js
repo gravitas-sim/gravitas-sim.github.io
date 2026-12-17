@@ -19,12 +19,19 @@ import { EN_ECLIPSE } from './i18n/en.eclipse.js';
 import { ES_ECLIPSE } from './i18n/es.eclipse.js';
 import { fixed } from './format.js';
 import { chartHost, sized } from './plot/mount.js';
+import { atErr } from './widgetCanvas.js';
 import { PRESETS, curveView, fitView, sigmaOf } from './eclipseField.js';
 
 registerMessages('en', EN_ECLIPSE);
 registerMessages('es', ES_ECLIPSE);
 
 const COLOR = { blue: '#1c7ed6', orange: '#e8590c', grey: '#495057' };
+
+/** A value and its uncertainty at the place the uncertainty sets; d places when there is none. */
+const pm = (x, s, d) =>
+  s > 0
+    ? { v: atErr(fixed, x, s), s: atErr(fixed, s, s) }
+    : { v: fixed(x, d), s: fixed(s, d) };
 
 /** The plot component's host, mounted beside the tool canvas (which it hides). */
 const hostOf = (canvas, label) =>
@@ -336,10 +343,7 @@ const FIT = {
                 v: fixed(q.value, d),
                 why: t(`eclW.why.${open.why}`),
               })
-            : t('eclW.v.param', {
-                v: fixed(q.value, d),
-                s: fixed(sigmaOf(q), d),
-              }),
+            : t('eclW.v.param', pm(q.value, sigmaOf(q), d)),
         emphasis: ['rsum', 'k'].includes(name),
       });
     }
@@ -358,10 +362,7 @@ const FIT = {
               v: fixed(d.value, 4),
               why: t('eclW.why.derived'),
             })
-          : t('eclW.v.param', {
-              v: fixed(d.value, 4),
-              s: fixed(sigmaOf(d), 4),
-            }),
+          : t('eclW.v.param', pm(d.value, sigmaOf(d), 4)),
         emphasis: true,
       });
     }
@@ -393,8 +394,8 @@ const FIT = {
       rows.push({
         label: t('eclW.row.ecc'),
         value: t('eclW.v.ecc', {
-          e: fixed(e.value, 3),
-          s: fixed(e.sigma, 3),
+          e: pm(e.value, e.sigma, 3).v,
+          s: pm(e.value, e.sigma, 3).s,
           w: fixed(m.derivedOf('omega').value, 0),
         }),
       });

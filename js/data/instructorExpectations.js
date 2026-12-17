@@ -104,7 +104,7 @@ export default {
       'measure-a-and-b':
         'With the weighted fit A is 14.5 ± 2.6 and B is −15.2 ± 1.8 km/s/kpc; each accepted within 1. The instrument opens with all stars counted alike (A about −1.9, B about −7.9); the student chooses the setting whose curve follows the points.',
       'fit-by-hand':
-        'A stars-only fit by hand with the halo speed at 0: reduced chi-square above 48 (any fit better than the best bounded one has a halo or a disk above 8 × 10^10) and below 140 (better than the opening guess); disk mass at most 8.',
+        'A stars-only fit by hand with the halo speed at 0: reduced chi-square above 48 (any fit better than the best bounded one has a halo or a disk above 8 × 10^10) and below 140 (better than the opening guess); disk mass above 0 and at most 8.',
       'fit-stars-only':
         'Stars only, disk bounded at 8 × 10^10: reduced chi-square about 50 (within 5) and the disk at its bound, 8.0 (within 0.3).',
       'read-the-halo-fit':
@@ -926,7 +926,7 @@ export default {
         'z ≤ 0.12: 2911 galaxies and a farthest of 499.7 Mpc (within 2).',
       'the-clumping': 'Variance over mean 9.79 (within 0.2).',
       'densities-and-counts':
-        'Near shell 15,800 per million cubic Mpc from 92 galaxies and far shell 4,860 from 217, at Ωm 0.3; the scatter of each density is 100 ÷ √N percent, 10.4 and 6.8 (within 6 percent of themselves); the square root of the count itself is refused with a note.',
+        'Near shell 15,800 per million cubic Mpc from 92 galaxies and far shell 4,860 from 217, at Ωm 0.3; the scatter of each density is 100 ÷ √N percent, 10.4 and 6.8 (within 6 percent of themselves); the square root of the count itself is refused with a note. Counts are whole numbers of at least 1, and each count over its density is its shell’s volume (5,810 or 44,600 cubic Mpc, within 3 percent). The fall must be at least 3 times the counts’ scatter (6.5 here).',
       'how-far-can-it-be-seen':
         'The student chooses M and gives d = 10^((17.77 − M − 25) ÷ 5) Mpc (within 4 percent), for example 226 Mpc for M = −19; an M whose distance lies outside 125 to 300 Mpc is told so; a distance in parsecs and a sign error are named.',
     },
@@ -996,7 +996,7 @@ export default {
       'faintest-star':
         'Faintest star at 5: V = 19.33 in 60 s (within 0.1) and a gain of 0.96 mag at 240 s (within 0.05).',
       'test-the-pairs':
-        'The student chooses three different pairs at a 3 pixel aperture at a dark site. Accept any three different read-noise shares in which at least one is 45 percent or more (read-limited) and at least one is 30 percent or less. Three pairs on one side only, or two the same, are sent back to try again. The example readings (77, 10 and 45 percent) are not required.',
+        'The student chooses three different pairs at a 3 pixel aperture at a dark site. Accept any three different read-noise shares, each above 0 and below 100 percent, in which at least one is 45 percent or more (read-limited) and at least one is 30 percent or less. Three pairs on one side only, or two the same, are sent back to try again. The example readings (77, 10 and 45 percent) are not required.',
     },
     'a-variable-star-from-frames': {
       'the-star-alone':

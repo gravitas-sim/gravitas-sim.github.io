@@ -316,6 +316,14 @@ describe('Standard Candles', () => {
     expect(run([0.1, 0.2, -0.1, 0.3]).level).toBe('ok');
     expect(run([0.05, 0.15, 0.25, -0.2], { pct: 4.4 }).level).toBe('ok');
   });
+  test('a Hubble constant at or below zero is not a reading', () => {
+    for (const h of ['h1', 'h2', 'h3', 'h4'])
+      for (const x of [-70, 0]) {
+        const r = run([0.1, 0.2, -0.1, 0.3], { [h]: x });
+        expect(r.level).toBe('error');
+        expect(r.message).toMatch(/above zero/);
+      }
+  });
   test('the retired steps name successors the lesson has', () => {
     const l = lesson(id);
     const ids = new Set(l.steps.map(s => s.sid));
@@ -719,6 +727,73 @@ describe('Where Galaxies Live', () => {
     const gone = { ...v };
     delete gone.far;
     expect(step('densities-and-counts').validate(gone, {}, got)).toBeNull();
+  });
+  test('the densities step refuses readings that cannot be a fall of the densities, typed or taken', () => {
+    const run = v => step('densities-and-counts').validate(v, {}, {});
+    const v = counts();
+    // Typed over, with no capture to compare: the same six numbers that once passed.
+    const equal = {
+      near: 100,
+      nearN: 92,
+      far: 100,
+      farN: 217,
+      nearErr: 10.4,
+      farErr: 6.8,
+    };
+    expect(run(equal).level).toBe('error');
+    expect(run(equal).message).toMatch(/volume/);
+    // A negative or fractional count, a zero or negative density.
+    for (const bad of [
+      { nearN: -92 },
+      { farN: -217 },
+      { nearN: 92.5 },
+      { farN: 0 },
+    ]) {
+      const r = run({ ...v, ...bad });
+      expect(r.level).toBe('error');
+      expect(r.message).toMatch(/whole number/);
+      expect(r.message).not.toMatch(/-92|NaN/);
+    }
+    for (const bad of [
+      { near: 0 },
+      { far: -4860 },
+      { nearErr: -10.4 },
+      { farErr: 0 },
+    ])
+      expect(run({ ...v, ...bad }).level).toBe('error');
+    // Each pair has to fit its own shell's volume: the near pair read in the far shell does not.
+    expect(run({ ...v, far: v.near, farN: v.nearN }).message).toMatch(
+      /shell’s volume/
+    );
+    // The densities the counts give, swapped: a rise, which is not a fall.
+    expect(run({ ...v, near: v.far, far: v.near }).level).toBe('error');
+    // Counts that fit the volumes and give equal densities: no fall, so no verdict of one.
+    const d = 17222;
+    const even = run({
+      near: d,
+      nearN: 100,
+      far: d,
+      farN: 769,
+      nearErr: 10,
+      farErr: 100 / Math.sqrt(769),
+    });
+    expect(even.level).toBe('error');
+    expect(even.message).toMatch(/1 times the far one/);
+    expect(even.message).not.toMatch(/too large for an accident/);
+    // The instrument's own reading at every matter density it offers is a fall well clear of the scatter.
+    for (const om of [0.1, 0.2, 0.3, 0.4, 0.5]) {
+      const c = counts(om);
+      const r = run(c);
+      expect(r.level).toBe('ok');
+      const sigma = Math.hypot(c.near * c.nearErr, c.far * c.farErr) / 100;
+      expect((c.near - c.far) / sigma).toBeGreaterThan(5);
+      expect(r.message).toMatch(/times the far one, a difference of/);
+    }
+    near(counts().near / counts().far, 3.26, 0.01);
+    // The shell volumes in the check are the ones the panel divides by.
+    const sr = ((120 * Math.PI) / 180) * ((0.5 * Math.PI) / 180);
+    near((sr / 3) * (125 ** 3 - 100 ** 3), 5806.8, 0.1);
+    near((sr / 3) * (325 ** 3 - 300 ** 3), 44645.5, 0.1);
   });
   const reach = M => 10 ** ((17.77 - M - 25) / 5);
   test('the distance a galaxy can be seen is graded from the student’s own absolute magnitude, and a choice outside the shells is told so', () => {

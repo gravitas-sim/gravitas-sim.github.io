@@ -23,6 +23,7 @@ import { EN_TELESCOPE } from './i18n/en.telescope.js';
 import { ES_TELESCOPE } from './i18n/es.telescope.js';
 import { fixed } from './format.js';
 import {
+  atErr,
   surface,
   palette,
   TYPE,
@@ -338,8 +339,12 @@ const TELESCOPE = {
         label: t('telW.row.fwhm'),
         value: Number.isFinite(m.measuredFwhmArcsec)
           ? t(m.modelLimited ? 'telW.v.fwhmLimited' : 'telW.v.fwhm', {
-              w: fixed(m.measuredFwhmArcsec, 2),
-              s: fixed(m.measuredFwhmSigmaArcsec, 2),
+              w: atErr(fixed, m.measuredFwhmArcsec, m.measuredFwhmSigmaArcsec),
+              s: atErr(
+                fixed,
+                m.measuredFwhmSigmaArcsec,
+                m.measuredFwhmSigmaArcsec
+              ),
             })
           : t('telW.v.none'),
         emphasis: true,

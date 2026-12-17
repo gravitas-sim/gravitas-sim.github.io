@@ -22,4 +22,6 @@ export default {
     'Eso no se sigue de tus lecturas. Para cada lectura, toma su diferencia con {0} como un por ciento de {1} y divídela entre el desplazamiento en décimas de magnitud; las lecturas deben coincidir en unas pocas décimas de por ciento.',
   mt6l13:
     'La constante de Hubble se movió con cada desplazamiento y el chi cuadrado de la curva no: {0} y {1}. Cerca de un {2} por ciento por cada décima de magnitud, algo más para un desplazamiento negativo y algo menos para uno positivo grande, porque la relación es una potencia del desplazamiento y no una recta. Las supernovas no pueden decir que algo va mal: el ajuste absorbe el desplazamiento en su desfase, y lo que se mueve es la constante de Hubble que implica la calibración desplazada.',
+  '1wx6zlw':
+    'Una constante de Hubble es mayor que cero. Toma otra vez cada lectura del panel.',
 };

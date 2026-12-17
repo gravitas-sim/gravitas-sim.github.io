@@ -21,6 +21,7 @@ import { EN_STRATEGY } from './i18n/en.strategy.js';
 import { ES_STRATEGY } from './i18n/es.strategy.js';
 import { fixed } from './format.js';
 import { chartHost, sized } from './plot/mount.js';
+import { atErr } from './widgetCanvas.js';
 import {
   CADENCES,
   SITES,
@@ -44,6 +45,11 @@ const COLOR = {
 const hostOf = (canvas, label) =>
   chartHost(canvas, label, 240, sized(0, 2, 3, false));
 
+/** A period and its uncertainty, each at the place the uncertainty sets. */
+const pair = q => ({
+  p: atErr(fixed, q.period, q.sigmaPeriod),
+  s: atErr(fixed, q.sigmaPeriod, q.sigmaPeriod),
+});
 const idx = (v, n) => Math.max(0, Math.min(n - 1, Math.round(v ?? 0)));
 const numeric = (id, label, min, max, step, value, format) => ({
   id,
@@ -205,8 +211,7 @@ const WINDOW = {
       label: t('strW.row.series'),
       value: m.series
         ? t('strW.v.series', {
-            p: fixed(m.series.period, 4),
-            s: fixed(m.series.sigmaPeriod, 4),
+            ...pair(m.series),
             w: t(
               m.series.rightLobe ? 'strW.series.right' : 'strW.series.wrong'
             ),
@@ -429,8 +434,7 @@ const PLAN = {
       rows.push({
         label: t('strW.p.row.series'),
         value: t('strW.v.series', {
-          p: fixed(m.series.period, 4),
-          s: fixed(m.series.sigmaPeriod, 4),
+          ...pair(m.series),
           w: t(m.series.rightLobe ? 'strW.series.right' : 'strW.series.wrong'),
         }),
         emphasis: true,

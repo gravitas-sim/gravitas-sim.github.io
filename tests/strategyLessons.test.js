@@ -140,6 +140,24 @@ describe('Why the Period Is Wrong: the numbers the steps state', () => {
     expect(z).toBeGreaterThan(1.4);
     expect(z).toBeLessThan(1.8);
   });
+  test('the series row prints the period and its uncertainty at the place the uncertainty sets, and a zero uncertainty is refused', () => {
+    const m = win({ cadence: 1, series: 1 });
+    expect(m.series.sigmaPeriod).toBeCloseTo(0.000229, 6);
+    const w = STRATEGY_WIDGETS[0];
+    const rows = w.readout({
+      ...Object.fromEntries(w.controls.map(c => [c.id, c.value])),
+      cadence: 1,
+      series: 1,
+    });
+    const row = rows.find(r => /\+\/-/.test(String(r.value)));
+    expect(row.value).toMatch(/0\.80036 \+\/- 0\.00023 days/);
+    const ask = (p, s) => step('verify-on-a-series').validate({ p, s });
+    expect(ask(0.8004, 0.0002).level).toBe('ok');
+    expect(ask(0.80036, 0.00023).level).toBe('ok');
+    for (const s of [0, 0.00001, 0.01, -0.0002])
+      expect(ask(0.8004, s).level).toBe('error');
+    expect(ask(0.8004, 0).message).toMatch(/never zero/);
+  });
   test('the width of a peak and the phase coverage', () => {
     const m = win();
     expect(
