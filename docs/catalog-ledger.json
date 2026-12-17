@@ -1037,7 +1037,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "aa5106cba3ef3c07402f7b9a9ea467582f256ce40e818080c9f8ed469ed9409e"
+      "hash": "db3ad1352ebf6ffb52d875af6fd719046463198f8f441d56848c1e9a32d7d33a"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1568,7 +1568,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "da626283b2168304b883dc3fef0b7d2e3fd45ba4dc8f2ff882cc675024b2cd30"
+      "hash": "ee0afaa4845a1f4ce6a5da62ce370385b72c3016bbcd44beabf4bcc33042dc28"
     },
     {
       "id": "investigation:black-holes",
@@ -1739,7 +1739,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "90f189a6b6ca75ab851f820d67d6131a2e584acc3daccc08094bfa19bf1177a7"
+      "hash": "be893021f386f3eda60669b55e512f1b06c2ecb563612f9ff96baa39db2841fa"
     },
     {
       "id": "investigation:cluster-membership",
@@ -2119,7 +2119,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "0aebadc5f71b6c6b9355d1da7b4f94e87dfa0d1e23922a239f45f19ecc86cf8f"
+      "hash": "5e650794d2bad3b8710f722c72a826e8903255d80ccb1ddd99ed57595f44181a"
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -2546,7 +2546,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6ebdf31010e76b5cc9027697e2e3350f2bfc7e59d1cce7d6d6743e64fe9f4d58"
+      "hash": "637f3661737c8338c4cdd50ba5f7e020b915d3635767426c12dfeedb27227ee0"
     },
     {
       "id": "investigation:einstein-rings-and-arcs",
@@ -3375,7 +3375,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "7f389a103161da707d691acb0a28084330f926fd1daa99abb15bc1f58e0d7313"
+      "hash": "11e688e9ad600957d24f9ebe86912235e7d9a7d593436264840f33cfc4f6ff12"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -10178,7 +10178,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "982d4d382f6804c076271f861231dc1eba75f304d57c503436bc150eac998521"
+      "hash": "7649b8fe52be480401138d5750a72cbc8bee1f5f6256d2e9d7a2c0c7845a19cf"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -11234,7 +11234,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "37b7449badaa9a605d81e1da89c3f04f1eefdfd48410fdde4c8fc18173290dd0"
+      "hash": "6ac6ac82b0d65d38acd83098f2408528984aacf87cd5833d05894b1d625e3e85"
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -13128,7 +13128,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4d926e7e2e4f818a8949d60a634a98ad837fd4cc2ecf5a2143d86809a3a875d5"
+      "hash": "e51868997847d1e327e09b74838f679f717ba693ee66eeb50ae4fc2b47e8d10d"
     },
     {
       "id": "investigation:when-the-method-must-refuse",
@@ -13408,7 +13408,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d3b080db3513558dc078ff1c1de5cb6c964548271c7ab617513eda8efcda6661"
+      "hash": "9d2ac3fdce4de3d635cb14cf232f02b651bfb404f8cd65936dda2187f349da54"
     },
     {
       "id": "investigation:which-kind-of-variable",

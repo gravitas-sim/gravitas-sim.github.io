@@ -81,7 +81,7 @@ export const ES_BODIES = {
     'El baricentro de los {n} cuerpos del sistema está a {d} de {body}.',
   'actions.title': 'Acciones, sus teclas y controles de una sola pulsación',
   'actions.caption':
-    'Cada acción del simulador, la tecla que la hace y un botón que hace lo mismo. Las teclas - e = para la velocidad y Mayús con una flecha conservan su significado.',
+    'Cada acción de la simulación libre, la tecla que la hace y un botón que hace lo mismo. Las teclas - e = para la velocidad y Mayús con una flecha conservan su significado.',
   'actions.col.action': 'Acción',
   'actions.col.key': 'Tecla',
   'actions.col.press': 'Una pulsación',

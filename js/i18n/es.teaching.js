@@ -261,7 +261,7 @@ export const ES_TEACHING = {
     'Una exportación completa del cuaderno: la tabla del barrido, la comparación A/B, la comprobación de fiabilidad y un relato escrito de qué sostienen los números.',
   'teach.pattern.inquiry.title': 'Indagación abierta',
   'teach.pattern.inquiry.text':
-    'Ninguna investigación. El modo libre, la galería completa de escenarios y una pregunta elegida por la propia persona. Cada estado al que llegue es un enlace que puede enviarle, y eso es lo que hace calificable un proyecto abierto sin mirar por encima del hombro.',
+    'Ninguna investigación. La simulación libre, la galería completa de escenarios y una pregunta elegida por la propia persona. Cada estado al que llegue es un enlace que puede enviarle, y eso es lo que hace calificable un proyecto abierto sin mirar por encima del hombro.',
   'teach.pattern.inquiry.prep':
     'Acuerden la pregunta. Pida el enlace del estado del que partieron y el del que llegaron.',
   'teach.pattern.inquiry.handin':
