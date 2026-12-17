@@ -147,6 +147,63 @@ describe('the decision register', () => {
     );
   });
 
+  test('every Roadmap IV source commit changed the file its row cites', () => {
+    // A source cell is `file` (sha): the sha must be a commit that changed that
+    // file (a merge commit changes nothing of its own, so cite the commit it
+    // merged). Rows before Roadmap IV (D-R4-) are a legacy: not checked.
+    // Rows that cannot be fixed go here, each with its reason; none today.
+    const ALLOWLIST = {
+      // 'D-R4-EXAMPLE-01': 'why the cited commit cannot name the file',
+    };
+    const wanted = [];
+    for (const r of all) {
+      if (!r.id.startsWith('D-R4-') || r.id in ALLOWLIST) continue;
+      const m = /^`([^`]+)` \((-|[0-9a-f]{7,40})\)$/.exec(r.source);
+      if (!m || m[1] === 'roadmap') continue;
+      wanted.push({ id: r.id, file: m[1], name: `${m[2]}^{commit}` });
+    }
+    // One process resolves every name; a row whose commit is not here (a
+    // shallow clone) is skipped, because the test above reports it in a full one.
+    const answers = gitBatchCheck(wanted.map(w => `${w.name}\n`).join(''));
+    const present = [];
+    const skipped = [];
+    wanted.forEach((w, i) => {
+      const m = /^([0-9a-f]{40}) commit \d+$/.exec(answers[i]);
+      if (m) present.push({ ...w, oid: m[1] });
+      else skipped.push(w.id);
+    });
+    if (skipped.length)
+      console.warn(
+        `decisionRegister: ${skipped.length} Roadmap IV rows skipped: their source commit is not in this clone (a shallow clone; run git fetch --unshallow): ${skipped.slice(0, 5).join(', ')}...`
+      );
+    // One more process lists the files each distinct commit changed.
+    const oids = [...new Set(present.map(w => w.oid))];
+    const changed = new Map(oids.map(o => [o, new Set()]));
+    let current = null;
+    for (const line of execFileSync(
+      'git',
+      [
+        '-c',
+        'core.quotePath=false',
+        'diff-tree',
+        '--stdin',
+        '-r',
+        '--name-only',
+      ],
+      { encoding: 'utf8', input: oids.join('\n') + '\n', maxBuffer: 1 << 28 }
+    ).split('\n')) {
+      if (!line) continue;
+      if (changed.has(line)) current = changed.get(line);
+      else if (current) current.add(line);
+    }
+    for (const w of present)
+      expect([w.id, w.file, changed.get(w.oid).has(w.file)]).toEqual([
+        w.id,
+        w.file,
+        true,
+      ]);
+  });
+
   test('every Roadmap II prompt a row names is between 44 and 498 (Roadmaps II, III and IV)', () => {
     for (const r of all) {
       if (r.prompts === '-') continue;
