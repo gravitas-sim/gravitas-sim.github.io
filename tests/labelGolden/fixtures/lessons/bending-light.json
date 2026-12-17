@@ -50,7 +50,7 @@
     "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "read-the-slope": {
-    "validate": {"calls":242,"distinct":3,"digest":"46b00b28a0b33e5e","samples":[null,{"level":"warn","message":"Those two closest approaches are less than a factor of ten apart, so a printed rounding shows in the slope. Take one reading much farther out."},{"level":"ok","message":"The slope comes from your two readings. Try a different pair: does it change with where you take them?"}]}
+    "validate": {"calls":242,"distinct":4,"digest":"ed0bb7c6083c6a99","samples":[null,{"level":"warn","message":"Those two closest approaches are less than a factor of ten apart, so a printed rounding shows in the slope. Take one reading much farther out."},{"level":"error","message":"A closest approach and a bending are both above zero. Take each one from the panel again."},{"level":"ok","message":"The slope comes from your two readings. Try a different pair: does it change with where you take them?"}]}
    },
    "ten-times-the-mass": {
     "validate": {"calls":232,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
