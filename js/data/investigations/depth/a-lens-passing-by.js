@@ -79,6 +79,12 @@ export default {
       }),
       validate: (v, _ctx, how) => {
         if (![v.ta, v.tb, v.n].every(Number.isFinite)) return null;
+        if (v.ta <= 0 || v.tb <= 0)
+          return {
+            level: 'error',
+            message:
+              'A crossing time is above zero. Take each one from the panel again.',
+          };
         const a = how?.ta?.s;
         const b = how?.tb?.s;
         if (a && b) {

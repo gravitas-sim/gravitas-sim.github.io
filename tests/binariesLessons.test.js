@@ -304,4 +304,17 @@ describe('the panels', () => {
       expect(rows[rows.length - 1].value).toMatch(/\S/);
     }
   });
+  test('a fitted value prints with its uncertainty at the place the uncertainty sets, never as ± 0', () => {
+    const fit = ECLIPSE_WIDGETS.find(w => w.id === 'eclipse-fit');
+    const vals = Object.fromEntries(fit.controls.map(c => [c.id, c.value]));
+    const rows = fit.readout(vals);
+    const tc = rows.find(r => r.label === 'tc');
+    // 0.399981 with a sigma of 2.0e-5, where four places once printed 0.4000 ± 0.0000.
+    expect(tc.value).toBe('0.399981 ± 0.000020');
+    const ecc = rows.find(r => /Eccentricity/.test(r.label));
+    for (const r of rows)
+      if (String(r.value).includes('±'))
+        expect(r.value).not.toMatch(/± 0(\.0+)?(?![0-9.])/);
+    if (ecc) expect(ecc.value).not.toMatch(/± 0\.000/);
+  });
 });

@@ -72,7 +72,7 @@
         "requests": 55
       },
       "composer": {
-        "kb": 555.2,
+        "kb": 555.4,
         "requests": 32
       },
       "course-builder": {
@@ -198,7 +198,7 @@
         "requests": 3
       },
       "composer": {
-        "kb": 300.1,
+        "kb": 300.3,
         "requests": 16
       },
       "course-builder": {

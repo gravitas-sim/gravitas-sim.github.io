@@ -354,7 +354,7 @@ export function stepMarkup(step, c) {
   }
 
   if (step.kind === 'short') {
-    parts.push(`<p class="inv-prompt">${prose(step.prompt)}</p>`);
+    parts.push(askP(step, 'invShortPrompt'));
     // A reflection is kept with the student's work and read by a person; it
     // has no model answer and nothing marks it, and it says so.
     if (step.reflect)
@@ -370,7 +370,7 @@ export function stepMarkup(step, c) {
       );
     parts.push(
       `<textarea class="inv-answer" data-answer="${attr(id)}" rows="4"
-         aria-describedby="invAnswerNote"
+         aria-labelledby="invShortPrompt" aria-describedby="invAnswerNote"
          placeholder="${escape(t('inv.answer.placeholder'))}">${escape(saved || '')}</textarea>`
     );
     // Shown only once something typed is not an answer.
@@ -399,11 +399,11 @@ export function stepMarkup(step, c) {
           locale: localeOfAnswer(responses, id, getLocale()),
         })
       : null;
-    parts.push(`<p class="inv-prompt">${prose(step.prompt)}</p>`);
+    parts.push(askP(step, 'invNumPrompt'));
     if (step.formula && !Number.isFinite(step.answer))
       parts.push(`<p class="inv-hint">${escape(t('inv.formula.needs'))}</p>`);
     parts.push(
-      `<div class="inv-numeric"><input type="text" inputmode="decimal" class="inv-answer-num" data-numeric="${attr(id)}" value="${attr(typed[id] ?? saved ?? '')}" placeholder="${attr(numericPlaceholder(step))}" />${step.unit ? `<span class="inv-unit">${escape(step.unit)}</span>` : ''}<button type="button" class="ui-button" data-check-numeric="${attr(id)}">${escape(t('inv.answer.check'))}</button></div>`
+      `<div class="inv-numeric"><input type="text" inputmode="decimal" class="inv-answer-num" data-numeric="${attr(id)}" aria-labelledby="invNumPrompt${step.unit ? ' invNumUnit' : ''}" value="${attr(typed[id] ?? saved ?? '')}" placeholder="${attr(numericPlaceholder(step))}" />${step.unit ? `<span class="inv-unit" id="invNumUnit">${escape(step.unit)}</span>` : ''}<button type="button" class="ui-button" data-check-numeric="${attr(id)}">${escape(t('inv.answer.check'))}</button></div>`
     );
 
     if (graded?.status === 'unreadable') {
@@ -509,6 +509,9 @@ export const cueText = cue => {
   const text = typeof cue === 'string' ? cue.trim() : '';
   return /[\p{Nd}\p{No}\p{Nl}]/u.test(text) ? '' : text;
 };
+
+const askP = (s, id) =>
+  `<p class="inv-prompt" id="${id}">${prose(s.prompt)}</p>`;
 
 /** The placeholder of a numeric box: the step's own cue, else only the unit. */
 const numericPlaceholder = step =>
@@ -945,8 +948,7 @@ export function bindStepInputs(h) {
 }
 
 // --- Measured values ----------------------------------------------------------
-// Kept here and not in js/answerParse.js: that module is a source of the
-// instructor bundle, and changing it would need the bundle rebuilt.
+// Kept here, not in js/answerParse.js (an instructor-bundle source).
 
 /** A field as a number: its own convention, trailing text NaN, ".5" kept. */
 export function parseFieldNumber(raw, locale) {

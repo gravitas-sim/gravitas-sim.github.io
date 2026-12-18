@@ -22,10 +22,6 @@ export default {
     'La dispersión de un recuento N es √N, que es el {0} por ciento de N = {1} cuando se escribe como {2} ÷ √N. Comprueba la cifra de la capa cercana con su propio recuento.',
   k8qxj4:
     'La dispersión de un recuento N es √N, que es el {0} por ciento de N = {1} cuando se escribe como {2} ÷ √N. Comprueba la cifra de la capa lejana con su propio recuento.',
-  m25abx:
-    'Las dos densidades están en la misma proporción que sus recuentos: toma la densidad y el recuento de la misma capa para cada par.',
-  '1cl42wl':
-    'Cerca: {0} galaxias por millón de megapársecs cúbicos a partir de {1} galaxias ({2} por ciento). Lejos: {3} a partir de {4} ({5} por ciento). La capa lejana es {6} veces menos densa, y la dispersión conjunta de los recuentos es de cerca de un {7} por ciento: una caída tan grande no es un accidente del recuento. Lo que la hace caer todavía no está en estos números.',
   '1gwe513':
     'Esa magnitud absoluta queda fuera del intervalo de las galaxias. Más brillante es más negativo: elige un valor entre unos {0} y {1}.',
   '176z2s0':
@@ -40,4 +36,14 @@ export default {
     'Una galaxia de M = {0} puede verse hasta {1} megapársecs, que queda más allá de la capa lejana: estaría en las dos capas. Tu aritmética es correcta. Elige una M para la que la mayor distancia quede entre las dos capas, para ver qué hace el sondeo con una galaxia como esa.',
   wzutzu:
     'Una galaxia de M = {0} pasa el límite hasta {1} megapársecs: el sondeo la ve en la capa de {2} a {3} y no en la de {4} a {5}. Una galaxia más débil se pierde a menor distancia, y solo una más brillante llega a la capa lejana, así que un sondeo con límite cuenta un conjunto distinto de galaxias a cada distancia.',
+  xqjt2x:
+    'Un recuento de galaxias es un número entero, de al menos {0}: no puede ser negativo ni una fracción. Vuelve a leer «Galaxias contadas» de cada capa.',
+  msef4k:
+    'Una densidad y una dispersión son siempre mayores que cero. Vuelve a leer las densidades en el panel y calcula cada dispersión a partir de su recuento.',
+  '1dw0a3w':
+    'Cerca: {0} galaxias por millón de megapársecs cúbicos a partir de {1} galaxias ({2} por ciento). Lejos: {3} a partir de {4} ({5} por ciento). La densidad cercana es {6} veces la lejana, una diferencia de {7} con una dispersión de {8} a partir de los dos recuentos: la caída es {9} veces la dispersión, demasiado grande para un accidente del recuento. Lo que la hace caer todavía no está en estos números.',
+  eybwla:
+    'Una densidad es un recuento entre el volumen de su capa: {0} megapársecs cúbicos de {1} a {2} y {3} de {4} a {5}. Esto no encaja: toma cada par de su propia capa.',
+  otnar2:
+    'La densidad cercana es {0} veces la lejana, una caída de solo {1} veces la dispersión de los dos recuentos: el azar del recuento bastaría para eso. Vuelve a leer las dos capas.',
 };

@@ -272,8 +272,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       title: 'The zero point',
       body: `Read the <em>Zero point at airmass 1</em> row, <strong>Z1</strong>: the
              calibrated magnitude of a star that gives one electron per second, observed at
-             airmass 1. Read the extinction too; the instrument gives the zero point
-             <em>outside</em> the atmosphere, Z1 minus <em>k</em>.`,
+             airmass 1. Read the extinction too; the zero point <em>outside</em> the
+             atmosphere is Z1 plus <em>k</em>.`,
       fields: [
         {
           id: 'z',
@@ -286,7 +286,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
           id: 'z0',
           label: 'Zero point outside the atmosphere',
           unit: 'mag',
-          compute: v => v.z - v.k,
+          compute: v => v.z + v.k,
           decimals: 3,
         },
       ],
@@ -296,7 +296,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
           return {
             level: 'ok',
             message:
-              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 24.590. Z1 is the one that goes with measurements, which are made through the air, and it is the zero point at airmass 1 that the calibration equation uses.',
+              'Z1 is 24.803 with an uncertainty of 0.003 magnitudes, and outside the atmosphere the zero point is 25.016 with 0.005: no star was seen there, so it is an extrapolation and less sure. Z1 is the one that goes with measurements, which are made through the air.',
           };
         }
         return {
@@ -969,7 +969,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
   steps: [
     {
       title: 'El punto cero',
-      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el instrumento da el punto cero <em>fuera</em> de la atmósfera, Z1 menos <em>k</em>.',
+      body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el punto cero <em>fuera</em> de la atmósfera es Z1 más <em>k</em>.',
       fields: [
         {
           label: 'Punto cero a masa de aire 1, Z1',
@@ -1192,7 +1192,7 @@ const CONTENT = {
     placement:
       'In a survey course beside the unit on the atmosphere and observing, and before photometry; in a majors course after the saturated-star investigation (the saturation limit comes before the calibration) and beside the exposure and the observing-strategy investigations. It supports OpenStax Astronomy 2e chapter 6 (astronomical instruments). It is the investigation behind the calibration kernel, on the detector pipeline.',
     overview:
-      'Students estimate how much fainter a star looks at airmass 2.4 than overhead before the plot is shown, read the slope of a synthetic night’s standards (k about 0.21 magnitudes per airmass), say why, and say that it is not the dust between the stars. At the quantitative depth they read the zero point (24.803 at airmass 1, 24.590 outside the atmosphere), calibrate a target (13.203 ± 0.008 against a truth of 13.200), see standards above airmass 2.5 left out and a target there refused, see a night of one airmass leave the extinction and zero point not constrained (and no number given), borrow a cited coefficient with an assumed uncertainty and see the flag, and see two standards leave the color term open (0.081 against 0.009 with three). At the advanced depth they read a color-dependent night (a drop in chi-square of 67.8 for one added term, k2 = −0.047 ± 0.006), the 0.015 magnitude error of a first-order calibration of a blue star, why the bigger model is not always the better one, and what a linear calibration assumes.',
+      'Students estimate how much fainter a star looks at airmass 2.4 than overhead before the plot is shown, read the slope of a synthetic night’s standards (k about 0.21 magnitudes per airmass), say why, and say that it is not the dust between the stars. At the quantitative depth they read the zero point (24.803 at airmass 1, 25.016 outside the atmosphere), calibrate a target (13.203 ± 0.008 against a truth of 13.200), see standards above airmass 2.5 left out and a target there refused, see a night of one airmass leave the extinction and zero point not constrained (and no number given), borrow a cited coefficient with an assumed uncertainty and see the flag, and see two standards leave the color term open (0.081 against 0.009 with three). At the advanced depth they read a color-dependent night (a drop in chi-square of 67.8 for one added term, k2 = −0.047 ± 0.006), the 0.015 magnitude error of a first-order calibration of a blue star, why the bigger model is not always the better one, and what a linear calibration assumes.',
     priorKnowledge: [
       'Magnitudes are a logarithmic scale: five magnitudes is a factor of 100 in brightness',
       'A straight-line fit has a slope and an intercept',

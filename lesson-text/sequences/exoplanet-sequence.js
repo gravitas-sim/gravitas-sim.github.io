@@ -446,7 +446,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
         'La razón de flujos de una estrella una magnitud más débil es 10 elevado a menos 0,4, cerca de 0,398.',
       ],
       worked:
-        'La razón de flujos es 0,398, la corrección es √1,398 = 1,18 y el radio 2,0 × 1,18 = 2,37 R⊕. Siempre sube: una vecina solo puede hacer que un planeta parezca menor.',
+        'La razón de flujos es 0,398, la corrección es √1,398 = 1,18 y el radio 2,0 × 1,18 = 2,36 R⊕. Siempre sube: una vecina solo puede hacer que un planeta parezca menor.',
       feedback: {
         close: 'Casi. Multiplica 2,0 por la raíz cuadrada de 1 más 0,398.',
         'wrong-order-of-magnitude':

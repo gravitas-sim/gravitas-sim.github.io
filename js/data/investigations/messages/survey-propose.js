@@ -6,4 +6,6 @@ export default {
     'Estas son las lecturas del panel tal como se abrió, no de un plan. Pon Instalación, Exposición, Visitas, Noches y Umbral en el plan que escribiste y toma otra vez las dos filas.',
   m9n86w:
     'Las dos lecturas están tomadas. La profundidad es donde se encuentra la mitad de las fuentes, así que un plan puede hallar algunas fuentes más débiles que ella; los dos pasos siguientes las ponen junto a tus intervalos.',
+  czg4n1:
+    'Una profundidad es una magnitud mayor que cero y un número de fuentes no es negativo. Toma otra vez las dos lecturas del panel.',
 };

@@ -613,8 +613,9 @@ describe('the instruments', () => {
     expect(out[0].value).toMatch(/^Synthetic:/);
     expect(out[0].value).toMatch(/Not the light of a real asteroid/);
     expect(out.some(r => /truth/i.test(r.label))).toBe(false);
+    // The period and its uncertainty at the place the uncertainty sets (two figures of it).
     expect(out.find(r => /^Rotation period/.test(r.label)).value).toMatch(
-      /^6\.199 h ± 0\.001 h/
+      /^6\.19925 h ± 0\.00051 h/
     );
     expect(out.find(r => /Strongest peak/.test(r.label)).value).toMatch(
       /^a light period of 3\.099 h/

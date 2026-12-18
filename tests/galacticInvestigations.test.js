@@ -384,6 +384,27 @@ describe('the rotating disk', () => {
       s.fields[1].misconceptions[0].when.setting.mdisk.min
     ).toBeGreaterThan(10.9);
   });
+  test('a stars-only fit by hand cannot have a negative disk mass or a negative chi-square', () => {
+    const s = step(DISK, 'fit-by-hand');
+    for (const v of [
+      { hand: 60, handDisc: -8 },
+      { hand: 60, handDisc: 0 },
+      { hand: -60, handDisc: 8 },
+      { hand: 0, handDisc: 8 },
+    ]) {
+      const r = s.validate(v);
+      expect(r.level).toBe('error');
+      expect(r.message).toMatch(/above zero/);
+    }
+    // The same fit with a physical mass is judged as before.
+    expect(s.validate({ hand: 60, handDisc: 8 }).level).toBe('ok');
+    // Taken from the panel with a halo left on, the halo is still named first.
+    expect(
+      s.validate({ hand: 60, handDisc: -8 }, null, {
+        hand: { k: 'c', s: { vh: 250 } },
+      }).message
+    ).toMatch(/above zero/);
+  });
   test('the radii and speeds the mass step reads are the plotted points', () => {
     const m = step(DISK_D, 'mass-at-two-radii');
     // The lesson's table of dots is the instrument's rotation curve.

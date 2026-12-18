@@ -40,7 +40,7 @@ export default {
         'β = ((1 + z)² − 1) ÷ ((1 + z)² + 1).',
       ],
       worked:
-        '(1.1)² = 1.21, so β = 0.21 ÷ 2.21 = 0.0950, which is 0.0950 × 299,792 = 28,487 km/s. The small-shift formula gives c × 0.1 = 29,979 km/s, 5 percent too large.',
+        '(1.1)² = 1.21, so β = 0.21 ÷ 2.21, so v = 0.095023 × 299,792 = 28,487 km/s. The small-shift formula gives c × 0.1 = 29,979 km/s, 5 percent too large.',
       feedback: {
         close:
           'Close. Use the relativistic formula, not c × z, which gives 29,979 km/s.',

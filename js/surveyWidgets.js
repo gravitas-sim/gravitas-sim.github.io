@@ -21,6 +21,8 @@ import {
   TYPE,
   typeAt,
   atErr,
+  holds,
+  unheld,
 } from './widgetCanvas.js';
 import {
   makeUniverse,
@@ -425,9 +427,9 @@ const COUNTS = {
   ],
   draw: drawCounts,
   table: countsTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = countsView(v);
-    return [
+    return unheld(spec, [
       ...sourceRow(),
       { label: t('svyW.c.row.total'), value: String(f.total) },
       {
@@ -466,7 +468,7 @@ const COUNTS = {
         value: num(f.meanCounted, 3),
       },
       howRow(),
-    ];
+    ]);
   },
 };
 
@@ -661,7 +663,7 @@ const barOf = b => [
 ];
 
 /** What the completeness canvas draws: the model and the measured share by apparent magnitude; or the luminosity function (truth, raw, corrected with its bar). */
-function completenessTable(v) {
+function completenessTable(v, _ctx, spec) {
   const f = completenessView(v);
   if (isOn(v.view)) {
     const shown = f.curve.filter(r => r.stars >= 15);
@@ -703,7 +705,7 @@ function completenessTable(v) {
   };
   return [
     series(truth, 'truth'),
-    series(raw, 'rawPhi'),
+    ...(holds(spec, 'raw') ? [] : [series(raw, 'rawPhi')]),
     series(fixed, 'fixedPhi', [
       ['svyW.table.up', 0],
       ['svyW.table.down', 1],
@@ -711,7 +713,7 @@ function completenessTable(v) {
   ];
 }
 
-function drawCompleteness(canvas, v) {
+function drawCompleteness(canvas, v, _ctx, spec) {
   const f = completenessView(v);
   if (isOn(v.view)) {
     const p = plot(
@@ -765,7 +767,7 @@ function drawCompleteness(canvas, v) {
   g.stroke();
   for (const b of f.bins) {
     if (b.truth > 0) dot(g, X(b.M), Y(Math.log10(b.truth)), 3, colors.grid);
-    if (b.rawPhi > 0) {
+    if (b.rawPhi > 0 && !holds(spec, 'raw')) {
       g.strokeStyle = colors.warn;
       g.lineWidth = 2;
       g.strokeRect(X(b.M) - 4, Y(Math.log10(b.rawPhi)) - 4, 8, 8);
@@ -875,29 +877,39 @@ const COMPLETENESS = {
   ],
   draw: drawCompleteness,
   table: completenessTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = completenessView(v);
     const b8 = f.bins[5];
     const b10 = f.bins[6];
-    return [
+    return unheld(spec, [
       ...sourceRow(),
       { label: t('svyW.k.row.counted'), value: String(f.counted) },
       { label: t('svyW.k.row.bin8'), value: String(b8.detected) },
-      { label: t('svyW.k.row.raw8'), value: share(b8.raw), emphasis: true },
+      {
+        id: 'raw8',
+        label: t('svyW.k.row.raw8'),
+        value: share(b8.raw),
+        emphasis: true,
+      },
       { label: t('svyW.k.row.fix8'), value: fixed(b8), emphasis: true },
       {
         label: t('svyW.k.row.cat8'),
         value: Number.isFinite(b8.catalogue) ? num(b8.catalogue, 3) : '—',
       },
       { label: t('svyW.k.row.bin10'), value: String(b10.detected) },
-      { label: t('svyW.k.row.raw10'), value: share(b10.raw), emphasis: true },
+      {
+        id: 'raw10',
+        label: t('svyW.k.row.raw10'),
+        value: share(b10.raw),
+        emphasis: true,
+      },
       { label: t('svyW.k.row.fix10'), value: fixed(b10), emphasis: true },
       {
         label: t('svyW.k.row.cat10'),
         value: Number.isFinite(b10.catalogue) ? num(b10.catalogue, 3) : '—',
       },
       howRow(),
-    ];
+    ]);
   },
 };
 

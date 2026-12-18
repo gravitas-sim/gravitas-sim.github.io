@@ -721,7 +721,8 @@ const PRE_185_DEPTH = [
     'against-the-comparison',
     DIFF(3),
   ],
-  ['the-period-in-hours', 'quantitative', 2.93, 0.1, 'the-sine', DIFF(2)],
+  // 0.1223 day x 24 = 2.9352 h: the target was corrected from 2.93 to 2.94 (same tolerance).
+  ['the-period-in-hours', 'quantitative', 2.94, 0.1, 'the-sine', DIFF(2)],
   ['how-many-errors', 'advanced', 23.5, 1.3, 'is-it-real', DIFF(2)],
   [
     'the-uncalibrated-night',

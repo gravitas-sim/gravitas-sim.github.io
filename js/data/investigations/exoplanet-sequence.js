@@ -634,7 +634,7 @@ export const WHAT_KINDS_OF_PLANETS_EXIST = {
           return {
             level: 'ok',
             message:
-              'Three planets listed, and a rate of about 0.35 per star: the count is small and the survey saw only a fifth of what was there, so the rate is large and its range is wide. A few listings in a bin the survey could hardly see is not a rare planet.',
+              'Three planets listed, and a rate of about 0.35 per star. The survey misses planets twice over: only about 2 percent of planets on these orbits transit, and it recovers about a fifth of those, so it lists about 0.4 percent. The rate is large and its range wide: a few listings in a bin the survey could hardly see is not a rare planet.',
           };
         }
         return {
@@ -1009,13 +1009,13 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
              companion&rsquo;s flux ratio.`,
       prompt: 'The planet’s true radius',
       unit: 'R⊕',
-      answer: 2.37,
+      answer: 2.36,
       tolerance: 0.03,
       hints: [
         'The flux ratio of a star one magnitude fainter is 10 to the power of minus 0.4, about 0.398.',
       ],
       worked:
-        'The flux ratio is 0.398, the correction is √1.398 = 1.18 and the radius 2.0 × 1.18 = 2.37 R⊕. It always goes up: a neighbor can only make a planet look smaller.',
+        'The flux ratio is 0.398, the correction is √1.398 = 1.18 and the radius 2.0 × 1.18 = 2.36 R⊕. It always goes up: a neighbor can only make a planet look smaller.',
       feedback: {
         close: 'Close. Multiply 2.0 by the square root of 1 plus 0.398.',
         'wrong-order-of-magnitude':
@@ -1532,7 +1532,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
         'La razón de flujos de una estrella una magnitud más débil es 10 elevado a menos 0,4, cerca de 0,398.',
       ],
       worked:
-        'La razón de flujos es 0,398, la corrección es √1,398 = 1,18 y el radio 2,0 × 1,18 = 2,37 R⊕. Siempre sube: una vecina solo puede hacer que un planeta parezca menor.',
+        'La razón de flujos es 0,398, la corrección es √1,398 = 1,18 y el radio 2,0 × 1,18 = 2,36 R⊕. Siempre sube: una vecina solo puede hacer que un planeta parezca menor.',
       feedback: {
         close: 'Casi. Multiplica 2,0 por la raíz cuadrada de 1 más 0,398.',
         'wrong-order-of-magnitude':
@@ -1763,7 +1763,7 @@ const CONTENT = {
       },
       {
         heading: 'A neighbor can be the dip or can dilute one',
-        body: 'The first makes a star look like a planet; the second makes a planet look smaller (2.0 becomes 2.37 R⊕ for a companion one magnitude fainter), and only a high-resolution image of the host says which applies.',
+        body: 'The first makes a star look like a planet; the second makes a planet look smaller (2.0 becomes 2.36 R⊕ for a companion one magnitude fainter), and only a high-resolution image of the host says which applies.',
       },
     ],
     [
