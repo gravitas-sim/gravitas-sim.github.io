@@ -46,11 +46,45 @@ function cssWidth(canvas) {
   return cssW ?? canvas.clientWidth;
 }
 
+// Page chrome that lies over the canvas at phone width (by id), in CSS pixels
+// of the canvas; labels keep off it. Measured a few times a second.
+const PAGE_CHROME = [
+  'overlay',
+  'attribution',
+  'tutorialBtn',
+  'timelineBar',
+  'mobileMenuToggle',
+];
+let pageClear = [];
+let pageMeasured = -1e9;
+function measurePage(canvas) {
+  const now = performance.now();
+  if (now - pageMeasured < 400) return;
+  pageMeasured = now;
+  pageClear = [];
+  const at = canvas.getBoundingClientRect?.();
+  if (canvas.id !== 'simulationCanvas' || !at || at.width >= 560) return;
+  for (const id of PAGE_CHROME) {
+    const el = document.getElementById(id);
+    if (!el || el.hidden || el.checkVisibility?.() === false) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0)
+      pageClear.push({
+        x0: r.left - at.left,
+        y0: r.top - at.top,
+        x1: r.right - at.left,
+        y1: r.bottom - at.top,
+      });
+  }
+}
+
 export function frameScale(canvas) {
   queue = [];
   spots = [];
   const w = cssWidth(canvas);
-  return (k = w > 0 && canvas.width > 0 ? canvas.width / w : 1);
+  k = w > 0 && canvas.width > 0 ? canvas.width / w : 1;
+  measurePage(canvas);
+  return k;
 }
 
 export const pixelScale = () => k;
@@ -167,7 +201,15 @@ export function drawBodyMarks(ctx, toScreen, cap = LABEL_CAP) {
   shown.sort((a, b) => rank(a) - rank(b) || (b.o.mass || 0) - (a.o.mass || 0));
   let spare = cap;
   let tries = cap * 8; // attempts, placed or not, for the labels beyond the cap
-  const placed = (spots = [...keptClear]);
+  const placed = (spots = [
+    ...keptClear,
+    ...pageClear.map(r => ({
+      x0: r.x0 * k,
+      y0: r.y0 * k,
+      x1: r.x1 * k,
+      y1: r.y1 * k,
+    })),
+  ]);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.shadowColor = 'black';
