@@ -166,7 +166,7 @@ export const THE_CLOCK_THAT_DRIFTS = {
         'A straight line is already taken out: the clock the times are compared with is the best straight line. What kind of change could it not absorb?',
       ],
       because:
-        'A slow wave. A constant error in the assumed period is a straight line in the times and the straight-line clock absorbs it; what it cannot absorb is a push that grows and fades as the pair’s resonant phase turns, and that is a wave whose length is the time the phase takes to go once round.',
+        'A slow wave. A constant error in the assumed period is a straight line in the times and the straight-line clock absorbs it; what it cannot absorb is a push that grows and fades as the pair’s resonant phase turns (the angle that says where the two planets are in their repeating arrangement), and that is a wave whose length is the time the phase takes to go once round.',
       tool: { ...TIMING({ system: 2 }), hide: ['system'] },
     },
     {
@@ -560,7 +560,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'Una recta ya está quitada: el reloj con que se comparan los instantes es la mejor recta. ¿Qué tipo de cambio no podría absorber?',
       ],
       because:
-        'Una onda lenta. Un error constante en el periodo supuesto es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la fase resonante del par, y eso es una onda cuya longitud es el tiempo que tarda esa fase en dar una vuelta.',
+        'Una onda lenta. Un error constante en el periodo supuesto es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la fase resonante del par (el ángulo que dice dónde están los dos planetas en su disposición repetida), y eso es una onda cuya longitud es el tiempo que tarda esa fase en dar una vuelta.',
     },
     {
       title: 'Lee la onda',

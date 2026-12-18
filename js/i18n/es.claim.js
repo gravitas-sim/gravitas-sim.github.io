@@ -39,7 +39,7 @@ export const ES_CLAIM = {
     'Las marcas se dispersan al azar alrededor de un centro, sin desplazamiento salvo que se ponga uno; el ruido de cielo es solo para la imagen',
   'claimW.c.title': 'Comprobar una afirmación repitiéndola',
   'claimW.c.note':
-    'Un conjunto sembrado de repeticiones de una medición cuyo valor verdadero se conoce. Cada barra es el intervalo que declara una repetición; las barras que fallan la verdad son discontinuas. La tabla las cuenta todas.',
+    'Un conjunto sembrado de repeticiones de una medición cuyo valor verdadero se conoce. Cada barra es el intervalo que declara una repetición; una vez mostrado el recuento, las barras que fallan la verdad son discontinuas. La tabla las cuenta todas.',
   'claimW.c.legend':
     'intervalo que contiene la verdad · intervalo que la falla · la verdad',
   'claimW.c.control.case': 'Qué medición',

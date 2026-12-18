@@ -38,7 +38,7 @@ export const EN_CLAIM = {
     'Marks scatter at random about one center, with no offset unless one is set; the sky noise is for the picture only',
   'claimW.c.title': 'Checking a claim by repeating it',
   'claimW.c.note':
-    'A seeded ensemble of repeats of one measurement whose true value is known. Each bar is the interval one repeat states; bars that miss the truth are dashed. The readout counts them all.',
+    'A seeded ensemble of repeats of one measurement whose true value is known. Each bar is the interval one repeat states; once the count is shown, bars that miss the truth are dashed. The readout counts them all.',
   'claimW.c.legend':
     'interval that holds the truth · interval that misses it · the truth',
   'claimW.c.control.case': 'Which measurement',

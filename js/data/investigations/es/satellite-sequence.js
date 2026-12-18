@@ -1,5 +1,5 @@
 // La investigación de Júpiter (Prompt 193) - español, paso a paso con ../satellite-sequence.js (D-R10-74).
-// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores se traducen en messages/satellite-sequence.js y messages/depth/satellite-sequence.js.
+// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores están en español, en ../messages/satellite-sequence.js y ../messages/depth/satellite-sequence.js, y la lección los carga.
 
 // La investigación de Júpiter (Prompt 193): paso a paso con el inglés.
 export const WEIGHING_JUPITER = {

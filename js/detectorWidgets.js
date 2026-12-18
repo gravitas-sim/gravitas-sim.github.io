@@ -31,6 +31,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  holds,
   unheld,
 } from './widgetCanvas.js';
 import {
@@ -551,19 +552,19 @@ const snrCurves = a =>
     return [tt, snrAt(a.p, tt), Math.sqrt(a.p.rate * tt)];
   });
 
-function drawSnr(canvas, v) {
+function drawSnr(canvas, v, _ctx, spec) {
   const a = snrView(v);
   const p = plot(
     canvas,
     [1, 3600],
-    [0.1, 3000],
+    [3000, 0.1],
     ['detW.s.axisT', 'detW.s.axisSnr'],
     {
       logX: true,
       logY: true,
     }
   );
-  const rows = snrCurves(a);
+  const rows = holds(spec, 'curve') ? [] : snrCurves(a);
   const curve = (k, color, dash) => {
     p.g.strokeStyle = color;
     p.g.lineWidth = 2;
@@ -683,7 +684,8 @@ const SNR = {
     },
   ],
   draw: drawSnr,
-  table(v) {
+  table(v, _ctx, spec) {
+    if (holds(spec, 'curve')) return [];
     const rows = snrCurves(snrView(v));
     const col = (k, name) => ({ name, values: rows.map(r => r[k]) });
     return [
@@ -697,11 +699,11 @@ const SNR = {
       },
     ];
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const a = snrView(v);
     const T = a.terms;
     const readShare = (100 * T.read) / T.noise ** 2;
-    return [
+    return unheld(spec, [
       sourceRow('detW.s.source'),
       {
         label: t('detW.s.row.rate'),
@@ -747,6 +749,7 @@ const SNR = {
       },
       { label: t('detW.s.row.snr'), value: num(T.snr, 4), emphasis: true },
       {
+        id: 'dominant',
         label: t('detW.s.row.dominant'),
         value: t(`detW.s.term.${a.dominant}`),
         emphasis: true,
@@ -764,7 +767,7 @@ const SNR = {
         emphasis: true,
       },
       { label: t('detW.s.row.how'), value: t('detW.s.value.how') },
-    ];
+    ]);
   },
 };
 

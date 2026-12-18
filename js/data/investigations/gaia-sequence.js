@@ -1185,7 +1185,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
             'Set G below 16, parallax over error at least 5 and RUWE below 1.10 and read the second cut’s line: “removed alone” and “of those the earlier cuts left”.',
         };
       },
-      tool: SAMP({ mag: 16, poe: 5, ruwe: 1.1 }),
+      tool: SAMP({ mag: 16, poe: 5, ruwe: 1.1 }, NO_CUT),
     },
     {
       sid: 'which-way-it-pushes',

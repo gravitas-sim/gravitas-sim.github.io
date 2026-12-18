@@ -2,16 +2,16 @@
 // Keyed by the sentence with its numbers cut out; {0}, {1}, ... are its numbers from the left,
 // written the Spanish way. `node tools/lesson-messages.mjs <module> --es` lists each with its English.
 export default {
-  '1cv5aqe':
-    '{0} electrones en la abertura frente a un ruido de {1}: una señal a ruido de {2}, una medida buena al {3} por ciento, o {4} magnitudes. Los fotones de la propia estrella son la mayor parte del ruido: la raíz cuadrada de {5} es {6}.',
+  '1duplem':
+    '{0} electrones en la abertura frente a un ruido de {1}: una señal a ruido de {2}, una medida buena al {3} por ciento, o {4} magnitudes.',
   lhzvsu:
     'Pon V = {0}, {1} segundos, un radio de {2} píxeles y «un sitio oscuro», y lee «Electrones de la estrella en la abertura (S)», «Ruido total» y «Señal a ruido».',
   '1tj6iii':
     '{0}, un cociente de {1}: algo más que la raíz cuadrada de cuatro, porque el ruido de lectura, que se paga una vez, importa un poco menos en una exposición más larga. En el régimen limitado por fotones el cociente sería exactamente {2}.',
   pzxae6:
     'Pon la exposición en {0} segundos y lee «Señal a ruido»; divídela entre {1}.',
-  cvkq0l:
-    '{0} con {1} segundos y {2} con {3}: cuatro veces la exposición dio tres veces la calidad, no dos. La estrella es débil y la exposición corta, así que domina el ruido de lectura, y mientras lo hace, la señal a ruido crece casi tan deprisa como la exposición.',
+  l34jfv:
+    '{0} con {1} segundos y {2} con {3}: cuatro veces la exposición dio tres veces la calidad, no dos.',
   hdahvz:
     'Pon V = {0}, un radio de {1} píxeles y «un sitio oscuro», y lee «Señal a ruido» a {2} segundos y a {3} segundos.',
   '1t28dih':

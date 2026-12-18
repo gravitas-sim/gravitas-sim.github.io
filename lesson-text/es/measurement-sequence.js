@@ -1,6 +1,6 @@
 // Las tres investigaciones de medición y afirmación - español, paso a paso con ../measurement-sequence.js (D-R10-67).
 // Un archivo para las tres: el cierre del paquete de materiales para docentes está limitado por el número de archivos.
-// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores quedan en inglés, como en las demás investigaciones.
+// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores están en español, en ../messages/measurement-sequence.js y ../messages/depth/measurement-sequence.js, y la lección los carga.
 
 export const WHAT_IS_A_MEASUREMENT = {
   title: '¿Qué es una medición?',
@@ -205,7 +205,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   steps: {
     'a-claim-to-check': {
       title: 'Una afirmación que puedes comprobar',
-      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Los pasos que siguen a tu predicción marcan las barras que la fallan y las cuentan.',
+      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición. Una línea en la verdad se dibuja desde el paso que cuenta. Los pasos que siguen a tu predicción marcan las barras que la fallan y las cuentan.',
     },
     'predict-one-sigma': {
       title: '¿Cuántas repeticiones contienen la verdad?',
@@ -742,7 +742,7 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     'per-area': {
       title: 'Por millón de kilómetros cuadrados',
-      body: 'Las tierras altas cubren unos 305 mil km² y el mar unos 341 mil, así que los recuentos no están en pie de igualdad. Lee la <strong>densidad</strong> de cada una, en cráteres por millón de km², en las dos filas de región.',
+      body: 'Con la Luna a 30 km, las tierras altas cubren unos 305 mil km² y el mar unos 341 mil, así que los recuentos no están en pie de igualdad. Lee la <strong>densidad</strong> de cada una, en cráteres por millón de km², en las dos filas de región.',
       fields: [
         { label: 'Densidad de las tierras altas, por millón de km²' },
         { label: 'Densidad del mar, por millón de km²' },
@@ -752,7 +752,7 @@ export const WHICH_SURFACE_IS_OLDER = {
       title: '¿Cuánto más densa, y con cuánta seguridad?',
       compare:
         'Pon tu predicción junto a tus dos densidades: una superficie que ha tenido más tiempo para acumular cráteres tiene más por área, así que las tierras altas, más densas, son la superficie más antigua respecto al mar, que la lava renovó y que empezó a contar después.',
-      body: 'Lee el <strong>cociente de densidades</strong>, tierras altas entre mar, y el <strong>extremo inferior de su intervalo del 95 por ciento</strong>. El intervalo se calcula exactamente a partir de los dos recuentos (un intervalo de Clopper&ndash;Pearson para la proporción de cráteres que caen en las tierras altas).',
+      body: 'Con la Luna a 30 km, lee el <strong>cociente de densidades</strong>, tierras altas entre mar, y el <strong>extremo inferior de su intervalo del 95 por ciento</strong>. El intervalo se calcula exactamente a partir de los dos recuentos (un intervalo de Clopper&ndash;Pearson para la proporción de cráteres que caen en las tierras altas).',
       fields: [
         { label: 'Cociente de densidades, tierras altas entre mar' },
         { label: 'Extremo inferior del intervalo' },

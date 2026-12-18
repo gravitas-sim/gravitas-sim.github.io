@@ -50,7 +50,10 @@ export default {
           'A power of ten out. Compare the two exponentials: one is about 14 and the other about 240.',
         off: 'Fraction = (e^(x ÷ T_s) − 1) ÷ (e^(x ÷ T_c) − 1), with x = 21,917 K, times 100.',
       },
-      tool: KF({ mode: 0, Ts: 8000, Tc: 4000, tau: 10, view: 1 }),
+      tool: {
+        ...KF({ mode: 0, Ts: 8000, Tc: 4000, tau: 10, view: 1 }),
+        start: { mode: 0, Ts: 6000, Tc: 4000, tau: 10, view: 1 },
+      },
     },
     {
       sid: 'equivalent-width',

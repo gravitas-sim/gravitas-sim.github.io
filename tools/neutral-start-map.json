@@ -124,6 +124,11 @@
       "first": "read-share",
       "second": "read-share",
       "third": "read-share"
+    },
+    "signal-noise-and-exposure/one-star-one-minute": {
+      "signal": "Star’s electrons in the aperture (S)",
+      "noise": "Total noise",
+      "snr": "Signal-to-noise"
     }
   }
 }

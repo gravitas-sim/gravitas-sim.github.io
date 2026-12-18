@@ -136,6 +136,7 @@ export const ES_CRATERS = {
   'crW.b.row.correction': 'La corrección de la vista',
   'crW.b.value.correction':
     'alarga el radio en {factor}; sin ella el diámetro sería {D} km',
+  'crW.b.value.correctionHeld': 'alarga el radio en {factor}',
   'crW.b.value.nocorrection':
     'no aplicada: la vista se toma como cenital y el diámetro sale {D} km',
   'crW.b.row.chance': 'Probabilidad de que mida al menos {dmin} km',

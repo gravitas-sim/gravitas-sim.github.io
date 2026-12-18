@@ -614,6 +614,7 @@ const STAR_FIT = {
           value: `${fix(Math.hypot(r.rate.x.value, r.rate.y.value), 4)} arcsec/yr`,
         },
         {
+          id: 'lever',
           label: t('imgW.p.row.lever'),
           value: r.parallaxLever
             ? `${fix(100 * Math.hypot(r.parallaxLever.x, r.parallaxLever.y), 0)} mas`
@@ -1186,7 +1187,14 @@ const FIELD_SOURCES = {
         }
       );
     }
-    rows.push({ label: t('imgW.row.how'), value: t('imgW.f.value.how') });
+    // The first sentence of the note says the list holds what stands out, not what is there: a
+    // step that withholds `how` prints only the sentence about the width.
+    rows.push({
+      label: t('imgW.row.how'),
+      value: t(
+        holds(tool, 'how') ? 'imgW.f.value.howWidth' : 'imgW.f.value.how'
+      ),
+    });
     return unheld(tool, rows);
   },
 };
