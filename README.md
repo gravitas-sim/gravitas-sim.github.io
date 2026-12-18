@@ -26,7 +26,7 @@ tides, and a dense cluster relaxing over time. Each is tagged by curriculum
 concept, so the scenario gallery doubles as an index an instructor can scan for
 the week they are teaching.
 
-**<!--fact:libraryInvestigations-->146<!--/fact--> guided
+**<!--fact:libraryInvestigations-->142<!--/fact--> guided
 investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
 simulation, <!--fact:investigationSteps-->1604<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the

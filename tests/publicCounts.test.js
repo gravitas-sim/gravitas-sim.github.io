@@ -107,11 +107,14 @@ function visibleText(rel) {
     .replace(/<[^>]+>/g, ' ');
 }
 
-/** Every investigation the Library lists, lessons and labs alike. */
+/**
+ * Every investigation the Library lists, lessons and labs alike. The redirect
+ * pages of retired lessons are listed too but are not investigations.
+ */
 function libraryInvestigationCount() {
   return JSON.parse(
     readFileSync(path.join(REPO, 'library/library.json'), 'utf8')
-  ).entries.filter(e => e.kind === 'investigation').length;
+  ).entries.filter(e => e.kind === 'investigation' && !e.movedTo).length;
 }
 
 /** The manifest's number with any noun, or the Library's beside its own. */
