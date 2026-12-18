@@ -4279,10 +4279,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7619bfb1408b1d848421dc184d0b9f55ebb331c09dc1f720ba81dabfb26613d1",
+      "hash": "5d7aa24f3688bb757d33f8968d09d6fa3eb90aba8b1dc39d71789b14b21005b1",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
       }
     },
     {
@@ -5009,7 +5009,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
       }
     },
     {
@@ -9996,10 +9996,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d6cd54f9596c8b37a201dc864c93e47be53b635e9fc3da5b74f5d0c84e69310c",
+      "hash": "d9b0239ffab8f6aecfdfcdd3e5b960db30f10fac6cbd98f89ddd79d35a4a9983",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
       }
     },
     {
@@ -11578,7 +11578,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "89d7b3a4c6b5cb91de1c07377238e6fb43bd47778731c6872567170695130834",
+      "hash": "b57932a1b777a403c2922b2ec0554979a3bc21e4f516b4d64401e93bb31e58dc",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
@@ -11591,7 +11591,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
       }
     },
     {
@@ -12444,10 +12444,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "d30766235fd5ae43a93960e126c86411623a987ac9a5421e7d302e9393d567fb",
+      "hash": "6b64c21c311036519cd4b360bd1fcb33bf8a5eaaedfd710b02d09a9baa4aa033",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
       }
     },
     {
