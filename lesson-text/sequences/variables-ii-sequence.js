@@ -12,7 +12,7 @@ export const THE_METALLICITY_TERM_ES = {
     'a-term-for-the-gas': {
       title: 'Un término para el gas',
       body: `La ley de Leavitt dice que el periodo de una cefeida indica su brillo real. Para medir la distancia de una galaxia se calibra la ley donde la distancia se conoce, aquí la Gran Nube de Magallanes, y se lleva el desfase a las cefeidas de la otra galaxia. Eso supone que la ley es la misma en las dos. Podría no serlo: las estrellas se forman del gas, y el gas de galaxias distintas tiene cantidades distintas de elementos pesados, que los astrónomos llaman metales y miden como la abundancia de oxígeno, escrita [O/H] y dada en <strong>dex</strong> (un factor diez) respecto del Sol.
-             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022 y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias están en la lectura.`,
+             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022 y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias llegan después de tu predicción.`,
     },
     'which-way-does-metal-go': {
       title: 'Hacia dónde van los metales',

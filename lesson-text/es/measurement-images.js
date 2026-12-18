@@ -1,6 +1,6 @@
 // Las tres investigaciones de medición con imágenes - español, paso a paso con ../measurement-sequence.js (D-R10-67).
 // Salieron de measurement-sequence.js para que ese archivo no pase de su límite de líneas; los archivos es/<id>.js las reexportan desde aquí.
-// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores quedan en inglés, como en las demás investigaciones.
+// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores están en español, en ../messages/measurement-images.js y ../messages/depth/measurement-images.js, y la lección los carga.
 
 export const HOW_FAR_IS_THAT_STAR = {
   title: '¿A qué distancia está esa estrella?',

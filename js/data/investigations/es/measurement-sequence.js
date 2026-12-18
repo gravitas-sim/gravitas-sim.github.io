@@ -1,6 +1,6 @@
 // Las tres investigaciones de medición y afirmación - español, paso a paso con ../measurement-sequence.js (D-R10-67).
 // Un archivo para las tres: el cierre del paquete de materiales para docentes está limitado por el número de archivos.
-// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores quedan en inglés, como en las demás investigaciones.
+// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores están en español, en ../messages/measurement-sequence.js y ../messages/depth/measurement-sequence.js, y la lección los carga.
 
 export const WHAT_IS_A_MEASUREMENT = {
   title: '¿Qué es una medición?',

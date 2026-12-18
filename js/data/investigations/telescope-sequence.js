@@ -308,7 +308,9 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER = {
           return {
             level: 'error',
             message:
-              'The width is right, but an uncertainty is never zero: take it from the number after the ± in the same row.',
+              v.s <= 0
+                ? 'The width is right, but an uncertainty is never zero: take it from the number after the ± in the same row.'
+                : 'The width is right, but the uncertainty is not the one in the row: take it from the number after the ± in the same row, in arcseconds.',
           };
         }
         return {

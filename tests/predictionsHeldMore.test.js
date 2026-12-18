@@ -141,13 +141,12 @@ describe('What Is in This Field?: the list', () => {
 describe('The Metallicity Term: which way metal goes', () => {
   const ID = 'the-metallicity-term';
   test.each(['a-term-for-the-gas', 'which-way-does-metal-go'])(
-    '%s prints no coefficient, no modulus with and without the term, no shift',
+    '%s prints no coefficient, no modulus with and without the term, no shift, and no modulus or distance',
     sid => {
       const text = said(ID, sid);
       expect(text).not.toMatch(
-        /The coefficient \(cited\)|Distance modulus, term|What the term changes/
+        /The coefficient \(cited\)|Distance modulus, term|What the term changes|Distance modulus shown|Distance shown/
       );
-      expect(text).toMatch(/Distance modulus shown/);
     }
   );
   test('the-distance-twice prints them', () => {
@@ -155,6 +154,7 @@ describe('The Metallicity Term: which way metal goes', () => {
     expect(text).toMatch(/29\.403/);
     expect(text).toMatch(/29\.444/);
     expect(text).toMatch(/0\.217/);
+    expect(text).toMatch(/Distance modulus shown/);
   });
 });
 

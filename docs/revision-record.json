@@ -6853,6 +6853,7 @@
           "title": "Commit to a cut",
           "kind": "prediction"
         },
+        { "id": "cuts-overlap", "title": "Cuts overlap", "kind": "measure" },
         {
           "id": "read-what-is-left",
           "title": "Read what is left",
@@ -7367,7 +7368,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["a-term-for-the-gas"],
       "setupChanged": [
         {
           "id": "a-term-for-the-gas",

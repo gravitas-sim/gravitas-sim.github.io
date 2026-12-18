@@ -34,4 +34,6 @@ export default {
     'Unos {0} segundos de arco, con una incertidumbre de unos {1}: las tres estrellas de referencia fijan bien la anchura. Es la anchura del modelo que la herramienta ajusta (un perfil de Moffat) a esta imagen, así que contiene el seeing, el patrón de la apertura y la propia forma del ajuste.',
   '1nzqed4':
     'La anchura es correcta, pero una incertidumbre nunca es cero: tómala del número que sigue al ± en la misma fila.',
+  s078mk:
+    'La anchura es correcta, pero la incertidumbre no es la de la fila: tómala del número que sigue al ± en la misma fila, en segundos de arco.',
 };

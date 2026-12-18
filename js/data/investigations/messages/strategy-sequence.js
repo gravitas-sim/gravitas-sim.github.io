@@ -50,4 +50,6 @@ export default {
     'Panel de estrategia: cadencia «tres por noche», período {0}, {1} noches; lee la primera fila de alias.',
   '11sswaj':
     'El periodo es correcto, pero una incertidumbre nunca es cero: tómala del número que sigue al ± en la misma fila.',
+  '1298hx':
+    'El periodo es correcto, pero la incertidumbre no es la de la fila: tómala del número que sigue al ± en la misma fila, en días.',
 };

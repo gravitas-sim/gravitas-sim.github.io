@@ -260,11 +260,13 @@ const PLZ = {
         emphasis: true,
       },
       {
+        id: 'mu',
         label: t('v2W.p.row.mu'),
         value: `${num(m.mu, 3)} ± ${fixed(m.sigma, 3)} mag`,
         emphasis: true,
       },
       {
+        id: 'distance',
         label: t('v2W.p.row.distance'),
         value: `${num(m.distanceMpc, 2)} ± ${fixed(m.distanceErrorMpc, 2)} Mpc`,
         emphasis: true,

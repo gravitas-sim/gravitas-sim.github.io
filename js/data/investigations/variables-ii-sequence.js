@@ -27,12 +27,21 @@ const PLZ = (values = {}) => ({
 
 /**
  * The panel before the student has predicted which way metal moves a Cepheid: the cited
- * coefficient, the two moduli, the shift between them and the distance ratio stay off the panel
- * until `the-distance-twice`, the step that reads them.
+ * coefficient, the two moduli, the shift between them, the distance ratio and the modulus and
+ * distance it shows (the first answer of `the-distance-twice`) stay off the panel until that step,
+ * the one that reads them.
  */
 const PLZ_HELD = (values = {}) => ({
   ...PLZ(values),
-  withhold: ['gamma', 'muWithout', 'muWith', 'shift', 'factor'],
+  withhold: [
+    'gamma',
+    'muWithout',
+    'muWith',
+    'shift',
+    'factor',
+    'mu',
+    'distance',
+  ],
 });
 
 export const THE_METALLICITY_TERM = {
@@ -73,7 +82,7 @@ export const THE_METALLICITY_TERM = {
              \n\nThe law then gets one more term, the metallicity term, a coefficient times [O/H]. The panel uses
              the coefficient of Riess et al. 2022 and the average [O/H] they give for each galaxy&rsquo;s Cepheids.
              Neither was measured here; both are cited, and each has an error that the panel carries. The Cepheids are authentic. The relation and the galaxy&rsquo;s
-             Cepheids are drawn; the readout holds the distances.`,
+             Cepheids are drawn; the distances come after your prediction.`,
       tool: PLZ_HELD({ term: 0 }),
     },
     {
@@ -386,7 +395,7 @@ export const THE_METALLICITY_TERM_ES = {
     {
       title: 'Un término para el gas',
       body: `La ley de Leavitt dice que el periodo de una cefeida indica su brillo real. Para medir la distancia de una galaxia se calibra la ley donde la distancia se conoce, aquí la Gran Nube de Magallanes, y se lleva el desfase a las cefeidas de la otra galaxia. Eso supone que la ley es la misma en las dos. Podría no serlo: las estrellas se forman del gas, y el gas de galaxias distintas tiene cantidades distintas de elementos pesados, que los astrónomos llaman metales y miden como la abundancia de oxígeno, escrita [O/H] y dada en <strong>dex</strong> (un factor diez) respecto del Sol.
-             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022 y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias están en la lectura.`,
+             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022 y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias llegan después de tu predicción.`,
     },
     {
       title: 'Hacia dónde van los metales',
