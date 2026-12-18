@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->26148<!--/fact--> tests across <!--fact:jestSuites-->832<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->26191<!--/fact--> tests across <!--fact:jestSuites-->833<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -369,9 +369,9 @@ It reports what the browser downloads at start-up separately from what is deferr
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->222<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->559<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->10307<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1048<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->781<!--/fact--> KB** |                                               |
+| JavaScript at start-up | <!--fact:buildStartupJs-->561<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->10319<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1048<!--/fact--> |
+| **Initial download**   | **<!--fact:buildInitialDownload-->783<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
