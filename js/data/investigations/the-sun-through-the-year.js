@@ -43,6 +43,14 @@ const THE_SUN_THROUGH_THE_YEAR = {
         es: 'En el solsticio de junio la declinación del Sol es igual a la inclinación: calcular la altura al mediodía a 40° norte si la inclinación fuera de 10°, y luego poner el control en 10 para comprobarlo.',
       },
     },
+    'distance-in-percent': {
+      to: 'distance-alone',
+      release: '3.1',
+      was: {
+        en: 'Sunlight falls as 1/R². With the Sun 1.0163 au away on the June solstice and 0.9838 au on the December solstice, by what percent is the sunlight stronger in December than in June, from distance alone?',
+        es: 'La luz solar cae como 1/R². Con el Sol a 1,0163 UA en el solsticio de junio y a 0,9838 UA en el de diciembre, ¿en qué porcentaje es más fuerte la luz solar en diciembre que en junio, solo por la distancia?',
+      },
+    },
   },
   objectives: [
     'Describe the ecliptic and the obliquity, and how they set the Sun’s declination through the year',

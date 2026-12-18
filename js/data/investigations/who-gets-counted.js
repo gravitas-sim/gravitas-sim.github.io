@@ -16,6 +16,9 @@
 // =============================================================================
 
 const SC = (values = {}) => ({ id: 'survey-counts', values });
+/** A step the lesson no longer has: where its answer went, the release, and what it asked. */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
 /** Until the means are read, the panel does not print the mean of the counted stars. */
 const SCH = (values = {}, withhold = []) => ({
   ...SC(values),
@@ -41,6 +44,28 @@ const WHO_GETS_COUNTED = {
   lock: { placement: true, inspector: true },
   // The instrument is the subject; nothing is staged behind it.
   canvas: 'quiet',
+  retired: {
+    'how-far-can-it-see': gone(
+      'reach-of-your-limit',
+      'Set the limit to 14 and read how far a star like the Sun (711 pc) and a red dwarf (63 pc) can be and still be counted.',
+      'Poner el límite en 14 y leer hasta qué distancia puede estar una estrella como el Sol (711 pc) y una enana roja (63 pc) y seguir contándose.'
+    ),
+    'the-average-star': gone(
+      'read-the-two-means',
+      'At a limit of 14, read the mean absolute magnitude of every star in the cone and of the stars the survey counted.',
+      'Con un límite de 14, leer la magnitud absoluta media de todas las estrellas del cono y de las estrellas que el sondeo contó.'
+    ),
+    'limit-distance-by-hand': gone(
+      'reach-of-your-limit',
+      'Work out by hand the distance at which a Sun-like star (M = 4.74) reaches a limit of 14 (711 pc).',
+      'Calcular a mano la distancia a la que una estrella como el Sol (M = 4,74) alcanza un límite de 14 (711 pc).'
+    ),
+    'volume-per-magnitude': gone(
+      'volume-from-two-limits',
+      'Cube the factor 1.585 that one magnitude of depth gives the distance, to find the factor for the volume.',
+      'Elevar al cubo el factor 1,585 que una magnitud de profundidad da a la distancia, para hallar el factor del volumen.'
+    ),
+  },
   objectives: [
     'Say what a magnitude limit selects: the stars that look bright, not the stars that are common',
     'Measure how much of a synthetic population a survey counts at three limits, and what is in the part it misses',

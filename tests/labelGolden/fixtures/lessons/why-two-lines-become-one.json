@@ -19,10 +19,10 @@
     ["steps.a-velocity.fields.1.unit","km/s"],
     ["steps.the-medium.fields.0.unit","km/s"],
     ["steps.the-medium.fields.1.unit","km/s"],
-    ["steps.slit-and-throughput.fields.0.unit","%"],
-    ["steps.slit-and-throughput.fields.1.unit","%"],
     ["steps.the-best-r.fields.0.unit",""],
-    ["steps.the-best-r.fields.1.unit",""]
+    ["steps.the-best-r.fields.1.unit",""],
+    ["steps.slit-and-throughput.fields.0.unit","%"],
+    ["steps.slit-and-throughput.fields.1.unit","%"]
    ],
    "numbered": [
     ["steps.dip-by-r.fields.0.label","Dip at R = 500"],
@@ -92,11 +92,11 @@
    "the-medium": {
     "validate": {"calls":232,"distinct":2,"digest":"bbc475d669feee4f","samples":[null,{"level":"error","message":"Set the medium to vacuum, read “If the media were ignored”, and compute 299,792 × (486.2708 / 486.135 − 1)."}]}
    },
-   "slit-and-throughput": {
-    "validate": {"calls":232,"distinct":2,"digest":"e1add2cdcb10899b","samples":[null,{"level":"error","message":"Set R to 3000 and then 10000 with the seeing at 1.0 and R_s at 3000, and read the percent in “Slit width that gives this R”."}]}
-   },
    "the-best-r": {
     "validate": {"calls":232,"distinct":2,"digest":"445ab96fbfad2935","samples":[null,{"level":"error","message":"Set the line’s own width to 0.1 nm, with R_s = 3000, and read the “resolving power that maximises it” row."}]}
+   },
+   "slit-and-throughput": {
+    "validate": {"calls":232,"distinct":2,"digest":"e1add2cdcb10899b","samples":[null,{"level":"error","message":"Set R to 3000 and then 10000 with the seeing at 1.0 and R_s at 3000, and read the percent in “Slit width that gives this R”."}]}
    }
   },
   "es": "same"

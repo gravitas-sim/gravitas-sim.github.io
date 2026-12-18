@@ -162,33 +162,6 @@
    ]
   },
   {
-   "sid": "the-read-noise-role-faint",
-   "type": "question",
-   "kind": "choice",
-   "grades": [
-    [
-     0,
-     false,
-     "incorrect"
-    ],
-    [
-     1,
-     true,
-     "correct"
-    ],
-    [
-     2,
-     false,
-     "incorrect"
-    ],
-    [
-     3,
-     false,
-     "incorrect"
-    ]
-   ]
-  },
-  {
    "sid": "why-more-than-double",
    "type": "question",
    "kind": "choice",
@@ -332,6 +305,33 @@
    ]
   },
   {
+   "sid": "the-read-noise-role-faint",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
    "sid": "gain-against-the-law",
    "type": "question",
    "kind": "choice",
@@ -432,12 +432,12 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 2,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": "3.05",
     "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": "42.4",
     "signal-noise-and-exposure:read-noise-crossover:locale": "en"
@@ -447,11 +447,11 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 1,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": 1,
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": 1
    },
@@ -464,7 +464,6 @@
     "four-times-longer",
     "the-read-noise-role-bright",
     "a-faint-star",
-    "the-read-noise-role-faint",
     "why-more-than-double",
     "exposure-for-the-target",
     "what-the-moon-costs",
@@ -472,6 +471,7 @@
     "which-pairs-are-read-limited",
     "test-the-pairs",
     "what-sets-the-regime",
+    "the-read-noise-role-faint",
     "gain-against-the-law",
     "read-noise-crossover",
     "what-you-worked-out"
@@ -488,12 +488,12 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 2,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": "3.05",
     "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": "42.4",
     "signal-noise-and-exposure:read-noise-crossover:locale": "en"
@@ -503,11 +503,11 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 1,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": 1,
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": 1
    },
@@ -565,7 +565,6 @@
      "four-times-longer",
      "the-read-noise-role-bright",
      "a-faint-star",
-     "the-read-noise-role-faint",
      "why-more-than-double",
      "exposure-for-the-target",
      "what-the-moon-costs",
@@ -573,6 +572,7 @@
      "which-pairs-are-read-limited",
      "test-the-pairs",
      "what-sets-the-regime",
+     "the-read-noise-role-faint",
      "gain-against-the-law",
      "read-noise-crossover",
      "what-you-worked-out"
@@ -583,12 +583,12 @@
      "signal-noise-and-exposure:what-limits-the-bright-star": 2,
      "signal-noise-and-exposure:predict-four-times": 1,
      "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
      "signal-noise-and-exposure:why-more-than-double": 1,
      "signal-noise-and-exposure:what-the-moon-costs": "3.05",
      "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
      "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
      "signal-noise-and-exposure:what-sets-the-regime": 2,
+     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
      "signal-noise-and-exposure:gain-against-the-law": 1,
      "signal-noise-and-exposure:read-noise-crossover": "42.4",
      "signal-noise-and-exposure:read-noise-crossover:locale": "en"
@@ -598,11 +598,11 @@
      "signal-noise-and-exposure:what-limits-the-bright-star": 1,
      "signal-noise-and-exposure:predict-four-times": 1,
      "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
      "signal-noise-and-exposure:why-more-than-double": 1,
      "signal-noise-and-exposure:what-the-moon-costs": 1,
      "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
      "signal-noise-and-exposure:what-sets-the-regime": 1,
+     "signal-noise-and-exposure:the-read-noise-role-faint": 1,
      "signal-noise-and-exposure:gain-against-the-law": 1,
      "signal-noise-and-exposure:read-noise-crossover": 1
     }
@@ -658,50 +658,50 @@
     },
     {
      "index": 8,
-     "sid": "the-read-noise-role-faint",
-     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
-     "optionCount": 4
-    },
-    {
-     "index": 9,
      "sid": "why-more-than-double",
      "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
      "optionCount": 4
     },
     {
-     "index": 10,
+     "index": 9,
      "sid": "exposure-for-the-target",
      "fingerprint": "measure|-|ccd-snr|-|suburb+moon|-|-",
      "optionCount": null
     },
     {
-     "index": 11,
+     "index": 10,
      "sid": "what-the-moon-costs",
      "fingerprint": "question|numeric|ccd-snr|-|-|-|a=3.05;t=0.1",
      "optionCount": null
     },
     {
-     "index": 12,
+     "index": 11,
      "sid": "faintest-star",
      "fingerprint": "measure|-|ccd-snr|-|limit+gain|-|-",
      "optionCount": null
     },
     {
-     "index": 13,
+     "index": 12,
      "sid": "which-pairs-are-read-limited",
      "fingerprint": "predict|-|ccd-snr|-|-|4|a=1;c=1",
      "optionCount": 4
     },
     {
-     "index": 14,
+     "index": 13,
      "sid": "test-the-pairs",
      "fingerprint": "measure|-|ccd-snr|-|first+second+third|-|-",
      "optionCount": null
     },
     {
-     "index": 15,
+     "index": 14,
      "sid": "what-sets-the-regime",
      "fingerprint": "question|choice|ccd-snr|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 15,
+     "sid": "the-read-noise-role-faint",
+     "fingerprint": "question|choice|ccd-snr|-|-|4|a=1;c=1",
      "optionCount": 4
     },
     {
@@ -734,12 +734,12 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 2,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": "3.05",
     "signal-noise-and-exposure:what-the-moon-costs:locale": "en",
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 2,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": "42.4",
     "signal-noise-and-exposure:read-noise-crossover:locale": "en"
@@ -749,11 +749,11 @@
     "signal-noise-and-exposure:what-limits-the-bright-star": 1,
     "signal-noise-and-exposure:predict-four-times": 1,
     "signal-noise-and-exposure:the-read-noise-role-bright": 1,
-    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:why-more-than-double": 1,
     "signal-noise-and-exposure:what-the-moon-costs": 1,
     "signal-noise-and-exposure:which-pairs-are-read-limited": 1,
     "signal-noise-and-exposure:what-sets-the-regime": 1,
+    "signal-noise-and-exposure:the-read-noise-role-faint": 1,
     "signal-noise-and-exposure:gain-against-the-law": 1,
     "signal-noise-and-exposure:read-noise-crossover": 1
    },
@@ -853,11 +853,6 @@
      "locale": "en"
     },
     {
-     "sid": "the-read-noise-role-faint",
-     "value": 1,
-     "locale": "en"
-    },
-    {
      "sid": "why-more-than-double",
      "value": 1,
      "locale": "en"
@@ -875,6 +870,11 @@
     {
      "sid": "what-sets-the-regime",
      "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
      "locale": "en"
     },
     {
@@ -922,11 +922,6 @@
      "locale": "en"
     },
     {
-     "sid": "the-read-noise-role-faint",
-     "value": 1,
-     "locale": "en"
-    },
-    {
      "sid": "why-more-than-double",
      "value": 1,
      "locale": "en"
@@ -944,6 +939,11 @@
     {
      "sid": "what-sets-the-regime",
      "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
      "locale": "en"
     },
     {
@@ -1015,11 +1015,6 @@
      "locale": "en"
     },
     {
-     "sid": "the-read-noise-role-faint",
-     "value": 1,
-     "locale": "en"
-    },
-    {
      "sid": "why-more-than-double",
      "value": 1,
      "locale": "en"
@@ -1037,6 +1032,11 @@
     {
      "sid": "what-sets-the-regime",
      "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
      "locale": "en"
     },
     {
@@ -1085,11 +1085,6 @@
      "locale": "en"
     },
     {
-     "sid": "the-read-noise-role-faint",
-     "value": 1,
-     "locale": "en"
-    },
-    {
      "sid": "why-more-than-double",
      "value": 1,
      "locale": "en"
@@ -1107,6 +1102,11 @@
     {
      "sid": "what-sets-the-regime",
      "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "the-read-noise-role-faint",
+     "value": 1,
      "locale": "en"
     },
     {

@@ -142,22 +142,6 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
         },
       ],
     },
-    'light-through-the-slit': {
-      title: 'La resolución cuesta luz',
-      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
-    },
-    'slit-and-throughput': {
-      title: 'La rendija y la luz que pasa',
-      body: 'Con el seeing en 1,0 segundo de arco y la rendija igual al seeing con R = 3000, lee el por ciento de la luz de la estrella que pasa con <strong>R = 3000</strong> y con <strong>R = 10000</strong>.',
-      fields: [
-        {
-          label: 'Luz que pasa con R = 3000',
-        },
-        {
-          label: 'Luz que pasa con R = 10000',
-        },
-      ],
-    },
     'does-more-r-always-help': {
       title: '¿Compensa siempre más poder de resolución?',
       body: 'Para una línea más angosta que el instrumento, de modo que su ancho observado es el del instrumento, el panel dibuja la señal a ruido de la línea frente a R.',
@@ -184,6 +168,22 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
         },
         {
           label: 'Señal a ruido allí',
+        },
+      ],
+    },
+    'light-through-the-slit': {
+      title: 'La resolución cuesta luz',
+      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
+    },
+    'slit-and-throughput': {
+      title: 'La rendija y la luz que pasa',
+      body: 'Con el seeing en 1,0 segundo de arco y la rendija igual al seeing con R = 3000, lee el por ciento de la luz de la estrella que pasa con <strong>R = 3000</strong> y con <strong>R = 10000</strong>.',
+      fields: [
+        {
+          label: 'Luz que pasa con R = 3000',
+        },
+        {
+          label: 'Luz que pasa con R = 10000',
         },
       ],
     },

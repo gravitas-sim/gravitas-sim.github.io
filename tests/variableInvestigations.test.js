@@ -340,7 +340,7 @@ describe('Leavitt’s Law and The First Rung', () => {
       lesson('leavitts-law').steps.find(s => s.sid === 'the-tenfold-step')
         .because
     ).toMatch(/21/);
-    expect(LAW_DEEP.retired['the-brightness-ratio'].to).toBe(
+    expect(lesson('leavitts-law').retired['the-brightness-ratio'].to).toBe(
       'the-tenfold-step'
     );
   });
@@ -418,8 +418,8 @@ describe('Leavitt’s Law and The First Rung', () => {
         .some(s => s.sid === sid);
     for (const [id, retired] of [
       ['the-beat-of-a-star', lesson('the-beat-of-a-star').retired],
-      ['leavitts-law', LAW_DEEP.retired],
-      ['the-first-rung', RUNG_DEEP.retired],
+      ['leavitts-law', lesson('leavitts-law').retired],
+      ['the-first-rung', lesson('the-first-rung').retired],
     ]) {
       for (const [old, r] of Object.entries(retired)) {
         expect(has(id, old)).toBe(false);

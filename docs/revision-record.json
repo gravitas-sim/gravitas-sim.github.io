@@ -3400,6 +3400,22 @@
           "was": "With Arcturus selected at latitude 40°, read the time it rises on night 0 and on night 30, and take the shift each night.",
           "nowTitle": "Measure the shift on two stars",
           "nowKind": "measure"
+        },
+        {
+          "from": "sidereal-day",
+          "to": "shift-against-the-year",
+          "release": "3.1",
+          "was": "In a year of 365.2422 days the Earth turns 366.2422 times against the stars; with a solar day of 1,440 minutes, how many minutes shorter than a solar day is a sidereal day?",
+          "nowTitle": "Your shift against the year",
+          "nowKind": "measure"
+        },
+        {
+          "from": "time-above-the-horizon",
+          "to": "sort-the-stars",
+          "release": "3.1",
+          "was": "With Arcturus selected at latitude 40°, find from its rising and setting times how long it is above the horizon.",
+          "nowTitle": "Which stars never set",
+          "nowKind": "measure"
         }
       ],
       "retired": [],
@@ -3422,6 +3438,14 @@
         "after": ["core", "quantitative", "advanced"]
       },
       "revised": [
+        {
+          "from": "distance-in-percent",
+          "to": "distance-alone",
+          "release": "3.1",
+          "was": "Sunlight falls as 1/R². With the Sun 1.0163 au away on the June solstice and 0.9838 au on the December solstice, by what percent is the sunlight stronger in December than in June, from distance alone?",
+          "nowTitle": "What the distance does on its own",
+          "nowKind": "measure"
+        },
         {
           "from": "three-noons",
           "to": "highest-and-lowest-noon",
@@ -3460,6 +3484,14 @@
       },
       "revised": [
         {
+          "from": "eclipse-year",
+          "to": "two-eclipse-seasons",
+          "release": "3.1",
+          "was": "The eclipse year E satisfies 1/E = 1/365.2422 + 1/6798.4 per day. What is half of it, the time between eclipse seasons, in days?",
+          "nowTitle": "The gap between two eclipse seasons",
+          "nowKind": "measure"
+        },
+        {
           "from": "four-phases",
           "to": "find-the-half-day",
           "release": "3.1",
@@ -3494,6 +3526,14 @@
           "release": "3.1",
           "was": "Step through days 100 to 112 and find the day on which the change of longitude is the most negative: Mars moving westward fastest. Read its elongation, the angle from the Sun, on that day.",
           "nowTitle": "Find the fastest westward day",
+          "nowKind": "measure"
+        },
+        {
+          "from": "synodic-period",
+          "to": "jupiter-loop-gap",
+          "release": "3.1",
+          "was": "Earth gains on Mars once per synodic period S, with 1/S = 1/P(Earth) − 1/P(Mars). The orbital periods are 365.256 and 686.98 days. What is the synodic period of Mars?",
+          "nowTitle": "How often the loop comes round",
           "nowKind": "measure"
         }
       ],
@@ -6606,16 +6646,19 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
-      "retired": [],
-      "added": [
+      "revised": [
         {
-          "id": "find-the-error-that-ends-the-distance",
-          "title": "Make the star worse",
-          "kind": "measure"
+          "from": "where-the-threshold-falls",
+          "to": "find-the-error-that-ends-the-distance",
+          "release": "3.1",
+          "was": "Choose, from four options, the error at which a parallax of 0.40 mas stops supporting a point distance.",
+          "nowTitle": "Make the star worse",
+          "nowKind": "measure"
         }
       ],
-      "removed": [{ "id": "where-the-threshold-falls" }],
+      "retired": [],
+      "added": [],
+      "removed": [],
       "reworded": [
         "a-parallax-is-not-a-distance",
         "commit-to-a-distance",
@@ -7109,7 +7152,32 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
+      "revised": [
+        {
+          "from": "a-cepheid-at-thirty-days",
+          "to": "a-period-of-your-own",
+          "release": "3.1",
+          "was": "With the line m = a + b (log₁₀ P − 1), a = 12.60 and b = −3.29, work out the Wesenheit magnitude the line gives a Cepheid of 30 days.",
+          "nowTitle": "A period of your own",
+          "nowKind": "measure"
+        },
+        {
+          "from": "one-star-in-distance",
+          "to": "your-miss-in-distance",
+          "release": "3.1",
+          "was": "A Cepheid lies one scatter, 0.089 magnitudes, off the line. Turn that into the fractional error in distance, in percent.",
+          "nowTitle": "Your miss in distance",
+          "nowKind": "measure"
+        },
+        {
+          "from": "the-brightness-ratio",
+          "to": "the-tenfold-step",
+          "release": "3.1",
+          "was": "Use the slope of 3.29 magnitudes per dex to find how many times brighter a 100-day Cepheid is than a 10-day one.",
+          "nowTitle": "A tenfold step in period",
+          "nowKind": "question"
+        }
+      ],
       "retired": [],
       "added": [],
       "removed": [],
@@ -7131,12 +7199,36 @@
       },
       "revised": [
         {
+          "from": "from-modulus-to-distance",
+          "to": "the-clouds-distance",
+          "release": "3.1",
+          "was": "Use NGC 4258’s distance modulus of 29.403 to work out its distance in megaparsecs and check the instrument’s figure.",
+          "nowTitle": "The distance of the Cloud",
+          "nowKind": "question"
+        },
+        {
           "from": "predict-the-maser-check",
           "to": "predict-the-maser-gap",
           "release": "3.1",
           "was": "Predict whether the Cepheid and maser distance moduli of NGC 4258 agree within both errors (they do).",
           "nowTitle": "How far apart",
           "nowKind": "prediction"
+        },
+        {
+          "from": "ten-hosts",
+          "to": "the-ten-host-mean",
+          "release": "3.1",
+          "was": "For ten galaxies like NGC 4258 calibrated on the same Cloud, divide the host term by √10, keep the calibration and the Cloud’s distance as they are, and add the three in quadrature to find the error of the mean modulus.",
+          "nowTitle": "The error of ten galaxies’ mean",
+          "nowKind": "question"
+        },
+        {
+          "from": "the-error-in-percent",
+          "to": "from-the-rung-to-the-hubble-constant",
+          "release": "3.1",
+          "was": "Take NGC 4258’s total error of 0.051 magnitudes and give the distance’s error in percent.",
+          "nowTitle": "From the rung to the Hubble constant",
+          "nowKind": "question"
         }
       ],
       "retired": [],
@@ -7661,21 +7753,25 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
+      "revised": [
+        {
+          "from": "the-95-percent-bound-by-hand",
+          "to": "the-99-percent-bound-by-hand",
+          "release": "3.1",
+          "was": "Work out the smallest mass inside a 95 percent two-sided range by hand, 0.85 − 1.96 × 0.06 = 0.732, the value the profile’s own rise of 3.84 had already given.",
+          "nowTitle": "A bound at 99 percent, by hand",
+          "nowKind": "question"
+        }
+      ],
       "retired": [],
       "added": [
         {
           "id": "predict-the-parabola",
           "title": "One more term",
           "kind": "prediction"
-        },
-        {
-          "id": "the-99-percent-bound-by-hand",
-          "title": "A bound at 99 percent, by hand",
-          "kind": "question"
         }
       ],
-      "removed": [{ "id": "the-95-percent-bound-by-hand" }],
+      "removed": [],
       "reworded": ["a-product-not-two-numbers", "try-a-small-mass"],
       "setupChanged": [
         {
@@ -8572,7 +8668,40 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
+      "revised": [
+        {
+          "from": "how-far-can-it-see",
+          "to": "reach-of-your-limit",
+          "release": "3.1",
+          "was": "Set the limit to 14 and read how far a star like the Sun (711 pc) and a red dwarf (63 pc) can be and still be counted.",
+          "nowTitle": "How far can a star be?",
+          "nowKind": "measure"
+        },
+        {
+          "from": "limit-distance-by-hand",
+          "to": "reach-of-your-limit",
+          "release": "3.1",
+          "was": "Work out by hand the distance at which a Sun-like star (M = 4.74) reaches a limit of 14 (711 pc).",
+          "nowTitle": "How far can a star be?",
+          "nowKind": "measure"
+        },
+        {
+          "from": "the-average-star",
+          "to": "read-the-two-means",
+          "release": "3.1",
+          "was": "At a limit of 14, read the mean absolute magnitude of every star in the cone and of the stars the survey counted.",
+          "nowTitle": "Read the two averages",
+          "nowKind": "measure"
+        },
+        {
+          "from": "volume-per-magnitude",
+          "to": "volume-from-two-limits",
+          "release": "3.1",
+          "was": "Cube the factor 1.585 that one magnitude of depth gives the distance, to find the factor for the volume.",
+          "nowTitle": "What one magnitude buys",
+          "nowKind": "question"
+        }
+      ],
       "retired": [],
       "added": [
         {
@@ -8586,32 +8715,12 @@
           "kind": "prediction"
         },
         {
-          "id": "reach-of-your-limit",
-          "title": "How far can a star be?",
-          "kind": "measure"
-        },
-        {
-          "id": "read-the-two-means",
-          "title": "Read the two averages",
-          "kind": "measure"
-        },
-        {
           "id": "the-two-means-compared",
           "title": "Your estimates and the instrument",
           "kind": "read"
-        },
-        {
-          "id": "volume-from-two-limits",
-          "title": "What one magnitude buys",
-          "kind": "question"
         }
       ],
-      "removed": [
-        { "id": "how-far-can-it-see" },
-        { "id": "limit-distance-by-hand" },
-        { "id": "the-average-star" },
-        { "id": "volume-per-magnitude" }
-      ],
+      "removed": [],
       "reworded": [
         "a-survey-counts-what-it-sees",
         "the-same-question-for-planets",
@@ -8658,16 +8767,27 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
-      "retired": [],
-      "added": [
+      "revised": [
         {
-          "id": "bias-at-two-limits",
-          "title": "Standard candles with a scatter",
-          "kind": "measure"
+          "from": "formula-doubled",
+          "to": "formula-by-hand",
+          "release": "3.1",
+          "was": "Work out the closed-form shift for a scatter twice as large, σ = 1.4 magnitude (2.708).",
+          "nowTitle": "Check the readings against the closed form",
+          "nowKind": "question"
+        },
+        {
+          "from": "standard-candles",
+          "to": "bias-at-two-limits",
+          "release": "3.1",
+          "was": "Set the stars to standard candles with a limit of 16, read the bias at the limit and Malmquist’s closed form, −1.382 σ² with σ = 0.7, and enter both.",
+          "nowTitle": "Standard candles with a scatter",
+          "nowKind": "measure"
         }
       ],
-      "removed": [{ "id": "formula-doubled" }, { "id": "standard-candles" }],
+      "retired": [],
+      "added": [],
+      "removed": [],
       "reworded": [
         "double-the-scatter",
         "formula-by-hand",
