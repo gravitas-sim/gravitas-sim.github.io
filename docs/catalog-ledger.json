@@ -8026,14 +8026,14 @@
       ],
       "questions": {
         "Q1": "The student writes a plan with no plan in the boxes, bets on the depth and the density it reaches, then sets the panel to the plan and takes both readings beside the ranges; the comparison is the student's own.",
-        "Q2": "The held steps show no panel; what-the-plan-reaches names the five controls, the two rows and Take reading; the first plan is judged by the survey kernel for feasibility only.",
+        "Q2": "The held steps show no panel; what-the-plan-reaches names the five controls, the two rows and Take reading; the first plan is judged by the survey kernel for feasibility only. what-the-plan-reaches accepts two readings taken with Take reading and refuses three kinds: the panel as it opened (19.18 mag and 314 sources per square degree, which a node run of planView at the opening state reproduces), and, since #1041, a depth at or below zero or a negative count of sources (its message says a depth is a magnitude above zero and a count is not negative; a count of zero is not refused). The Spanish message carries the same refusal.",
         "Q3": "The brief, the panel and the plan fields use the same goal (22.5 mag, 100 square degrees, 95 percent real, ten nights) and the same facility numbering (1 to 3); the verdict of a held plan states no depth.",
         "Q4": "The student chooses the facility, exposure, stack, nights and threshold, and how much reliability to give up for depth; it can be made badly by a plan beyond the ten nights or a threshold below 4 sigma (an authored message for each).",
         "Q5": "Quantitative: the second plan on a different facility and the comparison with a forced trade of reliability against depth; advanced keeps the clustering choice."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral, in either language; no plan field has a `want`, and the panel opens on the 0.35 m at 10 s, which is not a valid plan.",
-        "L2": "FIXED: the plan is written with the panel hidden; what-the-plan-reaches rejects the readings of the panel as it opened.",
+        "L2": "FIXED: the plan is written with the panel hidden; what-the-plan-reaches rejects the readings of the panel as it opened (19.18 mag, 314 per square degree; reproduced in node at v4 8db4b001e, so the guard still matches the panel) and, since #1041, a depth at or below zero or a negative count; the refusal message names no plan and no answer.",
         "L3": "FIXED: the held verdict says only 'feasible' and no depth or density; two-valid-plans no longer lists three valid plans.",
         "L4": "FIXED: justify-the-plan's hint is kept (it names no plan).",
         "L5": "NOT RE-AUDITED: no description, table or report preview was changed; the canvas is quiet."
@@ -8049,7 +8049,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Revised under register D-R4-410-06: propose-a-plan is retired to write-your-plan, with two held estimates and a reading in place of the typed depth and density; compare-your-plans is retired to compare-and-trade. The plan check is judged by the survey kernel (js/surveyDesignPlan.js). Walk: NOT RUN.",
+      "reason": "Revised under register D-R4-410-06: propose-a-plan is retired to write-your-plan, with two held estimates and a reading in place of the typed depth and density; compare-your-plans is retired to compare-and-trade. The plan check is judged by the survey kernel (js/surveyDesignPlan.js). Walk: NOT RUN. Re-read at v4 8db4b001e against the step definitions (survey-propose.js, the plan fields and the panel’s depth and density rows) and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1041 changed this lesson (the extra refusal in what-the-plan-reaches). Q2, L2 and the step revision corrected; the open item on the facility field’s numbering still holds. The walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "propose-a-plan",
@@ -8065,7 +8065,7 @@
         },
         {
           "sid": "what-the-plan-reaches",
-          "change": "INSERTED (the two readings, taken from the panel)."
+          "change": "INSERTED (the two readings, taken from the panel). REVISED (#1041): the check also refuses a depth at or below zero or a negative count of sources, with a message that says what a reading must be and asks for both readings again (English and Spanish); the accepted readings, the refusal of the panel as it opened and the task are unchanged."
         },
         {
           "sid": "how-close-was-the-depth",
@@ -8090,7 +8090,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ef74e82af76223fca863730e7c8a5ed5a2e9e1fc917b97a93fc26eb36ce7240d"
+      "hash": "ef74e82af76223fca863730e7c8a5ed5a2e9e1fc917b97a93fc26eb36ce7240d",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at v4 8db4b001e (survey-propose.js, the plan fields, planView run in node at the opening state, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, adding a refusal of a depth at or below zero or a negative count to what-the-plan-reaches; Q2, L2 and the step revision say so; the facility numbering open item still holds; no task or answer changed; walk stays NOT RUN."
+      }
     },
     {
       "id": "investigation:radial-velocity",
