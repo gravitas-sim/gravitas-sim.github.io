@@ -36,6 +36,8 @@ import {
   palette,
   TYPE,
   typeAt,
+  holds,
+  unheld,
 } from './widgetCanvas.js';
 import { chartHost, sized } from './plot/mount.js';
 import {
@@ -364,7 +366,7 @@ const REGIONS = {
     last = { canvas, redraw: run };
     run();
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = regionsView(v);
     if (!f)
       return [
@@ -374,7 +376,8 @@ const REGIONS = {
         },
       ];
     const body = f.ra.body;
-    const row = (region, id, r) => ({
+    const row = (region, id, r, key) => ({
+      id: key,
       label: t('crW.r.row.region', { region: nameOf(id) }),
       value: t('crW.r.value.region', {
         n: r.n,
@@ -396,12 +399,13 @@ const REGIONS = {
         }),
       },
       { label: t('crW.row.source'), value: t(`crW.source.${body}`) },
-      row(f.ra, f.pair[0], f.a),
-      row(f.rb, f.pair[1], f.b),
+      row(f.ra, f.pair[0], f.a, 'regionA'),
+      row(f.rb, f.pair[1], f.b, 'regionB'),
     ];
     const age = f.age;
     if (age.status !== 'ok')
       rows.push({
+        id: 'ratio',
         label: t('crW.r.row.ratio'),
         value: t(`crW.refused.${age.code}`, {
           km: fix(f.ra.completeFromKm, 0),
@@ -411,6 +415,7 @@ const REGIONS = {
     else {
       rows.push(
         {
+          id: 'ratio',
           label: t('crW.r.row.ratio'),
           value:
             age.ratio === null
@@ -423,6 +428,7 @@ const REGIONS = {
           emphasis: true,
         },
         {
+          id: 'verdict',
           label: t('crW.r.row.verdict'),
           value: t(
             `crW.r.verdict.${age.verdict === 'a older' ? 'a' : age.verdict === 'b older' ? 'b' : 'none'}`,
@@ -433,7 +439,7 @@ const REGIONS = {
       );
     }
     rows.push({ label: t('crW.row.assumes'), value: t('crW.r.assumes') });
-    return rows;
+    return unheld(spec, rows);
   },
 };
 
@@ -547,7 +553,7 @@ const SFD = {
     host.chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = sfdView(v);
     if (!f)
       return [
@@ -590,6 +596,7 @@ const SFD = {
       });
     if (fit.status !== 'ok')
       rows.push({
+        id: 'index',
         label: t('crW.s.row.index'),
         value: t(`crW.refused.${fit.code}`, { n: fix(f.atMin.n, 0) }),
         emphasis: true,
@@ -602,6 +609,7 @@ const SFD = {
           value: t('crW.s.value.n', { n: fit.n, dmin: fix(f.dMin, 0) }),
         },
         {
+          id: 'index',
           label: t('crW.s.row.index'),
           value: t('crW.s.value.index', {
             b: fix(fit.index, 2),
@@ -611,10 +619,12 @@ const SFD = {
           emphasis: true,
         },
         {
+          id: 'unbiased',
           label: t('crW.s.row.unbiased'),
           value: fix(fit.unbiased, 2),
         },
         {
+          id: 'constancy',
           label: t('crW.s.row.constancy'),
           value:
             fit.constancy.status === 'ok'
@@ -634,7 +644,7 @@ const SFD = {
       );
     }
     rows.push({ label: t('crW.row.assumes'), value: t('crW.s.assumes') });
-    return rows;
+    return unheld(spec, rows);
   },
 };
 
@@ -807,7 +817,7 @@ const BUDGET = {
     last = { canvas, redraw: run };
     run();
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = budgetView(v);
     if (!f)
       return [
@@ -852,7 +862,9 @@ const BUDGET = {
       });
       return rows;
     }
-    const pct = x => `${fix(100 * x, 1)} %`;
+    // A term under one percent is printed to two places: the scale and the view are 0.06 percent,
+    // and one place would read 0.1.
+    const pct = x => `${fix(100 * x, 100 * x < 1 ? 2 : 1)} %`;
     const budget = d.budget;
     const parts = Object.entries(budget);
     const biggest = parts.reduce((m, p) => (p[1] > m[1] ? p : m), parts[0]);
@@ -866,10 +878,19 @@ const BUDGET = {
         }),
         emphasis: true,
       },
-      { label: t('crW.b.row.scaleTerm'), value: pct(budget.scale) },
-      { label: t('crW.b.row.fitTerm'), value: pct(budget.fit) },
-      { label: t('crW.b.row.recognitionTerm'), value: pct(budget.recognition) },
       {
+        id: 'scaleTerm',
+        label: t('crW.b.row.scaleTerm'),
+        value: pct(budget.scale),
+      },
+      { id: 'fitTerm', label: t('crW.b.row.fitTerm'), value: pct(budget.fit) },
+      {
+        id: 'recognitionTerm',
+        label: t('crW.b.row.recognitionTerm'),
+        value: pct(budget.recognition),
+      },
+      {
+        id: 'foreshorteningTerm',
         label: t('crW.b.row.foreshorteningTerm'),
         value: pct(budget.foreshortening),
       },
@@ -881,12 +902,17 @@ const BUDGET = {
         emphasis: true,
       },
       {
+        id: 'correction',
         label: t('crW.b.row.correction'),
+        // The diameter without the correction is what `the-correction` asks the reader to find by
+        // switching it off: a step that withholds `flat` prints the factor alone.
         value: f.apply
-          ? t('crW.b.value.correction', {
-              factor: fix(d.factor, 3),
-              D: fix(f.flat.diameter, 1),
-            })
+          ? t(
+              holds(spec, 'flat')
+                ? 'crW.b.value.correctionHeld'
+                : 'crW.b.value.correction',
+              { factor: fix(d.factor, 3), D: fix(f.flat.diameter, 1) }
+            )
           : t('crW.b.value.nocorrection', { D: fix(d.diameter, 1) }),
       },
       {
@@ -908,7 +934,7 @@ const BUDGET = {
       { label: t('crW.b.row.age'), value: t('crW.b.value.age') },
       { label: t('crW.row.assumes'), value: t('crW.b.assumes') }
     );
-    return rows;
+    return unheld(spec, rows);
   },
 };
 

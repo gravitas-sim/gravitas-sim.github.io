@@ -44,20 +44,24 @@ const near = (x, target, tolerance) =>
 // (js/craterWidgets.js); every expected value is recomputed in
 // tests/craterLessons.test.js.
 // -----------------------------------------------------------------------------
-const CRG = (values = {}, hide = []) => ({
+// `extra` is a step's `start`: the state it opens in, when that is not the state it asks for.
+const CRG = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-regions',
   values,
   hide,
+  ...extra,
 });
-const CSF = (values = {}, hide = []) => ({
+const CSF = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-sfd',
   values,
   hide,
+  ...extra,
 });
-const CBD = (values = {}, hide = []) => ({
+const CBD = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-budget',
   values,
   hide,
+  ...extra,
 });
 
 export const WHICH_SURFACE_IS_OLDER_DEEPER = {
@@ -90,7 +94,9 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
             'Choose the Moon, set “Count craters at least” to 50 km and read the number of craters in the mare and the upper end of the interval of the density ratio.',
         };
       },
-      tool: CRG({ pair: 0, view: 1, dmin: 50, circles: 1 }),
+      tool: CRG({ pair: 0, view: 1, dmin: 50, circles: 1 }, [], {
+        start: { view: 0, dmin: 30 },
+      }),
     },
     {
       sid: 'below-the-limit',
@@ -157,7 +163,9 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
             'Choose Mars, set “Count craters at least” to 60 km and read “Density ratio, first over second” and the lower end in brackets.',
         };
       },
-      tool: CRG({ pair: 1, view: 0, dmin: 60, circles: 1 }),
+      tool: CRG({ pair: 1, view: 0, dmin: 60, circles: 1 }, [], {
+        start: { dmin: 20 },
+      }),
     },
     {
       sid: 'no-craters-at-all',
@@ -186,7 +194,9 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
             'Choose the Moon, set “Count craters at least” to 100 km and read the number of craters in the highland and the lower end of the ratio’s interval.',
         };
       },
-      tool: CRG({ pair: 0, view: 0, dmin: 100, circles: 1 }),
+      tool: CRG({ pair: 0, view: 0, dmin: 100, circles: 1 }, [], {
+        start: { dmin: 30 },
+      }),
     },
   ],
 };
@@ -291,7 +301,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
       kind: 'choice',
       title: 'Why 30 km, when the catalog goes lower?',
       body: `The lunar catalog says it is complete down to about 8 km, and the instrument still marks 30 km as the
-             completeness limit for the lunar highland. The picture has 2.02 km to a pixel, so 30 km is about 15 pixels across.`,
+             completeness limit for the lunar highland. The picture has 2.02 km to a pixel.`,
       prompt: 'Why?',
       options: [
         'The catalog is wrong below 30 km',
@@ -355,7 +365,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Set “Rim point, distance from the center” to 5 px, leave the rest as it is, and read the diameter and “Uncertainty from placing the circle”.',
         };
       },
-      tool: CBD({ r: 5 }, ['dmin', 'catalog']),
+      tool: CBD({ r: 5 }, ['dmin', 'catalog'], { start: { r: 25 } }),
     },
     {
       sid: 'coin-toss',
@@ -389,7 +399,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Leave the circle at its start, set “Counting craters at least” to 110 km and read “Chance it is at least 110 km across”.',
         };
       },
-      tool: CBD({ dmin: 110 }, ['catalog']),
+      tool: CBD({ dmin: 110 }, ['catalog'], { start: { dmin: 80 } }),
     },
     {
       sid: 'which-improvement',
@@ -451,7 +461,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Switch “The catalog’s circles” on and read “The catalog’s crater under your center”.',
         };
       },
-      tool: CBD({ catalog: 1 }, ['dmin']),
+      tool: CBD({ catalog: 1 }, ['dmin'], { start: { catalog: 0 } }),
     },
   ],
 };

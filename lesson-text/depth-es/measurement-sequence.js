@@ -558,7 +558,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
     },
     'the-limit-is-the-picture': {
       title: '¿Por qué 30 km, si el catálogo llega más abajo?',
-      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares. La imagen tiene 2,02 km por píxel, así que 30 km son unos 15 píxeles de ancho.',
+      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares. La imagen tiene 2,02 km por píxel.',
       prompt: '¿Por qué?',
       options: [
         'El catálogo está mal por debajo de 30 km',

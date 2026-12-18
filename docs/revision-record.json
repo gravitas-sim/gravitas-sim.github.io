@@ -5872,8 +5872,49 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["per-area", "ratio-moon"],
+      "setupChanged": [
+        {
+          "id": "count-the-moon",
+          "title": "Count the craters at least 30 km across",
+          "kind": "measure"
+        },
+        {
+          "id": "harder-craters",
+          "title": "Only the largest craters",
+          "kind": "measure"
+        },
+        {
+          "id": "mars-pair",
+          "title": "The same question on Mars",
+          "kind": "measure"
+        },
+        {
+          "id": "no-craters-at-all",
+          "title": "When one region has none",
+          "kind": "measure"
+        },
+        {
+          "id": "per-area",
+          "title": "Per million square kilometers",
+          "kind": "measure"
+        },
+        {
+          "id": "ratio-moon",
+          "title": "How much denser, and how sure?",
+          "kind": "measure"
+        },
+        {
+          "id": "the-flip",
+          "title": "Where Mars changes its verdict",
+          "kind": "measure"
+        },
+        {
+          "id": "two-surfaces",
+          "title": "Two surfaces, one clock",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6298,8 +6339,34 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["the-limit-is-the-picture"],
+      "setupChanged": [
+        {
+          "id": "count-both-highlands",
+          "title": "How many craters does each fit hold?",
+          "kind": "measure"
+        },
+        {
+          "id": "highland-slope",
+          "title": "The slope of the lunar highland",
+          "kind": "measure"
+        },
+        {
+          "id": "mars-slope",
+          "title": "The slope of the Martian highland",
+          "kind": "measure"
+        },
+        {
+          "id": "roll-off",
+          "title": "A count that stops short",
+          "kind": "measure"
+        },
+        {
+          "id": "thin-mare",
+          "title": "A slope from seven craters",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6410,7 +6477,43 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "a-circle-and-a-scale",
+          "title": "From a circle to a diameter",
+          "kind": "read"
+        },
+        {
+          "id": "a-small-circle",
+          "title": "A small circle",
+          "kind": "measure"
+        },
+        {
+          "id": "against-the-catalog",
+          "title": "Against the catalog",
+          "kind": "measure"
+        },
+        {
+          "id": "coin-toss",
+          "title": "Is it at least 110 km across?",
+          "kind": "measure"
+        },
+        {
+          "id": "read-the-diameter",
+          "title": "Read the diameter",
+          "kind": "measure"
+        },
+        {
+          "id": "the-budget-by-setting",
+          "title": "The largest term at three settings",
+          "kind": "measure"
+        },
+        {
+          "id": "the-correction",
+          "title": "Leave the view out",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

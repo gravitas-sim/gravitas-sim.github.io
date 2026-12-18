@@ -742,7 +742,7 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       title: 'Por millón de kilómetros cuadrados',
-      body: 'Las tierras altas cubren unos 305 mil km² y el mar unos 341 mil, así que los recuentos no están en pie de igualdad. Lee la <strong>densidad</strong> de cada una, en cráteres por millón de km², en las dos filas de región.',
+      body: 'Con la Luna a 30 km, las tierras altas cubren unos 305 mil km² y el mar unos 341 mil, así que los recuentos no están en pie de igualdad. Lee la <strong>densidad</strong> de cada una, en cráteres por millón de km², en las dos filas de región.',
       fields: [
         { label: 'Densidad de las tierras altas, por millón de km²' },
         { label: 'Densidad del mar, por millón de km²' },
@@ -752,7 +752,7 @@ export const WHICH_SURFACE_IS_OLDER = {
       title: '¿Cuánto más densa, y con cuánta seguridad?',
       compare:
         'Pon tu predicción junto a tus dos densidades: una superficie que ha tenido más tiempo para acumular cráteres tiene más por área, así que las tierras altas, más densas, son la superficie más antigua respecto al mar, que la lava renovó y que empezó a contar después.',
-      body: 'Lee el <strong>cociente de densidades</strong>, tierras altas entre mar, y el <strong>extremo inferior de su intervalo del 95 por ciento</strong>. El intervalo se calcula exactamente a partir de los dos recuentos (un intervalo de Clopper&ndash;Pearson para la proporción de cráteres que caen en las tierras altas).',
+      body: 'Con la Luna a 30 km, lee el <strong>cociente de densidades</strong>, tierras altas entre mar, y el <strong>extremo inferior de su intervalo del 95 por ciento</strong>. El intervalo se calcula exactamente a partir de los dos recuentos (un intervalo de Clopper&ndash;Pearson para la proporción de cráteres que caen en las tierras altas).',
       fields: [
         { label: 'Cociente de densidades, tierras altas entre mar' },
         { label: 'Extremo inferior del intervalo' },
