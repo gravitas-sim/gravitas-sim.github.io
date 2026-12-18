@@ -3,7 +3,7 @@ export default {
   title: 'La curva de completitud',
   subtitle: 'Corregir una función de luminosidad y decir qué sesgo queda',
   objectives: [
-    'Decir qué es una curva de completitud y qué deja fuera una cuenta bruta de las estrellas de un intervalo',
+    'Decir qué es una curva de completitud, y predecir qué parte de las estrellas de un intervalo recupera una cuenta bruta',
     'Corregir una función de luminosidad ponderando cada estrella contada por el volumen en que pudo verse',
     'Juzgar un valor corregido frente a su error de Poisson, y decir cuándo la corrección no puede ayudar',
     'Decir qué sesgo queda cuando la corrección usa las magnitudes del propio catálogo',

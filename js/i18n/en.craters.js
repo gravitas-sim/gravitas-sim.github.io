@@ -131,7 +131,8 @@ export const EN_CRATERS = {
   'crW.b.row.correction': 'The view’s correction',
   'crW.b.value.correction':
     'stretches the radius by {factor}; without it the diameter would read {D} km',
-  'crW.b.value.correctionHeld': 'stretches the radius by {factor}',
+  'crW.b.value.correctionHeld':
+    'stretches the radius to allow for the slant of the view',
   'crW.b.value.nocorrection':
     'not applied: the view is taken as straight down, and the diameter reads {D} km',
   'crW.b.row.chance': 'Chance it is at least {dmin} km across',

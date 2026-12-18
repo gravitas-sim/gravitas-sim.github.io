@@ -37,7 +37,43 @@
     "samples": [{"preset":"n = 1.8","note":"Shallower than Newton. The orbit turns backwards."},{"preset":"n = 2","note":"Newton. The control: a closed ellipse that does not turn."},{"preset":"n = 2.05","note":"Two and a half percent steeper than Newton, and already visible."},{"preset":"n = 2.2","note":"Steeper. The ellipse turns about forty degrees every time round."},{"preset":"n = 2.5","note":"Steep enough that the orbit never looks like it is closing."}]
    }
   },
-  "es": "same"
+  "es": {
+   "static": {
+    "title": "¿Se cierra la elipse?",
+    "note": "Un planeta en una órbita de poca excentricidad, lanzado siempre desde el mismo lugar. El radio de referencia es 1 AU (100 unidades de longitud de la simulación), y en ese radio la atracción es exactamente newtoniana sea cual sea n: mover n cambia la forma del campo, no su intensidad.",
+    "controls": [{"id":"n","label":"Exponente n de la ley de fuerza","unit":"","min":1.5,"max":2.9,"step":0.05,"value":2,"decimals":2}],
+    "presets": [{"label":"n = 1.8","values":{"n":"1.8"},"note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"label":"n = 2","values":{"n":"2"},"note":"Newton. El control: una elipse cerrada que no gira."},{"label":"n = 2.05","values":{"n":"2.05"},"note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"label":"n = 2.2","values":{"n":"2.2"},"note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"label":"n = 2.5","values":{"n":"2.5"},"note":"Tan empinada que la órbita nunca parece cerrarse."}],
+    "actions": [],
+    "defaults": {"n":"2"}
+   },
+   "precision": [],
+   "specs": 3,
+   "frames": 25,
+   "readout": {
+    "calls": 25,
+    "distinct": 15,
+    "digest": "ae127cde7489cdd0",
+    "samples": [[{"label":"Exponente n de la ley de fuerza","value":"2.00"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"0.000 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"0.000 °"},{"label":"Medición menos estimación","value":"0.000°"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"1.50"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"-66.126 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"-66.061 °"},{"label":"Medición menos estimación","value":"0.065° (0.1 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"1.85"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"-24.343 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"-24.298 °"},{"label":"Medición menos estimación","value":"0.045° (0.2 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.90"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"no medida: muy pocas pasadas por el periapsis en esta ejecución","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"778.420 °"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.20"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"42.667 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"42.492 °"},{"label":"Medición menos estimación","value":"0.175° (0.4 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.30"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"70.671 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"70.282 °"},{"label":"Medición menos estimación","value":"0.388° (0.6 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.55"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"179.307 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"176.656 °"},{"label":"Medición menos estimación","value":"2.650° (1.5 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.45"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"126.610 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"125.424 °"},{"label":"Medición menos estimación","value":"1.187° (0.9 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}],[{"label":"Exponente n de la ley de fuerza","value":"2.05"},{"label":"Radio de referencia r₀","value":"1 AU (100 unidades de longitud de la simulación)"},{"label":"En r₀ la atracción es","value":"exactamente newtoniana, para todo n"},{"label":"Precesión medida","value":"9.379 ° por periodo radial","emphasis":true},{"label":"Estimación para órbita casi circular (aproximación)","value":"9.352 °"},{"label":"Medición menos estimación","value":"0.026° (0.3 % de ella)"},{"label":"Excentricidad de la órbita","value":"0.1: la estimación solo es exacta para un círculo"}]]
+   },
+   "canvas": {
+    "calls": 25,
+    "distinct": 15,
+    "digest": "b1700fcaaaf525f5",
+    "samples": [["r₀ = 1 AU","n = 2.00","0.000° por periodo radial"],["r₀ = 1 AU","n = 2.05","9.379° por periodo radial"],["r₀ = 1 AU","n = 1.50","-66.126° por periodo radial"],["r₀ = 1 AU","n = 1.85","-24.343° por periodo radial"],["r₀ = 1 AU","n = 2.90","precesión no medida"],["r₀ = 1 AU","n = 2.20","42.667° por periodo radial"],["r₀ = 1 AU","n = 2.30","70.671° por periodo radial"],["r₀ = 1 AU","n = 2.55","179.307° por periodo radial"],["r₀ = 1 AU","n = 2.45","126.610° por periodo radial"]]
+   },
+   "controls": {
+    "calls": 25,
+    "distinct": 15,
+    "digest": "1a30dfc7a49621c2",
+    "samples": [["2.00"],["1.50"]]
+   },
+   "phases": {
+    "calls": 5,
+    "distinct": 5,
+    "digest": "74b155d4b41a9e71",
+    "samples": [{"preset":"n = 1.8","note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"preset":"n = 2","note":"Newton. El control: una elipse cerrada que no gira."},{"preset":"n = 2.05","note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"preset":"n = 2.2","note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"preset":"n = 2.5","note":"Tan empinada que la órbita nunca parece cerrarse."}]
+   }
+  }
  },
  "power-law-refinement": {
   "en": {
@@ -77,7 +113,43 @@
     "samples": [{"preset":"n = 1.8","note":"Shallower than Newton. The orbit turns backwards."},{"preset":"n = 2","note":"Newton. The control: a closed ellipse that does not turn."},{"preset":"n = 2.05","note":"Two and a half percent steeper than Newton, and already visible."},{"preset":"n = 2.2","note":"Steeper. The ellipse turns about forty degrees every time round."},{"preset":"n = 2.5","note":"Steep enough that the orbit never looks like it is closing."}]
    }
   },
-  "es": "same"
+  "es": {
+   "static": {
+    "title": "¿El giro es real, o es del ordenador?",
+    "note": "La misma órbita, integrada cuatro veces con cuatro pasos temporales distintos. El error de integración depende del paso temporal. Una propiedad de la ley de fuerza no.",
+    "controls": [{"id":"n","label":"Exponente n de la ley de fuerza","unit":"","min":1.5,"max":2.9,"step":0.05,"value":2,"decimals":2}],
+    "presets": [{"label":"n = 1.8","values":{"n":"1.8"},"note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"label":"n = 2","values":{"n":"2"},"note":"Newton. El control: una elipse cerrada que no gira."},{"label":"n = 2.05","values":{"n":"2.05"},"note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"label":"n = 2.2","values":{"n":"2.2"},"note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"label":"n = 2.5","values":{"n":"2.5"},"note":"Tan empinada que la órbita nunca parece cerrarse."}],
+    "actions": [],
+    "defaults": {"n":"2"}
+   },
+   "precision": [],
+   "specs": 2,
+   "frames": 19,
+   "readout": {
+    "calls": 19,
+    "distinct": 13,
+    "digest": "bbeaad11ad5ec8fe",
+    "samples": [[{"label":"Exponente n de la ley de fuerza","value":"2.00"},{"label":"  paso temporal 0.08","value":"0.00000 °"},{"label":"  paso temporal 0.04","value":"0.00000 °"},{"label":"  paso temporal 0.02","value":"0.00000 °"},{"label":"  paso temporal 0.01","value":"0.00000 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.05"},{"label":"  paso temporal 0.08","value":"9.37854 °"},{"label":"  paso temporal 0.04","value":"9.37854 °"},{"label":"  paso temporal 0.02","value":"9.37854 °"},{"label":"  paso temporal 0.01","value":"9.37854 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"1.50"},{"label":"  paso temporal 0.08","value":"-66.12649 °"},{"label":"  paso temporal 0.04","value":"-66.12649 °"},{"label":"  paso temporal 0.02","value":"-66.12649 °"},{"label":"  paso temporal 0.01","value":"-66.12649 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"1.85"},{"label":"  paso temporal 0.08","value":"-24.34287 °"},{"label":"  paso temporal 0.04","value":"-24.34287 °"},{"label":"  paso temporal 0.02","value":"-24.34287 °"},{"label":"  paso temporal 0.01","value":"-24.34287 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.90"},{"label":"  paso temporal 0.08","value":"no medida: muy pocas pasadas por el periapsis en esta ejecución"},{"label":"  paso temporal 0.04","value":"no medida: muy pocas pasadas por el periapsis en esta ejecución"},{"label":"  paso temporal 0.02","value":"no medida: muy pocas pasadas por el periapsis en esta ejecución"},{"label":"  paso temporal 0.01","value":"no medida: muy pocas pasadas por el periapsis en esta ejecución"},{"label":"Dispersión entre los cuatro","value":"no medida","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.20"},{"label":"  paso temporal 0.08","value":"42.66715 °"},{"label":"  paso temporal 0.04","value":"42.66715 °"},{"label":"  paso temporal 0.02","value":"42.66715 °"},{"label":"  paso temporal 0.01","value":"42.66715 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.10"},{"label":"  paso temporal 0.08","value":"19.53513 °"},{"label":"  paso temporal 0.04","value":"19.53513 °"},{"label":"  paso temporal 0.02","value":"19.53513 °"},{"label":"  paso temporal 0.01","value":"19.53513 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.55"},{"label":"  paso temporal 0.08","value":"179.30658 °"},{"label":"  paso temporal 0.04","value":"179.30658 °"},{"label":"  paso temporal 0.02","value":"179.30658 °"},{"label":"  paso temporal 0.01","value":"179.30658 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}],[{"label":"Exponente n de la ley de fuerza","value":"2.45"},{"label":"  paso temporal 0.08","value":"126.61044 °"},{"label":"  paso temporal 0.04","value":"126.61044 °"},{"label":"  paso temporal 0.02","value":"126.61044 °"},{"label":"  paso temporal 0.01","value":"126.61044 °"},{"label":"Dispersión entre los cuatro","value":"0.00e-N°","emphasis":true}]]
+   },
+   "canvas": {
+    "calls": 19,
+    "distinct": 13,
+    "digest": "a1138e1879fdfff3",
+    "samples": [["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.00","0.000°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.05","9.379°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 1.50","-66.126°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 1.85","-24.343°"],["sin precesión medida con este exponente"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.20","42.667°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.10","19.535°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.55","179.307°"],["dt 0.08","dt 0.04","dt 0.02","dt 0.01","n = 2.45","126.610°"]]
+   },
+   "controls": {
+    "calls": 19,
+    "distinct": 13,
+    "digest": "f355372519ee7dde",
+    "samples": [["2.00"],["1.50"]]
+   },
+   "phases": {
+    "calls": 5,
+    "distinct": 5,
+    "digest": "74b155d4b41a9e71",
+    "samples": [{"preset":"n = 1.8","note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"preset":"n = 2","note":"Newton. El control: una elipse cerrada que no gira."},{"preset":"n = 2.05","note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"preset":"n = 2.2","note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"preset":"n = 2.5","note":"Tan empinada que la órbita nunca parece cerrarse."}]
+   }
+  }
  },
  "power-law-kepler": {
   "en": {
@@ -117,7 +189,43 @@
     "samples": [{"preset":"n = 1.8","note":"Shallower than Newton. The orbit turns backwards."},{"preset":"n = 2","note":"Newton. The control: a closed ellipse that does not turn."},{"preset":"n = 2.05","note":"Two and a half percent steeper than Newton, and already visible."},{"preset":"n = 2.2","note":"Steeper. The ellipse turns about forty degrees every time round."},{"preset":"n = 2.5","note":"Steep enough that the orbit never looks like it is closing."}]
    }
   },
-  "es": "same"
+  "es": {
+   "static": {
+    "title": "Cómo depende el periodo de la distancia",
+    "note": "Seis órbitas circulares, cada una lanzada con la velocidad circular correcta para la ley que está activada, y no con la newtoniana, que no daría un círculo. Sus periodos se cronometran, no se calculan.",
+    "controls": [{"id":"n","label":"Exponente n de la ley de fuerza","unit":"","min":1.5,"max":2.9,"step":0.05,"value":2,"decimals":2}],
+    "presets": [{"label":"n = 1.8","values":{"n":"1.8"},"note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"label":"n = 2","values":{"n":"2"},"note":"Newton. El control: una elipse cerrada que no gira."},{"label":"n = 2.05","values":{"n":"2.05"},"note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"label":"n = 2.2","values":{"n":"2.2"},"note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"label":"n = 2.5","values":{"n":"2.5"},"note":"Tan empinada que la órbita nunca parece cerrarse."}],
+    "actions": [],
+    "defaults": {"n":"2"}
+   },
+   "precision": [],
+   "specs": 3,
+   "frames": 23,
+   "readout": {
+    "calls": 23,
+    "distinct": 18,
+    "digest": "13462b4df5ffd05f",
+    "samples": [[{"label":"Exponente n de la ley de fuerza","value":"2.00"},{"label":"Pendiente medida de log P frente a log r","value":"1.5000","emphasis":true},{"label":"Pendiente prevista (n+1)/2","value":"1.5000"},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 50.27 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 92.34 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 169.65 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 311.66 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 561.99 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 1032.43 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"2.90"},{"label":"Pendiente medida de log P frente a log r","value":"1.9500","emphasis":true},{"label":"Pendiente prevista (n+1)/2","value":"1.9500"},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 33.28 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 73.38 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 161.79 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 356.72 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 767.69 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 1692.65 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"1.50"},{"label":"Pendiente medida de log P frente a log r","value":"1.2500","emphasis":true},{"label":"Pendiente prevista (n+1)/2","value":"1.2500"},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 63.21 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 104.92 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 174.17 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 289.13 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 472.57 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 784.48 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"1.85"},{"label":"Pendiente medida de log P frente a log r","value":"1.4250","emphasis":true},{"label":"Pendiente prevista (n+1)/2","value":"1.4250"},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 53.84 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 95.95 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 170.99 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 304.72 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 533.52 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 950.77 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"1.80"},{"label":"Pendiente medida de log P frente a log r","value":"1.4000","emphasis":true},{"label":"Pendiente prevista (n+1)/2","value":"1.4000"},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 55.09 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 97.18 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 171.44 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 302.45 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 524.35 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 925.02 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"2.00"},{"label":"Pendiente medida de log P frente a log r","value":"1.5000","emphasis":true},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 50.27 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 92.34 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 169.65 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 311.66 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 561.99 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 1032.43 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"2.90"},{"label":"Pendiente medida de log P frente a log r","value":"1.9500","emphasis":true},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 33.28 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 73.38 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 161.79 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 356.72 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 767.69 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 1692.65 segundos de simulación"}],[{"label":"Exponente n de la ley de fuerza","value":"1.50"},{"label":"Pendiente medida de log P frente a log r","value":"1.2500","emphasis":true},{"label":"Peor residuo del ajuste","value":"0.0e-N"},{"label":"  órbita a 0.40 AU","value":"periodo 63.21 segundos de simulación"},{"label":"  órbita a 0.60 AU","value":"periodo 104.92 segundos de simulación"},{"label":"  órbita a 0.90 AU","value":"periodo 174.17 segundos de simulación"},{"label":"  órbita a 1.35 AU","value":"periodo 289.13 segundos de simulación"},{"label":"  órbita a 2.00 AU","value":"periodo 472.57 segundos de simulación"},{"label":"  órbita a 3.00 AU","value":"periodo 784.48 segundos de simulación"}]]
+   },
+   "canvas": {
+    "calls": 23,
+    "distinct": 14,
+    "digest": "4a0bfb93d9e51c9b",
+    "samples": [["log P","log r","pendiente 1.5000"],["log P","log r","pendiente 1.2500"]]
+   },
+   "controls": {
+    "calls": 23,
+    "distinct": 14,
+    "digest": "e097ab3cc9daf94b",
+    "samples": [["2.00"],["1.50"]]
+   },
+   "phases": {
+    "calls": 5,
+    "distinct": 5,
+    "digest": "74b155d4b41a9e71",
+    "samples": [{"preset":"n = 1.8","note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"preset":"n = 2","note":"Newton. El control: una elipse cerrada que no gira."},{"preset":"n = 2.05","note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"preset":"n = 2.2","note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"preset":"n = 2.5","note":"Tan empinada que la órbita nunca parece cerrarse."}]
+   }
+  }
  },
  "power-law-conservation": {
   "en": {
@@ -157,6 +265,42 @@
     "samples": [{"preset":"n = 1.8","note":"Shallower than Newton. The orbit turns backwards."},{"preset":"n = 2","note":"Newton. The control: a closed ellipse that does not turn."},{"preset":"n = 2.05","note":"Two and a half percent steeper than Newton, and already visible."},{"preset":"n = 2.2","note":"Steeper. The ellipse turns about forty degrees every time round."},{"preset":"n = 2.5","note":"Steep enough that the orbit never looks like it is closing."}]
    }
   },
-  "es": "same"
+  "es": {
+   "static": {
+    "title": "Lo que no ha cambiado",
+    "note": "Tres masas desiguales, todas libres de moverse, bajo la ley que se elija. Dos de estos números no dependen de n, y ese es el resultado.",
+    "controls": [{"id":"n","label":"Exponente n de la ley de fuerza","unit":"","min":1.5,"max":2.9,"step":0.05,"value":2,"decimals":2}],
+    "presets": [{"label":"n = 1.8","values":{"n":"1.8"},"note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"label":"n = 2","values":{"n":"2"},"note":"Newton. El control: una elipse cerrada que no gira."},{"label":"n = 2.05","values":{"n":"2.05"},"note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"label":"n = 2.2","values":{"n":"2.2"},"note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"label":"n = 2.5","values":{"n":"2.5"},"note":"Tan empinada que la órbita nunca parece cerrarse."}],
+    "actions": [],
+    "defaults": {"n":"2"}
+   },
+   "precision": [],
+   "specs": 2,
+   "frames": 19,
+   "readout": {
+    "calls": 19,
+    "distinct": 12,
+    "digest": "68c9966c4d508804",
+    "samples": [[{"label":"Exponente n de la ley de fuerza","value":"2.00"},{"label":"Desviación del momento lineal","value":"0.00e-N del |p| total","emphasis":true},{"label":"Desviación del momento angular","value":"0.00e-N relativa","emphasis":true},{"label":"Desviación de la energía, con el potencial correcto","value":"0.00e-N relativa"},{"label":"La energía se calcula a partir de","value":"Φ(r) = −GM r₀^(n−2) / ((n−1) r^(n−1)), y no −GM/r"}],[{"label":"Exponente n de la ley de fuerza","value":"1.50"},{"label":"Desviación del momento lineal","value":"0.00e-N del |p| total","emphasis":true},{"label":"Desviación del momento angular","value":"0.00e-N relativa","emphasis":true},{"label":"Desviación de la energía, con el potencial correcto","value":"0.00e-N relativa"},{"label":"La energía se calcula a partir de","value":"Φ(r) = −GM r₀^(n−2) / ((n−1) r^(n−1)), y no −GM/r"}],[{"label":"Exponente n de la ley de fuerza","value":"2.40"},{"label":"Desviación del momento lineal","value":"0.00e-N del |p| total","emphasis":true},{"label":"Desviación del momento angular","value":"0.00e-N relativa","emphasis":true},{"label":"Desviación de la energía, con el potencial correcto","value":"1.05e-4 relativa"},{"label":"La energía se calcula a partir de","value":"Φ(r) = −GM r₀^(n−2) / ((n−1) r^(n−1)), y no −GM/r"}],[{"label":"Exponente n de la ley de fuerza","value":"2.50"},{"label":"Desviación del momento lineal","value":"0.00e-N del |p| total","emphasis":true},{"label":"Desviación del momento angular","value":"0.00e-N relativa","emphasis":true},{"label":"Desviación de la energía, con el potencial correcto","value":"1.23e-4 relativa"},{"label":"La energía se calcula a partir de","value":"Φ(r) = −GM r₀^(n−2) / ((n−1) r^(n−1)), y no −GM/r"}]]
+   },
+   "canvas": {
+    "calls": 19,
+    "distinct": 12,
+    "digest": "4775893b4694855c",
+    "samples": [["momento lineal","0e-N","momento angular","0e-N","energía","0e-N","n = 2.00","redondeo"],["momento lineal","0e-N","momento angular","0e-N","energía","0e-N","n = 1.50","redondeo"],["momento lineal","0e-N","momento angular","0e-N","energía","1e-4","n = 2.40","redondeo"],["momento lineal","0e-N","momento angular","0e-N","energía","1e-4","n = 2.50","redondeo"]]
+   },
+   "controls": {
+    "calls": 19,
+    "distinct": 12,
+    "digest": "5e6814fac565de0c",
+    "samples": [["2.00"],["1.50"]]
+   },
+   "phases": {
+    "calls": 5,
+    "distinct": 5,
+    "digest": "74b155d4b41a9e71",
+    "samples": [{"preset":"n = 1.8","note":"Menos empinada que la de Newton. La órbita gira hacia atrás."},{"preset":"n = 2","note":"Newton. El control: una elipse cerrada que no gira."},{"preset":"n = 2.05","note":"Un dos y medio por ciento más empinada que la de Newton, y ya se nota."},{"preset":"n = 2.2","note":"Más empinada. La elipse gira unos cuarenta grados en cada vuelta."},{"preset":"n = 2.5","note":"Tan empinada que la órbita nunca parece cerrarse."}]
+   }
+  }
  }
 }

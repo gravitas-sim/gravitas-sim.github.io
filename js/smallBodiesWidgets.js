@@ -782,7 +782,8 @@ function drawSpin(canvas, v, _ctx, spec) {
   }
   // 3. the fold at the rotation period (two turns)
   const p2 = panel(2);
-  frame(p2, t('sbW.s.axis.phase'));
+  // A held fold is captioned as held: "two turns" says how the rotation period is read from the light's.
+  frame(p2, t(P ? 'sbW.s.axis.phase' : 'sbW.s.axis.phaseHeld'));
   if (P) {
     g.fillStyle = colors.accent;
     const Y2 = m =>
@@ -928,8 +929,12 @@ const SPIN_CURVE = {
         emphasis: true,
       });
       if (f.showTruth) rows.push(...truthRows(f));
-      rows.push({ label: t('sbW.row.how'), value: t('sbW.s.value.how') });
-      return rows;
+      rows.push({
+        id: 'how',
+        label: t('sbW.row.how'),
+        value: t('sbW.s.value.how'),
+      });
+      return unheld(spec, rows);
     }
     rows.push({
       id: 'period',
@@ -999,7 +1004,12 @@ const SPIN_CURVE = {
       });
     }
     if (f.showTruth) rows.push(...truthRows(f));
-    rows.push({ label: t('sbW.row.how'), value: t('sbW.s.value.how') });
+    // The "left out" row says the period assumes two maxima a rotation: the prediction's own answer.
+    rows.push({
+      id: 'how',
+      label: t('sbW.row.how'),
+      value: t('sbW.s.value.how'),
+    });
     return unheld(spec, rows);
   },
 };

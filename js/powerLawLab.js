@@ -38,6 +38,13 @@ import {
 } from './powerLawGravity.js';
 // From constants.js, not units.js: see the note there on lazy chunks.
 import { simToAu } from './constants.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_POWERLAW } from './i18n/en.powerLaw.js';
+import { ES_POWERLAW } from './i18n/es.powerLaw.js';
+
+// The words of the rows below and of the drawings in js/powerLawWidgets.js.
+registerMessages('en', EN_POWERLAW);
+registerMessages('es', ES_POWERLAW);
 
 /** One solar mass at the integrator's G of 1. */
 const MU = 1000;
@@ -193,7 +200,7 @@ export function path(n) {
  */
 export const show = (v, decimals, unit = '') =>
   v === null || v === undefined || !Number.isFinite(v)
-    ? 'not measured — too few passages in this run'
+    ? t('plW.value.missing')
     : `${v.toFixed(decimals)}${unit ? ' ' + unit : ''}`;
 
 /**
@@ -207,7 +214,10 @@ export const show = (v, decimals, unit = '') =>
 export const referenceRadius = () => ({
   sim: REFERENCE_RADIUS_SIM,
   au: simToAu(REFERENCE_RADIUS_SIM),
-  text: `${simToAu(REFERENCE_RADIUS_SIM)} AU (${REFERENCE_RADIUS_SIM} simulation length units)`,
+  text: t('plW.r0.text', {
+    au: simToAu(REFERENCE_RADIUS_SIM),
+    sim: REFERENCE_RADIUS_SIM,
+  }),
 });
 
 /**
@@ -225,36 +235,36 @@ export function precessionRows(n) {
   const m = measureAt(n);
   const r0 = referenceRadius();
   const rows = [
-    { label: 'Force-law exponent n', value: n.toFixed(2) },
-    { label: 'Reference radius r₀', value: r0.text },
+    { label: t('plW.row.n'), value: n.toFixed(2) },
+    { label: t('plW.row.r0'), value: r0.text },
     {
-      label: 'At r₀ the pull is',
-      value: 'exactly Newtonian, for every n',
+      label: t('plW.row.pull'),
+      value: t('plW.value.pull'),
     },
     {
-      label: 'Measured precession',
-      value: show(m.precessionDeg, 3, '° per radial period'),
+      label: t('plW.row.precession'),
+      value: show(m.precessionDeg, 3, t('plW.unit.perPeriod')),
       emphasis: true,
     },
     {
-      label: 'Near-circular estimate (approximation)',
+      label: t('plW.row.estimate'),
       value: show(m.theoryDeg, 3, '°'),
     },
   ];
   if (m.precessionDeg !== null && Number.isFinite(m.theoryDeg)) {
     const diff = Math.abs(m.precessionDeg - m.theoryDeg);
     rows.push({
-      label: 'Measurement minus estimate',
+      label: t('plW.row.diff'),
       value:
         `${diff.toFixed(3)}°` +
         (Math.abs(m.theoryDeg) > 1e-9
-          ? ` (${((100 * diff) / Math.abs(m.theoryDeg)).toFixed(1)}% of it)`
+          ? ` (${t('plW.value.share', { pct: ((100 * diff) / Math.abs(m.theoryDeg)).toFixed(1) })})`
           : ''),
     });
   }
   rows.push({
-    label: 'Orbit eccentricity',
-    value: `${LESSON_ECCENTRICITY} — the estimate is only exact for a circle`,
+    label: t('plW.row.ecc'),
+    value: t('plW.value.ecc', { e: LESSON_ECCENTRICITY }),
   });
   return rows;
 }
@@ -267,30 +277,33 @@ export function precessionRows(n) {
 export function keplerRows(n) {
   const m = measureAt(n);
   const rows = [
-    { label: 'Force-law exponent n', value: n.toFixed(2) },
+    { label: t('plW.row.n'), value: n.toFixed(2) },
     {
-      label: 'Measured slope of log P against log r',
-      value: m.keplerSlope === null ? 'not measured' : m.keplerSlope.toFixed(4),
+      label: t('plW.row.slope'),
+      value:
+        m.keplerSlope === null
+          ? t('plW.value.notMeasured')
+          : m.keplerSlope.toFixed(4),
       emphasis: true,
     },
     // Withheld (`withhold: ['expected']`) on the steps that ask for the slope.
     {
       id: 'expected',
-      label: 'Predicted slope (n+1)/2',
+      label: t('plW.row.expected'),
       value: m.keplerExpected.toFixed(4),
     },
     {
-      label: 'Worst fit residual',
+      label: t('plW.row.residual'),
       value:
         m.keplerResidual === null
-          ? 'not measured'
+          ? t('plW.value.notMeasured')
           : m.keplerResidual.toExponential(1),
     },
   ];
   for (const p of m.keplerPoints) {
     rows.push({
-      label: `  orbit at ${simToAu(p.radius).toFixed(2)} AU`,
-      value: `period ${p.period.toFixed(2)} simulation seconds`,
+      label: t('plW.row.orbit', { r: simToAu(p.radius).toFixed(2) }),
+      value: t('plW.value.period', { p: p.period.toFixed(2) }),
     });
   }
   return rows;
@@ -310,24 +323,24 @@ export function keplerRows(n) {
 export function conservationRows(n) {
   const m = measureAt(n);
   return [
-    { label: 'Force-law exponent n', value: n.toFixed(2) },
+    { label: t('plW.row.n'), value: n.toFixed(2) },
     {
-      label: 'Linear momentum drift',
-      value: m.momentumDrift.toExponential(2) + ' of total |p|',
+      label: t('plW.row.momentum'),
+      value: t('plW.value.ofTotal', { v: m.momentumDrift.toExponential(2) }),
       emphasis: true,
     },
     {
-      label: 'Angular momentum drift',
-      value: m.angularDrift.toExponential(2) + ' relative',
+      label: t('plW.row.angular'),
+      value: t('plW.value.relative', { v: m.angularDrift.toExponential(2) }),
       emphasis: true,
     },
     {
-      label: 'Energy drift, correct potential',
-      value: m.energyDrift.toExponential(2) + ' relative',
+      label: t('plW.row.energy'),
+      value: t('plW.value.relative', { v: m.energyDrift.toExponential(2) }),
     },
     {
-      label: 'Energy is computed from',
-      value: 'Φ(r) = −GM r₀^(n−2) / ((n−1) r^(n−1)), not −GM/r',
+      label: t('plW.row.energyFrom'),
+      value: t('plW.value.energyFrom'),
     },
   ];
 }
@@ -339,7 +352,7 @@ export function conservationRows(n) {
  */
 export function refinementRows(n) {
   const rows = refinement(n).map(r => ({
-    label: `  timestep ${r.dt}`,
+    label: t('plW.row.timestep', { dt: r.dt }),
     value: show(r.deg, 5, '°'),
   }));
   const measured = refinement(n)
@@ -348,11 +361,14 @@ export function refinementRows(n) {
   const spread =
     measured.length < 2 ? null : Math.max(...measured) - Math.min(...measured);
   return [
-    { label: 'Force-law exponent n', value: n.toFixed(2) },
+    { label: t('plW.row.n'), value: n.toFixed(2) },
     ...rows,
     {
-      label: 'Spread across all four',
-      value: spread === null ? 'not measured' : `${spread.toExponential(2)}°`,
+      label: t('plW.row.spread'),
+      value:
+        spread === null
+          ? t('plW.value.notMeasured')
+          : `${spread.toExponential(2)}°`,
       emphasis: true,
     },
   ];

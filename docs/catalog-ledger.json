@@ -869,10 +869,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d72ee6e39ce5953895d196a41480f3e0745c63b49694e9390112596a973c2eeb",
+      "hash": "c444c19aa5fd8caecd164e1f4d4217d8b4351d1ac35f2e4419a979aeca1a2d51",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff of js/data/investigations/measurement-claims.js, the file the claims lessons share: the only changes are the objectives of what-is-a-measurement, what-does-plus-minus-claim and when-the-method-must-refuse (English, and their Spanish in lesson-text/es/measurement-sequence.js). No step, option, answer, tolerance, hint, field or instrument set-up of this lesson, and none of its own objectives, changed. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -2491,10 +2491,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e57b3301e3fa78cca6d10eb825eb818dbdf57d0b5f97d98c12f1ead3b47cc016",
+      "hash": "813450b37ea6df865e78b9ebd9803e27ce573f4a55ac681011084017d8a40453",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diffs of js/craterWidgets.js, js/i18n/en.craters.js and es.craters.js: the only change is the held text of the view's correction row, which prints on the steps of What a Crater Diameter Is Worth only (the budget instrument is not in this lesson), and the objectives of the three claims lessons in measurement-claims.js and the shared Spanish file. No step, option, answer, tolerance, hint or instrument set-up of this lesson changed. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -4259,10 +4259,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "dd277c911bdd48046cbddb04403acb4f9058cb8bf568fe339477f8b61c8533b6",
+      "hash": "a9b7c95d26dfca30cffd3fb6020162b5652a17583c1d27a987d66f6b477d0fc4",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff of js/data/investigations/measurement-claims.js, the file the claims lessons share: the only changes are the objectives of what-is-a-measurement, what-does-plus-minus-claim and when-the-method-must-refuse (English, and their Spanish in lesson-text/es/measurement-sequence.js). No step, option, answer, tolerance, hint, field or instrument set-up of this lesson, and none of its own objectives, changed. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -4314,7 +4314,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: sampling changes the periodogram; the instrument refuses and the student says why.",
+      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: sampling changes the periodogram; the instrument refuses and the student says why. Found in review: the row 'What is left out' said the period assumes two maxima a rotation, which is the answer to two-maxima-predict, and the empty fold panel was captioned 'two turns'. The row is withheld with the period, the one-maximum alternative and the fold on a-flickering-point and two-maxima-predict and first prints at rotation-period; the empty fold panel says the fold is drawn after the prediction. Presentation only: no id, option, answer or tolerance changed.",
       "step_revisions": [
         {
           "sid": "two-maxima-predict",
@@ -4335,14 +4335,18 @@
         {
           "sid": "a-flickering-point",
           "change": "REWORDED in place (a-flickering-point and two-maxima-predict): the introduction and two-maxima-predict withhold the rotation period, the one-maximum alternative, the fold at the rotation period and its marker on the periodogram until rotation-period; their bodies say the panel folds the data once the prediction is made. Presentation only: same ids, tasks and answers."
+        },
+        {
+          "step": "two-maxima-predict",
+          "change": "REWORDED in place (presentation only, same id): the panel withholds the row 'What is left out' with the period, the alternative and the fold, and captions the empty fold panel as drawn after the prediction."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "cdc599b19b805dbaf78ef3c266aa3c00f7fa9213568d78d40d49eda7a0166206",
+      "hash": "e3d46c411089632f90aa3d175bc323c61b1ef5105a713c8cf3058525b9146c22",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
+        "note": "Read the diff against every cell and ran the panel through tests/predictionsHeldMore.test.js: a-flickering-point and two-maxima-predict print neither the row 'What is left out' (it says the period assumes two maxima a rotation) nor the rotation period, the one-maximum alternative or the fold, and the empty fold panel is captioned as drawn after the prediction; rotation-period prints them. The ids, answers, tolerances and Spanish step text are unchanged; the Spanish caption is a new catalog string (e2e/smallBodyLessons.spec.js passes in English and Spanish in Chromium)."
       }
     },
     {
@@ -4806,7 +4810,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: since 3.0 the canvas is quiet (the two staged stars are gone). `twice-the-mass` is retired (successor `choose-the-settings`): the student sets four mass and radius settings of their own, moves one slider between each pair, and takes each temperature from a row by button. New: `predict-the-center-temperature` (twice the mass or half the radius, verdict held until `what-you-predicted-and-found`) and `state-the-law`, the two exponents from the student's own pairs. `the-suns-center` and `half-the-mass` now open at other settings; the density and its ratio are withheld until `the-suns-center`, and 76 g/cm³ is out of the prediction's answer. Since then: #1032 took 54 times the mean and 76 g/cm³ out of the verdict of `predict-the-center`, and 23.5 million kelvin out of the verdict of `predict-the-center-temperature`, in English and Spanish (same questions, options and answers); #1050 made the instrument panel hold the central density and its ratio back in `weight-and-pressure` and `predict-the-center`, where it had printed them. `a-red-dwarf` and `no-concentration` say the instrument “has been set for you”. Deeper: `the-estimate-by-hand` compares its dependence with the student's law and gives hints without values; `the-central-pressure` says it is arithmetic. Spanish follows. Found in review and repaired afterwards (same id, answers and tolerances): half-the-mass names the settings it is read at.",
+      "reason": "FOCUSED: since 3.0 the canvas is quiet (the two staged stars are gone). `twice-the-mass` is retired (successor `choose-the-settings`): the student sets four mass and radius settings of their own, moves one slider between each pair, and takes each temperature from a row by button. New: `predict-the-center-temperature` (twice the mass or half the radius, verdict held until `what-you-predicted-and-found`) and `state-the-law`, the two exponents from the student's own pairs. `the-suns-center` and `half-the-mass` now open at other settings; the density and its ratio are withheld until `the-suns-center`, and 76 g/cm³ is out of the prediction's answer. Since then: #1032 took 54 times the mean and 76 g/cm³ out of the verdict of `predict-the-center`, and 23.5 million kelvin out of the verdict of `predict-the-center-temperature`, in English and Spanish (same questions, options and answers); #1050 made the instrument panel hold the central density and its ratio back in `weight-and-pressure` and `predict-the-center`, where it had printed them. `a-red-dwarf` and `no-concentration` say the instrument “has been set for you”. Deeper: `the-estimate-by-hand` compares its dependence with the student's law and gives hints without values; `the-central-pressure` says it is arithmetic. Spanish follows. Found in review and repaired afterwards (same id, answers and tolerances): half-the-mass names the settings it is read at. Found in review: predict-the-center, and weight-and-pressure before it, printed the dimensionless mass, the central pressure and the central temperature, from which the central density follows by arithmetic with the mean molecular weight the panel lists; they are withheld now with the density and its ratio and first print at the-suns-center. Presentation only: no id, option, answer or tolerance changed.",
       "step_revisions": [
         {
           "step": "twice-the-mass",
@@ -4867,14 +4871,18 @@
         {
           "step": "half-the-mass",
           "change": "Since review the body names the settings (n = 3, one solar mass, one solar radius) and the error message says Set where it said Keep; same answer and tolerance. The Spanish message is rewritten with it."
+        },
+        {
+          "step": "predict-the-center",
+          "change": "REWORDED in place (presentation only, same id): the panel withholds the dimensionless mass, the central pressure and the central temperature as well as the density and its ratio, and opens on the model, its size, its mean density and the half-mass radius; weight-and-pressure holds the same rows."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "61759bf4772d32c82294746ef2cf2c752f8a7bbb27e4978d9709988ff45b12fa",
+      "hash": "b87e1b2a16cef722318853d63114ef2bf65f8a86492f47aaf208305f7c10810b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (inside-a-star.js, the Spanish and the Spanish check message) against every cell; opened half-the-mass in Chromium: it opened at n = 1.5 and read 0.521 and 5.991 with a body that named no settings; the body now names n = 3, one solar mass and one solar radius. Corrected L2, the reason and the step revisions. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (12 core steps)."
+        "note": "Read the diff against every cell and ran the panel through tests/predictionsHeldMore.test.js: predict-the-center and weight-and-pressure now open on the model, its size, ξ₁, the mean density and the half-mass radius, and print neither the central density, its ratio, the dimensionless mass, the central pressure nor the central temperature; the-suns-center and the steps after it print them. Opening state of the-suns-center, the ids, answers, tolerances and Spanish text are unchanged (e2e/interiorsLessons.spec.js passes in English and Spanish in Chromium)."
       }
     },
     {
@@ -5056,7 +5064,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "d5fcd329bd77be14604c45e1937a5b96f9fc45feda17ae63211a44363ef7418c",
+      "hash": "601bdb2d3c036b41b827d9a71549903e48c3887b97d6361cf8eb0ee2d335c953",
       "depth_guidance": {
         "quantitative": {
           "en": "Students divide the model's largest k2/Q by the one the heat needs, and compare the k2/Q that fits across the observed range.",
@@ -5069,7 +5077,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
+        "note": "Read the diff of js/data/investigations/satellite-sequence.js, the file the small-body and tides lessons share: the only change is the list of rows the spin instrument withholds on How Fast Does It Spin? (it gains 'how') and the comment above it. No step, option, answer, tolerance or instrument set-up of this lesson changed."
       }
     },
     {
@@ -6488,7 +6496,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "8d9ca0a29b53922fb6d9739ef5dfcf766db0246d6d424ba1e349b2f98a10a4a7",
+      "hash": "089a69d3b8867a46dca11bcf9c8d198df3648527c9bf6ab73639a32e639ec0dd",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -6501,7 +6509,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diffs of js/imagingWidgets.js and the two Spanish measurement files against v4: the star-path instrument withholds one more row on its prediction step, the binary-orbit and field-source panels reword two rows, and the Spanish files change a header comment and the steps of other lessons; the lunar-diameter instrument and the steps of this lesson are untouched. After that, comment lines and one-use helpers were trimmed in shared lesson files to hold the first-visit tier under its ceiling, and the shared measurement-claims and measurement-sequence files were read again for this row: nothing of this lesson changed. Row text unchanged."
+        "note": "Read the diff of js/data/investigations/es/measurement-sequence.js, the generated Spanish file the claims lessons and this lesson share: the only changes are three objectives of what-is-a-measurement, what-does-plus-minus-claim and when-the-method-must-refuse. Not one step or objective of this lesson changed in either language."
       }
     },
     {
@@ -8380,7 +8388,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and one task only. Pattern kept: predict, refine the timestep to separate physics from numerics, a verdict, and \"G shifts the line, n tilts it\".",
+      "reason": "STRONG: leak fixes and one task only. Pattern kept: predict, refine the timestep to separate physics from numerics, a verdict, and \"G shifts the line, n tilts it\". Found in review (translation): the four instruments' titles, notes, row names, table captions, column names and canvas labels were English only, and the Spanish lesson told the student to read rows by their English names. They are catalog strings now (js/i18n/en.powerLaw.js and es.powerLaw.js), and the three Spanish notes that name a row give its Spanish name (Precesión medida, Dispersión entre los cuatro, Pendiente medida de log P frente a log r). Numbers keep the digits the lab prints (a decimal point, as before). No id, option, answer or tolerance changed.",
       "step_revisions": [
         {
           "sid": "why-there-is-a-reference-distance",
@@ -8406,10 +8414,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "758030d76fdbb7bc694c26eddfb33e91329377bfab52c05c8cf86d0063e517e9",
+      "hash": "3ade84bc43638e4b5848c9c1a63cddcd023320811b70758c61902e326ca22226",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #945 in es/power-law-gravity.js: it adds only an exported messages() loader for messages/power-law-gravity.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+        "note": "Read the diff against every cell: the instruments' titles, notes, controls, preset notes, rows, table captions, column names and canvas labels now come from js/i18n/en.powerLaw.js and es.powerLaw.js (58 strings each), the English unchanged word for word, and the three Spanish notes that said 'Lee la fila' with an English row name now name the Spanish row (tests/powerLawWords.test.js, the label golden for the family in both languages and e2e/a11ySweep.spec.js for the instrument in both languages). Numbers keep their digits. Steps, ids, answers and tolerances are unchanged."
       }
     },
     {
@@ -9775,7 +9783,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "FOCUSED: leak and feedback work only. The red-dwarf hint is removed, three misconceptions are authored and the bootstrap is worded as a stated result; no id, answer or tolerance changed. The canvas is quiet. Since then: #1041 held the raw count back at `a-survey-that-fades` and `predict-the-raw-count` (the panel withholds the two raw rows, the open squares and the raw table series until `raw-against-truth`; the introduction says the square is drawn after the prediction; Spanish the same), and #1017 made the instrument print a corrected value at the place its error sets (0.77 ± 0.46 for the third preset's last bin). No step id, answer or tolerance changed. Found in review and repaired afterwards (same ids, answers and tolerances): the English of what-the-bootstrap-says says the bootstrap is a stated result, and the message of when-it-cannot-help gives 0.77.",
+      "reason": "FOCUSED: leak and feedback work only. The red-dwarf hint is removed, three misconceptions are authored and the bootstrap is worded as a stated result; no id, answer or tolerance changed. The canvas is quiet. Since then: #1041 held the raw count back at `a-survey-that-fades` and `predict-the-raw-count` (the panel withholds the two raw rows, the open squares and the raw table series until `raw-against-truth`; the introduction says the square is drawn after the prediction; Spanish the same), and #1017 made the instrument print a corrected value at the place its error sets (0.77 ± 0.46 for the third preset's last bin). No step id, answer or tolerance changed. Found in review and repaired afterwards (same ids, answers and tolerances): the English of what-the-bootstrap-says says the bootstrap is a stated result, and the message of when-it-cannot-help gives 0.77. Found in review: the first objective said what a raw count leaves out, which is the subject of predict-the-raw-count; it now asks the student to predict how much of the stars in a bin a raw count recovers (English and Spanish; presentation only).",
       "step_revisions": [
         {
           "sid": "predict-the-raw-count",
@@ -9804,10 +9812,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "01f6c82b0c37c5fdf798df72d11df4716394be00fca631ae3d25f024be281fff",
+      "hash": "932c92f1907dcd19a61ab566039cb95e417d067f49f65e946f5dc7431b362034",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (the-completeness-curve.js, depth/the-completeness-curve.js and the Spanish of the bootstrap step) against every cell; the corrected row of the third preset's last bin prints 0.77 ± 0.46 (0.7749) in Chromium and the message said 0.78; the English bootstrap step now carries the sentence the Spanish had, and both say the interval is a stated result of the lab. Corrected Q5, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
+        "note": "Read the diff against every cell: the first objective now asks the student to predict how much of the stars in a bin a raw count recovers, where it said what a raw count leaves out; the Spanish objective is changed with it and its freshness stamp is current. The steps, options, answers and tolerances are unchanged."
       }
     },
     {
@@ -10119,10 +10127,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d0b4eea1b8edef768c16b5d64319632fa0e2c036f014cfb655a2e8460553558c",
+      "hash": "eacc84eca46f57f60dc21451cb027d9cf5c18dc425f550c565fe7323ea670e50",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
+        "note": "Read the diff of js/data/investigations/satellite-sequence.js, the file the small-body and tides lessons share: the only change is the list of rows the spin instrument withholds on How Fast Does It Spin? (it gains 'how') and the comment above it. No step, option, answer, tolerance or instrument set-up of this lesson changed. Read the diff of js/smallBodiesWidgets.js too: the row 'What is left out' of the spin instrument takes an id and the empty fold panel takes a held caption; the belt-gaps instrument this lesson uses is untouched, and e2e/smallBodyLessons.spec.js passed for this lesson in English and Spanish in Chromium."
       }
     },
     {
@@ -11720,7 +11728,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "a94173f3d4aa203414fdfa8d3c3808b989a44ac1b4a992f5f188b553e51cb7ac",
+      "hash": "48ae01e863726678c147e42fb274b09d82da5a6caa14105fa545e30ceed198a4",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
@@ -11733,7 +11741,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
+        "note": "Read the diff of js/data/investigations/satellite-sequence.js, the file the small-body and tides lessons share: the only change is the list of rows the spin instrument withholds on How Fast Does It Spin? (it gains 'how') and the comment above it. No step, option, answer, tolerance or instrument set-up of this lesson changed."
       }
     },
     {
@@ -12586,10 +12594,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "f64f153a1f23507319cd35680ed1fe4cbab181d9a9e430e36ee03c884ccdc56c",
+      "hash": "183f4eac3a7cee516cc50302f0dbd76b07af0bb7e9f93cfbba5c6d28baa18d5f",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
+        "note": "Read the diff of js/data/investigations/satellite-sequence.js, the file the small-body and tides lessons share: the only change is the list of rows the spin instrument withholds on How Fast Does It Spin? (it gains 'how') and the comment above it. No step, option, answer, tolerance or instrument set-up of this lesson changed."
       }
     },
     {
@@ -12925,7 +12933,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the rim term is the student's decision. the-budget is retired for the-budget-by-setting (release 3.1, the 3.0 text kept in retired): the student sets Where the rim is: uncertainty to 1, 5 and 10 percent, takes the largest term at each (that row now has the id big) and says which setting to defend; two readings at one setting are refused. largest-term-predict says the rim term is set by a person and starts at 5 percent, asks 'With the rim term at 5 percent', offers 'the rim, a weathered ridge with no sharp edge' in place of 'a fraction of the diameter that you set', has a neutral hint, and reveals at the-budget-by-setting. coin-toss now states the bell curve the instrument uses; the first objective reads 'Read the diameter of a circle'. Cues moved from hint to want; quiet canvas. The Spanish has the same changes. The student walk is NOT RUN. Register D-R4-392-03.",
+      "reason": "FOCUSED: the rim term is the student's decision. the-budget is retired for the-budget-by-setting (release 3.1, the 3.0 text kept in retired): the student sets Where the rim is: uncertainty to 1, 5 and 10 percent, takes the largest term at each (that row now has the id big) and says which setting to defend; two readings at one setting are refused. largest-term-predict says the rim term is set by a person and starts at 5 percent, asks 'With the rim term at 5 percent', offers 'the rim, a weathered ridge with no sharp edge' in place of 'a fraction of the diameter that you set', has a neutral hint, and reveals at the-budget-by-setting. coin-toss now states the bell curve the instrument uses; the first objective reads 'Read the diameter of a circle'. Cues moved from hint to want; quiet canvas. The Spanish has the same changes. The student walk is NOT RUN. Register D-R4-392-03. Found in review: on the steps that hold the diameter without the correction (a-circle-and-a-scale, read-the-diameter, the-budget-by-setting, the-correction) the view's correction row said it stretches the radius by 1.108, from which the diameter without it (101.1 km) and its 9.8 percent follow by one division. The held row now says the view stretches the radius to allow for the slant, and the factor with the flat diameter first prints at big-correction-small-uncertainty; the row 'The view at your circle' (cos E = 0.902) is unchanged. Presentation only: no id, option, answer or tolerance changed.",
       "step_revisions": [
         {
           "sid": "the-budget-by-setting",
@@ -12954,14 +12962,18 @@
         {
           "sid": "big-correction-small-uncertainty",
           "change": "PRESENTATION: the scale and view terms print as 0.06 percent, not 0.1, so the 0.06 the lesson quotes is on the panel (terms under one percent print two decimals). Same id, same task."
+        },
+        {
+          "step": "the-correction",
+          "change": "REWORDED in place (presentation only, same id): the held correction row no longer prints the stretch factor, so the diameter without the correction is read by switching the correction off."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9de1be7b46444f376a2999c15f6048f03288388247a1c251f3b2a0cd50beafe6",
+      "hash": "c240f938e42e60b81a7b382d9a0850b2aa6c0eae3ccdfda0bcb0505d2378683d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff against every cell and ran the panels through tests/predictionsHeldMore.test.js: on a-circle-and-a-scale, read-the-diameter, the-budget-by-setting and the-correction the held row prints that the view stretches the radius, with no factor and no flat diameter; big-correction-small-uncertainty prints 1.108 and 101.1 km. Corrected the earlier note's 'prints the factor alone'. The row 'The view at your circle' (cos E = 0.902) is unchanged. The objectives of the claims lessons in the shared files changed; none is this lesson's. Ids, answers, tolerances and the Spanish step text are unchanged. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -13202,7 +13214,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. why-not-exactly-95 now follows upper-limit-coverage (Spanish is keyed by step). an-asymmetric-interval says why an interval reaching zero has no upper end. a-claim-to-check no longer says 'about two repeats in three' and says the steps after the prediction 'mark the bars that miss it and count them'. since #1041 a-claim-to-check, predict-one-sigma, predict-the-biased-instrument and predict-the-upper-limit withhold the hits, coverage and se rows and draw every bar alike, so the counts are not on screen before the measuring step (and, since this change, the true value, the first five repeats and the truth line too); predict-one-sigma says 'think of' those repeats, not 'count' them. The wrong options of the three predictions have feedback. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01.",
+      "reason": "STRONG: leak fixes and polish; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. why-not-exactly-95 now follows upper-limit-coverage (Spanish is keyed by step). an-asymmetric-interval says why an interval reaching zero has no upper end. a-claim-to-check no longer says 'about two repeats in three' and says the steps after the prediction 'mark the bars that miss it and count them'. since #1041 a-claim-to-check, predict-one-sigma, predict-the-biased-instrument and predict-the-upper-limit withhold the hits, coverage and se rows and draw every bar alike, so the counts are not on screen before the measuring step (and, since this change, the true value, the first five repeats and the truth line too); predict-one-sigma says 'think of' those repeats, not 'count' them. The wrong options of the three predictions have feedback. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01. Found in review: the third objective said a small plus-or-minus from a biased instrument is a confident wrong claim, which is the answer to predict-the-biased-instrument; it now asks the student to predict the share of a biased instrument's one-sigma intervals that hold the truth and to say what its plus-or-minus describes (English and Spanish; presentation only).",
       "step_revisions": [
         {
           "sid": "why-not-exactly-95",
@@ -13231,10 +13243,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6691777b08066094966eda603a708bfe40ee5c72594c7415a085353a6655acd1",
+      "hash": "95e2bc1b59c665226f1ab7f44b3e3ad14e22570ce36692968c2bad8af81cb739",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js: the instructor overview said an upper limit covers 95.6 percent at a true rate of 3.0; the lesson step upper-limit-coverage (measurement-claims.js:967, 978) and lines 1053 and 1677 say 95.5, so the overview now says 95.5; no student text, task or answer changed."
+        "note": "Read the diff against every cell: the third objective now asks the student to predict the share of a biased instrument's one-sigma intervals that hold the truth, where it gave the answer of predict-the-biased-instrument; the Spanish objective is changed with it and its freshness stamp is current. The steps, options, answers and tolerances are unchanged. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js: the instructor overview said an upper limit covers 95.6 percent at a true rate of 3.0; the lesson step upper-limit-coverage (measurement-claims.js:967, 978) and lines 1053 and 1677 say 95.5, so the overview now says 95.5; no student text, task or answer changed."
       }
     },
     {
@@ -13469,7 +13481,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The marks are generated, not placed by the student: the form recorded for K1 is reading capture (Take reading on the instrument's own rows); a placement widget would be a new control family. The opening step says a synthetic star is marked for the student; the student decides how many marks, how blurred and when to stop. Since 3.0: twenty-marks is retired to marks-to-a-target (the student sets a target and stops at the count that meets it; since #1049 the lesson's retired map holds it and the two deeper ids), predict-the-blurrier-star is new and held, and the generic star stage is gone. a-star-on-a-frame and predict-the-marks open on one mark, not five (#1041; the hint 'where would a second careful mark go?' is #1049), read-the-spread and the-standard-error open at three marks, and reveal-the-truth starts with the truth hidden. No step names `withhold`; the shared instrument file also gained a table of the marks (#1007). Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01.",
+      "reason": "The marks are generated, not placed by the student: the form recorded for K1 is reading capture (Take reading on the instrument's own rows); a placement widget would be a new control family. The opening step says a synthetic star is marked for the student; the student decides how many marks, how blurred and when to stop. Since 3.0: twenty-marks is retired to marks-to-a-target (the student sets a target and stops at the count that meets it; since #1049 the lesson's retired map holds it and the two deeper ids), predict-the-blurrier-star is new and held, and the generic star stage is gone. a-star-on-a-frame and predict-the-marks open on one mark, not five (#1041; the hint 'where would a second careful mark go?' is #1049), read-the-spread and the-standard-error open at three marks, and reveal-the-truth starts with the truth hidden. No step names `withhold`; the shared instrument file also gained a table of the marks (#1007). Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01. Found in review: the first objective said why five marks give five numbers and that the spread is not a mistake, which is the answer to predict-the-marks; it now asks the student to predict how five careful marks scatter and to say what the spread belongs to (English and Spanish; presentation only).",
       "step_revisions": [
         {
           "sid": "twenty-marks",
@@ -13526,10 +13538,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a2c77625e8e473d042e73b3852d96ae4b1ec194f675a3f4056020a4e7b04375b",
+      "hash": "285c2ca84b143abbd1f8143500a5815fdd9674f7cdc1c77072122625c32f488a",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff against every cell: the first objective now asks the student to predict how five careful marks scatter and to say what the spread belongs to, where it gave the answer of predict-the-marks (that the marks scatter and the spread is not a mistake); the Spanish objective is changed with it and its freshness stamp is current. The Spanish and English steps, options, answers and tolerances are unchanged (tests/predictionsHeld, introCourses and changeGuide pass). Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -13638,10 +13650,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d15fedbe90ef90a323010a74af3ae98d23df4e4be179e340ec66f3d045d2e251",
+      "hash": "e9db95e15f611882f00e1dac2a86bba469ac2585e68e294274a8e0e5eaf010ae",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff of js/data/investigations/measurement-claims.js, the file the claims lessons share: the only changes are the objectives of what-is-a-measurement, what-does-plus-minus-claim and when-the-method-must-refuse (English, and their Spanish in lesson-text/es/measurement-sequence.js). No step, option, answer, tolerance, hint, field or instrument set-up of this lesson, and none of its own objectives, changed. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -14139,7 +14151,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish only; the lesson was not reordered. Pattern recorded: 'the refusal is the result; four distractors named for the plausible wrong behaviours'. the-95-percent-bound-by-hand computed the same quantity as the-lower-limit, so it is retired to the-99-percent-bound-by-hand (0.85 − 2.576 × 0.06 = 0.695). predict-the-parabola is inserted before a-model-that-fits. since #1041 a-product-not-two-numbers and predict-the-mass open at trial mass 1 (before, 2) and withhold the curve and the lower and upper limit rows ('The profile is drawn once you have said what the data allow'); since #1050 predict-the-line withholds the slope, chi-square, reduced chi-square and p-value until fit-the-line. try-a-small-mass no longer says the tilt cannot help; what-to-report's option says the one-sigma bound is 84 percent. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04, D-R4-AUD2-116-01 and D-R4-REPAIR-05-01.",
+      "reason": "STRONG: leak fixes and polish only; the lesson was not reordered. Pattern recorded: 'the refusal is the result; four distractors named for the plausible wrong behaviours'. the-95-percent-bound-by-hand computed the same quantity as the-lower-limit, so it is retired to the-99-percent-bound-by-hand (0.85 − 2.576 × 0.06 = 0.695). predict-the-parabola is inserted before a-model-that-fits. since #1041 a-product-not-two-numbers and predict-the-mass open at trial mass 1 (before, 2) and withhold the curve and the lower and upper limit rows ('The profile is drawn once you have said what the data allow'); since #1050 predict-the-line withholds the slope, chi-square, reduced chi-square and p-value until fit-the-line. try-a-small-mass no longer says the tilt cannot help; what-to-report's option says the one-sigma bound is 84 percent. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04, D-R4-AUD2-116-01 and D-R4-REPAIR-05-01. Found in review: the second objective said data that fix only a product give a lower bound and no upper bound, and the third said to say 'not constrained', which are the answers to predict-the-mass; they now ask the student to predict what such data say about one parameter and to say what the result is when a profile does not close (English and Spanish; presentation only).",
       "step_revisions": [
         {
           "sid": "the-95-percent-bound-by-hand",
@@ -14168,10 +14180,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bf67b3d4a57366271a37c446fb395cdf46e0703700b8013b222b9029c118a8d6",
+      "hash": "a0b822becf663b5fd0ad860c36db9c2df47ef9877acdcb79d2a6ee57dcac2b26",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diff against every cell: the second and third objectives now ask the student to predict what data that fix only a product say about one parameter and to say what the result is when a profile does not close, where they gave the answer of predict-the-mass (a lower bound and no upper bound, not constrained); the Spanish objectives are changed with them and their freshness stamps are current. The steps, options, answers and tolerances are unchanged. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -14621,10 +14633,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1dadba1edf9edffb9b68e7828c195d527f4b016ae40d902b542288b01acda6d2",
+      "hash": "936d96d41081c3d72412a22998b2dfcfc37e5a046eb9071218efed0258fc4130",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
+        "note": "Read the diffs of js/craterWidgets.js, js/i18n/en.craters.js and es.craters.js: the only change is the held text of the view's correction row, which prints on the steps of What a Crater Diameter Is Worth only (the budget instrument is not in this lesson), and the objectives of the three claims lessons in measurement-claims.js and the shared Spanish file. No step, option, answer, tolerance, hint or instrument set-up of this lesson changed. Also read: Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -14688,7 +14700,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the lesson moves from reading printed reaches and means to deriving the reach and predicting the means before reading them; the canvas is quiet (the two placeholder stars drew nothing the task uses). Register D-R4-411-01 and D-R4-411-02. Since then: #1041 holds the mean of the counted stars off the panel until `read-the-two-means`, and #1050 holds the missed-star share, the gray dots and the two reach rows back at the steps that ask for them (see the last step revision). Retired steps written in the deeper-steps file moved into the lesson’s own `retired` map in #1051 (how-far-can-it-see, the-average-star, limit-distance-by-hand, volume-per-magnitude): nothing read a map in the deeper-steps file, so an answer saved under one of them showed no description; they now read as earlier answers with what they asked. No step, answer, option, panel or Spanish text changed with it.",
+      "reason": "FOCUSED: the lesson moves from reading printed reaches and means to deriving the reach and predicting the means before reading them; the canvas is quiet (the two placeholder stars drew nothing the task uses). Register D-R4-411-01 and D-R4-411-02. Since then: #1041 holds the mean of the counted stars off the panel until `read-the-two-means`, and #1050 holds the missed-star share, the gray dots and the two reach rows back at the steps that ask for them (see the last step revision). Retired steps written in the deeper-steps file moved into the lesson’s own `retired` map in #1051 (how-far-can-it-see, the-average-star, limit-distance-by-hand, volume-per-magnitude): nothing read a map in the deeper-steps file, so an answer saved under one of them showed no description; they now read as earlier answers with what they asked. No step, answer, option, panel or Spanish text changed with it. Found in review: the first objective said a magnitude limit selects the stars that look bright, which gives the answer to predict-what-is-missed; it now asks the student to say what a limit selects and to predict which stars it misses (English and Spanish; presentation only).",
       "step_revisions": [
         {
           "sid": "reach-of-your-limit",
@@ -14741,10 +14753,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "8854e3f1d81a0439fe9c5196d04b62db6701fee156bf4abc04470dd21b3dd19c",
+      "hash": "5b3e60ad22ed9ff397bf75ba02a83c79768e47e9a51f549b2eaf8f4ceb16da3a",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files and surveyWidgets.js at the tip; Read in a browser at desktop width in English: the reach rows printed 711 pc and 63 pc at limit 14 and 4,490 pc and 398 pc at limit 18 on the steps before reach-of-your-limit and are now held there; tests/predictionsHeldMore.test.js holds six steps to print neither row. Corrected L2 and Q2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
+        "note": "Read the diff against every cell: the first objective now asks the student to say what a magnitude limit selects and to predict which stars it misses, where it named the bright stars as the ones selected, which gives the answer of predict-what-is-missed; the Spanish objective is changed with it and its freshness stamp is current. The steps, options, answers and tolerances are unchanged."
       }
     },
     {
@@ -15119,7 +15131,7 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Changed since 3.0, all in the shared js/data/investigations/spectrograph-sequence.js (only this lesson’s steps live there) and in the Spanish re-export file; the lesson’s own English files are unchanged. The canvas is quiet and the staged star is gone. two-lines now opens at R = 2000 (it was 500) with the controls closed, and smallest-r-predict opens there too (it was 300), says the controls are closed until the answer is committed, and its hint compares the line-spread width with the 0.5 nm gap instead of inviting trial. light-through-the-slit loses the sentence that every doubling of R halves the light. dip-by-r, finer-pixels and a-blend gain authored answers to a dip read as 95, two peaks at R = 500 and a width read as 0; expected values moved out of the field hints. a-real-pair is new at the end of the advanced path (sodium D lines, R = 1000 against the light it costs). The Spanish follows, with a new check-message module.",
+      "reason": "Changed since 3.0, all in the shared js/data/investigations/spectrograph-sequence.js (only this lesson’s steps live there) and in the Spanish re-export file; the lesson’s own English files are unchanged. The canvas is quiet and the staged star is gone. two-lines now opens at R = 2000 (it was 500) with the controls closed, and smallest-r-predict opens there too (it was 300), says the controls are closed until the answer is committed, and its hint compares the line-spread width with the 0.5 nm gap instead of inviting trial. light-through-the-slit loses the sentence that every doubling of R halves the light. dip-by-r, finer-pixels and a-blend gain authored answers to a dip read as 95, two peaks at R = 500 and a width read as 0; expected values moved out of the field hints. a-real-pair is new at the end of the advanced path (sodium D lines, R = 1000 against the light it costs). The Spanish follows, with a new check-message module. Found in review (translation): the Spanish `because` of does-more-r-always-help gave two of the three values and said the signal to noise levels off near its limit; it now gives 16,2, 17,6 and 16,6 and says it barely moves, as the English does. No id, option, answer or tolerance changed.",
       "step_revisions": [
         {
           "sid": "a-real-pair",
@@ -15156,14 +15168,18 @@
         {
           "sid": "does-more-r-always-help",
           "change": "REORDERED to follow the-medium (same id, same task); the-best-r follows it, and a-real-pair follows the slit steps."
+        },
+        {
+          "step": "does-more-r-always-help",
+          "change": "Spanish brought in line with the English (same three values, same meaning); the English step is unchanged."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "3aa003287f183131b56079235b80614e481f835e62d702edf6cba1b700c53c9d",
+      "hash": "4d226108e26a0ef00fcd65d71ea1219d29070540e2059bf0d9149edfd7aad526",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the reorder: light-through-the-slit and slit-and-throughput now follow does-more-r-always-help and the-best-r instead of preceding them, so the slit's cost in light is not shown before the student predicts the best R. Only the after anchors changed; step text, fields and answers (76 and 28 percent) unchanged."
+        "note": "Read the diff against every cell: the Spanish because of does-more-r-always-help now gives 16,2, 17,6 and 16,6 (R = 3000, 10000, 30000) and says the signal to noise barely moves, as the English does; the English step is unchanged and its Spanish freshness stamp is current. Compared the other Spanish text of the step (body, prompt, options, hint) with the English: same meaning, same answer index."
       }
     },
     {

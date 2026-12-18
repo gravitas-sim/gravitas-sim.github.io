@@ -89,6 +89,8 @@ export const ES_SMALLBODIES = {
   'sbW.s.axis.time': 'tiempo (días) · brillo',
   'sbW.s.axis.period': 'periodo de rotación (horas, escala logarítmica)',
   'sbW.s.axis.phase': 'fase de rotación, dos vueltas',
+  'sbW.s.axis.phaseHeld':
+    'pliegue al periodo de rotación: se dibuja tras tu predicción',
   'sbW.s.control.target': 'Objetivo',
   'sbW.s.control.nights': 'Noches',
   'sbW.s.control.hours': 'Horas por noche',

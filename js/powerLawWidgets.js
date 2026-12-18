@@ -31,6 +31,7 @@ import {
   refinementRows,
 } from './powerLawLab.js';
 import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
+import { t } from './i18n/index.js';
 
 /**
  * The exponent control, shared by all three instruments.
@@ -43,7 +44,9 @@ import { surface, responsiveHeight, typeAt } from './widgetCanvas.js';
  */
 const exponentControl = () => ({
   id: 'n',
-  label: 'Force-law exponent n',
+  get label() {
+    return t('plW.control.n');
+  },
   unit: '',
   min: EXPONENT_RANGE.min,
   max: EXPONENT_RANGE.max,
@@ -61,16 +64,19 @@ const exponentPresets = () =>
   PRESETS.map(n => ({
     label: `n = ${n}`,
     values: { n },
-    note:
-      n === 2
-        ? 'Newton. The control: a closed ellipse that does not turn.'
-        : n < 2
-          ? 'Shallower than Newton. The orbit turns backwards.'
-          : n < 2.1
-            ? 'Two and a half percent steeper than Newton, and already visible.'
-            : n < 2.3
-              ? 'Steeper. The ellipse turns about forty degrees every time round.'
-              : 'Steep enough that the orbit never looks like it is closing.',
+    get note() {
+      return t(
+        n === 2
+          ? 'plW.preset.newton'
+          : n < 2
+            ? 'plW.preset.shallow'
+            : n < 2.1
+              ? 'plW.preset.near'
+              : n < 2.3
+                ? 'plW.preset.steeper'
+                : 'plW.preset.steep'
+      );
+    },
   }));
 
 // --- Drawing -----------------------------------------------------------------
@@ -107,8 +113,12 @@ const label = (
 
 const PRECESSION = {
   id: 'power-law-precession',
-  title: 'Does the ellipse close?',
-  note: `One planet on a mildly eccentric orbit, started at the same place every time. The reference radius is ${referenceRadius().text}, and at that radius the pull is exactly Newtonian no matter what n is — so moving n changes the shape of the field, not its strength.`,
+  get title() {
+    return t('plW.precession.title');
+  },
+  get note() {
+    return t('plW.precession.note', { r0: referenceRadius().text });
+  },
   controls: [exponentControl()],
   presets: exponentPresets(),
   compute(v) {
@@ -162,8 +172,8 @@ const PRECESSION = {
     label(
       ctx,
       m.precessionDeg === null
-        ? 'precession not measured'
-        : `${m.precessionDeg.toFixed(3)}° per radial period`,
+        ? t('plW.canvas.precessionNone')
+        : t('plW.canvas.perPeriod', { deg: m.precessionDeg.toFixed(3) }),
       10,
       28,
       m.precessionDeg !== null && Math.abs(m.precessionDeg) > 0.5
@@ -181,8 +191,12 @@ const refined = n => refinement(n).filter(r => r.deg !== null);
 
 const REFINEMENT = {
   id: 'power-law-refinement',
-  title: 'Is the turning real, or is it the computer?',
-  note: 'The same orbit, integrated four times at four different timesteps. Integration error depends on the timestep. A property of the force law does not.',
+  get title() {
+    return t('plW.refinement.title');
+  },
+  get note() {
+    return t('plW.refinement.note');
+  },
   controls: [exponentControl()],
   presets: exponentPresets(),
   compute(v) {
@@ -196,10 +210,18 @@ const REFINEMENT = {
     return rows.length
       ? [
           {
-            caption: `Force-law exponent n = ${Math.round(v.n * 100) / 100}`,
+            caption: t('plW.table.refinement.caption', {
+              n: Math.round(v.n * 100) / 100,
+            }),
             columns: [
-              { name: 'Timestep dt', values: rows.map(r => r.dt) },
-              { name: 'Measured precession (°)', values: rows.map(r => r.deg) },
+              {
+                name: t('plW.table.refinement.dt'),
+                values: rows.map(r => r.dt),
+              },
+              {
+                name: t('plW.table.refinement.deg'),
+                values: rows.map(r => r.deg),
+              },
             ],
           },
         ]
@@ -211,7 +233,7 @@ const REFINEMENT = {
     backdrop(ctx, w, H);
     const rows = refined(v.n);
     if (!rows.length) {
-      label(ctx, 'no precession measured at this exponent', 12, H / 2);
+      label(ctx, t('plW.canvas.noPrecession'), 12, H / 2);
       return;
     }
     const vals = rows.map(r => r.deg);
@@ -263,8 +285,12 @@ const REFINEMENT = {
 
 const KEPLER = {
   id: 'power-law-kepler',
-  title: 'How period depends on distance',
-  note: 'Six circular orbits, each launched at the correct circular speed for the law that is switched on — not at the Newtonian one, which would not be a circle. Their periods are timed, not calculated.',
+  get title() {
+    return t('plW.kepler.title');
+  },
+  get note() {
+    return t('plW.kepler.note');
+  },
   controls: [exponentControl()],
   presets: exponentPresets(),
   compute(v) {
@@ -286,7 +312,7 @@ const KEPLER = {
       y: Math.log10(p.period),
     }));
     if (!pts.length) {
-      label(ctx, 'no orbits completed at this exponent', 12, H / 2);
+      label(ctx, t('plW.canvas.noOrbits'), 12, H / 2);
       return;
     }
     const xs = pts.map(p => p.x);
@@ -333,8 +359,8 @@ const KEPLER = {
     label(
       ctx,
       m.keplerSlope === null
-        ? 'slope not measured'
-        : `slope ${m.keplerSlope.toFixed(4)}`,
+        ? t('plW.canvas.slopeNone')
+        : t('plW.canvas.slope', { slope: m.keplerSlope.toFixed(4) }),
       L + 6,
       T + 4,
       '#9ad0ff'
@@ -347,23 +373,31 @@ const KEPLER = {
 // =============================================================================
 
 const driftBars = m => [
-  { name: 'momentum', label: 'Linear momentum drift', value: m.momentumDrift },
   {
-    name: 'angular momentum',
-    label: 'Angular momentum drift',
+    name: t('plW.bar.momentum'),
+    label: t('plW.row.momentum'),
+    value: m.momentumDrift,
+  },
+  {
+    name: t('plW.bar.angular'),
+    label: t('plW.row.angular'),
     value: m.angularDrift,
   },
   {
-    name: 'energy',
-    label: 'Energy drift, correct potential',
+    name: t('plW.bar.energy'),
+    label: t('plW.row.energy'),
     value: m.energyDrift,
   },
 ];
 
 const CONSERVATION = {
   id: 'power-law-conservation',
-  title: 'What has not changed',
-  note: 'Three unequal masses, all of them free to move, run under whatever law is selected. Two of these numbers do not care what n is, and that is the result.',
+  get title() {
+    return t('plW.conservation.title');
+  },
+  get note() {
+    return t('plW.conservation.note');
+  },
   controls: [exponentControl()],
   presets: exponentPresets(),
   compute(v) {
@@ -376,10 +410,18 @@ const CONSERVATION = {
     const bars = driftBars(measureAt(v.n));
     return [
       {
-        caption: `Bars from the top: ${bars.map(b => b.label).join(', ')}`,
+        caption: t('plW.table.conservation.caption', {
+          list: bars.map(b => b.label).join(', '),
+        }),
         columns: [
-          { name: 'Bar, from the top', values: bars.map((_, i) => i + 1) },
-          { name: 'Drift', values: bars.map(b => b.value) },
+          {
+            name: t('plW.table.conservation.bar'),
+            values: bars.map((_, i) => i + 1),
+          },
+          {
+            name: t('plW.table.conservation.drift'),
+            values: bars.map(b => b.value),
+          },
         ],
       },
     ];
@@ -408,7 +450,7 @@ const CONSERVATION = {
       label(ctx, b.value.toExponential(0), R + 6, y, 'rgba(220,226,240,0.75)');
     });
     label(ctx, `n = ${v.n.toFixed(2)}`, 10, 14);
-    label(ctx, 'round-off', L, H - 12, 'rgba(126,224,168,0.8)');
+    label(ctx, t('plW.canvas.roundoff'), L, H - 12, 'rgba(126,224,168,0.8)');
   },
 };
 

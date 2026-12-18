@@ -66,7 +66,7 @@ const WHO_GETS_COUNTED = {
     ),
   },
   objectives: [
-    'Say what a magnitude limit selects: the stars that look bright, not the stars that are common',
+    'Say what a magnitude limit selects, and predict which stars it misses',
     'Measure how much of a synthetic population a survey counts at three limits, and what is in the part it misses',
     'Find how far away a star of a given brightness can be and still be counted',
     'Explain why a catalog of the brightest stars has a different average brightness from the stars there are',

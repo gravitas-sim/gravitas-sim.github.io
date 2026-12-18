@@ -763,7 +763,7 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
         'Una función de dispersión más angosta concentra la línea, y una rendija más angosta la deja sin luz.',
       ],
       because:
-        'Se estabiliza cerca de su límite (17,6 con R = 10000 frente a 16,2 con R = 3000 para esta estrella). Por debajo del punto en que la rendija iguala al seeing más poder de resolución es gratis; más allá, la ganancia en contraste se paga en luz, casi exactamente.',
+        'Casi no se mueve: 16,2 con R = 3000, 17,6 con R = 10000 y 16,6 con R = 30000 para esta estrella. Por debajo del punto en que la rendija iguala al seeing más poder de resolución es gratis; más allá, la ganancia en contraste se paga en luz, casi exactamente.',
     },
     {
       title: 'El mejor poder de resolución para una línea con ancho propio',

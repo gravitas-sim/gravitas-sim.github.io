@@ -131,7 +131,7 @@ export default {
              cada uno de estos cuatro exponentes y anótala.`,
       tool: {
         title: 'Lee la precesión en cada ajuste',
-        note: 'Usa los botones de ajuste. Lee la fila «Measured precession».',
+        note: 'Usa los botones de ajuste. Lee la fila «Precesión medida».',
       },
       fields: [
         { label: 'n = 1,8' },
@@ -197,7 +197,7 @@ export default {
              la mayor y la menor de las cuatro lecturas.`,
       tool: {
         title: 'La misma órbita con cuatro pasos temporales',
-        note: 'Lee la fila «Spread across all four».',
+        note: 'Lee la fila «Dispersión entre los cuatro».',
       },
       fields: [
         { label: 'n = 2,2: dispersión entre los cuatro pasos' },
@@ -266,7 +266,7 @@ export default {
              exponentes.`,
       tool: {
         title: 'Seis órbitas circulares, cronometradas',
-        note: 'Lee la fila «Measured slope of log P against log r».',
+        note: 'Lee la fila «Pendiente medida de log P frente a log r».',
       },
       fields: [
         { label: 'n = 1,8: pendiente' },

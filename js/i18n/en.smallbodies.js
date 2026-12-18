@@ -88,6 +88,8 @@ export const EN_SMALLBODIES = {
   'sbW.s.axis.time': 'time (days) · brightness',
   'sbW.s.axis.period': 'rotation period (hours, log scale)',
   'sbW.s.axis.phase': 'rotation phase, two turns',
+  'sbW.s.axis.phaseHeld':
+    'fold at the rotation period: drawn after your prediction',
   'sbW.s.control.target': 'Target',
   'sbW.s.control.nights': 'Nights',
   'sbW.s.control.hours': 'Hours a night',
