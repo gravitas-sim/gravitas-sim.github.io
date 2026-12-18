@@ -14880,8 +14880,8 @@
       "family": "exoplanet detection",
       "planning": "KEEP",
       "owner": 462,
-      "disposition": "REVISED",
-      "reason": "One card figure corrected (both languages; no world, row or setting changed): the radius ratio is 12.3% (12.28%), not 12%. The Light Curve prints a 1.83% dip against the card's 1.8%, deeper than the radius ratio squared (1.51%) by limb darkening, so 1.8% stands; period 1.918 t = 3.526 d; first dip at 3.0 s of play. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Read against its card and re-measured (D-R4-462-02): the card stands as it was. Its 12% radius ratio is 12.28% (a figure to two places that a test of the card and the lesson hold to), the Light Curve prints a 1.83% dip against the card's 1.8%, deeper than the radius ratio squared (1.51%) by limb darkening, period 1.918 t = 3.526 d, first dip at 3.0 s of play. A first reword to 12.3% dropped the 12% that tests/sizeConsistency.test.js holds the card to, and was undone. The card gains its what-to-try line in both languages (D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
