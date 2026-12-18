@@ -6642,7 +6642,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "ec76b2f77d376f27e0dd1153a0ef4dd991a941ed633b0788c6fb37f72e62c472"
+      "hash": "a7e286887497d4cc57e69c6fbf29c7f63cf505194d609e065894b15f2e463229"
     },
     {
       "id": "investigation:orbital-energy",
@@ -7286,7 +7286,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "1975634e96d7b5b6b1fca95a806f5dc2dc3dc044b32a16c324e68b6b775f1c55"
+      "hash": "3431e5e7abebce647aa846851f60a7e5af3923b5f7c8dfdc75d878deee380272"
     },
     {
       "id": "investigation:pop-age",
@@ -10578,7 +10578,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 918,
-      "hash": "e185fda1785955b28729aff7b7d07b607dcab865793e7ec0de7b78d322879d53"
+      "hash": "0ccec3cac8714051d7384b86d521de6afe715486a4f97e13af758c8b3acbe689"
     },
     {
       "id": "investigation:the-turning-sky",
@@ -12940,7 +12940,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 936,
-      "hash": "379f50dc29302afcb32f5a0504ef71290b6aa32ca645c6e4895d428c5eaea534"
+      "hash": "fa24419c821394e0d6d210690040d2a1ce37cab3feb9e0c65881b102cd4ebd00"
     },
     {
       "id": "investigation:when-a-star-explodes",
