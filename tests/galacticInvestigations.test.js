@@ -134,7 +134,9 @@ describe('the Sun’s motion', () => {
       sunW: -f.W,
     });
     expect(starsSign.level).toBe('error');
-    expect(starsSign.message).toMatch(/opposite/);
+    // It points at the list and the cross, and does not say how the two signs are related.
+    expect(starsSign.message).toMatch(/reading buttons/);
+    expect(starsSign.message).not.toMatch(/opposite|minus/);
     const crossSign = s.validate({ ...good, crossU: f.U, crossV: f.V });
     expect(crossSign.level).toBe('error');
     expect(crossSign.message).toMatch(/side of each axis/);

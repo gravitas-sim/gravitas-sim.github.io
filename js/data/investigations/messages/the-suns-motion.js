@@ -6,8 +6,8 @@ export default {
     'Comprueba a qué lado de cada eje queda la cruz: a la izquierda del eje vertical la U es negativa, y por debajo del eje horizontal la V es negativa.',
   '11fen9s':
     'Vuelve a leer la cruz contra los ejes: desde la cruz, traza una línea recta hasta el eje U y otra recta hasta el eje V.',
-  '1dg1moi':
-    'La cruz es la velocidad media de las estrellas tal como la ve el Sol. El movimiento propio del Sol es menos esa media, así que sus signos son los opuestos a los de las estrellas.',
+  '1fxoqot':
+    'La cruz es la velocidad media de las estrellas tal como la ve el Sol. Toma la U, la V y la W del Sol de la lista con los botones de lectura, y comprueba el signo de cada una con la cruz y los ejes.',
   of2ap1:
     'La lista da la V respecto del sistema fijado en «Medir la V del Sol respecto de». Ponlo en la media de estas estrellas y luego toma V otra vez.',
   icvip1:

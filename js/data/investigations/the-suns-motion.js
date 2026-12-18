@@ -204,7 +204,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its U has the opposite sign to the cross’s U.',
+              say: 'That has the sign of the cross. Take the Sun’s U from the list with the reading button, and check its sign against the cross.',
             },
           ],
         },
@@ -219,7 +219,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its V has the opposite sign to the cross’s V.',
+              say: 'That has the sign of the cross. Take the Sun’s V from the list with the reading button, and check its sign against the cross.',
             },
           ],
         },
@@ -234,7 +234,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its W has the opposite sign to the stars’ mean W.',
+              say: 'That has the sign of the stars’ mean W. Take the Sun’s W from the list with the reading button.',
             },
           ],
         },
@@ -267,7 +267,7 @@ const THE_SUNS_MOTION = {
           return {
             level: 'error',
             message:
-              'The cross is the stars’ mean velocity as the Sun sees it. The Sun’s own motion is minus that mean, so its signs are the opposite of the stars’.',
+              'The cross is the stars’ mean velocity as the Sun sees it. Take the Sun’s U, V and W from the list with the reading buttons, and check the sign of each against the cross and the axes.',
           };
         if (rd?.sunV?.s && rd.sunV.s.frame !== 0)
           return {
@@ -450,7 +450,7 @@ const THE_SUNS_MOTION = {
       ],
       answer: 0,
       hints: [
-        'The Strömberg lag is in the list, at the limit you set. For the other value, ask what you have been told about its size.',
+        'The Strömberg lag is in the list, at the limit you set. The other value is a fixed number adopted from other stars, not worked out from these.',
       ],
       because:
         'Strömberg’s. It takes off the whole lag in the list. The adopted value takes off less, and the next step puts both V values in your readings.',

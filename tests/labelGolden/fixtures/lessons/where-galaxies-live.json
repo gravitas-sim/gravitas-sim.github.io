@@ -80,7 +80,7 @@
     "validate": {"calls":97,"distinct":2,"digest":"ac4313c255a821cf","samples":[null,{"level":"error","message":"With z ≤ 0.12, read “Variance over mean of counts in cells (1 for no clustering)”."}]}
    },
    "densities-and-counts": {
-    "validate": {"calls":242,"distinct":3,"digest":"42c9a8d91268692b","samples":[null,{"level":"error","message":"A density is a count over its shell’s volume: 5,810 cubic megaparsecs at 100 to 125 and 44,600 at 300 to 325. These do not fit: take each pair from its own shell."},{"level":"error","message":"A count of galaxies is a whole number, at least 1: it cannot be negative or a fraction. Read “Galaxies counted” for each shell again."}]}
+    "validate": {"calls":242,"distinct":3,"digest":"eba59ab46b5e670e","samples":[null,{"level":"error","message":"A density is a count over its shell’s volume, so each count goes with the density of its own shell. These do not fit: take each pair from its own shell."},{"level":"error","message":"A count of galaxies is a whole number, at least 1: it cannot be negative or a fraction. Read “Galaxies counted” for each shell again."}]}
    },
    "how-far-can-it-be-seen": {
     "validate": {"calls":232,"distinct":2,"digest":"ecad72232ac7b7a9","samples":[null,{"level":"error","message":"That absolute magnitude is outside the range of galaxies. Brighter is more negative: choose a value between about −16 and −22."}]}

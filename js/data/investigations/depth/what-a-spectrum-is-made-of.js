@@ -10,7 +10,11 @@
 // (tools/authoring/lightModels.mjs).
 // =============================================================================
 
-const KF = (values = {}) => ({ id: 'kirchhoff', values });
+const KF = (values = {}, start = null) => ({
+  id: 'kirchhoff',
+  values,
+  ...(start ? { start } : {}),
+});
 const SP = (values = {}) => ({ id: 'spectrum-viewer', values });
 
 export default {
@@ -50,7 +54,11 @@ export default {
           'A power of ten out. Compare the two exponentials: one is about 14 and the other about 240.',
         off: 'Fraction = (e^(x ÷ T_s) − 1) ÷ (e^(x ÷ T_c) − 1), with x = 21,917 K, times 100.',
       },
-      tool: KF({ mode: 0, Ts: 8000, Tc: 4000, tau: 10, view: 1 }),
+      // It opens on another pair of temperatures, so the row it checks against is set by the student.
+      tool: KF(
+        { mode: 0, Ts: 8000, Tc: 4000, tau: 10, view: 1 },
+        { Ts: 6000, Tc: 4000, tau: 10 }
+      ),
     },
     {
       sid: 'equivalent-width',

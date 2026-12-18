@@ -19,7 +19,11 @@
 // (tools/authoring/lightModels.mjs).
 // =============================================================================
 
-const KF = (values = {}) => ({ id: 'kirchhoff', values });
+const KF = (values = {}, start = null) => ({
+  id: 'kirchhoff',
+  values,
+  ...(start ? { start } : {}),
+});
 const SP = (values = {}) => ({ id: 'spectrum-viewer', values });
 
 const WHAT_A_SPECTRUM_IS_MADE_OF = {
@@ -269,7 +273,9 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
       hints: ['The gas is the same; what has changed is what is behind it.'],
       because:
         'Bright lines, at the wavelengths of the Sun’s dark lines. Seen against the bright surface the layer absorbs; seen alone against the dark sky it glows. It was first recorded this way in 1870, and it showed that the same atoms make both.',
-      tool: KF({ mode: 1, Tc: 6000, tau: 3, view: 0 }),
+      // The readout of the cloud alone says what the detector sees, which is the answer: the step
+      // opens on the source alone, and the student may set the cloud alone to test an answer.
+      tool: KF({ mode: 1, Tc: 6000, tau: 3, view: 0 }, { mode: 2 }),
     },
     {
       sid: 'what-you-worked-out',

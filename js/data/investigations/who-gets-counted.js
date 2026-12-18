@@ -24,8 +24,13 @@ const SCH = (values = {}, withhold = []) => ({
   ...SC(values),
   withhold: ['meanCounted', ...withhold],
 });
+/**
+ * How far a Sun-like star and a red dwarf are counted: the two rows are what `reach-of-your-limit`
+ * asks the student to work out, so every step before it holds them (they print again after it).
+ */
+const REACH = ['sun', 'dwarf'];
 /** Before the student has predicted what a shallow survey misses: no share of faint missed stars, no gray dots. */
-const SCHM = (values = {}) => SCH(values, ['faint', 'missed']);
+const SCHM = (values = {}) => SCH(values, ['faint', 'missed', ...REACH]);
 
 const WHO_GETS_COUNTED = {
   id: 'who-gets-counted',
@@ -141,7 +146,7 @@ const WHO_GETS_COUNTED = {
             'Set “Magnitude limit” to 14, then read “Stars counted” and “Share of the stars counted”.',
         };
       },
-      tool: SCH({ limit: 14, view: 0 }),
+      tool: SCH({ limit: 14, view: 0 }, REACH),
     },
     {
       sid: 'count-a-deep-survey',
@@ -171,7 +176,7 @@ const WHO_GETS_COUNTED = {
           message: 'Set “Magnitude limit” to 18 and read the two rows again.',
         };
       },
-      tool: SCH({ limit: 18, view: 0 }),
+      tool: SCH({ limit: 18, view: 0 }, REACH),
     },
     {
       sid: 'what-the-deep-survey-misses',
@@ -201,7 +206,7 @@ const WHO_GETS_COUNTED = {
       ],
       because:
         'All of them. A star of absolute magnitude 8 reaches the limit of 18 only at 1,000 parsecs, the edge of the cone, so every star brighter than that is counted wherever it is. What a deep survey loses is the intrinsically faint end of the population, which is also the largest.',
-      tool: SCH({ limit: 18, view: 0 }),
+      tool: SCH({ limit: 18, view: 0 }, REACH),
     },
     {
       sid: 'reach-of-your-limit',
@@ -273,7 +278,7 @@ const WHO_GETS_COUNTED = {
         };
       },
       // The two rows that list how far each star is counted are what this step asks the student to work out.
-      tool: SCH({ limit: 14, view: 0 }, ['sun', 'dwarf']),
+      tool: SCH({ limit: 14, view: 0 }, REACH),
     },
     {
       sid: 'predict-the-shallow-mean',

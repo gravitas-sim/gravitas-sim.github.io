@@ -55,7 +55,7 @@ export default {
           label: 'U del Sol',
           misconceptions: [
             {
-              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su U tiene el signo opuesto al de la U de la cruz.',
+              say: 'Ese tiene el signo de la cruz. Toma la U del Sol de la lista con el botón de lectura y comprueba su signo con la cruz.',
             },
           ],
         },
@@ -63,7 +63,7 @@ export default {
           label: 'V del Sol',
           misconceptions: [
             {
-              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su V tiene el signo opuesto al de la V de la cruz.',
+              say: 'Ese tiene el signo de la cruz. Toma la V del Sol de la lista con el botón de lectura y comprueba su signo con la cruz.',
             },
           ],
         },
@@ -71,7 +71,7 @@ export default {
           label: 'W del Sol',
           misconceptions: [
             {
-              say: 'Ese tiene el signo de las estrellas. El movimiento del Sol es menos la media de las estrellas, así que su W tiene el signo opuesto al de la W media de las estrellas.',
+              say: 'Ese tiene el signo de la W media de las estrellas. Toma la W del Sol de la lista con el botón de lectura.',
             },
           ],
         },
@@ -134,7 +134,7 @@ export default {
         'Ninguno: V no depende del sistema',
       ],
       hints: [
-        'El retraso de Strömberg está en la lista, con el límite que pusiste. Del otro valor, pregúntate qué te han dicho sobre su tamaño.',
+        'El retraso de Strömberg está en la lista, con el límite que pusiste. El otro valor es un número fijo adoptado de otras estrellas, no calculado con estas.',
       ],
       because:
         'La de Strömberg. Resta todo el retraso de la lista. El valor adoptado resta menos, y el paso siguiente pone ambos valores de V en tus lecturas.',

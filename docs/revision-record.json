@@ -4101,7 +4101,18 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "flash-spectrum",
+          "title": "The flash at an eclipse",
+          "kind": "question"
+        },
+        {
+          "id": "planck-floor",
+          "title": "How dark can a line get?",
+          "kind": "question"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

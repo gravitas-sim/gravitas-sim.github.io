@@ -172,10 +172,18 @@ describe('Who Gets Counted: what is missed, and the reach of a limit', () => {
     expect(said(ID, 'count-a-shallow-survey')).toMatch(/fainter than M = 8/);
     expect(tableOf(ID, 'count-a-shallow-survey')).toMatch(/^missed/m);
   });
-  test('reach-of-your-limit prints neither reach row, and the check names the instrument figures', () => {
-    const text = said(ID, 'reach-of-your-limit');
-    expect(text).not.toMatch(/is lost beyond/);
-    expect(said(ID, 'what-the-deep-survey-misses')).toMatch(/is lost beyond/);
+  test.each([
+    'a-survey-counts-what-it-sees',
+    'predict-what-is-missed',
+    'count-a-shallow-survey',
+    'count-a-deep-survey',
+    'what-the-deep-survey-misses',
+    'reach-of-your-limit',
+  ])('%s prints neither reach row, which reach-of-your-limit asks for', sid => {
+    expect(said(ID, sid)).not.toMatch(/is lost beyond/);
+  });
+  test('the reach rows print again after reach-of-your-limit, and its check names the instrument figures', () => {
+    expect(said(ID, 'volume-from-two-limits')).toMatch(/is lost beyond/);
     const ok = stepOf(ID, 'reach-of-your-limit').validate({
       limit: 14,
       sun: 711,
