@@ -129,7 +129,6 @@ const LINES_AND_MOTION = {
       ],
       because:
         'At longer wavelengths: a redshift. A source moving away stretches the waves, and a source moving toward us squeezes them to shorter wavelengths. The next step measures both.',
-      // The whole spectrum lists the dips and no velocity; the zoomed view prints the star's shift, which is what this prediction asks.
       tool: SP({ src: 4, view: 0, line: 0 }),
     },
     {

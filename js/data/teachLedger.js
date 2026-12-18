@@ -58,8 +58,8 @@ export const TEACH_LEDGER = {
     decision: true,
     guidance: {
       quantitative: [
-        'Students work out how many times below the largest k2/Q the model allows the k2/Q that the observed heat needs sits, and by what factor the k2/Q that fits differs across the observed range.',
-        'Los estudiantes calculan cuántas veces por debajo del mayor k2/Q que permite el modelo está el k2/Q que necesita el calor observado, y en qué factor difiere el k2/Q que ajusta a lo largo del rango observado.',
+        "Students work out how many times below the model's largest k2/Q the needed k2/Q lies, and how much the k2/Q that fits varies across the observed heat.",
+        'Los estudiantes calculan cuántas veces por debajo del mayor k2/Q del modelo está el k2/Q necesario, y cuánto varía el k2/Q que ajusta en el calor observado.',
       ],
       advanced: [
         'Students name an observation that could separate the two interiors, and what the formula leaves out.',

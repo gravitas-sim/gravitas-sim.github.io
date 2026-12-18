@@ -331,7 +331,6 @@ const STANDARD_CANDLES = {
       ],
       because:
         'The curve of distance modulus against redshift has a shape and a vertical position. The supernovae fix the shape; the vertical position is the Hubble constant and the calibration, together. To pin it down you need a distance to a few supernova hosts by another route, such as Cepheids, and that is the ladder.',
-      // The readout's own explanation states the answer, so it is held on the step that asks for it.
       tool: DIAGRAM({ ...BASE, calib: 0.1 }, ['how']),
     },
     {

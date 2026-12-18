@@ -69,7 +69,6 @@ const BENDING_LIGHT = {
       type: 'read',
       title: 'A mass turns a ray of light',
       body: `General relativity says that mass curves space, and a ray of light follows the curve: passing a mass, it is turned toward it. The question for this investigation is how far, and what the answer depends on. \n\nThe instrument models one ray of light passing one point mass. It plots the bending against the closest approach on logarithmic axes: the gray line is the Sun, the colored line is the mass you choose, and the dot is the ray. You will predict how the bending changes when you move the ray or change the mass, then measure it, and finish by finding where the model stops being true.`,
-      // The rule stays out of the labels until the predictions that ask how the bending depends on the ray and the mass.
       tool: LB(AWAY, { withhold: ['formula'] }),
     },
     {

@@ -570,10 +570,10 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "31eeb5ecd5253386e24e17a52fdec324c33b477c78399a032848bec08473ce6c",
+      "hash": "c4e583d5e404fcf667285f52a53a39cab0b4565952139a7ba457296dff0a9e0b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (js/data/courses/upper-level-modules.js) against every cell: the summary and teacher guide counted four of the nine 3-D lab guides in the celestial mechanics unit (five introductory, four advanced); both now count nine, the English digests (esOf) are current, and no item, pin, path or version changed (tests/introCourses and tests/changeGuide pass). Corrected the reason."
+        "note": "Read the diff of this change (js/data/courses/upper-level-modules.js) against every cell: the summary and teacher guide counted four of the nine 3-D lab guides in the celestial mechanics unit (five introductory, four advanced); both now count nine, the English digests (esOf) are current, and no item, pin, path or version changed (tests/introCourses and tests/changeGuide pass). Corrected the reason. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -1000,10 +1000,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "bbc5964d5ebb7d2e6331f9d9db149b3f73605ffd21555f2107dba3ecad58056f",
+      "hash": "76ce5be8e2232c4a75b38b8c9af32ab7a16bcec33d9158f092820a1128772642",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (a-lens-passing-by.js, depth/a-lens-passing-by.js and the Spanish) against every cell; ran the-peak-by-hand and a-star-brightens in Chromium before and after the change: the peak row printed 2.183 (the answer) before, and is absent after. Corrected L2, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
+        "note": "Read the diff of this change (a-lens-passing-by.js, depth/a-lens-passing-by.js and the Spanish) against every cell; ran the-peak-by-hand and a-star-brightens in Chromium before and after the change: the peak row printed 2.183 (the answer) before, and is absent after. Corrected L2, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -1587,10 +1587,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ec41c97d47740a7d0a80e8b151b95f386e9c29a8dcb1f609bd280c24f863b14b",
+      "hash": "9d6ad86df3c28ab9a2308a1fe0ec3c1795f77e6c837246d0136254eb196a93ed",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (bending-light.js, depth/bending-light.js and the Spanish) against every cell; ran steps 1, 2, 4, 5, 6 and 15 in Chromium before and after: the label 'Bending of the ray, 4GM/(c² b)' and the closing row printed the rule before the mass prediction, and print without it after. Corrected L3, Q2, the step revisions, the reason and one open item for predict-a-new-body. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps)."
+        "note": "Read the diff of this change (bending-light.js, depth/bending-light.js and the Spanish) against every cell; ran steps 1, 2, 4, 5, 6 and 15 in Chromium before and after: the label 'Bending of the ray, 4GM/(c² b)' and the closing row printed the rule before the mass prediction, and print without it after. Corrected L3, Q2, the step revisions, the reason and one open item for predict-a-new-body. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -2830,10 +2830,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "032a0eea7467b611e919f6bfecfa58efa45f2d889b3c35c1474414987e20c024",
+      "hash": "9ee2f410255318693c191c2fa832fc1e044976ca41be6b787bb4796dab1e59a4",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (einstein-rings-and-arcs.js, depth/einstein-rings-and-arcs.js and the Spanish) against every cell; ran a-lens-makes-a-ring and the-speed-spread in Chromium before and after: the opener printed 0.638 arcsec and 3.09 kpc and the speed step 265 km/s; after, the opener lists the mass and the image count and the speed row is absent. Corrected L2, L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
+        "note": "Read the diff of this change (einstein-rings-and-arcs.js, depth/einstein-rings-and-arcs.js and the Spanish) against every cell; ran a-lens-makes-a-ring and the-speed-spread in Chromium before and after: the opener printed 0.638 arcsec and 3.09 kpc and the speed step 265 km/s; after, the opener lists the mass and the image count and the speed row is absent. Corrected L2, L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -4279,10 +4279,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ea9abccc4a18b36654f737366fe925afae8b2ac12172e4b40988e88327a16d2e",
+      "hash": "7619bfb1408b1d848421dc184d0b9f55ebb331c09dc1f720ba81dabfb26613d1",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -4996,11 +4996,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "dea8f93cc4d5e2d020bfa12f2552dfd913827c87907cdc9e92c8c5e39c82e4af",
+      "hash": "9e0c1f7b22b76043458d522a0c2611b5f323d2fbdebcd7c3ae47b7a4466aa99a",
       "depth_guidance": {
         "quantitative": {
-          "en": "Students work out how many times below the largest k2/Q the model allows the k2/Q that the observed heat needs sits, and by what factor the k2/Q that fits differs across the observed range.",
-          "es": "Los estudiantes calculan cuántas veces por debajo del mayor k2/Q que permite el modelo está el k2/Q que necesita el calor observado, y en qué factor difiere el k2/Q que ajusta a lo largo del rango observado."
+          "en": "Students work out how many times below the model's largest k2/Q the needed k2/Q lies, and how much the k2/Q that fits varies across the observed heat.",
+          "es": "Los estudiantes calculan cuántas veces por debajo del mayor k2/Q del modelo está el k2/Q necesario, y cuánto varía el k2/Q que ajusta en el calor observado."
         },
         "advanced": {
           "en": "Students name an observation that could separate the two interiors, and what the formula leaves out.",
@@ -5009,7 +5009,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps)."
+        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -6062,10 +6062,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "81fa7b17d0374a711608c253556915426877167c811fb8eb06b7113d5912d014",
+      "hash": "500b2178c8cdbbd8da00bf2c5a73874ded212ad3cf9041326f6e5e21b051225d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (lines-and-motion.js and the Spanish) against every cell; ran predict-the-shift in Chromium before and after: on the zoomed view the rows printed 'Measured center 6566.48 ± 0.11 Å', the shift and 85.7 ± 4.8 km/s, and on the whole spectrum they are absent. The placeholder sentence is out of the English, and calcium is 3,935 Å in both languages (the list prints 3,934.8). Corrected L3, the reason and the step revisions. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps)."
+        "note": "Read the diff of this change (lines-and-motion.js and the Spanish) against every cell; ran predict-the-shift in Chromium before and after: on the zoomed view the rows printed 'Measured center 6566.48 ± 0.11 Å', the shift and 85.7 ± 4.8 km/s, and on the whole spectrum they are absent. The placeholder sentence is out of the English, and calcium is 3,935 Å in both languages (the list prints 3,934.8). Corrected L3, the reason and the step revisions. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -9402,10 +9402,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "9e339313259df78027b22baea6385fd6001e9cde3d9f00332ec437d4bbf4caf2",
+      "hash": "769c7a065d6c4f28f391b95fb653f4e52623fd767e1ee2090cfc3b5ecf2deaf8",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (standard-candles.js, depth/standard-candles.js and the Spanish) against every cell; ran the-distance-factor and the-degeneracy in Chromium before and after: 'How to read it' (the degeneracy, stated) printed on both and is absent after. The opener now counts three steps to the calibration control (it is first changed at a-calibration-shift, the fourth step). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps)."
+        "note": "Read the diff of this change (standard-candles.js, depth/standard-candles.js and the Spanish) against every cell; ran the-distance-factor and the-degeneracy in Chromium before and after: 'How to read it' (the degeneracy, stated) printed on both and is absent after. The opener now counts three steps to the calibration control (it is first changed at a-calibration-shift, the fourth step). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -9681,10 +9681,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ddc3104e0bb4fee80a71fb725cc9df0020afda1f81cf3129591d99d904fe1e77",
+      "hash": "01f6c82b0c37c5fdf798df72d11df4716394be00fca631ae3d25f024be281fff",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (the-completeness-curve.js, depth/the-completeness-curve.js) against every cell; the corrected row of the third preset's last bin prints 0.77 ± 0.46 (0.7749) in Chromium and the message said 0.78; the English bootstrap step now carries the sentence the Spanish had, and the Spanish text is confirmed unchanged. Corrected Q5, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
+        "note": "Read the diff of this change (the-completeness-curve.js, depth/the-completeness-curve.js and the Spanish of the bootstrap step) against every cell; the corrected row of the third preset's last bin prints 0.77 ± 0.46 (0.7749) in Chromium and the message said 0.78; the English bootstrap step now carries the sentence the Spanish had, and both say the interval is a stated result of the lab. Corrected Q5, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
       }
     },
     {
@@ -9791,10 +9791,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "8ccba74fa10e7c1740e89fd404858637f60e7c20f405ab35c65a4e6de2dd0438",
+      "hash": "48e0a8515cdf1eaf682f1d6738417d5f2735aba4ec6708c1276d75dbc9cd41d2",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (the-expanding-universe.js, depth/the-expanding-universe.js, js/i18n/en.cosmology.js and es.cosmology.js) against every cell; ran hubbles-slope in Chromium before and after: the row 'How to read it' printed 'Far supernovae lie below a straight line', the answer of predict-the-trend, and is absent after; the Hubble's-table sentence now says six times and 424, as the step's message does (424 / 70 = 6.06). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps)."
+        "note": "Read the diff of this change (the-expanding-universe.js, depth/the-expanding-universe.js, js/i18n/en.cosmology.js and es.cosmology.js) against every cell; ran hubbles-slope in Chromium before and after: the row 'How to read it' printed 'Far supernovae lie below a straight line', the answer of predict-the-trend, and is absent after; the Hubble's-table sentence now says six times and 424, as the step's message does (424 / 70 = 6.06). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -9996,10 +9996,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c32c5a4080f6b1b07297f84db609f8fa7c9dba3f7a5f1967d4318524b88a93c5",
+      "hash": "d6cd54f9596c8b37a201dc864c93e47be53b635e9fc3da5b74f5d0c84e69310c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -11578,7 +11578,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "7bd48e40fd38fc2768c4049b5f3df974e4f4365a4498cb83ea436a8fc274258a",
+      "hash": "89d7b3a4c6b5cb91de1c07377238e6fb43bd47778731c6872567170695130834",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
@@ -11591,7 +11591,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps)."
+        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
       }
     },
     {
@@ -12444,10 +12444,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "68cc33a1a1267622ee3196a8c0a0f821645f5a406d155a781c332b949888fa68",
+      "hash": "d30766235fd5ae43a93960e126c86411623a987ac9a5421e7d302e9393d567fb",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: js/data/investigations/satellite-sequence.js and depth/satellite-sequence.js changed only in the steps of ios-fire and tides-that-move-the-moon (and the Spanish header of the file, which now says where the check messages are translated); no step of weighing-jupiter changed. Corrected the sentence about the header."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written."
       }
     },
     {

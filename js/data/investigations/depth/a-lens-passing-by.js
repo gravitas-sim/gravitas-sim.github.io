@@ -138,7 +138,6 @@ export default {
         close: 'Close. √4.25 is 2.062.',
         off: 'A = (0.25 + 2) ÷ (0.5 × √(0.25 + 4)).',
       },
-      // The row that prints the magnification is held: the step asks the student to work it out first.
       tool: LM({ ...TYPICAL, u0: 0.5 }, { withhold: ['peak'] }),
     },
     {

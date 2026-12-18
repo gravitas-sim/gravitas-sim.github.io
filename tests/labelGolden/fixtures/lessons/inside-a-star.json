@@ -85,7 +85,7 @@
     "validate": {"calls":232,"distinct":2,"digest":"ca2654fa252e766f","samples":[null,{"level":"error","message":"Set “Polytropic index n” to 3, the mass to 1 and the radius to 1, then read “Central density” and “Central temperature, in millions of kelvin”."}]}
    },
    "half-the-mass": {
-    "validate": {"calls":232,"distinct":2,"digest":"5e9390ad366e74b6","samples":[null,{"level":"error","message":"Keep n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"7b846513bb72e891","samples":[null,{"level":"error","message":"Set n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”."}]}
    },
    "choose-the-settings": {
     "validate": {"calls":242,"distinct":3,"digest":"319874c675a71ca9","samples":[null,{"level":"warn","message":"The temperature in row 1 does not belong to the mass and radius beside it. Set the sliders to that mass and radius, read “Central temperature, in millions of kelvin”, and enter it again."},{"level":"error","message":"Masses, radii and temperatures are positive numbers."}]}

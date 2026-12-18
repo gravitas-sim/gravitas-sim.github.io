@@ -319,9 +319,8 @@ export const TIDES_DEEPER = {
              α m R&sup2; the Moon&rsquo;s moment of inertia (α = 0.393) and N =
              (3/2)(k2/Q) G M&sup2; R&sup5; / a&sup6; the torque. For the Moon (k2 = 0.024, Q =
              100, radius 1,737.4 km) at 384,400 km, from a spin of one turn in ten hours, work
-             out the time. Use G = 6.674 &times; 10<sup>&minus;11</sup> m<sup>3</sup> kg<sup>&minus;1</sup>
-             s<sup>&minus;2</sup>, the Earth&rsquo;s mass M = 5.972 &times; 10<sup>24</sup> kg and the
-             Moon&rsquo;s mass m = 7.342 &times; 10<sup>22</sup> kg.`,
+             out the time. Use G = 6.674 × 10⁻¹¹ N m² kg⁻², the Earth’s mass M = 5.972 × 10²⁴ kg and the
+             Moon’s mass m = 7.342 × 10²² kg.`,
       prompt: 'What is the time to lock the Moon, in units of 10⁸ years?',
       unit: '',
       answer: 1.15,

@@ -89,14 +89,13 @@ export default {
         'σ = c √(θ_E D_s ÷ (4π D_ls)), with θ_E in radians and D_s ÷ D_ls = 2.',
       ],
       worked:
-        'σ = 299,792 × √(4.848 × 10⁻⁶ × 2 ÷ (4π)) = 299,792 × 8.78 × 10⁻⁴ = 263 km/s: a typical speed spread for a massive elliptical galaxy, which is why such galaxies are the common lenses. The instrument lists the speed spread for its own ring in the steps after this one.',
+        'σ = 299,792 × √(4.848 × 10⁻⁶ × 2 ÷ (4π)) = 299,792 × 8.78 × 10⁻⁴ = 263 km/s: a typical speed spread for a massive elliptical galaxy, which is why such galaxies are the common lenses. The instrument lists the speed spread for its own ring in later steps.',
       feedback: {
         close: 'Close. The ratio D_s ÷ D_ls is 2, and θ_E is in radians.',
         'wrong-order-of-magnitude':
           'A power of ten out: the speed spread of a galaxy is a few hundred kilometers per second.',
         off: 'σ = c √(θ_E ÷ (4π × 0.5)), with θ_E = 4.848 × 10⁻⁶.',
       },
-      // The speed-spread row would print the answer, so it is held.
       tool: LP({ ...GALAXY, kind: 1, logM: 11.4 }, { withhold: ['sigma'] }),
     },
   ],
