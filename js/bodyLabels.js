@@ -46,14 +46,15 @@ function cssWidth(canvas) {
   return cssW ?? canvas.clientWidth;
 }
 
-// Page chrome that lies over the canvas at phone width (by id), in CSS pixels
-// of the canvas; labels keep off it. Measured a few times a second.
+// Page chrome that lies over the canvas at phone width (by selector), in CSS
+// pixels of the canvas; labels keep off it. Measured a few times a second.
 const PAGE_CHROME = [
-  'overlay',
-  'attribution',
-  'tutorialBtn',
-  'timelineBar',
-  'mobileMenuToggle',
+  '#overlay',
+  '#attribution',
+  '#tutorialBtn',
+  '#timelineBar',
+  '#mobileMenuToggle',
+  '.mobile-menu-label',
 ];
 let pageClear = [];
 let pageMeasured = -1e9;
@@ -64,8 +65,8 @@ function measurePage(canvas) {
   pageClear = [];
   const at = canvas.getBoundingClientRect?.();
   if (canvas.id !== 'simulationCanvas' || !at || at.width >= 560) return;
-  for (const id of PAGE_CHROME) {
-    const el = document.getElementById(id);
+  for (const selector of PAGE_CHROME) {
+    const el = document.querySelector(selector);
     if (!el || el.hidden || el.checkVisibility?.() === false) continue;
     const r = el.getBoundingClientRect();
     if (r.width > 0 && r.height > 0)
