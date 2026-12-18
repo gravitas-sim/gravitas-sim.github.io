@@ -70,7 +70,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
   steps: [
     {
       sid: 'a-position-with-an-error-bar',
-      after: 'the-standard-error',
+      after: 'reveal-the-truth',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -90,7 +90,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       maxUncertainty: 0.8,
       hints: ['Write the mean, then ±, then the standard error of x.'],
       because:
-        'The mean is 31.10 pixels and its standard error 0.36, so the position is 31.10 ± 0.36 pixels: a range that sits around the marks and, as the next steps show, around the truth.',
+        'The mean is 31.10 pixels and its standard error 0.36, so the position is 31.10 ± 0.36 pixels: a range that sits around the marks and, as the true position you read showed, around the truth.',
       tool: FM({ n: 5, blur: 4 }),
     },
     {
