@@ -169,19 +169,19 @@ The work plan for the next catalog builders. `npm run ledger:check` stays green 
 
 ## Browser re-walk owed
 
-Rows that said `walk: VERIFIED` over steps that changed afterwards. The ledger text now says what the walk covered and that the steps changed since; the browser walk of these lessons (desktop and phone width, English and Spanish) is a separate item and is NOT RUN here.
+Rows that said `walk: VERIFIED` over steps that changed afterwards. The ledger text now says what the walk covered and that the steps changed since; the browser walk of these lessons was run on 2026-12-18 in English at desktop (1440x900) and phone (Pixel 7 profile) width with `e2e/authorWalk.spec.js`, one lesson at a time, and every walked lesson passed at both widths. The walk has no Spanish mode, so the Spanish walk and the keyboard and screen reader passes are still NOT RUN and the rows stay `NOT VERIFIED`. Each walked row's re-read note says what was seen at its opening step.
 
-- `a-lens-passing-by`: re-walk owed; steps changed since the walk: two-masses-one-crossing-time, read-both-fits, the-truth-of-the-event
-- `bending-light`: re-walk owed; steps changed since the walk: predict-the-far-ray, predict-ten-times-the-mass, what-1919-showed, read-the-slope, where-the-rays-cross
-- `einstein-rings-and-arcs`: re-walk owed; steps changed since the walk: find-the-lens, predict-the-ring, a-star-ring, a-galaxy-ring
+- `a-lens-passing-by`: re-walk owed; steps changed since the walk: two-masses-one-crossing-time, read-both-fits, the-truth-of-the-event; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
+- `bending-light`: re-walk owed; steps changed since the walk: predict-the-far-ray, predict-ten-times-the-mass, what-1919-showed, read-the-slope, where-the-rays-cross; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
+- `einstein-rings-and-arcs`: re-walk owed; steps changed since the walk: find-the-lens, predict-the-ring, a-star-ring, a-galaxy-ring; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
 - `how-far-and-how-sure`: no re-walk owed: the walked steps did not change in substance; the walk stays VERIFIED
-- `how-many-earths`: re-walk owed; steps changed since the walk: read-the-efficiency, how-many-it-lists, what-you-can-now-say, read-a-rate
-- `ios-fire`: re-walk owed; steps changed since the walk: a-moon-that-melts, what-heat-is
+- `how-many-earths`: re-walk owed; steps changed since the walk: read-the-efficiency, how-many-it-lists, what-you-can-now-say, read-a-rate; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
+- `ios-fire`: re-walk owed; steps changed since the walk: a-moon-that-melts, what-heat-is; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
 - `lagrange-points`: no re-walk owed: the walked steps did not change in substance; the walk stays VERIFIED
 - `measuring-the-moon`: no re-walk owed: the walked steps did not change in substance; the walk stays VERIFIED
 - `planning-a-transit-campaign`: no re-walk owed: the walked steps did not change in substance; the walk stays VERIFIED
-- `tides-that-move-the-moon`: re-walk owed; steps changed since the walk: the-bulge-ahead, what-the-model-leaves-out
-- `what-gaia-does-not-see`: re-walk owed; steps changed since the walk: cuts-overlap, which-way-it-pushes, the-zero-point-under-cuts, the-velocity-scatter, answer-a-colleague, far-stars-need-to-be-bright, the-diagram-changes-shape, what-the-pack-already-cut, a-pack-that-gives-no-distance, say-what-the-sample-is
+- `tides-that-move-the-moon`: re-walk owed; steps changed since the walk: the-bulge-ahead, what-the-model-leaves-out; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
+- `what-gaia-does-not-see`: re-walk owed; steps changed since the walk: cuts-overlap, which-way-it-pushes, the-zero-point-under-cuts, the-velocity-scatter, answer-a-colleague, far-stars-need-to-be-bright, the-diagram-changes-shape, what-the-pack-already-cut, a-pack-that-gives-no-distance, say-what-the-sample-is; walked 2026-12-18 en desktop and phone: passed, Spanish not walked
 
 ## Cells found false or out of date while writing the reasons (not fixed here)
 
