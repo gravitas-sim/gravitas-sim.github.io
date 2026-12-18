@@ -12415,7 +12415,7 @@
       "questions": {
         "Q1": "The student finds, with a synthetic frame they set, which aperture first shows the pair as two (a dip), and how much exposure a faint star needs at three apertures; a paragraph could not show the dip appear or the exposure fall.",
         "Q2": "The pair, its aperture and what to read are named on the first screen; the prediction steps say the controls are closed until the answer is committed and the next step says which control to set and which row to read.",
-        "Q3": "The scene, the profile plot, the rows and the prose name the same pair (1.0 arcsecond), the same seeing (0.6 arcseconds) and the same two widths, kept apart (computed Rayleigh separation, measured FWHM).",
+        "Q3": "The scene, the profile plot, the rows and the prose name the same pair (1.0 arcsecond), the same seeing (0.6 arcseconds) and the same two widths, kept apart (computed Rayleigh separation, measured FWHM). At the quantitative depth measure-the-width takes the measured FWHM at 20 cm and 0.6 arcsecond of seeing as 0.767 within 0.01 and its uncertainty as 0.002 to 0.005; the panel row reads 0.7670 ± 0.0033 arcsec (the readout run in node at v4 8db4b001e, printed at the precision the uncertainty sets since #1041), so the field cues 0.767 and 0.0033 and the accepted ranges agree with it.",
         "Q4": "Which aperture to predict from the pair alone, which aperture and exposure to read at, and whether the student’s own Rayleigh separation matches the panel’s; each can be made badly (the wrong aperture, a missing 1.22, an unconverted unit), and the tool names the unit slip.",
         "Q5": "Quantitative separates the measured width from the computed one and has the student compare a hand value with the panel’s; advanced keeps the seeing floor, space and the crossover aperture (11.7 cm at 1 arcsecond of seeing, from the lesson’s own formula 1.029 wavelength over seeing, recomputed in tests/telescopeLessons.test.js)."
       },
@@ -12429,7 +12429,7 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The lesson's steps are in telescope-sequence.js. The panel's controls are now closed on the first view and on both prediction steps, smallest-aperture-predict and faint-star-predict, until the answer is committed; the first view is a 40 cm telescope (it was 10 cm), and a-pair-of-stars says so. The hints no longer say \"Try the apertures in turn\" or \"Light collected is area times time\"; faint-appears says the exposures on offer are discrete, so the times are not exactly in proportion to the area. In the deeper steps rayleigh-by-hand became rayleigh-yours-then-panel: the student works out 1.22 × 700 nm ÷ 0.60 m by hand (0.2935 arcsec, within 0.01), then takes the panel's row (0.29, within 0.006), with messages for a wrong panel setting and a unit slip. measure-the-width now takes 0.767 within 0.01 (was 0.03) and an uncertainty of 0.002 to 0.005 (was any value up to 0.03), and refuses a zero. The one-Sun stage is removed; the Spanish follows.",
+      "reason": "The lesson's steps are in telescope-sequence.js. The panel's controls are now closed on the first view and on both prediction steps, smallest-aperture-predict and faint-star-predict, until the answer is committed; the first view is a 40 cm telescope (it was 10 cm), and a-pair-of-stars says so. The hints no longer say \"Try the apertures in turn\" or \"Light collected is area times time\"; faint-appears says the exposures on offer are discrete, so the times are not exactly in proportion to the area. In the deeper steps rayleigh-by-hand became rayleigh-yours-then-panel: the student works out 1.22 × 700 nm ÷ 0.60 m by hand (0.2935 arcsec, within 0.01), then takes the panel's row (0.29, within 0.006), with messages for a wrong panel setting and a unit slip. measure-the-width now takes 0.767 within 0.01 (was 0.03) and an uncertainty of 0.002 to 0.005 (was any value up to 0.03), and refuses a zero. The one-Sun stage is removed; the Spanish follows. Re-read at v4 8db4b001e against the step definitions, the panel’s readout run in node and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1041 changed this lesson (measure-the-width, which the reason above already described; it is the width step, not the Rayleigh step). Q3 and a step revision for measure-the-width are added; the other cells were read against the steps and hold. The walk column stays NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "rayleigh-by-hand",
@@ -12450,6 +12450,10 @@
         {
           "sid": "a-pair-of-stars",
           "change": "REWORDED in place: says the first view is a 40 cm telescope with the controls fixed."
+        },
+        {
+          "sid": "measure-the-width",
+          "change": "REVISED (#1041): the accepted width is 0.767 within 0.01 (it was within 0.03) and the accepted uncertainty is 0.002 to 0.005 (it was anything from zero to 0.03); a right width with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the field cues became 0.767 and 0.0033; the panel row now prints the width and its uncertainty at the precision the uncertainty sets (English and Spanish). The task and the readings it asks for are unchanged. The message names zero whatever the wrong uncertainty is, which is recorded as a defect in the pull request, not repaired here."
         }
       ],
       "walk": "NOT VERIFIED",
@@ -12457,7 +12461,7 @@
       "hash": "dfeac563108659f56921ee8d97981c051cd07ccfb0ee024817d3235d21a27920",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of telescope-sequence.js and the Spanish loader for the reason text; Q and leak cells skimmed."
+        "note": "Read the lesson at v4 8db4b001e (telescope-sequence.js, the panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in measure-the-width (width within 0.01, uncertainty 0.002 to 0.005, a right width with a bad uncertainty refused), which the panel row 0.7670 plus or minus 0.0033 agrees with; the reason already described it, so Q3 and a step revision are added; the other cells hold; the refusal message names zero for any bad uncertainty, listed as a defect; walk stays NOT VERIFIED."
       }
     },
     {
