@@ -12592,14 +12592,14 @@
       "open_items": [],
       "questions": {
         "Q1": "Yes: the student predicts how many stars a limit removes, adds a cut, reads the cluster's distance with and without it and sees whether the shift is larger than its interval; a paragraph could not show a distance moving because of which stars were kept.",
-        "Q2": "The canvas is quiet, so only the sample panel is on screen; it opens with no cut where the step asks the student to add one, and each step names the control and the lines to read.",
+        "Q2": "The canvas is quiet, so only the sample panel is on screen; at the core it opens with no cut where the step asks the student to add one (the deeper step cuts-overlap is the exception, see L2), and each step names the control and the lines to read.",
         "Q3": "The diagram, the counts, the distance line and the prose are one sample under one set of cuts; the numbers are recomputed in tests/gaiaLessons.test.js and the shift is judged against the intervals the student read.",
         "Q4": "The student decides how many stars a limit removes, which way a parallax-over-error cut moves the distance, and whether the shift is larger than the interval; a shift judged without the interval, two equal readings and the nearer-cluster idea each have authored feedback.",
         "Q5": "Met by the deeper steps: overlap of cuts, the direction of a cut's push, the zero point under cuts, completeness in distance, the diagram's shape and the dataset's own cut; the two advanced steps that cite figures not shown here now say so."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "FIXED: two quantitative steps explained which way a cut moves the distance before will-the-distance-move asked it; they now follow the-distance-moves (D-R4-REPAIR-05-01). Before: HOLDS: commit-to-a-cut, read-what-is-left, will-the-distance-move and the-distance-before-and-after open the panel with no cut (`tool.start`); the step's `values` stay the state its check reads.",
+        "L2": "FIXED: two quantitative steps explained which way a cut moves the distance before will-the-distance-move asked it; they now follow the-distance-moves (D-R4-REPAIR-05-01). Re-read at v4 8db4b001e: the order holds (since #1050 cuts-overlap, with the nine steps chained after it, is laid after the-distance-moves, so no quantitative or advanced step sits before will-the-distance-move; read from the `after` chain in js/data/investigations/gaia-sequence.js). DOES NOT HOLD for one deeper step: cuts-overlap tells the student to “switch on all three cuts” but has no `tool.start`, so it opens with G below 16, parallax over error at least 5 and RUWE below 1.1 already on, and the panel’s “Cuts on” row already prints the two numbers the step asks for (189 removed by parallax over error alone, 5 of those the earlier cuts left; run in node with the step’s values at v4 8db4b001e). Before: HOLDS: commit-to-a-cut, read-what-is-left, will-the-distance-move and the-distance-before-and-after open the panel with no cut (`tool.start`); the step's `values` stay the state its check reads.",
         "L3": "HOLDS: commit-to-a-cut no longer says most stars are faint (the hint carries the shape of the counts only after the commitment); will-the-distance-move asks before the readings.",
         "L4": "HOLDS: the-distance-moves and which-way-it-pushes no longer print the distances, intervals or mean parallaxes; the student reads them.",
         "L5": "HOLDS: the instrument descriptions print only the panel's rows; docs/lesson-acceptance.json records leakFree for the lesson."
@@ -12611,7 +12611,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED (D-R4-399-02): a-cut-on-parallax-over-error retired into will-the-distance-move (a held prediction, revealed at the readings) and the-distance-before-and-after (four typed readings, no cut and parallax over error at least 10); the-distance-moves judges the shift from those readings and prints no distances. commit-to-a-cut and read-what-is-left open with no cut; the canvas is quiet; core is 9 steps. The ledger recorded VERIFIED at 5472a99f3 (2026-12-10) without saying which depths were walked. After it, cuts-overlap and the nine steps chained after it (which-way-it-pushes to say-what-the-sample-is) were moved to follow the-distance-moves instead of read-what-is-left (D-R4-REPAIR-05-01), so none sits before will-the-distance-move; the two advanced 'not shown' steps now say investigation, not lesson; the checks are answered in Spanish. The deeper order the walk saw no longer exists: a re-walk is owed.",
+      "reason": "FOCUSED (D-R4-399-02): a-cut-on-parallax-over-error retired into will-the-distance-move (a held prediction, revealed at the readings) and the-distance-before-and-after (four typed readings, no cut and parallax over error at least 10); the-distance-moves judges the shift from those readings and prints no distances. commit-to-a-cut and read-what-is-left open with no cut; the canvas is quiet; core is 9 steps. The ledger recorded VERIFIED at 5472a99f3 (2026-12-10) without saying which depths were walked. After it, cuts-overlap and the nine steps chained after it (which-way-it-pushes to say-what-the-sample-is) were moved to follow the-distance-moves instead of read-what-is-left (D-R4-REPAIR-05-01), so none sits before will-the-distance-move; the two advanced 'not shown' steps now say investigation, not lesson; the checks are answered in Spanish. The deeper order the walk saw no longer exists: a re-walk is owed. Re-read at v4 8db4b001e against the step definitions, the sample panel’s readout run in node and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1050 changed this lesson (the `after` of cuts-overlap, which the reason above already described); the order was checked from the `after` chain. Found on the read and not repaired: cuts-overlap opens on its own answer (L2). Q2, L2 and the step revision are corrected. The deeper order the walk saw no longer exists, and no walk is claimed over it: the walk column stays NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "a-cut-on-parallax-over-error",
@@ -12647,7 +12647,7 @@
         },
         {
           "sid": "cuts-overlap",
-          "change": "REWORDED in place (cuts-overlap and the steps laid after it): the deeper steps now follow the-distance-moves instead of read-what-is-left, so no deeper step (which-way-it-pushes, answer-a-colleague) sits before will-the-distance-move at the quantitative or advanced depth. Order only: no id, text or answer changed."
+          "change": "REWORDED in place (cuts-overlap and the steps laid after it): the deeper steps now follow the-distance-moves instead of read-what-is-left (#1050: `after` of cuts-overlap changed, and the nine steps from which-way-it-pushes to say-what-the-sample-is chain from it), so no deeper step (which-way-it-pushes, answer-a-colleague) sits before will-the-distance-move at the quantitative or advanced depth. Order only: no id, text or answer changed."
         }
       ],
       "walk": "NOT VERIFIED",
@@ -12655,7 +12655,7 @@
       "hash": "692ae8c19c96a8fa617e722a140fb9bd822406369bbaff144a5c97652a8cda4e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of the retired-maps and held-leftovers change to the files this lesson shares (gaia-sequence.js): the retired map of How Far, and How Sure? moved from its deeper-steps entry to the lesson, with the same id, successor, release and text in both languages. No step, answer or text of this lesson changed."
+        "note": "Read the lesson at v4 8db4b001e (gaia-sequence.js after chain: cuts-overlap and nine steps after it, the sample panel readout run in node with the step values) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, moving cuts-overlap and the steps chained after it to follow the-distance-moves, which the reason already described and the after chain confirms; Q2, L2 and the step revision are corrected, and cuts-overlap is found to open on the 189 and 5 it asks for (not repaired); walk stays NOT VERIFIED."
       }
     },
     {
