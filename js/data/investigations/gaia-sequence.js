@@ -1151,8 +1151,6 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
   steps: [
     {
       sid: 'cuts-overlap',
-      // After the core prediction of the distance and its answer, not before: the deeper steps
-      // that follow read and explain which way a cut moves the distance.
       after: 'the-distance-moves',
       depth: 'quantitative',
       type: 'measure',
