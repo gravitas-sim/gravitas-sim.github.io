@@ -44,25 +44,18 @@ const near = (x, target, tolerance) =>
 // (js/craterWidgets.js); every expected value is recomputed in
 // tests/craterLessons.test.js.
 // -----------------------------------------------------------------------------
-// `extra` is a step's `start`: the state it opens in, when that is not the state it asks for.
-const CRG = (values = {}, hide = [], extra = {}) => ({
-  id: 'crater-regions',
-  values,
-  hide,
-  ...extra,
-});
-const CSF = (values = {}, hide = [], extra = {}) => ({
-  id: 'crater-sfd',
-  values,
-  hide,
-  ...extra,
-});
-const CBD = (values = {}, hide = [], extra = {}) => ({
-  id: 'crater-budget',
-  values,
-  hide,
-  ...extra,
-});
+// `start` is where a step opens, when that is not the state it asks for.
+const tool =
+  id =>
+  (values = {}, hide = [], start = null) => ({
+    id,
+    values,
+    hide,
+    ...(start ? { start } : {}),
+  });
+const CRG = tool('crater-regions');
+const CSF = tool('crater-sfd');
+const CBD = tool('crater-budget');
 
 export const WHICH_SURFACE_IS_OLDER_DEEPER = {
   id: 'which-surface-is-older',
@@ -94,9 +87,7 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
             'Choose the Moon, set “Count craters at least” to 50 km and read the number of craters in the mare and the upper end of the interval of the density ratio.',
         };
       },
-      tool: CRG({ pair: 0, view: 1, dmin: 50, circles: 1 }, [], {
-        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
-      }),
+      tool: CRG({ pair: 0, view: 1, dmin: 50, circles: 1 }, [], { dmin: 30 }),
     },
     {
       sid: 'below-the-limit',
@@ -164,7 +155,8 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
         };
       },
       tool: CRG({ pair: 1, view: 0, dmin: 60, circles: 1 }, [], {
-        start: { pair: 1, view: 0, dmin: 20, circles: 1 },
+        pair: 1,
+        dmin: 20,
       }),
     },
     {
@@ -194,9 +186,7 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
             'Choose the Moon, set “Count craters at least” to 100 km and read the number of craters in the highland and the lower end of the ratio’s interval.',
         };
       },
-      tool: CRG({ pair: 0, view: 0, dmin: 100, circles: 1 }, [], {
-        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
-      }),
+      tool: CRG({ pair: 0, view: 0, dmin: 100, circles: 1 }, [], { dmin: 30 }),
     },
   ],
 };
@@ -231,9 +221,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
             'Choose the lunar highland (0), set “Fit craters at least” to 60 km and read the number of craters in the fit and the upper end of the interval.',
         };
       },
-      tool: CSF({ region: 0, dmin: 60, miss: 0 }, ['miss'], {
-        start: { region: 0, dmin: 30, miss: 0 },
-      }),
+      tool: CSF({ region: 0, dmin: 60, miss: 0 }, ['miss'], { dmin: 30 }),
     },
     {
       sid: 'unbiased-form',
@@ -259,9 +247,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
             'Choose the lunar mare (1), set “Fit craters at least” to 30 km and read “Index, unbiased form”.',
         };
       },
-      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
-        start: { region: 0, dmin: 50, miss: 0 },
-      }),
+      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], { dmin: 50 }),
     },
     {
       sid: 'why-not-a-line',
@@ -369,7 +355,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Set “Rim point, distance from the center” to 5 px, leave the rest as it is, and read the diameter and “Uncertainty from placing the circle”.',
         };
       },
-      tool: CBD({ r: 5 }, ['dmin', 'catalog'], { start: { r: 25 } }),
+      tool: CBD({ r: 5 }, ['dmin', 'catalog'], { r: 25 }),
     },
     {
       sid: 'coin-toss',
@@ -403,7 +389,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Leave the circle at its start, set “Counting craters at least” to 110 km and read “Chance it is at least 110 km across”.',
         };
       },
-      tool: CBD({ dmin: 110 }, ['catalog'], { start: { dmin: 80 } }),
+      tool: CBD({ dmin: 110 }, ['catalog'], { dmin: 80 }),
     },
     {
       sid: 'which-improvement',
@@ -465,7 +451,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
             'Switch “The catalog’s circles” on and read “The catalog’s crater under your center”.',
         };
       },
-      tool: CBD({ catalog: 1 }, ['dmin'], { start: { catalog: 0 } }),
+      tool: CBD({ catalog: 1 }, ['dmin'], { catalog: 0 }),
     },
   ],
 };
