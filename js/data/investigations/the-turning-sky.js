@@ -55,6 +55,22 @@ const THE_TURNING_SKY = {
         es: 'Predecir cuánto antes o después sale mañana por la noche la misma estrella (unos cuatro minutos antes).',
       },
     },
+    'sidereal-day': {
+      to: 'shift-against-the-year',
+      release: '3.1',
+      was: {
+        en: 'In a year of 365.2422 days the Earth turns 366.2422 times against the stars; with a solar day of 1,440 minutes, how many minutes shorter than a solar day is a sidereal day?',
+        es: 'En un año de 365,2422 días la Tierra gira 366,2422 veces respecto de las estrellas; con un día solar de 1.440 minutos, ¿cuántos minutos más corto que un día solar es un día sidéreo?',
+      },
+    },
+    'time-above-the-horizon': {
+      to: 'sort-the-stars',
+      release: '3.1',
+      was: {
+        en: 'With Arcturus selected at latitude 40°, find from its rising and setting times how long it is above the horizon.',
+        es: 'Con Arcturus seleccionada a latitud 40°, hallar a partir de sus horas de salida y puesta cuánto tiempo está sobre el horizonte.',
+      },
+    },
   },
   objectives: [
     'Say what horizon coordinates and equatorial coordinates each describe, and which one a star keeps',

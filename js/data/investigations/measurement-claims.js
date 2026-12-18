@@ -1046,6 +1046,16 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
   tags: ['observing'],
   lock: { placement: true, inspector: true },
   canvas: 'quiet',
+  retired: {
+    'the-95-percent-bound-by-hand': {
+      to: 'the-99-percent-bound-by-hand',
+      release: '3.1',
+      was: {
+        en: 'Work out the smallest mass inside a 95 percent two-sided range by hand, 0.85 − 1.96 × 0.06 = 0.732, the value the profile’s own rise of 3.84 had already given.',
+        es: 'Calcular a mano la masa más pequeña dentro de un intervalo bilateral del 95 por ciento, 0,85 − 1,96 × 0,06 = 0,732, el valor que ya había dado la subida de 3,84 del perfil.',
+      },
+    },
+  },
   objectives: [
     'Say what a profile is: the best fit left when one parameter is held at each trial value',
     'Find that data which fix only a product of two parameters give a lower bound on one of them and no upper bound',

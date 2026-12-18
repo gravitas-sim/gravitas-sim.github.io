@@ -35,6 +35,14 @@ const WANDERERS_ON_THE_SKY = {
         es: 'Recorre los días 100 a 112 y halla el día en que el cambio de longitud es más negativo: Marte moviéndose hacia el oeste más deprisa. Lee su elongación, el ángulo respecto del Sol, ese día.',
       },
     },
+    'synodic-period': {
+      to: 'jupiter-loop-gap',
+      release: '3.1',
+      was: {
+        en: 'Earth gains on Mars once per synodic period S, with 1/S = 1/P(Earth) − 1/P(Mars). The orbital periods are 365.256 and 686.98 days. What is the synodic period of Mars?',
+        es: 'La Tierra gana una vuelta a Marte una vez por periodo sinódico S, con 1/S = 1/P(Tierra) − 1/P(Marte). Los periodos orbitales son 365,256 y 686,98 días. ¿Cuál es el periodo sinódico de Marte?',
+      },
+    },
   },
   objectives: [
     'Measure the start, end and length of a retrograde loop on the sky',

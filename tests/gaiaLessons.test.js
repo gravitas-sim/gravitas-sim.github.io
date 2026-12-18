@@ -347,7 +347,7 @@ describe('the paths a student meets', () => {
     }
   });
   test('the two retired steps name their successors, in both languages', () => {
-    const was = FAR_DEEP.retired['where-the-threshold-falls'];
+    const was = FAR.retired['where-the-threshold-falls'];
     expect(was.to).toBe('find-the-error-that-ends-the-distance');
     expect(was.was.en).toBeTruthy();
     expect(was.was.es).toBeTruthy();

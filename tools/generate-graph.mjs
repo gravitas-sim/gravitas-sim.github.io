@@ -327,7 +327,7 @@ export const GRAPH = Object.freeze([
     ],
     after: ['manifest', 'registries', 'library'],
     notes:
-      "The status columns are hand-written inside the JSON and kept on regenerate: resolve a conflict by taking both sides' status fields and regenerating, never by taking a side of the derived ones. A closed row's hash is re-recorded with `node tools/catalog-ledger.mjs --record <row id>`.",
+      "The status columns are hand-written inside the JSON and kept on regenerate: resolve a conflict by taking both sides' status fields and regenerating, never by taking a side of the derived ones. A closed row whose files changed goes back to green by a change to its written text and `node tools/catalog-ledger.mjs --record <row id>`, or by a re-read stamp: `node tools/catalog-ledger.mjs --reread <row id> --note '<what was read>'`. A hash recorded alone is refused.",
   },
   {
     // Roadmap IV Prompt 453: the surface ledger, one row per published surface

@@ -38,6 +38,32 @@ const LEAVITTS_LAW = {
   tags: ['observing', 'stars', 'galaxies'],
   lock: { placement: true, inspector: true },
   canvas: 'quiet',
+  retired: {
+    'a-cepheid-at-thirty-days': {
+      to: 'a-period-of-your-own',
+      release: '3.1',
+      was: {
+        en: 'With the line m = a + b (log₁₀ P − 1), a = 12.60 and b = −3.29, work out the Wesenheit magnitude the line gives a Cepheid of 30 days.',
+        es: 'Con la recta m = a + b (log₁₀ P − 1), a = 12,60 y b = −3,29, calcular la magnitud Wesenheit que da la recta a una cefeida de 30 días.',
+      },
+    },
+    'one-star-in-distance': {
+      to: 'your-miss-in-distance',
+      release: '3.1',
+      was: {
+        en: 'A Cepheid lies one scatter, 0.089 magnitudes, off the line. Turn that into the fractional error in distance, in percent.',
+        es: 'Una cefeida está a una dispersión, 0,089 magnitudes, de la recta. Convertirlo en el error fraccionario de la distancia, en porcentaje.',
+      },
+    },
+    'the-brightness-ratio': {
+      to: 'the-tenfold-step',
+      release: '3.1',
+      was: {
+        en: 'Use the slope of 3.29 magnitudes per dex to find how many times brighter a 100-day Cepheid is than a 10-day one.',
+        es: 'Usar la pendiente de 3,29 magnitudes por dex para hallar cuántas veces más brillante es una cefeida de 100 días que una de 10 días.',
+      },
+    },
+  },
   objectives: [
     'Say why Cepheids in one galaxy can be used to calibrate brightness against period',
     'Fit the period-luminosity relation to 339 Cepheids and read its slope, its zero point and its scatter',

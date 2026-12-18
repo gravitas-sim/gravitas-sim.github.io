@@ -9,6 +9,14 @@
 //                             --only ledger)
 //   node tools/catalog-ledger.mjs --record <row id>...
 //                             record the current content hash of closed rows
+//                             whose written text changed (against the base
+//                             branch); a closed row whose files changed and
+//                             whose text did not is REFUSED and listed
+//   node tools/catalog-ledger.mjs --reread <row id> --note '<what was read>'
+//                             write a re-read stamp (date and note) into the
+//                             row and record its hash: the one way back to
+//                             green for a row whose files changed and whose
+//                             text did not
 //   node tools/catalog-ledger.mjs --json    the ledger on stdout
 //
 // It also writes js/data/teachLedger.js, the two facts the instructor's
@@ -43,6 +51,7 @@
 // =============================================================================
 
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -441,7 +450,7 @@ function blankHuman() {
  * one-sentence guidance per deeper depth (Prompt 371), taken from the row's Q5
  * answer and written in both languages: {depth: {en, es}}.
  */
-const OPTIONAL_HUMAN = ['depth_guidance'];
+const OPTIONAL_HUMAN = ['depth_guidance', 'reread'];
 
 /** Depths that can carry guidance: a deeper version, never the core. */
 const GUIDED_DEPTHS = ['quantitative', 'advanced'];
@@ -547,7 +556,7 @@ export function buildLedger(inventory, seed, existing) {
       'The seven courses of the Library are six rows here and one entry listed as out of scope (a community course pack), so six courses are accounted for. The six activity entries are the Library’s six formats of three activities (orbital-speed in four formats, binary-planets and star-sizes in one each). Datasets are not rows: they are accounted for through the guides and lessons that use them.',
       'Depth and language are columns of a row, not extra rows: `depths` counts the core, quantitative and advanced steps of the English lesson, `spanish_steps` the steps of its Spanish shadows, `languages` the languages the Library lists.',
       'A lesson’s `source` is the import closure of its own file within js/data/investigations (including the depth layer); a sequence file shared by several lessons, and the guide set a guide belongs to, is in each of their rows, so an edit to it makes every closed row that reads it stale. `instrument_files` are the modules of the instruments its steps name.',
-      '`hash` is recorded when a row closes (npm run ledger:check names the command) and covers the bytes of source, shadows and instrument files plus the Library’s words for the entry. A closed row whose hash no longer matches fails the check until the pull request that changed the files has re-recorded it.',
+      "`hash` is recorded when a row closes (npm run ledger:check names the command) and covers the bytes of source, shadows and instrument files plus the Library’s words for the entry. A closed row whose hash no longer matches fails the check, and the only ways back to green are a change to the row’s written text that says what the change did, or a re-read stamp (`reread`: a date and a note on what was read, written by `node tools/catalog-ledger.mjs --reread <row id> --note '<what was read>'`). `--record` alone refuses a closed row whose files changed and whose text did not, and tests/catalogLedgerReread.test.js fails a branch that changes a hash and nothing else.",
       '`limits` and `open_items` are filled from the tree and DECISION_REGISTER.md at the baseline: a failed-legs fixture, a synthetic-data label or a leg not run that a register row names for the lesson, and the open items recorded for it. They are leads a content prompt confirms before it edits; a lesson with `limits: null` was not found to rest on any.',
       'The scene classes, audit dispositions, owners and scenario families are seeded from the planning audit (tools/catalog-ledger-seed.json) and are data: this file does not judge quality.',
     ],
@@ -618,6 +627,159 @@ const isClosed = row =>
   (row.editorial && row.editorial !== 'OPEN') ||
   (row.redesign && row.redesign !== 'OPEN');
 
+/** The shortest note a re-read stamp can carry: a name for what was read. */
+export const REREAD_NOTE_MIN = 20;
+
+/**
+ * Whether a re-read stamp is well formed: a calendar date and a note that
+ * says what was read.
+ *
+ * @param {object} stamp - `{date, note}`
+ * @returns {string|null} What is wrong, or null
+ */
+export function rereadProblem(stamp) {
+  if (!stamp || typeof stamp !== 'object' || Array.isArray(stamp))
+    return 'is not a {date, note} map';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(stamp.date ?? '')))
+    return 'has no date as YYYY-MM-DD';
+  if (String(stamp.note ?? '').trim().length < REREAD_NOTE_MIN)
+    return `has a note shorter than ${REREAD_NOTE_MIN} characters; say what was read`;
+  return null;
+}
+
+/**
+ * A row's written text: every field a person writes
+ * (answers, leak, status, reason, step revisions, walk, the re-read stamp),
+ * and none that the generator derives or the hash records. A row's review
+ * is current only as far as this text says so.
+ *
+ * @param {object} row - A ledger row
+ * @returns {string} A stable text; equal texts mean the words did not change
+ */
+export function rowText(row) {
+  const kept = {};
+  for (const k of Object.keys(row || {}))
+    if (k !== 'hash' && !DERIVED_ROW_FIELDS.includes(k)) kept[k] = row[k];
+  return canonical(kept);
+}
+
+/**
+ * Closed rows whose recorded hash changed between two ledgers while their
+ * written text did not: a hash re-recorded with no review behind it.
+ *
+ * @param {object} base - The ledger on the base branch
+ * @param {object} head - The ledger being proposed
+ * @returns {string[]} Row ids
+ */
+export function hashOnlyChanges(base, head) {
+  const before = new Map((base?.rows || []).map(r => [r.id, r]));
+  return (head?.rows || [])
+    .filter(r => {
+      const was = before.get(r.id);
+      return (
+        was && isClosed(r) && was.hash !== r.hash && rowText(was) === rowText(r)
+      );
+    })
+    .map(r => r.id);
+}
+
+/**
+ * The committed ledger on the base branch, when git can say.
+ *
+ * @param {object} [options] - Options
+ * @param {string} [options.root] - Repository root
+ * @param {string[]} [options.refs] - Branches to try, in order
+ * @returns {{ledger: object|null, ref: string|null, reason: string|null}}
+ *   The ledger and the ref it came from, or why there is none
+ */
+export function baseLedger({ root = ROOT, refs = ['origin/v4', 'v4'] } = {}) {
+  const git = args =>
+    execFileSync('git', args, {
+      cwd: root,
+      encoding: 'utf8',
+      maxBuffer: 1 << 28,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+  try {
+    git(['rev-parse', '--git-dir']);
+  } catch {
+    return { ledger: null, ref: null, reason: 'this is not a git checkout' };
+  }
+  for (const ref of refs) {
+    try {
+      git(['rev-parse', '--verify', '--quiet', `${ref}^{commit}`]);
+    } catch {
+      continue;
+    }
+    // The point where this branch left the base: what the branch changed is
+    // the difference from there. With no common ancestor (a shallow clone)
+    // the base tip itself is used.
+    let at = ref;
+    try {
+      at = git(['merge-base', 'HEAD', ref]) || ref;
+    } catch {
+      at = ref;
+    }
+    try {
+      return {
+        ledger: JSON.parse(git(['show', `${at}:${LEDGER_PATH}`])),
+        ref: `${ref} (${at.slice(0, 9)})`,
+        reason: null,
+      };
+    } catch {
+      return {
+        ledger: null,
+        ref,
+        reason: `${LEDGER_PATH} is not in ${ref}`,
+      };
+    }
+  }
+  return {
+    ledger: null,
+    ref: null,
+    reason: `none of ${refs.join(', ')} exists in this checkout (a shallow clone or a branch that was not fetched)`,
+  };
+}
+
+/**
+ * What `--record` may do to each named row. A closed row whose files changed
+ * since its hash was recorded is recorded again only when its written text
+ * differs from the base branch's (the review shows in the words) or when it
+ * carries a re-read stamp the base branch does not (`--reread`).
+ *
+ * @param {object} args - The inputs
+ * @param {object[]} args.rows - The rows named, as committed
+ * @param {Map<string, string>} args.current - Row id -> the hash its files give now
+ * @param {object|null} args.base - The ledger on the base branch, or null
+ * @returns {Array<{id: string, action: 'record'|'unchanged'|'refuse', why: string}>} One verdict per row
+ */
+export function planRecord({ rows, current, base }) {
+  const before = new Map((base?.rows || []).map(r => [r.id, r]));
+  return rows.map(r => {
+    const now = current.get(r.id);
+    if (!isClosed(r) || !r.hash)
+      return { id: r.id, action: 'record', why: 'first recording' };
+    if (r.hash === now)
+      return { id: r.id, action: 'unchanged', why: 'files unchanged' };
+    if (!base)
+      return {
+        id: r.id,
+        action: 'refuse',
+        why: 'its files changed and git cannot say whether its text did',
+      };
+    const was = before.get(r.id);
+    if (!was)
+      return { id: r.id, action: 'record', why: 'a row new to this branch' };
+    if (rowText(was) !== rowText(r))
+      return { id: r.id, action: 'record', why: 'its text changed' };
+    return {
+      id: r.id,
+      action: 'refuse',
+      why: 'its files changed and its text is the same as on the base branch',
+    };
+  });
+}
+
 /**
  * Every way the ledger can disagree with what ships. Pure: it reads nothing
  * but its arguments, so the failures can be tested on small inventories.
@@ -630,8 +792,11 @@ const isClosed = row =>
  *   bad-value             a status outside its vocabulary, or DEFERRED and
  *                         CONSOLIDATED without a written reason
  *   hash-missing          a closed row with no recorded hash
- *   hash-stale            a closed row whose files changed after its hash was
- *                         recorded and whose pull request did not re-record it
+ *   hash-stale            a closed row whose files changed after its review.
+ *                         The way back to green is a change to the row's text
+ *                         or a re-read stamp (`--reread`); a bare re-recorded
+ *                         hash is refused by `--record` and caught by
+ *                         tests/catalogLedgerReread.test.js
  *   scenario-no-row       a scenario with no row
  *   scenario-no-scenario  a scenario row for no scenario
  *   scenario-bad-owner    an owner outside Prompts 462 to 466 and 482 (the
@@ -697,6 +862,11 @@ export function checkLedger({ ledger, inventory, read, registerIds }) {
     )
       add('bad-value', r.id, `${r.id}: ${r.redesign} needs a written reason`);
 
+    if (r.reread !== undefined) {
+      const wrong = rereadProblem(r.reread);
+      if (wrong) add('bad-value', r.id, `${r.id}: reread ${wrong}`);
+    }
+
     if (r.depth_guidance !== undefined) {
       const g = r.depth_guidance;
       const say = m => add('bad-value', r.id, `${r.id}: depth_guidance ${m}`);
@@ -742,7 +912,7 @@ export function checkLedger({ ledger, inventory, read, registerIds }) {
           add(
             'hash-stale',
             r.id,
-            `${r.id} is closed and its files changed after the hash was recorded; review the change and re-record it (node tools/catalog-ledger.mjs --record ${r.id})`
+            `${r.id} is closed and its files changed after its review (the row's text or its re-read stamp); change the row's text to say what the change did, or read the change and stamp the row: node tools/catalog-ledger.mjs --reread ${r.id} --note '<what was read>'`
           );
       }
     }
@@ -1044,14 +1214,58 @@ export async function runCheck(root = ROOT) {
   return { problems, stale, ledger: next, files, inventory };
 }
 
+/** The values after a flag, up to the next flag. */
+function valuesOf(argv, flag) {
+  const at = argv.indexOf(flag);
+  if (at < 0) return [];
+  const out = [];
+  for (const v of argv.slice(at + 1)) {
+    if (v.startsWith('--')) break;
+    out.push(v);
+  }
+  return out;
+}
+
+/** Write the three generated files for a ledger with its kept fields. */
+async function writeAll(inventory, existing) {
+  const seed = JSON.parse(readFileSync(path.join(ROOT, SEED_PATH), 'utf8'));
+  const files = await renderFiles(buildLedger(inventory, seed, existing));
+  await writeFile(path.join(ROOT, LEDGER_PATH), files.json);
+  await writeFile(path.join(ROOT, VIEW_PATH), files.view);
+  await writeFile(path.join(ROOT, TEACH_PATH), files.teach);
+}
+
 async function main(argv) {
-  if (argv.includes('--record')) {
-    const ids = argv.slice(argv.indexOf('--record') + 1);
+  const recording = argv.includes('--record');
+  const rereading = argv.includes('--reread');
+  if (recording && rereading) {
+    console.error('Use --record or --reread, not both.');
+    return 2;
+  }
+  if (recording || rereading) {
+    const flag = recording ? '--record' : '--reread';
+    const ids = valuesOf(argv, flag);
+    const baseRef = valuesOf(argv, '--base');
+    const noteAt = argv.indexOf('--note');
+    const note = noteAt >= 0 ? (argv[noteAt + 1] ?? '') : null;
+    if (!ids.length) {
+      console.error(`${flag} needs a row id.`);
+      return 2;
+    }
+    if (rereading && ids.length !== 1) {
+      console.error('--reread stamps one row at a time: name what was read.');
+      return 2;
+    }
+    if (rereading && (note === null || note.startsWith('--'))) {
+      console.error("--reread needs --note '<what was read>'.");
+      return 2;
+    }
     const { ledger, inventory } = await runCheck();
     const existing = JSON.parse(
       readFileSync(path.join(ROOT, LEDGER_PATH), 'utf8')
     );
     const byId = new Map(existing.rows.map(r => [r.id, r]));
+    const named = [];
     for (const id of ids) {
       const row = byId.get(id) || byId.get(`investigation:${id}`);
       const derived = ledger.rows.find(r => r.id === row?.id);
@@ -1059,17 +1273,79 @@ async function main(argv) {
         console.error(`No ledger row "${id}".`);
         return 2;
       }
-      row.hash = contentHash(derived, {
-        read: readIn(),
-        words: inventory.words[derived.id] || '',
-      });
-      console.log(`${derived.id}: ${row.hash.slice(0, 12)}`);
+      named.push({ row, derived });
     }
-    const seed = JSON.parse(readFileSync(path.join(ROOT, SEED_PATH), 'utf8'));
-    const files = await renderFiles(buildLedger(inventory, seed, existing));
-    await writeFile(path.join(ROOT, LEDGER_PATH), files.json);
-    await writeFile(path.join(ROOT, VIEW_PATH), files.view);
-    await writeFile(path.join(ROOT, TEACH_PATH), files.teach);
+    const current = new Map(
+      named.map(({ row, derived }) => [
+        row.id,
+        contentHash(derived, {
+          read: readIn(),
+          words: inventory.words[derived.id] || '',
+        }),
+      ])
+    );
+
+    if (rereading) {
+      const { row } = named[0];
+      if (!isClosed(row)) {
+        console.error(
+          `${row.id} is not closed: an open row carries no hash and needs no stamp.`
+        );
+        return 2;
+      }
+      const stamp = {
+        date: new Date().toISOString().slice(0, 10),
+        note: note.trim(),
+      };
+      const wrong = rereadProblem(stamp);
+      if (wrong) {
+        console.error(`${row.id}: the stamp ${wrong}.`);
+        return 2;
+      }
+      if (canonical(row.reread) === canonical(stamp)) {
+        console.error(
+          `${row.id} already carries this stamp; say what was read this time.`
+        );
+        return 2;
+      }
+      row.reread = stamp;
+      row.hash = current.get(row.id);
+      console.log(
+        `${row.id}: stamped ${stamp.date} and recorded ${row.hash.slice(0, 12)}`
+      );
+    } else {
+      const base = baseRef.length
+        ? baseLedger({ refs: baseRef })
+        : baseLedger();
+      const verdicts = planRecord({
+        rows: named.map(n => n.row),
+        current,
+        base: base.ledger,
+      });
+      const refused = [];
+      for (const v of verdicts) {
+        const row = byId.get(v.id);
+        if (v.action === 'refuse') refused.push(v);
+        else if (v.action === 'unchanged')
+          console.log(`${v.id}: unchanged (${v.why})`);
+        else {
+          row.hash = current.get(v.id);
+          console.log(`${v.id}: ${row.hash.slice(0, 12)} (${v.why})`);
+        }
+      }
+      if (refused.length) {
+        console.error(
+          `Refused ${refused.length} closed row${refused.length === 1 ? '' : 's'} (the base is ${base.ref ?? 'not available: ' + base.reason}):`
+        );
+        for (const v of refused) console.error(`  ${v.id}: ${v.why}`);
+        console.error(
+          "Read the change and change the row's text to say what it did, or stamp the row: node tools/catalog-ledger.mjs --reread <row id> --note '<what was read>'."
+        );
+      }
+      await writeAll(inventory, existing);
+      return refused.length ? 1 : 0;
+    }
+    await writeAll(inventory, existing);
     return 0;
   }
 
@@ -1101,9 +1377,13 @@ async function main(argv) {
       console.error(
         'A new activity needs a row: npm run ledger adds one with no owner, and the owner is then written into the file.'
       );
-    if (codes.has('hash-stale') || codes.has('hash-missing'))
+    if (codes.has('hash-stale'))
       console.error(
-        'A closed row’s hash is re-recorded with node tools/catalog-ledger.mjs --record <row id>, after the change is reviewed.'
+        "A closed row whose files changed goes back to green in one of two ways: its written text changes to say what the change did (then node tools/catalog-ledger.mjs --record <row id>), or the change is read and the row is stamped (node tools/catalog-ledger.mjs --reread <row id> --note '<what was read>'). --record alone refuses a row whose text did not change."
+      );
+    if (codes.has('hash-missing'))
+      console.error(
+        'A closed row with no hash is recorded with node tools/catalog-ledger.mjs --record <row id>.'
       );
     return 1;
   }

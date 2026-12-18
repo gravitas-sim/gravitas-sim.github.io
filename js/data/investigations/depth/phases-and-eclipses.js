@@ -8,16 +8,6 @@
 
 export default {
   id: 'phases-and-eclipses',
-  retired: {
-    'eclipse-year': {
-      to: 'two-eclipse-seasons',
-      release: '3.1',
-      was: {
-        en: 'The eclipse year E satisfies 1/E = 1/365.2422 + 1/6798.4 per day. What is half of it, the time between eclipse seasons, in days?',
-        es: 'El año de los eclipses E cumple 1/E = 1/365,2422 + 1/6798,4 por día. ¿Cuánto es la mitad, el tiempo entre temporadas de eclipses, en días?',
-      },
-    },
-  },
   steps: [
     {
       sid: 'two-eclipse-seasons',
