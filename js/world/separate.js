@@ -39,34 +39,49 @@ export function pushApart(pos, placed, reach, theta, step = 1) {
 /**
  * Places for a list of bodies, in order, with `gap` units between collision
  * radii: each body that overlaps an earlier one is moved out of it as above.
- * @param {Array<{pos: {x: number, y: number}, radius: number}>} bodies - In drawn order
+ * With `order` 'heaviest-first' the heavier body is placed first and stays
+ * where it is, so a light body that starts inside a black hole is the one
+ * that moves; the places are still returned in the bodies' own order.
+ * @param {Array<{pos: {x: number, y: number}, radius: number, mass?: number}>} bodies - In drawn order
  * @param {number} gap - Clear space wanted between collision radii
+ * @param {string} [order] - 'heaviest-first', or the drawn order when absent
  * @returns {Array<{x: number, y: number}>} A place for each body
  */
-export function separateAll(bodies, gap) {
+export function separateAll(bodies, gap, order) {
+  const seq = bodies.map((_, k) => k);
+  if (order === 'heaviest-first')
+    seq.sort((a, b) => bodies[b].mass - bodies[a].mass || a - b);
   const at = [];
-  bodies.forEach((me, k) =>
-    at.push(
-      pushApart(
-        { x: me.pos.x, y: me.pos.y },
-        at,
-        j => me.radius + bodies[j].radius + gap,
-        k * 2.399963,
-        gap + 1
-      )
-    )
-  );
+  const done = [];
+  for (const k of seq) {
+    const me = bodies[k];
+    at[k] = pushApart(
+      { x: me.pos.x, y: me.pos.y },
+      done.map(j => at[j]),
+      i => me.radius + bodies[done[i]].radius + gap,
+      k * 2.399963,
+      gap + 1
+    );
+    done.push(k);
+  }
   return at;
 }
 
 /**
  * The declarations of the generated scenes that start with nothing in contact:
- * the Stellar Nursery and the six black-hole populations whose draws overlapped
+ * the Stellar Nursery and the seven black-hole populations whose draws overlapped
  * (revision 2 in js/shareState.js). Each is one place step, `separate-overlaps`
  * with 10 units clear; the scene's other settings are its row's.
  */
-const startApart = () => ({
-  place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }],
+const startApart = order => ({
+  place: [
+    {
+      rule: {
+        name: 'separate-overlaps',
+        params: order ? { gap: 10, order } : { gap: 10 },
+      },
+    },
+  ],
 });
 export const START_APART = Object.freeze({
   'stellar-nursery': startApart(),
@@ -76,6 +91,7 @@ export const START_APART = Object.freeze({
   'micro-bh-swarm': startApart(),
   'intermediate-mass-bh': startApart(),
   'galactic-center': startApart(),
+  'galactic-collision': startApart('heaviest-first'),
 });
 
 /**

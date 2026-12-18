@@ -78,4 +78,48 @@ export const EN_SCENARIOTRY = {
     'Select one of the small holes and the large one, and compare their masses. Use Fast and watch the small ones merge with the large one.',
   'scenario.stellar-nursery.try':
     'Use Fast and watch the young stars around the proto-black hole. Select two stars that are close together and watch what happens when they touch.',
+  'scenario.retrograde-mars.try':
+    'Switch the reference frame to Earth, in Tools, and watch Mars draw its loop. Switch back to the Sun and see that Mars never turns back.',
+  'scenario.trappist-1-system.try':
+    'Select the innermost planet and the outermost and compare their speeds and periods. Turn on Show Trails in Settings and count how many times the inner ones go round while the outer ones go round once.',
+  'scenario.three-body-sensitivity-lab.try':
+    'Use Fast and watch the three stars turn as a triangle for several turns, then come apart. Note when the sides first stop looking equal.',
+  'scenario.binary-pair.try':
+    'Turn on Show Trails in Settings and use Fast. Look for the point between the stars that both trails circle, then select a star and read its speed.',
+  'scenario.interstellar-visitor.try':
+    "Select the visitor and read its total energy: it stays positive. Use Fast, watch it swing past the Sun and leave, and compare its speed at closest approach with Earth's.",
+  'scenario.transit-lab.try':
+    'Open the Light Curve panel and watch the dip repeat each time the planet crosses the star. Note how deep the dip is and how long it lasts.',
+  'scenario.exoplanet-characterization-lab.try':
+    "Open Radial Velocity and watch the wobble as the planet goes round. Select the star and compare its tiny orbit with the planet's.",
+  'scenario.blended-binary.try':
+    'Open the Light Curve panel and note how deep the dip is, then open the Transit Lab and compare the two dips. Which one would make the planet look smaller?',
+  'scenario.orbital-transfer-lab.try':
+    'Select the spacecraft and read its speed, then plan a burn by hand and check where it meets the station. Turn on Show Trails in Settings to keep the transfer arc in view.',
+  'scenario.habitable-zone-lab.try':
+    'Select each planet and compare its distance from the Sun with the edges of the drawn zone. Switch the Habitable Zone Model setting and see how the edges move, and whether any planet changes sides.',
+  'scenario.keplers-2nd-law.try':
+    'Watch the wedges the eccentric orbiter sweeps out, and note that they keep the same area as their shape changes. Select it and compare its speed near the star with its speed far away.',
+  'scenario.kuiper-belt.try':
+    'Select Pluto and Eris and compare their speeds and distances from the Sun. Remember the distances are a schematic: the real ones are 39 and 68 AU.',
+  'scenario.black-hole-lab.try':
+    'Select the black hole and read its Schwarzschild radius, then select each orbiting body and compare its speed with the one outside it. Use Fast to watch them all go round.',
+  'scenario.gw150914.try':
+    'Use Fast and watch the two holes circle faster as they close in. Note the moment they merge and the single ripple it sends out.',
+  'scenario.binary-bh.try':
+    'Use Fast and watch the pair spiral together while the small bodies around them keep orbiting. Select a small body and compare its speed before and after the merger.',
+  'scenario.triple-bh-system.try':
+    'Turn on Show Trails in Settings and use Fast. Watch how the three holes trade places, and note whether any is thrown out or merges.',
+  'scenario.pulsar-system.try':
+    'Select each planet and read its distance and mass, then compare them with the real planets of PSR B1257+12. Use Fast and watch the three go round the neutron star.',
+  'scenario.millisecond-pulsar.try':
+    "Use Fast and watch the white dwarf go round the neutron star while most of the debris drifts away. Select the neutron star and compare its mass with the white dwarf's.",
+  'scenario.tidal-disruption-event.try':
+    "Turn on Show Trails in Settings and use Fast. Watch the star's pass by the black hole and the debris it leaves, then select the star and read how much mass it keeps.",
+  'scenario.galactic-collision.try':
+    'Use Fast and watch tidal streams form as the two cores pass through each other. Turn on Show Trails in Settings to follow where the bodies go.',
+  'scenario.binary-planet-lab.try':
+    'Select the planet and read its distance from the heavier star, then use Fast and watch it keep returning. Move it outward in small steps and find roughly where it stops coming back.',
+  'scenario.circumbinary-planet-lab.try':
+    'Use Fast and watch the planet circle the pair at 40 AU. Then bring it inward in steps and note how long it takes to leave.',
 };
