@@ -13,7 +13,7 @@ export default {
     'stars-as-scaled-copies': {
       title: 'Estrellas como copias a escala',
       body: `Supón que toda estrella de la secuencia principal es la misma forma a otro tamaño. Entonces, al mismo radio fraccionario, la densidad escala como M ÷ R³, la presión como M² ÷ R⁴ y, para un gas ideal, la temperatura como M ÷ R. Añade cómo se escapa la radiación (una <strong>opacidad</strong> κ ∝ ρ<sup>a</sup>T<sup>−b</sup>) y cómo se produce la energía (una tasa ∝ ρ<sup>λ</sup>T<sup>ν</sup>) y las dos deben coincidir en la luminosidad: eso fija cómo cambian L y R con M. Esto es la <strong>homología</strong>: el supuesto de que las estrellas de distinta masa son la misma forma a distinto tamaño, de modo que un solo argumento de escala las cubre a todas. Predice <em>exponentes</em>, no constantes.
-             \n\nEl instrumento compara la predicción (líneas) con las estrellas de edad cero de los modelos MIST (puntos, ocho masas de 0,2 a 40 veces el Sol). Ambos son modelos: uno es un argumento de escala, el otro un cálculo completo de evolución estelar.`,
+             \n\nEl instrumento compara la predicción (líneas) con las estrellas de edad cero de los modelos MIST (puntos, ocho masas de 0,2 a 40 veces el Sol). Ambos son modelos: uno es un argumento de escala, el otro un cálculo completo de evolución estelar. Los modelos se dibujan cuando hayas hecho la predicción que viene a continuación.`,
     },
     'predict-the-slope': {
       title: '¿Seguirán los modelos la escala?',

@@ -7,7 +7,7 @@ import { allBodies, buildAt } from '../tools/scenario-review.mjs';
 import { digest, fnv } from './scenarioDigest.js';
 
 // =============================================================================
-// Four generated black-hole scenes that start with nothing in contact
+// Five generated black-hole scenes that start with nothing in contact
 // -----------------------------------------------------------------------------
 // The Supermassive Core, the Stellar Graveyard, the Compact Object Zoo and the
 // Micro BH Swarm drew their populations at random, and under the review seeds
@@ -16,7 +16,8 @@ import { digest, fnv } from './scenarioDigest.js';
 // place step (10 units clear, no speed changed, nothing more drawn); the zoo's
 // three holes also weigh 6, 12 and 24 solar masses on every load. Revision 1
 // stays behind the revision gate: its declaration has no placement step and the
-// zoo's row has no pinned masses.
+// zoo's row has no pinned masses. The Galactic Collision joins them (3 pairs in
+// contact under every seed tried, D-R4-466-02): its 972 bodies start apart.
 // =============================================================================
 
 const BODIES = {
@@ -24,6 +25,7 @@ const BODIES = {
   'stellar-graveyard': 229,
   'compact-object-zoo': 66,
   'micro-bh-swarm': 220,
+  'galactic-collision': 972,
 };
 const SEEDS = ['audit', 'audit-2', 1, 2];
 
@@ -50,6 +52,10 @@ const V3 = {
     1: { bodies: '34ab87ba', settings: 'eaaf076a', n: 220 },
     audit: { bodies: '8aa2e9d3', settings: 'eaaf076a', n: 220 },
   },
+  'galactic-collision': {
+    1: { bodies: '7b8bd810', settings: 'fe189f37', n: 972 },
+    audit: { bodies: 'e0f2a2bc', settings: 'fe189f37', n: 972 },
+  },
 };
 
 const overlaps = () => {
@@ -70,7 +76,7 @@ describe.each(Object.entries(BODIES))('%s starts apart', (id, count) => {
     expect(currentRevision(id)).toBe(2);
     expect(SCENARIO_REVISIONS[id].earlier).toEqual({ 1: 'retained' });
     expect(SCENARIO_REVISIONS[id].geometry[1].place).toEqual([]);
-    expect(ENGINE_GEOMETRY[id].place[0].rule).toEqual({
+    expect(ENGINE_GEOMETRY[id].place[0].rule).toMatchObject({
       name: 'separate-overlaps',
       params: { gap: 10 },
     });

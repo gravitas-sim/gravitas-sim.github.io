@@ -78,4 +78,48 @@ export const ES_SCENARIOTRY = {
     'Selecciona uno de los agujeros pequeños y el grande, y compara sus masas. Usa Rápido y observa cómo los pequeños se fusionan con el grande.',
   'scenario.stellar-nursery.try':
     'Usa Rápido y observa las estrellas jóvenes alrededor del proto-agujero negro. Selecciona dos estrellas cercanas entre sí y observa qué ocurre cuando se tocan.',
+  'scenario.retrograde-mars.try':
+    'Cambia el sistema de referencia a la Tierra, en Herramientas, y observa cómo Marte dibuja su bucle. Vuelve al Sol y comprueba que Marte nunca retrocede.',
+  'scenario.trappist-1-system.try':
+    'Selecciona el planeta más interior y el más exterior y compara sus velocidades y periodos. Activa Mostrar trazas en Ajustes y cuenta cuántas vueltas dan los interiores mientras los exteriores dan una.',
+  'scenario.three-body-sensitivity-lab.try':
+    'Usa Rápido y observa cómo las tres estrellas giran como un triángulo durante varias vueltas y luego se separan. Anota cuándo los lados dejan de parecer iguales.',
+  'scenario.binary-pair.try':
+    'Activa Mostrar trazas en Ajustes y usa Rápido. Busca el punto entre las estrellas alrededor del cual giran ambas trazas y luego selecciona una estrella y lee su velocidad.',
+  'scenario.interstellar-visitor.try':
+    'Selecciona al visitante y lee su energía total: se mantiene positiva. Usa Rápido, observa cómo pasa junto al Sol y se aleja, y compara su velocidad en la máxima aproximación con la de la Tierra.',
+  'scenario.transit-lab.try':
+    'Abre el panel de curva de luz y observa cómo la caída se repite cada vez que el planeta cruza la estrella. Anota qué profunda es la caída y cuánto dura.',
+  'scenario.exoplanet-characterization-lab.try':
+    'Abre Velocidad radial y observa el bamboleo mientras el planeta da vueltas. Selecciona la estrella y compara su minúscula órbita con la del planeta.',
+  'scenario.blended-binary.try':
+    'Abre el panel de curva de luz y anota qué profunda es la caída; luego abre el laboratorio de tránsitos y compara las dos caídas. ¿Cuál haría que el planeta pareciera más pequeño?',
+  'scenario.orbital-transfer-lab.try':
+    'Selecciona la nave y lee su velocidad; luego planifica una maniobra a mano y comprueba dónde encuentra a la estación. Activa Mostrar trazas en Ajustes para ver el arco de transferencia.',
+  'scenario.habitable-zone-lab.try':
+    'Selecciona cada planeta y compara su distancia al Sol con los bordes de la zona dibujada. Cambia el ajuste Modelo de zona habitable y observa cómo se mueven los bordes y si algún planeta cambia de lado.',
+  'scenario.keplers-2nd-law.try':
+    'Observa las cuñas que barre el cuerpo excéntrico y fíjate en que conservan el mismo área aunque cambie su forma. Selecciónalo y compara su velocidad cerca de la estrella con la que tiene lejos.',
+  'scenario.kuiper-belt.try':
+    'Selecciona Plutón y Eris y compara sus velocidades y sus distancias al Sol. Recuerda que las distancias son un esquema: las reales son 39 y 68 AU.',
+  'scenario.black-hole-lab.try':
+    'Selecciona el agujero negro y lee su radio de Schwarzschild; luego selecciona cada cuerpo en órbita y compara su velocidad con la del que tiene por fuera. Usa Rápido para verlos girar a todos.',
+  'scenario.gw150914.try':
+    'Usa Rápido y observa cómo los dos agujeros giran más deprisa a medida que se acercan. Anota el momento en que se fusionan y la única ondulación que emiten.',
+  'scenario.binary-bh.try':
+    'Usa Rápido y observa cómo el par cae en espiral mientras los cuerpos menores a su alrededor siguen orbitando. Selecciona un cuerpo menor y compara su velocidad antes y después de la fusión.',
+  'scenario.triple-bh-system.try':
+    'Activa Mostrar trazas en Ajustes y usa Rápido. Observa cómo los tres agujeros intercambian sus lugares y anota si alguno sale despedido o se fusiona.',
+  'scenario.pulsar-system.try':
+    'Selecciona cada planeta y lee su distancia y su masa; luego compáralas con las de los planetas reales de PSR B1257+12. Usa Rápido y observa cómo los tres giran alrededor de la estrella de neutrones.',
+  'scenario.millisecond-pulsar.try':
+    'Usa Rápido y observa cómo la enana blanca gira alrededor de la estrella de neutrones mientras la mayoría de los restos se aleja. Selecciona la estrella de neutrones y compara su masa con la de la enana blanca.',
+  'scenario.tidal-disruption-event.try':
+    'Activa Mostrar trazas en Ajustes y usa Rápido. Observa el paso de la estrella junto al agujero negro y los restos que deja; luego selecciónala y lee cuánta masa conserva.',
+  'scenario.galactic-collision.try':
+    'Usa Rápido y observa cómo se forman corrientes de marea cuando los dos núcleos se atraviesan. Activa Mostrar trazas en Ajustes para seguir adónde van los cuerpos.',
+  'scenario.binary-planet-lab.try':
+    'Selecciona el planeta y lee su distancia a la estrella más pesada; luego usa Rápido y observa cómo sigue volviendo. Aléjalo en pasos pequeños y averigua más o menos dónde deja de volver.',
+  'scenario.circumbinary-planet-lab.try':
+    'Usa Rápido y observa cómo el planeta rodea al par a 40 AU. Luego acércalo en pasos y anota cuánto tarda en marcharse.',
 };

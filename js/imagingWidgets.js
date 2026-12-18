@@ -48,6 +48,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_IMAGING } from './i18n/en.imaging.js';
 import { ES_IMAGING } from './i18n/es.imaging.js';
 import { fixed, withUnit } from './format.js';
+import { holds, unheld } from './widgetCanvas.js';
 import { computeNote, computeValue } from './quality.js';
 import { drawPlot, positionTables, completenessTable } from './imagingPlot.js';
 import {
@@ -548,7 +549,7 @@ const STAR_FIT = {
   ],
   draw: drawStar,
   table: starTable,
-  readout(v) {
+  readout(v, _ctx, tool) {
     const f = parallaxView(v);
     const mas = (p, d = 1) =>
       `${fix(p.value * 1000, d)} ± ${fix(p.sigma * 1000, d)} mas`;
@@ -594,6 +595,7 @@ const STAR_FIT = {
     if (f.fit === 0) {
       rows.push(
         {
+          id: 'label',
           label: t('imgW.p.row.label'),
           value: t('imgW.p.value.shiftLabel'),
           emphasis: true,
@@ -677,10 +679,12 @@ const STAR_FIT = {
         { id: 'chi2', label: t('imgW.p.row.chi2'), value: fix(r.chi2, 1) },
         { id: 'dof', label: t('imgW.p.row.dof'), value: String(r.dof) },
         {
+          id: 'pValue',
           label: t('imgW.p.row.pValue'),
           value: r.p < 0.001 ? '< 0.001' : fix(r.p, 3),
         },
         {
+          id: 'verdict',
           label: t('imgW.p.row.verdict'),
           value: t(`imgW.p.verdict.${r.verdict}`),
           emphasis: true,
@@ -697,7 +701,7 @@ const STAR_FIT = {
         });
     }
     rows.push({ label: t('imgW.row.how'), value: t('imgW.p.value.how') });
-    return rows;
+    return unheld(tool, rows);
   },
 };
 
@@ -1007,7 +1011,7 @@ export function sourcesView(v) {
   return { ...searchOf({ sigma }), sigma, showTruth: (v.truth ?? 0) >= 0.5 };
 }
 
-function drawField(canvas, v) {
+function drawField(canvas, v, _ctx, tool) {
   const f = sourcesView(v);
   const colors = palette();
   const side = Math.min(responsiveHeight(320, 240), canvas.clientWidth || 320);
@@ -1020,7 +1024,8 @@ function drawField(canvas, v) {
   g.drawImage(pictureOf(), ox, 0, side, side);
   g.lineWidth = 1.5;
   g.strokeStyle = colors.accent;
-  for (const s of f.sources ?? []) {
+  // A step that withholds the list draws the frame alone: the circles are the list.
+  for (const s of holds(tool, 'marks') ? [] : (f.sources ?? [])) {
     g.beginPath();
     g.arc(ox + (s.x + 0.5) * k, (s.y + 0.5) * k, 7 * k, 0, 2 * Math.PI);
     g.stroke();
@@ -1099,7 +1104,7 @@ const FIELD_SOURCES = {
     },
   ],
   draw: drawField,
-  readout(v) {
+  readout(v, _ctx, tool) {
     const f = sourcesView(v);
     const rows = [
       {
@@ -1182,7 +1187,7 @@ const FIELD_SOURCES = {
       );
     }
     rows.push({ label: t('imgW.row.how'), value: t('imgW.f.value.how') });
-    return rows;
+    return unheld(tool, rows);
   },
 };
 

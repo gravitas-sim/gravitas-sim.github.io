@@ -37258,7 +37258,7 @@
      "instrument": null,
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Orbital Transfer Lab\" seed transfer",
+      "rebuilds: scenario \"Orbital Transfer Lab\" seed transfer + settings",
       "lesson locks: placement"
      ],
      "recovery": [

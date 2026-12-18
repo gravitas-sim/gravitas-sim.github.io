@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'El mismo sondeo, por distancia',
-      body: 'La investigación anterior halló que un sondeo cuenta las estrellas brillantes. Aquí las estrellas se agrupan en <strong>capas</strong> de distancia, y para cada capa el instrumento compara las estrellas que el sondeo <em>contó</em> con <em>todas</em> las de la capa. Ambas son estrellas sintéticas de brillo conocido.\n\nLa diferencia es el <strong>sesgo de Malmquist</strong> (Malmquist, 1920 y 1936): en una muestra limitada por magnitud, la estrella media es más brillante que la estrella media que hay. Léelo en magnitudes; un número mayor significa que las estrellas contadas son más brillantes en esa cantidad.',
+      body: 'La investigación anterior halló que un sondeo cuenta las estrellas brillantes. Aquí las estrellas se agrupan en <strong>capas</strong> de distancia, y para cada capa el instrumento compara las estrellas que el sondeo <em>contó</em> con <em>todas</em> las de la capa. Ambas son estrellas sintéticas de brillo conocido.\n\nLa diferencia es el <strong>sesgo de Malmquist</strong> (Malmquist, 1920 y 1936): en una muestra limitada por magnitud, la estrella media es más brillante que la estrella media que hay. Léelo en magnitudes; un número mayor significa que las estrellas contadas son más brillantes en esa cantidad. El panel lo muestra para cada capa cuando hayas hecho la predicción que viene a continuación.',
     },
     {
       title: 'Cerca y lejos',

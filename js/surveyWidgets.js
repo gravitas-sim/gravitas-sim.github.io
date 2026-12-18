@@ -285,7 +285,7 @@ const cumulativeOf = f => {
 };
 
 /** What the counts canvas draws: each star (counted, missed) and the limit; or the cumulative counts, as logarithms. */
-function countsTable(v) {
+function countsTable(v, _ctx, spec) {
   const f = countsView(v);
   const u = f.obs.universe;
   const [counted, missed, limit] = t('svyW.c.legend').split(' · ');
@@ -313,13 +313,13 @@ function countsTable(v) {
       })
     : [
         stars(true),
-        stars(false),
+        ...(holds(spec, 'missed') ? [] : [stars(false)]),
         pair(limit, [D, line.map(p => p[0])], [M, line.map(p => p[1])]),
       ];
   return tables.filter(x => x.columns[0].values.length);
 }
 
-function drawCounts(canvas, v) {
+function drawCounts(canvas, v, _ctx, spec) {
   const f = countsView(v);
   const u = f.obs.universe;
   if (!isOn(v.view)) {
@@ -330,7 +330,8 @@ function drawCounts(canvas, v) {
       ['svyW.c.axisD', 'svyW.c.axisM']
     );
     const { g, X, Y, colors } = p;
-    for (let i = 0; i < u.n; i++)
+    // A step that withholds the missed stars draws the counted ones and the limit: the gray dots are the answer.
+    for (let i = 0; i < (holds(spec, 'missed') ? 0 : u.n); i++)
       if (!f.obs.detected[i]) dot(g, X(u.d[i]), Y(u.M[i]), 1.6, colors.grid);
     for (let i = 0; i < u.n; i++)
       if (f.obs.detected[i]) dot(g, X(u.d[i]), Y(u.M[i]), 1.9, colors.accent);
@@ -448,12 +449,18 @@ const COUNTS = {
         emphasis: true,
       },
       {
+        id: 'faint',
         label: t('svyW.c.row.faint'),
         value: pct(f.faintShare),
         emphasis: true,
       },
-      { label: t('svyW.c.row.sun'), value: withUnit(num(f.sunPc, 3), 'pc') },
       {
+        id: 'sun',
+        label: t('svyW.c.row.sun'),
+        value: withUnit(num(f.sunPc, 3), 'pc'),
+      },
+      {
+        id: 'dwarf',
         label: t('svyW.c.row.dwarf'),
         value: withUnit(num(f.dwarfPc, 3), 'pc'),
       },
@@ -477,7 +484,9 @@ const COUNTS = {
 // -----------------------------------------------------------------------------
 
 /** What the bias canvas draws: how much brighter the counted stars are than all, in each shell. */
-function biasTable(v) {
+function biasTable(v, _ctx, spec) {
+  // A step that withholds the shells lists none: the bias of each shell is the answer.
+  if (holds(spec, 'shells')) return [];
   const shells = biasView(v).shells.filter(s => Number.isFinite(s.bias));
   const show = (key, k) =>
     col(
@@ -496,10 +505,13 @@ function biasTable(v) {
   ];
 }
 
-function drawBias(canvas, v) {
+function drawBias(canvas, v, _ctx, spec) {
   const f = biasView(v);
   const sh = SHELLS[f.id];
-  const lim = Math.max(1, ...f.shells.map(s => Math.abs(s.bias) || 0));
+  // The scale of the bars is the size of the largest, so a step that withholds them fixes it.
+  const lim = holds(spec, 'shells')
+    ? 4
+    : Math.max(1, ...f.shells.map(s => Math.abs(s.bias) || 0));
   const p = plot(
     canvas,
     [sh[0], sh.at(-1)],
@@ -512,8 +524,16 @@ function drawBias(canvas, v) {
   g.moveTo(X(sh[0]), Y(0));
   g.lineTo(X(sh.at(-1)), Y(0));
   g.stroke();
+  // A step that withholds the shells still draws them: their edges, with no bar in any.
+  if (holds(spec, 'shells'))
+    for (const d of sh) {
+      g.beginPath();
+      g.moveTo(X(d), Y(-0.5));
+      g.lineTo(X(d), Y(Math.ceil(lim) + 0.5));
+      g.stroke();
+    }
   g.fillStyle = colors.accent;
-  for (const s of f.shells) {
+  for (const s of holds(spec, 'shells') ? [] : f.shells) {
     if (!Number.isFinite(s.bias)) continue;
     const x0 = X(s.from) + 4;
     const x1 = X(s.to) - 4;
@@ -592,19 +612,24 @@ const BIAS = {
   ],
   draw: drawBias,
   table: biasTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = biasView(v);
     const rows = [
       ...sourceRow(),
       { label: t('svyW.b.row.meanAll'), value: num(f.meanAll, 3) },
-      { label: t('svyW.b.row.meanCounted'), value: num(f.meanCounted, 3) },
       {
+        id: 'meanCounted',
+        label: t('svyW.b.row.meanCounted'),
+        value: num(f.meanCounted, 3),
+      },
+      {
+        id: 'bias',
         label: t('svyW.b.row.bias'),
         value: withUnit(signed(f.bias), 'mag'),
         emphasis: true,
       },
     ];
-    for (const s of f.shells)
+    for (const s of holds(spec, 'shells') ? [] : f.shells)
       rows.push({
         label: t('svyW.b.row.shell', { a: s.from, b: s.to }),
         value: s.counted
@@ -648,7 +673,7 @@ const BIAS = {
       },
       howRow()
     );
-    return rows;
+    return unheld(spec, rows);
   },
 };
 

@@ -702,12 +702,20 @@ const DIFF = m =>
     id: 'diff-photometry',
     values: { draw: 1, reduction: 3, truth: 0, mode: m },
   });
+// The same panel with the fitted sine kept off it until the step that reads it: only what is on
+// the screen before the prediction is committed changed, not what the step grades.
+const DIFF_HELD = m =>
+  JSON.stringify({
+    id: 'diff-photometry',
+    values: { draw: 1, reduction: 3, truth: 0, mode: m },
+    withhold: ['period', 'amplitude', 'chi2'],
+  });
 const PRE_185_CORE = [
   ['forty-frames', 'read', undefined, null, null, DIFF(0)],
   ['the-star-alone', 'measure', undefined, null, null, DIFF(0)],
   ['where-the-wander-comes-from', 'question', 'choice', 1, null, DIFF(1)],
   ['against-the-comparison', 'measure', undefined, null, null, DIFF(3)],
-  ['predict-the-curve', 'predict', undefined, 1, null, DIFF(3)],
+  ['predict-the-curve', 'predict', undefined, 1, null, DIFF_HELD(3)],
   ['the-sine', 'measure', undefined, null, null, DIFF(2)],
   ['is-it-real', 'question', 'choice', 1, null, DIFF(2)],
   ['what-you-worked-out', 'read', undefined, null, null, DIFF(2)],

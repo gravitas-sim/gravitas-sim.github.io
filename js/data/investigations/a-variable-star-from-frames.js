@@ -17,6 +17,16 @@ const DIFF = (values = {}) => ({
   values: { draw: 1, reduction: 3, truth: 0, mode: 0, ...values },
 });
 
+/**
+ * The panel before the student has predicted the curve and its size: the fitted period, the
+ * fitted amplitude and the chi-square stay off the panel until `the-sine`, the step that reads
+ * them.
+ */
+const DIFF_HELD = (values = {}) => ({
+  ...DIFF(values),
+  withhold: ['period', 'amplitude', 'chi2'],
+});
+
 const A_VARIABLE_STAR_FROM_FRAMES = {
   id: 'a-variable-star-from-frames',
   thumbnail: 'images/investigations/a-variable-star-from-frames.webp',
@@ -94,7 +104,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
           return {
             level: 'ok',
             message:
-              '0.07 magnitude, 7 percent. The star’s own variation is only 0.04 magnitude either side of its mean; most of this wander is something else. Look at the comparison star alone next to see what.',
+              '0.07 magnitude, 7 percent. The star’s own variation is much smaller than this wander; most of the wander is something else. Look at the comparison star alone next to see what.',
           };
         }
         return {
@@ -190,7 +200,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
         'the same ragged scatter as the star alone, since it is the same star',
         'a smooth rise and fall that repeats, with a scatter of about 0.009 around it',
         'a flat line, since the comparison star cancels the variable star as well',
-        'no pattern: 0.04 magnitude is too small to see',
+        'no pattern: the variation is too small to see',
       ],
       answer: 1,
       hints: [
@@ -198,7 +208,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
       ],
       because:
         'A smooth rise and fall. The cloud multiplies both stars and divides out; the variable star’s own change belongs to it alone, and stays. Four times the scatter of one point is easily seen across forty points.',
-      tool: DIFF({ mode: 3 }),
+      tool: DIFF_HELD({ mode: 3 }),
     },
     {
       sid: 'predict-the-amplitude',
@@ -212,7 +222,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
              the fit and can compare.`,
       prompt:
         'The variable star’s best-fit amplitude, in magnitudes, will be about',
-      tool: DIFF({ mode: 3 }),
+      tool: DIFF_HELD({ mode: 3 }),
     },
     {
       sid: 'the-sine',

@@ -273,6 +273,7 @@ describe('every name a step withholds is a row or a mark its instrument has', ()
     'coverage-repeats': ['hits'],
     'profile-refusal': ['curve'],
     'completeness-lf': ['raw'],
+    'survey-counts': ['missed'],
   };
   test('across the lessons', () => {
     let seen = 0;

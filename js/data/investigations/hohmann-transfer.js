@@ -28,6 +28,9 @@ const LAB = {
   scenario: 'Orbital Transfer Lab',
   seed: 'transfer',
   paused: false,
+  // The lesson's pacing is its own: the scenario opens at 5 (revision 2), the
+  // lesson was written for 60, one transfer in about half a second of play.
+  settings: { sim_speed: 60 },
 };
 
 /**

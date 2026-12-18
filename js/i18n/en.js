@@ -936,7 +936,7 @@ export const EN = {
     'Earth and the Moon with their real masses (the Moon has 0.0123 of the Earth mass), diameters and a circular orbit, but not their real distance: the Moon is drawn 2.9 Earth radii away where the truth is 60, and the gravitational constant is raised to carry that exaggeration, so read the distances as in a diagram. Use it to see an orbit and a tide-raising pull, not the true scale.',
   'scenario.trappist-1-system.title': 'TRAPPIST-1 System',
   'scenario.trappist-1-system.summary':
-    'A compact planetary system with seven Earth-sized worlds orbiting a cool red dwarf star just 40 light-years away. All planets are packed close to their tiny sun, with several in the habitable zone. Can you keep this delicate system stable?',
+    'A compact planetary system with seven Earth-sized worlds orbiting a cool red dwarf star just 40 light-years away. All planets are packed close to their tiny sun, with several in the habitable zone. Here only the star pulls on them, so the orbits hold; the real planets also tug on each other.',
   'scenario.three-body-sensitivity-lab.title':
     'Three-Body Sensitivity Lab: the same start, twice',
   'scenario.three-body-sensitivity-lab.summary':
@@ -978,7 +978,7 @@ export const EN = {
   'scenario.exoplanet-characterization-lab.title':
     'Exoplanet Characterization Lab',
   'scenario.exoplanet-characterization-lab.summary':
-    'HD 209458 again, but with the star free to move. In the Transit Lab it is pinned so the light curve stays centered; here both bodies orbit their common center of mass, which is what the radial-velocity and astrometry instruments need in order to measure anything. The star circles a point 2.7 millionths of an AU away at 84 meters per second: far too small to see and easily large enough to detect. Open Radial Velocity and watch the wobble that found this planet.',
+    'HD 209458 again, but with the star free to move. In the Transit Lab it is pinned so the light curve stays centered; here both bodies orbit their common center of mass, which is what the radial-velocity and astrometry instruments need in order to measure anything. The star circles a point 27 millionths of an AU away at 84 meters per second: far too small to see and easily large enough to detect. Open Radial Velocity and watch the wobble that found this planet.',
   'scenario.blended-binary.title': 'Blended Binary: a hidden companion',
   'scenario.blended-binary.summary':
     'The same star and planet as the Transit Lab, with a second star half a magnitude fainter sitting 300 AU away: far too close on the sky for a survey telescope to separate, and well inside one photometric aperture. Its light fills in part of the dip, so the transit measures shallower and the planet looks smaller than it is. Correcting for exactly this effect is what high-resolution imaging surveys of planet hosts are for.',
@@ -1009,23 +1009,23 @@ export const EN = {
   'scenario.black-hole-lab.title':
     'Black Hole Lab: a ten solar mass hole, and four things orbiting it',
   'scenario.black-hole-lab.summary':
-    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Gravity a long way from a black hole is the same gravity as anywhere else, and an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, its average density on that scale, its Hawking temperature and how long it has left.',
+    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Far from a black hole gravity is the same as anywhere else: an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, average density, Hawking temperature and remaining life. The drawn hole is a marker about 800,000 times its horizon: read the horizon from the readout.',
   'scenario.habitable-zone-lab.title':
     'Habitable Zone Lab: the inner Solar System, with the zone drawn',
   'scenario.habitable-zone-lab.summary':
-    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. Venus sits inside the inner edge and Mars outside the outer one on the conservative definition, and only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band, which reaches out past Mars.',
+    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. On the conservative definition, 0.98 to 1.69 AU, Venus lies sunward of the zone, Earth and Mars inside it and Ceres beyond it; only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band.',
   'scenario.keplers-2nd-law.title': "Kepler's 2nd Law - Equal Areas",
   'scenario.keplers-2nd-law.summary':
     'A planet in a nearly circular orbit and an eccentric orbiter around a central star. The area sweep visualization starts automatically for the eccentric body - watch how the wedges change shape but maintain equal area, showing why objects move faster at periapsis than at apoapsis.',
   'scenario.gw150914.title': 'GW150914: First Gravitational Wave Merger',
   'scenario.gw150914.summary':
-    'Simulates the historic merger of two massive black holes (36 & 29 M☉) detected by LIGO in 2015. Watch as they spiral together, emit gravitational waves, and merge into a single, more massive black hole.',
+    'Simulates the historic merger of two massive black holes (36 & 29 M☉) detected by LIGO in 2015. Watch as they spiral together and merge into a single, more massive black hole; the model draws one gravitational-wave ripple, at the merger.',
   'scenario.binary-bh.title': 'Binary Black Hole',
   'scenario.binary-bh.summary':
-    'Two stellar-mass black holes (15 & 10 M☉) locked in mutual orbit with spectacular relativistic jets. Watch as they spiral together, create gravitational waves, and eventually merge into a single, more massive black hole. The jets point in random directions for each black hole, creating a dynamic cosmic display.',
+    'Two stellar-mass black holes (15 & 10 M☉) locked in mutual orbit, with 42 small bodies around them. Watch as they spiral together and eventually merge into a single, more massive black hole; the model draws one gravitational-wave ripple, at the merger. No jets are drawn.',
   'scenario.triple-bh-system.title': 'Triple Black Hole',
   'scenario.triple-bh-system.summary':
-    'A chaotic three-body dance of massive black holes (20, 15, & 10 M☉) in a complex orbital arrangement. This unstable configuration will eventually eject one black hole while the remaining two merge. Demonstrates the chaotic nature of multi-body gravitational systems.',
+    'A three-body dance of massive black holes (20, 15 & 10 M☉) among 60 smaller bodies. In the 3,000 time units checked, none is ejected and none merges: a chaotic system can hold together a long time.',
   'scenario.supermassive-bh.title': 'Supermassive Core',
   'scenario.supermassive-bh.summary':
     'One enormous black hole (80 M☉, a scaled-down stand-in for the millions of solar masses in a real galactic nucleus) dominates a dense swarm of 50 planets, 5 gas giants and 100 asteroids, tearing some into tidal debris. Spectacular accretion disks, as around real supermassive black holes.',
@@ -1034,7 +1034,7 @@ export const EN = {
     'A bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars. Where they crowd they merge, and few remain by t = 2,000.',
   'scenario.kuiper-belt.title': 'Kuiper Belt',
   'scenario.kuiper-belt.summary':
-    "An accurate simulation of our Solar System's Kuiper Belt featuring real dwarf planets (Pluto, Eris, Haumea, Makemake), large KBOs (Quaoar, Sedna, Orcus, Varuna), and smaller objects (Ixion, Huya, 2002 AW197) with realistic masses and orbital properties.",
+    "A schematic of the Kuiper Belt, not a scale model. Eight real dwarf planets and large objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their masses and their order from the Sun but circle at 2.0 to 3.4 AU, not 39 to 507: Pluto's year is 3.3 years here, 248 in life.",
   'scenario.ring-gap.title': 'Ring Gap: a moon and a ring',
   'scenario.ring-gap.summary':
     'A Saturn-mass planet, a ring of 200 particles, a resonant moon whose 2:1 resonance falls inside the ring and a shepherd moon inside it. A scale model: lengths are stretched and G carries the exaggeration, and both moons are far heavier than Mimas and Pan. The ring thins at the resonance, the shepherd opens no clear lane, and the ring does not empty, because its particles do not collide.',
@@ -1058,7 +1058,7 @@ export const EN = {
     'Two neutron stars (1.4 M☉ each) start on a bound orbit and merge on their first close pass, with a gravitational-wave ripple and a kilonova flash. The model makes no gamma-ray burst or heavy elements. Based on LIGO event GW170817.',
   'scenario.pulsar-system.title': 'Pulsar with Planets',
   'scenario.pulsar-system.summary':
-    "A rapidly spinning neutron star with 3 planets in tight orbits. The pulsar's intense magnetic field and radiation create a harsh environment. Based on the first confirmed exoplanets discovered around PSR B1257+12.",
+    "A pulsar named PSR B1257+12, with three planets named for the first confirmed exoplanets. A stand-in, not that system's measurements: the planets all orbit near 2.1 AU (the real ones: 0.19, 0.36 and 0.46 AU) and the star turns every 0.2 to 1.6 seconds, not every 6.2 milliseconds.",
   'scenario.white-dwarf-binary.title': 'White Dwarf Binary',
   'scenario.white-dwarf-binary.summary':
     'Two white dwarfs (0.5 to 1.1 M☉ each, at random) start on a bound orbit and merge on their first pass. No mass moves between them before then, and a merger over 1.4 M☉ leaves a neutron star, no supernova. A debris disk circles them.',
@@ -1076,16 +1076,16 @@ export const EN = {
     'A diverse collection of compact objects: multiple black holes, neutron stars, and white dwarfs of various masses interacting in a dense environment. Perfect for studying the different types of stellar endpoints and their interactions.',
   'scenario.millisecond-pulsar.title': 'Millisecond Pulsar',
   'scenario.millisecond-pulsar.summary':
-    "An extremely fast-spinning neutron star (recycled pulsar) with a white dwarf companion and planetary debris. These 'recycled' pulsars are spun up by accretion and are among the most precise timekeepers in the universe.",
+    'A recycled pulsar: a neutron star with a white dwarf companion and 27 bodies of debris. Real ones are spun up by accretion to millisecond periods and are among the most precise timekeepers in the universe; this one turns every 0.2 to 1.6 seconds, and most of the debris does not stay bound.',
   'scenario.tidal-disruption-event.title': 'Tidal Disruption',
   'scenario.tidal-disruption-event.summary':
-    'Multiple objects approach a supermassive black hole (2000 M☉) and are torn apart by extreme tidal forces. Watch as planets and gas giants are stretched, disrupted, and either ejected or accreted, creating spectacular debris streams.',
+    'A star on a plunging orbit falls toward a 2,000 M☉ black hole, an intermediate-mass hole, not a supermassive one. Its tides tear part of the star away: it keeps about 80% of its mass and flies on, trailing a stream of debris.',
   'scenario.intermediate-mass-bh.title': 'Intermediate Mass BH',
   'scenario.intermediate-mass-bh.summary':
     "A rare intermediate-mass black hole (400 M☉) among stars on orbits about it. It holds about 70% of the mass, far more than a real cluster's 1%. It bridges stellar-mass and supermassive holes.",
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
-    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',
+    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision, the first hole starting with more than twice as many nearby bodies as the second. Watch tidal streams form and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
     'A swarm of 12 hypothetical black holes of 0.6 to 1.8 M☉, lighter than any a collapsing star leaves, with planets and gas giants in chaotic orbits. The holes interact and merge.',

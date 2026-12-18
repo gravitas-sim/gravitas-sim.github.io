@@ -2,8 +2,8 @@
 // Keyed by the sentence with its numbers cut out; {0}, {1}, ... are its numbers from the left,
 // written the Spanish way. `node tools/lesson-messages.mjs <module> --es` lists each with its English.
 export default {
-  '1pkh57c':
-    '{0} magnitudes, {1} por ciento. La variación propia de la estrella es de solo {2} magnitudes a cada lado de su media; la mayor parte de este vagabundeo es otra cosa. Mira a continuación la estrella de comparación sola para ver qué es.',
+  '1xsnt97':
+    '{0} magnitudes, {1} por ciento. La variación propia de la estrella es mucho menor que este vagabundeo; la mayor parte del vagabundeo es otra cosa. Mira a continuación la estrella de comparación sola para ver qué es.',
   '1nudn9q':
     'Elige «La estrella variable sola» con «todo, con rayos cósmicos enmascarados», y lee «Dispersión de la estrella variable sola», en magnitudes.',
   '14fkobl':

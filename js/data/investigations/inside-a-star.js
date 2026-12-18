@@ -94,7 +94,7 @@ const INSIDE_A_STAR = {
              The instrument draws it, from the center on the left to the
              surface on the right. This is a <strong>model</strong>: a shape
              with no source of energy in it.`,
-      tool: PT(SUN),
+      tool: PT(SUN, { withhold: ['ratio', 'rhoC'] }),
     },
     {
       sid: 'predict-the-center',
@@ -118,7 +118,8 @@ const INSIDE_A_STAR = {
       ],
       because:
         'About fifty times the average. The n = 3 polytrope has a central density about fifty times the mean, several times that of lead. The next step reads it.',
-      tool: PT(SUN),
+      // The central density, and its ratio to the mean, stay off the panel until `the-suns-center`.
+      tool: PT(SUN, { withhold: ['ratio', 'rhoC'] }),
     },
     {
       sid: 'the-suns-center',
