@@ -24,8 +24,8 @@
       "power-law": {
         "kb": 2506.0,
         "requests": 145,
-        "toolKb": 2778.4,
-        "toolRequests": 153
+        "toolKb": 2784.2,
+        "toolRequests": 155
       },
       "largest-lesson": {
         "kb": 2992.3,
@@ -150,7 +150,7 @@
       "power-law": {
         "kb": 790.1,
         "requests": 83,
-        "toolKb": 969.7,
+        "toolKb": 974.4,
         "toolRequests": 88
       },
       "largest-lesson": {
