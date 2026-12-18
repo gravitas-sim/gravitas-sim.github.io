@@ -972,7 +972,7 @@ export const ES = {
     'La Tierra y la Luna con sus masas reales (0,0123 de la terrestre), sus diámetros y una órbita circular, pero no con su distancia real: la Luna se dibuja a 2,9 radios terrestres donde la verdad es 60, y la constante gravitatoria se aumenta para cargar esa exageración, así que las distancias son las de un esquema. Sirve para ver una órbita y una marea, no la escala real.',
   'scenario.trappist-1-system.title': 'Sistema TRAPPIST-1',
   'scenario.trappist-1-system.summary':
-    'Un sistema planetario compacto con siete mundos del tamaño de la Tierra alrededor de una enana roja fría situada a solo 40 años luz. Todos los planetas se apiñan cerca de su diminuto sol, y varios caen en la zona habitable. Aquí solo tira de ellos la estrella, así que las órbitas se mantienen tal como se construyeron; los planetas reales también tiran unos de otros, y así se pesaron sus masas.',
+    'Un sistema planetario compacto con siete mundos del tamaño de la Tierra alrededor de una enana roja fría situada a solo 40 años luz. Todos los planetas se apiñan cerca de su diminuto sol, y varios caen en la zona habitable. Aquí solo tira de ellos la estrella, así que las órbitas se mantienen; los planetas reales también tiran unos de otros.',
   'scenario.three-body-sensitivity-lab.title':
     'Laboratorio de sensibilidad de tres cuerpos: el mismo inicio, dos veces',
   'scenario.three-body-sensitivity-lab.summary':
@@ -1047,25 +1047,25 @@ export const ES = {
   'scenario.black-hole-lab.title':
     'Laboratorio de agujeros negros: diez masas solares y cuatro cuerpos alrededor',
   'scenario.black-hole-lab.summary':
-    'Un agujero negro de masa estelar con cuatro cuerpos en órbitas circulares estables a su alrededor. Nada está cayendo dentro. La gravedad lejos de un agujero negro es la de cualquier otro sitio, y un objeto con movimiento transversal lo rodea como a una estrella de su misma masa. Selecciona el agujero negro para leer su radio de Schwarzschild, densidad media, temperatura de Hawking y vida restante. El agujero dibujado es una marca unas 800 000 veces mayor que su horizonte: léelo en los datos.',
+    'Un agujero negro de masa estelar con cuatro cuerpos en órbitas circulares estables a su alrededor. Nada está cayendo dentro. Lejos de un agujero negro la gravedad es la de cualquier otro sitio: un objeto con movimiento transversal lo rodea como a una estrella de su misma masa. Selecciona el agujero negro para leer su radio de Schwarzschild, densidad media, temperatura de Hawking y vida restante. El agujero dibujado es una marca unas 800 000 veces mayor que su horizonte: léelo en los datos.',
   'scenario.habitable-zone-lab.title':
     'Laboratorio de zona habitable: el sistema solar interior, con la zona dibujada',
   'scenario.habitable-zone-lab.summary':
-    'El Sol con Venus, la Tierra, Marte y Ceres en sus órbitas reales, y la zona habitable circunestelar dibujada alrededor de la estrella según una prescripción publicada. En la definición conservadora, que va de 0,98 a 1,69 UA, Venus queda más cerca del Sol que la zona, la Tierra y Marte quedan dentro y Ceres más allá; solo uno de los cuatro tiene hoy agua líquida en su superficie. Con el ajuste Modelo de zona habitable se ve la franja optimista, de 0,75 a 1,77 UA, que ensancha ambos bordes.',
+    'El Sol con Venus, la Tierra, Marte y Ceres en sus órbitas reales, y la zona habitable circunestelar dibujada alrededor de la estrella según una prescripción publicada. En la definición conservadora, de 0,98 a 1,69 UA, Venus queda más cerca del Sol que la zona, la Tierra y Marte dentro y Ceres más allá; solo uno de los cuatro tiene hoy agua líquida en su superficie. Con el ajuste Modelo de zona habitable se ve la franja optimista.',
   'scenario.keplers-2nd-law.title': 'Segunda ley de Kepler: áreas iguales',
   'scenario.keplers-2nd-law.summary':
     'Un planeta en órbita casi circular y otro en órbita excéntrica alrededor de una estrella central. La visualización del barrido de áreas se activa automáticamente para el cuerpo excéntrico: conviene observar cómo las cuñas cambian de forma pero conservan la misma área, lo que explica por qué los objetos se mueven más deprisa en el periastro que en el apoastro.',
   'scenario.gw150914.title':
     'GW150914: la primera fusión detectada en ondas gravitatorias',
   'scenario.gw150914.summary':
-    'Simula la histórica fusión de dos agujeros negros masivos (36 y 29 M☉) detectada por LIGO en 2015. Se los ve caer en espiral el uno hacia el otro y fundirse en un único agujero negro más masivo. El modelo dibuja una sola ondulación gravitatoria, en el momento de la fusión; la espiral previa no emite ninguna.',
+    'Simula la histórica fusión de dos agujeros negros masivos (36 y 29 M☉) detectada por LIGO en 2015. Se los ve caer en espiral y fundirse en un único agujero negro más masivo; el modelo dibuja una sola ondulación gravitatoria, en la fusión.',
 
   'scenario.binary-bh.title': 'Agujeros negros binarios',
   'scenario.binary-bh.summary':
     'Dos agujeros negros de masa estelar (15 y 10 M☉) trabados en órbita mutua, con 42 cuerpos menores a su alrededor. Se los ve caer en espiral y acabar fundiéndose en un único agujero negro más masivo; el modelo dibuja una sola ondulación gravitatoria, en el momento de la fusión. No se dibuja ningún chorro.',
   'scenario.triple-bh-system.title': 'Agujero negro triple',
   'scenario.triple-bh-system.summary':
-    'Una danza de tres cuerpos entre agujeros negros masivos (20, 15 y 10 M☉) en una disposición orbital compleja, entre 60 cuerpos menores. En las 3000 unidades de tiempo que se comprobaron ninguno sale expulsado ni se fusiona: un sistema caótico puede mantenerse unido mucho tiempo antes de romperse. Ilustra la naturaleza caótica de los sistemas gravitatorios de muchos cuerpos.',
+    'Una danza de tres cuerpos entre agujeros negros masivos (20, 15 y 10 M☉) entre 60 cuerpos menores. En las 3000 unidades de tiempo comprobadas ninguno sale expulsado ni se fusiona: un sistema caótico puede mantenerse unido mucho tiempo.',
   'scenario.supermassive-bh.title': 'Núcleo supermasivo',
   'scenario.supermassive-bh.summary':
     'Un enorme agujero negro (80 M☉, un sustituto a escala reducida de los millones de masas solares de un núcleo galáctico real) domina un denso enjambre de 50 planetas, 5 gigantes gaseosos y 100 asteroides, y desgarra a algunos en restos de marea. Espectaculares discos de acreción, como en torno a los agujeros negros supermasivos reales.',
@@ -1074,7 +1074,7 @@ export const ES = {
     'Un cúmulo ligado de cuerpos pequeños que hacen de estrellas, con ocho enanas blancas y dos estrellas de neutrones. Donde se agolpan se fusionan, y quedan pocos en t = 2000.',
   'scenario.kuiper-belt.title': 'Cinturón de Kuiper',
   'scenario.kuiper-belt.summary':
-    'Un esquema del cinturón de Kuiper, no un modelo a escala. Ocho planetas enanos y grandes objetos reales (Plutón, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) tienen sus masas publicadas y su orden real desde el Sol, pero giran a entre 2,0 y 3,4 UA en lugar de 39 a 507, así que el año de Plutón dura aquí 3,3 años frente a 248. Una docena de cuerpos menores llevan nombre (Ixión, Huya, 2002 AW197 y otros).',
+    'Un esquema del cinturón de Kuiper, no un modelo a escala. Ocho planetas enanos y grandes objetos reales (Plutón, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) conservan sus masas y su orden desde el Sol, pero giran a entre 2,0 y 3,4 UA, no a 39 a 507: el año de Plutón dura aquí 3,3 años, 248 en la realidad.',
   'scenario.ring-gap.title': 'Hueco en el anillo: una luna y un anillo',
   'scenario.ring-gap.summary':
     'Un planeta con la masa de Saturno, un anillo de 200 partículas, una luna resonante cuya resonancia 2:1 cae dentro del anillo y una luna pastora dentro de él. Es un modelo a escala: las longitudes están estiradas y G carga la exageración, y las dos lunas pesan mucho más que Mimas y Pan. El anillo se adelgaza en la resonancia, la pastora no abre un carril claro y el anillo no se vacía, porque sus partículas no chocan.',
@@ -1098,7 +1098,7 @@ export const ES = {
     'Dos estrellas de neutrones (1,4 M☉ cada una) parten en una órbita ligada y se fusionan en su primer paso cercano, con una onda gravitatoria y un destello de kilonova. El modelo no produce estallido de rayos gamma ni elementos pesados. Inspirado en GW170817, de LIGO.',
   'scenario.pulsar-system.title': 'Púlsar con planetas',
   'scenario.pulsar-system.summary':
-    'Una estrella de neutrones marcada como púlsar y llamada PSR B1257+12, con tres planetas que llevan el nombre de los primeros exoplanetas confirmados, hallados alrededor de ese púlsar. Hace las veces de ese sistema, no de sus mediciones: los tres planetas orbitan a unos 2,1 UA con 0,17 a 0,68 masas terrestres (los reales están a 0,19, 0,36 y 0,46 UA), y la estrella gira una vez cada 0,2 a 1,6 segundos, lo bastante despacio para verla, y no cada 6,2 milisegundos.',
+    'Un púlsar llamado PSR B1257+12, con tres planetas que llevan el nombre de los primeros exoplanetas confirmados. Es un sustituto, no sus mediciones: los planetas orbitan a unos 2,1 UA (los reales, a 0,19, 0,36 y 0,46 UA) y la estrella gira cada 0,2 a 1,6 segundos, no cada 6,2 milisegundos.',
   'scenario.white-dwarf-binary.title': 'Binaria de enanas blancas',
   'scenario.white-dwarf-binary.summary':
     'Dos enanas blancas (de 0,5 a 1,1 M☉ cada una, al azar) parten en una órbita ligada y se fusionan en su primer paso. Antes no se traspasa masa, y una fusión sobre 1,4 M☉ deja una estrella de neutrones, no una supernova. Un disco de restos las rodea.',
@@ -1116,7 +1116,7 @@ export const ES = {
     'Una colección variada de objetos compactos: varios agujeros negros, estrellas de neutrones y enanas blancas de distintas masas interaccionando en un entorno denso. Ideal para estudiar los distintos finales estelares y sus interacciones.',
   'scenario.millisecond-pulsar.title': 'Púlsar de milisegundos',
   'scenario.millisecond-pulsar.summary':
-    'Un púlsar reciclado: una estrella de neutrones con una compañera enana blanca y 27 cuerpos de restos planetarios. Los púlsares reciclados reales son acelerados por la acreción hasta períodos de milisegundos y figuran entre los relojes más precisos del universo; este gira una vez cada 0,2 a 1,6 segundos, lo bastante despacio para verlo, y la mayoría de los restos alrededor del par no permanece ligada.',
+    'Un púlsar reciclado: una estrella de neutrones con una compañera enana blanca y 27 cuerpos de restos. Los reales son acelerados por la acreción hasta períodos de milisegundos y figuran entre los relojes más precisos del universo; este gira cada 0,2 a 1,6 segundos, y la mayoría de los restos no permanece ligada.',
   'scenario.tidal-disruption-event.title': 'Disrupción por marea',
   'scenario.tidal-disruption-event.summary':
     'Una estrella en órbita de caída se precipita hacia un agujero negro de 2000 M☉, de masa intermedia y no supermasivo. Sus mareas le arrancan parte de la masa: conserva cerca del 80 % y sigue su camino dejando una corriente de restos.',
