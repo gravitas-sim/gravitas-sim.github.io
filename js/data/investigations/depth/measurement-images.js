@@ -71,8 +71,8 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
       kind: 'numeric',
       title: 'How much of the parallax is its uncertainty',
       body: `A parallax is only a measurement when its uncertainty is a small share of it. With all
-             14 epochs, take the parallax and its uncertainty from the panel. The panel does not
-             give this share.`,
+             14 epochs, take the parallax and its uncertainty from the panel. The panel prints the
+             parallax over its uncertainty; this share is the other way up.`,
       prompt: 'The uncertainty as a percentage of the parallax',
       unit: '%',
       answer: 2.5,
@@ -228,8 +228,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Close. a cubed over P squared, with a in au and P in years.',
         'wrong-order-of-magnitude':
-          'A power of ten out: 9.08 cubed is about 750 and 14.13 squared about 200.',
-        off: '9.08³ ÷ 14.13².',
+          'A power of ten out: check the cube of the axis in au and the square of the period in years.',
+        off: 'The axis in au cubed, over the period in years squared.',
       },
       tool: BO({ n: 12, model: 0 }),
     },
@@ -256,7 +256,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
         'wrong-order-of-magnitude': 'A factor of two from 3.76, not ten.',
         off: 'The mass sum with the parallax set to 80 mas.',
       },
-      tool: BO({ n: 12, model: 0, plx: 80 }, []),
+      // Opens at the 100 mas the lesson started with, so the mass at 80 mas is the student's to read.
+      tool: BO({ n: 12, model: 0, plx: 80 }, [], { plx: 100 }),
     },
     {
       sid: 'eight-epochs',
@@ -268,7 +269,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       body: `Use the uncertainty of the period you took at 8 epochs and at 12 epochs, with the
              elliptical model.`,
       prompt:
-        'By what factor is the period’s uncertainty larger with 8 epochs?',
+        'By what factor is the period’s uncertainty larger with 8 epochs than with 12?',
       unit: '',
       answer: 2.5,
       tolerance: 0.3,
@@ -280,7 +281,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Close. The 8-epoch uncertainty over the 12-epoch one.',
         'wrong-order-of-magnitude': 'A factor of two or three, not ten.',
-        off: '(period uncertainty, 8 epochs) ÷ 0.064.',
+        off: '(period uncertainty, 8 epochs) ÷ (period uncertainty, 12 epochs).',
       },
       tool: BO({ n: 8, model: 0 }, undefined, { n: 12 }),
     },
@@ -326,8 +327,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'A relative parallax and the mass',
-      body: `The 100 mas is a parallax relative to reference stars, and the tool says the
-             distance and the mass sum read high by those stars&rsquo; mean parallax.`,
+      body: `The 100 mas is a parallax relative to reference stars, whose own mean parallax the
+             tool does not know.`,
       prompt:
         'If the reference stars’ mean parallax is not zero, the true mass sum is…',
       options: [

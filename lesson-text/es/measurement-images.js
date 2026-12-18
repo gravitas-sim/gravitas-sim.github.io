@@ -379,6 +379,9 @@ export const WHAT_IS_IN_THIS_FIELD = {
       ],
       misconceptions: [
         {
+          say: 'El ancho dice cuánto se reparte la luz de una estrella entre los píxeles, no cuánta luz tiene. El brillo de las estrellas añadidas es otro ajuste: sus magnitudes.',
+        },
+        {
           say: 'Una estrella más ancha reparte la misma luz en más píxeles, así que cada uno es más tenue frente al mismo ruido, y es más difícil de hallar.',
         },
         {

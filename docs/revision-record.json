@@ -8229,9 +8229,15 @@
         "eight-epochs",
         "from-arcseconds-to-au",
         "the-mass-by-hand",
+        "the-reference-frame",
         "what-you-worked-out"
       ],
       "setupChanged": [
+        {
+          "id": "a-nearer-star",
+          "title": "If the parallax were 80 mas",
+          "kind": "question"
+        },
         {
           "id": "eight-epochs",
           "title": "Eight epochs, a wider period",

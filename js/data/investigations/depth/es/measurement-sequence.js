@@ -288,7 +288,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
     },
     {
       title: 'Cuánto del paralaje es su incertidumbre',
-      body: 'Un paralaje solo es una medición cuando su incertidumbre es una parte pequeña de él. Con las 14 épocas, toma del panel el paralaje y su incertidumbre. El panel no da esta proporción.',
+      body: 'Un paralaje solo es una medición cuando su incertidumbre es una parte pequeña de él. Con las 14 épocas, toma del panel el paralaje y su incertidumbre. El panel da el paralaje entre su incertidumbre; esta proporción es la inversa.',
       prompt: 'La incertidumbre como porcentaje del paralaje',
       hints: [
         'Divide la incertidumbre entre el paralaje y multiplica por 100.',
@@ -377,8 +377,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Casi. a al cubo entre P al cuadrado, con a en ua y P en años.',
         'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: 9,08 al cubo es unos 750 y 14,13 al cuadrado unos 200.',
-        off: '9,08³ ÷ 14,13².',
+          'Se pasa una potencia de diez: revisa el cubo del eje en ua y el cuadrado del periodo en años.',
+        off: 'El eje en ua al cubo, entre el periodo en años al cuadrado.',
       },
     },
     {
@@ -410,7 +410,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Casi. La incertidumbre con 8 épocas entre la de 12.',
         'wrong-order-of-magnitude': 'Un factor de dos o tres, no de diez.',
-        off: '(incertidumbre del periodo, 8 épocas) ÷ 0,064.',
+        off: '(incertidumbre del periodo, 8 épocas) ÷ (incertidumbre del periodo, 12 épocas).',
       },
     },
     {
@@ -437,7 +437,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
     },
     {
       title: 'Un paralaje relativo y la masa',
-      body: 'Los 100 mas son un paralaje relativo a estrellas de referencia, y la herramienta dice que la distancia y la suma de masas salen altas en el paralaje medio de esas estrellas.',
+      body: 'Los 100 mas son un paralaje relativo a estrellas de referencia, cuyo paralaje medio la herramienta no conoce.',
       prompt:
         'Si el paralaje medio de las estrellas de referencia no es cero, la suma de masas verdadera es&hellip;',
       options: [
