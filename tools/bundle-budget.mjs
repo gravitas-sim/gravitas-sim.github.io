@@ -179,7 +179,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3716.9,
+    limit: 3718.8,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -882,7 +882,8 @@ const BUDGETS = [
       '\n\nThe lesson answer, reading and prediction fixes (D-R4-T4-CI-58): raised from 3709.2 to 3711.5 KB, the production build of the combined train by CI (run 50180535242, head b40e87820): 3,800,479 bytes gzipped (3711.41 KB), rounded up to 0.1 KB, a grant of 2.3 KB with the cumulative cap raised from 1723.4 to 1725.7 KB. The growth is the refusal and reading messages of the repaired lesson checks in both languages, the separator hint on the lesson engine path, the held-back prediction panels and the corrected zero point and census wording. Under the standing approval of 2026-10-10.' +
       '\n\nThe retired and renamed lesson steps (D-R4-T4-CI-60): raised from 3711.5 to 3712.4 KB, the production build of the combined train by CI (run 50216048404, head 41f7afbe6): 3,801,441 bytes gzipped (3712.34 KB), rounded up to 0.1 KB, a grant of 0.9 KB with the cumulative cap raised from 1725.7 to 1726.6 KB. The growth is the retired-step records, the new step ids and the marker rules of the measuring steps in both languages. Under the standing approval of 2026-10-10.' +
       '\n\nThe held predictions and the scenario corrections (D-R4-T4-CI-62): raised from 3712.4 to 3716.0 KB, the production build of the combined train by CI (run 50233799595, head bc98870be): 3,805,150 bytes gzipped (3715.97 KB), rounded up to 0.1 KB, a grant of 3.6 KB with the cumulative cap raised from 1726.6 to 1730.2 KB. The growth is the withheld readouts and filter calls of the held prediction steps across the lessons, the corrected scenario setups, the reworded scenario cards and the what-to-try lines in both languages. Under the standing approval of 2026-10-10.' +
-      '\n\nThe measurement and survey lesson answers (D-R4-T4-CI-70): raised from 3716.0 to 3716.9 KB, the production build of the combined train by CI (run 50341010932, head 5ee285217): 3,806,052 bytes gzipped (3716.85 KB), rounded up to 0.1 KB, a grant of 0.9 KB with the cumulative cap raised from 1730.2 to 1731.1 KB. The growth is the withheld readouts, start states and reworded steps of the measurement and survey lessons. Under the standing approval of 2026-10-10.',
+      '\n\nThe measurement and survey lesson answers (D-R4-T4-CI-70): raised from 3716.0 to 3716.9 KB, the production build of the combined train by CI (run 50341010932, head 5ee285217): 3,806,052 bytes gzipped (3716.85 KB), rounded up to 0.1 KB, a grant of 0.9 KB with the cumulative cap raised from 1730.2 to 1731.1 KB. The growth is the withheld readouts, start states and reworded steps of the measurement and survey lessons. Under the standing approval of 2026-10-10.' +
+      '\n\nThe catalog record and text corrections, the remaining held predictions and the Spanish power-law widgets (D-R4-T4-CI-71): raised from 3716.9 to 3718.8 KB, the production build of the combined train by CI (run 50389368322, head 91d3d564e): 3,807,970 bytes gzipped (3718.72 KB), rounded up to 0.1 KB, a grant of 1.9 KB with the cumulative cap raised from 1731.1 to 1733.0 KB. The growth is the two power-law catalogs, the withheld rows of the held prediction steps and the corrected lesson text. Under the standing approval of 2026-10-10.',
   },
 ];
 
