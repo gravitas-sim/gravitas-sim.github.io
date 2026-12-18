@@ -12,6 +12,12 @@ const SNR = (values = {}) => ({
   id: 'ccd-snr',
   values: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100, ...values },
 });
+// Before `four-times-longer` the curve is withheld, and before `what-limits-the-bright-star` the
+// "What limits it" row (see the core lesson): they give the answers to those steps.
+const SNR_HELD = (values = {}, rows = []) => ({
+  ...SNR(values),
+  withhold: ['curve', ...rows],
+});
 
 export default {
   id: 'signal-noise-and-exposure',
@@ -37,7 +43,7 @@ export default {
           'A power of ten out: the square root of tens of thousands is a couple of hundred.',
         off: 'The square root of the star’s electrons.',
       },
-      tool: SNR(),
+      tool: SNR_HELD({}, ['dominant']),
     },
     {
       sid: 'the-read-noise-role-bright',
@@ -169,26 +175,26 @@ export default {
               'Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again.',
           };
         }
-        const read = shares.filter(x => x >= 45).length;
+        const read = shares.filter(x => x > 50).length;
         const other = shares.filter(x => x <= 30).length;
         if (read && other) {
           return {
             level: 'ok',
             message:
-              'Your pairs reach both sides: where the read noise is a large share of the noise squared (45 percent or more) the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs.',
+              'Your pairs reach both sides: where the read noise is more than half of the noise squared the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs.',
           };
         }
         if (!read) {
           return {
             level: 'error',
             message:
-              'None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again.',
+              'None of your three pairs has the read noise as more than half of the noise squared, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again.',
           };
         }
         return {
           level: 'error',
           message:
-            'All of your pairs are read-limited, so none shows where it stops. Take one with more electrons: a brighter star or a longer exposure. You can try again.',
+            'None of your three pairs has the read noise as a small share (30 percent or less), so none shows where it stops being the largest term. Take one with more electrons: a brighter star or a longer exposure. You can try again.',
         };
       },
       tool: SNR({ mag: 13, exposure: 30, radius: 3 }),

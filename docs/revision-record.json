@@ -7940,10 +7940,46 @@
         "why-more-than-double"
       ],
       "setupChanged": [
+        { "id": "a-faint-star", "title": "A faint star", "kind": "measure" },
         {
           "id": "exposure-for-the-target",
           "title": "The exposure for a target",
           "kind": "measure"
+        },
+        {
+          "id": "faintest-star",
+          "title": "The faintest star",
+          "kind": "measure"
+        },
+        {
+          "id": "four-times-longer",
+          "title": "Four times longer",
+          "kind": "measure"
+        },
+        {
+          "id": "one-star-one-minute",
+          "title": "A V = 15 star in a minute",
+          "kind": "measure"
+        },
+        {
+          "id": "only-the-stars-photons",
+          "title": "The ideal measurement",
+          "kind": "question"
+        },
+        {
+          "id": "predict-four-times",
+          "title": "Four times the exposure",
+          "kind": "prediction"
+        },
+        {
+          "id": "the-ccd-equation",
+          "title": "Counting what you did not want",
+          "kind": "read"
+        },
+        {
+          "id": "what-limits-the-bright-star",
+          "title": "What limits the bright star",
+          "kind": "question"
         }
       ],
       "movedInto": [],
