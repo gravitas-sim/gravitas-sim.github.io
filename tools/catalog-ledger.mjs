@@ -648,7 +648,7 @@ export function rereadProblem(stamp) {
 }
 
 /**
- * A row's written text: every field a person or a content prompt writes
+ * A row's written text: every field a person writes
  * (answers, leak, status, reason, step revisions, walk, the re-read stamp),
  * and none that the generator derives or the hash records. A row's review
  * is current only as far as this text says so.
