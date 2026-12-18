@@ -251,7 +251,7 @@ const ARCHIVAL_PAGES = ['history/original'];
  * nonetheless concatenated into app.css, so 28 KB of document-page styling was
  * part of what a first-time visitor to the sandbox waited for, and a usability
  * fix to the instructor dashboard was what finally pushed the initial download
- * past a limit that has never been raised. Deferring the sheet is what that
+ * past the limit then in force. Deferring the sheet is what that
  * budget asks for; raising the limit for a stylesheet the sandbox never reads
  * would have been the wrong half of the trade.
  */

@@ -26,7 +26,7 @@ tides, and a dense cluster relaxing over time. Each is tagged by curriculum
 concept, so the scenario gallery doubles as an index an instructor can scan for
 the week they are teaching.
 
-**<!--fact:libraryInvestigations-->146<!--/fact--> guided
+**<!--fact:libraryInvestigations-->142<!--/fact--> guided
 investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
 simulation, <!--fact:investigationSteps-->1604<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->26114<!--/fact--> tests across <!--fact:jestSuites-->831<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->26148<!--/fact--> tests across <!--fact:jestSuites-->832<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -370,7 +370,7 @@ It reports what the browser downloads at start-up separately from what is deferr
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->222<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->559<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->10305<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1048<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->10307<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1048<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->781<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
@@ -516,7 +516,7 @@ obvious:
   ```
 
 Chromium runs on every change. Firefox and WebKit are run by CI on every push
-to `main` and `v2`, weekly, and when the workflow is started by hand - not on a
+to `main` and `v3`, weekly, and when the workflow is started by hand - not on a
 pull request - and can be run locally:
 
 ```bash
@@ -537,7 +537,7 @@ formatting, lint, the link checker and the thumbnail manifest; the jest suite,
 which holds the physics validation table, in three duration-balanced shards that
 a report job merges and checks (`tools/jest-shards.mjs`); a production build;
 and the browser suite against both the sources and the built artifact. Firefox
-and WebKit are added on every push to `main` and `v2`, on the weekly schedule
+and WebKit are added on every push to `main` and `v3`, on the weekly schedule
 and on a manual run, but not on a pull request.
 
 Two things worth knowing if you are working on CI itself:
@@ -660,7 +660,7 @@ part was built:
 | [`MASS_UNITS.md`](MASS_UNITS.md)                                   | How masses are stored, displayed and converted                                                                                                 |
 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)                             | The shared controls: field, input, select, textarea, file, range, toolbar, buttons; their states, tokens and accessibility                     |
 | [`NUMBER_TYPOGRAPHY.md`](NUMBER_TYPOGRAPHY.md)                     | How numbers are formatted, and why                                                                                                             |
-| [`OFFLINE_AND_LOW_END.md`](OFFLINE_AND_LOW_END.md)                 | Offline support and the low-end quality tier: what is precached and why, which of the <!--fact:investigations-->120<!--/fact--> investigations, and what a 2019 Chromebook actually gets |
+| [`OFFLINE_AND_LOW_END.md`](OFFLINE_AND_LOW_END.md)                 | Offline support and the low-end quality tier: what is precached and why, which of the <!--fact:investigations-->120<!--/fact--> investigations, and an estimate (not a measurement) of what a 2019 Chromebook gets |
 | [`PERFORMANCE_PROFILING_GUIDE.md`](PERFORMANCE_PROFILING_GUIDE.md) | How to profile a change                                                                                                                        |
 
 Four documents that were records of finished work, not descriptions of the

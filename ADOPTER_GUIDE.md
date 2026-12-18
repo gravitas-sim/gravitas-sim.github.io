@@ -42,14 +42,16 @@ test holds it to that.
 
 ## The counts, once
 
-The preprint says 22 investigations and the Library says <!--fact:libraryInvestigations-->146<!--/fact-->. Both are right about different things:
+The preprint says 22 investigations and the Library says <!--fact:libraryInvestigations-->142<!--/fact-->. Both are right about different things:
 
 - 22 was the number of lessons at v1.0.0.
-- The Library lists **<!--fact:libraryInvestigations-->146<!--/fact--> guided
+- The Library lists **<!--fact:libraryInvestigations-->142<!--/fact--> guided
   investigations**: **<!--fact:investigations-->120<!--/fact-->** that run in the
   simulation and **<!--fact:guidedInvestigations-->22<!--/fact-->** in the
-  Observatory (10), the 3-D lab (4) and the mission lab (3). It also lists
-  courses, classroom activities and data sets, which are other counts.
+  Observatory (10), the 3-D lab (9) and the mission lab (3). It also lists
+  four pages that only send a retired lesson's old link to the lesson it moved
+  into (not counted), and courses, classroom activities and data sets, which
+  are other counts.
 - Scenarios are the same kind of case. The Library lists **<!--fact:libraryScenarios-->69<!--/fact--> scenarios**: the <!--fact:scenarios-->61<!--/fact--> sandbox scenarios that the README and the citation metadata call configurable scenarios, and <!--fact:systems3dScenarios-->8<!--/fact--> reference systems of the 3-D lab.
 - `tools/docs-facts.mjs` keeps `investigations` as the lessons that run in the
   simulation (the keys, the step counts and the manual's table are per lesson)
@@ -60,8 +62,8 @@ The preprint says 22 investigations and the Library says <!--fact:libraryInvesti
   `tools/project-metadata.mjs` and these facts, so one count holds everywhere
   and each statement names what it counts.
 
-A sentence for the paper, in the Library's terms: "Gravitas offers <!--fact:libraryInvestigations-->146<!--/fact--> guided investigations
-(<!--fact:investigations-->120<!--/fact--> in the simulation, 17 in the
+A sentence for the paper, in the Library's terms: "Gravitas offers <!--fact:libraryInvestigations-->142<!--/fact--> guided investigations
+(<!--fact:investigations-->120<!--/fact--> in the simulation, <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory and the 3-D and mission labs)." `CITATION.cff`, `.zenodo.json` and
 `paper.md` now say it (D-ADOPT-05 left the rewording to Carl; D-R8-01 records
 it).

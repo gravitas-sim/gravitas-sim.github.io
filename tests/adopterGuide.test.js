@@ -81,7 +81,9 @@ describe('the guide says what the project says', () => {
   });
 
   test('the counts are the Library’s', () => {
-    const inv = library.entries.filter(e => e.kind === 'investigation');
+    const inv = library.entries.filter(
+      e => e.kind === 'investigation' && !e.movedTo
+    );
     const lessons = inv.filter(e => e.format === 'lesson').length;
     const first = strip(
       spans('en').find(t => t.includes('guided investigations'))

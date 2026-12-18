@@ -730,7 +730,7 @@ export const EN = {
 
   'tutorial.scenario.title': 'Start from a real system',
   'tutorial.scenario.body':
-    'Fifty-three scenarios, from the Solar System and TRAPPIST-1 to GW150914, the first black-hole merger LIGO detected. Several are scale models and say so on their card. Search by name, or filter by concept.',
+    'Sixty-one scenarios, from the Solar System and TRAPPIST-1 to GW150914, the first black-hole merger LIGO detected. Several are scale models and say so on their card. Search by name, or filter by concept.',
   'tutorial.scenario.tip':
     'Restart Scenario rebuilds the current one from its start if an experiment gets away from you. Every scenario is built from a seed, so the same seed gives the same world.',
 

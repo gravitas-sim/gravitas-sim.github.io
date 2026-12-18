@@ -118,7 +118,9 @@ test.describe('the adopter’s guide', () => {
   });
 
   test('its counts are the Library’s', async ({ page }) => {
-    const inv = LIBRARY.entries.filter(e => e.kind === 'investigation');
+    const inv = LIBRARY.entries.filter(
+      e => e.kind === 'investigation' && !e.movedTo
+    );
     const lessons = inv.filter(e => e.format === 'lesson').length;
     const scenarios = LIBRARY.entries.filter(e => e.kind === 'scenario').length;
     await quiet(page);

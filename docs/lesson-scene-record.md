@@ -385,7 +385,7 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 901;
 - **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-tomorrow → shift-on-two-stars, when-it-rises-earlier, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → shift-on-two-stars.
+- **Prediction loops:** predict-tomorrow-on-two-stars → shift-on-two-stars, when-it-rises-earlier, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → shift-on-two-stars.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
@@ -715,7 +715,7 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 901;
 - **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-maser-check → the-maser-check → the-maser-check; which-term-dominates → the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-budget.
+- **Prediction loops:** predict-the-maser-gap → the-maser-check → the-maser-check; which-term-dominates → the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-budget.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:leavitt-law`, control leavitt-law/host, measures the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.

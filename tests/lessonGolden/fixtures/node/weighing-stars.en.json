@@ -575,7 +575,7 @@
     "weigh-the-pair",
     "how-sure-is-the-total",
     "weigh-it-with-an-error-bar",
-    "which-measurement-limits-you",
+    "which-reading-limits-the-mass",
     "stop-and-look-at-what",
     "compare-the-two-arms",
     "splitting-them-up",
@@ -668,8 +668,8 @@
     "what-moved",
     "what-you-can-now-say",
     "where-does-it-sit",
-    "which-measurement-limits-you",
     "which-pair-is-quicker",
+    "which-reading-limits-the-mass",
     "why-the-heavy-pair-wins",
     "writing-it-down",
     "you-cannot-put-a-star"
@@ -726,7 +726,7 @@
      "weigh-the-pair",
      "how-sure-is-the-total",
      "weigh-it-with-an-error-bar",
-     "which-measurement-limits-you",
+     "which-reading-limits-the-mass",
      "stop-and-look-at-what",
      "compare-the-two-arms",
      "splitting-them-up",
@@ -943,7 +943,7 @@
     },
     {
      "index": 27,
-     "sid": "which-measurement-limits-you",
+     "sid": "which-reading-limits-the-mass",
      "fingerprint": "measure|-|-|-|move_a+move_p+which|-|-",
      "optionCount": null
     },
@@ -1098,8 +1098,8 @@
     "what-moved",
     "what-you-can-now-say",
     "where-does-it-sit",
-    "which-measurement-limits-you",
     "which-pair-is-quicker",
+    "which-reading-limits-the-mass",
     "why-the-heavy-pair-wins",
     "writing-it-down",
     "you-cannot-put-a-star"
