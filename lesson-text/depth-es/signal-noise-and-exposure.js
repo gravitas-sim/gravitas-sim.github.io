@@ -39,27 +39,6 @@ export default {
       because:
         'El ruido de lectura es aquí una parte pequeña del ruido al cuadrado, así que la señal a ruido salió algo por debajo del límite de los fotones de la propia estrella, y cuatro veces la exposición dio algo más del doble de calidad, no exactamente el doble: el ruido de lectura, pagado una vez, importa algo menos en una imagen más larga.',
     },
-    'the-read-noise-role-faint': {
-      title: 'El ruido de lectura, una estrella débil',
-      body: `En V = 19 y 10 segundos, pon el término del ruido de lectura junto a los otros tres de la tabla.`,
-      prompt: '¿Qué hace el ruido de lectura a esta medida?',
-      options: [
-        'Es una parte pequeña del ruido: los fotones de la estrella dominan, como en la estrella brillante',
-        'Es el término mayor: la cámara, y no el cielo ni la estrella, fija la señal a ruido',
-        'Es la misma parte que en la estrella brillante, porque la cámara es la misma',
-        'Se cancela en la razón de señal a ruido',
-      ],
-      misconceptions: [
-        {
-          say: 'La cámara es la misma, pero el ruido de lectura es una parte de un total, y el total es mucho menor para una estrella débil en una exposición corta. Compara los términos de la tabla.',
-        },
-      ],
-      hints: [
-        'La estrella da aquí solo unos pocos electrones por segundo. ¿Qué término es el mayor en la tabla?',
-      ],
-      because:
-        'El ruido de lectura se paga por píxel y por imagen, dé lo que dé la estrella, así que para una estrella débil en una exposición corta es el término mayor. Una estrella débil en una exposición corta está limitada por la cámara, no por el cielo ni por la estrella.',
-    },
     'what-the-moon-costs': {
       title: 'Lo que cuesta la Luna',
       body: `Lee la exposición que alcanza una señal a ruido de 100 para esta estrella en un sitio oscuro (la primera elección de cielo) y bajo una Luna brillante, 89,4 segundos.`,
@@ -128,6 +107,27 @@ export default {
       ],
       because:
         'El ruido de lectura al cuadrado es un precio fijo por cada píxel de cada imagen; el ruido al cuadrado de la estrella y del cielo crece con sus electrones. Donde estos son pocos, el ruido de lectura es el mayor: la cámara limita la medida, y más tiempo rinde más que la ley de la raíz cuadrada. Donde el cielo o la estrella dan muchos, ese término es el mayor: la medida está limitada por el cielo o por los fotones, el régimen de la ley de la raíz cuadrada, donde una exposición más larga rinde solo la raíz del tiempo.',
+    },
+    'the-read-noise-role-faint': {
+      title: 'El ruido de lectura, una estrella débil',
+      body: `En V = 19 y 10 segundos, pon el término del ruido de lectura junto a los otros tres de la tabla.`,
+      prompt: '¿Qué hace el ruido de lectura a esta medida?',
+      options: [
+        'Es una parte pequeña del ruido: los fotones de la estrella dominan, como en la estrella brillante',
+        'Es el término mayor: la cámara, y no el cielo ni la estrella, fija la señal a ruido',
+        'Es la misma parte que en la estrella brillante, porque la cámara es la misma',
+        'Se cancela en la razón de señal a ruido',
+      ],
+      misconceptions: [
+        {
+          say: 'La cámara es la misma, pero el ruido de lectura es una parte de un total, y el total es mucho menor para una estrella débil en una exposición corta. Compara los términos de la tabla.',
+        },
+      ],
+      hints: [
+        'La estrella da aquí solo unos pocos electrones por segundo. ¿Qué término es el mayor en la tabla?',
+      ],
+      because:
+        'El ruido de lectura se paga por píxel y por imagen, dé lo que dé la estrella, así que para una estrella débil en una exposición corta es el término mayor. Una estrella débil en una exposición corta está limitada por la cámara, no por el cielo ni por la estrella.',
     },
     'gain-against-the-law': {
       title: 'El instrumento frente a la ley de la raíz cuadrada',

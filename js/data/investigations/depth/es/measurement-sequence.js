@@ -10,7 +10,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       placeholder: 'un valor y, luego, ± su incertidumbre',
       hints: ['Escribe la media, luego ±, luego el error estándar de x.'],
       because:
-        'La media es 31,10 píxeles y su error estándar 0,36, así que la posición es 31,10 ± 0,36 píxeles: un intervalo que queda alrededor de las marcas y, como muestran los pasos siguientes, alrededor de la verdad.',
+        'La media es 31,10 píxeles y su error estándar 0,36, así que la posición es 31,10 ± 0,36 píxeles: un intervalo que queda alrededor de las marcas y, como mostró la posición verdadera que leíste, alrededor de la verdad.',
     },
     {
       title: '¿Cuántas marcas para un objetivo?',

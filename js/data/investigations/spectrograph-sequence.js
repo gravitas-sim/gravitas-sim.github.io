@@ -442,62 +442,8 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER = {
       tool: ARC({ marked: 8, degree: 3, line: 0, medium: 1 }, ['seed']),
     },
     {
-      sid: 'light-through-the-slit',
-      after: 'the-medium',
-      depth: 'advanced',
-      type: 'read',
-      title: 'Resolution costs light',
-      body: `A narrower slit makes a narrower line-spread function, so a higher resolving
-             power, and lets through less of a star whose image is wider than the slit. For a
-             fixed grating and camera R is inversely proportional to the slit width, and the
-             panel&rsquo;s <em>R at which the slit equals the seeing</em> is where the slit just
-             matches the seeing disk. The panel puts the trade on one curve for a star, a telescope from the
-             instrument library and an exposure.`,
-      tool: TRADE({}, ['facility', 'exposure', 'vmag']),
-    },
-    {
-      sid: 'slit-and-throughput',
-      after: 'light-through-the-slit',
-      depth: 'advanced',
-      type: 'measure',
-      title: 'The slit and the light that passes',
-      body: `With the seeing at 1.0 arcsecond and the slit equal to the seeing at R = 3000,
-             read the percent of the star&rsquo;s light that passes at <strong>R = 3000</strong>
-             and at <strong>R = 10000</strong>.`,
-      fields: [
-        {
-          id: 't3000',
-          label: 'Light passed at R = 3000',
-          unit: '%',
-          want: '76',
-        },
-        {
-          id: 't10000',
-          label: 'Light passed at R = 10000',
-          unit: '%',
-          want: '28',
-        },
-      ],
-      validate: v => {
-        if (![v.t3000, v.t10000].every(Number.isFinite)) return null;
-        if (near(v.t3000, 76.1, 1.5) && near(v.t10000, 27.6, 1.5)) {
-          return {
-            level: 'ok',
-            message:
-              '76 and 28 percent. At R = 3000 the slit is exactly the seeing (1 arcsecond) and passes 76 percent of a Gaussian seeing disk; at R = 10000 it is 0.3 arcsecond and passes 28 percent. Beyond the point where the slit equals the seeing the light falls roughly as one over R.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Set R to 3000 and then 10000 with the seeing at 1.0 and R_s at 3000, and read the percent in “Slit width that gives this R”.',
-        };
-      },
-      tool: TRADE({ R: 5 }, ['facility', 'exposure', 'vmag', 'width']),
-    },
-    {
       sid: 'does-more-r-always-help',
-      after: 'slit-and-throughput',
+      after: 'the-medium',
       depth: 'advanced',
       type: 'predict',
       reveal: 'the-best-r',
@@ -557,8 +503,62 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER = {
       tool: TRADE({ R: 5, width: 2 }, ['facility', 'exposure', 'vmag']),
     },
     {
-      sid: 'a-real-pair',
+      sid: 'light-through-the-slit',
       after: 'the-best-r',
+      depth: 'advanced',
+      type: 'read',
+      title: 'Resolution costs light',
+      body: `A narrower slit makes a narrower line-spread function, so a higher resolving
+             power, and lets through less of a star whose image is wider than the slit. For a
+             fixed grating and camera R is inversely proportional to the slit width, and the
+             panel&rsquo;s <em>R at which the slit equals the seeing</em> is where the slit just
+             matches the seeing disk. The panel puts the trade on one curve for a star, a telescope from the
+             instrument library and an exposure.`,
+      tool: TRADE({}, ['facility', 'exposure', 'vmag']),
+    },
+    {
+      sid: 'slit-and-throughput',
+      after: 'light-through-the-slit',
+      depth: 'advanced',
+      type: 'measure',
+      title: 'The slit and the light that passes',
+      body: `With the seeing at 1.0 arcsecond and the slit equal to the seeing at R = 3000,
+             read the percent of the star&rsquo;s light that passes at <strong>R = 3000</strong>
+             and at <strong>R = 10000</strong>.`,
+      fields: [
+        {
+          id: 't3000',
+          label: 'Light passed at R = 3000',
+          unit: '%',
+          want: '76',
+        },
+        {
+          id: 't10000',
+          label: 'Light passed at R = 10000',
+          unit: '%',
+          want: '28',
+        },
+      ],
+      validate: v => {
+        if (![v.t3000, v.t10000].every(Number.isFinite)) return null;
+        if (near(v.t3000, 76.1, 1.5) && near(v.t10000, 27.6, 1.5)) {
+          return {
+            level: 'ok',
+            message:
+              '76 and 28 percent. At R = 3000 the slit is exactly the seeing (1 arcsecond) and passes 76 percent of a Gaussian seeing disk; at R = 10000 it is 0.3 arcsecond and passes 28 percent. Beyond the point where the slit equals the seeing the light falls roughly as one over R.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Set R to 3000 and then 10000 with the seeing at 1.0 and R_s at 3000, and read the percent in “Slit width that gives this R”.',
+        };
+      },
+      tool: TRADE({ R: 5 }, ['facility', 'exposure', 'vmag', 'width']),
+    },
+    {
+      sid: 'a-real-pair',
+      after: 'slit-and-throughput',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
@@ -749,22 +749,6 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
       ],
     },
     {
-      title: 'La resolución cuesta luz',
-      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
-    },
-    {
-      title: 'La rendija y la luz que pasa',
-      body: 'Con el seeing en 1,0 segundo de arco y la rendija igual al seeing con R = 3000, lee el por ciento de la luz de la estrella que pasa con <strong>R = 3000</strong> y con <strong>R = 10000</strong>.',
-      fields: [
-        {
-          label: 'Luz que pasa con R = 3000',
-        },
-        {
-          label: 'Luz que pasa con R = 10000',
-        },
-      ],
-    },
-    {
       title: '¿Compensa siempre más poder de resolución?',
       body: 'Para una línea más angosta que el instrumento, de modo que su ancho observado es el del instrumento, el panel dibuja la señal a ruido de la línea frente a R.',
       prompt:
@@ -790,6 +774,22 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
         },
         {
           label: 'Señal a ruido allí',
+        },
+      ],
+    },
+    {
+      title: 'La resolución cuesta luz',
+      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
+    },
+    {
+      title: 'La rendija y la luz que pasa',
+      body: 'Con el seeing en 1,0 segundo de arco y la rendija igual al seeing con R = 3000, lee el por ciento de la luz de la estrella que pasa con <strong>R = 3000</strong> y con <strong>R = 10000</strong>.',
+      fields: [
+        {
+          label: 'Luz que pasa con R = 3000',
+        },
+        {
+          label: 'Luz que pasa con R = 10000',
         },
       ],
     },

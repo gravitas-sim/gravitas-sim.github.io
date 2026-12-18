@@ -75,36 +75,6 @@ export default {
       tool: SNR(),
     },
     {
-      sid: 'the-read-noise-role-faint',
-      after: 'a-faint-star',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'choice',
-      title: 'The read noise, a faint star',
-      body: `At V = 19 and 10 seconds, put the read noise’s term beside the other three in the table.`,
-      prompt: 'What does the read noise do to this measurement?',
-      options: [
-        'It is a small part of the noise: the star’s photons dominate, as for the bright star',
-        'It is the largest term: the camera, not the sky or the star, sets the signal-to-noise',
-        'It is the same share as for the bright star, because the camera is the same',
-        'It cancels in the ratio of signal to noise',
-      ],
-      answer: 1,
-      misconceptions: [
-        {
-          id: 'same-as-bright',
-          option: 2,
-          say: 'The camera is the same, but the read noise is a share of a total, and the total is much smaller for a faint star in a short exposure. Compare the terms in the table.',
-        },
-      ],
-      hints: [
-        'The star gives only a few electrons a second here. Which term is largest in the table?',
-      ],
-      because:
-        'The read noise is paid per pixel and per frame, whatever the star gives, so for a faint star in a short exposure it is the largest term. A faint star in a short exposure is limited by the camera, not by the sky or the star.',
-      tool: SNR({ mag: 19, exposure: 10, radius: 3 }),
-    },
-    {
       sid: 'what-the-moon-costs',
       after: 'exposure-for-the-target',
       depth: 'advanced',
@@ -264,6 +234,40 @@ export default {
       because:
         'The read noise squared is a fixed price for every pixel of every frame; the star’s and the sky’s noise squared grow with their electrons. Where those are few, the read noise is largest: the camera limits the measurement, and more time buys more than the square-root law. Where the sky or the star gives many, that term is the largest: the measurement is sky-limited or photon-limited, the regime of the square-root law, where a longer exposure buys only the square root of the time.',
       tool: SNR({ mag: 13, exposure: 30, radius: 3 }),
+    },
+    {
+      sid: 'the-read-noise-role-faint',
+      // Anchored at the core step it follows at the quantitative depth; it is
+      // written after `what-sets-the-regime`, so it is laid after the advanced
+      // prediction of which pairs are read-limited and its reading, which it
+      // would otherwise give away (V = 19 for 10 s is one of the four pairs).
+      after: 'faintest-star',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'choice',
+      title: 'The read noise, a faint star',
+      body: `At V = 19 and 10 seconds, put the read noise’s term beside the other three in the table.`,
+      prompt: 'What does the read noise do to this measurement?',
+      options: [
+        'It is a small part of the noise: the star’s photons dominate, as for the bright star',
+        'It is the largest term: the camera, not the sky or the star, sets the signal-to-noise',
+        'It is the same share as for the bright star, because the camera is the same',
+        'It cancels in the ratio of signal to noise',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'same-as-bright',
+          option: 2,
+          say: 'The camera is the same, but the read noise is a share of a total, and the total is much smaller for a faint star in a short exposure. Compare the terms in the table.',
+        },
+      ],
+      hints: [
+        'The star gives only a few electrons a second here. Which term is largest in the table?',
+      ],
+      because:
+        'The read noise is paid per pixel and per frame, whatever the star gives, so for a faint star in a short exposure it is the largest term. A faint star in a short exposure is limited by the camera, not by the sky or the star.',
+      tool: SNR({ mag: 19, exposure: 10, radius: 3 }),
     },
     {
       sid: 'gain-against-the-law',
