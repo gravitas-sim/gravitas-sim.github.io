@@ -508,7 +508,10 @@ function biasTable(v, _ctx, spec) {
 function drawBias(canvas, v, _ctx, spec) {
   const f = biasView(v);
   const sh = SHELLS[f.id];
-  const lim = Math.max(1, ...f.shells.map(s => Math.abs(s.bias) || 0));
+  // The scale of the bars is the size of the largest, so a step that withholds them fixes it.
+  const lim = holds(spec, 'shells')
+    ? 4
+    : Math.max(1, ...f.shells.map(s => Math.abs(s.bias) || 0));
   const p = plot(
     canvas,
     [sh[0], sh.at(-1)],
@@ -521,6 +524,14 @@ function drawBias(canvas, v, _ctx, spec) {
   g.moveTo(X(sh[0]), Y(0));
   g.lineTo(X(sh.at(-1)), Y(0));
   g.stroke();
+  // A step that withholds the shells still draws them: their edges, with no bar in any.
+  if (holds(spec, 'shells'))
+    for (const d of sh) {
+      g.beginPath();
+      g.moveTo(X(d), Y(-0.5));
+      g.lineTo(X(d), Y(Math.ceil(lim) + 0.5));
+      g.stroke();
+    }
   g.fillStyle = colors.accent;
   for (const s of holds(spec, 'shells') ? [] : f.shells) {
     if (!Number.isFinite(s.bias)) continue;

@@ -87,7 +87,8 @@ describe('Weighing the Stars, for Real: who moves faster', () => {
       const text = said(ID, sid);
       expect(text).not.toMatch(/45\.19|60\.96|K1|K2|0\.741|0\.582|0\.432/);
       expect(text).toMatch(/Orbit/);
-      expect(seriesOf(ID, sid)).toEqual([]);
+      // star 1 is drawn, so the panel is not blank; star 2's curve is the answer and stays off
+      expect(seriesOf(ID, sid)).toEqual(['d1', 'm1']);
     }
   );
   test('read-the-amplitudes shows them', () => {
