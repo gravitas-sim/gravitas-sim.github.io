@@ -598,7 +598,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "22cab7d70014e3aed16a1500a24f0b4885e3c4b3e305047a1e1306ae97087679"
+      "hash": "22cab7d70014e3aed16a1500a24f0b4885e3c4b3e305047a1e1306ae97087679",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.experiments.js: one label, exp.metric.orbital_period, 'Período orbital' to 'Periodo orbital'. Spelling only; the English lab did not change."
+      }
     },
     {
       "id": "experiment:circumbinary-planet-lab",
@@ -638,7 +642,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "d6335656fb3aa00ea021124117f3572d5a87ad467bb7776e0cc2e635aa0f4685"
+      "hash": "d6335656fb3aa00ea021124117f3572d5a87ad467bb7776e0cc2e635aa0f4685",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.experiments.js: one label, exp.metric.orbital_period, 'Período orbital' to 'Periodo orbital'. Spelling only; the English lab did not change."
+      }
     },
     {
       "id": "experiment:gravity-assist-heliocentric",
@@ -678,7 +686,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "7c222eb52e5e1505fd9e715deb73f5aacf8c695957f101b50ff1def70925acb9"
+      "hash": "7c222eb52e5e1505fd9e715deb73f5aacf8c695957f101b50ff1def70925acb9",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.experiments.js: one label, exp.metric.orbital_period, 'Período orbital' to 'Periodo orbital'. Spelling only; the English lab did not change."
+      }
     },
     {
       "id": "experiment:gravity-assist-lab",
@@ -718,7 +730,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "d8a48354c11a7e46e61b5d2ae81312237a97ef29426d911a1fe58c144b9a90fe"
+      "hash": "d8a48354c11a7e46e61b5d2ae81312237a97ef29426d911a1fe58c144b9a90fe",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.experiments.js: one label, exp.metric.orbital_period, 'Período orbital' to 'Periodo orbital'. Spelling only; the English lab did not change."
+      }
     },
     {
       "id": "investigation:a-binary-stars-orbit",
@@ -1048,7 +1064,7 @@
       "hash": "34e0824eed478038343e35a2041d07d03ecf449938d6df704f109a7494588050",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson's English, Spanish and deeper steps at v3.0 and the tip, the diff since PR 985 and register rows D-R4-408-01 to -07 and D-R4-412-22; Q1-Q5 and leak cells read for findings."
+        "note": "Read #1032 (observing-sequence.js, from-photons-sequence.js): the Spanish from-photons blocks moved verbatim to their own file, and Spanish feedback was added for the numeric steps (20.0, 11.7, 15.7, 13.8, 5.15, 42.9%, 2.08, 1.19). Each figure agrees with the English worked answers; English steps for this lesson did not change."
       }
     },
     {
@@ -1592,7 +1608,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ee0afaa4845a1f4ce6a5da62ce370385b72c3016bbcd44beabf4bcc33042dc28"
+      "hash": "ee0afaa4845a1f4ce6a5da62ce370385b72c3016bbcd44beabf4bcc33042dc28",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 and #1032 in es/binary-star-planets.js: accents and spelling restored in the sweep steps (así, línea, números, periodos). Numbers (0,12 to 0,30, 0,177, 0,25, four and seven minutes, ten thousand periods) agree with the English, which did not change."
+      }
     },
     {
       "id": "investigation:black-holes",
@@ -1763,7 +1783,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "be893021f386f3eda60669b55e512f1b06c2ecb563612f9ff96baa39db2841fa"
+      "hash": "be893021f386f3eda60669b55e512f1b06c2ecb563612f9ff96baa39db2841fa",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 and #1032 in es/butterfly-effect.js: accents added (así, sección, acción, más, número, cuál). Numbers (1500 km, forty seconds, 8,3 simulated seconds, r²) are unchanged; English did not change."
+      }
     },
     {
       "id": "investigation:cluster-membership",
@@ -1841,7 +1865,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b5acd759fa2abd1c1988093c6ba85a9f7cedd303aa3a51777e2b9792db58ce63"
+      "hash": "b5acd759fa2abd1c1988093c6ba85a9f7cedd303aa3a51777e2b9792db58ce63",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/cluster-membership.js: it adds only an exported messages() loader for messages/cluster-membership speech; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:color-and-temperature",
@@ -1967,7 +1995,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7e5f94c0daa31c97772528677b587d169e1ffd5a2a9633c8af56858f346d66b1"
+      "hash": "7e5f94c0daa31c97772528677b587d169e1ffd5a2a9633c8af56858f346d66b1",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/color-and-temperature.js: it adds only an exported messages() loader for messages/color-and-temperature.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:comets-and-the-sun",
@@ -2057,7 +2089,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 720,
-      "hash": "6a23d79bfa5051768bfa7dbd466146cb339aab866890f65b6ea0461e32c3addd"
+      "hash": "6a23d79bfa5051768bfa7dbd466146cb339aab866890f65b6ea0461e32c3addd",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/comets-and-the-sun.js: it adds only an exported messages() loader for messages/planets-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:coordinates-and-time",
@@ -2143,7 +2179,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "5e650794d2bad3b8710f722c72a826e8903255d80ccb1ddd99ed57595f44181a"
+      "hash": "5e650794d2bad3b8710f722c72a826e8903255d80ccb1ddd99ed57595f44181a",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945, #949 and #1032: #945 adds a messages() loader to es/coordinates-and-time.js; #949 changes a start option in another lesson; #1032 moves the Spanish photons blocks and adds Spanish feedback whose figures (0,35 m, 79,8, 59,3, 0,02195, 1,0857) agree with the English feedback. COORDINATES_AND_TIME English did not change."
+      }
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -2425,7 +2465,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9072f6de333b9304622b6191e00ed59cd9ba3541941b87157530664e075d464b"
+      "hash": "9072f6de333b9304622b6191e00ed59cd9ba3541941b87157530664e075d464b",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1041: the only change is a new validator in survey-propose.js (step what-the-plan-reaches of PROPOSE_STEPS, rejecting depth at or below 0 or a negative count), in English and Spanish alike. PROPOSE_STEPS belongs to propose-an-observation, not to this lesson, and no Spanish text of this lesson changed."
+      }
     },
     {
       "id": "investigation:design-the-schedule",
@@ -2509,6 +2553,10 @@
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
           "es": "Los estudiantes ponen a prueba lo que supone el veredicto: el sitio, y una noche irregular."
         }
+      },
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in strategy-sequence.js (DESIGN_THE_SCHEDULE_DEEPER_ES): every changed Spanish line is the spelling período to periodo; figures 24 nights, 3,5 days and the 1,4-day alias are unchanged. The #1041 English change (uncertainty validator) is in WHY_THE_PERIOD_IS_WRONG_DEEPER, another lesson. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
       }
     },
     {
@@ -2578,7 +2626,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "637f3661737c8338c4cdd50ba5f7e020b915d3635767426c12dfeedb27227ee0"
+      "hash": "637f3661737c8338c4cdd50ba5f7e020b915d3635767426c12dfeedb27227ee0",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 and #1032 in es/detect-this-planet.js against the unchanged English: the Spanish was brought up to the English figures and structure (HAT-P-7 b, 5900 ppm, ratios 587 and about 4, three nights, Earth twin 0,6 / 2,5 / 2,8, noise-budget tool note, added objectives); earlier Spanish said 6.400 ppm, 355 and 2,5. Spanish now agrees with the English."
+      }
     },
     {
       "id": "investigation:einstein-rings-and-arcs",
@@ -2785,7 +2837,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 976,
-      "hash": "08c0f42c7beda5241fec097fcef455ce261dc4eaf2bf7dc2948b9d375894e8d7"
+      "hash": "08c0f42c7beda5241fec097fcef455ce261dc4eaf2bf7dc2948b9d375894e8d7",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.exoplanet.js (gd.show.how.vshape, gd.exo-fit.density, gd.exo-fit.eccentric, gd.exo-dilution.vet-tests.ok): every changed Spanish line is the spelling período to periodo; 213 ppm, 0,2, 90 grados and 1,41 g/cm³ unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:exo-find",
@@ -3063,7 +3119,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 976,
-      "hash": "934b75bb1cc1c0a94fd62b0b7283d3dd279e15527957eb21216bb1173b262e74"
+      "hash": "934b75bb1cc1c0a94fd62b0b7283d3dd279e15527957eb21216bb1173b262e74",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.exoplanet.js (gd.show.how.vshape, gd.exo-fit.density, gd.exo-fit.eccentric, gd.exo-dilution.vet-tests.ok): every changed Spanish line is the spelling período to periodo; 213 ppm, 1,41 and e = 0,2 unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:exo-star",
@@ -3415,7 +3475,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "11e688e9ad600957d24f9ebe86912235e7d9a7d593436264840f33cfc4f6ff12"
+      "hash": "11e688e9ad600957d24f9ebe86912235e7d9a7d593436264840f33cfc4f6ff12",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1032 (observing-sequence.js, from-photons-sequence.js): the Spanish FROM_PHOTONS_TO_A_NUMBER blocks moved verbatim to from-photons-sequence.js (compared line by line); other hunks add feedback to other lessons. Figures 49,45, 0,02195, 0,0234 and 88 por ciento are unchanged and agree with the English."
+      }
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -3507,7 +3571,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5e3cf7d000edbcb498a8df80fad0cbdc194f5c9e196760d613f16fd1ecca8069"
+      "hash": "5e3cf7d000edbcb498a8df80fad0cbdc194f5c9e196760d613f16fd1ecca8069",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/from-star-to-remnant.js: it adds only an exported messages() loader for messages/remnants-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:goldilocks-question",
@@ -3627,7 +3695,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f93db22433ee5a337af5e8f9034dcd066a611bfa636e7b804d0fbed2caff7e42"
+      "hash": "f93db22433ee5a337af5e8f9034dcd066a611bfa636e7b804d0fbed2caff7e42",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/goldilocks-question.js: two checklist items added ('Pulsa cada mundo por turno...' and 'Elige Venus y lee su veredicto...'). Each matches an existing English checklist item at the same step; the English changes were instrument code only."
+      }
     },
     {
       "id": "investigation:gravity-assist",
@@ -3919,7 +3991,7 @@
       "hash": "026a46b6ee5106371286be9b80bbb19cc05171e9b366dae3e965067806b22e9b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson steps in gaia-sequence.js, its diff against v3.0, the diff since the #918 landing and the Spanish check catalogue for the reason text; Q cells and leak not re-read."
+        "note": "Read #945 (messages() loader in es/how-far-and-how-sure.js) and #1050 (gaia-sequence.js: step cuts-overlap re-anchored after the-distance-moves). That step belongs to WHAT_GAIA_DOES_NOT_SEE_DEEPER, not to HOW_FAR_AND_HOW_SURE, whose steps did not change."
       }
     },
     {
@@ -4356,7 +4428,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 847,
-      "hash": "b32f319758527681b4051f1d8fab711bb937cc042ff987015c77672138f1c503"
+      "hash": "b32f319758527681b4051f1d8fab711bb937cc042ff987015c77672138f1c503",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17 and 14,13 unchanged; the English change is chart-host code in atmosphereWidgets.js. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:how-many-earths",
@@ -4432,7 +4508,7 @@
       "hash": "81f4ff60d9e44d1088d3e06959084d2a9e2ab0e7d2b795999396f591b3cdd7c7",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps, git diff v3.0..v4 of its own and shared-file hunks, and the diffs since the walk text was recorded (4a891c21c) and since landing 7cfb52d; Q/L cells skimmed only."
+        "note": "Read #1007 in occurrence-sequence.js (HOW_MANY_EARTHS_ES and its deeper steps): every changed Spanish line is the spelling período to periodo; 0,5 to 1, 8 to 16, 128 to 256, 36 por ciento, 0,224, 0,98 and 1,6 unchanged; the English diff is chart-host code in occurrenceWidgets.js. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
       }
     },
     {
@@ -4500,7 +4576,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a24d5d4513a3a6de1bb8dc187e27f7bf489ca645f2cec3c7ecedfe8be295c91e"
+      "hash": "a24d5d4513a3a6de1bb8dc187e27f7bf489ca645f2cec3c7ecedfe8be295c91e",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/how-old-is-this-white-dwarf.js: it adds only an exported messages() loader for messages/remnants-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:inside-a-star",
@@ -4688,7 +4768,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "817463a5d33d3803a2abc8797be0e57aee7c20479b7f713bc3f0a5174649f6fc"
+      "hash": "817463a5d33d3803a2abc8797be0e57aee7c20479b7f713bc3f0a5174649f6fc",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/integrators-in-practice.js: every changed Spanish line is the spelling período to periodo; 250, 438, 750, 1000, 0,0278 and 19 MB unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:ios-fire",
@@ -4984,7 +5068,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "8fa7fd215984562fd4e7a8019f3be551947105d8833188ed765fde51d08c9d7a"
+      "hash": "8fa7fd215984562fd4e7a8019f3be551947105d8833188ed765fde51d08c9d7a",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.lab3dGuides.js (the eclipse, planes, elements, frames, seen and resonant guides): every changed Spanish line is the spelling período to periodo; 112 órbitas, 0,55 rad, 5,3 oscilaciones and 600 órbitas unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:l3-elements",
@@ -5218,7 +5306,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 985,
-      "hash": "0cda7f7f20868a520ef736db6b4fe9b2dadd2bfdd6b595b37f8cccb9a718ab80"
+      "hash": "0cda7f7f20868a520ef736db6b4fe9b2dadd2bfdd6b595b37f8cccb9a718ab80",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.lab3dGuides.js (the planes, eclipse, elements, frames, seen and resonant guides): every changed Spanish line is the spelling período to periodo; figures unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:l3-mutual",
@@ -5419,7 +5511,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 985,
-      "hash": "54335747a80062c64ea0f10b66645f3366a82ad9c1ce82b87447bd86dfeea235"
+      "hash": "54335747a80062c64ea0f10b66645f3366a82ad9c1ce82b87447bd86dfeea235",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.lab3dGuides.js (37 lines across the l3 guides): every changed Spanish line is the spelling período to periodo; no figure changed. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:l3-seen",
@@ -5485,7 +5581,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ea2401369e96b7051c568094024e68ba6e7274f08a5d487b6bb7d435ce3a8a17"
+      "hash": "ea2401369e96b7051c568094024e68ba6e7274f08a5d487b6bb7d435ce3a8a17",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.lab3dGuides.js (37 lines across the l3 guides): every changed Spanish line is the spelling período to periodo; no figure changed. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:l3-tilts",
@@ -5546,7 +5646,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 985,
-      "hash": "1cd9aafe52491b99608771485f3a3555a48f98fb38e226c4aa7572bfe3bdef8d"
+      "hash": "1cd9aafe52491b99608771485f3a3555a48f98fb38e226c4aa7572bfe3bdef8d",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es.lab3dGuides.js (the l3 guides): every changed Spanish line is the spelling período to periodo; 112 orbits, 0,55 rad, 5,3 oscillations, 600 orbits and 24 000 ticks unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:lagrange-points",
@@ -5619,7 +5723,7 @@
       "hash": "abac2e68295425baa945826605a18ca0599ed302325e1b8197293e7459a8e2e3",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of its two files, plus the diff since the ledger first recorded VERIFIED (cfbdf7d27); Q1-Q5 and leak cells not re-read in full."
+        "note": "Read #1007 in es/lagrange-points.js: one tip changed 'asi que' to 'así que' (accent). No number or claim changed; the English did not change."
       }
     },
     {
@@ -6160,7 +6264,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "read the core, deeper and Spanish steps at v3.0, 2026-11-23 and the tip, the diff since PR 985 and register rows D-R4-330-01 to -05 and D-R4-432-01; Q1-Q5 and leak cells read for findings."
+        "note": "Read #1007, #1041 and #1049: the English diff is instrument code in imagingWidgets.js. The Spanish edits in the shared shadow files fall in other lessons (A_BINARY_STARS_ORBIT_DEEPER, WHAT_IS_A_MEASUREMENT, WHAT_DOES_PLUS_MINUS_CLAIM, WHEN_THE_METHOD_MUST_REFUSE) and match the English of measurement-claims.js; MEASURING_THE_MOON steps did not change."
       }
     },
     {
@@ -6351,7 +6455,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "7cb261970c3531a7736d44e5227cd736d5ee37e8d2546ae40b9e7edf9ef6c86e"
+      "hash": "7cb261970c3531a7736d44e5227cd736d5ee37e8d2546ae40b9e7edf9ef6c86e",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1016 in es.missionLabGuides.js: 'Anotado para tu profesor.' became 'Anotado para tu docente.' in the explain.ok messages of ml-orbit, ml-window and ml-cruise. Wording only; no figure or claim changed and the English did not change."
+      }
     },
     {
       "id": "investigation:ml-orbit",
@@ -6427,7 +6535,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "cd8b3fe669f9930716d681e8e3b07723b9240c099138ef27244362fec6b0ebe5"
+      "hash": "cd8b3fe669f9930716d681e8e3b07723b9240c099138ef27244362fec6b0ebe5",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1016 in es.missionLabGuides.js: 'Anotado para tu profesor.' became 'Anotado para tu docente.' in the explain.ok messages of ml-orbit, ml-window and ml-cruise. Wording only; no figure or claim changed and the English did not change."
+      }
     },
     {
       "id": "investigation:ml-window",
@@ -6501,7 +6613,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "2a2ac4e28cd49936a5a9411d4974d9ad057d6b5a81027cf8f050c3db21f48603"
+      "hash": "2a2ac4e28cd49936a5a9411d4974d9ad057d6b5a81027cf8f050c3db21f48603",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1016 in es.missionLabGuides.js: 'Anotado para tu profesor.' became 'Anotado para tu docente.' in the explain.ok messages of ml-orbit, ml-window and ml-cruise. Wording only; the 25 degree and cost strings are untouched and the English did not change."
+      }
     },
     {
       "id": "investigation:moons-of-the-giants",
@@ -6607,7 +6723,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 720,
-      "hash": "24b30b10156612c524924976b40aa77220c80fd26957f696e64d8329ab93f7a7"
+      "hash": "24b30b10156612c524924976b40aa77220c80fd26957f696e64d8329ab93f7a7",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/moons-of-the-giants.js: it adds only an exported messages() loader for messages/planets-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:one-planet-every-method",
@@ -6947,7 +7067,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 847,
-      "hash": "365fd533643e24cbfaa5fd007f8b811bb245d01a149a60e06631b8a6f3653f4b"
+      "hash": "365fd533643e24cbfaa5fd007f8b811bb245d01a149a60e06631b8a6f3653f4b",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17, 14,13 and 25,5 unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:phases-and-eclipses",
@@ -7029,7 +7153,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1165fdb8ef864f4e9fff79656ba23407321b9cf117a9bc0017f0a7a840fd5719"
+      "hash": "1165fdb8ef864f4e9fff79656ba23407321b9cf117a9bc0017f0a7a840fd5719",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/phases-and-eclipses.js: it adds only an exported messages() loader for the depth and base speech modules; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:plan-a-night",
@@ -7089,7 +7217,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "15efc38f5d83a65afb65344018fa599f28c974798775e0fb00566390250f8cd6"
+      "hash": "15efc38f5d83a65afb65344018fa599f28c974798775e0fb00566390250f8cd6",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/plan-a-night.js: it adds only an exported messages() loader for messages/plan-a-night.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -7184,7 +7316,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "b13acd933d6926b20e322bd5c0b974495f845e51e94d6f748288467d625fb5ca"
+      "hash": "b13acd933d6926b20e322bd5c0b974495f845e51e94d6f748288467d625fb5ca",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1020 in exposure-sequence.js: a new FROM_FRAMES_CONTENT export (the instructor entry of a-variable-star-from-frames, moved from instructorContent.js), same text in English and Spanish. No plan-an-exposure step, Spanish or English, changed."
+      }
     },
     {
       "id": "investigation:planet-or-not",
@@ -7373,7 +7509,7 @@
       "hash": "3431e5e7abebce647aa846851f60a7e5af3923b5f7c8dfdc75d878deee380272",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps in campaign-sequence.js, git diff v3.0..v4, and the diffs since the walk text (4a891c21c) and landing 7cfb52d for the lesson and strategy panel; Q/L cells skimmed."
+        "note": "Read #1007, #1032, #1041 and #1049: in campaign-sequence.js the Spanish PLANNING_A_TRANSIT_CAMPAIGN_ES changed only 'Período' to 'Periodo' (2 days, 1,0 hour, 2,8 hours, 0,8 days unchanged). The exoplanet-sequence.js edits (1.40 percent, 2.37 to 2.36, survey wording) are in other lessons of that file; strategyWidgets.js is instrument code."
       }
     },
     {
@@ -7986,7 +8122,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "758030d76fdbb7bc694c26eddfb33e91329377bfab52c05c8cf86d0063e517e9"
+      "hash": "758030d76fdbb7bc694c26eddfb33e91329377bfab52c05c8cf86d0063e517e9",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/power-law-gravity.js: it adds only an exported messages() loader for messages/power-law-gravity.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:propose-an-observation",
@@ -8223,6 +8363,10 @@
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
           "es": "Los estudiantes ponderan la parte de la incertidumbre del planeta que viene de la estrella, el ruido propio de la estrella y una estrella que no encaja con el tránsito."
         }
+      },
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #989, #1007 and #1032: #1007 changed período to periodo in RADIAL_VELOCITY_DEEPER_ES and the English ('a period and an epoch') agrees. The #989 and #1032 edits in joint-sequence.js are to the what-is-it-made-of lesson (density 1.8 g/cm³ step) and to chart-host code, not to this row's steps."
       }
     },
     {
@@ -8374,7 +8518,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "1ab049ac4434add20346ae22e2e4b19fed950ee8d4e372a5f6c00f6fe88a0fca"
+      "hash": "1ab049ac4434add20346ae22e2e4b19fed950ee8d4e372a5f6c00f6fe88a0fca",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/refitting-a-transit.js: every changed Spanish line is the spelling período to periodo; 3,52454, 0,00003 and 0,1193 unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:retrograde-motion",
@@ -8496,7 +8644,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f1d1dbe515c03bb4aab25eb9c757c9ad2188a1157d5bf03554e51fd83917fed3"
+      "hash": "f1d1dbe515c03bb4aab25eb9c757c9ad2188a1157d5bf03554e51fd83917fed3",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/retrograde-motion.js: período to periodo in two feedback strings, and two fields added ('Tierra: periodo orbital', 'Marte: periodo orbital', días) that match the English earth_P and mars_P fields already in retrograde-motion.js. English did not change."
+      }
     },
     {
       "id": "investigation:sampling-a-posterior",
@@ -9138,7 +9290,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2ba8e6c5aac34b0fb88c406b800368402996fa63e15006318a795287501a2f28"
+      "hash": "2ba8e6c5aac34b0fb88c406b800368402996fa63e15006318a795287501a2f28",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/the-beat-of-a-star.js: it adds only an exported messages() loader for messages/the-beat-of-a-star.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:the-clock-that-drifts",
@@ -9655,7 +9811,7 @@
       "hash": "fdce15d2a6fe345b2bb34d46b27c44453348180455c3af10aae24f438335ddbc",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the tip lesson steps (core, deeper, Spanish), git diff v3.0..origin/v4 of its own files and the withhold search for the reason text; Q1-Q5 and L1-L5 read once."
+        "note": "Read #945 in es/the-limit.js: it adds only an exported messages() loader for messages/the-limit.js and its depth file; no Spanish lesson text, number or step changed. English source diff for the row was empty."
       }
     },
     {
@@ -10004,7 +10160,7 @@
       "hash": "0d4c6a30808593db87700791e5edc461154bc7ae172c13b969c1841044d7e55a",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of saturated-star-sequence.js and the Spanish loader for the reason text; Q and leak cells were skimmed."
+        "note": "Read #989 in saturated-star-sequence.js: a safe-exposure entry added to the English instructor EXPECTATIONS (accept 5 s; 10 s refused at width 1,2), which the Spanish shadow re-exports. It matches the existing step; no lesson step text changed."
       }
     },
     {
@@ -10095,7 +10251,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 720,
-      "hash": "d659038639bae7c9ff5a9368aeecbd07907b4afd9c540ebbca504947116b12f8"
+      "hash": "d659038639bae7c9ff5a9368aeecbd07907b4afd9c540ebbca504947116b12f8",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/the-scale-of-the-solar-system.js: it adds only an exported messages() loader for messages/planets-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:the-shape-of-expansion",
@@ -10203,7 +10363,7 @@
       "hash": "382dcd044fecf757506c669814a3f91effd0fca9c9fa7f7aebd0235fd7c827fb",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps (core, deeper, Spanish) and git diff v3.0..origin/v4 of its four files for the reason text; Q1-Q5, leak and task cells read only for staleness"
+        "note": "Read #945 in es/the-shape-of-expansion.js: it adds only an exported messages() loader for messages/the-shape-of-expansion.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
       }
     },
     {
@@ -10306,7 +10466,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "7649b8fe52be480401138d5750a72cbc8bee1f5f6256d2e9d7a2c0c7845a19cf"
+      "hash": "7649b8fe52be480401138d5750a72cbc8bee1f5f6256d2e9d7a2c0c7845a19cf",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945, #949 and #1032: #945 adds a messages() loader; #949 changes the English start state of another lesson; #1032 adds Spanish feedback to THE_SKY_BACKGROUND_ES for the answers 15.7, 13.84 (79.8) and 5.15, matching the English feedback. English steps for this lesson did not change."
+      }
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -10386,7 +10550,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "befa7b0d6dcd99c53a202bbb14f40a375d8f1c9bb6aa1bfb8ab1e6955661852e"
+      "hash": "befa7b0d6dcd99c53a202bbb14f40a375d8f1c9bb6aa1bfb8ab1e6955661852e",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/the-sun-through-the-year.js: it adds only an exported messages() loader for the depth and base speech modules; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:the-suns-motion",
@@ -10591,7 +10759,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c1834a2e592bb76f04df4600f325c1c4e4b8a99e4bfd8dab316f07782d6072b1"
+      "hash": "c1834a2e592bb76f04df4600f325c1c4e4b8a99e4bfd8dab316f07782d6072b1",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 13,17, 14,13, 0,96, 27,3 and 25,5 días unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:the-transit-that-was-a-star",
@@ -10877,7 +11049,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ff72e1cd6fa162d859bff2ed54f536df55ede9c9505893326df926fb9222dec7"
+      "hash": "ff72e1cd6fa162d859bff2ed54f536df55ede9c9505893326df926fb9222dec7",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17 ± 0,06, 14,13 and 25,5 días unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:tides",
@@ -11231,7 +11407,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "255da01fcd5a6bc99d27a55cb0a05321c2fa1db492c80bad134dc8e18df4bb55"
+      "hash": "255da01fcd5a6bc99d27a55cb0a05321c2fa1db492c80bad134dc8e18df4bb55",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/twelve-nights.js: a five-item Spanish checklist added to the 'Confirma el calendario' step; it matches the English checklist at twelve-nights.js item for item. The English diff is an observingWidgets.js table() addition only."
+      }
     },
     {
       "id": "investigation:two-clusters-two-ages",
@@ -11366,7 +11546,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a2643be515ae89a8ab110a72595572c5942903db792fa324be73306ac880408a"
+      "hash": "a2643be515ae89a8ab110a72595572c5942903db792fa324be73306ac880408a",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945, #1032 and #1041: #945 adds a messages() loader; #1032 corrects 'isocronas' to 'isócronas'; #1041 gives the deeper worked answer as 2.242 − 1.466 = 0.78 in English and Spanish alike. The difference 0,78 and the ages 1,14 and 0,78 are unchanged, only the shown precision."
+      }
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -11461,7 +11645,7 @@
       "hash": "e2f7ce3d1b4c5c238e2b06efcfd47485986b1fa76d5294ef4f5cc534341900dd",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the steps at v3.0 and at the tip in English, Spanish and deeper, and the instrument diff; Q1-Q5 and leak cells were read only to list findings."
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN, another lesson in the shared file): every changed Spanish line is the spelling período to periodo; 27,3, 0,96 and 25,5 unchanged; the English change is chart-host code; this row's steps are untouched. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
       }
     },
     {
@@ -11535,7 +11719,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "662796eb7d32b1c8417e4494bf7615df8d31aa422698a9407bb18d7255e4fade"
+      "hash": "662796eb7d32b1c8417e4494bf7615df8d31aa422698a9407bb18d7255e4fade",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in es/two-periodograms.js: every changed Spanish line is the spelling período to periodo; 3,52454, 0,00003, 1,7, 1,66, 2,8, 3e-7, 14.600 ppm and 0,0007 unchanged. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:two-stars-eclipsing",
@@ -11629,7 +11817,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c1ed4729439099bd8f1f111b83a3cfa3c88f0eb1c03b8a7c4628e8225214a238"
+      "hash": "c1ed4729439099bd8f1f111b83a3cfa3c88f0eb1c03b8a7c4628e8225214a238",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in binaries-sequence.js (TWO_STARS_ECLIPSING_DEEPER_ES): every changed Spanish line is the spelling período to periodo; R1/a 0,1085 and R2/a 0,0814 unchanged; the English change is the same two spelling edits plus chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+      }
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -11720,7 +11912,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ecc0024915c365b784368b035c33d89534b11f9c1c7ded0305a3e2f0f7561516"
+      "hash": "ecc0024915c365b784368b035c33d89534b11f9c1c7ded0305a3e2f0f7561516",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1041: the only change, English and Spanish alike, is a new validator in survey-propose.js (step what-the-plan-reaches, PROPOSE_STEPS). PROPOSE_STEPS belongs to propose-an-observation; the two-telescopes steps in survey-sequence.js did not change and no Spanish text of this lesson changed."
+      }
     },
     {
       "id": "investigation:wanderers-on-the-sky",
@@ -11797,7 +11993,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4fb1bd7e0a4e4a0d8cdeb7d51a2a06e951b5fa9dcfd24ca2a3fce14dd856284d"
+      "hash": "4fb1bd7e0a4e4a0d8cdeb7d51a2a06e951b5fa9dcfd24ca2a3fce14dd856284d",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/wanderers-on-the-sky.js: it adds only an exported messages() loader for the depth and base messages files; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:weighing-jupiter",
@@ -13202,7 +13402,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "da6b6e87593f615edf7d026aecb772696cdc1c37c2c5721905bf83a794cc5889"
+      "hash": "da6b6e87593f615edf7d026aecb772696cdc1c37c2c5721905bf83a794cc5889",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945 in es/when-a-star-explodes.js: it adds only an exported messages() loader for messages/stellar-sequence.js; no Spanish lesson text, number or step changed. English source diff for the row was empty."
+      }
     },
     {
       "id": "investigation:when-orbits-lock",
@@ -13312,7 +13516,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e51868997847d1e327e09b74838f679f717ba693ee66eeb50ae4fc2b47e8d10d"
+      "hash": "e51868997847d1e327e09b74838f679f717ba693ee66eeb50ae4fc2b47e8d10d",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1032 in es/when-orbits-lock.js: one rubric line, 'ningun par' to 'ningún par' (accent). The Laplace relation and 180° are unchanged; the English did not change."
+      }
     },
     {
       "id": "investigation:when-the-method-must-refuse",
@@ -13600,7 +13808,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "9d2ac3fdce4de3d635cb14cf232f02b651bfb404f8cd65936dda2187f349da54"
+      "hash": "9d2ac3fdce4de3d635cb14cf232f02b651bfb404f8cd65936dda2187f349da54",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #945, #949 and #1032: #945 wires a messages() loader; #949 changes a start option in another lesson; #1032 adds Spanish feedback blocks (close, wrong order of magnitude, off) whose figures (20.0, 11.7, 1944) agree with the English feedback at the same steps. English did not change in substance."
+      }
     },
     {
       "id": "investigation:which-kind-of-variable",
@@ -13730,7 +13942,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "6b009d17b685fa873abf44b79f72deb53c666c2307343f2313b726aea4d96477"
+      "hash": "6b009d17b685fa873abf44b79f72deb53c666c2307343f2313b726aea4d96477",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #1007 in depth/es/which-kind-of-variable.js: período to periodo in the R21, short-series and 'when not to say' steps, including hints, worked answers and feedback. Figures (0,83 cycle, 7,2 days, 4 of 5, 11 of 120, 94,5%, 37) unchanged; the English diffs are chart and table code in variableWidgets.js and variablesIIWidgets.js."
+      }
     },
     {
       "id": "investigation:which-surface-is-older",
@@ -14414,7 +14630,7 @@
       "hash": "b77109ab139e773804ed7413c5b660489fde5cbb8e0108e16084c76c3871d619",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the steps at v3.0 and at the tip in English, Spanish and deeper, and the instrument diff; Q1-Q5 and leak cells were read only to list findings."
+        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN, another lesson in the shared file): every changed Spanish line is the spelling período to periodo; no figure changed; the English change is chart-host code; this row's steps are untouched. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
       }
     },
     {
