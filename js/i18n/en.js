@@ -94,6 +94,7 @@ export const EN = {
   'chrome.tutorial.hint':
     'Open the guided tour of the simulation controls. Drag the panel to move it.',
   'chrome.mobileMenuToggle.label': 'Open controls menu',
+  'chrome.mobileMenuToggle.text': 'Controls',
   'chrome.text1': 'Skip to controls',
   'chrome.text2': 'Gravitas: interactive astrophysics sandbox',
 

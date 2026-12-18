@@ -94,6 +94,7 @@ export const ES = {
   'chrome.readout.label': 'Lectura de la simulación',
   'chrome.mobileMenuToggle.hint': 'Mostrar los controles de la simulación',
   'chrome.mobileMenuToggle.label': 'Abrir el menú de controles',
+  'chrome.mobileMenuToggle.text': 'Controles',
   'chrome.tutorial.hint':
     'Abrir la visita guiada por los controles de la simulación. Arrastrar el panel para moverlo.',
   'chrome.text1': 'Ir a los controles',
