@@ -554,11 +554,15 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01 to -05. One item on a retired id leaves, one is re-pointed to a-universe-of-stars, the three dataset items carry a task and a question, the windows, budgets and libration note agrees with the unit beside it (D-R4-425-03), and the course moves 1.7.0 to 2.0.0. D-R4-425-04 records for the maintainer that the guides stay optional, nothing changed. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-first-rung and sampling-a-posterior after their prediction steps took new ids (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01 to -05. One item on a retired id leaves, one is re-pointed to a-universe-of-stars, the three dataset items carry a task and a question, the windows, budgets and libration note agrees with the unit beside it (D-R4-425-03), and the course moves 1.7.0 to 2.0.0. D-R4-425-04 records for the maintainer that the guides stay optional, nothing changed. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Since the merge, three items were re-pinned after their lessons' steps took new ids, each time changing only the item's pin fingerprint: what-is-it-made-of in #1032 (its choice step what-the-density-says became what-this-density-needs; the step count stays 7) and the-first-rung and sampling-a-posterior in #1049 (their prediction steps took new ids, D-R4-REPAIR-RETIRE-01). No item, version or wording changed. A check of the pins against the lessons at the tip finds all 73 items the same as their pins.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "8c2160a731f0d966810537f36f6844a65998595bc8c74298d4541f49515ec530"
+      "hash": "8c2160a731f0d966810537f36f6844a65998595bc8c74298d4541f49515ec530",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read #981, #1032 and #1049 diffs of the course file, every unit, the pins against the lessons at the tip (all 73 same, no validator errors), register D-R4-425-01 to -05 and REPAIR-RETIRE-01. Only the reason was missing the #1032 re-pin of what-is-it-made-of."
+      }
     },
     {
       "id": "experiment:binary-planet-lab",
@@ -4718,17 +4722,17 @@
       "limits": null,
       "open_items": [],
       "questions": {
-        "Q1": "Yes: the student predicts what doubling the eccentricity does to Io's heating, then reads the heating from the instrument at two eccentricities, and then searches the (k2, Q) plane for two different interiors that both give the observed heat; a paragraph could show neither the surprise of the factor nor the ambiguity of the interiors.",
+        "Q1": "Yes: the student predicts what doubling the eccentricity does to Io's heating, then reads the heating from the instrument at two eccentricities, and then searches the (k2, Q) plane for two different interiors that both give the observed heat, and then says in two or three sentences why two interiors can both do so and what that means for calling the formula's answer a prediction (the short-answer step two-interiors-one-heat); a paragraph could show neither the surprise of the factor nor the ambiguity of the interiors.",
         "Q2": "The canvas shows Jupiter and its four large moons with Io named, held still, as a portrait; the instrument names the three things that can be changed, k2, Q and e; each step says which row to watch and how the reading answers the question, and the reading buttons say where a number comes from.",
         "Q3": "The Heating row, the readings taken, the `compare` sentence at the reveal and the check on the hunt use one quantity (tidal power at Io, in watts, at the stated k2, Q and e); the instrument's constant is recomputed from the kernel in tests/tidesLessons.test.js, and the observed range 0.6 to 1.6 x 10^14 W is the one the instrument's Heating row and the hunt's check both use.",
         "Q4": "The student decides which eccentricity to read first, whether the second reading is a fair comparison with k2 and Q held, and which two interiors to offer; a wrong decision is refused in words (too much heat, too little heat, one interior given twice, a slider out of its range), and a wrong deeper decision (what would separate the interiors) is answered by an authored misconception.",
-        "Q5": "The deeper steps ask how far a given interior is from the heating maximum, how wide the band of acceptable Q is at fixed k2 (a model-limit test on the instrument's formula) and what observation could separate the two interiors; none is arithmetic on a supplied number, and the closing deeper step names what the formula leaves out."
+        "Q5": "The deeper steps ask how many times smaller the k2/Q that the observed middle value needs is than the largest k2/Q the model allows (the instrument's row gives the needed ratio and the step divides 0.3 by it: 17), by what factor the k2/Q that fits differs between the highest and the lowest observed heat (a division of the two stated values: 2.67), which measurement could separate the two interiors (a choice with three authored misconceptions) and what the formula takes as given and leaves out (a short answer with a rubric). The first two are short calculations from numbers the instrument or the step supplies, not tests of a model limit; the last two ask for a judgement."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the expected values are the fields' `want`, which no page reads, and the readings are taken by buttons from the instrument rather than typed from a cue.",
         "L2": "HOLDS: `heating-at-two-eccentricities` opens at e = 0.001 and k2 = 0.8, Q = 250 through `tool.start`, away from both accepted readings; `find-the-interiors` opens at k2 = 0.8 and Q = 250, below the observed range; tools/neutral-start-map.json no longer lists the lesson.",
         "L3": "HOLDS: `double-predict` precedes every measurement and its rule; the e-squared sentence is gone from its body, hint and every earlier text, and the scene is a portrait of Jupiter and its moons with no heating shown.",
-        "L4": "HOLDS: no step before `heating-at-two-eccentricities` states 1.99 or 7.96, and the hunt's observed range appears only in its own step; the step offers no pair and no hint that names one.",
+        "L4": "HOLDS: no step before `heating-at-two-eccentricities` states 1.99 or 7.96, and the hunt's observed range is in no step text before its own step (the instrument's Observed row and the two observed lines on its plot show it on every step that carries the instrument, from heating-at-two-eccentricities on, and it is the hunt's target, not a held reading); the step offers no pair and no hint that names one.",
         "L5": "HOLDS: the accessible instrument description, the readout rows, the reading buttons and the answer-key rows print the held values only after the student's own reading; docs/lesson-acceptance.json records leakFree for the lesson."
       },
       "task_rule_items": [
@@ -4737,11 +4741,11 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Rebuilt at 3.1 (D-R4-331-01). heating-at-the-maximum and double-the-eccentricity are retired to heating-at-two-eccentricities (k2 = 0.8 and Q = 250 held, the instrument opens at e = 0.001, Heating taken at 0.0041 and at twice it) and the-bound to find-the-interiors (two (k2, Q) pairs with Heating inside 0.6 to 1.6 x 10^14 W and k2 at least 0.2 apart; too much, too little and a shared interior are refused in words). double-predict now comes before any reading and no longer gives the e-squared rule. New: what-doubling-did, two-interiors-one-heat and, deeper, how-wide-is-the-bound and what-would-separate-them. The Spanish follows; since PR 985 only its spelling periodo changed. Walk: the ledger recorded VERIFIED with PR 676 on 2026-11-18, no walk wording; a-moon-that-melts and what-heat-is were reworded on 2026-11-19, and the later layout check (D-R4-432P-01) measured panel positions, not readings, so a re-walk is owed.",
+      "reason": "Rebuilt at 3.1 (D-R4-331-01). heating-at-the-maximum and double-the-eccentricity are retired to heating-at-two-eccentricities (k2 = 0.8 and Q = 250 held, the instrument opens at e = 0.001, Heating taken at 0.0041 and at twice it) and the-bound to find-the-interiors (two (k2, Q) pairs with Heating inside 0.6 to 1.6 x 10^14 W and k2 at least 0.2 apart; too much, too little and a shared interior are refused in words). double-predict now comes before any reading and no longer gives the e-squared rule. New: what-doubling-did, two-interiors-one-heat and, deeper, how-wide-is-the-bound and what-would-separate-them. The Spanish follows; since PR 985 only its spelling periodo changed. Walk: the ledger recorded VERIFIED with PR 676 on 2026-11-18, no walk wording; a-moon-that-melts and what-heat-is were reworded on 2026-11-19, and the later layout check (D-R4-432P-01) measured panel positions, not readings, so a re-walk is owed. Read again against #944 to #1050: the English steps and the deeper file are as they were at #686 except that #719 declared the clock of a-moon-that-melts; #1007 changed the instrument's chart host and one Spanish word in the deeper steps (periodo); #1050 changed the shared lesson file only in How Fast Does It Spin. The re-walk is still owed.",
       "step_revisions": [
         {
           "step": "a-moon-that-melts",
-          "change": "Reworded; Jupiter and Io shown as a held portrait; no instrument."
+          "change": "Reworded; Jupiter and Io shown as a held portrait; no instrument. Since then #719 declared the step's clock (speed 750, paused), the values it already had."
         },
         {
           "step": "double-predict",
@@ -4758,6 +4762,14 @@
         {
           "step": "find-the-interiors",
           "change": "Replaces the-bound; the student searches for two interiors that both give the observed heat; wrong answers refused in words."
+        },
+        {
+          "step": "two-interiors-one-heat",
+          "change": "New core step after find-the-interiors (seven core steps now): a short answer with a rubric on why two interiors can both give the observed heat and what that means for calling the formula's answer a prediction."
+        },
+        {
+          "step": "how-far-from-the-maximum",
+          "change": "Deeper (quantitative); REWORDED: the body now names the instrument's row 'k2/Q the observed middle value needs' as the number to read, and the step divides the model's largest k2/Q, 0.3, by it (17, tolerance 0.5). Each of the four deeper steps carries a `decides`."
         },
         { "step": "how-wide-is-the-bound", "change": "New deeper step." },
         {
@@ -4788,7 +4800,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "read the core, deeper and Spanish steps at v3.0 and the tip, the diff since PR 985 and the git dates of the walk record; Q1-Q5 and leak cells were read only to list findings."
+        "note": "Read #686 to #1050 for the three Io's Fire files, both Spanish files, tidesWidgets.js, the record and register rows. Fixed Q1 (new short answer), Q5 (deeper steps are calculations), L4 (observed range on the instrument), step_revisions (two steps missing), reason, depth_guidance."
       }
     },
     {
@@ -11045,10 +11057,10 @@
       "open_items": [],
       "questions": {
         "Q1": "Yes: the student sets the dissipation Q on the instrument until the Moon's recession matches laser ranging, then runs the same model forward and backward; the match is a search that a paragraph could not do for them, and the run backward finds the model's own contradiction.",
-        "Q2": "The canvas is quiet; the instrument is the one scene and its readout says what is measured (the Moon's recession now, the day's lengthening) and which row is laser ranging; the step says what to change (Q), what to watch, and that the slider moves in whole numbers.",
-        "Q3": "The recession row, the day row, the captured readings and the check use one quantity in cm per year and hours; the measured 3.82 +/- 0.07 appears in the readout row only, and the closing step no longer introduces it.",
+        "Q2": "The canvas is quiet; the instrument is the one scene and its readout says what is measured (the Moon's recession now, the day's lengthening) and which row is laser ranging; the step says what to change (Q), which row to watch (Moon's recession now) and which row gives the day's lengthening; it does not say that the Q slider moves in whole numbers, so it asks for the Q 'as close as you can get' and the check accepts Q from 11.5 to 12.5, which is Q = 12 on that slider.",
+        "Q3": "The recession row, the day row, the captured readings and the check use one quantity, in cm per year, milliseconds per century and hours; the measured 3.82 +/- 0.07 appears in the instrument's recession row (on every step that carries the instrument) and in the body of match-the-recession, the step that asks the student to match it, and the closing step no longer introduces it.",
         "Q4": "The student decides which Q to adopt and whether the day's lengthening agrees; a Q that is too high or too low is refused in words (slower or faster than laser ranging), and the forward and backward runs use the student's Q.",
-        "Q5": "The deeper steps test the model's limit (what the constant-Q model leaves out and why the backward run reaches a contradiction) rather than doing more arithmetic on supplied numbers."
+        "Q5": "The quantitative deeper step carries the model to a new question, how long the Moon's own spin takes to lock (arithmetic on the numbers the step gives: 1.15 x 10^8 years, tolerance 0.1), so it is a calculation and not a test of the model; the advanced step asks in a short answer with a rubric what the backward run says about Q and about the Moon's past rate of recession, which tests the model's limit (what the constant-Q model leaves out and why the backward run reaches a contradiction)."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the expected values are the fields' `want`, which no page reads, and the readings are taken by buttons from the instrument rather than typed from a cue.",
@@ -11063,7 +11075,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The task changed at 3.1 (D-R4-331-02): the-moons-recession is retired to match-the-recession, where the model opens at Q = 40 and the student changes Q until \"Moon's recession now\" is as close as possible to laser ranging's 3.82 +/- 0.07 cm per year, then takes the day's lengthening from the row; a Q too high or too low is refused in words. forward-predict lost its instrument and hint arithmetic; forward-one-billion and the-model-run-backward open at time 0 and use the student's Q. the-bulge-ahead now opens with \"Why is the Moon moving away from the Earth...\", and what-the-model-leaves-out no longer states 3.75, 3.82, 2.05 or 1.58. The deeper steps are unchanged and the Spanish follows. Walk: the ledger recorded VERIFIED with PR 676 on 2026-11-18, no walk wording; the-bulge-ahead and what-the-model-leaves-out were reworded on 2026-11-19, and the later layout walk (D-R4-432-01) checked panel positions, not readings, so a re-walk is owed.",
+      "reason": "The task changed at 3.1 (D-R4-331-02): the-moons-recession is retired to match-the-recession, where the model opens at Q = 40 and the student changes Q until \"Moon's recession now\" is as close as possible to laser ranging's 3.82 +/- 0.07 cm per year, then takes the day's lengthening from the row; a Q too high or too low is refused in words. forward-predict lost its instrument and hint arithmetic; forward-one-billion and the-model-run-backward open at time 0 and use the student's Q. the-bulge-ahead now opens with \"Why is the Moon moving away from the Earth...\", and what-the-model-leaves-out no longer states 3.75, 3.82, 2.05 or 1.58. The deeper steps are unchanged and the Spanish follows. Walk: the ledger recorded VERIFIED with PR 676 on 2026-11-18, no walk wording; the-bulge-ahead and what-the-model-leaves-out were reworded on 2026-11-19, and the later layout walk (D-R4-432-01) checked panel positions, not readings, so a re-walk is owed. Read again against #944 to #1050: the English steps, the deeper steps and the Spanish are as they were at #686; #1007 changed the instrument's chart host only, and #1050 changed the shared lesson file only in How Fast Does It Spin. The re-walk is still owed.",
       "step_revisions": [
         {
           "step": "match-the-recession",
@@ -11072,6 +11084,10 @@
         {
           "step": "forward-predict",
           "change": "Instrument removed; hint arithmetic and the sentence that the recession slows removed."
+        },
+        {
+          "step": "forward-one-billion",
+          "change": "Opens at time 0 (the check reads time 1, so the student sets it); k2 = 0.30 and Q = 12, the Q the tune accepts."
         },
         {
           "step": "the-model-run-backward",
@@ -11105,7 +11121,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "read the core, deeper and Spanish steps at v3.0 and the tip, the diff since PR 985 and the git dates of the walk record; Q1-Q5 and leak cells were read only to list findings."
+        "note": "Read #686 to #1050 for the lesson, its deeper steps and both Spanish files, tidesWidgets.js, the record, the acceptance file and register D-R4-331-02, D-R4-432-01. Fixed Q2 (the step does not mention whole numbers), Q3 (3.82 is in the step body; units), Q5 (locking time is arithmetic), a missing step revision, reason."
       }
     },
     {
