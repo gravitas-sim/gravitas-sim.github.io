@@ -70,6 +70,16 @@ session here can run; until it is committed the comparison uses the Node major
 alone. A separately named `measurement-environment.json` was not added: a second
 file would say the same thing in two places.
 
+**Which Node build the ceilings are measured on.** The route ceilings
+(`tools/route-budgets.json`) and the start-up JavaScript ceiling
+(`tools/bundle-budget.mjs`, D-R4-439P-02) each name it in their own notes: a
+production build on Node 22.23.5, Linux, plus the margin. The deferred-JavaScript
+ceiling names none; its gate is CI's figure, and CI installs Node `22` (the
+major in `.nvmrc`, with no minor version). A Linux machine on Node 22.23.5
+reports zlib `1.3.1-e00f703` in `process.versions.zlib`; whether CI's runner
+reports the same is not recorded, which is the open item above. No ceiling
+changes with this note.
+
 ## The first allocation table (for the checkpoint, 160, to complete)
 
 | Source | Figure |

@@ -19,7 +19,22 @@ export const OLD_COMMIT = 'a71f73f50f30ec6a81d398d2cd54f474e87ddd85';
 export const REPO = process.cwd();
 export const KIND_DIR = path.join(REPO, 'tests', 'compat', 'kinds');
 
-/** The commit the v3.0 tag names: what a browser still holding 3.0's cached code reads with. */
+/**
+ * The commit this harness calls 3.0: what a browser still holding 3.0's cached
+ * code reads with.
+ *
+ * It is not the commit the v3.0 tag names. The tag names ce1d59561 ("Merge
+ * #606 Set the release metadata to version 3.0.0"), which is 298 commits after
+ * this one on the same branch (this one is its ancestor). Of the files the
+ * archive below unpacks (js/ and sdk/), 28 differ between the two commits, and
+ * every difference is wording or a constant: the scrub of names, prompt numbers
+ * and chat dates from visible text (#604), the checksums and one byte count
+ * that follow from rewording a data note, and a closing line in two README
+ * files. No reader, record format or validator differs (read in the diff, not
+ * run as a test), so the records this commit writes are the records the tagged
+ * code writes. The commit is kept, not replaced, because
+ * tests/fixtures/classroom-journey/records-3.0.json was written by it.
+ */
 export const V3_COMMIT = 'f9277ff8ed92efe1bc41d3d6c2fcf224f6989a70';
 
 /** Unpack js/ and sdk/ of an old commit (2.0.0 by default); returns {tree, cleanup}. */
