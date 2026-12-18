@@ -21,7 +21,9 @@ import {
 import { SPACE_OBJECT_NAMES } from './data/objectNames.js';
 import { SCENARIO_INFO } from './data/scenarioInfo.js';
 
-import { onLocaleChange, t } from './i18n/index.js';
+import { onLocaleChange, registerMessages, t } from './i18n/index.js';
+import { EN_MENUBUTTON } from './i18n/en.menuButton.js';
+import { ES_MENUBUTTON } from './i18n/es.menuButton.js';
 import { loadFailed, announce } from './notify.js';
 import { scenarioTitle, scenarioSummary } from './i18n/scenario.js';
 
@@ -839,6 +841,19 @@ const uiRail = document.querySelector('.ui-container');
 // The hamburger now opens the rail itself, so there is one set of controls and
 // one set of behaviors at every width.
 if (mobileMenuToggle && uiRail) {
+  // The word for it, under the icon: the controls (Load Scenario among them)
+  // are in this menu, and a bare icon beside the Menu button does not say so.
+  // Made here because index.html is at its size ceiling; data-i18n keeps it in
+  // the reader's language.
+  registerMessages('en', EN_MENUBUTTON);
+  registerMessages('es', ES_MENUBUTTON);
+  const word = document.createElement('span');
+  word.className = 'mobile-menu-label';
+  word.setAttribute('aria-hidden', 'true');
+  word.dataset.i18n = 'chrome.mobileMenuToggle.text';
+  word.textContent = t('chrome.mobileMenuToggle.text');
+  mobileMenuToggle.append(word);
+
   const closeRail = () => {
     // Closing the menu hides the rail, and focus left inside it is focus
     // nowhere: it goes to the control that opens the menu.

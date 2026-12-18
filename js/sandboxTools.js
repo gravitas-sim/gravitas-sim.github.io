@@ -593,6 +593,17 @@ export const captionText = () => captureCaption;
 /** @returns {string} The annotation that would accompany it, if any */
 export const captureNoteText = () => captureNote;
 
+/** A line of words broken into lines no wider than `room` in the context's font. */
+function wrapWords(ctx, text, room) {
+  const own = [''];
+  for (const w of text.split(' ')) {
+    const tail = `${own.at(-1)} ${w}`.trim();
+    if (own.at(-1) && ctx.measureText(tail).width > room) own.push(w);
+    else own[own.length - 1] = tail;
+  }
+  return own;
+}
+
 // The notes' line breaks, kept while the text and the width are the same.
 let notesKey = '';
 let notesWrapped = { groups: [], width: 0 };
@@ -602,12 +613,7 @@ function wrapNotes(ctx, notes, room) {
   const groups = [];
   let width = 0;
   for (const note of notes) {
-    const own = [''];
-    for (const w of note.split(' ')) {
-      const tail = `${own.at(-1)} ${w}`.trim();
-      if (own.at(-1) && ctx.measureText(tail).width > room) own.push(w);
-      else own[own.length - 1] = tail;
-    }
+    const own = wrapWords(ctx, note, room);
     for (const line of own)
       width = Math.max(width, ctx.measureText(line).width);
     groups.push(own);
@@ -672,7 +678,15 @@ export function drawInstrumentation(
   }
 
   const pad = 12;
-  const barY = H - pad - 10 - Math.max(0, bottomInset);
+  // The size note is the one line long enough to meet the right edge (in
+  // Spanish at phone width): it wraps, and the scale line lifts to make room.
+  ctx.save();
+  ctx.font = `12px ${INSTRUMENT_MONO}`;
+  const sizeLines = wrapWords(ctx, t('canvas.sizeDisclosure'), W - 2 * pad - 4);
+  const sizeW = Math.max(...sizeLines.map(l => ctx.measureText(l).width));
+  ctx.restore();
+  const sizeExtra = (sizeLines.length - 1) * 14;
+  const barY = H - pad - 10 - Math.max(0, bottomInset) - sizeExtra;
   let keptW = 0;
 
   ctx.save();
@@ -824,15 +838,16 @@ export function drawInstrumentation(
   // bar, so it is in every screenshot.
   ctx.font = `12px ${INSTRUMENT_MONO}`;
   ctx.fillStyle = 'rgb(200, 214, 235)';
-  halo(ctx, t('canvas.sizeDisclosure'), pad + 2, barY + 14);
+  sizeLines.forEach((line, i) => halo(ctx, line, pad + 2, barY + 14 + i * 14));
   const bar =
     settings.show_scale_bar !== false ? Math.min(160, W * 0.22) + 70 : 0;
-  keptW = Math.max(
-    keptW,
-    bar,
-    ctx.measureText(t('canvas.sizeDisclosure')).width
+  keptW = Math.max(keptW, bar, sizeW);
+  keepClear(
+    pad,
+    Math.min(noteTop, barY) - 8,
+    pad + keptW + 6,
+    barY + 24 + sizeExtra
   );
-  keepClear(pad, Math.min(noteTop, barY) - 8, pad + keptW + 6, barY + 24);
 
   ctx.restore();
 }
