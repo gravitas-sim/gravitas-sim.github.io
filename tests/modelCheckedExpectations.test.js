@@ -273,7 +273,8 @@ describe('the instructor expectations record', () => {
     // 572 on the lesson train: the four observing and survey revisions over the expansion and composition lessons, measured.
     // 574: the image lessons gain an expectation for each of their two new measure steps (fewest-epochs, a-circle-tried), over v4's 572; the other revised steps keep one each.
     // 603: 29 own-value, hunt and prepared-state measuring steps gain the rule a marker applies (most of them deeper steps).
-    expect(total).toBe(603);
+    // 604: the weighing lesson's reworked step which-reading-limits-the-mass reads two values from the step before and gains the rule a marker applies.
+    expect(total).toBe(604);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

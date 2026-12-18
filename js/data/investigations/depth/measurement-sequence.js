@@ -915,7 +915,7 @@ export const INSTRUCTOR = {
       placement:
         'First of three. It needs only arithmetic and the idea of a position on a picture, and can open any course that will later quote an uncertainty. It supports OpenStax Astronomy 2e chapter 6 on how astronomers observe, and it is the first investigation of the observing-and-measuring sequence.',
       overview:
-        'Students look at five marks of one synthetic star: a blurred spot at a position the investigation chose, 31.4 and 27.9 pixels, marked by a model of a careful person with a scatter of 0.8 pixel. They predict that careful marks differ, read the mean x (31.10) and spread (0.80) and the standard error (0.36), predict and measure what twenty marks buy (0.17, a factor of 2.06), predict where the truth lies and then see the mean 0.30 pixel from it (0.84 standard errors), and meet a star twice as wide (spread 1.60, error 0.71). The quantitative depth reports a position with its error bar and asks how many marks give a tenth of a pixel (64). The advanced depth adds an offset the same in every mark and shows that the standard error falls while the error does not: six standard errors with 30 marks.',
+        'Students look at one mark and then five marks of one synthetic star: a blurred spot at a position the investigation chose, 31.4 and 27.9 pixels, marked by a model of a careful person with a scatter of 0.8 pixel. They predict that careful marks differ, read the mean x (31.10) and spread (0.80) and the standard error (0.36), predict what four times the marks buy, read the standard error at twenty marks (0.17) and choose a target between 0.145 and 0.17 pixel and the first count of marks that meets it (24 for 0.16), predict where the truth lies and then see the mean 0.30 pixel from it (0.84 standard errors), and predict and meet a star twice as wide (spread 1.60, error 0.71). The quantitative depth reports a position with its error bar and asks for the count of marks that brings the standard error to 0.15 pixel, worked out from the spread of one mark (25 to 30 marks; the frame allows 30). The advanced depth adds an offset the same in every mark and shows that the standard error falls while the error does not: six standard errors with 30 marks.',
       priorKnowledge: [
         'A position on a picture in pixels',
         'The mean of a few numbers',
@@ -946,7 +946,7 @@ export const INSTRUCTOR = {
         },
         {
           name: 'Depth',
-          text: 'Quantitative: the position with its error bar, and the number of marks for a standard error of 0.1 pixel (64). Advanced: an offset of 1.0 pixel, 30 marks, 6.2 standard errors from the truth, and what the plus-or-minus is a statement about.',
+          text: 'Quantitative: the position with its error bar, and the number of marks for a standard error of 0.15 pixel, worked out from the spread (about 28, tested on the instrument). Advanced: an offset of 1.0 pixel, 30 marks, 6.2 standard errors from the truth, and what the plus-or-minus is a statement about.',
         },
       ],
       misconceptions: [
@@ -963,7 +963,7 @@ export const INSTRUCTOR = {
         {
           claim: 'With enough marks the standard error reaches zero.',
           response:
-            'It falls as the square root of the number of marks, so 64 marks are needed for a tenth of a pixel.',
+            'It falls as the square root of the number of marks: 20 marks give 0.17 pixel, and the 30 the frame allows give 0.14, so a tenth of a pixel would need about 64.',
         },
         {
           claim: 'The standard error is the whole error.',

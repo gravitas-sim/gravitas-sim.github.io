@@ -353,7 +353,7 @@ const SAMPLING_A_POSTERIOR = {
         'An interval is conditional on what is held fixed. Holding the epoch, period, a/R* and limb darkening makes Rp/R*’s interval about twelve times narrower, and none of them is known that well. The a/R* you held moved the median by many half-widths of the interval, and the width did not notice. Narrow is not the same as known.',
     },
     {
-      sid: 'refuse-a-short-run',
+      sid: 'predict-which-runs-are-refused',
       type: 'question',
       kind: 'choice',
       title: 'A run that is too short',
@@ -424,6 +424,14 @@ const SAMPLING_A_POSTERIOR = {
       was: {
         en: 'Run the notebook with its settings as they are and enter the median of Rp/R* and the width of its 68 percent interval, and the same for the impact parameter.',
         es: 'Ejecutar el cuaderno con sus ajustes tal como están e introducir la mediana de Rp/R* y la anchura de su intervalo del 68 por ciento, y lo mismo para el parámetro de impacto.',
+      },
+    },
+    'refuse-a-short-run': {
+      to: 'predict-which-runs-are-refused',
+      release: '3.1',
+      was: {
+        en: 'Set the notebook’s steps to 1000, run it, and say what it does: it refuses and reports no interval.',
+        es: 'Poner los pasos del cuaderno en 1000, ejecutarlo y decir qué hace: se niega y no da intervalo.',
       },
     },
   },

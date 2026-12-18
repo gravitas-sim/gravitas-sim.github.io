@@ -30,8 +30,8 @@
     ["steps.how-sure-is-the-total.fields.9.unit","M☉"],
     ["steps.how-sure-is-the-total.fields.10.unit","M☉"],
     ["steps.weigh-it-with-an-error-bar.unit","M☉"],
-    ["steps.which-measurement-limits-you.fields.0.unit","M☉"],
-    ["steps.which-measurement-limits-you.fields.1.unit","M☉"],
+    ["steps.which-reading-limits-the-mass.fields.0.unit","M☉"],
+    ["steps.which-reading-limits-the-mass.fields.1.unit","M☉"],
     ["steps.compare-the-two-arms.fields.0.unit",""],
     ["steps.share-the-total-out.fields.0.unit","M☉"],
     ["steps.share-the-total-out.fields.1.unit",""],
@@ -125,11 +125,11 @@
     2
    ],
    [
-    "which-measurement-limits-you.move_a",
+    "which-reading-limits-the-mass.move_a",
     3
    ],
    [
-    "which-measurement-limits-you.move_p",
+    "which-reading-limits-the-mass.move_p",
     3
    ],
    [
@@ -174,7 +174,7 @@
    "how-sure-is-the-total": {
     "validate": {"calls":242,"distinct":19,"digest":"454c2495560d54ae","samples":[null,{"level":"warn","message":"Take at least two timings: one timing cannot show you its own scatter."},{"level":"warn","message":"That error bar is more than half the mass: it says almost nothing. Look again at the scatter of your timings and the precision of the panel."},{"level":"warn","message":"Your error bar for the period is smaller than the scatter of one of your own timings: it claims more than you measured. Widen it."},{"level":"ok","message":"The pair weighs 697.00 ± 2.37 solar masses. Quote both numbers."},{"level":"ok","message":"The pair weighs 2.54 ± 0.00 solar masses. Quote both numbers."},{"level":"ok","message":"The pair weighs 2.54 ± 0.44 solar masses. Quote both numbers."},{"level":"ok","message":"The pair weighs 14.05 ± 0.44 solar masses. Quote both numbers."},{"level":"ok","message":"The pair weighs 15.74 ± 0.49 solar masses. Quote both numbers."}]}
    },
-   "which-measurement-limits-you": {
+   "which-reading-limits-the-mass": {
     "validate": {"calls":232,"distinct":2,"digest":"0d6a5303da30588f","samples":[null,{"level":"warn","message":"Answer with a or P."}]}
    },
    "compare-the-two-arms": {

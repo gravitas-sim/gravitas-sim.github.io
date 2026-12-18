@@ -1474,15 +1474,19 @@ function guidePage(S) {
   const file = `${BASE}/adopt/index.html`;
   const entries = S.library.entries;
   const n = kind => entries.filter(e => e.kind === kind);
-  const lessons = n('investigation').filter(e => e.format === 'lesson').length;
-  const total = n('investigation').length;
+  // The redirect pages of retired lessons (`movedTo`) are listed in the Library
+  // but are not investigations, so they are not counted here.
+  const investigations = n('investigation').filter(e => !e.movedTo);
+  const lessons = investigations.filter(e => e.format === 'lesson').length;
+  const total = investigations.length;
   const guided = total - lessons;
   const scenarios = n('scenario').length;
   const scenarios3d = n('scenario').filter(e =>
     e.id.startsWith('scenario:3d-')
   ).length;
   const sandbox = scenarios - scenarios3d;
-  const deep = n('investigation').filter(e => e.depths).length;
+  const threeDepths = investigations.filter(e => e.depths === 3).length;
+  const twoDepths = investigations.filter(e => e.depths === 2).length;
   const courses = n('course').filter(
     e => !e.id.startsWith('course:community.')
   ).length;
@@ -1617,8 +1621,8 @@ function guidePage(S) {
           'El constructor de cursos ordena investigaciones y actividades en un solo curso con un solo enlace, y la Biblioteca tiene cursos ya preparados para empezar, incluido uno alineado con OpenStax Astronomy 2e. Un curso puede guardarse como archivo y reabrirse el semestre siguiente.'
         )} ${a('/studio/course/', 'Course builder', 'Constructor de cursos')}, ${a('/course/', 'Courses', 'Cursos')}.`,
         `${lead('Depth.', 'Profundidad.')} ${T(
-          `${deep} of the ${total} investigations come at three depths: core, quantitative and advanced. You can set the depth in an activity or a course, and a student can choose it too. A deeper step never changes the scenario or the model, only what is asked.`,
-          `${deep} de las ${total} investigaciones tienen tres profundidades: principal, cuantitativa y avanzada. Puede fijar la profundidad en una actividad o en un curso, y el estudiante también puede elegirla. Un paso más profundo nunca cambia el escenario ni el modelo, solo lo que se pregunta.`
+          `${threeDepths} of the ${total} investigations come at three depths: core, quantitative and advanced, and ${twoDepths} at two. You can set the depth in an activity or a course, and a student can choose it too. A deeper step never changes the scenario or the model, only what is asked.`,
+          `${threeDepths} de las ${total} investigaciones tienen tres profundidades: principal, cuantitativa y avanzada, y ${twoDepths} tienen dos. Puede fijar la profundidad en una actividad o en un curso, y el estudiante también puede elegirla. Un paso más profundo nunca cambia el escenario ni el modelo, solo lo que se pregunta.`
         )}`,
         `${lead('Materials.', 'Materiales.')} ${T(
           'The instructor resources hold an instructor guide and an answer key for each investigation that runs in the simulation, keys cut to each format of a classroom activity, and student worksheets for the activities, in a bundle encrypted in the browser because the site is static. The passphrase is shared with instructors on request: write from an address your institution issues to the address in the citation file, and the maintainer replies within a week or two. A department can build a bundle under its own passphrase instead. The public parts (the topic, where it fits in a course, what students should already know and the wrong turns they take) are on each adoption page.',

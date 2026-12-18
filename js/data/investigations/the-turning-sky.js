@@ -47,6 +47,14 @@ const THE_TURNING_SKY = {
         es: 'Una estrella sale a las 21:30 el 1 de marzo: con el adelanto que mediste, ¿cuántos minutos antes sale el 1 de abril, 31 noches después?',
       },
     },
+    'predict-tomorrow': {
+      to: 'predict-tomorrow-on-two-stars',
+      release: '3.1',
+      was: {
+        en: 'Predict how much earlier or later the same star rises tomorrow night (about four minutes earlier).',
+        es: 'Predecir cuánto antes o después sale mañana por la noche la misma estrella (unos cuatro minutos antes).',
+      },
+    },
   },
   objectives: [
     'Say what horizon coordinates and equatorial coordinates each describe, and which one a star keeps',
@@ -75,7 +83,7 @@ const THE_TURNING_SKY = {
       tool: TURN({ lat: 40, nights: 0, star: 0 }),
     },
     {
-      sid: 'predict-tomorrow',
+      sid: 'predict-tomorrow-on-two-stars',
       type: 'predict',
       reveal: 'shift-on-two-stars',
       title: 'Predict tomorrow night',

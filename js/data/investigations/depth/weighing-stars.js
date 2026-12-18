@@ -190,7 +190,7 @@ export default {
         'About four solar masses, with the uncertainty your own timings gave.',
     },
     {
-      sid: 'which-measurement-limits-you',
+      sid: 'which-reading-limits-the-mass',
       after: 'weigh-it-with-an-error-bar',
       depth: 'advanced',
       decides: 'Which reading to improve first.',

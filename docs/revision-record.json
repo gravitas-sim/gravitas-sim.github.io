@@ -3386,6 +3386,14 @@
           "nowKind": "question"
         },
         {
+          "from": "predict-tomorrow",
+          "to": "predict-tomorrow-on-two-stars",
+          "release": "3.1",
+          "was": "Predict how much earlier or later the same star rises tomorrow night (about four minutes earlier).",
+          "nowTitle": "Predict tomorrow night",
+          "nowKind": "prediction"
+        },
+        {
           "from": "rise-shift",
           "to": "shift-on-two-stars",
           "release": "3.1",
@@ -4192,6 +4200,14 @@
           "release": "3.1",
           "was": "For a pair 3 AU apart with a 3 year period, put in a and P, cube and square them, and find the total mass.",
           "nowTitle": "One on your own",
+          "nowKind": "measure"
+        },
+        {
+          "from": "which-measurement-limits-you",
+          "to": "which-reading-limits-the-mass",
+          "release": "3.1",
+          "was": "With a = 4.0 ± 0.1 AU and P = 4.0 ± 0.2 years, choose which contributes more to the uncertainty of the mass (the period).",
+          "nowTitle": "Which measurement limits you?",
           "nowKind": "measure"
         }
       ],
@@ -5416,6 +5432,14 @@
           "was": "Predict how wide the notebook’s 68 percent interval for Rp/R* will be, compared with the fit panel’s uncertainty of 0.0016.",
           "nowTitle": "Pick the orbit size, predict the width",
           "nowKind": "prediction"
+        },
+        {
+          "from": "refuse-a-short-run",
+          "to": "predict-which-runs-are-refused",
+          "release": "3.1",
+          "was": "Set the notebook’s steps to 1000, run it, and say what it does: it refuses and reports no interval.",
+          "nowTitle": "A run that is too short",
+          "nowKind": "question"
         },
         {
           "from": "the-draws",
@@ -7099,7 +7123,16 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
+      "revised": [
+        {
+          "from": "predict-the-maser-check",
+          "to": "predict-the-maser-gap",
+          "release": "3.1",
+          "was": "Predict whether the Cepheid and maser distance moduli of NGC 4258 agree within both errors (they do).",
+          "nowTitle": "How far apart",
+          "nowKind": "prediction"
+        }
+      ],
       "retired": [],
       "added": [],
       "removed": [],
@@ -7486,35 +7519,41 @@
         "before": ["core", "quantitative", "advanced"],
         "after": ["core", "quantitative", "advanced"]
       },
-      "revised": [],
+      "revised": [
+        {
+          "from": "a-pointer-offset",
+          "to": "the-offset-pointer",
+          "release": "3.1",
+          "was": "Set an offset of 1.0 pixel, take 30 marks and read the standard error of x and the error of the mean in standard errors.",
+          "nowTitle": "What more marks cannot fix",
+          "nowKind": "measure"
+        },
+        {
+          "from": "how-many-marks-by-hand",
+          "to": "marks-for-a-target",
+          "release": "3.1",
+          "was": "Work out, from a spread of 0.8 pixel given in the step, how many marks a standard error of 0.1 pixel needs (64).",
+          "nowTitle": "How many marks for a target?",
+          "nowKind": "measure"
+        },
+        {
+          "from": "twenty-marks",
+          "to": "marks-to-a-target",
+          "release": "3.1",
+          "was": "Read the standard error of x at 20 marks (0.17 pixel) and how many times smaller it is than at five (0.36): a factor of 2.06.",
+          "nowTitle": "Twenty marks, then a target",
+          "nowKind": "measure"
+        }
+      ],
       "retired": [],
       "added": [
-        {
-          "id": "marks-for-a-target",
-          "title": "How many marks for a target?",
-          "kind": "measure"
-        },
-        {
-          "id": "marks-to-a-target",
-          "title": "Twenty marks, then a target",
-          "kind": "measure"
-        },
         {
           "id": "predict-the-blurrier-star",
           "title": "A blurrier night",
           "kind": "prediction"
-        },
-        {
-          "id": "the-offset-pointer",
-          "title": "What more marks cannot fix",
-          "kind": "measure"
         }
       ],
-      "removed": [
-        { "id": "a-pointer-offset" },
-        { "id": "how-many-marks-by-hand" },
-        { "id": "twenty-marks" }
-      ],
+      "removed": [],
       "reworded": [
         "a-blurrier-star",
         "a-position-with-an-error-bar",

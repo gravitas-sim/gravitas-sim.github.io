@@ -199,9 +199,10 @@ rate. The setting `quality_tier` (`auto` / `full` / `low`) overrules it.
 
 Nothing reads `navigator.userAgent`, `deviceMemory`, `hardwareConcurrency` or
 `userAgentData`, and a test asserts that. The reason is that they do not answer
-the question: the same Chromebook runs at 55 fps on an empty Solar System and
-under 10 on Galactic Collision, and a fast laptop with a thermal problem and
-forty tabs is slower than either.
+the question: one machine runs the Solar System at 15.1 fps and Galactic
+Collision at under 2 (full tier, 4x CPU throttling on the desktop described
+below; no Chromebook was measured), and a fast laptop with a thermal problem
+and forty tabs is slower than either.
 
 What is measured is the **interval between animation frames** — what the reader
 experiences — rather than the time spent inside the frame callback. On a machine
@@ -667,7 +668,7 @@ than fill rate is what those scenarios are bound by.
 
 ---
 
-## What a 2019 Chromebook actually gets
+## What a 2019 Chromebook might get (estimated, not measured)
 
 **I did not test one.** There is no Chromebook attached to this machine, and
 everything below is either extrapolation or explicitly labeled as measured on

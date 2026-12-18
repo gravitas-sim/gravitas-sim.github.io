@@ -289,6 +289,8 @@ export default {
         'The 3:1 distance ratio splits the 4 solar masses into 3 and 1.',
       'weigh-a-new-pair':
         'The independent pair is a = 3 AU, P = 3 years, giving 3 solar masses.',
+      'which-reading-limits-the-mass':
+        'No fixed value: the two mass changes are the ones the student’s own error bars gave in the step before (a moved by its bar, P moved by its), and the student names the reading with the larger change, a or P. The first letter is read, either case; the check compares the answer with the two changes shown, so it holds whichever bars the student drew. An answer that is neither a nor P is asked again; the wrong one of the two draws a note to look at the larger change. A mass goes as a³ / P², so a is counted three times its fractional error and P twice, and a hand-timed lap usually makes P the limit.',
     },
     'black-holes': {
       'the-event-horizon':

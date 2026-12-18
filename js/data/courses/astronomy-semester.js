@@ -161,7 +161,7 @@ export const ASTRONOMY_SEMESTER = {
           lesson: 'the-turning-sky',
           objectives: ['sky'],
           pin: {
-            fp: '2d98c0cc',
+            fp: '5adaa77f',
             n: 10,
           },
         },
