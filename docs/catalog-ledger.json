@@ -776,7 +776,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts a circle's chi-square first, reads it from the refusal, raises the epochs through 8, 10 and 12 and says which count to trust. a-nearer-star is kept. Deferred for the maintainer: choosing which epochs to use (clustered in one season against spread over a year) would need a control the instrument does not have, so it is not built. K1 form A, K2 (tool.start), K3 (evidence and compare), K7 quiet canvas. register D-R4-404-04 to -06. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js, js/imagingWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts a circle's chi-square first, reads it from the refusal, raises the epochs through 8, 10 and 12 and says which count to trust. a-nearer-star is kept. Deferred for the maintainer: choosing which epochs to use (clustered in one season against spread over a year) would need a control the instrument does not have, so it is not built. K1 form A, K2 (tool.start), K3 (evidence and compare), K7 quiet canvas. register D-R4-404-04 to -06. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js, js/imagingWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "predict-the-shape",
@@ -809,7 +809,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3b489ed16ec2a276848541625c2e86bce5edbdc8ac675bc63262c39dcc993ef6"
+      "hash": "e1c911182e322b9e498cf7f37aaea9ccd7dac12309a3d09d62b34dcaad718994"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -2273,7 +2273,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the student reads the two counts before predicting, z is explained in one sentence (the field and its answer stay), the unbiased index is no longer a formula to quote, and the pixel scale behind 30 km is stated (register D-R4-392-02). One step is new and no id changes. The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "FOCUSED: the student reads the two counts before predicting, z is explained in one sentence (the field and its answer stay), the unbiased index is no longer a formula to quote, and the pixel scale behind 30 km is stated (register D-R4-392-02). One step is new and no id changes. The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "count-both-highlands",
@@ -2298,7 +2298,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fe6b742439b158dcd59b7dc20bc1f18fa321d032ecbadc4aa37df428bb6babd5"
+      "hash": "be22f88d532e9556ba0e2a3061b362d1ab1f776a50f7110ddb17fff36e3dc0d4"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3941,7 +3941,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish, no new structure. Pattern recorded: 'a two-epoch shift gives no distance; the straight line is rejected by chi-square; the truth is withheld until the end'. six-epochs becomes fewest-epochs (REVISE: the student raises Epochs used from a refusal and records the fewest that give a parallax); how-many-sigma becomes the-parallax-error-share. K1 form A (reading capture with its provenance), K2 (tool.start), K7 quiet canvas. register D-R4-404-01 to -03. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "STRONG: leak fixes and polish, no new structure. Pattern recorded: 'a two-epoch shift gives no distance; the straight line is rejected by chi-square; the truth is withheld until the end'. six-epochs becomes fewest-epochs (REVISE: the student raises Epochs used from a refusal and records the fewest that give a parallax); how-many-sigma becomes the-parallax-error-share. K1 form A (reading capture with its provenance), K2 (tool.start), K7 quiet canvas. register D-R4-404-01 to -03. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "six-epochs",
@@ -3974,7 +3974,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "83482a461dc22430a48a07978fa5a8277bd50a61f4a741b8fcf3e12d16fe6ba9"
+      "hash": "73e34450eaf29430b04d1f1f515630589a4854ee77fe13eaad26db665c0e2f97"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -6036,7 +6036,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The task changed (retired steps with successors): the student now places and decides, and the answers leave the page. Hash re-recorded for a shared file only (js/imagingWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff).",
+      "reason": "The task changed (retired steps with successors): the student now places and decides, and the answers leave the page. Hash re-recorded for a shared file only (js/imagingWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "mark-the-disc-width",
@@ -6083,7 +6083,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "c8189aab52739ffdb67d61be44cff64bd44c3cb0c4cc508c0a470c15cb9b5587",
+      "hash": "53e1fb2444be2ac0f86b69d9d232b4a9c314cc3a13c397ca915ac320c7e005fe",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -8688,7 +8688,7 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Hash re-recorded for a shared file only (js/detectorWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff).",
+      "reason": "Hash re-recorded for a shared file only (js/detectorWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). The quantitative step the-read-noise-role-faint now follows the advanced prediction of which pairs are read-limited (and the question why-more-than-double); order only, the id is kept.",
       "step_revisions": [
         {
           "sid": "the-square-root-promise",
@@ -8710,11 +8710,15 @@
         {
           "sid": "the-read-noise-share-faint",
           "change": "RETIRED to the-read-noise-role-faint: the regime and why, not the printed share."
+        },
+        {
+          "sid": "the-read-noise-role-faint",
+          "change": "REORDERED after what-sets-the-regime (same id, same task): the quantitative step that works out that a 10-second exposure at V = 19 is read-limited no longer comes before which-pairs-are-read-limited, and no longer before why-more-than-double; a quantitative reader meets it after faintest-star."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "fcd54daa94bba608679a3d838b5fafbed1a04cc65832d5a7e2136b39a48fa16f"
+      "hash": "2e2979efb7faa98e1ae9e88eeb1ca0956d4edbae17a333fd61a3d25c5d495f51"
     },
     {
       "id": "investigation:spectra-tell-temperature-and-gravity",
@@ -12129,7 +12133,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the rim term is the student's decision (register D-R4-392-03). One step carries a new id with the 3.0 text in `retired` (release 3.1). The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "FOCUSED: the rim term is the student's decision (register D-R4-392-03). One step carries a new id with the 3.0 text in `retired` (release 3.1). The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "the-budget-by-setting",
@@ -12150,7 +12154,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5223da1d9e55bc045cebb79f6a6cc31fc4180edd91022bafc6c2f8b04fd61ce4"
+      "hash": "1bffaf69b84a07ed03bcd2714e6d0d6173ae1dfd9c7743dde3ad04fc1fe0e62f"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -12366,7 +12370,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish only; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. The reorder of why-not-exactly-95 after upper-limit-coverage is recorded here (Spanish is keyed by step; i18n:freshness updated). an-asymmetric-interval says why an interval reaching zero has no upper end. K7 quiet canvas. register D-R4-403-01 to -04. Hash re-recorded for a shared file only (js/claimWidgets.js, js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "STRONG: leak fixes and polish only; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. The reorder of why-not-exactly-95 after upper-limit-coverage is recorded here (Spanish is keyed by step; i18n:freshness updated). an-asymmetric-interval says why an interval reaching zero has no upper end. K7 quiet canvas. register D-R4-403-01 to -04. Hash re-recorded for a shared file only (js/claimWidgets.js, js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "why-not-exactly-95",
@@ -12383,7 +12387,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "68af4988e687675fcd1863ef391d81ed46f5e551038a371910f538a2af0c38d9"
+      "hash": "00564288963827d51060fd95d9efc51b91d7eca69effb70537bb9e3e0bc69fcd"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -12605,7 +12609,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The marks are generated, not placed by the student: the form recorded for K1 is reading capture (Take reading on the instrument's own rows), which has no mark-placement control, and the moon-marks precedent places marks with sliders, so building a placement widget would have been a new control family (not allowed here). Fallback used: the opening step and the summary say a synthetic star is marked for the student, and the decisions are how many marks, how blurred and when to stop. K2 form A (tool.start), K3 form A (held predictions with misconception feedback by option), K7 quiet canvas; the generic star stage is removed. Pattern recorded: 'the student chooses a target for the standard error and stops at the count that meets it, after predicting what more marks and a blurrier star do'. register D-R4-403-01 to -04. Hash re-recorded for a shared file only (js/claimWidgets.js, js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "The marks are generated, not placed by the student: the form recorded for K1 is reading capture (Take reading on the instrument's own rows), which has no mark-placement control, and the moon-marks precedent places marks with sliders, so building a placement widget would have been a new control family (not allowed here). Fallback used: the opening step and the summary say a synthetic star is marked for the student, and the decisions are how many marks, how blurred and when to stop. K2 form A (tool.start), K3 form A (held predictions with misconception feedback by option), K7 quiet canvas; the generic star stage is removed. Pattern recorded: 'the student chooses a target for the standard error and stops at the count that meets it, after predicting what more marks and a blurrier star do'. register D-R4-403-01 to -04. Hash re-recorded for a shared file only (js/claimWidgets.js, js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). The deeper step a-position-with-an-error-bar now follows reveal-the-truth, so it no longer works out the position and its range before the prediction of what more marks buy or where the truth lies; presentation only, the id is kept.",
       "step_revisions": [
         {
           "sid": "twenty-marks",
@@ -12646,11 +12650,15 @@
         {
           "sid": "predict-the-marks",
           "change": "REWORD: the hint no longer says 'the crosses' (one mark is shown) and the feedback for the mistakes option points at the five marks of the next step."
+        },
+        {
+          "sid": "a-position-with-an-error-bar",
+          "change": "REORDERED after reveal-the-truth (same id, same task): the quantitative step no longer comes before predict-more-marks and predict-the-truth; its `because` says the range sits around the truth “as the true position you read showed”, not “as the next steps show” (Spanish rebuilt and the freshness record stamped)."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ba235b704ac1ad230f3737991cc6e0b88bffdcc90f558d1813d65999434f0ec2"
+      "hash": "e2687fa7a915fde44c6ea41754d6c80ded9bdf5e0f7e961c3f18f4281c5f66b1"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -12721,7 +12729,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish. Pattern recorded: 'a source list is what stands out of noise at a threshold; a question wanting one number gets a curve'. lower-the-threshold becomes count-the-noise after a held estimate of how many of the 14 sources added at 2.5 sigma are noise. 27.2 against 30 (the-curve-and-the-field): verified on the instrument, 27.2 is the sum over the forty field stars of the curve's chance, measured on 240 added stars at random places, and 30 is one search of one frame (all thirty real stars, none noise), so the curve is an average and the field one draw; the text now says so. K1 form A, K2, K3, K7 quiet canvas. register D-R4-404-07 to -09. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "STRONG: leak fixes and polish. Pattern recorded: 'a source list is what stands out of noise at a threshold; a question wanting one number gets a curve'. lower-the-threshold becomes count-the-noise after a held estimate of how many of the 14 sources added at 2.5 sigma are noise. 27.2 against 30 (the-curve-and-the-field): verified on the instrument, 27.2 is the sum over the forty field stars of the curve's chance, measured on 240 added stars at random places, and 30 is one search of one frame (all thirty real stars, none noise), so the curve is an average and the field one draw; the text now says so. K1 form A, K2, K3, K7 quiet canvas. register D-R4-404-07 to -09. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "lower-the-threshold",
@@ -12750,7 +12758,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d040c310d5699ea849f0d5723efecfdac7d09ca9be5a6f20dd140de657fa9743"
+      "hash": "0bb1083f7ab4c249256ab7dc2e9b7a0ed265d8cf1055e35598bf88710983a5e7"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -13231,7 +13239,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish only; the lesson was not reordered. Pattern recorded: 'the refusal is the result; four distractors named for the plausible wrong behaviours'. the-95-percent-bound-by-hand computed the same quantity as the-lower-limit (301 left them the same), so it is retired to the-99-percent-bound-by-hand (0.85 − 2.576 × 0.06 = 0.695; the profile reads chi-square 6.6 at 0.695). The parabola prediction is inserted. K7 quiet canvas. register D-R4-403-01 to -04. Retired steps written in the deeper-steps file moved into the lesson’s own `retired` map (the-95-percent-bound-by-hand): nothing read a map in the deeper-steps file, so an answer saved under one of them showed no description and the revision record listed the step as removed; they now read as earlier answers with what they asked. No step, answer, option, panel or Spanish text changed.",
+      "reason": "STRONG: leak fixes and polish only; the lesson was not reordered. Pattern recorded: 'the refusal is the result; four distractors named for the plausible wrong behaviours'. the-95-percent-bound-by-hand computed the same quantity as the-lower-limit (301 left them the same), so it is retired to the-99-percent-bound-by-hand (0.85 − 2.576 × 0.06 = 0.695; the profile reads chi-square 6.6 at 0.695). The parabola prediction is inserted. K7 quiet canvas. register D-R4-403-01 to -04. Retired steps written in the deeper-steps file moved into the lesson’s own `retired` map (the-95-percent-bound-by-hand): nothing read a map in the deeper-steps file, so an answer saved under one of them showed no description and the revision record listed the step as removed; they now read as earlier answers with what they asked. No step, answer, option, panel or Spanish text changed. Hash re-recorded again for a shared file only (js/data/investigations/depth/measurement-claims.js): one deeper step of What Is a Measurement? moved, and no step of this lesson changed in that edit.",
       "step_revisions": [
         {
           "sid": "the-95-percent-bound-by-hand",
@@ -13252,7 +13260,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1bfd6f7c74e96e1ab6496bee44c044fb60a608e1659770059b21453fa98a13ee"
+      "hash": "70256e73b258bffa2db0fd1e6008577853432f8f208ae102c2de2d78d7d5e1d0"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -13648,7 +13656,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish only; no step is inserted and no id changes (register D-R4-392-01). The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
+      "reason": "STRONG: leak fixes and polish only; no step is inserted and no id changes (register D-R4-392-01). The student walk is not run. Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js, js/data/investigations/measurement-images.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff). Hash re-recorded for a shared file only (js/data/investigations/measurement-claims.js and its deeper-steps file): the retired step of When the Method Must Refuse moved from the deeper-steps file into that lesson’s own map, and no step, answer, panel or text of this lesson changed (re-read in that diff). Hash re-recorded again for a shared file only (the deeper-steps file js/data/investigations/depth/measurement-claims.js and the Spanish text of the measurement sequence): one deeper step of What Is a Measurement? moved after the step that reads the truth, and no step, answer, panel or text of this lesson changed (re-read in that diff).",
       "step_revisions": [
         {
           "sid": "two-surfaces",
@@ -13673,7 +13681,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4f3e45b1451ebf25882fc94c059b66c23769ccf563f48e7a8f72f5fb4858b05a"
+      "hash": "d29758ec850d6fb7b7ef6178b8f9d6e41865f31081f0031614b93f8b832200f7"
     },
     {
       "id": "investigation:who-gets-counted",
@@ -14139,7 +14147,7 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "",
+      "reason": "The two slit steps of the advanced depth now come after does-more-r-always-help and the-best-r instead of before the prediction they give away; order only (no id, text or answer changed). Not changed: the trade panel at the prediction still draws the whole signal-to-noise curve and its best-R row, which the prediction is about (an open item for the instrument).",
       "step_revisions": [
         {
           "sid": "a-real-pair",
@@ -14164,11 +14172,23 @@
         {
           "sid": "a-blend",
           "change": "REWORDED in place: authored slip for the belief that a wide line is a broken instrument."
+        },
+        {
+          "sid": "light-through-the-slit",
+          "change": "REORDERED after the-best-r (same id, same text): the advanced reading of how a narrower slit costs light no longer comes before does-more-r-always-help."
+        },
+        {
+          "sid": "slit-and-throughput",
+          "change": "REORDERED after light-through-the-slit, so after the prediction and its reveal (same id, same answer): the light that passes at two resolving powers is no longer read before does-more-r-always-help."
+        },
+        {
+          "sid": "does-more-r-always-help",
+          "change": "REORDERED to follow the-medium (same id, same task); the-best-r follows it, and a-real-pair follows the slit steps."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "71364691cc569c6bd222c35b43528cd958021e632b389f128acaf3aed356bba0"
+      "hash": "3aa003287f183131b56079235b80614e481f835e62d702edf6cba1b700c53c9d"
     },
     {
       "id": "investigation:why-venus-is-hot",
