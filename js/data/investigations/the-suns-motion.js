@@ -175,7 +175,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'sunNotStars',
               factor: -1,
-              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the vertical axis the cross sits on.',
+              say: 'Look again at which side of the vertical axis the cross sits on.',
             },
           ],
         },
@@ -189,7 +189,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'sunNotStars',
               factor: -1,
-              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the horizontal axis the cross sits on.',
+              say: 'Look again at which side of the horizontal axis the cross sits on.',
             },
           ],
         },
@@ -204,7 +204,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its U has the opposite sign to the cross’s U.',
+              say: 'That is not what the list prints for the Sun’s U. Take it with the reading button, then compare its sign with the cross’s U.',
             },
           ],
         },
@@ -219,7 +219,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its V has the opposite sign to the cross’s V.',
+              say: 'That is not what the list prints for the Sun’s V. Take it with the reading button, then compare its sign with the cross’s V.',
             },
           ],
         },
@@ -234,7 +234,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'starsSign',
               factor: -1,
-              say: 'That has the stars’ sign. The Sun’s motion is minus the stars’ mean, so its W has the opposite sign to the stars’ mean W.',
+              say: 'That is not what the list prints for the Sun’s W. Take it with the reading button.',
             },
           ],
         },
@@ -267,7 +267,7 @@ const THE_SUNS_MOTION = {
           return {
             level: 'error',
             message:
-              'The cross is the stars’ mean velocity as the Sun sees it. The Sun’s own motion is minus that mean, so its signs are the opposite of the stars’.',
+              'Take the Sun’s U, V and W from the list with the reading buttons, as the list prints them, then compare the sign of each with the cross.',
           };
         if (rd?.sunV?.s && rd.sunV.s.frame !== 0)
           return {
@@ -450,7 +450,7 @@ const THE_SUNS_MOTION = {
       ],
       answer: 0,
       hints: [
-        'The Strömberg lag is in the list, at the limit you set. For the other value, ask what you have been told about its size.',
+        'The Strömberg lag is in the list, at the limit you set. The other value is adopted from other stars, so the list does not give its size until you choose that frame: decide which you expect to take off more, and the next step checks it.',
       ],
       because:
         'Strömberg’s. It takes off the whole lag in the list. The adopted value takes off less, and the next step puts both V values in your readings.',
