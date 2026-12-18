@@ -62,7 +62,7 @@ export default {
         'la misma dispersión irregular que la estrella sola, porque es la misma estrella',
         'una subida y bajada suave que se repite, con una dispersión de unos 0,009 alrededor',
         'una línea plana, porque la estrella de comparación cancela también a la variable',
-        'ningún patrón: 0,04 magnitudes es demasiado poco para verlo',
+        'ningún patrón: la variación es demasiado pequeña para verla',
       ],
       hints: [
         'La nube se cancela porque multiplica a las dos estrellas. ¿Multiplica el cambio propio de la variable a la estrella de comparación?',

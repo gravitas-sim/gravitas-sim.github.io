@@ -182,7 +182,7 @@ const WHO_GETS_COUNTED = {
       sid: 'reach-of-your-limit',
       type: 'measure',
       decides:
-        'Which limit from 14 to 18 to work at, and the arithmetic of the distance for each star: a swapped pair or a distance far too large is refused in words, and the two reach rows stay off the panel, so the student works the distance out; the check then gives the instrument\'s own two distances.',
+        "Which limit from 14 to 18 to work at, and the arithmetic of the distance for each star: a swapped pair or a distance far too large is refused in words, and the two reach rows stay off the panel, so the student works the distance out; the check then gives the instrument's own two distances.",
       title: 'How far can a star be?',
       body: `A star of absolute magnitude M looks like apparent magnitude m at a
              distance d, where m − M = 5 log<sub>10</sub>(d ÷ 10&nbsp;pc). It is

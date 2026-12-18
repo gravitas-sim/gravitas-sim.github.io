@@ -248,7 +248,11 @@ const PLZ = {
         label: t('v2W.p.row.muWithout'),
         value: `${num(m.muWithout, 3)} mag`,
       },
-      { id: 'muWith', label: t('v2W.p.row.muWith'), value: `${num(m.muWith, 3)} mag` },
+      {
+        id: 'muWith',
+        label: t('v2W.p.row.muWith'),
+        value: `${num(m.muWith, 3)} mag`,
+      },
       {
         id: 'shift',
         label: t('v2W.p.row.shift'),

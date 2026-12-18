@@ -1276,12 +1276,11 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
       because:
         'Near 1. Each of the points should lie about one error bar from the model, and the degrees of freedom count the points not already used to fix the line. A reduced chi-square far above 1 says the model fails.',
       // "Do not fit yet": the slope, the chi-square, the reduced chi-square and the p-value of the fit stay off the panel until `fit-the-line`.
-      tool: PR({ case: 1, terms: 2 }, ['case', 'mass'], [
-        'slope',
-        'chi2',
-        'reduced',
-        'pvalue',
-      ]),
+      tool: PR(
+        { case: 1, terms: 2 },
+        ['case', 'mass'],
+        ['slope', 'chi2', 'reduced', 'pvalue']
+      ),
     },
     {
       sid: 'fit-the-line',

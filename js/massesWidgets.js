@@ -195,7 +195,7 @@ const MINIMUM = {
     });
     rows.push({
       id: 'K1',
-        label: t('masW.row.K1'),
+      label: t('masW.row.K1'),
       value: t('masW.v.K', {
         v: fixed(val('K1').value, 2),
         s: fixed(sigmaOf(val('K1')), 2),
