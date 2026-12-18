@@ -806,10 +806,11 @@ const SPIN_ONLY_TARGET = ['hours', 'noise', 'cadence', 'truth'];
  * The spin panel before the student has predicted the rotation period from the light's: the
  * rotation period, the one-maximum alternative, the fold and the marker that shows the rotation
  * period on the periodogram stay off the panel until `rotation-period`, the step that reads them.
+ * The "what is left out" row stays off with them: it says the period assumes two maxima a rotation.
  */
 const SPIN_HELD = () => ({
   ...SC({ target: 0 }, SPIN_ONLY_TARGET),
-  withhold: ['period', 'alternative', 'fold'],
+  withhold: ['period', 'alternative', 'fold', 'how'],
 });
 
 // -----------------------------------------------------------------------------

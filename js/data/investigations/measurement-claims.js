@@ -131,7 +131,7 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
   },
   objectives: [
-    'Say why five marks of one star are five different numbers, and that the spread belongs to the marking and is not a mistake',
+    'Predict how five careful marks of one star will scatter, and say what the spread of the marks belongs to',
     'Read the mean of the marks and its standard error from the spread and the number of marks',
     'Predict, before the truth is shown, how near the mean of the marks will be to it',
     'Say what the standard error includes and what it leaves out',
@@ -583,7 +583,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   objectives: [
     'Say what coverage means: of many repeats of a measurement, the share whose stated interval holds the true value',
     'Check a stated one-sigma and two-sigma claim against a seeded ensemble of repeats',
-    'Say why a small plus-or-minus from a biased instrument is a confident wrong claim',
+    'Predict the share of a biased instrument’s one-sigma intervals that hold the truth, and say what its plus-or-minus does and does not describe',
     'Read an asymmetric interval and an upper limit as claims with a coverage of their own',
   ],
   steps: [
@@ -1058,8 +1058,8 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
   },
   objectives: [
     'Say what a profile is: the best fit left when one parameter is held at each trial value',
-    'Find that data which fix only a product of two parameters give a lower bound on one of them and no upper bound',
-    'Say "not constrained" as the result, and why quoting a number would be inventing one',
+    'Predict what data that fix only a product of two parameters say about one of them, and read its profile',
+    'Say what the result is when a profile does not close, and why quoting a number would be inventing one',
     'Refuse a fit whose reduced chi-square and p-value say the model does not describe the data',
   ],
   steps: [

@@ -258,10 +258,62 @@ describe('How Fast Does It Spin?: the rotation period', () => {
       expect(tableOf(ID, sid)).not.toMatch(/fold at the rotation period/);
     }
   );
+  test.each(['a-flickering-point', 'two-maxima-predict'])(
+    '%s does not print the row that says the period assumes two maxima a rotation',
+    sid => {
+      expect(stepOf(ID, sid).tool.withhold).toContain('how');
+      expect(said(ID, sid)).not.toMatch(/two maxima|What is left out/);
+    }
+  );
+  test('rotation-period lists the row that says what is left out', () => {
+    expect(said(ID, 'rotation-period')).toMatch(/two maxima a rotation/);
+  });
   test('rotation-period prints them', () => {
     expect(said(ID, 'rotation-period')).toMatch(/6\.199/);
     expect(tableOf(ID, 'rotation-period')).toMatch(
       /fold at the rotation period/
+    );
+  });
+});
+
+describe('Inside a Star: the center of the Sun', () => {
+  const ID = 'inside-a-star';
+  test.each(['weight-and-pressure', 'predict-the-center'])(
+    '%s prints neither the density nor the rows it follows from',
+    sid => {
+      const text = said(ID, sid);
+      expect(text).not.toMatch(
+        /Central density|Central pressure|Central temperature|Dimensionless mass|76\.4|54\.2|11\.8/
+      );
+      // the panel is not blank: the model, its size and its mean density are listed
+      expect(text).toMatch(/Polytropic index n: 3/);
+      expect(text).toMatch(/Mean density/);
+    }
+  );
+  test('the-suns-center prints the central density and temperature', () => {
+    const { widget, spec } = panel(ID, 'the-suns-center');
+    const text = saidBy(
+      widget.readout({ n: 3, logM: 0, logR: 0 }, undefined, spec)
+    );
+    expect(text).toMatch(/Central density: 76\.4/);
+    expect(text).toMatch(/Central pressure/);
+    expect(text).toMatch(/Central temperature, in millions of kelvin: 11\.8/);
+  });
+});
+
+describe('What a Crater Diameter Is Worth: the correction', () => {
+  const ID = 'what-a-crater-diameter-is-worth';
+  test.each(['read-the-diameter', 'the-correction'])(
+    '%s says the view stretches the radius and gives no factor or flat diameter',
+    sid => {
+      const text = said(ID, sid);
+      expect(text).toMatch(/The view’s correction: stretches the radius/);
+      expect(text).not.toMatch(/1\.108|101\.1/);
+    }
+  );
+  test('the step after it prints the factor and the flat diameter', () => {
+    expect(said(ID, 'big-correction-small-uncertainty')).toMatch(
+      /stretches the radius by 1\.108; without it the diameter would read 101\.1 km/
     );
   });
 });

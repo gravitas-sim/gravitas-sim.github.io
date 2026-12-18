@@ -3,7 +3,7 @@ export default {
   title: 'Quién entra en la cuenta',
   subtitle: 'Qué hace un límite de magnitud a un censo de las estrellas',
   objectives: [
-    'Decir qué selecciona un límite de magnitud: las estrellas que parecen brillantes, no las que son comunes',
+    'Decir qué selecciona un límite de magnitud, y predecir qué estrellas pierde',
     'Medir qué parte de una población sintética cuenta un sondeo con tres límites, y qué hay en la parte que pierde',
     'Hallar a qué distancia puede estar una estrella de un brillo dado y aun así ser contada',
     'Explicar por qué un catálogo de las estrellas más brillantes tiene un brillo medio distinto del de las estrellas que hay',

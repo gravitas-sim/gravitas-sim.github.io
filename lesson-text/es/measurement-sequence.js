@@ -6,7 +6,7 @@ export const WHAT_IS_A_MEASUREMENT = {
   title: '¿Qué es una medición?',
   subtitle: 'Marcar una estrella una y otra vez, y qué pueden decir las marcas',
   objectives: [
-    'Decir por qué cinco marcas de una misma estrella son cinco números distintos, y que la dispersión pertenece al marcado y no es un error',
+    'Predecir cómo se dispersarán cinco marcas cuidadosas de una misma estrella, y decir a qué pertenece la dispersión de las marcas',
     'Leer la media de las marcas y su error estándar a partir de la dispersión y del número de marcas',
     'Predecir, antes de mostrar la verdad, cuán cerca de ella quedará la media de las marcas',
     'Decir qué incluye el error estándar y qué deja fuera',
@@ -199,7 +199,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   objectives: [
     'Decir qué es la cobertura: de muchas repeticiones de una medición, la parte cuyo intervalo declarado contiene el valor verdadero',
     'Comprobar una afirmación declarada de uno y de dos sigmas con un conjunto sembrado de repeticiones',
-    'Decir por qué un pequeño más-menos de un instrumento sesgado es una afirmación segura y errónea',
+    'Predecir qué parte de los intervalos de un sigma de un instrumento sesgado contiene la verdad, y decir qué describe y qué no describe su más-menos',
     'Leer un intervalo asimétrico y un límite superior como afirmaciones con una cobertura propia',
   ],
   steps: {
@@ -374,8 +374,8 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     'Un ajuste que fija una combinación, y un modelo que no describe los datos',
   objectives: [
     'Decir qué es un perfil: el mejor ajuste que queda cuando un parámetro se mantiene en cada valor de prueba',
-    'Ver que unos datos que solo fijan un producto de dos parámetros dan una cota inferior de uno de ellos y ninguna superior',
-    'Decir «no acotado» como resultado, y por qué dar un número sería inventarlo',
+    'Predecir qué dicen sobre uno de ellos unos datos que solo fijan un producto de dos parámetros, y leer su perfil',
+    'Decir cuál es el resultado cuando un perfil no se cierra, y por qué dar un número sería inventarlo',
     'Rechazar un ajuste cuyo chi cuadrado reducido y cuyo valor p dicen que el modelo no describe los datos',
   ],
   steps: {

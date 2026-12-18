@@ -39,7 +39,7 @@ const THE_COMPLETENESS_CURVE = {
   // The instrument is the subject; nothing is staged behind it.
   canvas: 'quiet',
   objectives: [
-    'Say what a completeness curve is, and what a raw count of the stars in a bin leaves out',
+    'Say what a completeness curve is, and predict how much of the stars in a bin a raw count recovers',
     'Correct a luminosity function by weighting each counted star by the volume it could have been seen in',
     'Judge a corrected value against its Poisson error, and say when the correction cannot help',
     'Say what bias is left when the correction uses the catalog’s own magnitudes',

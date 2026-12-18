@@ -905,7 +905,8 @@ const BUDGET = {
         id: 'correction',
         label: t('crW.b.row.correction'),
         // The diameter without the correction is what `the-correction` asks the reader to find by
-        // switching it off: a step that withholds `flat` prints the factor alone.
+        // switching it off, and it follows from the factor by one division: a step that withholds
+        // `flat` prints neither.
         value: f.apply
           ? t(
               holds(spec, 'flat')
