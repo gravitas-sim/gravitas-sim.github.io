@@ -12048,14 +12048,14 @@
       "open_items": [],
       "questions": {
         "Q1": "Unchanged in task: the student predicts which star swings faster, reads the two amplitudes and sets an assumed inclination to see the masses move, none of which a paragraph could show; the eclipse then fixes the tilt.",
-        "Q2": "The canvas is quiet (the two placeholder stars did not follow the instruments); each panel opens at the system and tilt the step names and each step says which row to read; the block of steps about visual pairs now opens by saying it is a different kind of pair.",
+        "Q2": "The canvas is quiet (the two placeholder stars did not follow the instruments); each panel opens at the system and tilt the step names and each step says which row to read; the block of steps about visual pairs now opens by saying it is a different kind of pair. The introduction (two-stars-one-center) and the held prediction (who-moves-faster) open the minimum-mass panel with star 2’s velocity curve and the rows that read it off withheld (`withhold` in MIN_HELD, js/data/investigations/binary-masses-sequence.js, #1050): the panel draws star 1’s velocities and the fit to them and prints only the data, orbit and assumption rows until read-the-amplitudes, which opens it in full.",
         "Q3": "The rows, the prose and the checks use one set of amplitudes, minimum masses and masses (js/massesWidgets.js over js/massesField.js); tests/binaryMassesLessons.test.js recomputes every number a step states.",
         "Q4": "The student decides which tilt to assume and what the masses become at it, and later reads the masses at a tilt the pair was not measured at; the mass-ratio question now asks for the amplitudes from the readout. The deeper steps are readings with the one decision each names; the one failed leg of the real star is kept and reported. Decision flag: YES.",
         "Q5": "Each deeper step names what it decides or says it is arithmetic on readings (`decides`); the block about visual pairs is labelled in the card summary as a different kind of pair."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "FIXED: star 2's velocity curve and K1, K2, the mass ratio and the minimum masses were printed on the introduction and on who-moves-faster; they are now held until read-the-amplitudes (D-R4-REPAIR-05-01). Before: HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
+        "L2": "HOLDS at v4 8db4b001e (read again after #1050): star 2's velocity curve and K1, K2, the mass ratio, a sin i, the two minimum masses and the row for the assumed inclination were printed on the introduction and on who-moves-faster; both steps now withhold them (MIN_HELD) and read-the-amplitudes, the reveal, shows them (D-R4-REPAIR-05-01). Run in node (the minimum-mass panel’s readout at its opening state, system 0, 90 degrees): with the hold it prints three rows (the data, the orbit, the assumption); without it ten, among them K1 45.19 ± 0.26 and K2 60.96 ± 0.26 km/s and the mass ratio 0.741. The curve of star 2 is not added to the series when held, so the chart’s table of points does not carry it. Before: HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
         "L3": "HOLDS: `who-moves-faster` is predicted before the amplitudes are read and `the-mass-ratio` no longer restates them.",
         "L4": "HOLDS: no body states the amplitudes that the student reads one step earlier; the card summary no longer gives them.",
         "L5": "HOLDS: the readout rows print only the model's rows; docs/lesson-acceptance.json records leakFree for the lesson."
@@ -12065,7 +12065,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish only; no step id, task or answer changed. Pattern kept: a mass or a limit, the tilt you did not measure, and the real star with its one failed leg.",
+      "reason": "STRONG: leak fixes and polish only; no step id, task or answer changed. Pattern kept: a mass or a limit, the tilt you did not measure, and the real star with its one failed leg. Re-read at v4 8db4b001e against the step definitions, the minimum-mass panel (its readout run in node with and without the hold) and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1050 changed this lesson (the hold on star 2 and the mass rows); the row’s account of it was checked and made exact (the inclination row is held too). No step id, task, answer or tolerance changed. The walk column stays NOT RUN and no walk is claimed over the held panel.",
       "step_revisions": [
         {
           "sid": "the-mass-ratio",
@@ -12077,12 +12077,16 @@
         },
         {
           "sid": "two-stars-one-center",
-          "change": "REWORDED in place (two-stars-one-center and who-moves-faster): REWORDED in place, same id and task (presentation only): the minimum-mass panel still draws star 1's velocities (axes, data and fit, so the panel is not blank) but no longer draws star 2's curve or prints K1, K2, the mass ratio, a sin i and the two minimum masses before read-the-amplitudes (`withhold` on the introduction and the prediction); the introduction says star 2's velocity is drawn once the prediction is made; Spanish rebuilt."
+          "change": "REWORDED in place (two-stars-one-center and who-moves-faster): REWORDED in place, same id and task (presentation only): the minimum-mass panel still draws star 1's velocities (axes, data and fit, so the panel is not blank) but no longer draws star 2's curve or prints K1, K2, the mass ratio, a sin i, the two minimum masses and the inclination row before read-the-amplitudes (`withhold` on the introduction and the prediction; #1050); the introduction says star 2's velocity is drawn once the prediction is made (English and Spanish); Spanish rebuilt."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "cd916075d26c395a84b1c680410bf2771c2a0bf1630b9a25e9ccc5e7fe772841"
+      "hash": "cd916075d26c395a84b1c680410bf2771c2a0bf1630b9a25e9ccc5e7fe772841",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at v4 8db4b001e (binary-masses-sequence.js, the minimum-mass panel and its readout run in node with and without the hold) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, holding star 2 and the mass rows off the panel until read-the-amplitudes; the row L2 and step revision already described the hold and are made exact (the inclination row is held too) and Q2 now says it; no task or answer changed; walk stays NOT RUN."
+      }
     },
     {
       "id": "investigation:what-a-ccd-records",
