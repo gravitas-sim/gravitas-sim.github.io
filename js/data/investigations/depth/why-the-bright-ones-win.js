@@ -9,22 +9,8 @@
 
 const MM = (values = {}) => ({ id: 'malmquist', values });
 
-const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
-
 export default {
   id: 'why-the-bright-ones-win',
-  retired: {
-    'standard-candles': gone(
-      'bias-at-two-limits',
-      'Set the stars to standard candles with a limit of 16, read the bias at the limit and Malmquist’s closed form, −1.382 σ² with σ = 0.7, and enter both.',
-      'Poner las estrellas como candelas estándar con un límite de 16, leer el sesgo en el límite y la forma cerrada de Malmquist, −1,382 σ² con σ = 0,7, e introducir ambos.'
-    ),
-    'formula-doubled': gone(
-      'formula-by-hand',
-      'Work out the closed-form shift for a scatter twice as large, σ = 1.4 magnitude (2.708).',
-      'Calcular el desplazamiento de la forma cerrada para una dispersión el doble de grande, σ = 1,4 magnitudes (2,708).'
-    ),
-  },
   steps: [
     {
       sid: 'formula-by-hand',

@@ -70,7 +70,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
   steps: [
     {
       sid: 'a-position-with-an-error-bar',
-      after: 'the-standard-error',
+      after: 'reveal-the-truth',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -90,7 +90,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       maxUncertainty: 0.8,
       hints: ['Write the mean, then ±, then the standard error of x.'],
       because:
-        'The mean is 31.10 pixels and its standard error 0.36, so the position is 31.10 ± 0.36 pixels: a range that sits around the marks and, as the next steps show, around the truth.',
+        'The mean is 31.10 pixels and its standard error 0.36, so the position is 31.10 ± 0.36 pixels: a range that sits around the marks and, as the true position you read showed, around the truth.',
       tool: FM({ n: 5, blur: 4 }),
     },
     {
@@ -410,16 +410,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
 
 export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
   id: 'when-the-method-must-refuse',
-  retired: {
-    'the-95-percent-bound-by-hand': {
-      to: 'the-99-percent-bound-by-hand',
-      release: '3.1',
-      was: {
-        en: 'Work out the smallest mass inside a 95 percent two-sided range by hand, 0.85 − 1.96 × 0.06 = 0.732, the value the profile’s own rise of 3.84 had already given.',
-        es: 'Calcular a mano la masa más pequeña dentro de un intervalo bilateral del 95 por ciento, 0,85 − 1,96 × 0,06 = 0,732, el valor que ya había dado la subida de 3,84 del perfil.',
-      },
-    },
-  },
   steps: [
     {
       sid: 'the-99-percent-bound-by-hand',

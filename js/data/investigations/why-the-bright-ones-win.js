@@ -10,6 +10,9 @@
 // =============================================================================
 
 const MM = (values = {}) => ({ id: 'malmquist', values });
+/** A step the lesson no longer has: where its answer went, the release, and what it asked. */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
 /**
  * Before the student has predicted how the bias changes with distance: the bias of each shell,
  * the bars that draw it and the two means and the overall bias it is made of stay off the panel
@@ -37,6 +40,18 @@ const WHY_THE_BRIGHT_ONES_WIN = {
   lock: { placement: true, inspector: true },
   // The instrument is the subject; nothing is staged behind it.
   canvas: 'quiet',
+  retired: {
+    'standard-candles': gone(
+      'bias-at-two-limits',
+      'Set the stars to standard candles with a limit of 16, read the bias at the limit and Malmquist’s closed form, −1.382 σ² with σ = 0.7, and enter both.',
+      'Poner las estrellas como candelas estándar con un límite de 16, leer el sesgo en el límite y la forma cerrada de Malmquist, −1,382 σ² con σ = 0,7, e introducir ambos.'
+    ),
+    'formula-doubled': gone(
+      'formula-by-hand',
+      'Work out the closed-form shift for a scatter twice as large, σ = 1.4 magnitude (2.708).',
+      'Calcular el desplazamiento de la forma cerrada para una dispersión el doble de grande, σ = 1,4 magnitudes (2,708).'
+    ),
+  },
   objectives: [
     'Measure how much brighter the counted stars are than the stars there are, in shells of distance',
     'Explain why the bias grows with distance: a limit admits only the intrinsically bright stars from far away',
