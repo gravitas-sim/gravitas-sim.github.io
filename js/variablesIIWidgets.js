@@ -20,6 +20,7 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_VARIABLESII } from './i18n/en.variablesII.js';
 import { ES_VARIABLESII } from './i18n/es.variablesII.js';
 import { fixed } from './format.js';
+import { unheld } from './widgetCanvas.js';
 import { chartHost, sized } from './plot/mount.js';
 import { loadVariablesData } from './variablesData.js';
 import { CLASSES } from './kernels/variables/index.js';
@@ -227,13 +228,14 @@ const PLZ = {
     hostOf(canvas, label).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, tool) {
     if (!data) return loadingRows();
     const m = plzView(v, data);
     const b = m.budget;
     const rows = [
       { label: t('v2W.p.row.source'), value: t('v2W.p.v.source') },
       {
+        id: 'gamma',
         label: t('v2W.p.row.gamma'),
         value: `${pm(m.gamma, m.sigmaGamma, 3)} mag/dex`,
       },
@@ -242,11 +244,17 @@ const PLZ = {
         value: `${signedNum(m.zHost, 2)} / ${signedNum(m.zAnchor, 2)} → ${signedNum(m.dZ, 2)} dex`,
       },
       {
+        id: 'muWithout',
         label: t('v2W.p.row.muWithout'),
         value: `${num(m.muWithout, 3)} mag`,
       },
-      { label: t('v2W.p.row.muWith'), value: `${num(m.muWith, 3)} mag` },
       {
+        id: 'muWith',
+        label: t('v2W.p.row.muWith'),
+        value: `${num(m.muWith, 3)} mag`,
+      },
+      {
+        id: 'shift',
         label: t('v2W.p.row.shift'),
         value: `${signedNum(m.shift, 3)} mag`,
         emphasis: true,
@@ -262,6 +270,7 @@ const PLZ = {
         emphasis: true,
       },
       {
+        id: 'factor',
         label: t('v2W.p.row.factor'),
         value: num(10 ** (m.shift / 5), 3),
       },
@@ -287,7 +296,7 @@ const PLZ = {
       },
       { label: t('v2W.row.assumes'), value: t('v2W.p.a.model') }
     );
-    return rows;
+    return unheld(tool, rows);
   },
 };
 

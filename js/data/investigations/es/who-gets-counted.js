@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'Un censo del cielo',
-      body: 'Un sondeo cuenta las estrellas que puede ver. Para ver una estrella, su luz tiene que llegar al telescopio por encima de un límite: la <strong>magnitud aparente</strong> más débil que el sondeo registra. Una estrella de magnitud 18 es cien veces más débil que una de magnitud 13, y un número menor significa más brillante.\n\nEl instrumento de abajo guarda un cono de estrellas <strong>sintéticas</strong>. Son un modelo: cada una tiene un brillo conocido, sacado de una población de enanas rojas, estrellas como el Sol y gigantes brillantes en las proporciones en que nacen las estrellas, y repartidas por igual en 1.000&nbsp;parsecs. Como las hicimos nosotros, conocemos cada estrella que el sondeo perdió. Un sondeo real nunca la conoce. Los puntos grises son estrellas perdidas, los de color son contadas; la línea naranja es el límite.',
+      body: 'Un sondeo cuenta las estrellas que puede ver. Para ver una estrella, su luz tiene que llegar al telescopio por encima de un límite: la <strong>magnitud aparente</strong> más débil que el sondeo registra. Una estrella de magnitud 18 es cien veces más débil que una de magnitud 13, y un número menor significa más brillante.\n\nEl instrumento de abajo guarda un cono de estrellas <strong>sintéticas</strong>. Son un modelo: cada una tiene un brillo conocido, sacado de una población de enanas rojas, estrellas como el Sol y gigantes brillantes en las proporciones en que nacen las estrellas, y repartidas por igual en 1.000&nbsp;parsecs. Como las hicimos nosotros, conocemos cada estrella que el sondeo perdió. Un sondeo real nunca la conoce. Los puntos de color son estrellas contadas y la línea naranja es el límite; las estrellas perdidas se dibujan en gris cuando hayas hecho la predicción que viene a continuación.',
     },
     {
       title: '¿Qué pierde un sondeo somero?',
@@ -69,7 +69,7 @@ export default {
     },
     {
       title: '¿A qué distancia puede estar una estrella?',
-      body: 'Una estrella de magnitud absoluta M tiene magnitud aparente m a una distancia d, donde m − M = 5 log<sub>10</sub>(d ÷ 10&nbsp;pc). Se cuenta mientras m esté en el límite o por debajo. Elige un límite de 14 a 18 y ponlo. Luego calcula, con esa relación, la distancia a partir de la cual una estrella como el Sol (M = 4,74) y una enana roja (M = 10) caen por debajo de tu límite. Introduce tu límite y tus dos distancias, y solo entonces compáralas con las dos filas que indican hasta dónde se cuenta cada estrella.',
+      body: 'Una estrella de magnitud absoluta M tiene magnitud aparente m a una distancia d, donde m − M = 5 log<sub>10</sub>(d ÷ 10&nbsp;pc). Se cuenta mientras m esté en el límite o por debajo. Elige un límite de 14 a 18 y ponlo. Luego calcula, con esa relación, la distancia a partir de la cual una estrella como el Sol (M = 4,74) y una enana roja (M = 10) caen por debajo de tu límite. Introduce tu límite y tus dos distancias: la comprobación te da entonces hasta dónde se cuenta cada estrella en el instrumento.',
       fields: [
         { label: 'El límite que pusiste' },
         { label: 'Tu distancia, una estrella como el Sol' },

@@ -66,7 +66,9 @@ export default {
   steps: [
     {
       sid: 'mass-at-two-radii',
-      after: 'the-rotation-curve',
+      // After the stars-only fit and its answer, not before the prediction of it: the next step says
+      // what a flat curve asks of the mass, which is what that prediction is about.
+      after: 'fit-stars-only',
       depth: 'quantitative',
       type: 'measure',
       decides:

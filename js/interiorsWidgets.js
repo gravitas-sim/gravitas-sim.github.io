@@ -27,6 +27,8 @@ import {
   palette,
   TYPE,
   typeAt,
+  unheld,
+  holds,
 } from './widgetCanvas.js';
 import {
   SOLAR_MASS_KG,
@@ -386,9 +388,9 @@ const POLYTROPE = {
   ],
   draw: drawPolytrope,
   table: polytropeTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = polytropeView(v);
-    return [
+    return unheld(spec, [
       ...sourceRow('intW.p.value.source'),
       { id: 'n', label: t('intW.p.row.n'), value: plain(f.n, 2) },
       {
@@ -455,7 +457,7 @@ const POLYTROPE = {
         ),
       },
       howRow('intW.p.value.how'),
-    ];
+    ]);
   },
 };
 
@@ -642,8 +644,10 @@ const DWARF = {
 
 const QUANTITY_KEYS = ['L', 'R', 'tau'];
 
-function scalingTable(v) {
+function scalingTable(v, _ctx, spec) {
   const f = scalingView(v);
+  // A step that withholds the models lists none: the dots are the answer.
+  if (holds(spec, 'models')) return [];
   return [
     {
       caption: t('intW.s.legend').split(' · ')[0],
@@ -661,7 +665,7 @@ function scalingTable(v) {
   ];
 }
 
-function drawScaling(canvas, v) {
+function drawScaling(canvas, v, _ctx, spec) {
   const f = scalingView(v);
   const ys = f.z.map(m => Math.log10(m[f.key]));
   const lo = Math.floor(Math.min(...ys) - 0.3);
@@ -690,7 +694,7 @@ function drawScaling(canvas, v) {
   };
   line(f.low, colors.accent, [6, 3]);
   line(f.high, colors.accent);
-  f.z.forEach(m => {
+  (holds(spec, 'models') ? [] : f.z).forEach(m => {
     const on = m === f.sel;
     dot(
       g,
@@ -792,10 +796,10 @@ const SCALING = {
   ],
   draw: drawScaling,
   table: scalingTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = scalingView(v);
     const s = f.sel;
-    return [
+    return unheld(spec, [
       ...sourceRow('intW.s.value.source'),
       {
         id: 'predicted',
@@ -852,7 +856,7 @@ const SCALING = {
         value: withUnit(num(f.selNuclearYr / 1e9, 3), 'Gyr'),
       },
       howRow('intW.s.value.how'),
-    ];
+    ]);
   },
 };
 

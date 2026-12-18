@@ -31,6 +31,7 @@ import {
   palette,
   TYPE,
   typeAt,
+  unheld,
 } from './widgetCanvas.js';
 import {
   calibrate,
@@ -978,7 +979,7 @@ const DIFF = {
         : []),
     ];
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const s = seriesView(v);
     const f = s.fit;
     const rows = [
@@ -1000,16 +1001,19 @@ const DIFF = {
         emphasis: true,
       },
       {
+        id: 'period',
         label: t('detW.d.row.period'),
         value: withUnit(num(f.period, 3), 'd'),
         emphasis: true,
       },
       {
+        id: 'amplitude',
         label: t('detW.d.row.amplitude'),
         value: `${num(f.amplitude, 3)} ± ${num(f.sigmaAmplitude, 2)} mag`,
         emphasis: true,
       },
       {
+        id: 'chi2',
         label: t('detW.d.row.chi2'),
         value: num(f.chi2 / f.dof, 3),
       },
@@ -1030,7 +1034,7 @@ const DIFF = {
         }
       );
     rows.push({ label: t('detW.d.row.how'), value: t('detW.d.value.how') });
-    return rows;
+    return unheld(spec, rows);
   },
 };
 

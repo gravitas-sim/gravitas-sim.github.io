@@ -25,6 +25,16 @@ const PLZ = (values = {}) => ({
   values: { host: 0, term: 1, metal: 0, dz: 0, view: 0, ...values },
 });
 
+/**
+ * The panel before the student has predicted which way metal moves a Cepheid: the cited
+ * coefficient, the two moduli, the shift between them and the distance ratio stay off the panel
+ * until `the-distance-twice`, the step that reads them.
+ */
+const PLZ_HELD = (values = {}) => ({
+  ...PLZ(values),
+  withhold: ['gamma', 'muWithout', 'muWith', 'shift', 'factor'],
+});
+
 export const THE_METALLICITY_TERM = {
   id: 'the-metallicity-term',
   thumbnail: 'images/investigations/the-metallicity-term.webp',
@@ -64,7 +74,7 @@ export const THE_METALLICITY_TERM = {
              the coefficient of Riess et al. 2022 and the average [O/H] they give for each galaxy&rsquo;s Cepheids.
              Neither was measured here; both are cited, and each has an error that the panel carries. The Cepheids are authentic. The relation and the galaxy&rsquo;s
              Cepheids are drawn; the readout holds the distances.`,
-      tool: PLZ(),
+      tool: PLZ_HELD({ term: 0 }),
     },
     {
       sid: 'which-way-does-metal-go',
@@ -86,7 +96,7 @@ export const THE_METALLICITY_TERM = {
       ],
       because:
         'A little brighter. The coefficient is negative, so a larger [O/H] gives a smaller magnitude, which is a brighter star: &minus;0.217 mag per dex times a galaxy 0.2 dex richer is &minus;0.04 mag. A galaxy that is richer than the one the law was calibrated in has Cepheids that are brighter than that law says, so if you leave the term out you take them for nearer than they are. It is not dust: the Wesenheit magnitude already removes that. The next step measures it.',
-      tool: PLZ({ term: 0 }),
+      tool: PLZ_HELD({ term: 0 }),
     },
     {
       sid: 'the-distance-twice',

@@ -41,6 +41,8 @@ import {
   palette,
   TYPE,
   typeAt,
+  holds,
+  unheld,
 } from './widgetCanvas.js';
 import {
   DEFAULT_GAPS,
@@ -652,7 +654,7 @@ const foldPeriod = f => (f.rot.status === 'ok' ? f.rot.periodHours : null);
 const phaseOf = (ts, P) => Array.from(ts, x => (((x - ts[0]) * 24) / P) % 1);
 
 /** What the spin canvas draws: the data, the periodogram, and the data folded at the rotation period (two turns). */
-function spinTable(v) {
+function spinTable(v, _ctx, spec) {
   const f = spinView(v);
   const [, spectrum, fold] = t('sbW.s.legend').split(' · ');
   const [time, mag] = t('sbW.s.axis.time').split(' · ');
@@ -676,7 +678,8 @@ function spinTable(v) {
       ],
     },
   ];
-  const P = foldPeriod(f);
+  // A step that withholds the fold lists none: the folded curve is the rotation period.
+  const P = holds(spec, 'fold') ? null : foldPeriod(f);
   if (P) {
     const ph = phaseOf(ts, P);
     out.push({
@@ -693,7 +696,7 @@ function spinTable(v) {
   return out;
 }
 
-function drawSpin(canvas, v) {
+function drawSpin(canvas, v, _ctx, spec) {
   const f = spinView(v);
   const colors = palette();
   const { ctx: g, w, h } = surface(canvas, responsiveHeight(360, 280));
@@ -763,7 +766,7 @@ function drawSpin(canvas, v) {
     else g.moveTo(x, y);
   });
   g.stroke();
-  const P = foldPeriod(f);
+  const P = holds(spec, 'fold') ? null : foldPeriod(f);
   g.fillStyle = colors.muted;
   g.textAlign = 'center';
   for (const hr of [3, 6, 12, 24])
@@ -883,7 +886,7 @@ const SPIN_CURVE = {
   ],
   draw: drawSpin,
   table: spinTable,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = spinView(v);
     const r = f.rot;
     const rows = [
@@ -929,6 +932,7 @@ const SPIN_CURVE = {
       return rows;
     }
     rows.push({
+      id: 'period',
       label: t('sbW.s.row.period'),
       value: t('sbW.s.value.period', {
         p:
@@ -960,6 +964,7 @@ const SPIN_CURVE = {
         }),
       });
     rows.push({
+      id: 'alternative',
       label: t('sbW.s.row.alternative'),
       value: t('sbW.s.value.alternative', {
         p: fix(r.alternative.periodHours, 2),
@@ -995,7 +1000,7 @@ const SPIN_CURVE = {
     }
     if (f.showTruth) rows.push(...truthRows(f));
     rows.push({ label: t('sbW.row.how'), value: t('sbW.s.value.how') });
-    return rows;
+    return unheld(spec, rows);
   },
 };
 

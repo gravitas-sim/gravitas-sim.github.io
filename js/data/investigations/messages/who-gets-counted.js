@@ -11,14 +11,14 @@ export default {
   urt35o: 'Pon «Límite de magnitud» en {0} y vuelve a leer las dos filas.',
   '1o09qmf':
     'Elige un límite de {0} a {1}, ponlo en el instrumento y trabaja con ese número.',
-  '1v30uup':
-    'Tus dos distancias coinciden con las filas. La estrella como el Sol puede estar muy lejos y aun así contarse; la enana roja, once veces menos lejos, solo si está cerca. Las enanas que cuenta un sondeo son las que resultan estar cerca.',
+  '1gxng0a':
+    'Tus dos distancias coinciden con el instrumento: con un límite de {0}, una estrella como el Sol se cuenta hasta {1} pc y una enana roja hasta {2} pc. La estrella como el Sol puede estar muy lejos y aun así contarse; la enana roja, once veces menos lejos, solo si está cerca. Las enanas que cuenta un sondeo son las que resultan estar cerca.',
   '1lv9dt2':
     'Una distancia tan grande significa que m − M no se dividió entre {0} antes de elevar {1} a ese valor. d = {2} pc × {3} elevado a ((límite − M) ÷ {4}).',
   '1csprg5':
     'La enana roja es la estrella más débil, así que se pierde a la distancia más corta: comprueba qué M corresponde a cada estrella.',
-  '5wiu0y':
-    'Comprueba la aritmética: d = {0} pc × {1} elevado a ((límite − M) ÷ {2}), con M = {3} para la estrella como el Sol y {4} para la enana roja, y compáralo con «Una estrella como el Sol se pierde más allá de» y «Una enana roja se pierde más allá de».',
+  '17m6fwq':
+    'Comprueba la aritmética: d = {0} pc × {1} elevado a ((límite − M) ÷ {2}), con M = {3} para la estrella como el Sol y {4} para la enana roja.',
   '10nanbh':
     'Una de las lecturas de estrellas contadas se tomó con un límite distinto del que nombra su etiqueta. Pon primero el límite y luego toma la lectura.',
   v3t6tq:

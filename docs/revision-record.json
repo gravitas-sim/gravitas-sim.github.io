@@ -4345,7 +4345,18 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "predict-the-center",
+          "title": "How dense is the center?",
+          "kind": "prediction"
+        },
+        {
+          "id": "weight-and-pressure",
+          "title": "Weight and pressure",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -4381,8 +4392,19 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["stars-as-scaled-copies"],
+      "setupChanged": [
+        {
+          "id": "predict-the-slope",
+          "title": "Will the models follow the scaling?",
+          "kind": "prediction"
+        },
+        {
+          "id": "stars-as-scaled-copies",
+          "title": "Stars as scaled copies",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -4727,8 +4749,19 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["two-stars-one-center"],
+      "setupChanged": [
+        {
+          "id": "two-stars-one-center",
+          "title": "Two stars, one center",
+          "kind": "read"
+        },
+        {
+          "id": "who-moves-faster",
+          "title": "Who moves faster?",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6062,8 +6095,18 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": ["one-maximum", "the-error-is-a-floor", "two-maxima-predict"],
+      "reworded": [
+        "a-flickering-point",
+        "one-maximum",
+        "the-error-is-a-floor",
+        "two-maxima-predict"
+      ],
       "setupChanged": [
+        {
+          "id": "a-flickering-point",
+          "title": "A flickering point of light",
+          "kind": "read"
+        },
         {
           "id": "ask-for-the-truth",
           "title": "Check against the truth",
@@ -6094,6 +6137,11 @@
           "id": "the-error-is-a-floor",
           "title": "The error is a floor",
           "kind": "measure"
+        },
+        {
+          "id": "two-maxima-predict",
+          "title": "From the light’s period to the rotation’s",
+          "kind": "prediction"
         }
       ],
       "movedInto": [],
@@ -7109,7 +7157,18 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "a-term-for-the-gas",
+          "title": "A term for the gas",
+          "kind": "read"
+        },
+        {
+          "id": "which-way-does-metal-go",
+          "title": "Which way does metal go",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7619,6 +7678,11 @@
           "kind": "read"
         },
         {
+          "id": "predict-the-line",
+          "title": "A straight line through six points",
+          "kind": "prediction"
+        },
+        {
           "id": "predict-the-mass",
           "title": "What do the data say about the mass?",
           "kind": "prediction"
@@ -7861,7 +7925,13 @@
         "the-period-in-hours",
         "where-the-wander-comes-from"
       ],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "predict-the-curve",
+          "title": "The variable against the comparison",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7956,6 +8026,16 @@
           "id": "fewer-epochs-wider",
           "title": "Fewer epochs, a wider bar",
           "kind": "question"
+        },
+        {
+          "id": "predict-a-straight-line",
+          "title": "Does a straight line describe the path?",
+          "kind": "prediction"
+        },
+        {
+          "id": "predict-the-shift",
+          "title": "Does a shift give a distance?",
+          "kind": "prediction"
         },
         {
           "id": "the-parallax",
@@ -8104,6 +8184,11 @@
       ],
       "setupChanged": [
         {
+          "id": "a-field-of-stars",
+          "title": "A frame, and no list yet",
+          "kind": "read"
+        },
+        {
           "id": "a-lower-threshold",
           "title": "A threshold of 3 sigma",
           "kind": "measure"
@@ -8122,6 +8207,11 @@
           "id": "one-magnitude",
           "title": "Added stars, found and missed",
           "kind": "measure"
+        },
+        {
+          "id": "predict-the-list",
+          "title": "What will the list hold?",
+          "kind": "prediction"
         },
         { "id": "the-curve", "title": "The curve", "kind": "measure" },
         {
@@ -8516,7 +8606,11 @@
         { "id": "the-average-star" },
         { "id": "volume-per-magnitude" }
       ],
-      "reworded": ["the-same-question-for-planets", "what-you-worked-out"],
+      "reworded": [
+        "a-survey-counts-what-it-sees",
+        "the-same-question-for-planets",
+        "what-you-worked-out"
+      ],
       "setupChanged": [
         {
           "id": "a-survey-counts-what-it-sees",
@@ -8572,9 +8666,21 @@
         "double-the-scatter",
         "formula-by-hand",
         "real-sample-malmquist",
+        "the-same-survey-by-distance",
         "what-you-worked-out"
       ],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "predict-the-shells",
+          "title": "Near and far",
+          "kind": "prediction"
+        },
+        {
+          "id": "the-same-survey-by-distance",
+          "title": "The same survey, by distance",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

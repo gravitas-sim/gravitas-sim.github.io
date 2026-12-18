@@ -22,6 +22,7 @@ import { EN_MASSES } from './i18n/en.masses.js';
 import { ES_MASSES } from './i18n/es.masses.js';
 import { fixed } from './format.js';
 import { chartHost, sized } from './plot/mount.js';
+import { holds } from './widgetCanvas.js';
 import { visualView, trueCurves } from './visualBinaryField.js';
 import { orbitCurve } from './measure/orbit-fit.js';
 import {
@@ -109,10 +110,11 @@ const MINIMUM = {
       t('masW.v.deg', { x: fixed(x, 0) })
     ),
   ],
-  draw(canvas, v) {
+  draw(canvas, v, _ctx, tool) {
     const m = minimumView(v);
     const series = [];
-    if (m.fit) {
+    // A prediction about which star swings farther draws the axes only: the curves are the answer.
+    if (m.fit && !holds(tool, 'rv')) {
       const run = solveView({ system: SYSTEMS.indexOf(m.system), lines: 2 });
       const f = run.folded;
       series.push({
@@ -167,7 +169,7 @@ const MINIMUM = {
     hostOf(canvas, t('masW.m.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, tool) {
     const m = minimumView(v);
     const rows = [];
     if (!m.fit)
@@ -192,6 +194,7 @@ const MINIMUM = {
       }),
     });
     rows.push({
+      id: 'K1',
       label: t('masW.row.K1'),
       value: t('masW.v.K', {
         v: fixed(val('K1').value, 2),
@@ -200,6 +203,7 @@ const MINIMUM = {
     });
     if (!single) {
       rows.push({
+        id: 'K2',
         label: t('masW.row.K2'),
         value: t('masW.v.K', {
           v: fixed(val('K2').value, 2),
@@ -207,6 +211,7 @@ const MINIMUM = {
         }),
       });
       rows.push({
+        id: 'q',
         label: t('masW.row.q'),
         value: t('masW.v.q', {
           v: f3(val('q').value),
@@ -214,6 +219,7 @@ const MINIMUM = {
         }),
       });
       rows.push({
+        id: 'asini',
         label: t('masW.row.asini'),
         value: t('masW.v.asini', {
           v: fixed(val('asini').value, 2),
@@ -221,6 +227,7 @@ const MINIMUM = {
         }),
       });
       rows.push({
+        id: 'min1',
         label: t('masW.row.min1'),
         value: t('masW.v.min', {
           v: f3(val('m1sin3i').value),
@@ -229,6 +236,7 @@ const MINIMUM = {
         emphasis: true,
       });
       rows.push({
+        id: 'min2',
         label: t('masW.row.min2'),
         value: t('masW.v.min', {
           v: f3(val('m2sin3i').value),
@@ -237,6 +245,7 @@ const MINIMUM = {
         emphasis: true,
       });
       rows.push({
+        id: 'atInc',
         label: t('masW.row.atInc'),
         value: t('masW.v.atInc', {
           i: fixed(m.inc, 0),
@@ -271,7 +280,7 @@ const MINIMUM = {
       label: t('masW.row.assumes'),
       value: t(single ? 'masW.a.sb1' : 'masW.a.min'),
     });
-    return rows;
+    return rows.filter(r => !holds(tool, r.id));
   },
 };
 

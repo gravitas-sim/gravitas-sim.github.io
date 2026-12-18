@@ -24,6 +24,15 @@ const MIN = (values = {}) => ({
   id: 'masses-minimum',
   values: { system: 0, inc: 90, ...values },
 });
+/**
+ * The minimum-mass panel before the student has predicted which star swings farther: the two
+ * velocity curves and every row that reads them off (K1, K2, the mass ratio, the masses) stay off
+ * the panel until `read-the-amplitudes`, the step that asks for them.
+ */
+const MIN_HELD = () => ({
+  ...MIN(),
+  withhold: ['rv', 'K1', 'K2', 'q', 'asini', 'min1', 'min2', 'atInc'],
+});
 /** The solution panel: system 0 is the F-star pair, lines 2 both velocity curves. */
 const SOLVE = (values = {}) => ({
   id: 'masses-solve',
@@ -71,14 +80,15 @@ export const WEIGHING_THE_STARS = {
       title: 'Two stars, one center',
       body: `Two stars circle the point between them that stays still, their
              <strong>center of mass</strong>. Each star&rsquo;s light is shifted by the
-             Doppler effect as it moves toward us and away: the curves in the panel are the
+             Doppler effect as it moves toward us and away: the panel draws the
              two stars&rsquo; velocities along our line of sight against the orbit&rsquo;s
              phase, from a double-lined spectrum, one measured velocity of each star at
-             every night. When star 1 is receding, star 2 is approaching.
+             every night, once you have made the prediction that comes next. When star 1 is
+             receding, star 2 is approaching.
              \n\nThe stars are a model, the data are synthetic and the panel says so.
              What the curves can and cannot tell about the stars&rsquo; masses is this
              investigation.`,
-      tool: MIN(),
+      tool: MIN_HELD(),
     },
     {
       sid: 'who-moves-faster',
@@ -100,7 +110,7 @@ export const WEIGHING_THE_STARS = {
       ],
       because:
         'The two stars circle their center of mass in the same time. The center is nearer the heavier star, so the heavier star travels the smaller circle and the lighter star the larger, which needs a larger speed. Put in numbers, the masses are inversely proportional to the velocity amplitudes: M1 K1 = M2 K2. The forces are equal and opposite and so are the momenta; the speeds are not equal, because the lighter star needs the larger speed for the same momentum.',
-      tool: MIN(),
+      tool: MIN_HELD(),
     },
     {
       sid: 'read-the-amplitudes',
@@ -745,7 +755,7 @@ export const WEIGHING_THE_STARS_ES = {
   steps: [
     {
       title: 'Dos estrellas, un centro',
-      body: 'Dos estrellas giran en torno al punto que queda quieto entre ellas, su <strong>centro de masas</strong>. La luz de cada estrella se desplaza por el efecto Doppler al acercarse y alejarse de nosotros: las curvas del panel son las velocidades de las dos estrellas a lo largo de la visual frente a la fase de la órbita, a partir de un espectro de dos líneas, con una velocidad medida de cada estrella cada noche. Cuando la estrella 1 se aleja, la 2 se acerca.\n\nLas estrellas son un modelo, los datos son sintéticos y el panel lo dice. Lo que las curvas pueden y no pueden decir de las masas es esta investigación.',
+      body: 'Dos estrellas giran en torno al punto que queda quieto entre ellas, su <strong>centro de masas</strong>. La luz de cada estrella se desplaza por el efecto Doppler al acercarse y alejarse de nosotros: el panel dibuja las velocidades de las dos estrellas a lo largo de la visual frente a la fase de la órbita, a partir de un espectro de dos líneas, con una velocidad medida de cada estrella cada noche, cuando hayas hecho la predicción que viene a continuación. Cuando la estrella 1 se aleja, la 2 se acerca.\n\nLas estrellas son un modelo, los datos son sintéticos y el panel lo dice. Lo que las curvas pueden y no pueden decir de las masas es esta investigación.',
     },
     {
       title: '¿Quién se mueve más deprisa?',

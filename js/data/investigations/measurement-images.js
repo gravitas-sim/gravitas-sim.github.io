@@ -117,7 +117,8 @@ export const HOW_FAR_IS_THAT_STAR = {
       hints: ['What else, besides distance, moves a star between two dates?'],
       because:
         'It cannot tell the two apart. Between two dates the star has moved by its own motion and by a different part of its yearly loop, and one pair of positions has no way to say how much is which. The tool labels such a result a shift under a fixed-motion assumption, and gives no parallax or distance for it.',
-      tool: SP({ fit: 0, n: 14 }),
+      // The tool labels a shift a fixed-motion assumption, which is the answer: held until `the-shift`.
+      tool: { ...SP({ fit: 0, n: 14 }), withhold: ['label'] },
     },
     {
       sid: 'the-shift',
@@ -175,7 +176,12 @@ export const HOW_FAR_IS_THAT_STAR = {
       ],
       because:
         'It will not. The loop is about fifteen times the 4 mas error of one position, so every position that is off the line is off it by a lot. A model that cannot make a loop cannot describe a star that makes one.',
-      tool: SP({ fit: 1, n: 14 }),
+      // Opens on the two-epoch shift, and keeps the fit's chi-square, its degrees of freedom, the
+      // chance and the verdict off the panel until `a-straight-line-fails` asks for them.
+      tool: {
+        ...SP({ fit: 1, n: 14 }, ['zero'], { fit: 0, n: 14 }),
+        withhold: ['chi2', 'dof', 'pValue', 'verdict'],
+      },
     },
     {
       sid: 'a-straight-line-fails',
@@ -761,6 +767,15 @@ const FSO = (values = {}, hide = [], start = null) => ({
   ...(hide.length ? { presets: false } : {}),
   ...(start ? { start } : {}),
 });
+/**
+ * The frame before the student has predicted what the list will hold: the count of listed
+ * sources, the flag count and the circles drawn around the listed sources stay off the panel until
+ * `how-many-sources`, the step that asks for them.
+ */
+const FSO_HELD = () => ({
+  ...FSO({}, ['sigma', 'truth']),
+  withhold: ['sources', 'flagged', 'marks'],
+});
 const FCO = (values = {}, hide = [], start = null) => ({
   id: 'field-completeness',
   values,
@@ -816,7 +831,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
              Magnitudes here are <em>instrumental</em>: minus 2.5 times the logarithm of the
              electrons a second, so a smaller number is a brighter star, and there is no zero
              point.`,
-      tool: FSO({}, ['sigma', 'truth']),
+      tool: FSO_HELD(),
     },
     {
       sid: 'predict-the-list',
@@ -837,7 +852,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
       hints: ['What does a faint star look like beside the noise of the sky?'],
       because:
         'The brighter stars, with the faintest ones missed: a star whose light is spread over a few pixels of sky noise may not stand out of it. The next steps show what a different threshold does.',
-      tool: FSO({}, ['sigma', 'truth']),
+      tool: FSO_HELD(),
     },
     {
       sid: 'how-many-sources',

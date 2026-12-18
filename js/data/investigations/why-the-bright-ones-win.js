@@ -10,6 +10,15 @@
 // =============================================================================
 
 const MM = (values = {}) => ({ id: 'malmquist', values });
+/**
+ * Before the student has predicted how the bias changes with distance: the bias of each shell,
+ * the bars that draw it and the two means and the overall bias it is made of stay off the panel
+ * until `measure-the-shells`, the step that reads them.
+ */
+const MMH = (values = {}) => ({
+  ...MM(values),
+  withhold: ['shells', 'meanCounted', 'bias'],
+});
 
 const WHY_THE_BRIGHT_ONES_WIN = {
   id: 'why-the-bright-ones-win',
@@ -49,8 +58,9 @@ const WHY_THE_BRIGHT_ONES_WIN = {
              (Malmquist, 1920 and 1936): in a magnitude-limited sample, the
              average star is brighter than the average star there is. Read it
              as magnitudes; a larger number means the counted stars are
-             brighter by that much.`,
-      tool: MM({ limit: 16, lf: 0, snr: 5 }),
+             brighter by that much. The panel shows it for each shell once you have
+             made the prediction that comes next.`,
+      tool: MMH({ limit: 16, lf: 0, snr: 5 }),
     },
     {
       sid: 'predict-the-shells',
@@ -73,7 +83,7 @@ const WHY_THE_BRIGHT_ONES_WIN = {
       ],
       because:
         'Larger. The limit is one apparent magnitude, but a star far away needs a greater intrinsic brightness to reach it. So the farther the shell, the more only the brightest of its stars are counted and the larger the bias.',
-      tool: MM({ limit: 16, lf: 0, snr: 5 }),
+      tool: MMH({ limit: 16, lf: 0, snr: 5 }),
     },
     {
       sid: 'measure-the-shells',
