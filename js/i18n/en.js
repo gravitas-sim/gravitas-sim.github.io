@@ -1009,7 +1009,7 @@ export const EN = {
   'scenario.black-hole-lab.title':
     'Black Hole Lab: a ten solar mass hole, and four things orbiting it',
   'scenario.black-hole-lab.summary':
-    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Gravity a long way from a black hole is the same gravity as anywhere else, and an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, its average density on that scale, its Hawking temperature and how long it has left. The drawn hole is only a marker, about 800,000 times its horizon: read the horizon from the readout, not the picture.',
+    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Gravity a long way from a black hole is the same gravity as anywhere else, and an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, average density, Hawking temperature and remaining life. The drawn hole is a marker about 800,000 times its horizon: read the horizon from the readout.',
   'scenario.habitable-zone-lab.title':
     'Habitable Zone Lab: the inner Solar System, with the zone drawn',
   'scenario.habitable-zone-lab.summary':
