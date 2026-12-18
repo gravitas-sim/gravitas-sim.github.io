@@ -939,7 +939,7 @@ label it `approximation`, so the table keeps saying which is which.
 
 ## Reference cases
 
-The 442 checks above build their own worlds and step them at one fixed step.
+The <!--fact:physicsChecks-->517<!--/fact--> checks above build their own worlds and step them at one fixed step.
 None loads a scenario a visitor can open and steps it the way the page does.
 The page takes its step from the frame: `frameAdvance` (`js/timestep.js`) turns
 the frame's seconds, clamped to 0.05 s, into simulated time scaled by
@@ -989,7 +989,7 @@ later decision about the step takes its candidate steps from that table.
 
 The recorded results, the failing cases with their numbers, and the step study
 are in `tests/fixtures/reference-cases/record.json`, and
-`tests/referenceCases.test.js` requires each as recorded. The 442 checks and the
+`tests/referenceCases.test.js` requires each as recorded. The <!--fact:physicsChecks-->517<!--/fact--> checks and the
 count printed in several files do not move: these cases are a separate record,
 not a group of `npm run validate:physics`.
 

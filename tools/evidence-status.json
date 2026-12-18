@@ -29,10 +29,23 @@
     "files": [
       "README.md",
       "ADOPTER_GUIDE.md",
-      "CHANGELOG.md"
+      "CHANGELOG.md",
+      "ACCESSIBILITY.md",
+      "ACCESSIBILITY_CONFORMANCE.md",
+      "library/library.json",
+      "library/README.md"
+    ],
+    "directories": [
+      {
+        "dir": "teaching",
+        "extension": ".html"
+      }
     ],
     "section": {
-      "CHANGELOG.md": "## [2.0.0]"
+      "CHANGELOG.md": [
+        "## [Unreleased]",
+        "## [2.0.0]"
+      ]
     },
     "patterns": [
       "learning gain",
@@ -162,6 +175,10 @@
         {
           "file": "CHANGELOG.md",
           "text": "No learning gain has been measured."
+        },
+        {
+          "file": "teaching/adopt/index.html",
+          "text": "it makes no claim about what students gain from it."
         }
       ]
     },
@@ -189,6 +206,14 @@
         {
           "file": "CHANGELOG.md",
           "text": "The assessment is project-developed and unvalidated"
+        },
+        {
+          "file": "teaching/adopt/index.html",
+          "text": "They are project-developed and unvalidated, and the kit says so."
+        },
+        {
+          "file": "teaching/index.html",
+          "text": ">. They are project-developed and unvalidated, and the page says so on"
         }
       ]
     },
@@ -208,6 +233,10 @@
         {
           "file": "CHANGELOG.md",
           "text": "Spanish has not been read by a fluent reader."
+        },
+        {
+          "file": "ACCESSIBILITY.md",
+          "text": "the Spanish has not been read by a fluent speaker."
         }
       ]
     },
@@ -246,6 +275,26 @@
         {
           "file": "CHANGELOG.md",
           "text": "Accessibility targets WCAG 2.2 AA with automated checks; it is not a claim of"
+        },
+        {
+          "file": "ACCESSIBILITY.md",
+          "text": "The scoped conformance report, a status for each WCAG 2.1 and 2.2 A and AA criterion with the method behind it, is [ACCESSIBILITY_CONFORMANCE.md]"
+        },
+        {
+          "file": "ACCESSIBILITY.md",
+          "text": "the five questions the conformance report still answered \"partially\": is each"
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "# Accessibility conformance report"
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "Do not edit by hand; change the source files. -->"
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "Edit tools/conformance/criteria.json (a status and its remarks) or product.json, then run"
         }
       ]
     },
@@ -269,6 +318,30 @@
         {
           "file": "ADOPTER_GUIDE.md",
           "text": "It is our own evaluation, not an external audit; no assistive-technology user has validated it"
+        },
+        {
+          "file": "ACCESSIBILITY.md",
+          "text": "No PDF/UA validator has been run on the tagged PDFs, so their conformance is not claimed"
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "It is not an external audit, and no assistive-technology user has validated it"
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "the student reports are tagged but unvalidated."
+        },
+        {
+          "file": "ACCESSIBILITY_CONFORMANCE.md",
+          "text": "No PDF/UA validator has been run on them, so their conformance is not claimed."
+        },
+        {
+          "file": "teaching/index.html",
+          "text": "ACCESSIBILITY_CONFORMANCE.md\">accessibility conformance report</a>"
+        },
+        {
+          "file": "teaching/index.html",
+          "text": "ACCESSIBILITY_CONFORMANCE.md\">informe de conformidad de accesibilidad</a>"
         }
       ]
     },
@@ -288,6 +361,10 @@
         {
           "file": "ACCESSIBILITY.md",
           "text": "No blind or low-vision user has validated the descriptions or the series sound."
+        },
+        {
+          "file": "ACCESSIBILITY.md",
+          "text": "No claim is made anywhere in this project that a blind student"
         }
       ]
     },
