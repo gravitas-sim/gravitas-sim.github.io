@@ -1263,6 +1263,27 @@
     background: var(--text-primary);
   }
 
+  /* The word for it, under the icon: the controls (Load Scenario among them)
+     are in this menu, and an icon beside a "Menu" button does not say so. Shut
+     while the menu is open, when the rail's first row sits where it hangs. */
+  .mobile-menu-toggle .mobile-menu-label {
+    position: absolute;
+    top: calc(100% + var(--space-1));
+    right: 0;
+    padding: 1px var(--space-2);
+    font-size: var(--text-2xs);
+    line-height: 1.4;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    background: color-mix(in srgb, var(--surface-1) 90%, transparent);
+    border-radius: var(--radius-sm);
+    pointer-events: none;
+  }
+
+  .mobile-menu-toggle.active .mobile-menu-label {
+    display: none;
+  }
+
   .mobile-menu-toggle.active .hamburger:nth-child(1) {
     transform: translateY(7px) rotate(45deg);
   }

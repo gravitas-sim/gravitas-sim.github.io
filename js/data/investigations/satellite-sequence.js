@@ -286,11 +286,12 @@ const TM = (values = {}, hide = [], start) => ({
   hide,
   ...(start && { start }),
 });
-const TH = (values = {}, hide = [], start) => ({
+const TH = (values = {}, hide = [], start, more = {}) => ({
   id: 'tides-heating',
   values,
   hide,
   ...(start && { start }),
+  ...more,
 });
 
 // -----------------------------------------------------------------------------
@@ -449,7 +450,7 @@ export const TIDES_THAT_MOVE_THE_MOON = {
           return {
             level: 'ok',
             message:
-              '414.6 thousand km, 65 Earth radii, and a day of 29.5 hours. The Moon is a tenth farther and the day a fifth longer in a billion years.',
+              '414.6 thousand km, 65 Earth radii, and a day of 29.5 hours. In a billion years the Moon is about 8 percent farther and the day about 23 percent longer.',
           };
         }
         return {
@@ -657,11 +658,13 @@ export const IOS_FIRE = {
             'Leave k2 and Q as the instrument opens, change only the eccentricity, and take the Heating at 0.0041 and then at twice that.',
         };
       },
-      tool: TH({ k2: 0.8, Q: 250, e: 0.0041 }, [], {
-        k2: 0.8,
-        Q: 250,
-        e: 0.001,
-      }),
+      // The ratio that fits the observed heat is what find-the-interiors asks for, so no row prints it yet.
+      tool: TH(
+        { k2: 0.8, Q: 250, e: 0.0041 },
+        [],
+        { k2: 0.8, Q: 250, e: 0.001 },
+        { withhold: ['need'] }
+      ),
     },
     {
       sid: 'what-doubling-did',
@@ -736,7 +739,10 @@ export const IOS_FIRE = {
             'Two different interiors, with different k2 and Q, both give the observed heat. The heating depends on k2 divided by Q, so the observed heat fixes that ratio and not the two numbers: it cannot tell these interiors apart.',
         };
       },
-      tool: TH({ k2: 0.8, Q: 250, e: 0.0041 }),
+      // The row for the k2/Q the observed heat needs would hand over the search; how-far-from-the-maximum is where it is read.
+      tool: TH({ k2: 0.8, Q: 250, e: 0.0041 }, [], undefined, {
+        withhold: ['need'],
+      }),
     },
     {
       sid: 'two-interiors-one-heat',
@@ -764,7 +770,7 @@ export const IOS_FIRE = {
              interior with the same ratio fits it: the formula gives a bound, not a prediction.
              What it leaves out is the interior itself, where a partly molten layer changes how
              Io flexes. A measurement that depends on k2 alone would separate the
-             possibilities, and the deeper steps ask which.`,
+             possibilities.`,
     },
   ],
 };

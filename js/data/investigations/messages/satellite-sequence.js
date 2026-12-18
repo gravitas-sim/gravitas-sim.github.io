@@ -21,8 +21,8 @@ export default {
     'Con Q = {0} el alejamiento se acerca al medido tanto como permite el deslizador, y la misma Q da un día que se alarga unos {1} ms por siglo, cerca del registro de los eclipses antiguos. La Q se eligió para ajustar el presente: es un parámetro ajustado, no una medida de los océanos.',
   dboecu:
     'Toma el alargamiento del día de la fila «Alargamiento del día ahora», con la Q que hallaste y el tiempo en {0}.',
-  q1asr3:
-    '{0} mil km, {1} radios terrestres, y un día de {2} horas. Dentro de mil millones de años la Luna está una décima parte más lejos y el día una quinta parte más largo.',
+  uc4ggl:
+    '{0} mil km, {1} radios terrestres, y un día de {2} horas. Dentro de mil millones de años la Luna está un {3} por ciento más lejos y el día un {4} por ciento más largo.',
   '1csicb1':
     'Mantén k{0} = {1} y la Q que hallaste, pon el tiempo en {2}, y lee la distancia y el día.',
   izdcux:

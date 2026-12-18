@@ -4080,8 +4080,14 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["light-by-wavelength"],
+      "setupChanged": [
+        {
+          "id": "predict-the-shift",
+          "title": "Predict the shift",
+          "kind": "prediction"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -4372,7 +4378,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["compare-young-and-old"],
       "setupChanged": [],
       "movedInto": ["a-stars-life-in-numbers"],
       "activities": []
@@ -4401,7 +4407,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["half-the-mass"],
       "setupChanged": [
         {
           "id": "predict-the-center",
@@ -6063,7 +6069,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["moon-locking-time"],
       "setupChanged": [],
       "movedInto": [],
       "activities": []
@@ -6108,8 +6114,19 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["what-heat-is"],
+      "setupChanged": [
+        {
+          "id": "find-the-interiors",
+          "title": "Interiors that match the heat",
+          "kind": "measure"
+        },
+        {
+          "id": "heating-at-two-eccentricities",
+          "title": "Heating at Io’s eccentricity, and at twice it",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7090,6 +7107,11 @@
           "kind": "prediction"
         },
         {
+          "id": "the-speed-spread",
+          "title": "The speed spread of a lens",
+          "kind": "question"
+        },
+        {
           "id": "weigh-the-lens",
           "title": "Weigh a galaxy with its ring",
           "kind": "measure"
@@ -7204,7 +7226,12 @@
           "title": "How bright does it get?",
           "kind": "prediction"
         },
-        { "id": "the-peak", "title": "The peak", "kind": "measure" }
+        { "id": "the-peak", "title": "The peak", "kind": "measure" },
+        {
+          "id": "the-peak-by-hand",
+          "title": "The peak by hand",
+          "kind": "question"
+        }
       ],
       "movedInto": [],
       "activities": []
@@ -7540,6 +7567,16 @@
           "id": "a-candle-and-its-distance",
           "title": "A candle and its distance",
           "kind": "read"
+        },
+        {
+          "id": "the-degeneracy",
+          "title": "Why the supernovae alone cannot say",
+          "kind": "question"
+        },
+        {
+          "id": "the-distance-factor",
+          "title": "The distance factor",
+          "kind": "question"
         },
         { "id": "the-sample", "title": "The sample", "kind": "measure" }
       ],
@@ -9018,7 +9055,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": ["a-survey-that-fades"],
+      "reworded": ["a-survey-that-fades", "what-the-bootstrap-says"],
       "setupChanged": [
         {
           "id": "a-survey-that-fades",

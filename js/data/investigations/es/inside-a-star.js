@@ -42,7 +42,7 @@ export default {
     },
     {
       title: 'Dónde está la masa',
-      body: `El punto de la curva gris marca el radio que contiene la mitad de la masa de la estrella. Léelo, como fracción del radio de la estrella, y lee cuántas veces es más denso el centro que la media.`,
+      body: `Con <em>n</em> = 3, una masa solar y un radio solar, el punto de la curva gris marca el radio que contiene la mitad de la masa de la estrella. Léelo, como fracción del radio de la estrella, y lee cuántas veces es más denso el centro que la media.`,
       fields: [
         { label: 'Radio que contiene la mitad de la masa' },
         { label: 'Densidad central ÷ densidad media' },

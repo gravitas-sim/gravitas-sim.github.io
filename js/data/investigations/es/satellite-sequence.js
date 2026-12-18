@@ -227,7 +227,7 @@ export const IOS_FIRE = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'La órbita de Ío se habría vuelto circular hace mucho, y el calentamiento se habría detenido, si Europa y Ganímedes no siguieran tirando de ella en una [[resonance|resonancia]]. El calor fija solo k2 dividido entre <em>Q</em>, así que cualquier interior con el mismo cociente lo cumple: la fórmula da una cota, no una predicción. Lo que deja fuera es el propio interior, donde una capa parcialmente fundida cambia cómo se flexiona Ío. Una medida que dependa solo de k2 separaría las posibilidades, y los pasos más profundos preguntan cuál.',
+      body: 'La órbita de Ío se habría vuelto circular hace mucho, y el calentamiento se habría detenido, si Europa y Ganímedes no siguieran tirando de ella en una [[resonance|resonancia]]. El calor fija solo k2 dividido entre <em>Q</em>, así que cualquier interior con el mismo cociente lo cumple: la fórmula da una cota, no una predicción. Lo que deja fuera es el propio interior, donde una capa parcialmente fundida cambia cómo se flexiona Ío. Una medida que dependa solo de k2 separaría las posibilidades.',
     },
   ],
 };
