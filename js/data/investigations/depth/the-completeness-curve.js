@@ -135,8 +135,9 @@ export default {
       title: 'What a bootstrap can say',
       body: `The analysis lab’s bootstrap resamples the counted stars with
              replacement and recomputes the corrected luminosity function each
-             time, giving an interval for each bin. For the faintest bin the
-             interval is wide; for the middle bins it is narrow.`,
+             time, giving an interval for each bin. This investigation has no
+             control for it, so what follows is a stated result of the lab: for the faintest bin the interval is wide;
+             for the middle bins it is narrow.`,
       prompt: 'What does the bootstrap interval measure?',
       options: [
         'How much the corrected value would change with a different draw of stars from the same survey; it does not include the bias of the selection or of the magnitudes',

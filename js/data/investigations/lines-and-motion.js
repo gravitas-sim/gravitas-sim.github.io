@@ -59,8 +59,7 @@ const LINES_AND_MOTION = {
              real star, from the Sloan Digital Sky Survey. The short ticks along
              the top are the line list: where a laboratory finds each line when
              the source is at rest. The list under the plot names the deepest
-             dips. The three stars on the canvas are placeholders; the light is
-             in the viewer.`,
+             dips.`,
       tool: SP({ src: 0, view: 0 }),
     },
     {
@@ -78,7 +77,7 @@ const LINES_AND_MOTION = {
         {
           id: 'calcium-for-deep',
           option: 1,
-          say: 'Calcium’s deepest line is at 3,934 Å, in the violet. Compare each wavelength in the list with the name beside it.',
+          say: 'Calcium’s deepest line is at 3,935 Å, in the violet. Compare each wavelength in the list with the name beside it.',
         },
       ],
       hints: [
@@ -130,7 +129,7 @@ const LINES_AND_MOTION = {
       ],
       because:
         'At longer wavelengths: a redshift. A source moving away stretches the waves, and a source moving toward us squeezes them to shorter wavelengths. The next step measures both.',
-      tool: SP({ src: 4, view: 1, line: 0 }),
+      tool: SP({ src: 4, view: 0, line: 0 }),
     },
     {
       sid: 'measure-one-shift',

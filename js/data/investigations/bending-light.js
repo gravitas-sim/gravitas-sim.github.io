@@ -69,7 +69,7 @@ const BENDING_LIGHT = {
       type: 'read',
       title: 'A mass turns a ray of light',
       body: `General relativity says that mass curves space, and a ray of light follows the curve: passing a mass, it is turned toward it. The question for this investigation is how far, and what the answer depends on. \n\nThe instrument models one ray of light passing one point mass. It plots the bending against the closest approach on logarithmic axes: the gray line is the Sun, the colored line is the mass you choose, and the dot is the ray. You will predict how the bending changes when you move the ray or change the mass, then measure it, and finish by finding where the model stops being true.`,
-      tool: LB(AWAY),
+      tool: LB(AWAY, { withhold: ['formula'] }),
     },
     {
       sid: 'the-suns-limb',
@@ -92,7 +92,11 @@ const BENDING_LIGHT = {
           ],
         },
       ],
-      tool: LB(AWAY, { ...OWN, rows: ['mass', 'impact', 'alpha', 'newton'] }),
+      tool: LB(AWAY, {
+        ...OWN,
+        rows: ['mass', 'impact', 'alpha', 'newton'],
+        withhold: ['formula'],
+      }),
       validate: (v, _ctx, how) => {
         if (!Number.isFinite(v.alpha)) return null;
         if (Math.abs(v.alpha - 1.75) <= 0.02) {
@@ -181,7 +185,7 @@ const BENDING_LIGHT = {
       ],
       tool: LB(
         { logM: 0, logB: 0 },
-        { ...OWN, rows: ['mass', 'impact', 'alpha'] }
+        { ...OWN, rows: ['mass', 'impact', 'alpha'], withhold: ['formula'] }
       ),
       validate: v => {
         if (!Number.isFinite(v.alpha)) return null;
