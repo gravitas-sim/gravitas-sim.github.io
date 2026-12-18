@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15910<!--/fact--> strings, and
+of <!--fact:uiStrings-->15911<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -368,10 +368,10 @@ It reports what the browser downloads at start-up separately from what is deferr
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| CSS                    | <!--fact:buildCss-->222<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->560<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
+| CSS                    | <!--fact:buildCss-->223<!--/fact--> KB                 | 1                                             |
+| JavaScript at start-up | <!--fact:buildStartupJs-->562<!--/fact--> KB           | <!--fact:buildStartupFiles-->58<!--/fact-->   |
 | JavaScript on demand   | <!--fact:buildDeferredJs-->10318<!--/fact--> KB         | <!--fact:buildDeferredChunks-->1048<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->783<!--/fact--> KB** |                                               |
+| **Initial download**   | **<!--fact:buildInitialDownload-->784<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
