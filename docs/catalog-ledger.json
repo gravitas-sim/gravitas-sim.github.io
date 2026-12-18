@@ -999,7 +999,7 @@
       "hash": "c2ce951d9c79687eb299d471c6b7124a35dc1217fff9710c7fede27ffba2acd7",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson and its Spanish at HEAD, the instrument, the record and the #944 to #1041 diffs; changed Q3 to the fit figures now printed, the reason to name the landings, and the-truth-of-the-event, which is not last. Three defects listed."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 10 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Instrument drew 325 colours at the opening and at predict-the-peak (before the prediction). Opening step seen: one cyan light curve (flux 1 to 2.2 over -60 to 60 days) on labelled axes, a readout of crossing time 16.6 d and peak 2.183, and one Mass slider at 0.300 Msun; the step text runs past the panel and scrolls. Earlier read, kept: Read the lesson and its Spanish at HEAD, the instrument, the record and the #944 to #1041 diffs; changed Q3 to the fit figures now printed, the reason to name the landings, and the-truth-of-the-event, which is not last. Three defects listed."
       }
     },
     {
@@ -1578,7 +1578,7 @@
       "hash": "5a73f35de87080945fa9e88e2e362673ea3ba710ff0e2b32211a09f3e661e11e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson and its Spanish at HEAD, the instrument, the record and the #944, #1007 and #1041 diffs; corrected Q2 (predictions now hide their controls), Q4, L2, L3, L5, the reason and five step notes with their landings. Three defects listed."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 11 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Instrument drew 384 colours at the opening and at the-suns-limb and 177 at predict-the-far-ray (before the prediction). Opening step seen: a cyan line sloping down across log axes beside a grey Sun line, one orange dot at 31.6 Msun and 1,000 Rsun, readout bending 0.0554 arcsec and \"Yes: more than 10 Schwarzschild radii out\", one Mass slider. Earlier read, kept: Read the lesson and its Spanish at HEAD, the instrument, the record and the #944, #1007 and #1041 diffs; corrected Q2 (predictions now hide their controls), Q4, L2, L3, L5, the reason and five step notes with their landings. Three defects listed."
       }
     },
     {
@@ -2817,7 +2817,7 @@
       "hash": "b1eef3904eb61d38cfb614fe16d5e092553df2c4c1c9f097fbc823969f82745b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson and its Spanish at HEAD, the instrument, the record and the #944, #1032 and #1041 diffs; corrected Q4 (the readings find-the-lens now refuses; no lens is named), L3 scope, the reason with its landings, and four step notes. Three defects listed."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 10 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Instrument drew 238 colours at the opening and 120 at predict-the-ring (before the prediction). Opening step seen: a cyan Einstein ring around an orange dot on a black plane at 0.638 arcsec, with a long readout whose last rows (What is left out) run under the bottom dock at 900 px. Earlier read, kept: Read the lesson and its Spanish at HEAD, the instrument, the record and the #944, #1032 and #1041 diffs; corrected Q4 (the readings find-the-lens now refuses; no lens is named), L3 scope, the reason with its landings, and four step notes. Three defects listed."
       }
     },
     {
@@ -4609,7 +4609,7 @@
       "hash": "81f4ff60d9e44d1088d3e06959084d2a9e2ab0e7d2b795999396f591b3cdd7c7",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in occurrence-sequence.js (HOW_MANY_EARTHS_ES and its deeper steps): every changed Spanish line is the spelling período to periodo; 0,5 to 1, 8 to 16, 128 to 256, 36 por ciento, 0,224, 0,98 and 1,6 unchanged; the English diff is chart-host code in occurrenceWidgets.js. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 7 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Instrument drew 10 distinct colours at the opening and at what-is-easy-prediction (before the prediction). Opening step seen: five coloured recovery curves (red, orange, green, blue, purple) falling with period and one grey This bin dot, readout 85 percent efficiency and 81.8 listed per planet per star, one Planet radius bin slider at 1.0 to 2.0. Earlier read, kept: Read #1007 in occurrence-sequence.js (HOW_MANY_EARTHS_ES and its deeper steps): every changed Spanish line is the spelling período to periodo; 0,5 to 1, 8 to 16, 128 to 256, 36 por ciento, 0,224, 0,98 and 1,6 unchanged; the English diff is chart-host code in occurrenceWidgets.js. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
       }
     },
     {
@@ -4989,7 +4989,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #686 to #1050 for the three Io's Fire files, both Spanish files, tidesWidgets.js, the record and register rows. Fixed Q1 (new short answer), Q5 (deeper steps are calculations), L4 (observed range on the instrument), step_revisions (two steps missing), reason, depth_guidance."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 7 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Steps 1 and 2 (before the prediction) declare no instrument; the scene drew 367 colours at the opening and 366 at double-predict (Jupiter and four moons with mass labels on a star field). Opening step seen: that scene with the Scenario rail open, four object tiles (Io, Europa, Ganymede, Callisto) in the panel, and the Body sizes not to scale caption clipped by the panel edge. The instrument first appears at heating-at-two-eccentricities and was walked there. Earlier read, kept: Read #686 to #1050 for the three Io's Fire files, both Spanish files, tidesWidgets.js, the record and register rows. Fixed Q1 (new short answer), Q5 (deeper steps are calculations), L4 (observed range on the instrument), step_revisions (two steps missing), reason, depth_guidance."
       }
     },
     {
@@ -11543,7 +11543,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #686 to #1050 for the lesson, its deeper steps and both Spanish files, tidesWidgets.js, the record, the acceptance file and register D-R4-331-02, D-R4-432-01. Fixed Q2 (the step does not mention whole numbers), Q3 (3.82 is in the step body; units), Q5 (locking time is arithmetic), a missing step revision, reason."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 6 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. The plot drew at the opening and at match-the-recession; forward-predict declares no instrument and shows a bare star field with the note that Reset is off. Opening step seen: axes of -1 to 1 Gyr by 58 to 63 Earth radii with one orange now dot at about 60.3 and no blue line (at 0 Gyr the orbit line is one point under the dot), readout 1.12 cm/yr against 3.82 measured, k2 slider only; Q and Time appear at the next step. Earlier read, kept: Read #686 to #1050 for the lesson, its deeper steps and both Spanish files, tidesWidgets.js, the record, the acceptance file and register D-R4-331-02, D-R4-432-01. Fixed Q2 (the step does not mention whole numbers), Q3 (3.82 is in the step body; units), Q5 (locking time is arithmetic), a missing step revision, reason."
       }
     },
     {
@@ -13098,7 +13098,7 @@
       "hash": "692ae8c19c96a8fa617e722a140fb9bd822406369bbaff144a5c97652a8cda4e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of the retired-maps and held-leftovers change to the files this lesson shares (gaia-sequence.js): the retired map of How Far, and How Sure? moved from its deeper-steps entry to the lesson, with the same id, successor, release and text in both languages. No step, answer or text of this lesson changed."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 9 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Plot drew blue member and grey other-star dots at the opening and at commit-to-a-cut (before the prediction); nothing orange yet because no cut is set. Opening step seen: the NGC 2420 colour-magnitude diagram with a blue main-sequence track and grey scatter, 993 of 993 stars kept, a long readout whose last rows run under the bottom dock and a toast at 900 px. Earlier read, kept: Read the diff of the retired-maps and held-leftovers change to the files this lesson shares (gaia-sequence.js): the retired map of How Far, and How Sure? moved from its deeper-steps entry to the lesson, with the same id, successor, release and text in both languages. No step, answer or text of this lesson changed."
       }
     },
     {
