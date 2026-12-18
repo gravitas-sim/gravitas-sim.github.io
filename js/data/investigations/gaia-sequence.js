@@ -69,6 +69,16 @@ export const HOW_FAR_AND_HOW_SURE = {
   // The panel is the subject: no staged star sits behind it.
   canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
+  retired: {
+    'where-the-threshold-falls': {
+      to: 'find-the-error-that-ends-the-distance',
+      release: '3.1',
+      was: {
+        en: 'Choose, from four options, the error at which a parallax of 0.40 mas stops supporting a point distance.',
+        es: 'Elegir, entre cuatro opciones, el error con el que un paralaje de 0,40 mas deja de apoyar una distancia puntual.',
+      },
+    },
+  },
   objectives: [
     'Turn a parallax and its error into a distance with an interval, and say why the interval is not symmetric',
     'Say when a parallax supports a distance and when it supports only a lower limit or nothing, using the corrected parallax over its error',
@@ -284,16 +294,6 @@ export const HOW_FAR_AND_HOW_SURE = {
 
 export const HOW_FAR_AND_HOW_SURE_DEEPER = {
   id: 'how-far-and-how-sure',
-  retired: {
-    'where-the-threshold-falls': {
-      to: 'find-the-error-that-ends-the-distance',
-      release: '3.1',
-      was: {
-        en: 'Choose, from four options, the error at which a parallax of 0.40 mas stops supporting a point distance.',
-        es: 'Elegir, entre cuatro opciones, el error con el que un paralaje de 0,40 mas deja de apoyar una distancia puntual.',
-      },
-    },
-  },
   steps: [
     {
       sid: 'the-relative-error',
