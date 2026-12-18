@@ -6,11 +6,6 @@
 // rather than a piece of the simulation. The card paragraph is not here; it is
 // written once in summaries.js (and summaries.es.js).
 //
-// Every step carries a `sid`: an opaque, stable id that student progress is
-// keyed by. Reword a step, move it, translate it - but never change its sid, or
-// every answer already saved against it is orphaned. See
-// js/investigations/progressSchema.js.
-//
 // The instrument is the Light Lab's Kirchhoff demonstrator (js/lightWidgets.js):
 // a blackbody, a uniform cloud of hydrogen and a detector, by the equation of
 // transfer (js/light/model.js, kirchhoffIntensity). The only number the core
@@ -19,11 +14,7 @@
 // (tools/authoring/lightModels.mjs).
 // =============================================================================
 
-const KF = (values = {}, start = null) => ({
-  id: 'kirchhoff',
-  values,
-  ...(start ? { start } : {}),
-});
+const KF = (values = {}) => ({ id: 'kirchhoff', values });
 const SP = (values = {}) => ({ id: 'spectrum-viewer', values });
 
 const WHAT_A_SPECTRUM_IS_MADE_OF = {
@@ -273,12 +264,10 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
       hints: ['The gas is the same; what has changed is what is behind it.'],
       because:
         'Bright lines, at the wavelengths of the Sun’s dark lines. Seen against the bright surface the layer absorbs; seen alone against the dark sky it glows. It was first recorded this way in 1870, and it showed that the same atoms make both.',
-      // The readout of the cloud alone says what the detector sees, which is the answer: the step
-      // opens on the source alone, and the student may set the cloud alone to test an answer.
-      tool: KF(
-        { mode: 1, Tc: 6000, tau: 3, view: 0 },
-        { mode: 2, Tc: 6000, tau: 3, view: 0 }
-      ),
+      tool: {
+        ...KF({ mode: 1, Tc: 6000, tau: 3, view: 0 }),
+        start: { mode: 2, Tc: 6000, tau: 3, view: 0 },
+      },
     },
     {
       sid: 'what-you-worked-out',

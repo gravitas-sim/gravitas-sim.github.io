@@ -11,12 +11,6 @@ const DIFF = (values = {}) => ({
   id: 'diff-photometry',
   values: { draw: 1, reduction: 3, truth: 0, mode: 0, ...values },
 });
-// Before the predictions of the curve and of the amplitude the panel keeps the fit off (see the
-// core lesson): `magnitudes-to-percent` follows `against-the-comparison`, ahead of both.
-const DIFF_HELD = (values = {}) => ({
-  ...DIFF(values),
-  withhold: ['period', 'amplitude', 'chi2'],
-});
 
 export default {
   id: 'a-variable-star-from-frames',
@@ -43,7 +37,10 @@ export default {
           'A power of ten out: a hundredth of a magnitude is about one percent.',
         off: 'magnitudes × 92.1 = percent.',
       },
-      tool: DIFF_HELD({ mode: 3 }),
+      tool: {
+        ...DIFF({ mode: 3 }),
+        withhold: ['period', 'amplitude', 'chi2'],
+      },
     },
     {
       sid: 'the-period-in-hours',

@@ -13,13 +13,6 @@ const SNR = (values = {}) => ({
   id: 'ccd-snr',
   values: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100, ...values },
 });
-/**
- * The calculator before `four-times-longer`: the curve of the signal-to-noise against the exposure
- * (and its table) gives the signal-to-noise at four times the exposure, which `predict-four-times`
- * asks for, so the steps before that reading draw the axes, the target line and the one point.
- * Until `what-limits-the-bright-star` has been answered the "What limits it" row is held too: it
- * names the term that step asks for.
- */
 const SNR_HELD = (values = {}, rows = []) => ({
   ...SNR(values),
   withhold: ['curve', ...rows],
@@ -163,11 +156,9 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set V = 15, 60 seconds, a 5 pixel radius and “a dark site”, then read “Star’s electrons in the aperture (S)”, “Total noise” and “Signal-to-noise”.',
         };
       },
-      // It opens on a fainter star in a suburb, a shorter exposure and a smaller aperture, none of
-      // which the step asks for: the readings it asks for are not on the panel when it opens.
       tool: {
         ...SNR_HELD({}, ['dominant']),
-        start: { mag: 17, exposure: 30, radius: 4, sky: 1, target: 100 },
+        start: { mag: 17, exposure: 30, radius: 4 },
       },
     },
     {
@@ -258,11 +249,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set the exposure to 240 seconds and read “Signal-to-noise”; divide it by 152.5.',
         };
       },
-      // It opens at the minute the question starts from, so the 240 seconds are the student's to set.
-      tool: {
-        ...SNR({ exposure: 240 }),
-        start: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100 },
-      },
+      tool: { ...SNR({ exposure: 240 }), start: { sky: 0 } },
     },
     {
       sid: 'a-faint-star',
@@ -303,11 +290,9 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set V = 19, a 3 pixel radius and “a dark site”, then read “Signal-to-noise” at 10 seconds and at 40 seconds.',
         };
       },
-      // It opens on a brighter star in a longer exposure with a wider aperture, so the two readings
-      // the step asks for are the student's to set.
       tool: {
         ...SNR({ mag: 19, exposure: 10, radius: 3 }),
-        start: { mag: 17, exposure: 30, radius: 5, sky: 0, target: 100 },
+        start: { mag: 17, exposure: 30, sky: 0 },
       },
     },
     {
@@ -426,11 +411,9 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set “a dark site”, a 5 pixel radius, and read “Faintest star at signal-to-noise 5” for 60 seconds and for 240 seconds; subtract.',
         };
       },
-      // It opens at 20 seconds and a 3 pixel aperture, so the faintest star at 60 seconds is the
-      // student's to set and read.
       tool: {
         ...SNR({ exposure: 60 }),
-        start: { mag: 15, exposure: 20, radius: 3, sky: 0, target: 100 },
+        start: { exposure: 20, radius: 3, sky: 0 },
       },
     },
     {

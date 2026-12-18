@@ -27,11 +27,6 @@ const DIFF_HELD = (values = {}) => ({
   withhold: ['period', 'amplitude', 'chi2'],
 });
 
-/**
- * The same panel on the two predictions: "The variable against the comparison" draws the fitted
- * sine and lists its points, which is what the predictions ask about, so the picture control and
- * the presets that set it are off the panel too. The steps say not to change the instrument.
- */
 const DIFF_PREDICT = (values = {}) => ({
   ...DIFF_HELD(values),
   hide: ['mode'],

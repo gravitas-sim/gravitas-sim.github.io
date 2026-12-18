@@ -3,9 +3,7 @@
 // -----------------------------------------------------------------------------
 // Content only, no imports: every step that needs a live number is handed a
 // `ctx` by the engine. The card paragraph is written once in summaries.js (and
-// summaries.es.js). Every step carries a `sid`, an opaque stable id that student
-// progress is keyed by (js/investigations/progressSchema.js): reword a step,
-// move it, translate it, never change its sid.
+// summaries.es.js).
 //
 // The instrument is the survey family's "who gets counted" tool
 // (js/surveyWidgets.js over js/survey/model.js): synthetic stars of known
@@ -24,10 +22,6 @@ const SCH = (values = {}, withhold = []) => ({
   ...SC(values),
   withhold: ['meanCounted', ...withhold],
 });
-/**
- * How far a Sun-like star and a red dwarf are counted: the two rows are what `reach-of-your-limit`
- * asks the student to work out, so every step before it holds them (they print again after it).
- */
 const REACH = ['sun', 'dwarf'];
 /** Before the student has predicted what a shallow survey misses: no share of faint missed stars, no gray dots. */
 const SCHM = (values = {}) => SCH(values, ['faint', 'missed', ...REACH]);

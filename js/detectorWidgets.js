@@ -564,8 +564,6 @@ function drawSnr(canvas, v, _ctx, spec) {
       logY: true,
     }
   );
-  // A step that withholds the curve draws the axes, the target line and this one point: the curve
-  // gives the signal-to-noise at another exposure.
   const rows = holds(spec, 'curve') ? [] : snrCurves(a);
   const curve = (k, color, dash) => {
     p.g.strokeStyle = color;

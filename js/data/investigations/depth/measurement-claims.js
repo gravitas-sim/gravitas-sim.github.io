@@ -8,11 +8,10 @@
 // recomputed (tests/claimInvestigations.test.js).
 // =============================================================================
 
-const FM = (values = {}, hide = ['offset', 'truth'], start = null) => ({
+const FM = (values = {}, hide = ['offset', 'truth']) => ({
   id: 'frame-marks',
   values,
   hide,
-  ...(start ? { start } : {}),
 });
 const CR = (values = {}, hide = ['case', 'form', 'rate', 'repeats']) => ({
   id: 'coverage-repeats',
@@ -192,13 +191,10 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
             'Set the offset to 1.0, the number of marks to 30 and show the truth, then read the three rows.',
         };
       },
-      // It opens with no offset, five marks and the truth hidden: the offset is the student's to set.
-      tool: FM({ n: 30, blur: 4, offset: 1, truth: 1 }, [], {
-        n: 5,
-        blur: 4,
-        offset: 0,
-        truth: 0,
-      }),
+      tool: {
+        ...FM({ n: 30, blur: 4, offset: 1, truth: 1 }, []),
+        start: { n: 5, blur: 4, offset: 0, truth: 0 },
+      },
     },
     {
       sid: 'what-the-standard-error-leaves-out',
@@ -438,7 +434,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
         'Subtract 2.576 times the error of the product from the product.',
       ],
       worked:
-        '0.85 − 2.576 × 0.06 = 0.85 − 0.1546 = 0.695 Jupiter masses. At that mass the profile costs a chi-square of 6.6, which is 2.576 squared: the rise the range stands for. The instrument’s trial mass moves in steps of 0.5 and reads 34 at 0.5, so the bound lies between its steps. A stricter claim moves the bound further down, and there is still no upper bound, whatever the confidence level.',
+        '0.85 − 2.576 × 0.06 = 0.85 − 0.1546 = 0.695 Jupiter masses. At that mass the profile costs 6.6, which is 2.576 squared: the rise the range stands for. The instrument’s trial mass moves in steps of 0.5, so the bound lies between two steps. A stricter claim moves the bound further down, and there is still no upper bound, whatever the confidence level.',
       feedback: {
         close: 'Close. The bound is below the product, not above it.',
         off: 'm = 0.85 − 2.576 × 0.06.',

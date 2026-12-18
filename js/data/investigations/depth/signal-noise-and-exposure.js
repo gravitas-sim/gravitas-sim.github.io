@@ -12,12 +12,6 @@ const SNR = (values = {}) => ({
   id: 'ccd-snr',
   values: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100, ...values },
 });
-// Before `four-times-longer` the curve is withheld, and before `what-limits-the-bright-star` the
-// "What limits it" row (see the core lesson): they give the answers to those steps.
-const SNR_HELD = (values = {}, rows = []) => ({
-  ...SNR(values),
-  withhold: ['curve', ...rows],
-});
 
 export default {
   id: 'signal-noise-and-exposure',
@@ -43,7 +37,7 @@ export default {
           'A power of ten out: the square root of tens of thousands is a couple of hundred.',
         off: 'The square root of the star’s electrons.',
       },
-      tool: SNR_HELD({}, ['dominant']),
+      tool: { ...SNR(), withhold: ['curve', 'dominant'] },
     },
     {
       sid: 'the-read-noise-role-bright',

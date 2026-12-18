@@ -6,9 +6,7 @@
 // under its line ceiling (D-R10-67 holds the lessons; D-R4-403-01 to -04 the
 // revisions). Content only: every number a step states is a row of the claim
 // family's readout (js/claimWidgets.js), and tests/claimInvestigations.test.js
-// recomputes each of them. The data are synthetic and the truth is known. Every
-// step carries a `sid`, an opaque stable id that student progress is keyed by:
-// reword a step, move it, translate it, never change its sid.
+// recomputes each of them. The data are synthetic and the truth is known.
 // =============================================================================
 
 /** The marking instrument; `start` is where it opens when that differs from the state the step checks (D-R4-320-01). */
@@ -36,7 +34,6 @@ const PR = (values = {}, hide = ['terms'], withhold = null) => ({
   ...(withhold ? { withhold } : {}),
 });
 const COUNT = ['hits', 'coverage', 'se'];
-/** The count, and the truth the bars are held against (its row, the line, the first five repeats), until the step that counts. */
 const SEEN = [...COUNT, 'truth', 'first'];
 const LIMITS = ['curve', 'low1', 'low2', 'high'];
 /** A field read from the instrument row `tool` by Take reading (a reading with its provenance, not a typed number). */
@@ -365,7 +362,6 @@ export const WHAT_IS_A_MEASUREMENT = {
             'You stopped at the first count that meets your target. Twenty marks brought the standard error to about half of its value with five: four times the marks is a factor of two. Each further step down costs more marks than the last.',
         };
       },
-      // It opens at five marks, so the twenty marks and their standard error are the student's to set and read.
       tool: FM({ n: 20, blur: 4 }, undefined, { n: 5, blur: 4 }),
     },
     {

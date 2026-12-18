@@ -3,9 +3,7 @@
 // -----------------------------------------------------------------------------
 // Content only, no imports: every step that needs a live number is handed a
 // `ctx` by the engine. The card paragraph is written once in summaries.js (and
-// summaries.es.js). Every step carries a `sid`, an opaque stable id that student
-// progress is keyed by (js/investigations/progressSchema.js): reword a step,
-// move it, translate it, never change its sid.
+// summaries.es.js).
 //
 // The instrument is the galactic family's Sun's motion tool
 // (js/galacticWidgets.js, js/galactic/model.js): Gaia DR3 stars with a radial

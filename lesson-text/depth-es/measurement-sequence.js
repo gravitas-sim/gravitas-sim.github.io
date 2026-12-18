@@ -145,7 +145,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
         'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
       hints: ['Resta al producto 2,576 veces el error del producto.'],
       worked:
-        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. A esa masa el perfil cuesta un chi cuadrado de 6,6, que es 2,576 al cuadrado: la subida que representa el intervalo. La masa de prueba del instrumento avanza de 0,5 en 0,5 y marca 34 en 0,5, así que la cota queda entre sus pasos. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
+        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. A esa masa el perfil cuesta 6,6, que es 2,576 al cuadrado: la subida que representa el intervalo. La masa de prueba del instrumento avanza de 0,5 en 0,5, así que la cota queda entre dos pasos. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
       feedback: {
         close: 'Casi. La cota queda por debajo del producto, no por encima.',
         off: 'm = 0,85 − 2,576 × 0,06.',

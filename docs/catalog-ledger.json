@@ -869,10 +869,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "49d4717b73072e2f2c4d43664e5932cd2165dd0e55399114ccae5ef488cacbba",
+      "hash": "429cce2d135dd1e31c9505b7c543a8c8fc83d848ae3ff9fc2e054dcd98f2165e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip against the PR that listed four faults; Read in a browser at desktop width in English (base and tip): a-nearer-star opened at 80 mas with the mass sum 7.33 on the panel and now opens at 100 mas; the Reference frame row no longer says the mass sum reads high; the feedback of the-mass-by-hand and eight-epochs no longer prints 9.08, 14.13 or 0.064; eight-epochs asks against 12 epochs. Corrected L1, L4, L5 and the reason; added four step revisions."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip against the PR that listed four faults; Read in a browser at desktop width in English (base and tip): a-nearer-star opened at 80 mas with the mass sum 7.33 on the panel and now opens at 100 mas; the Reference frame row no longer says the mass sum reads high; the feedback of the-mass-by-hand and eight-epochs no longer prints 9.08, 14.13 or 0.064; eight-epochs asks against 12 epochs. Corrected L1, L4, L5 and the reason; added four step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -1394,10 +1394,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "71bf079829db728610032e5a2bd43e355ad72966bdf339cae487812b0fed7ed6",
+      "hash": "4e5816add298344c09d5b9a246e13f0d74758d8e485f98decbfde9290008e887",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files and detectorWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the base printed a period of 0.122 d and an amplitude of 0.0417 ± 0.0018 mag at forty-frames and has the picture control on the two predictions; the tip withholds the fit rows on every step before the-sine (including magnitudes-to-percent) and takes the picture control and its presets off the two predictions. tests/framePipeline.test.js pins the new tool specs. Corrected L2, L5 and the reason; added two step revisions."
+        "note": "Read the lesson files and detectorWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the base printed a period of 0.122 d and an amplitude of 0.0417 ± 0.0018 mag at forty-frames and has the picture control on the two predictions; the tip withholds the fit rows on every step before the-sine (including magnitudes-to-percent) and takes the picture control and its presets off the two predictions. tests/framePipeline.test.js pins the new tool specs. Corrected L2, L5 and the reason; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -2471,10 +2471,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5fa042865ef17f9265b2a9d1e2ba2e7dc88638bc6ac35ea2394dfcd9619bacaa",
+      "hash": "67761cd83223f370113294a1a352f9721f30b6d5e8b0055cb848b34f3c683684",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): count-both-highlands now shows 'Craters in the fit' alone (the index row with its interval printed at the lunar mare); the six steps that opened on the readings they ask for open on another region or diameter; the headless check still cannot see the crater lists (tools/lesson-standard.mjs). Corrected L2 and L3; added three step revisions."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): count-both-highlands now shows 'Craters in the fit' alone (the index row with its interval printed at the lunar mare); the six steps that opened on the readings they ask for open on another region or diameter; the headless check still cannot see the crater lists (tools/lesson-standard.mjs). Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -4227,10 +4227,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bfb8a832573a7df97a52ca7e463260f8c61b6f4606d1692ac109d2cb95c7e933",
+      "hash": "a8ab98f5b29d5c765be046d55522c6d40b45d503e7bdaff45f92111058a05396",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the shift panel printed 'Parallax the shift could hide, per 100 mas: 30 mas' beside the held prediction, and now withholds it with the label until the-shift; the-parallax-error-share says the panel prints the parallax over its uncertainty (39.5), of which the share is the reciprocal. Corrected the task rule item and a step revision; added two step revisions."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the shift panel printed 'Parallax the shift could hide, per 100 mas: 30 mas' beside the held prediction, and now withholds it with the label until the-shift; the-parallax-error-share says the panel prints the parallax over its uncertainty (39.5), of which the share is the reciprocal. Corrected the task rule item and a step revision; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -6440,7 +6440,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "61c3cc57ec3be6cfb3beb6d5b35bae107e324a765bcf1191371e6b9e5bc6bc0e",
+      "hash": "8d9ca0a29b53922fb6d9739ef5dfcf766db0246d6d424ba1e349b2f98a10a4a7",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -6453,7 +6453,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diffs of js/imagingWidgets.js and the two Spanish measurement files against v4: the star-path instrument withholds one more row on its prediction step, the binary-orbit and field-source panels reword two rows, and the Spanish files change a header comment and the steps of other lessons; the lunar-diameter instrument and the steps of this lesson are untouched. Row text unchanged."
+        "note": "Read the diffs of js/imagingWidgets.js and the two Spanish measurement files against v4: the star-path instrument withholds one more row on its prediction step, the binary-orbit and field-source panels reword two rows, and the Spanish files change a header comment and the steps of other lessons; the lunar-diameter instrument and the steps of this lesson are untouched. After that, comment lines and one-use helpers were trimmed in shared lesson files to hold the first-visit tier under its ceiling, and the shared measurement-claims and measurement-sequence files were read again for this row: nothing of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -9219,10 +9219,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ce1c40e53ed20fe7a1465e567c0a0f83254e8c1a0e1f7422bbd7867847f04887",
+      "hash": "8fc39de4a066dbae2c168913bda052c8c89ba9d3f315cc4e74d5fdb838ae0bf8",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, both Spanish catalogues of check messages and detectorWidgets.js at the tip; ran the ccd-snr readout at each opening state and opened the lesson in a browser at desktop width in English, reading the panel at the first step, one-star-one-minute, what-limits-the-bright-star, predict-four-times, four-times-longer, a-faint-star and faintest-star (curve and What limits it withheld before their steps, readings away from their answers, four-times-longer at the dark site and 152.5). The plot was drawn upside down and is now the right way up. Corrected Q2, Q3, L2-L4, the open item on the 45 percent threshold, and added step revisions."
+        "note": "Read the lesson files, both Spanish catalogues of check messages and detectorWidgets.js at the tip; ran the ccd-snr readout at each opening state and opened the lesson in a browser at desktop width in English, reading the panel at the first step, one-star-one-minute, what-limits-the-bright-star, predict-four-times, four-times-longer, a-faint-star and faintest-star (curve and What limits it withheld before their steps, readings away from their answers, four-times-longer at the dark site and 152.5). The plot was drawn upside down and is now the right way up. Corrected Q2, Q3, L2-L4, the open item on the 45 percent threshold, and added step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -11006,10 +11006,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "6a677c23e6ea3437a584fa55aa481aa2d91b117ec22a1de6dac39c2a52c424df",
+      "hash": "29d3fc39132f61df93d19c979a57316f08efd1897873616b9cae3e45ff1fc8b0",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish file and the message catalogues at the tip; ran the read-the-mean-cross validator and tests/galacticInvestigations.test.js (not a browser): the refusal and the three sign misconceptions no longer say the Sun's motion is minus the stars' mean; the hint of predict-which-frame no longer points at a size the body does not give. Corrected L3; added two step revisions."
+        "note": "Read the lesson files, the Spanish file and the message catalogues at the tip; ran the read-the-mean-cross validator and tests/galacticInvestigations.test.js (not a browser): the refusal and the three sign misconceptions no longer say the Sun's motion is minus the stars' mean; the hint of predict-which-frame no longer points at a size the body does not give. Corrected L3; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -12754,10 +12754,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "41a8e12f68fddd97e669d52b1f34b44a4420042e44110046b641c2900d8d63c9",
+      "hash": "4a3e9360662cbaa5e59c2b31771f9b76adc49f41d0c1eeb6f03b5111a46a7c8a",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of js/detectorWidgets.js against v4: the ccd-snr instrument can withhold its curve and one row and is drawn the right way up, and the diff-photometry instrument is unchanged in its rows; the ccd-frames instrument and the steps of this lesson are untouched. Row text unchanged."
+        "note": "Read the diff of js/detectorWidgets.js against v4: the ccd-snr instrument can withhold its curve and one row and is drawn the right way up, and the diff-photometry instrument is unchanged in its rows; the ccd-frames instrument and the steps of this lesson are untouched. Row text unchanged. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -12852,10 +12852,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "be3073b773104a8558b4893becb472bd96cf1e63b16ff656ba533867e9066044",
+      "hash": "aa5c86c4cd0d0863d5964a3b0f40a5a241d8099a899d074f54e94817f39a0075",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the four term rows and the largest term printed at the first step and at read-the-diameter and are now withheld; the correction row printed the uncorrected diameter and the-correction opened with the correction off, and now opens with it on and prints the factor alone; the scale and view terms print 0.06 percent (the panel read 0.1). Deeper a-small-circle, coin-toss and against-the-catalog open away from their answers. Corrected L2 and L3; added three step revisions."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the four term rows and the largest term printed at the first step and at read-the-diameter and are now withheld; the correction row printed the uncorrected diameter and the-correction opened with the correction off, and now opens with it on and prints the factor alone; the scale and view terms print 0.06 percent (the panel read 0.1). Deeper a-small-circle, coin-toss and against-the-catalog open away from their answers. Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -12936,10 +12936,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "83eb06271e417bfd6fca13ea1abc489e65f042ce384307531496417e9a2f7db5",
+      "hash": "8fd7a25dafc21e321e076c8c587a4f558ba459f7b77ad5a460fb5b3edd81eefd",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and the kirchhoff demonstrator at the tip; Read in a browser at desktop width in English (base and tip): flash-spectrum opened with 'Bright emission lines on a dark background: a hot thin gas seen alone' on the panel and now opens on the source alone; planck-floor opened with 6.07 percent on the panel and now opens at a source of 6,000 K. cloud-alone and same-temperature are left as look-and-report steps. Corrected L2; added two step revisions."
+        "note": "Read the lesson files, the Spanish files and the kirchhoff demonstrator at the tip; Read in a browser at desktop width in English (base and tip): flash-spectrum opened with 'Bright emission lines on a dark background: a hot thin gas seen alone' on the panel and now opens on the source alone; planck-floor opened with 6.07 percent on the panel and now opens at a source of 6,000 K. cloud-alone and same-temperature are left as look-and-report steps. Corrected L2; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13029,10 +13029,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a85b58b7dfc390cba1b9c2c86f3340051dbcb29855921ba14b49996eb2411772",
+      "hash": "f0e05b87d1adfde724ff22de870e337f4f47e34c6777ef17e8b0f18deb3ea2cc",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson file, the Spanish message catalogue and the validator at the tip; ran the validate function for a right width with uncertainties of 0.01, 0.02, 0.03 and 0: the first three were told an uncertainty is never zero and now are told it is not the one in the row; zero keeps the old message. Spanish message added. Added a step revision."
+        "note": "Read the lesson file, the Spanish message catalogue and the validator at the tip; ran the validate function for a right width with uncertainties of 0.01, 0.02, 0.03 and 0: the first three were told an uncertainty is never zero and now are told it is not the one in the row; zero keeps the old message. Spanish message added. Added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13121,10 +13121,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6affb9284c8c0011d9df71f9f8ded7a83610901ab55c84f7480ebe570a5aa933",
+      "hash": "f62245c97b3692a33228db75772875dbedb1d78bb9669887c9b20dab0d4e4a6e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the biased-instrument prediction printed 'True value 10.00' and the five repeats with four of five missing the truth, and drew the truth line; the truth row, the line and the first five repeats are withheld on the introduction and the three predictions. upper-limit-coverage is keyed 95.5 (1911 of 2000 prints as 95.5; run in Node). The instrument note says the bars that miss are dashed once the count is shown (both languages). Corrected L4, L5 and the reason; added two step revisions."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the biased-instrument prediction printed 'True value 10.00' and the five repeats with four of five missing the truth, and drew the truth line; the truth row, the line and the first five repeats are withheld on the introduction and the three predictions. upper-limit-coverage is keyed 95.5 (1911 of 2000 prints as 95.5; run in Node). The instrument note says the bars that miss are dashed once the count is shown (both languages). Corrected L4, L5 and the reason; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13412,10 +13412,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "67dca006ce51bfa51a0c0770557e94a197ad92aece394c2550100817fe9cd24a",
+      "hash": "d8f59a7004a0602e9240cd9a749f3619e553fe224ef7ca0bd4e55162894daa5d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English: marks-to-a-target opens at five marks (standard error 0.36 px) and the-offset-pointer with no offset, five marks and the truth hidden. what-the-standard-error-leaves-out is unchanged on purpose (it asks what the reading just taken describes). Corrected L2; added a step revision."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English: marks-to-a-target opens at five marks (standard error 0.36 px) and the-offset-pointer with no offset, five marks and the truth hidden. what-the-standard-error-leaves-out is unchanged on purpose (it asks what the reading just taken describes). Corrected L2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13524,10 +13524,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9c789deaca717b918c7e06f5a46263eb8cb6f759619362dfc52546eecc4f323d",
+      "hash": "996eb3c48295dc7429135216ad296ae01442e9a4c16a435bbf8a1e109f3affe6",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the 'What is left out' row printed 'The list is of what stands out of the noise at this threshold, not of what is there' on a-field-of-stars and predict-the-list, ruling out two options; it now prints only its sentence about the width until how-many-sources; why-the-width has an answer for the option that says the width sets the brightness (English and Spanish). Corrected T5; added two step revisions."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the 'What is left out' row printed 'The list is of what stands out of the noise at this threshold, not of what is there' on a-field-of-stars and predict-the-list, ruling out two options; it now prints only its sentence about the width until how-many-sources; why-the-width has an answer for the option that says the width sets the brightness (English and Spanish). Corrected T5; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -14050,10 +14050,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fe8614158d3e8b019bbf031ebe4f312cb090993578f58e5d32ceae7427cd24e9",
+      "hash": "79d1ec113ad43a9ba746ecf4a45635b639e4fe02c1f61b57e51bd128d925774d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; the trial-mass control runs from 0.5 in steps of 0.5 (so 0.695 cannot be set) and profileAt(0.695) is 6.67 (run in Node); the worked answer of the-99-percent-bound-by-hand now says 6.6 is 2.576 squared and the control's steps, in both languages. No panel or step of this lesson changed. Added a step revision."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; the trial-mass control runs from 0.5 in steps of 0.5 (so 0.695 cannot be set) and profileAt(0.695) is 6.67 (run in Node); the worked answer of the-99-percent-bound-by-hand now says 6.6 is 2.576 squared and the control's steps, in both languages. No panel or step of this lesson changed. Added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -14503,10 +14503,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bfa2c22131b34eaf8584798704d4c8982874425722e5b67b127cfd73becab4f2",
+      "hash": "f6225e9f323ac8ee06ca748b5b88c41c06fe0e90dc838ee6dd1845976883038d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): two-surfaces printed both densities, the ratio 6.39 and the verdict before the held prediction and now withholds them; count-the-moon opens on Mars at 50 km; seven core and deeper steps open on another world or diameter; per-area and ratio-moon name the Moon at 30 km in both languages. Corrected L2 and L3; added two step revisions."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): two-surfaces printed both densities, the ratio 6.39 and the verdict before the held prediction and now withholds them; count-the-moon opens on Mars at 50 km; seven core and deeper steps open on another world or diameter; per-area and ratio-moon name the Moon at 30 km in both languages. Corrected L2 and L3; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -14623,10 +14623,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "a46c297b3d29a5d8967f2c617e18eb10bb5ecc25e19c20008ec07ae6e5390860",
+      "hash": "8854e3f1d81a0439fe9c5196d04b62db6701fee156bf4abc04470dd21b3dd19c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files and surveyWidgets.js at the tip; Read in a browser at desktop width in English: the reach rows printed 711 pc and 63 pc at limit 14 and 4,490 pc and 398 pc at limit 18 on the steps before reach-of-your-limit and are now held there; tests/predictionsHeldMore.test.js holds six steps to print neither row. Corrected L2 and Q2; added a step revision."
+        "note": "Read the lesson files and surveyWidgets.js at the tip; Read in a browser at desktop width in English: the reach rows printed 711 pc and 63 pc at limit 14 and 4,490 pc and 398 pc at limit 18 on the steps before reach-of-your-limit and are now held there; tests/predictionsHeldMore.test.js holds six steps to print neither row. Corrected L2 and Q2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
