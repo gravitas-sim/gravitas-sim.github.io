@@ -14221,9 +14221,9 @@
       "questions": {
         "Q1": "The student runs the plan: sixty nights and a signal ten times the noise both leave the strongest alias at 100 percent of the true peak, and only three visits a night at different clock times lower it (67 percent); a paragraph could say it, the panel makes the student's own cadence change the alias height.",
         "Q2": "The held steps show no instrument and say what the plan is and what an alias is before the panel is first shown; the run step names the controls (nights, signal to noise, cadence) and the row to read.",
-        "Q3": "The panel, the table and the prose use the same periods (0.8 days true, 4.04 days the alias near four days), heights and the chi-square preference; the sinusoid-only caveat of the verdict is kept in the deeper steps.",
+        "Q3": "The panel, the table and the prose use the same periods (0.8 days true, 4.04 days the alias near four days), heights and the chi-square preference; the sinusoid-only caveat of the verdict is kept in the deeper steps. At the quantitative depth the series row of the window panel prints 0.80036 ± 0.00023 days (the panel’s readout run in node at v4 8db4b001e, each at the place the uncertainty sets since #1041); verify-on-a-series takes the period as 0.8004 within 0.0006 and the uncertainty as 0.0001 to 0.0004, and is-it-consistent’s 0.8004 ± 0.0002 and 1.6 standard errors agree with the row (0.00036 over 0.00023).",
         "Q4": "The student predicts what two fixes do to the alias height, then chooses which change to run and reads the alias each time; it can be made badly by expecting more nights or a bigger telescope to lower the alias (an authored message for each in what-breaks-it and in the run step).",
-        "Q5": "Unchanged and kept: quantitative designs a cadence, counts the cadences that resolve and verifies on a series; advanced keeps the window width, phase coverage, plan cost and the sinusoid-only caveat."
+        "Q5": "Unchanged and kept: quantitative designs a cadence, counts the cadences that resolve and verifies on a series (the period 0.8004 and its uncertainty 0.00023, read from the series row, the uncertainty accepted from 0.0001 to 0.0004 and refused at zero); advanced keeps the window width, phase coverage, plan cost and the sinusoid-only caveat."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the run step's fields carry no want a page reads.",
@@ -14243,7 +14243,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Revised under register D-R4-410-01 and -02: two held steps and a new prediction show no instrument, break-the-tie is replaced by a run of the two changes the lesson only described (retired to nights-light-and-times, release 3.1); the alias values leave why-the-comb. Walk: NOT RUN (see the register row).",
+      "reason": "Revised under register D-R4-410-01 and -02: two held steps and a new prediction show no instrument, break-the-tie is replaced by a run of the two changes the lesson only described (retired to nights-light-and-times, release 3.1); the alias values leave why-the-comb. Walk: NOT RUN (see the register row). Re-read at v4 8db4b001e against the step definitions, the window panel’s readout run in node and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1041 changed this lesson (verify-on-a-series: the accepted uncertainty and the refusal of zero). Q3, Q5 and a step revision are added; the other cells were read against the steps and hold. The walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "break-the-tie",
@@ -14272,11 +14272,19 @@
         {
           "sid": "what-breaks-it",
           "change": "REWORDED in place (the two misconceptions refer to the runs the student made)."
+        },
+        {
+          "sid": "verify-on-a-series",
+          "change": "REVISED (#1041): the uncertainty is accepted from 0.0001 to 0.0004 (it was within 0.0002 of 0.0002, so from zero to 0.0004) and its field cue became 0.00023; a right period with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the panel row prints the period and its uncertainty at the place the uncertainty sets (English and Spanish). The task, the period asked for and its tolerance are unchanged. The refusal names zero whatever the wrong uncertainty is, which is recorded as a defect in the pull request, not repaired here."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d1065d7d11d006a35df1c61efbd4a13c2c6f0eba6dc4e2d9e0c1bfb10849ecb0"
+      "hash": "d1065d7d11d006a35df1c61efbd4a13c2c6f0eba6dc4e2d9e0c1bfb10849ecb0",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at v4 8db4b001e (strategy-sequence.js, the window panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in verify-on-a-series (uncertainty accepted from 0.0001 to 0.0004, a right period with a bad uncertainty refused), which the panel row 0.80036 plus or minus 0.00023 agrees with; Q3, Q5 and a step revision are added; the other cells hold; the refusal message names zero for any bad uncertainty, listed as a defect; walk stays NOT RUN."
+      }
     },
     {
       "id": "investigation:why-two-lines-become-one",
