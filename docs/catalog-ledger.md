@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: REVISED 166, OPEN 3, REVIEWED CLEAR 4. Redesign: REVIEWED CLEAR 35, REVISED 129, CONSOLIDATED 4, OPEN 4, DEFERRED 1. Scenario dispositions: REVISED 50, REVIEWED CLEAR 18, DEFERRED 1.
+Editorial: REVISED 166, OPEN 3, REVIEWED CLEAR 4. Redesign: REVIEWED CLEAR 35, REVISED 129, CONSOLIDATED 4, OPEN 4, DEFERRED 1. Scenario dispositions: REVISED 49, REVIEWED CLEAR 19, DEFERRED 1.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -225,7 +225,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:jupiter-trojans`                | Jupiter Trojans: the 1:1 co-orbital resonance                        | moons, rings, resonances                              | REVIEW   |   464 | REVIEWED CLEAR |
 | `scenario:binary-pair`                    | Binary Pair: two stars, one balance point                            | binaries, circumbinary, three-body                    | KEEP     |   463 | REVIEWED CLEAR |
 | `scenario:interstellar-visitor`           | Interstellar Visitor: 1I/'Oumuamua                                   | hand-placed single-star systems                       | KEEP     |   462 | REVIEWED CLEAR |
-| `scenario:transit-lab`                    | Transit Lab: HD 209458 b                                             | exoplanet detection                                   | KEEP     |   462 | REVISED        |
+| `scenario:transit-lab`                    | Transit Lab: HD 209458 b                                             | exoplanet detection                                   | KEEP     |   462 | REVIEWED CLEAR |
 | `scenario:spiral-galaxy`                  | Spiral Galaxy: what we expected                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
 | `scenario:milky-way-rotation`             | Milky Way Rotation: what we actually see                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
 | `scenario:coma-cluster`                   | Coma Cluster: Zwicky, 1933                                           | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
