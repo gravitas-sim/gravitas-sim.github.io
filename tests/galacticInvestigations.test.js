@@ -142,7 +142,7 @@ describe('the Sun’s motion', () => {
     const crossSign = s.validate({ ...good, crossU: f.U, crossV: f.V });
     expect(crossSign.level).toBe('error');
     expect(crossSign.message).toMatch(/side of each axis/);
-    // The fields say the same, for the value the stars’ sign gives.
+    // The fields refuse the value the stars’ sign gives, with the same care.
     const U = s.fields.find(x => x.id === 'sunU');
     expect(U.misconceptions[0].factor).toBe(-1);
     for (const f2 of s.fields)

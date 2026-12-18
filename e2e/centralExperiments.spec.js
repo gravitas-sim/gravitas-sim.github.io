@@ -2725,7 +2725,7 @@ test.describe('the central experiment of each investigation', () => {
     expect(Math.abs(at[100].V - 21.9)).toBeLessThan(2);
     expect(Math.abs(at[100].W - 9.1)).toBeLessThan(1.5);
 
-    // 4. the stars' sign, typed where the Sun's motion goes, is met with the authored words
+    // 4. the stars' sign, typed where the Sun's motion goes, is refused in the authored words
     await recordFields(page, id, measureSid, {
       crossU: '-10',
       crossV: '-22',
@@ -2734,10 +2734,16 @@ test.describe('the central experiment of each investigation', () => {
       sunW: String(-at[100].W.toFixed(1)),
     });
     await field('sunW').blur();
+    // The words send the reader back to the list; they do not state the
+    // relation predict-the-mean holds until why-v-is-big.
+    const slip = page.locator('#investigationBody [data-slip]');
     await expect(
-      page.locator('#investigationBody [data-slip]'),
-      'a stars’ sign is named in words'
-    ).toContainText(/stars’ sign/);
+      slip,
+      'the refusal sends the reader to the list'
+    ).toContainText(/not what the list prints/);
+    await expect(slip, 'the held relation is not stated').not.toContainText(
+      /opposite|minus/
+    );
 
     // 5. the right readings, taken by a press (the number printed, the controls recorded)
     for (const f of ['sunU', 'sunV', 'sunW'])
