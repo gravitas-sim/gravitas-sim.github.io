@@ -1495,7 +1495,7 @@
           "note": "The stated time band (20-30 min) is unchanged and was not re-measured with the three added core steps (NOT RUN); the band derived for the advanced depth by the documented rule moves from medium to long (js/data/instructorTimeBands.js), which the instructor's change guide should say. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
         },
         {
-          "ref": "D-R4-LEAKS-01",
+          "ref": "D-R4-LEAKS-BEND-02",
           "owner": 400,
           "note": "predict-a-new-body (quantitative) asks the student to predict the bending of a body of their choice and then take the reading, and the instrument prints the reading as soon as the body is set. There is no keyed answer to hold (the check compares the student's own number with the reading), so the step now says so instead of holding the row. A split into a prediction step and a reading step would need grading that reads the first step's answer; it is not built."
         }
