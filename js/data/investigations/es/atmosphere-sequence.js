@@ -1,5 +1,5 @@
 // Las investigaciones de atmósfera (Prompt 200) - español, paso a paso con ../atmosphere-sequence.js (D-R10-81).
-// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores quedan en inglés, como en las demás investigaciones.
+// Sin lectura por una persona que lea español con fluidez; los mensajes que calculan los validadores están en español, en ../messages/atmosphere-sequence.js y ../messages/depth/atmosphere-sequence.js, y la lección los carga.
 
 // Por qué Venus es caliente: paso a paso con el inglés.
 export const WHY_VENUS_IS_HOT = {

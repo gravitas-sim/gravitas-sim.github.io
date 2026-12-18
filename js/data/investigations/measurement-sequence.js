@@ -57,20 +57,25 @@ const near = (x, target, tolerance) =>
 // (js/measure/craters.js) and the committed regions (frames/craters-regions.json):
 // the circles are a catalog's, made by its authors, and nobody has marked these
 // pictures. No age in years is computed anywhere (Prompt 196's gate).
-const CRG = (values = {}, hide = []) => ({
+// `extra` is a step's `start` (the state it opens in, when that is not the state it asks for) and
+// `withhold` (the readout rows it keeps off the panel until the step that asks for them).
+const CRG = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-regions',
   values,
   hide,
+  ...extra,
 });
-const CSF = (values = {}, hide = []) => ({
+const CSF = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-sfd',
   values,
   hide,
+  ...extra,
 });
-const CBD = (values = {}, hide = []) => ({
+const CBD = (values = {}, hide = [], extra = {}) => ({
   id: 'crater-budget',
   values,
   hide,
+  ...extra,
 });
 
 export const WHICH_SURFACE_IS_OLDER = {
@@ -108,7 +113,11 @@ export const WHICH_SURFACE_IS_OLDER = {
              Nobody has marked these pictures, and nothing here is a count you made. What
              you do is choose a diameter, read the numbers, and say what they do and do not
              show. A density ratio is <em>not</em> an age in years.`,
-      tool: CRG({ pair: 0, view: 0, dmin: 30 }),
+      // The density rows, the ratio and the verdict are what `which-is-older-predict` asks for: held
+      // until `count-the-moon`, the step that reads them.
+      tool: CRG({ pair: 0, view: 0, dmin: 30 }, [], {
+        withhold: ['regionA', 'regionB', 'ratio', 'verdict'],
+      }),
     },
     {
       sid: 'which-is-older-predict',
@@ -156,14 +165,16 @@ export const WHICH_SURFACE_IS_OLDER = {
             'Choose the Moon, set “Count craters at least” to 30 km and read the number of craters in each region.',
         };
       },
-      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }),
+      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
+      }),
     },
     {
       sid: 'per-area',
       type: 'measure',
       title: 'Per million square kilometers',
-      body: `The highland covers about 305 thousand km² and the mare about 341 thousand, so the
-             counts are not on the same footing. Read the <strong>density</strong> of each, in
+      body: `With the Moon at 30 km, the highland covers about 305 thousand km² and the mare about 341
+             thousand, so the counts are not on the same footing. Read the <strong>density</strong> of each, in
              craters per million km², from the two region rows.`,
       fields: [
         {
@@ -188,7 +199,9 @@ export const WHICH_SURFACE_IS_OLDER = {
             'Keep the Moon at 30 km and read the number “per million km²” in each of the two region rows.',
         };
       },
-      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }),
+      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
+      }),
     },
     {
       sid: 'ratio-moon',
@@ -197,7 +210,7 @@ export const WHICH_SURFACE_IS_OLDER = {
       evidence: ['highland', 'mare'].map(f => ({ step: 'per-area', field: f })),
       compare:
         'Set your prediction beside your two densities: a surface that has had longer to collect craters has more per area, so the denser highland is the older surface, relative to the mare, which lava resurfaced and which started counting later.',
-      body: `Read the <strong>density ratio</strong>, highland over mare, and the <strong>lower
+      body: `With the Moon at 30 km, read the <strong>density ratio</strong>, highland over mare, and the <strong>lower
              end of its 95 percent interval</strong>. The interval is computed exactly from the
              two counts (a Clopper&ndash;Pearson interval on the share of craters that fall in the
              highland).`,
@@ -224,7 +237,9 @@ export const WHICH_SURFACE_IS_OLDER = {
             'Stay on the Moon at 30 km and read “Density ratio, first over second”: the first number, then the lower end of the interval in brackets.',
         };
       },
-      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }),
+      tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
+      }),
     },
     {
       sid: 'reading-the-interval',
@@ -295,7 +310,9 @@ export const WHICH_SURFACE_IS_OLDER = {
             'Choose Mars, set “Count craters at least” to 20 km and read “Density ratio, first over second”.',
         };
       },
-      tool: CRG({ pair: 1, view: 0, dmin: 20, circles: 1 }),
+      tool: CRG({ pair: 1, view: 0, dmin: 20, circles: 1 }, [], {
+        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
+      }),
     },
     {
       sid: 'fewer-craters',
@@ -460,7 +477,9 @@ export const CRATERS_BY_SIZE = {
             'Choose the lunar highland, set “Fit craters at least” to 30 km and leave the count as given. Read the index and the two ends of its 95 percent interval.',
         };
       },
-      tool: CSF({ region: 0, dmin: 30, miss: 0 }, ['miss']),
+      tool: CSF({ region: 0, dmin: 30, miss: 0 }, ['miss'], {
+        start: { region: 1, dmin: 50, miss: 0 },
+      }),
     },
     {
       sid: 'count-both-highlands',
@@ -483,7 +502,10 @@ export const CRATERS_BY_SIZE = {
             : 'Take “Craters in the fit” for the lunar highland fitted from 30 km, then for the Martian highland fitted from 20 km.',
         };
       },
-      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss']),
+      // The index and its interval are what `narrower-predict` asks about: held until `mars-slope`.
+      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
+        withhold: ['index', 'unbiased', 'constancy'],
+      }),
     },
     {
       sid: 'narrower-predict',
@@ -529,7 +551,9 @@ export const CRATERS_BY_SIZE = {
             'Choose the Martian highland (2), set “Fit craters at least” to 20 km and read the two ends of the interval of the index.',
         };
       },
-      tool: CSF({ region: 2, dmin: 20, miss: 0 }, ['miss']),
+      tool: CSF({ region: 2, dmin: 20, miss: 0 }, ['miss'], {
+        start: { region: 0, dmin: 30, miss: 0 },
+      }),
     },
     {
       sid: 'thin-mare',
@@ -556,7 +580,9 @@ export const CRATERS_BY_SIZE = {
             'Choose the lunar mare (1), set “Fit craters at least” to 30 km and read the index and the upper end of its interval.',
         };
       },
-      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss']),
+      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
+        start: { region: 0, dmin: 50, miss: 0 },
+      }),
     },
     {
       sid: 'does-mare-differ',
@@ -623,7 +649,9 @@ export const CRATERS_BY_SIZE = {
             'Choose the lunar highland (0), set “Fit craters at least” to 20 km and “A count that stops short” to 100 %, then read the index and the z in the slope check.',
         };
       },
-      tool: CSF({ region: 0, dmin: 20, miss: 100 }),
+      tool: CSF({ region: 0, dmin: 20, miss: 100 }, [], {
+        start: { region: 0, dmin: 30, miss: 0 },
+      }),
     },
     {
       sid: 'what-the-flag-says',
@@ -724,7 +752,18 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
              at a slant, and is squeezed along the direction toward the center of the disc. The instrument draws the
              ground circle as the ellipse it makes. The circle on the picture starts on one crater of the catalog,
              and the catalog&rsquo;s own circles can be shown to compare.`,
-      tool: CBD({}, ['dmin', 'catalog', 'correct', 'recognition']),
+      // The four terms and the largest are what `largest-term-predict` asks for, and the diameter
+      // without the correction is what `the-correction` asks for: held until those steps.
+      tool: CBD({}, ['dmin', 'catalog', 'correct', 'recognition'], {
+        withhold: [
+          'scaleTerm',
+          'fitTerm',
+          'recognitionTerm',
+          'foreshorteningTerm',
+          'big',
+          'flat',
+        ],
+      }),
     },
     {
       sid: 'read-the-diameter',
@@ -757,7 +796,16 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
             'Leave the circle as it is (center 113, 76; rim point 25 pixels away at 95 degrees; recognition 5 percent; view corrected) and read “Diameter”.',
         };
       },
-      tool: CBD({}, ['dmin', 'catalog']),
+      tool: CBD({}, ['dmin', 'catalog'], {
+        withhold: [
+          'scaleTerm',
+          'fitTerm',
+          'recognitionTerm',
+          'foreshorteningTerm',
+          'big',
+          'flat',
+        ],
+      }),
     },
     {
       sid: 'largest-term-predict',
@@ -819,7 +867,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
               : 'A reading does not match the largest term at the setting it was taken at, or the setting you would defend is outside 0 to 20 percent. Set the rim term, then take the largest term again.',
         };
       },
-      tool: CBD({}, ['dmin', 'catalog']),
+      tool: CBD({}, ['dmin', 'catalog'], { withhold: ['flat'] }),
     },
     {
       sid: 'the-correction',
@@ -856,7 +904,11 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
             'Set “Correct for the view” to off and read the diameter; the percentage is (112.0 minus that diameter) over 112.0.',
         };
       },
-      tool: CBD({ correct: 0 }, ['dmin', 'catalog']),
+      // It opens with the correction on, so the diameter without it is the student's to read.
+      tool: CBD({ correct: 0 }, ['dmin', 'catalog'], {
+        start: { correct: 1 },
+        withhold: ['flat'],
+      }),
     },
     {
       sid: 'big-correction-small-uncertainty',

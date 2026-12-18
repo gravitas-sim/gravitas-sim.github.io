@@ -141,13 +141,12 @@ describe('What Is in This Field?: the list', () => {
 describe('The Metallicity Term: which way metal goes', () => {
   const ID = 'the-metallicity-term';
   test.each(['a-term-for-the-gas', 'which-way-does-metal-go'])(
-    '%s prints no coefficient, no modulus with and without the term, no shift',
+    '%s prints no coefficient, no modulus with and without the term, no shift, and no modulus or distance',
     sid => {
       const text = said(ID, sid);
       expect(text).not.toMatch(
-        /The coefficient \(cited\)|Distance modulus, term|What the term changes/
+        /The coefficient \(cited\)|Distance modulus, term|What the term changes|Distance modulus shown|Distance shown/
       );
-      expect(text).toMatch(/Distance modulus shown/);
     }
   );
   test('the-distance-twice prints them', () => {
@@ -155,6 +154,7 @@ describe('The Metallicity Term: which way metal goes', () => {
     expect(text).toMatch(/29\.403/);
     expect(text).toMatch(/29\.444/);
     expect(text).toMatch(/0\.217/);
+    expect(text).toMatch(/Distance modulus shown/);
   });
 });
 
@@ -172,10 +172,18 @@ describe('Who Gets Counted: what is missed, and the reach of a limit', () => {
     expect(said(ID, 'count-a-shallow-survey')).toMatch(/fainter than M = 8/);
     expect(tableOf(ID, 'count-a-shallow-survey')).toMatch(/^missed/m);
   });
-  test('reach-of-your-limit prints neither reach row, and the check names the instrument figures', () => {
-    const text = said(ID, 'reach-of-your-limit');
-    expect(text).not.toMatch(/is lost beyond/);
-    expect(said(ID, 'what-the-deep-survey-misses')).toMatch(/is lost beyond/);
+  test.each([
+    'a-survey-counts-what-it-sees',
+    'predict-what-is-missed',
+    'count-a-shallow-survey',
+    'count-a-deep-survey',
+    'what-the-deep-survey-misses',
+    'reach-of-your-limit',
+  ])('%s prints neither reach row, which reach-of-your-limit asks for', sid => {
+    expect(said(ID, sid)).not.toMatch(/is lost beyond/);
+  });
+  test('the reach rows print again after reach-of-your-limit, and its check names the instrument figures', () => {
+    expect(said(ID, 'volume-from-two-limits')).toMatch(/is lost beyond/);
     const ok = stepOf(ID, 'reach-of-your-limit').validate({
       limit: 14,
       sun: 711,

@@ -60,7 +60,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'Una recta ya está quitada: el reloj con que se comparan los instantes es la mejor recta. ¿Qué tipo de cambio no podría absorber?',
       ],
       because:
-        'Una onda lenta. Un error constante en el periodo supuesto es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la fase resonante del par, y eso es una onda cuya longitud es el tiempo que tarda esa fase en dar una vuelta.',
+        'Una onda lenta. Un error constante en el periodo supuesto es una recta en los instantes y el reloj de línea recta lo absorbe; lo que no puede absorber es un empujón que crece y se apaga a medida que gira la fase resonante del par (el ángulo que dice dónde están los dos planetas en su disposición repetida), y eso es una onda cuya longitud es el tiempo que tarda esa fase en dar una vuelta.',
     },
     'read-the-wave': {
       title: 'Lee la onda',

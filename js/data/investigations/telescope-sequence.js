@@ -8,8 +8,7 @@
 // one-line re-export of a named export here, and the instructor modules read
 // INSTRUCTOR. No imports: every number a step states is recomputed in
 // tests/telescopeLessons.test.js from the instrument (js/telescopeWidgets.js over
-// js/kernels/detector/optics.js and Prompt 183's PSF tool). Every step carries a
-// `sid`, an opaque stable id that student progress is keyed by.
+// js/kernels/detector/optics.js and Prompt 183's PSF tool).
 //
 // The frame is synthetic and says so; the seeing is an input; the Rayleigh
 // separation is computed and the FWHM is measured, and they are never called the
@@ -308,7 +307,9 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER = {
           return {
             level: 'error',
             message:
-              'The width is right, but an uncertainty is never zero: take it from the number after the ± in the same row.',
+              v.s <= 0
+                ? 'The width is right, but an uncertainty is never zero: take it from the number after the ± in the same row.'
+                : 'The width is right, but the uncertainty is not the one in the row: take it from the number after the ± in the same row, in arcseconds.',
           };
         }
         return {

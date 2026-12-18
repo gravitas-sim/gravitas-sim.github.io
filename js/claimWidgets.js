@@ -515,12 +515,15 @@ function drawCoverage(canvas, v, _ctx, spec) {
     g.fillRect(X(row.est) - 2, y - 2, 4, 4);
   });
   g.setLineDash([]);
-  g.strokeStyle = colors.ink;
-  g.lineWidth = 1.5;
-  g.beginPath();
-  g.moveTo(X(f.truth), r.y);
-  g.lineTo(X(f.truth), r.y + r.h);
-  g.stroke();
+  // A step that withholds the truth draws the bars alone: bars against the line are the count.
+  if (!holds(spec, 'truth')) {
+    g.strokeStyle = colors.ink;
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(X(f.truth), r.y);
+    g.lineTo(X(f.truth), r.y + r.h);
+    g.stroke();
+  }
   g.font = typeAt(TYPE.TICK);
   g.fillStyle = colors.muted;
   g.textAlign = 'left';
@@ -613,6 +616,7 @@ const COVERAGE = {
       { label: t('claimW.c.row.case'), value: t(`claimW.c.case.${f.kind}`) },
       { label: t('claimW.c.row.repeats'), value: String(f.M) },
       {
+        id: 'truth',
         label: t('claimW.c.row.truth'),
         value: fix(f.truth, f.kind === 'parallax' ? 1 : 2),
       },
@@ -649,6 +653,7 @@ const COVERAGE = {
       });
     rows.push(
       {
+        id: 'first',
         label: t('claimW.c.row.first'),
         value: f.rows
           .slice(0, 5)

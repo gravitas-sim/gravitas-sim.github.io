@@ -121,7 +121,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
     },
     'why-not-exactly-95': {
       title: 'Por qué un límite superior no alcanza su nivel',
-      body: 'Con una tasa verdadera de 3,0 los límites cumplieron el 95,6 por ciento, y con 4,0 cumplieron el 98,7. Las cuentas de sucesos son números enteros.',
+      body: 'Con una tasa verdadera de 3,0 los límites cumplieron el 95,5 por ciento, y con 4,0 cumplieron el 98,7. Las cuentas de sucesos son números enteros.',
       prompt: '¿Qué muestra el salto entre las dos coberturas?',
       options: [
         'Una cuenta solo puede tomar valores enteros, así que el límite toma pocos valores discretos y la cobertura no se puede ajustar a exactamente 95 por ciento; es al menos 95 por construcción',
@@ -145,7 +145,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
         'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
       hints: ['Resta al producto 2,576 veces el error del producto.'],
       worked:
-        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. Con la masa de prueba en 0,695, el instrumento da un chi cuadrado de 6,6, la subida que representa el intervalo. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
+        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. A esa masa el perfil cuesta 6,6, que es 2,576 al cuadrado: la subida que representa el intervalo. La masa de prueba del instrumento avanza de 0,5 en 0,5, así que la cota queda entre dos pasos. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
       feedback: {
         close: 'Casi. La cota queda por debajo del producto, no por encima.',
         off: 'm = 0,85 − 2,576 × 0,06.',
@@ -288,7 +288,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
     },
     'the-parallax-error-share': {
       title: 'Cuánto del paralaje es su incertidumbre',
-      body: 'Un paralaje solo es una medición cuando su incertidumbre es una parte pequeña de él. Con las 14 épocas, toma del panel el paralaje y su incertidumbre. El panel no da esta proporción.',
+      body: 'Un paralaje solo es una medición cuando su incertidumbre es una parte pequeña de él. Con las 14 épocas, toma del panel el paralaje y su incertidumbre. El panel da el paralaje entre su incertidumbre; esta proporción es la inversa.',
       prompt: 'La incertidumbre como porcentaje del paralaje',
       hints: [
         'Divide la incertidumbre entre el paralaje y multiplica por 100.',
@@ -377,8 +377,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Casi. a al cubo entre P al cuadrado, con a en ua y P en años.',
         'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: 9,08 al cubo es unos 750 y 14,13 al cuadrado unos 200.',
-        off: '9,08³ ÷ 14,13².',
+          'Se pasa una potencia de diez: revisa el cubo del eje en ua y el cuadrado del periodo en años.',
+        off: 'El eje en ua al cubo, entre el periodo en años al cuadrado.',
       },
     },
     'a-nearer-star': {
@@ -410,7 +410,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       feedback: {
         close: 'Casi. La incertidumbre con 8 épocas entre la de 12.',
         'wrong-order-of-magnitude': 'Un factor de dos o tres, no de diez.',
-        off: '(incertidumbre del periodo, 8 épocas) ÷ 0,064.',
+        off: '(incertidumbre del periodo, 8 épocas) ÷ (incertidumbre del periodo, 12 épocas).',
       },
     },
     'the-node': {
@@ -437,7 +437,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
     },
     'the-reference-frame': {
       title: 'Un paralaje relativo y la masa',
-      body: 'Los 100 mas son un paralaje relativo a estrellas de referencia, y la herramienta dice que la distancia y la suma de masas salen altas en el paralaje medio de esas estrellas.',
+      body: 'Los 100 mas son un paralaje relativo a estrellas de referencia, cuyo paralaje medio la herramienta no conoce.',
       prompt:
         'Si el paralaje medio de las estrellas de referencia no es cero, la suma de masas verdadera es&hellip;',
       options: [
@@ -558,7 +558,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
     },
     'the-limit-is-the-picture': {
       title: '¿Por qué 30 km, si el catálogo llega más abajo?',
-      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares. La imagen tiene 2,02 km por píxel, así que 30 km son unos 15 píxeles de ancho.',
+      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares. La imagen tiene 2,02 km por píxel.',
       prompt: '¿Por qué?',
       options: [
         'El catálogo está mal por debajo de 30 km',

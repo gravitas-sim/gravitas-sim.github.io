@@ -37,7 +37,10 @@ export default {
           'A power of ten out: a hundredth of a magnitude is about one percent.',
         off: 'magnitudes × 92.1 = percent.',
       },
-      tool: DIFF({ mode: 3 }),
+      tool: {
+        ...DIFF({ mode: 3 }),
+        withhold: ['period', 'amplitude', 'chi2'],
+      },
     },
     {
       sid: 'the-period-in-hours',

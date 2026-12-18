@@ -3512,6 +3512,9 @@ test.describe('the central experiment of each investigation', () => {
       id: 'which-surface-is-older',
       title:
         'which-surface-is-older: the lunar highland has 40 craters at least 30 km across and 17 at least 50 km @accepts:ce.which-surface-is-older',
+      // The step opens on Mars (its start state) and asks the student to
+      // choose the Moon: the choice is set here, as the student makes it.
+      preset: [['pair', 0]],
       row: /^Lunar highland$/i,
       values: [
         [30, 40, 0.5],
@@ -3522,6 +3525,10 @@ test.describe('the central experiment of each investigation', () => {
       id: 'craters-by-size',
       title:
         'craters-by-size: the Martian highland fit holds 91 craters from 20 km and 31 from 40 km @accepts:ce.craters-by-size',
+      // The step opens on the first region (its start state) and asks the
+      // student to choose the Martian highland: the choice is set here, as
+      // the student makes it.
+      preset: [['region', 2]],
       row: /^Craters in the fit$/i,
       values: [
         [20, 91, 0.5],

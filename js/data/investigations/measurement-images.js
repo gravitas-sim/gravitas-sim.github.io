@@ -117,8 +117,9 @@ export const HOW_FAR_IS_THAT_STAR = {
       hints: ['What else, besides distance, moves a star between two dates?'],
       because:
         'It cannot tell the two apart. Between two dates the star has moved by its own motion and by a different part of its yearly loop, and one pair of positions has no way to say how much is which. The tool labels such a result a shift under a fixed-motion assumption, and gives no parallax or distance for it.',
-      // The tool labels a shift a fixed-motion assumption, which is the answer: held until `the-shift`.
-      tool: { ...SP({ fit: 0, n: 14 }), withhold: ['label'] },
+      // The tool labels a shift a fixed-motion assumption and prints the parallax it could hide,
+      // which is the answer: both rows are held until `the-shift`.
+      tool: { ...SP({ fit: 0, n: 14 }), withhold: ['label', 'lever'] },
     },
     {
       sid: 'the-shift',
@@ -769,12 +770,13 @@ const FSO = (values = {}, hide = [], start = null) => ({
 });
 /**
  * The frame before the student has predicted what the list will hold: the count of listed
- * sources, the flag count and the circles drawn around the listed sources stay off the panel until
- * `how-many-sources`, the step that asks for them.
+ * sources, the flag count, the circles drawn around the listed sources and the note that the list
+ * is of what stands out of the noise stay off the panel until `how-many-sources`, the step that
+ * asks for them.
  */
 const FSO_HELD = () => ({
   ...FSO({}, ['sigma', 'truth']),
-  withhold: ['sources', 'flagged', 'marks'],
+  withhold: ['sources', 'flagged', 'marks', 'how'],
 });
 const FCO = (values = {}, hide = [], start = null) => ({
   id: 'field-completeness',
@@ -1019,6 +1021,11 @@ export const WHAT_IS_IN_THIS_FIELD = {
       ],
       answer: 0,
       misconceptions: [
+        {
+          id: 'width-sets-brightness',
+          option: 1,
+          say: 'The width says how far a star’s light is spread over the pixels, not how much light it has. The brightness of the added stars is a separate setting: their magnitudes.',
+        },
         {
           id: 'wide-is-easy',
           option: 2,

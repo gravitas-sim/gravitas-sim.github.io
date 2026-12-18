@@ -13,6 +13,10 @@ const SNR = (values = {}) => ({
   id: 'ccd-snr',
   values: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100, ...values },
 });
+const SNR_HELD = (values = {}, rows = []) => ({
+  ...SNR(values),
+  withhold: ['curve', ...rows],
+});
 
 const SIGNAL_NOISE_AND_EXPOSURE = {
   id: 'signal-noise-and-exposure',
@@ -114,7 +118,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
              <strong>calculation</strong>, not a picture: the star’s light comes
              from the radiation kernel’s V band. Brightness is in V magnitudes,
              where a larger number is fainter.`,
-      tool: SNR(),
+      tool: SNR_HELD({}, ['dominant']),
     },
     {
       sid: 'one-star-one-minute',
@@ -143,7 +147,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
           return {
             level: 'ok',
             message:
-              '33,600 electrons in the aperture against a noise of 221: a signal-to-noise of 152, a measurement good to 0.7 percent, or 0.007 magnitude. The star’s own photons are most of the noise: the square root of 33,600 is 183.',
+              '33,600 electrons in the aperture against a noise of 221: a signal-to-noise of 152, a measurement good to 0.7 percent, or 0.007 magnitude.',
           };
         }
         return {
@@ -152,7 +156,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set V = 15, 60 seconds, a 5 pixel radius and “a dark site”, then read “Star’s electrons in the aperture (S)”, “Total noise” and “Signal-to-noise”.',
         };
       },
-      tool: SNR(),
+      tool: {
+        ...SNR_HELD({}, ['dominant']),
+        start: { mag: 17, exposure: 30, radius: 4 },
+      },
     },
     {
       sid: 'what-limits-the-bright-star',
@@ -186,7 +193,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
       ],
       because:
         'The star’s own photon noise, the square root of its electrons, is the largest term. A star in this regime is photon-limited: nothing about the camera or the sky would change the result much, only more light. A bright star is the case the textbook formula simplifies to.',
-      tool: SNR(),
+      tool: SNR_HELD({}, ['dominant']),
     },
     {
       sid: 'predict-four-times',
@@ -209,7 +216,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
       ],
       because:
         'About twice. When the terms in the noise all grow with the exposure, the signal grows as t and the noise as the square root of t, so the signal-to-noise grows as the square root of t. Four times the time gives twice the quality.',
-      tool: SNR(),
+      tool: SNR_HELD(),
     },
     {
       sid: 'four-times-longer',
@@ -242,7 +249,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set the exposure to 240 seconds and read “Signal-to-noise”; divide it by 152.5.',
         };
       },
-      tool: SNR({ exposure: 240 }),
+      tool: { ...SNR({ exposure: 240 }), start: { sky: 0 } },
     },
     {
       sid: 'a-faint-star',
@@ -274,7 +281,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
           return {
             level: 'ok',
             message:
-              '2.6 at 10 seconds and 8.1 at 40: four times the exposure gave three times the quality, not two. The star is faint and the exposure short, so the read noise dominates, and while it does, the signal-to-noise grows nearly as fast as the exposure.',
+              '2.6 at 10 seconds and 8.1 at 40: four times the exposure gave three times the quality, not two.',
           };
         }
         return {
@@ -283,7 +290,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set V = 19, a 3 pixel radius and “a dark site”, then read “Signal-to-noise” at 10 seconds and at 40 seconds.',
         };
       },
-      tool: SNR({ mag: 19, exposure: 10, radius: 3 }),
+      tool: {
+        ...SNR({ mag: 19, exposure: 10, radius: 3 }),
+        start: { mag: 17, exposure: 30, sky: 0 },
+      },
     },
     {
       sid: 'why-more-than-double',
@@ -401,7 +411,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set “a dark site”, a 5 pixel radius, and read “Faintest star at signal-to-noise 5” for 60 seconds and for 240 seconds; subtract.',
         };
       },
-      tool: SNR({ exposure: 60 }),
+      tool: {
+        ...SNR({ exposure: 60 }),
+        start: { exposure: 20, radius: 3, sky: 0 },
+      },
     },
     {
       sid: 'what-you-worked-out',

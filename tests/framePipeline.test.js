@@ -710,12 +710,22 @@ const DIFF_HELD = m =>
     values: { draw: 1, reduction: 3, truth: 0, mode: m },
     withhold: ['period', 'amplitude', 'chi2'],
   });
+// The two predictions also take the picture control, and the presets that set it, off the panel:
+// the picture of the variable against the comparison is the curve they ask about.
+const DIFF_PREDICT = m =>
+  JSON.stringify({
+    id: 'diff-photometry',
+    values: { draw: 1, reduction: 3, truth: 0, mode: m },
+    withhold: ['period', 'amplitude', 'chi2'],
+    hide: ['mode'],
+    presets: false,
+  });
 const PRE_185_CORE = [
-  ['forty-frames', 'read', undefined, null, null, DIFF(0)],
-  ['the-star-alone', 'measure', undefined, null, null, DIFF(0)],
-  ['where-the-wander-comes-from', 'question', 'choice', 1, null, DIFF(1)],
-  ['against-the-comparison', 'measure', undefined, null, null, DIFF(3)],
-  ['predict-the-curve', 'predict', undefined, 1, null, DIFF_HELD(3)],
+  ['forty-frames', 'read', undefined, null, null, DIFF_HELD(0)],
+  ['the-star-alone', 'measure', undefined, null, null, DIFF_HELD(0)],
+  ['where-the-wander-comes-from', 'question', 'choice', 1, null, DIFF_HELD(1)],
+  ['against-the-comparison', 'measure', undefined, null, null, DIFF_HELD(3)],
+  ['predict-the-curve', 'predict', undefined, 1, null, DIFF_PREDICT(3)],
   ['the-sine', 'measure', undefined, null, null, DIFF(2)],
   ['is-it-real', 'question', 'choice', 1, null, DIFF(2)],
   ['what-you-worked-out', 'read', undefined, null, null, DIFF(2)],
@@ -727,7 +737,7 @@ const PRE_185_DEPTH = [
     0.81,
     0.03,
     'against-the-comparison',
-    DIFF(3),
+    DIFF_HELD(3),
   ],
   // 0.1223 day x 24 = 2.9352 h: the target was corrected from 2.93 to 2.94 (same tolerance).
   ['the-period-in-hours', 'quantitative', 2.94, 0.1, 'the-sine', DIFF(2)],

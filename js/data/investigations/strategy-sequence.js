@@ -451,7 +451,9 @@ export const WHY_THE_PERIOD_IS_WRONG_DEEPER = {
           return {
             level: 'error',
             message:
-              'The period is right, but an uncertainty is never zero: take it from the number after the ± in the same row.',
+              v.s <= 0
+                ? 'The period is right, but an uncertainty is never zero: take it from the number after the ± in the same row.'
+                : 'The period is right, but the uncertainty is not the one in the row: take it from the number after the ± in the same row, in days.',
           };
         }
         return {

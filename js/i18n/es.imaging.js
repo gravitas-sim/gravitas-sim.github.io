@@ -138,7 +138,7 @@ export const ES_IMAGING = {
     '{value} mas ± {sigma}, relativo a estrellas de referencia',
   'imgW.o.row.frame': 'Sistema de referencia',
   'imgW.o.value.frame':
-    'El paralaje es relativo: la distancia y la suma de masas salen altas en el paralaje medio de las estrellas de referencia',
+    'El paralaje es relativo a estrellas de referencia cuyo paralaje medio no se conoce aquí',
   'imgW.o.row.nodeNote': 'El nodo',
   'imgW.o.value.nodeNote':
     'Solo con posiciones no se sabe cuál de los dos cruces es el ascendente, así que el nodo se da entre 0 y 180 grados',
@@ -185,6 +185,8 @@ export const ES_IMAGING = {
   'imgW.f.row.false': 'Fuentes que no son una estrella colocada',
   'imgW.f.value.how':
     'La lista es de lo que sobresale del ruido con este umbral, no de lo que hay. El ancho es una gaussiana circular ajustada a las seis o así estrellas limpias más brillantes: es el ancho de este cuadro solamente, y no ve un perfil que el modelo no pueda dibujar',
+  'imgW.f.value.howWidth':
+    'El ancho es una gaussiana circular ajustada a las seis o así estrellas limpias más brillantes: es el ancho de este cuadro solamente, y no ve un perfil que el modelo no pueda dibujar',
   'imgW.c.title': '¿Cuán débil puede ver el detector?',
   'imgW.c.note':
     'Se añaden estrellas de brillo conocido a una copia del mismo cuadro, el detector vuelve a mirar, y la proporción que halla, por magnitud, es la completitud de esta búsqueda en este cuadro. Las magnitudes son instrumentales: menos 2,5 por el logaritmo de los electrones por segundo, así que un número menor es más brillante.',

@@ -49,6 +49,9 @@ const CASES = [
   {
     id: 'which-surface-is-older',
     sid: 'count-the-moon',
+    // The step opens on Mars (its start state) and asks for the Moon: the
+    // choice is made here, as the student makes it.
+    setup: [['pair', 0]],
     row: /Lunar highland/i,
     rowEs: /Tierras altas lunares/i,
     picture: true,
@@ -141,6 +144,13 @@ for (const c of CASES) {
         ? await deepPlan(page, c.id)
         : await lessonPlan(page, c.id);
       await walkToSid(page, plan, c.sid);
+      for (const [control, value] of c.setup ?? []) {
+        const el = page.locator(
+          `#investigationToolControls [data-tool="${control}"]`
+        );
+        await el.fill(String(value));
+        await el.dispatchEvent('input');
+      }
 
       const readout = page.locator('#investigationToolReadout');
       await expect(readout).toContainText(/\d/, { useInnerText: true });

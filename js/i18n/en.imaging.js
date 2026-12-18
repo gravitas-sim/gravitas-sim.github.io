@@ -133,7 +133,7 @@ export const EN_IMAGING = {
   'imgW.o.value.plx': '{value} mas ± {sigma}, relative to reference stars',
   'imgW.o.row.frame': 'Reference frame',
   'imgW.o.value.frame':
-    'The parallax is relative: the distance and the mass sum read high by the reference stars’ mean parallax',
+    'The parallax is relative to reference stars whose own mean parallax is not known here',
   'imgW.o.row.nodeNote': 'The node',
   'imgW.o.value.nodeNote':
     'Positions alone cannot tell which of the two crossings is ascending, so the node is given from 0 to 180 degrees',
@@ -180,6 +180,8 @@ export const EN_IMAGING = {
   'imgW.f.row.false': 'Sources that are not a star that was placed',
   'imgW.f.value.how':
     'The list is of what stands out of the noise at this threshold, not of what is there. The width is a circular Gaussian fitted to the six or so brightest clean stars: it is the width of this frame only, and it does not see a profile the model cannot draw',
+  'imgW.f.value.howWidth':
+    'The width is a circular Gaussian fitted to the six or so brightest clean stars: it is the width of this frame only, and it does not see a profile the model cannot draw',
   'imgW.c.title': 'How faint can the detector see?',
   'imgW.c.note':
     'Stars of known brightness are added to a copy of the same frame, the detector looks again, and the share it finds, by magnitude, is the completeness of this search of this frame. Magnitudes here are instrumental: minus 2.5 times the logarithm of the electrons a second, so a smaller number is brighter.',

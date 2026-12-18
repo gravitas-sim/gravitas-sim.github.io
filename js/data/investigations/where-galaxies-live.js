@@ -333,7 +333,7 @@ const WHERE_GALAXIES_LIVE = {
           return {
             level: 'error',
             message:
-              'A density is a count over its shell’s volume: 5,810 cubic megaparsecs at 100 to 125 and 44,600 at 300 to 325. These do not fit: take each pair from its own shell.',
+              'A density is a count over its shell’s volume, so each count goes with the density of its own shell. These do not fit: take each pair from its own shell.',
           };
         const want = n => 100 / Math.sqrt(n);
         const bad = [

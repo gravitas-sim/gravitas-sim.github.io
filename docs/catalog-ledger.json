@@ -794,11 +794,11 @@
         "Q5": "Quantitative: the cubic check by hand and a nearer star (a 20 percent parallax error doubles the mass); advanced: the student's own period uncertainties at 8 and 12 epochs give their ratio, the node and the reference frame stay questions."
       },
       "leak": {
-        "L1": "HOLDS: no field cue or placeholder holds a numeral. The core measure steps open away from their answers (a-circle-tried and the-orbit-at-three-counts at six epochs, the-mass-of-the-pair at 60 mas). DOES NOT HOLD for the deeper a-nearer-star (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): it opens at 80 mas with the panel's mass sum, 7.33, already showing, and its answer is 7.3.",
+        "L1": "HOLDS: no field cue or placeholder holds a numeral. The core measure steps open away from their answers (a-circle-tried and the-orbit-at-three-counts at six epochs, the-mass-of-the-pair at 60 mas), and the deeper a-nearer-star now opens at 100 mas (it opened at 80 mas with the panel's mass sum, 7.33, already showing), read in a browser.",
         "L2": "FIXED: predict-the-circle opens at six epochs (no fit shown); the circle step opens on a different refusal; the three-counts step opens on the circular model at six epochs.",
         "L3": "FIXED: the prediction of the circle's chi-square is asked before the circular fit is shown (the first step opens on the elliptical fit at twelve epochs, with its own chi-square, 17.9 for 17 degrees of freedom); the 13.3 year period is gone from the options.",
-        "L4": "FIXED: the hints of the circle and mass steps point at where the panel says what is constrained; the refusal below eight epochs is found, not announced. The body of the deeper step the-reference-frame still says that the mass sum reads high, which is the direction it asks for (see L5).",
-        "L5": "DOES NOT HOLD at one row (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): Reference frame says that the distance and the mass sum read high by the reference stars' mean parallax, and it is on the panel from the first step; the deeper step the-reference-frame asks whether the true mass sum is higher or lower."
+        "L4": "FIXED: the hints of the circle and mass steps point at where the panel says what is constrained; the refusal below eight epochs is found, not announced. The body of the deeper step the-reference-frame no longer says which way the mass sum reads (see L5), and the feedback of the-mass-by-hand and eight-epochs no longer prints 9.08, 14.13 or 0.064.",
+        "L5": "HOLDS: the Reference frame row now says only that the parallax is relative to reference stars whose own mean parallax is not known here, so the direction the deeper step the-reference-frame asks about is in its explanation and not on the panel (it said the distance and the mass sum read high by those stars' mean parallax, from the first step); read in a browser, in English and from the Spanish row."
       },
       "task_rule_items": [
         "T1: the chi-square of the circle, the periods and their uncertainties, the axis, the parallax and the mass sum are taken from the panel with their provenance.",
@@ -808,7 +808,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts whether a circle fits (predict-the-circle, held until what-the-refusal-says; it opens on the elliptical model at six epochs, which the panel refuses, so no chi-square shows), reads 5225 from the circle's refusal (a-circle-tried), takes the period and its uncertainty at 8, 10 and 12 epochs (the-orbit-at-three-counts), says which count to trust, and takes the axis, period, parallax and mass sum from the panel (the-mass-of-the-pair, opening at 60 mas). Five ids are retired (predict-the-shape, a-circle-first, the-elliptical-fit, the-mass-sum, six-epochs); a-nearer-star is kept. from-arcseconds-to-au, the-mass-by-hand and eight-epochs no longer print 0.908, 9.08 au or 0.06 years in their bodies (their worked answers still do, and the feedback on a wrong answer of the-mass-by-hand still prints 9.08 and 14.13 and that of eight-epochs 0.064). Cues moved from hint to want; quiet canvas. The Spanish has the same steps. Deferred: which epochs to use (D-R4-404-05). Register D-R4-404-04 to -06. The student walk is NOT RUN; the register records a browser walk by script, not committed, of a-circle-tried, the-orbit-at-three-counts and the-mass-of-the-pair in English and Spanish (D-R4-404-09), which did not cover the quantitative or advanced steps. Since this review #1007 gave the instrument a text table of the positions and the fitted track and spelled periodo in the Spanish, and #1041, #1049 and #1050 changed other lessons in the same shared files; no English step, answer, tolerance or instrument row of this lesson changed.",
+      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts whether a circle fits (predict-the-circle, held until what-the-refusal-says; it opens on the elliptical model at six epochs, which the panel refuses, so no chi-square shows), reads 5225 from the circle's refusal (a-circle-tried), takes the period and its uncertainty at 8, 10 and 12 epochs (the-orbit-at-three-counts), says which count to trust, and takes the axis, period, parallax and mass sum from the panel (the-mass-of-the-pair, opening at 60 mas). Five ids are retired (predict-the-shape, a-circle-first, the-elliptical-fit, the-mass-sum, six-epochs); a-nearer-star is kept. from-arcseconds-to-au, the-mass-by-hand and eight-epochs no longer print 0.908, 9.08 au or 0.06 years in their bodies (their worked answers still do, and the feedback on a wrong answer of the-mass-by-hand and eight-epochs no longer prints them). Cues moved from hint to want; quiet canvas. The Spanish has the same steps. Deferred: which epochs to use (D-R4-404-05). Register D-R4-404-04 to -06. The student walk is NOT RUN; the register records a browser walk by script, not committed, of a-circle-tried, the-orbit-at-three-counts and the-mass-of-the-pair in English and Spanish (D-R4-404-09), which did not cover the quantitative or advanced steps. Since this review #1007 gave the instrument a text table of the positions and the fitted track and spelled periodo in the Spanish, and #1041, #1049 and #1050 changed other lessons in the same shared files; no English step, answer, tolerance or instrument row of this lesson changed.",
       "step_revisions": [
         {
           "sid": "predict-the-shape",
@@ -849,14 +849,30 @@
         {
           "sid": "what-you-worked-out",
           "change": "REWORD: the recap says that below eight epochs the tool gave nothing (it said that six epochs gave nothing)."
+        },
+        {
+          "sid": "a-nearer-star",
+          "change": "PRESENTATION: it opens at 100 mas (`tool.start`), so the mass sum at 80 mas is set and read by the student. Same id, same task."
+        },
+        {
+          "sid": "the-reference-frame",
+          "change": "PRESENTATION: the body and the instrument's Reference frame row no longer say the mass sum reads high; the explanation still does. Same id, same task."
+        },
+        {
+          "sid": "eight-epochs",
+          "change": "PRESENTATION: the asked line says the factor is against 12 epochs (it said only 8), as the Spanish did; the feedback no longer prints 0.064. Same id, same task."
+        },
+        {
+          "sid": "the-mass-by-hand",
+          "change": "PRESENTATION: the feedback on a wrong answer no longer prints 9.08, 14.13 or the formula's values. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e1c911182e322b9e498cf7f37aaea9ccd7dac12309a3d09d62b34dcaad718994",
+      "hash": "85dc00dc4b7eda2fe1615dbc81506865f91bee4cdc4001e17741503e83d3e7da",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson (10 core and 5 deeper steps; English, Spanish, instructor text) at the tip against #939, the instrument's rows at every opening state, D-R4-404-04 to -09, the revision record and #1007 to #1050. Changed reason, step_revisions and L1, L3, L4, L5; the English lesson is unchanged since #939. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip against the PR that listed four faults; Read in a browser at desktop width in English (base and tip): a-nearer-star opened at 80 mas with the mass sum 7.33 on the panel and now opens at 100 mas; the Reference frame row no longer says the mass sum reads high; the feedback of the-mass-by-hand and eight-epochs no longer prints 9.08, 14.13 or 0.064; eight-epochs asks against 12 epochs. Corrected L1, L4, L5 and the reason; added four step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -1329,15 +1345,15 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "PARTIAL: the fitted amplitude (0.0417) was printed on the two predictions and stated in an option and a message before the estimate; the two predictions now withhold the fitted period, amplitude and chi-square and the option and message are reworded (D-R4-REPAIR-05-01), but the same readout rows still print them on forty-frames, the-star-alone, where-the-wander-comes-from and against-the-comparison, laid before the predictions, and on the quantitative step magnitudes-to-percent (found in review, not fixed: see open items). Before: HOLDS: each step opens at the picture it names.",
+        "L2": "HOLDS: the fitted amplitude (0.0417) was printed on the two predictions and stated in an option and a message before the estimate; the two predictions withhold the fitted period, amplitude and chi-square and the option and message are reworded (D-R4-REPAIR-05-01), and now forty-frames, the-star-alone, where-the-wander-comes-from, against-the-comparison and the quantitative magnitudes-to-percent withhold them too, so they first print at the-sine (read in a browser at the first step, where the panel printed a period of 0.122 d and an amplitude of 0.0417 ± 0.0018 mag). Each step opens at the picture it names.",
         "L3": "HOLDS: predict-the-curve no longer states that the variable changes by 0.04 magnitude or its ratio to the check star’s scatter; the estimate is held until the fit.",
         "L4": "HOLDS: the amplitude and its ratio to the scatter are stated at the step that settles the estimate, after the fit.",
-        "L5": "PARTIAL: no accessible description states the amplitude on the two predictions, where the readout rows are withheld; the readout row 'Amplitude of the best sine' (0.0417 ± 0.0018) prints on the steps named under L2 (found in review, not fixed)."
+        "L5": "HOLDS: no accessible description states the amplitude on the two predictions, where the readout rows are withheld, and the rows are withheld on the steps before them; on the two predictions the picture control and its presets are off the panel, because 'The variable against the comparison' draws the fitted sine and lists its points (read in a browser). A student who chooses that picture on an earlier step, where the control is the task, still sees the sine drawn."
       },
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "predict-the-curve and the new step predict-the-amplitude now open on a panel with the fitted period, amplitude and chi-square withheld until the-sine; predict-the-amplitude asks for an estimate in magnitudes before the fit, and is-it-real sets it beside the fit. The 0.04 magnitude amplitude no longer appears in a step body, option or message before that estimate (the panel's amplitude row still does on the steps named in leak L2): the option reads \"no pattern: the variation is too small to see\", the predict-the-curve body no longer says the star changes by 0.04 magnitude, and the message after the-star-alone says the star's own variation is \"much smaller than this wander\". the-sine no longer calls the period good to about two percent; it says the instrument prints no error on it. In the deeper steps the-whole-pipeline became the choice choose-the-comparison-star, and the-period-in-hours now answers 2.94 (was 2.93). The one-Sun stage is removed; the Spanish follows, with a new messages file for its check messages. Since the review recorded here, #1041 corrected the-period-in-hours to 2.94 and #1050 added the withhold on the two predictions. Walk: NOT VERIFIED; D-R4-406-02 records that the Observatory panel step of choose-the-comparison-star was not walked in a browser, and #1041 and #1050 changed steps after that record.",
+      "reason": "predict-the-curve and the new step predict-the-amplitude now open on a panel with the fitted period, amplitude and chi-square withheld until the-sine; predict-the-amplitude asks for an estimate in magnitudes before the fit, and is-it-real sets it beside the fit. The 0.04 magnitude amplitude no longer appears in a step body, option or message before that estimate (the panel's amplitude row no longer does on the steps before the-sine): the option reads \"no pattern: the variation is too small to see\", the predict-the-curve body no longer says the star changes by 0.04 magnitude, and the message after the-star-alone says the star's own variation is \"much smaller than this wander\". the-sine no longer calls the period good to about two percent; it says the instrument prints no error on it. In the deeper steps the-whole-pipeline became the choice choose-the-comparison-star, and the-period-in-hours now answers 2.94 (was 2.93). The one-Sun stage is removed; the Spanish follows, with a new messages file for its check messages. Since the review recorded here, #1041 corrected the-period-in-hours to 2.94 and #1050 added the withhold on the two predictions. Walk: NOT VERIFIED; D-R4-406-02 records that the Observatory panel step of choose-the-comparison-star was not walked in a browser, and #1041 and #1050 changed steps after that record.",
       "step_revisions": [
         {
           "sid": "the-whole-pipeline",
@@ -1370,14 +1386,22 @@
         {
           "sid": "the-period-in-hours",
           "change": "The answer is 2.94 hours (was 2.93; 0.1223 day times 24, tolerance 0.1 unchanged) in #1041, and the worked text says the table prints no error on the period."
+        },
+        {
+          "sid": "forty-frames, the-star-alone, where-the-wander-comes-from, against-the-comparison, magnitudes-to-percent",
+          "change": "PRESENTATION: the fitted period, amplitude and chi-square rows are withheld until the-sine. Same ids, same tasks."
+        },
+        {
+          "sid": "predict-the-curve, predict-the-amplitude",
+          "change": "PRESENTATION: the picture control and its presets are off the panel. Same ids, same tasks."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d7692832494ee68543e391f114b4d4301c6c82731c95bf8110e482b74825515b",
+      "hash": "4e5816add298344c09d5b9a246e13f0d74758d8e485f98decbfde9290008e887",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1041 and #1050 and v3.0..HEAD for the lesson, deeper file, both Spanish files and messages, detectorWidgets.js (readout run in Node), record and register D-R4-406-02, D-R4-REPAIR-05-01. Fixed L2 and L5 (amplitude row prints earlier), Q3, Q4, reason, step revisions (insert missing), open item."
+        "note": "Read the lesson files and detectorWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the base printed a period of 0.122 d and an amplitude of 0.0417 ± 0.0018 mag at forty-frames and has the picture control on the two predictions; the tip withholds the fit rows on every step before the-sine (including magnitudes-to-percent) and takes the picture control and its presets off the two predictions. tests/framePipeline.test.js pins the new tool specs. Corrected L2, L5 and the reason; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -2414,8 +2438,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "CHANGED (392): the fit row Craters in the fit carries the id n, so that the count is taken by button; no value or state was edited. DOES NOT HOLD for the other steps (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): highland-slope, mars-slope, thin-mare and roll-off open on the state the step asks the student to set, so the index, the interval ends and, for roll-off, z are already on the panel, and so are the numbers of the deeper raise-the-floor and unbiased-form. count-both-highlands opens on the lunar mare, away from both counts, but setting the Martian highland from 20 km, as it asks, puts that fit's interval (1.39 to 2.09) on the panel, which is what narrower-predict then asks the student to predict.",
-        "L3": "HOLDS (392): narrower-predict no longer prints 40 and 91; the student takes both counts first (count-both-highlands). DOES NOT HOLD for the panel: the Martian interval is on screen at count-both-highlands, before narrower-predict (see L2).",
+        "L2": "CHANGED (392): the fit row Craters in the fit carries the id n, so that the count is taken by button; no value or state was edited. FIXED for the other steps: highland-slope, mars-slope, thin-mare and roll-off, and the deeper raise-the-floor and unbiased-form, open on another region or diameter (`tool.start`), and count-both-highlands withholds the index, unbiased-index and slope-check rows so that setting the Martian highland shows only its count (read in a browser: the lunar mare opened with its index and interval 1.39 to 6.47 on the panel; it now shows 'Craters in the fit' alone). The rows print again at mars-slope.",
+        "L3": "HOLDS (392): narrower-predict no longer prints 40 and 91; the student takes both counts first (count-both-highlands). HOLDS for the panel: the index rows are withheld at count-both-highlands, so the Martian interval is not on screen before narrower-predict (see L2).",
         "L4": "HOLDS (392): no body gives a number the step accepts as its answer before the reading; z is explained in one sentence in roll-off.",
         "L5": "UNCHANGED (392): no readout row text was edited."
       },
@@ -2447,14 +2471,26 @@
         {
           "sid": "the-limit-is-the-picture",
           "change": "REWORDED: one line gives the pixel scale behind 30 km (2.02 km to a pixel, about 15 pixels)."
+        },
+        {
+          "sid": "highland-slope, mars-slope, thin-mare, roll-off, raise-the-floor, unbiased-form",
+          "change": "PRESENTATION: each opens on another region or diameter (`tool.start`), so the readings are not on the panel when the step opens. Same ids, same tasks."
+        },
+        {
+          "sid": "count-both-highlands",
+          "change": "PRESENTATION: the index, unbiased-index and slope-check rows are withheld until mars-slope. Same id, same task."
+        },
+        {
+          "sid": "the-limit-is-the-picture",
+          "change": "PRESENTATION: the body gives the scale, 2.02 km to a pixel, and leaves the 15 pixels at 30 km to the student. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "be22f88d532e9556ba0e2a3061b362d1ab1f776a50f7110ddb17fff36e3dc0d4",
+      "hash": "90ed22bd29d8f31a0167bb9a5f3e8f89066f6a54eaa14ad13f0413fc247f77c2",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at the tip (10 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-02 and -04, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): count-both-highlands now shows 'Craters in the fit' alone (the index row with its interval printed at the lunar mare); the six steps that opened on the readings they ask for open on another region or diameter; the headless check still cannot see the crater lists (tools/lesson-standard.mjs). Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -2636,7 +2672,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4a9303278cedc96dc3336f2d5bd2b71571bdd2ff8f216980b200d89eb359ad4b",
+      "hash": "8d89f1ad6cbeee8b6291eb3235e6ac9972c92dd46ba1fa925a772b392d204ec2",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -2645,7 +2681,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in strategy-sequence.js (DESIGN_THE_SCHEDULE_DEEPER_ES): every changed Spanish line is the spelling período to periodo; figures 24 nights, 3,5 days and the 1,4-day alias are unchanged. The #1041 English change (uncertainty validator) is in WHY_THE_PERIOD_IS_WRONG_DEEPER, another lesson. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/strategy-sequence.js against v4: one check of verify-on-a-series (Why the Period Is Wrong) says the uncertainty is not the one in the row where it said an uncertainty is never zero; no step of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -4105,10 +4141,10 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "89c52aa805790a89e1d8e93993bf2db0f56ce6c10009b8c69c8ef6fd7632758c",
+      "hash": "e08a0cb57a9a98cee12e8a5e971bb194fb349565c913d238aac67b019bf30a4c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #945 (messages() loader in es/how-far-and-how-sure.js) and #1050 (gaia-sequence.js: step cuts-overlap re-anchored after the-distance-moves). That step belongs to WHAT_GAIA_DOES_NOT_SEE_DEEPER, not to HOW_FAR_AND_HOW_SURE, whose steps did not change. Also read #1051: the retired entry for where-the-threshold-falls moved from the deeper file to the lesson file, text unchanged."
+        "note": "Read the diff of js/data/investigations/gaia-sequence.js against v4: cuts-overlap (What Gaia Does Not See, quantitative) gains a tool.start with no cut on; no step of this lesson changed. Row text unchanged. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -4166,7 +4202,7 @@
       "task_rule_items": [
         "T1: the shift, chi-square, parallax and distance are taken from the panel with their provenance; the uncertainty stays typed, as no readout row holds it alone.",
         "T4: no second case; the lesson is one star. A transfer is recorded as not available (one frame of one star).",
-        "T5: feedback unchanged for the existing wrong options; how-many-sigma is retired for the-parallax-error-share, a number the panel does not print."
+        "T5: feedback unchanged for the existing wrong options; how-many-sigma is retired for the-parallax-error-share, a number the panel prints as its reciprocal (Parallax over its uncertainty), which the body now says."
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
@@ -4178,7 +4214,7 @@
         },
         {
           "sid": "how-many-sigma",
-          "change": "REVISE: retired, successor the-parallax-error-share (the share of the parallax that is its uncertainty, which the panel does not print)."
+          "change": "REVISE: retired, successor the-parallax-error-share (the share of the parallax that is its uncertainty, the reciprocal of the ratio the panel prints)."
         },
         {
           "sid": "predict-a-straight-line",
@@ -4199,14 +4235,22 @@
         {
           "sid": "predict-the-shift",
           "change": "REWORDED in place (#1050, predict-the-shift and predict-a-straight-line): predict-the-shift withholds the row that labels a shift a fixed-motion assumption (the answer) until the-shift; predict-a-straight-line opens on the two-epoch shift (`start`) and withholds the chi-square, degrees of freedom, p-value and verdict at every fit until a-straight-line-fails. Presentation only: same ids, tasks and answers."
+        },
+        {
+          "sid": "predict-the-shift",
+          "change": "PRESENTATION: the row 'Parallax the shift could hide, per 100 mas' (30 mas) is withheld with the label until the-shift, so the panel no longer says in a row what the answer says; read in a browser. Same id, same task."
+        },
+        {
+          "sid": "the-parallax-error-share",
+          "change": "PRESENTATION: the body says the panel prints the parallax over its uncertainty and the share is the other way up (it said the panel does not give the share). Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "73e34450eaf29430b04d1f1f515630589a4854ee77fe13eaad26db665c0e2f97",
+      "hash": "e514762283eecdaa1ef4d483633bff7afd8e80da04ac52b9b6003b51dad49952",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson, deeper steps and Spanish at the tip and the #1007 and #1050 diffs (#1041 and #1049 changed the claims lessons only), and recomputed every reading. Changed: Q5 said the corrected distance is shown after the question, but a-zero-point reads it first; #1050 now named in leak L2, the reason and a step revision. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the shift panel printed 'Parallax the shift could hide, per 100 mas: 30 mas' beside the held prediction, and now withholds it with the label until the-shift; the-parallax-error-share says the panel prints the parallax over its uncertainty (39.5), of which the share is the reciprocal. Corrected the task rule item and a step revision; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -4283,10 +4327,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5d7aa24f3688bb757d33f8968d09d6fa3eb90aba8b1dc39d71789b14b21005b1",
+      "hash": "cdc599b19b805dbaf78ef3c266aa3c00f7fa9213568d78d40d49eda7a0166206",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
       }
     },
     {
@@ -4549,10 +4593,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 847,
-      "hash": "b32f319758527681b4051f1d8fab711bb937cc042ff987015c77672138f1c503",
+      "hash": "14b1a32eabf7fb8a83643d1c68ace6548efb40ac3874d6203f212797983c07e5",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17 and 14,13 unchanged; the English change is chart-host code in atmosphereWidgets.js. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -5000,7 +5044,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "9e0c1f7b22b76043458d522a0c2611b5f323d2fbdebcd7c3ae47b7a4466aa99a",
+      "hash": "d5fcd329bd77be14604c45e1937a5b96f9fc45feda17ae63211a44363ef7418c",
       "depth_guidance": {
         "quantitative": {
           "en": "Students divide the model's largest k2/Q by the one the heat needs, and compare the k2/Q that fits across the observed range.",
@@ -5013,7 +5057,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
+        "note": "Read the diff of this change (satellite-sequence.js, tidesWidgets.js, js/data/teachLedger.js and the Spanish) against every cell; ran steps 3, 5, 7 and 11 in Chromium before and after: the row for the k2/Q the observed heat needs printed 0.0177 on find-the-interiors and heating-at-two-eccentricities, and now prints first on how-far-from-the-maximum. Corrected L5, the step revisions, the reason and the guidance for the quantitative depth (rebuilt into js/data/teachLedger.js). walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
       }
     },
     {
@@ -6432,7 +6476,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "53e1fb2444be2ac0f86b69d9d232b4a9c314cc3a13c397ca915ac320c7e005fe",
+      "hash": "8d9ca0a29b53922fb6d9739ef5dfcf766db0246d6d424ba1e349b2f98a10a4a7",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -6445,7 +6489,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007, #1041 and #1049: the English diff is instrument code in imagingWidgets.js. The Spanish edits in the shared shadow files fall in other lessons (A_BINARY_STARS_ORBIT_DEEPER, WHAT_IS_A_MEASUREMENT, WHAT_DOES_PLUS_MINUS_CLAIM, WHEN_THE_METHOD_MUST_REFUSE) and match the English of measurement-claims.js; MEASURING_THE_MOON steps did not change. Also read #1051: one Spanish because text in depth/es/measurement-sequence.js, in WHAT_IS_A_MEASUREMENT_DEEPER (another lesson), was reworded."
+        "note": "Read the diffs of js/imagingWidgets.js and the two Spanish measurement files against v4: the star-path instrument withholds one more row on its prediction step, the binary-orbit and field-source panels reword two rows, and the Spanish files change a header comment and the steps of other lessons; the lunar-diameter instrument and the steps of this lesson are untouched. After that, comment lines and one-use helpers were trimmed in shared lesson files to hold the first-visit tier under its ceiling, and the shared measurement-claims and measurement-sequence files were read again for this row: nothing of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -7263,10 +7307,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 847,
-      "hash": "365fd533643e24cbfaa5fd007f8b811bb245d01a149a60e06631b8a6f3653f4b",
+      "hash": "0fdfc764060657f56ee3d84c09eb95c0fd05be247b2d1b0f1197a444697c1fc9",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17, 14,13 and 25,5 unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -9129,25 +9173,20 @@
           "ref": "D-R4-406-01",
           "owner": 406,
           "note": "the faintest-star step still asks the student to subtract two printed limits (T1 open item)."
-        },
-        {
-          "ref": "D-R4-406-01",
-          "owner": 406,
-          "note": "the 45 and 30 percent thresholds of test-the-pairs are an open judgement: a pair at V = 21 for 48 s reads 45.8 percent, which the check calls read-limited, while the instrument says the sky limits it (sky 2,113 against read 2,001); and shares of 35, 40 and 50 percent are told that all three pairs are read-limited."
         }
       ],
       "questions": {
         "Q1": "Yes: at the core the student predicts what four times the exposure does to the signal-to-noise of a V = 15 star and reads it (a ratio of 2.10, a little above two), then reads a faint star where four times the exposure gives three times the signal-to-noise; at the advanced depth the student predicts which of four magnitude and exposure pairs are read-limited and tests three pairs of their own choosing in the ccd-snr instrument; the share of the noise squared that belongs to the read noise changes from pair to pair, which a paragraph could not show.",
-        "Q2": "The instrument opens at a magnitude and exposure none of the listed pairs uses (V = 13, 30 s); test-the-pairs names the magnitude, the exposure, the 3 pixel aperture and the dark site, and the Read noise’s share row, and says to choose pairs that can show where the answer changes.",
-        "Q3": "The scene is quiet and the panel carries the numbers; the instrument rows, the steps and the Spanish agree on read-limited meaning the read noise squared is the largest term. The exception is test-the-pairs, whose check calls a pair read-limited at a share of 45 percent or more rather than when the read noise squared is the largest term (found in review, not fixed: see open items).",
+        "Q2": "The instrument opens at a magnitude and exposure none of the listed pairs uses (V = 13, 30 s), and the core read steps open away from the settings they name; test-the-pairs names the magnitude, the exposure, the 3 pixel aperture and the dark site, and the Read noise’s share row, and says to choose pairs that can show where the answer changes.",
+        "Q3": "The scene is quiet and the panel carries the numbers; the instrument rows, the steps and the Spanish agree on read-limited meaning the read noise squared is the largest term. test-the-pairs calls a pair read-limited when the read noise is more than half of the noise squared, where it is certainly the largest term (it was 45 percent, which called a pair at 45.8 percent read-limited while the instrument said the sky limits it), and says that no pair is at or below 30 percent when that is so, where it said all pairs were read-limited.",
         "Q4": "The student decides which pairs to test (advanced); in the core steps the magnitude, exposure, target and sky are named by the step, and the student sets them and reads the result; three pairs on one side fail with an authored message, and so do repeated pairs and, since #1041, a share at or below 0 or at or above 100 percent.",
         "Q5": "Advanced is one cross-regime prediction, the test of three pairs, the inference of what decided it, the gain of 0.96 magnitude against the square-root law’s 0.75, the crossover as a check, and what-the-moon-costs, a ratio of two exposures (3.05); quantitative is only-the-stars-photons (the square root of the printed electrons, 183) and two choices about the read noise. The share steps ask for inference; only-the-stars-photons, what-the-moon-costs and read-noise-crossover are arithmetic on numbers the step or the instrument prints."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "PARTIAL: the instrument opens at a neutral setting where the step asks the student to set it (the cross-regime steps at V = 13 and 30 s, the exposure step at a dark site with a target of 50); the core read steps one-star-one-minute, four-times-longer, a-faint-star and faintest-star open at the setting they name, so a reading they ask for is on the panel when the step opens (found in review, not fixed).",
-        "L3": "PARTIAL: the explanation of the cross-regime prediction is held until the step that settles it, and no earlier body names which pairs are read-limited; why-more-than-double no longer says which term limits, but the check message of a-faint-star, shown after the reading and before it, still says the read noise dominates and the signal-to-noise then grows nearly as fast as the exposure (found in review, not fixed).",
-        "L4": "PARTIAL: the hint of what-limits-the-bright-star says to compare the four terms and gives no value; no misconception text prints a term’s value; but the check message of one-star-one-minute, shown just before that step, says the star’s own photons are most of the noise (found in review, not fixed).",
+        "L2": "HOLDS: the instrument opens away from the state a step asks for: the cross-regime steps at V = 13 and 30 s, the exposure step at a dark site with a target of 50, and the four core read steps, which opened at the setting they name and now open at V = 17 for 30 s in a suburb with a 4 pixel aperture (one-star-one-minute), at a minute (four-times-longer), at V = 17 for 30 s with a 5 pixel aperture (a-faint-star) and at 20 s with a 3 pixel aperture (faintest-star), read in a browser on the opening panel. The curve of the signal-to-noise against exposure, which gives the answer to predict-four-times, and its data table are withheld until four-times-longer.",
+        "L3": "HOLDS: the explanation of the cross-regime prediction is held until the step that settles it, and no earlier body names which pairs are read-limited; why-more-than-double no longer says which term limits, and the check message of a-faint-star no longer says why the quality grew faster than the square root.",
+        "L4": "HOLDS: the hint of what-limits-the-bright-star says to compare the four terms and gives no value; no misconception text prints a term’s value; the check message of one-star-one-minute no longer says which term dominates, and the instrument’s What limits it row is withheld until the question has been answered (the introduction, one-star-one-minute, only-the-stars-photons and the question itself).",
         "L5": "HOLDS: the instrument’s readout table prints terms and shares as a calculator does, and since #1007 its plot has a data table of the signal-to-noise against exposure; no accessible description states which pairs are read-limited."
       },
       "task_rule_items": [],
@@ -9207,14 +9246,38 @@
         {
           "sid": "the-read-noise-role-faint",
           "change": "REORDERED after what-sets-the-regime (same id, same task): the quantitative step that works out that a 10-second exposure at V = 19 is read-limited no longer comes before which-pairs-are-read-limited, and no longer before why-more-than-double; a quantitative reader meets it after faintest-star."
+        },
+        {
+          "sid": "one-star-one-minute",
+          "change": "PRESENTATION: it opens at V = 17, 30 s, a 4 pixel aperture and a suburb (`tool.start`), so the readings it asks for are not on the panel; the check message no longer says the star’s own photons are most of the noise; the curve and the What limits it row are withheld. Same id, same task."
+        },
+        {
+          "sid": "four-times-longer",
+          "change": "PRESENTATION: it opens at a minute (`tool.start`), so the 240 seconds are set by the student. Same id, same task."
+        },
+        {
+          "sid": "a-faint-star",
+          "change": "PRESENTATION: it opens at V = 17, 30 s, a 5 pixel aperture (`tool.start`); the check message keeps the two figures and no longer gives the reason. Same id, same task."
+        },
+        {
+          "sid": "faintest-star",
+          "change": "PRESENTATION: it opens at 20 s with a 3 pixel aperture (`tool.start`), so the limits it asks for are not on the panel. Same id, same task."
+        },
+        {
+          "sid": "the-ccd-equation",
+          "change": "PRESENTATION: the curve of the signal-to-noise against exposure and its table, and the What limits it row, are withheld here and on what-limits-the-bright-star and predict-four-times (the row only until the question), so neither answer is on the panel; the plot is drawn the right way up (the signal-to-noise rises downward before). Same id."
+        },
+        {
+          "sid": "test-the-pairs",
+          "change": "CHECK: a pair is read-limited above half of the noise squared (it was 45 percent or more), and a result with no pair at or below 30 percent is told so instead of that all pairs are read-limited; the Spanish messages follow. Same id, same task."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "2e2979efb7faa98e1ae9e88eeb1ca0956d4edbae17a333fd61a3d25c5d495f51",
+      "hash": "8fc39de4a066dbae2c168913bda052c8c89ba9d3f315cc4e74d5fdb838ae0bf8",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #945 #1007 #1041 #1050 and v3.0..HEAD for both lesson files and both Spanish catalogues, detectorWidgets.js (readout run in Node for every pair), record, register D-R4-406-01. Fixed Q1-Q5, L2-L5 (message and opening-state leaks), reason, missing step revisions, a stale open item. After merging v4: #1051 laid the-read-noise-role-faint after faintest-star (step text unchanged); the step revision of v4 is kept."
+        "note": "Read the lesson files, both Spanish catalogues of check messages and detectorWidgets.js at the tip; ran the ccd-snr readout at each opening state and opened the lesson in a browser at desktop width in English, reading the panel at the first step, one-star-one-minute, what-limits-the-bright-star, predict-four-times, four-times-longer, a-faint-star and faintest-star (curve and What limits it withheld before their steps, readings away from their answers, four-times-longer at the dark site and 152.5). The plot was drawn upside down and is now the right way up. Corrected Q2, Q3, L2-L4, the open item on the 45 percent threshold, and added step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -9635,14 +9698,18 @@
         {
           "sid": "the-beat",
           "change": "REWORDED (#1041): the body says the resonant phase goes once round every 1 / |j / P_outer − (j − 1) / P_inner| days, in place of the pair returning to the same arrangement (English and Spanish); the fields, answer and tolerance are unchanged."
+        },
+        {
+          "sid": "a-wave",
+          "change": "REWORDED: the explanation says once what the resonant phase is (the angle that says where the two planets are in their repeating arrangement), English and Spanish; the hint of the-pair-sets-it and the body of the-beat use the phrase after it. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fc2aa29828dd3ad5e3051124a21312982244bb02d60581219784d5135aa57438",
+      "hash": "559bc70fcee6a4d5fce5c95f8a3a1fdef5c69afe743f2212d1f5b999fe6aa4ae",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at v4 8db4b001e (ttv-sequence.js, the timing panel run in node, the Spanish shadow) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it; a-wave now opens on the far pair with the System control hidden and says so, so the wave is no longer on screen before the prediction, and a-wave, the-pair-sets-it and the-beat say resonant phase, which no step defines (recorded in the reason as a defect not repaired); Q2, L2, L3 and three step revisions updated; no answer or tolerance changed; walk stays NOT RUN."
+        "note": "Read the lesson at v4 8db4b001e (ttv-sequence.js, the timing panel run in node, the Spanish shadow) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it; a-wave now opens on the far pair with the System control hidden and says so, so the wave is no longer on screen before the prediction, and a-wave, the-pair-sets-it and the-beat say resonant phase, which no step defines (recorded in the reason as a defect not repaired); Q2, L2, L3 and three step revisions updated; no answer or tolerance changed; walk stays NOT RUN. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file and its Spanish at the tip; a search of js/data and lesson-text finds 'resonant phase' (fase resonante) only in this lesson, first in the explanation of a-wave, which now says once what it is, in both languages. Added a step revision."
       }
     },
     {
@@ -10036,10 +10103,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d9b0239ffab8f6aecfdfcdd3e5b960db30f10fac6cbd98f89ddd79d35a4a9983",
+      "hash": "d0b4eea1b8edef768c16b5d64319632fa0e2c036f014cfb655a2e8460553558c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
       }
     },
     {
@@ -10161,7 +10228,7 @@
         {
           "ref": "D-R4-386-01",
           "owner": 386,
-          "note": "Step the-distance-twice: the panel lists Distance modulus, term left out and term included, the shift and the ratio at once whatever the term control says, so both answers are on screen when the step opens (the step is the one that reads them); the refusal text names both accepted values (29.403 and 29.444). Before it, a-term-for-the-gas and which-way-does-metal-go hold the coefficient row, both modulus rows, the shift and the ratio off the panel (#1050), but the row “Distance modulus shown” (term left out) still prints 29.403 ± 0.051 mag and the row “Distance shown” 7.59 ± 0.18 Mpc from the first step, which is the first answer of the-distance-twice (run in node at v4 8db4b001e: eleven rows held, sixteen open). D-R4-386-01 says the sign first appears in the explanation, which now holds for the panel as well as for the step text."
+          "note": "Step the-distance-twice: the panel no longer lists the Distance modulus shown, the Distance shown, the two moduli, the shift or the ratio on a-term-for-the-gas and which-way-does-metal-go (read in a browser: it printed 29.403 ± 0.051 mag and 7.59 Mpc from the first step); the refusal text of the-distance-twice still names both accepted values (29.403 and 29.444), so a student who types anything else is handed the answer, and is not changed here."
         },
         {
           "ref": "D-R4-386-01",
@@ -10193,7 +10260,7 @@
       },
       "leak": {
         "L1": "HOLDS: the fields carry `want` and no cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this branch: passes); the expected value is the field's `want`, which no page reads. Before D-R4-299-01 (PR 613) the cue of the-distance-twice held 29.40 and 29.44.",
-        "L2": "PARTLY HOLDS at v4 8db4b001e (read again after #1050): the signed coefficient, the two moduli and the shift were printed from the first step; the coefficient row, the two modulus rows, the shift and the distance ratio are now withheld on a-term-for-the-gas and which-way-does-metal-go (PLZ_HELD) and the-distance-twice lists them (D-R4-REPAIR-05-01). Run in node (the panel’s readout at its opening state, NGC 4258, term left out): held it prints eleven rows, open sixteen. DOES NOT HOLD for one row: “Distance modulus shown” still prints 29.403 ± 0.051 mag, with “Distance shown” 7.59 Mpc, on the held steps (the term is left out there), and 29.403 is the first answer of the-distance-twice; it does not answer the held prediction (the sign), which is why the hold was written as it is, but the account that “the two moduli” are held is not exact.",
+        "L2": "FIXED: the signed coefficient, the two moduli and the shift were printed from the first step; they are held until the-distance-twice, which still lists them (D-R4-REPAIR-05-01); so are the Distance modulus shown and Distance shown rows, which printed the first answer of that step from the first step. Before this change, read at v4 8db4b001e (after #1050): PARTLY HOLDS at v4 8db4b001e (read again after #1050): the signed coefficient, the two moduli and the shift were printed from the first step; the coefficient row, the two modulus rows, the shift and the distance ratio are now withheld on a-term-for-the-gas and which-way-does-metal-go (PLZ_HELD) and the-distance-twice lists them (D-R4-REPAIR-05-01). Run in node (the panel’s readout at its opening state, NGC 4258, term left out): held it prints eleven rows, open sixteen. DOES NOT HOLD for one row: “Distance modulus shown” still prints 29.403 ± 0.051 mag, with “Distance shown” 7.59 Mpc, on the held steps (the term is left out there), and 29.403 is the first answer of the-distance-twice; it does not answer the held prediction (the sign), which is why the hold was written as it is, but the account that “the two moduli” are held is not exact.",
         "L3": "HOLDS for the prediction in the lesson text; NOT RE-AUDITED beyond it: no body, tip, checklist, option or hint before the reveal says which way metal moves the brightness (the sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go in PR 846; leak/prediction-stated-earlier reports nothing). The explanation shown at the-distance-twice after the student's choice gives the shift as -0.04 mag, before the reading; the body of what-a-term-this-size-does states it again as 0.041 after the reading. The library card summary still says the shift is about two percent in distance, the answer to what-a-term-this-size-does (js/data/investigations/summaries.js, outside this row's source files). The correct option of what-the-term-adds-to-the-error is the only one that quotes the readout's numbers (0.009, 0.011, 0.004, 0.043), so it can be picked without reading the rows; recorded, not changed. Not walked in order as a student against every earlier tip.",
         "L4": "HOLDS for the values the fields ask: no modulus is printed before the student's own reading in a body, tip, checklist or explanation (the card summary lost 29.403 and 29.444 in PR 846, and the instructor expectation that names them sits in INSTRUCTOR in the same module, imported by the instructor catalogs; I did not check whether any student view reads it). The explanation at the-distance-twice does give the size of the shift, which no field asks for. The panel's rows are the exception, see L2.",
         "L5": "DOES NOT HOLD at one step: the refusal of the-distance-twice names both accepted values ('29.403 with the term left out and 29.444 with it included'), so a student who types anything else is handed the answer (read from the validate function, not run). The misconception texts of what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration and does-one-galaxy-prove-the-term show only after an answer is marked (stepView.js); the instructor text is not in the student step."
@@ -10240,15 +10307,19 @@
         },
         {
           "sid": "a-term-for-the-gas",
-          "change": "REWORDED in place (a-term-for-the-gas and which-way-does-metal-go): the introduction and the prediction open with the term left out and withhold the cited coefficient, both modulus rows, the shift and the distance ratio until the-distance-twice (#1050); the “Distance modulus shown” and “Distance shown” rows are not withheld (see L2). Presentation only: same ids, tasks and answers."
+          "change": "REWORDED in place (a-term-for-the-gas and which-way-does-metal-go): the introduction and the prediction open with the term left out and withhold the cited coefficient, both modulus rows, the shift and the distance ratio until the-distance-twice (#1050). Presentation only: same ids, tasks and answers."
+        },
+        {
+          "sid": "a-term-for-the-gas, which-way-does-metal-go",
+          "change": "PRESENTATION: the Distance modulus shown and Distance shown rows are withheld with the other rows until the-distance-twice, and the body says the distances come after the prediction (it said the readout holds the distances). Same ids, same tasks."
         }
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "758dc5df7423ca52f68ea510341e7e3e59fdd399cc79d2e902b951d42961e3a1",
+      "hash": "89b27fd7e4b6bbc639f8d58c4abd0925fd917d4d2ca895aabc80d50cea3c80b5",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at v4 8db4b001e (variables-ii-sequence.js, the metallicity panel readout run in node with and without the hold: eleven rows held, sixteen open, and the Spanish message catalog) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, holding the coefficient, moduli, shift and ratio rows until the-distance-twice; the hold is now described exactly, the Distance modulus shown row that still prints the first answer is recorded, the open item on the Spanish verdict is removed (the catalog has it); redesign stays OPEN; walk stays NOT RUN."
+        "note": "Read the lesson at v4 8db4b001e (variables-ii-sequence.js, the metallicity panel readout run in node with and without the hold: eleven rows held, sixteen open, and the Spanish message catalog) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, holding the coefficient, moduli, shift and ratio rows until the-distance-twice; the hold is now described exactly, the Distance modulus shown row that still prints the first answer is recorded, the open item on the Spanish verdict is removed (the catalog has it); redesign stays OPEN; walk stays NOT RUN. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file, the Spanish file and variablesIIWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the panel printed 'Distance modulus shown 29.403 ± 0.051 mag' and 'Distance shown 7.59 ± 0.18 Mpc' on a-term-for-the-gas, the first answer of the-distance-twice, and now withholds both until it; the body says the distances come after the prediction. The refusal of the-distance-twice still names both accepted values. Corrected open item 0 and L2; added a step revision."
       }
     },
     {
@@ -11100,10 +11171,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c1834a2e592bb76f04df4600f325c1c4e4b8a99e4bfd8dab316f07782d6072b1",
+      "hash": "8a8f2bd3a95a333ee2cd4c6de7bc578a2be22dd8d6427ab65bbc36656fc81517",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 13,17, 14,13, 0,96, 27,3 and 25,5 días unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -11398,10 +11469,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ff72e1cd6fa162d859bff2ed54f536df55ede9c9505893326df926fb9222dec7",
+      "hash": "38ce88a33959ad40d848a8e85b5e7db28c97d515a38428a44d6e23bd1e4006bb",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN): every changed Spanish line is the spelling período to periodo; 27,3, 0,96, 13,17 ± 0,06, 14,13 and 25,5 días unchanged; the English change is chart-host code. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -11625,7 +11696,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 676,
-      "hash": "b57932a1b777a403c2922b2ec0554979a3bc21e4f516b4d64401e93bb31e58dc",
+      "hash": "a94173f3d4aa203414fdfa8d3c3808b989a44ac1b4a992f5f188b553e51cb7ac",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
@@ -11638,7 +11709,7 @@
       },
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
+        "note": "Read the diff of this change (satellite-sequence.js, depth/satellite-sequence.js, the Spanish and the Spanish check messages) against every cell; ran forward-one-billion and moon-locking-time in Chromium and recomputed 414.6 / 384.4 = 1.078 and 29.46 / 23.94 = 1.231 from the instrument's model. Corrected the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (6 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
       }
     },
     {
@@ -11999,10 +12070,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e2f7ce3d1b4c5c238e2b06efcfd47485986b1fa76d5294ef4f5cc534341900dd",
+      "hash": "5e4533a15fd3af703c5c8408d618002ae41044fc7f0a770498489550cdde7e87",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN, another lesson in the shared file): every changed Spanish line is the spelling período to periodo; 27,3, 0,96 and 25,5 unchanged; the English change is chart-host code; this row's steps are untouched. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {
@@ -12491,10 +12562,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "6b64c21c311036519cd4b360bd1fcb33bf8a5eaaedfd710b02d09a9baa4aa033",
+      "hash": "f64f153a1f23507319cd35680ed1fe4cbab181d9a9e430e36ee03c884ccdc56c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged."
+        "note": "Read the diff of this change against the row: the shared satellite-sequence files changed only in the steps of ios-fire and tides-that-move-the-moon and in the Spanish file header; no step of this lesson changed. The text is true as written. The locking-time body was re-wrapped by one line to stay inside the module line ceiling; wording unchanged. Read again after the answer hold-back change of the measurement and survey lessons: Read the diff of js/data/investigations/es/satellite-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/satellite-sequence.js and messages/depth/satellite-sequence.js, which the lesson loads), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged. The two notes were combined after v4 was merged into this change; the shared satellite and atmosphere sequence files were read again on the merged tree, and no step, id, answer or tolerance of this lesson differs from the text above."
       }
     },
     {
@@ -12765,10 +12836,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "8f979ddca699eb30b863c181005d697a2b09c8167d0c5de38f0176ce27f25d1a",
+      "hash": "4a3e9360662cbaa5e59c2b31771f9b76adc49f41d0c1eeb6f03b5111a46a7c8a",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of its four files for the reason text; Q1-Q5 and leak cells were skimmed, not re-checked."
+        "note": "Read the diff of js/detectorWidgets.js against v4: the ccd-snr instrument can withhold its curve and one row and is drawn the right way up, and the diff-photometry instrument is unchanged in its rows; the ccd-frames instrument and the steps of this lesson are untouched. Row text unchanged. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -12817,8 +12888,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "CHANGED (392): the largest-term row carries the id big and a plain-digit text, so that its size is taken by button; the rim control opens at 5 percent. DOES NOT HOLD for the other steps (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): a-circle-and-a-scale and read-the-diameter, the steps before the held largest-term-predict, show the four terms and the row The largest term (where the rim is) on the panel. the-correction opens with the correction off, and the row The view's correction prints the uncorrected diameter (101.1 km) whatever the setting. The deeper a-small-circle, coin-toss and against-the-catalog open on the state they ask for, with their numbers on the panel.",
-        "L3": "HOLDS (392): the option that said the rim is the fraction the reader sets is now 'the rim, a weathered ridge with no sharp edge', and the hint that suggested the rim is a neutral comparison of the four terms. DOES NOT HOLD for the panel: the largest term is on screen before largest-term-predict (see L2).",
+        "L2": "CHANGED (392): the largest-term row carries the id big and a plain-digit text, so that its size is taken by button; the rim control opens at 5 percent. FIXED for the other steps: a-circle-and-a-scale and read-the-diameter, the steps before the held largest-term-predict, withhold the four term rows and The largest term (read-the-diameter shows the diameter and its uncertainty), and the row The view's correction prints only its factor through the-correction, which opens with the correction on, so the uncorrected diameter (101.1 km) is read after switching it off (read in a browser). The deeper a-small-circle, coin-toss and against-the-catalog open away from their answers (`tool.start`).",
+        "L3": "HOLDS (392): the option that said the rim is the fraction the reader sets is now 'the rim, a weathered ridge with no sharp edge', and the hint that suggested the rim is a neutral comparison of the four terms. HOLDS for the panel: the largest term is not on screen before largest-term-predict (see L2).",
         "L4": "HOLDS (392): the-budget-by-setting no longer reads back the 5 percent the student set; the largest-term answer depends on the setting.",
         "L5": "UNCHANGED (392): no readout row text was edited."
       },
@@ -12847,14 +12918,26 @@
         {
           "sid": "a-circle-and-a-scale",
           "change": "REWORDED (objective): the first objective is to read the diameter of a circle, not to turn one into a diameter."
+        },
+        {
+          "sid": "a-circle-and-a-scale, read-the-diameter, the-budget-by-setting, the-correction",
+          "change": "PRESENTATION: the four term rows and the largest term are withheld before the-budget-by-setting, and the uncorrected diameter in the correction row until the-correction; the-correction opens with the correction on. Same ids, same tasks."
+        },
+        {
+          "sid": "a-small-circle, coin-toss, against-the-catalog",
+          "change": "PRESENTATION: each opens away from the reading it asks for (`tool.start`). Same ids, same tasks."
+        },
+        {
+          "sid": "big-correction-small-uncertainty",
+          "change": "PRESENTATION: the scale and view terms print as 0.06 percent, not 0.1, so the 0.06 the lesson quotes is on the panel (terms under one percent print two decimals). Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1bffaf69b84a07ed03bcd2714e6d0d6173ae1dfd9c7743dde3ad04fc1fe0e62f",
+      "hash": "b8cd44d218480d96b6e6abd3c784c66b881a12ab3d3a821d73479d7727873727",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at the tip (8 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-03 and -04, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the four term rows and the largest term printed at the first step and at read-the-diameter and are now withheld; the correction row printed the uncorrected diameter and the-correction opened with the correction off, and now opens with it on and prints the factor alone; the scale and view terms print 0.06 percent (the panel read 0.1). Deeper a-small-circle, coin-toss and against-the-catalog open away from their answers. Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -12898,7 +12981,7 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "UNCHANGED (378): the demonstrator opens on the preset each step names, as before. Read at the tip, the readout line \"What the detector sees\" of the preset opened by `cloud-alone`, `same-temperature` and `flash-spectrum` already states what each of those questions asks (bright lines on a dark background, a continuum with no lines, bright lines on a dark background); `planck-floor` opens at the settings whose readout row shows 6.07 %, the answer to its hand calculation, and its second hint points to that row as a check. `predict-the-cloud` opens on the source alone, so the held prediction is not answered on the panel.",
+        "L2": "FIXED for two steps: flash-spectrum opens on the source alone (it opened on the cloud alone, whose readout line 'What the detector sees' says bright lines on a dark background, the answer), and planck-floor opens at a source of 6,000 K (it opened at 8,000 K and 4,000 K, where the row showed 6.07 percent, the answer; the second hint still points to that row as a check), read in a browser. UNCHANGED for cloud-alone and same-temperature, which are look-and-report steps: the demonstrator opens on the preset each step names and the readout line states what each asks, as the body says to look. predict-the-cloud opens on the source alone, so the held prediction is not answered on the panel.",
         "L3": "UNCHANGED (378): predict-the-cloud comes before any cloud is measured.",
         "L4": "UNCHANGED (378): no step was re-tasked. Two deeper steps, planck-floor and real-balmer-ratio, still contain the number their rules accept; they were left as they are by this prompt (ratchet unchanged).",
         "L5": "UNCHANGED (378): readout and instructor text were not edited. Since then #1007 added a table of what each canvas draws (the demonstrator and the viewer) and scaled the demonstrator's curves to the largest in view, and #1017 changed how the viewer prints its rows; no row of the demonstrator's readout, no step text and no accepted value changed with them."
@@ -12923,14 +13006,22 @@
         {
           "sid": "planck-floor",
           "change": "REWORDED: `decides` added (K9 form C); likewise ew-zero, boltzmann-ratio, same-patch, real-balmer-ratio and model-misses (nothing else changed in the last two). #1041 corrected the arithmetic in its worked solution (238.7, not 238.9); the answer, 6.07 %, and the tolerance are unchanged; Spanish the same."
+        },
+        {
+          "sid": "flash-spectrum",
+          "change": "PRESENTATION: it opens on the source alone (`tool.start`). Same id, same task."
+        },
+        {
+          "sid": "planck-floor",
+          "change": "PRESENTATION: it opens at a source of 6,000 K (`tool.start`), so the 6.07 percent is not on the panel until the student sets 8,000 K. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a04a6feae68dc5dda9ff16cd232ab5da1afbbf9b63e5840182acafeeb4e59ce3",
+      "hash": "8fd7a25dafc21e321e076c8c587a4f558ba459f7b77ad5a460fb5b3edd81eefd",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson (core, deeper, Spanish), the demonstrator's readout at each step, #1041 and the instrument changes of #1007 and #1017, and the register. Added the planck-floor worked-solution fix, the register -02 reference, L2 (what the panel states) and L5. Every number recomputed. Walk stays NOT RUN."
+        "note": "Read the lesson files, the Spanish files and the kirchhoff demonstrator at the tip; Read in a browser at desktop width in English (base and tip): flash-spectrum opened with 'Bright emission lines on a dark background: a hot thin gas seen alone' on the panel and now opens on the source alone; planck-floor opened with 6.07 percent on the panel and now opens at a source of 6,000 K. cloud-alone and same-temperature are left as look-and-report steps. Corrected L2; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13015,15 +13106,19 @@
         },
         {
           "sid": "measure-the-width",
-          "change": "REVISED (#1041): the accepted width is 0.767 within 0.01 (it was within 0.03) and the accepted uncertainty is 0.002 to 0.005 (it was anything from zero to 0.03); a right width with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the field cues became 0.767 and 0.0033; the panel row now prints the width and its uncertainty at the precision the uncertainty sets (English and Spanish). The task and the readings it asks for are unchanged. The message names zero whatever the wrong uncertainty is, which is a defect recorded in this row’s reason, not repaired here."
+          "change": "REVISED (#1041): the accepted width is 0.767 within 0.01 (it was within 0.03) and the accepted uncertainty is 0.002 to 0.005 (it was anything from zero to 0.03); a right width with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the field cues became 0.767 and 0.0033; the panel row now prints the width and its uncertainty at the precision the uncertainty sets (English and Spanish). The task and the readings it asks for are unchanged."
+        },
+        {
+          "sid": "measure-the-width",
+          "change": "CHECK: a right width with an uncertainty outside 0.002 to 0.005 is told the uncertainty is not the one in the row (it was told an uncertainty is never zero); zero keeps that message; the Spanish follows. Same id, same task."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "dfeac563108659f56921ee8d97981c051cd07ccfb0ee024817d3235d21a27920",
+      "hash": "f0e05b87d1adfde724ff22de870e337f4f47e34c6777ef17e8b0f18deb3ea2cc",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at v4 8db4b001e (telescope-sequence.js, the panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in measure-the-width (width within 0.01, uncertainty 0.002 to 0.005, a right width with a bad uncertainty refused), which the panel row 0.7670 plus or minus 0.0033 agrees with; Q3 and a step revision are added; the other cells hold; the refusal names zero for any bad uncertainty, recorded in the reason as a defect not repaired; walk stays NOT VERIFIED."
+        "note": "Read the lesson at v4 8db4b001e (telescope-sequence.js, the panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in measure-the-width (width within 0.01, uncertainty 0.002 to 0.005, a right width with a bad uncertainty refused), which the panel row 0.7670 plus or minus 0.0033 agrees with; Q3 and a step revision are added; the other cells hold; the refusal names zero for any bad uncertainty, recorded in the reason as a defect not repaired; walk stays NOT VERIFIED. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file, the Spanish message catalogue and the validator at the tip; ran the validate function for a right width with uncertainties of 0.01, 0.02, 0.03 and 0: the first three were told an uncertainty is never zero and now are told it is not the one in the row; zero keeps the old message. Spanish message added. Added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -13075,15 +13170,15 @@
         "L1": "HOLDS: no field cue or placeholder holds a numeral; no numeric hint reads a value (refuted: none was left after the field-placeholder change).",
         "L2": "FIXED: a-claim-to-check, predict-one-sigma, predict-the-biased-instrument and predict-the-upper-limit printed the hit count and coverage (1361 of 2000 and 68.0 percent on the first two; the two later predictions printed their own counts) and drew the bars that miss as dashed; since #1041 they withhold the hits, coverage and se rows and draw every bar alike until the step that counts them (D-R4-AUD2-116-01). Before: HOLDS: the instrument opens on the case under study, not on a state the step asks the student to reach as the finding.",
         "L3": "FIXED: a-claim-to-check no longer says 'about two repeats in three' before predict-one-sigma.",
-        "L4": "FIXED: why-not-exactly-95 follows upper-limit-coverage, so 95.6 and 98.7 are printed only after the student measured them.",
-        "L5": "HOLDS for the counts, which those four steps withhold. Left on the panel by D-R4-REPAIR-05-01 as the experiment's own data: the true value, the row of the first five repeats and the forty bars drawn beside the truth line."
+        "L4": "FIXED: why-not-exactly-95 follows upper-limit-coverage, so 95.5 and 98.7 are printed only after the student measured them.",
+        "L5": "FIXED: the true value, the row of the first five repeats and the truth line, which stayed on the panel by D-R4-REPAIR-05-01, are withheld on a-claim-to-check and the three predictions until the step that counts (the bars are drawn alike); read in a browser, where the biased predict step printed 'True value 10.00' and the five repeats with four of five missing the truth."
       },
       "task_rule_items": [
         "T5: authored feedback for all three wrong options of predict-one-sigma (including 'all of them' and 'half of them'), predict-the-biased-instrument and predict-the-upper-limit."
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "STRONG: leak fixes and polish; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. why-not-exactly-95 now follows upper-limit-coverage (Spanish is keyed by step). an-asymmetric-interval says why an interval reaching zero has no upper end. a-claim-to-check no longer says 'about two repeats in three' and says the steps after the prediction 'mark the bars that miss it and count them'. since #1041 a-claim-to-check, predict-one-sigma, predict-the-biased-instrument and predict-the-upper-limit withhold the hits, coverage and se rows and draw every bar alike, so the counts are not on screen before the measuring step (the first five repeats, the true value and the bars beside the truth line stay); predict-one-sigma says 'think of' those repeats, not 'count' them. The wrong options of the three predictions have feedback. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01.",
+      "reason": "STRONG: leak fixes and polish; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. why-not-exactly-95 now follows upper-limit-coverage (Spanish is keyed by step). an-asymmetric-interval says why an interval reaching zero has no upper end. a-claim-to-check no longer says 'about two repeats in three' and says the steps after the prediction 'mark the bars that miss it and count them'. since #1041 a-claim-to-check, predict-one-sigma, predict-the-biased-instrument and predict-the-upper-limit withhold the hits, coverage and se rows and draw every bar alike, so the counts are not on screen before the measuring step (and, since this change, the true value, the first five repeats and the truth line too); predict-one-sigma says 'think of' those repeats, not 'count' them. The wrong options of the three predictions have feedback. K7 quiet canvas. Spanish follows the English. register D-R4-403-01 to -04 and D-R4-AUD2-116-01.",
       "step_revisions": [
         {
           "sid": "why-not-exactly-95",
@@ -13100,14 +13195,22 @@
         {
           "sid": "predict-one-sigma, predict-the-biased-instrument, predict-the-upper-limit",
           "change": "REWORDED in place (#1041): withhold the hits, coverage and se rows and draw every bar alike until the step that counts them; predict-one-sigma says 'think of' those repeats, not 'count' them. Presentation only: same ids, tasks and answers."
+        },
+        {
+          "sid": "a-claim-to-check, predict-one-sigma, predict-the-biased-instrument, predict-the-upper-limit",
+          "change": "PRESENTATION: the truth row, the truth line and the first five repeats are withheld until the step that counts; the instrument note says the bars that miss are dashed once the count is shown; the introduction says the line is drawn from the step that counts. Same ids, same tasks."
+        },
+        {
+          "sid": "upper-limit-coverage",
+          "change": "KEY: the coverage at a rate of 3.0 is 95.5 (1911 of 2000, which the panel prints as 95.5), not 95.6; the tolerance of 1 accepted both, and why-not-exactly-95 and the Spanish say 95.5. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "00564288963827d51060fd95d9efc51b91d7eca69effb70537bb9e3e0bc69fcd",
+      "hash": "5e0cd9f0fad0617e2ea1747e79428bee815cd98c9c5b69c9f94294c72d9a98da",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson, deeper steps and Spanish at the tip, #1041 and #1050 (the shared-file changes of #1007, #1049 concern other lessons), and recomputed every count. Changed: Q5 lacked the zero-count limit; L2 and L5 now say #1041 withheld the counts and what stays on the panel; reason and step revisions name it. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the biased-instrument prediction printed 'True value 10.00' and the five repeats with four of five missing the truth, and drew the truth line; the truth row, the line and the first five repeats are withheld on the introduction and the three predictions. upper-limit-coverage is keyed 95.5 (1911 of 2000 prints as 95.5; run in Node). The instrument note says the bars that miss are dashed once the count is shown (both languages). Corrected L4, L5 and the reason; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -13138,7 +13241,7 @@
       "open_items": [],
       "questions": {
         "Q1": "Yes: the student predicts how many stars a limit removes, adds a cut, reads the cluster's distance with and without it and sees whether the shift is larger than its interval; a paragraph could not show a distance moving because of which stars were kept.",
-        "Q2": "The canvas is quiet, so only the sample panel is on screen; at the core it opens with no cut where the step asks the student to add one (the deeper step cuts-overlap is the exception, see L2), and each step names the control and the lines to read.",
+        "Q2": "The canvas is quiet, so only the sample panel is on screen; it opens with no cut where the step asks the student to add one (cuts-overlap included, which opened with all three on and the two numbers it asks for on the panel: read in a browser), and each step names the control and the lines to read.",
         "Q3": "The diagram, the counts, the distance line and the prose are one sample under one set of cuts; the numbers are recomputed in tests/gaiaLessons.test.js and the shift is judged against the intervals the student read.",
         "Q4": "The student decides how many stars a limit removes, which way a parallax-over-error cut moves the distance, and whether the shift is larger than the interval; a shift judged without the interval, two equal readings and the nearer-cluster idea each have authored feedback.",
         "Q5": "Met by the deeper steps: overlap of cuts, the direction of a cut's push, the zero point under cuts, completeness in distance, the diagram's shape and the dataset's own cut; the two advanced steps that cite figures not shown here now say so."
@@ -13194,14 +13297,18 @@
         {
           "sid": "cuts-overlap",
           "change": "REWORDED in place (cuts-overlap and the steps laid after it): the deeper steps now follow the-distance-moves instead of read-what-is-left (#1050: `after` of cuts-overlap changed, and the nine steps from which-way-it-pushes to say-what-the-sample-is chain from it), so no deeper step (which-way-it-pushes, answer-a-colleague) sits before will-the-distance-move at the quantitative or advanced depth. Order only: no id, text or answer changed."
+        },
+        {
+          "sid": "cuts-overlap",
+          "change": "PRESENTATION: it opens with no cut (`tool.start`), as the core steps do, so the 189 and 5 it asks for are read after the three cuts are switched on. Same id, same task."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "692ae8c19c96a8fa617e722a140fb9bd822406369bbaff144a5c97652a8cda4e",
+      "hash": "856140162f638d65a98246ef1c93f10c1a0755ef87244deb96746f9d797fcf77",
       "reread": {
         "date": "2026-12-18",
-        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 9 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Plot drew blue member and grey other-star dots at the opening and at commit-to-a-cut (before the prediction); nothing orange yet because no cut is set. Opening step seen: the NGC 2420 colour-magnitude diagram with a blue main-sequence track and grey scatter, 993 of 993 stars kept, a long readout whose last rows run under the bottom dock and a toast at 900 px. Re-read: Read the lesson at v4 8db4b001e (gaia-sequence.js after chain: cuts-overlap and nine steps after it, the sample panel readout run in node with the step values) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, moving cuts-overlap and the steps chained after it to follow the-distance-moves, which the reason already described and the after chain confirms; Q2, L2 and the step revision are corrected, and cuts-overlap is found to open on the 189 and 5 it asks for (not repaired); walk stays NOT VERIFIED."
+        "note": "walked 2026-12-18 en desktop (1440x900) and en phone (Pixel 7 profile), Chromium, e2e/authorWalk.spec.js, run on the tree merged with v4 at 8db4b001e: all 9 steps passed and the report opened at both widths. Spanish not walked (the walk has no Spanish mode), keyboard and screen reader not run: walk stays NOT VERIFIED. Plot drew blue member and grey other-star dots at the opening and at commit-to-a-cut (before the prediction); nothing orange yet because no cut is set. Opening step seen: the NGC 2420 colour-magnitude diagram with a blue main-sequence track and grey scatter, 993 of 993 stars kept, a long readout whose last rows run under the bottom dock and a toast at 900 px. Re-read: Read the lesson at v4 8db4b001e (gaia-sequence.js after chain: cuts-overlap and nine steps after it, the sample panel readout run in node with the step values) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, moving cuts-overlap and the steps chained after it to follow the-distance-moves, which the reason already described and the after chain confirms; Q2, L2 and the step revision are corrected, and cuts-overlap is found to open on the 189 and 5 it asks for (not repaired); walk stays NOT VERIFIED. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file and the Spanish file at the tip; Read in a browser at desktop width in English (base and tip): cuts-overlap opened with all three cuts on and 'Cuts on: G below 16.0: alone it removes 526 of 993 stars' on the panel, and now opens with 'none: every star in the dataset is kept'. Corrected Q2; added a step revision. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -13322,7 +13429,7 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or placeholder holds a numeral at any depth, in either language; the expected value is the field's `want`, which no page reads.",
-        "L2": "FIXED: the instrument opens away from the state the step reads or asks for (frame-marks opens with three marks on the spread and standard-error steps, with the truth hidden on reveal-the-truth, at 4 pixels on the blurrier star), through tool.start. Since #1041 a-star-on-a-frame and predict-the-marks open on one mark, where the spread and standard-error rows print a dash (before, five marks and their spreads were on the panel before the prediction). Two steps still open on the state they ask the student to set: marks-to-a-target at 20 marks, and the-offset-pointer and the question after it (advanced depth) at an offset of 1.0, 30 marks and the truth shown.",
+        "L2": "FIXED: the instrument opens away from the state the step reads or asks for (frame-marks opens with three marks on the spread and standard-error steps, with the truth hidden on reveal-the-truth, at 4 pixels on the blurrier star), through tool.start. Since #1041 a-star-on-a-frame and predict-the-marks open on one mark, where the spread and standard-error rows print a dash (before, five marks and their spreads were on the panel before the prediction). marks-to-a-target opens at five marks and the-offset-pointer with no offset, five marks and the truth hidden (`tool.start`), read in a browser; the question after it, what-the-standard-error-leaves-out, still opens at an offset of 1.0, 30 marks and the truth shown, because it asks what the reading the student has just taken describes.",
         "L3": "FIXED: the standard-error step no longer states the root-of-N rule before predict-more-marks; the options and feedback of predict-the-truth no longer give 'within one or two standard errors'. The closing summary does say that four times the marks halve the error; it follows predict-more-marks, which asks for that.",
         "L4": "FIXED: no body or hint hands over a value before the step that measures it; the 32.27 ± 0.14 of what-the-standard-error-leaves-out is read in the-offset-pointer first.",
         "L5": "HOLDS: the readout rows for the true position and its error say they are hidden until the truth is shown, and no description states a position."
@@ -13383,14 +13490,18 @@
         {
           "sid": "a-position-with-an-error-bar",
           "change": "REORDERED after reveal-the-truth (same id, same task): the quantitative step no longer comes before predict-more-marks and predict-the-truth; its `because` says the range sits around the truth “as the true position you read showed”, not “as the next steps show” (Spanish rebuilt and the freshness record stamped)."
+        },
+        {
+          "sid": "marks-to-a-target, the-offset-pointer",
+          "change": "PRESENTATION: marks-to-a-target opens at five marks, and the-offset-pointer with no offset, five marks and the truth hidden (`tool.start`). Same ids, same tasks."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "e2687fa7a915fde44c6ea41754d6c80ded9bdf5e0f7e961c3f18f4281c5f66b1",
+      "hash": "55e21feb5a103adf9aab904c1c0a1061eb6e882a73fb68644bd5e692396d696b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson, its deeper steps and Spanish at the tip, #1007, #1041, #1049 and #1050 (only #1041, #1049 and the #1007 table concern it), and recomputed every reading. Changed: leak L2 and L3 (the summary does say four times the marks halve it), and landing numbers in the reason and step revisions. After merging v4: #1051 re-anchored a-position-with-an-error-bar after reveal-the-truth and reworded its explanation in both languages; the step revision of v4 is kept."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English: marks-to-a-target opens at five marks (standard error 0.36 px) and the-offset-pointer with no offset, five marks and the truth hidden. what-the-standard-error-leaves-out is unchanged on purpose (it asks what the reading just taken describes). Corrected L2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -13458,7 +13569,7 @@
         "T1: the counts, widths, bin shares and crossings are taken from the panel with their provenance.",
         "T2: the estimate of how many new sources are noise returns beside the student's own count (evidence and compare on what-a-list-cannot-say).",
         "T4: no second field; the lesson is one frame. Recorded as not available.",
-        "T5: feedback for every wrong option of what-a-list-cannot-say and how-faint, and for two of the three wrong options of why-the-width (the option that says the width sets how bright the added stars are has none); the text of why-the-width and how-faint refers only to controls a core student sees."
+        "T5: feedback for every wrong option of what-a-list-cannot-say and how-faint, and for all three wrong options of why-the-width (the option that says the width sets how bright the added stars are has one now); the text of why-the-width and how-faint refers only to controls a core student sees."
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
@@ -13487,14 +13598,22 @@
         {
           "sid": "a-field-of-stars",
           "change": "REWORDED in place (#1050, a-field-of-stars and predict-the-list): the introduction and predict-the-list withhold the count of listed sources, the flag count and the circles drawn on the listed sources until how-many-sources. Presentation only: same ids, tasks and answers."
+        },
+        {
+          "sid": "a-field-of-stars, predict-the-list",
+          "change": "PRESENTATION: the 'What is left out' row prints only its sentence about the width until how-many-sources; its first sentence, that the list holds what stands out of the noise at this threshold and not what is there, ruled out two options of predict-the-list; read in a browser. Same ids, same tasks."
+        },
+        {
+          "sid": "why-the-width",
+          "change": "PRESENTATION: a misconception for the option that says the width sets how bright the added stars are (English and Spanish). Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "0bb1083f7ab4c249256ab7dc2e9b7a0ed265d8cf1055e35598bf88710983a5e7",
+      "hash": "3a9e41a84f0f3558691cf9cf68099571225e7645078173ad7e82b42089dc717c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson, deeper steps and Spanish at the tip and the #1007 and #1050 diffs (#1041 and #1049 changed the claims lessons only), and recomputed every reading. Changed: T5 said every wrong option of the existing questions has feedback, but why-the-width option 1 has none; #1050 named in L2, the reason and a revision. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the 'What is left out' row printed 'The list is of what stands out of the noise at this threshold, not of what is there' on a-field-of-stars and predict-the-list, ruling out two options; it now prints only its sentence about the width until how-many-sources; why-the-width has an answer for the option that says the width sets the brightness (English and Spanish). Corrected T5; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -14013,14 +14132,18 @@
         {
           "sid": "predict-the-line",
           "change": "REWORDED in place (#1050, predict-the-line): withholds the slope, chi-square, reduced chi-square and p-value of the line fit (under 'Do not fit yet') until fit-the-line. Presentation only: same ids, tasks and answers."
+        },
+        {
+          "sid": "the-99-percent-bound-by-hand",
+          "change": "REWORDED: the worked answer says the chi-square at 0.695 is 2.576 squared, 6.6, and that the trial-mass control moves in steps of 0.5 (it said to set 0.695 in the instrument, which the control cannot take). Same id, same answer."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "70256e73b258bffa2db0fd1e6008577853432f8f208ae102c2de2d78d7d5e1d0",
+      "hash": "1e331bb330de4d11fb0dd94fd8e2dae6ec83d2e7697891d4c95094217037e7cc",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson, deeper steps and Spanish at the tip, #1041 and #1050 (#1007 and #1049 changed shared files only), and recomputed each reading. Changed: the reason quoted a chi-square of 6.6 at 0.695 that the instrument cannot show; L2 and the step revisions now cover #1041's held opening. After merging v4: #1051 moved the retired entry into the lesson file; the step revision now says so."
+        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; the trial-mass control runs from 0.5 in steps of 0.5 (so 0.695 cannot be set) and profileAt(0.695) is 6.67 (run in Node); the worked answer of the-99-percent-bound-by-hand now says 6.6 is 2.576 squared and the control's steps, in both languages. No panel or step of this lesson changed. Added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -14069,7 +14192,7 @@
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
         "L2": "HOLDS: the prediction opens on the wedge with the density and count rows withheld; the density step opens on the density picture only after the prediction.",
         "L3": "HOLDS: predict-the-thinning states no cause and no factor; the readout's explanation row, which named the cause, is withheld on every step before the closing one and is reworded so that it no longer claims the fall is selection and not structure.",
-        "L4": "HOLDS for the prediction, with one exception at a deeper step since #1041: the refusal in densities-and-counts for a count and density that do not fit their shell prints the shell volumes, 5,810 and 44,600 cubic megaparsecs, and 5,810 is within the tolerance (40) of the answer of the quantitative step the-volume-of-a-shell (5,807), so a student who enters unfitting numbers is handed that answer (read from the step definitions, not run in a browser; found in this re-read and not repaired here). the densities and counts are stated at densities-and-counts; the key of what-the-fall-allows is in its reveal, after the answer.",
+        "L4": "HOLDS: the refusal in densities-and-counts for a count and density that do not fit their shell no longer prints the shell volumes, 5,810 and 44,600 cubic megaparsecs, one of which, 5,810, was within the tolerance (40) of the answer of the quantitative step the-volume-of-a-shell (5,807); it says each count goes with the density of its own shell (read from the step definitions and run in Node, not in a browser). The densities and counts are stated at densities-and-counts; the key of what-the-fall-allows is in its reveal, after the answer.",
         "L5": "HOLDS: the row 'How to read it' is withheld (tests/cosmologyInvestigations.test.js checks every step before the last); docs/lesson-acceptance.json records leakFree."
       },
       "task_rule_items": [
@@ -14103,7 +14226,7 @@
         },
         {
           "step": "densities-and-counts",
-          "change": "REVISED (#1041, after the review recorded here; register D-R4-AUD2-104-01): refuses a count that is not a whole number of at least 1, a density or scatter at or below zero, a count and density that do not fit their shell's volume (5,810 and 44,600 cubic megaparsecs, within 3 percent) and a fall under three times the scatter of the two counts, in place of the earlier check that the two densities were in a different proportion to their counts; the ok message now gives the fall in units of that scatter. The fields and the scatter rule are unchanged."
+          "change": "REVISED (#1041, after the review recorded here; register D-R4-AUD2-104-01): refuses a count that is not a whole number of at least 1, a density or scatter at or below zero, a count and density that do not fit their shell's volume (within 3 percent; the refusal does not print the volumes) and a fall under three times the scatter of the two counts, in place of the earlier check that the two densities were in a different proportion to their counts; the ok message now gives the fall in units of that scatter. The fields and the scatter rule are unchanged."
         },
         {
           "step": "how-far-can-it-be-seen",
@@ -14132,14 +14255,18 @@
         {
           "step": "what-the-statistic-cannot-say",
           "change": "Inserted (advanced): the ratio's limits in words; an interval readout is a proposal (D-R4-402-05)."
+        },
+        {
+          "sid": "densities-and-counts",
+          "change": "WORDING: the refusal no longer prints the two shell volumes; the Spanish follows. Same id, same task."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "124a896f9812ce11a82e3e5b3912fedb76d3b493c8db77285ce5aab1fcedc095",
+      "hash": "f95ed305e715cd990bc9eec2ba94709b3712fdcdad01987b36b79ac499d502dd",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read where-galaxies-live (core, deeper, Spanish, check messages), #1041/#945/#1007/#1017 diffs, tests, register D-R4-402-02/-05, wedge readout. Changed Q4, T5, L4 and a step revision for #1041's new refusals in densities-and-counts; L4 notes the volume leak."
+        "note": "Read the lesson file and the Spanish message catalogue at the tip; the refusal of densities-and-counts printed 5,810 and 44,600 cubic megaparsecs, 5,810 being within the tolerance of the answer of the-volume-of-a-shell (5,807); it no longer prints them; Spanish message replaced (run in Node, not a browser). Corrected L4 and a step revision; added one."
       }
     },
     {
@@ -14367,10 +14494,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "6b009d17b685fa873abf44b79f72deb53c666c2307343f2313b726aea4d96477",
+      "hash": "63213ceb28b469d5473cda62d585ccc7d5881f9d8841e0aa25164308b8ed930b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in depth/es/which-kind-of-variable.js: período to periodo in the R21, short-series and 'when not to say' steps, including hints, worked answers and feedback. Figures (0,83 cycle, 7,2 days, 4 of 5, 11 of 120, 94,5%, 37) unchanged; the English diffs are chart and table code in variableWidgets.js and variablesIIWidgets.js."
+        "note": "Read the diff of js/variablesIIWidgets.js against v4: two rows of the metallicity panel gain ids so a step can withhold them; the panel and steps of this lesson are untouched. Row text unchanged."
       }
     },
     {
@@ -14422,8 +14549,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "UNCHANGED (392): no instrument state was edited. DOES NOT HOLD (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): count-the-moon, per-area, ratio-moon and mars-pair open on the state the step asks the student to set, so every number they ask for is already on the panel, and so is every number of the deeper harder-craters, the-flip and no-craters-at-all. two-surfaces, the step before the held prediction, opens on the Moon at 30 km with both densities, the ratio and the verdict on the panel.",
-        "L3": "HOLDS (392): two-surfaces no longer says that more craters per area means older, and the hint of the prediction no longer gives the lava rationale; the principle is stated in the reveal sentence beside the student's own densities. DOES NOT HOLD for the panel: the row that says what the interval says reads that the highland has the higher density, on screen at two-surfaces before which-is-older-predict (see L2).",
+        "L2": "UNCHANGED (392): no instrument state was edited. FIXED: count-the-moon, per-area, ratio-moon and mars-pair, and the deeper harder-craters, the-flip and no-craters-at-all, open on another world or diameter (`tool.start`), and two-surfaces, the step before the held prediction, withholds both density rows, the ratio and the verdict until count-the-moon (read in a browser: it opened on the Moon at 30 km with both densities, the ratio 6.39 and the verdict on the panel).",
+        "L3": "HOLDS (392): two-surfaces no longer says that more craters per area means older, and the hint of the prediction no longer gives the lava rationale; the principle is stated in the reveal sentence beside the student's own densities. HOLDS for the panel: the row that says what the interval says is withheld at two-surfaces (see L2).",
         "L4": "HOLDS (392): reading-the-interval and fewer-craters ask first; the ratio, the interval and the verdict are in the because.",
         "L5": "UNCHANGED (392): no readout row was edited; the instructor flow lines name the reveal."
       },
@@ -14454,14 +14581,22 @@
         {
           "sid": "fewer-craters",
           "change": "REWORDED: asks first; the counts, the ratio and the verdict are in the because."
+        },
+        {
+          "sid": "two-surfaces",
+          "change": "PRESENTATION: the density rows, the ratio and the verdict are withheld until count-the-moon. Same id, same task."
+        },
+        {
+          "sid": "count-the-moon, per-area, ratio-moon, mars-pair, harder-craters, the-flip, no-craters-at-all",
+          "change": "PRESENTATION: each opens on another world or diameter (`tool.start`); per-area and ratio-moon name the Moon at 30 km. Same ids, same tasks."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d29758ec850d6fb7b7ef6178b8f9d6e41865f31081f0031614b93f8b832200f7",
+      "hash": "1fa4d0d4d42a9134efacd3ca85899e1a735e9be573f2a66334617c3e9f6d048e",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at the tip (10 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-01, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers. After merging v4 it was also read against #1051 (the retired map of When the Method Must Refuse moved into its lesson file, and a-position-with-an-error-bar of What Is a Measurement? re-anchored with its Spanish clause reworded): neither changes this lesson."
+        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): two-surfaces printed both densities, the ratio 6.39 and the verdict before the held prediction and now withholds them; count-the-moon opens on Mars at 50 km; seven core and deeper steps open on another world or diameter; per-area and ratio-moon name the Moon at 30 km in both languages. Corrected L2 and L3; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
       }
     },
     {
@@ -14505,14 +14640,14 @@
       "open_items": [],
       "questions": {
         "Q1": "The student finds how far a star of a given brightness can be counted from their own arithmetic, and what the stars a survey counts average at two limits against the stars there are: set on the survey instrument and read from it, which a paragraph could not show.",
-        "Q2": "The step names the limit to set, the relation to use and what to enter; the two reach rows are off the panel at that step (since #1050) and the check gives the instrument's two distances once the student's own agree; the two predictions name the limit, the Sun and a red dwarf as anchors and stay unmarked until the readings; each reading names the row it is taken from and the limit it was taken at.",
+        "Q2": "The step names the limit to set, the relation to use and what to enter; the two reach rows are off the panel at that step and every step before it (since #1050 and this change) and the check gives the instrument's two distances once the student's own agree; the two predictions name the limit, the Sun and a red dwarf as anchors and stay unmarked until the readings; each reading names the row it is taken from and the limit it was taken at.",
         "Q3": "Instrument, plot, rows and prose name the same stars, limits, parsecs and absolute magnitudes in both languages; the real Gaia means appear once, in the advanced step real-drift, labelled real.",
         "Q4": "The student chooses the limit (14 to 18) and does the arithmetic of each distance (a distance far too large, a swapped pair and a limit out of range are each refused in words), predicts two means before reading them, and decides at which limit each reading is taken (a reading at another limit is flagged).",
         "Q5": "Quantitative keeps one derivation, the volume factor, now built from the student's own two reaches; advanced keeps the real drift, the real-sample limit and the planet analogue, whose occurrence grid now has two sentences of setup."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (the expected value is the field's `want`, which no page reads); the reach step takes its numbers from the student.",
-        "L2": "FIXED: the faint share and the gray dots were the answer to predict-what-is-missed and the reach rows the answer to reach-of-your-limit; both are held (D-R4-REPAIR-05-01). Before: HOLDS: reach-of-your-limit opens at limit 14 and asks for a limit and two distances the page does not print; read-the-two-means opens at 14 and needs two other readings (neutral start checked by the author rules).",
+        "L2": "FIXED: the faint share and the gray dots were the answer to predict-what-is-missed and the reach rows the answer to reach-of-your-limit, and those rows are now held on every step before reach-of-your-limit (a-survey-counts-what-it-sees, predict-what-is-missed, count-a-shallow-survey, count-a-deep-survey and what-the-deep-survey-misses printed 711 pc and 63 pc at limit 14 and 4,490 pc and 398 pc at limit 18, the very answers, for the limits a student may choose); they print again after it, read in a browser; both are held (D-R4-REPAIR-05-01). Before: HOLDS: reach-of-your-limit opens at limit 14 and asks for a limit and two distances the page does not print; read-the-two-means opens at 14 and needs two other readings (neutral start checked by the author rules).",
         "L3": "HOLDS: the two mean predictions come before any mean is read; no earlier body states which way a limit moves the average (the prediction step gives the Sun's and a red dwarf's absolute magnitude as anchors only). Since #1041 the panel also prints no mean of the counted stars from the start of the lesson until `read-the-two-means`; before, the instrument printed it at both predictions.",
         "L4": "HOLDS: what-the-deep-survey-misses's hint no longer quotes a row label or value; the reach step has no hints; its refusals give the formula and the two absolute magnitudes the step already states, never a distance (#1050 took the pointers to the reach rows out of them).",
         "L5": "UNCHANGED: no accessible description or instructor-facing string gains a held answer (instructor expectations list the expected values, as before)."
@@ -14570,14 +14705,18 @@
         {
           "sid": "a-survey-counts-what-it-sees",
           "change": "REWORDED in place (#1050; a-survey-counts-what-it-sees, predict-what-is-missed and reach-of-your-limit): the introduction and predict-what-is-missed withhold the share of missed stars fainter than M = 8 and draw no gray (missed) dots until count-a-shallow-survey; reach-of-your-limit withholds the two reach rows so the student works the distances out, and its check now gives the instrument's two distances for the limit chosen (two Spanish message keys replaced). Same ids, tasks and answers."
+        },
+        {
+          "sid": "a-survey-counts-what-it-sees, predict-what-is-missed, count-a-shallow-survey, count-a-deep-survey, what-the-deep-survey-misses",
+          "change": "PRESENTATION: the two reach rows are withheld until after reach-of-your-limit. Same ids, same tasks."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "80d541c05d36c88509d6204f6b494bf52e55a2e2e8dc87f096aef3535fa0df99",
+      "hash": "8854e3f1d81a0439fe9c5196d04b62db6701fee156bf4abc04470dd21b3dd19c",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson (core, deeper, Spanish, check messages), the panel rows at every step, #1041, #1050 and the record. Added the #1041 hold on the counted-star mean, updated Q2 (reach rows off the panel), corrected the L4 'first rung' claim (the step has no hints), and the #1050 landing number. After merging v4: #1051 moved its retired steps into the lesson file; the reason says so."
+        "note": "Read the lesson files and surveyWidgets.js at the tip; Read in a browser at desktop width in English: the reach rows printed 711 pc and 63 pc at limit 14 and 4,490 pc and 398 pc at limit 18 on the steps before reach-of-your-limit and are now held there; tests/predictionsHeldMore.test.js holds six steps to print neither row. Corrected L2 and Q2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed."
       }
     },
     {
@@ -14885,15 +15024,19 @@
         },
         {
           "sid": "verify-on-a-series",
-          "change": "REVISED (#1041): the uncertainty is accepted from 0.0001 to 0.0004 (it was within 0.0002 of 0.0002, so from zero to 0.0004) and its field cue became 0.00023; a right period with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the panel row prints the period and its uncertainty at the place the uncertainty sets (English and Spanish). The task, the period asked for and its tolerance are unchanged. The refusal names zero whatever the wrong uncertainty is, which is a defect recorded in this row’s reason, not repaired here."
+          "change": "REVISED (#1041): the uncertainty is accepted from 0.0001 to 0.0004 (it was within 0.0002 of 0.0002, so from zero to 0.0004) and its field cue became 0.00023; a right period with an uncertainty outside that range is refused with a message that says an uncertainty is never zero and to take it from the number after the ± in the same row; the panel row prints the period and its uncertainty at the place the uncertainty sets (English and Spanish). The task, the period asked for and its tolerance are unchanged."
+        },
+        {
+          "sid": "verify-on-a-series",
+          "change": "CHECK: a right period with an uncertainty outside 0.0001 to 0.0004 is told the uncertainty is not the one in the row (it was told an uncertainty is never zero); zero keeps that message; the Spanish follows. Same id, same task."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d1065d7d11d006a35df1c61efbd4a13c2c6f0eba6dc4e2d9e0c1bfb10849ecb0",
+      "hash": "d3d29389adaead9695069a9b3ad00c7e0d6119ed1a4a2d1ccb880b60fbd9b8a0",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson at v4 8db4b001e (strategy-sequence.js, the window panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in verify-on-a-series (uncertainty accepted from 0.0001 to 0.0004, a right period with a bad uncertainty refused), which the panel row 0.80036 plus or minus 0.00023 agrees with; Q3, Q5 and a step revision are added; the other cells hold; the refusal names zero for any bad uncertainty, recorded in the reason as a defect not repaired; walk stays NOT RUN."
+        "note": "Read the lesson at v4 8db4b001e (strategy-sequence.js, the window panel readout run in node, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, in verify-on-a-series (uncertainty accepted from 0.0001 to 0.0004, a right period with a bad uncertainty refused), which the panel row 0.80036 plus or minus 0.00023 agrees with; Q3, Q5 and a step revision are added; the other cells hold; the refusal names zero for any bad uncertainty, recorded in the reason as a defect not repaired; walk stays NOT RUN. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file, the Spanish message catalogue and the validator at the tip; ran the validate function for a right period with an uncertainty outside 0.0001 to 0.0004: it was told an uncertainty is never zero and now is told it is not the one in the row; zero keeps the old message. Spanish message added. Added a step revision."
       }
     },
     {
@@ -15084,10 +15227,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b77109ab139e773804ed7413c5b660489fde5cbb8e0108e16084c76c3871d619",
+      "hash": "614f5161afebaaf515d92a8117b41a0f09d6ab6f033d2a1995c89bda33c4325a",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read #1007 in es/atmosphere-sequence.js (THE_TURNING_SUN, another lesson in the shared file): every changed Spanish line is the spelling período to periodo; no figure changed; the English change is chart-host code; this row's steps are untouched. Compared before and after line by line: no number, claim or condition changed. English source did not change in substance."
+        "note": "Read the diff of js/data/investigations/es/atmosphere-sequence.js against v4: the second line of the header comment now says the check messages are Spanish (messages/atmosphere-sequence.js and messages/depth/atmosphere-sequence.js, which the lessons load), which has been true since #945; no step, text, id, answer or tolerance of this lesson changed. Row text unchanged."
       }
     },
     {

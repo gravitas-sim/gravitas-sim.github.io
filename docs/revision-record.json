@@ -4107,7 +4107,18 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "flash-spectrum",
+          "title": "The flash at an eclipse",
+          "kind": "question"
+        },
+        {
+          "id": "planck-floor",
+          "title": "How dark can a line get?",
+          "kind": "question"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -5878,8 +5889,49 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["per-area", "ratio-moon"],
+      "setupChanged": [
+        {
+          "id": "count-the-moon",
+          "title": "Count the craters at least 30 km across",
+          "kind": "measure"
+        },
+        {
+          "id": "harder-craters",
+          "title": "Only the largest craters",
+          "kind": "measure"
+        },
+        {
+          "id": "mars-pair",
+          "title": "The same question on Mars",
+          "kind": "measure"
+        },
+        {
+          "id": "no-craters-at-all",
+          "title": "When one region has none",
+          "kind": "measure"
+        },
+        {
+          "id": "per-area",
+          "title": "Per million square kilometers",
+          "kind": "measure"
+        },
+        {
+          "id": "ratio-moon",
+          "title": "How much denser, and how sure?",
+          "kind": "measure"
+        },
+        {
+          "id": "the-flip",
+          "title": "Where Mars changes its verdict",
+          "kind": "measure"
+        },
+        {
+          "id": "two-surfaces",
+          "title": "Two surfaces, one clock",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6315,8 +6367,44 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["the-limit-is-the-picture"],
+      "setupChanged": [
+        {
+          "id": "count-both-highlands",
+          "title": "How many craters does each fit hold?",
+          "kind": "measure"
+        },
+        {
+          "id": "highland-slope",
+          "title": "The slope of the lunar highland",
+          "kind": "measure"
+        },
+        {
+          "id": "mars-slope",
+          "title": "The slope of the Martian highland",
+          "kind": "measure"
+        },
+        {
+          "id": "raise-the-floor",
+          "title": "Fit only the largest",
+          "kind": "measure"
+        },
+        {
+          "id": "roll-off",
+          "title": "A count that stops short",
+          "kind": "measure"
+        },
+        {
+          "id": "thin-mare",
+          "title": "A slope from seven craters",
+          "kind": "measure"
+        },
+        {
+          "id": "unbiased-form",
+          "title": "The unbiased form",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6427,7 +6515,43 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "a-circle-and-a-scale",
+          "title": "From a circle to a diameter",
+          "kind": "read"
+        },
+        {
+          "id": "a-small-circle",
+          "title": "A small circle",
+          "kind": "measure"
+        },
+        {
+          "id": "against-the-catalog",
+          "title": "Against the catalog",
+          "kind": "measure"
+        },
+        {
+          "id": "coin-toss",
+          "title": "Is it at least 110 km across?",
+          "kind": "measure"
+        },
+        {
+          "id": "read-the-diameter",
+          "title": "Read the diameter",
+          "kind": "measure"
+        },
+        {
+          "id": "the-budget-by-setting",
+          "title": "The largest term at three settings",
+          "kind": "measure"
+        },
+        {
+          "id": "the-correction",
+          "title": "Leave the view out",
+          "kind": "measure"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -6757,6 +6881,7 @@
           "title": "Commit to a cut",
           "kind": "prediction"
         },
+        { "id": "cuts-overlap", "title": "Cuts overlap", "kind": "measure" },
         {
           "id": "read-what-is-left",
           "title": "Read what is left",
@@ -7281,7 +7406,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["a-term-for-the-gas"],
       "setupChanged": [
         {
           "id": "a-term-for-the-gas",
@@ -7752,7 +7877,8 @@
       "reworded": [
         "a-claim-to-check",
         "an-asymmetric-interval",
-        "predict-one-sigma"
+        "predict-one-sigma",
+        "why-not-exactly-95"
       ],
       "setupChanged": [
         {
@@ -7977,10 +8103,46 @@
         "why-more-than-double"
       ],
       "setupChanged": [
+        { "id": "a-faint-star", "title": "A faint star", "kind": "measure" },
         {
           "id": "exposure-for-the-target",
           "title": "The exposure for a target",
           "kind": "measure"
+        },
+        {
+          "id": "faintest-star",
+          "title": "The faintest star",
+          "kind": "measure"
+        },
+        {
+          "id": "four-times-longer",
+          "title": "Four times longer",
+          "kind": "measure"
+        },
+        {
+          "id": "one-star-one-minute",
+          "title": "A V = 15 star in a minute",
+          "kind": "measure"
+        },
+        {
+          "id": "only-the-stars-photons",
+          "title": "The ideal measurement",
+          "kind": "question"
+        },
+        {
+          "id": "predict-four-times",
+          "title": "Four times the exposure",
+          "kind": "prediction"
+        },
+        {
+          "id": "the-ccd-equation",
+          "title": "Counting what you did not want",
+          "kind": "read"
+        },
+        {
+          "id": "what-limits-the-bright-star",
+          "title": "What limits the bright star",
+          "kind": "question"
         }
       ],
       "movedInto": [],
@@ -8066,9 +8228,34 @@
       ],
       "setupChanged": [
         {
+          "id": "against-the-comparison",
+          "title": "Against a comparison star",
+          "kind": "measure"
+        },
+        {
+          "id": "forty-frames",
+          "title": "Forty frames of one night",
+          "kind": "read"
+        },
+        {
+          "id": "magnitudes-to-percent",
+          "title": "A scatter as a share of the light",
+          "kind": "question"
+        },
+        {
           "id": "predict-the-curve",
           "title": "The variable against the comparison",
           "kind": "prediction"
+        },
+        {
+          "id": "the-star-alone",
+          "title": "The star alone",
+          "kind": "measure"
+        },
+        {
+          "id": "where-the-wander-comes-from",
+          "title": "Where the wander comes from",
+          "kind": "question"
         }
       ],
       "movedInto": [],
@@ -8266,9 +8453,15 @@
         "eight-epochs",
         "from-arcseconds-to-au",
         "the-mass-by-hand",
+        "the-reference-frame",
         "what-you-worked-out"
       ],
       "setupChanged": [
+        {
+          "id": "a-nearer-star",
+          "title": "If the parallax were 80 mas",
+          "kind": "question"
+        },
         {
           "id": "eight-epochs",
           "title": "Eight epochs, a wider period",
