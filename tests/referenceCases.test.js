@@ -378,6 +378,10 @@ describe('scene records', () => {
       ]),
       paused: true,
       infoBoxVisible: true,
+      // f9277ff8 is the commit the compat harness calls 3.0, not the commit the
+      // v3.0 tag names (ce1d59561, 298 commits later): see V3_COMMIT in
+      // tests/compat/harness.js. The string stays as the sidecar of that
+      // capture wrote it.
       commit: 'f9277ff8 (tag v3.0)',
     };
     const lesson = { file: 'lesson-keplers-laws-step1-1366.png', zoom: 1.5 };

@@ -5595,7 +5595,7 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'A correction recovers everything.',
         response:
-          'Only where some stars were counted; three stars give 0.78 +/- 0.46.',
+          'Only where some stars were counted; three stars give 0.77 +/- 0.46.',
       },
       {
         claim: 'A bootstrap interval is the whole error.',

@@ -249,6 +249,13 @@ const ATTRIBUTE_FACTS = [
     key: 'guidedInvestigations',
     pattern: /(simulation and )(\d+)(\s+in the Observatory)/,
   },
+  // The lesson count in the sentence that gives the step count: it said 60
+  // beside 120 above it, over lessons that number 120.
+  {
+    file: 'paper.md',
+    key: 'investigations',
+    pattern: /(The )(\d+)(\s+that run in the simulation have)/,
+  },
   {
     file: 'paper.md',
     key: 'investigationSteps',

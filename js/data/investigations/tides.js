@@ -1356,8 +1356,8 @@ const TIDES = {
       bind: DISRUPTION,
       type: 'explore',
       title: 'The extreme case, running live',
-      body: `The simulation has switched to a scenario built around a
-             supermassive black hole with stars and planets falling past it.
+      body: `The simulation has switched to a scenario built around one star on a plunging
+             orbit and a 2,000 solar-mass intermediate-mass hole, with no planet.
              Watch for a while. Bodies that pass close enough are stripped:
              material is pulled off them and drawn out into streams that wind
              around the hole.

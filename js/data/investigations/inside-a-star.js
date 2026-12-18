@@ -20,6 +20,15 @@
 const PT = (values = {}, more = {}) => ({ id: 'polytrope', values, ...more });
 const SUN = { n: 3, logM: 0, logR: 0 };
 
+/**
+ * The rows that give the Sun's central density away before `the-suns-center`
+ * asks for it. The density ratio and the density itself, and the dimensionless
+ * mass, the central pressure and the central temperature, from which the ratio
+ * and the density follow by arithmetic with the mean molecular weight the
+ * panel also lists.
+ */
+const HELD_CENTER = ['ratio', 'rhoC', 'massConst', 'pC', 'tC', 'tcMK'];
+
 /** The four settings of the student's own test: mass, radius and the temperature read there. */
 const SETTINGS = [1, 2, 3, 4].flatMap(n => [
   {
@@ -94,7 +103,7 @@ const INSIDE_A_STAR = {
              The instrument draws it, from the center on the left to the
              surface on the right. This is a <strong>model</strong>: a shape
              with no source of energy in it.`,
-      tool: PT(SUN, { withhold: ['ratio', 'rhoC'] }),
+      tool: PT(SUN, { withhold: HELD_CENTER }),
     },
     {
       sid: 'predict-the-center',
@@ -118,8 +127,8 @@ const INSIDE_A_STAR = {
       ],
       because:
         'About fifty times the average. The n = 3 polytrope has a central density about fifty times the mean, several times that of lead. The next step reads it.',
-      // The central density, and its ratio to the mean, stay off the panel until `the-suns-center`.
-      tool: PT(SUN, { withhold: ['ratio', 'rhoC'] }),
+      // The central density and the rows it follows from stay off the panel until `the-suns-center`.
+      tool: PT(SUN, { withhold: HELD_CENTER }),
     },
     {
       sid: 'the-suns-center',

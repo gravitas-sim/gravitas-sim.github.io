@@ -84,7 +84,7 @@ describe('the evidence-status record', () => {
     });
   };
 
-  test('the scan reaches the Unreleased changelog, the accessibility documents, the teaching pages and the Library cards', () => {
+  test('the scan reaches the Unreleased changelog, the accessibility documents, the teaching pages, the Library cards, the paper, the citation files, the offline and validation documents, the manual source and the English card strings', () => {
     const files = scanned().map(x => x.file);
     expect(record.scan.section['CHANGELOG.md']).toContain('## [Unreleased]');
     expect(readFileSync('CHANGELOG.md', 'utf8')).toContain('## [Unreleased]');
@@ -94,6 +94,13 @@ describe('the evidence-status record', () => {
       'library/library.json',
       'teaching/index.html',
       'teaching/adopt/index.html',
+      'paper.md',
+      'CITATION.cff',
+      '.zenodo.json',
+      'OFFLINE_AND_LOW_END.md',
+      'PHYSICS_VALIDATION.md',
+      'manual/facts.tex',
+      'js/i18n/en.js',
     ])
       expect(files).toContain(f);
     // The Unreleased section is not empty, so the scan is reading something.

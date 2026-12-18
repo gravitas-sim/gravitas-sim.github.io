@@ -52,16 +52,16 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1277 | 18.1 MB |
+| JavaScript | 1279 | 18.1 MB |
 | Images | 125 | 850 KB |
 | Stylesheets | 10 | 530 KB |
 | Fonts | 6 | 100 KB |
 | Panel markup | 10 | 80 KB |
 | Pages | 12 | 370 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1456** | **20.9 MB** |
+| **Total** | **1458** | **20.9 MB** |
 
-Of those, 1075 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 248 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1208 files.
+Of those, 1077 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 248 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1210 files.
 
 Gzipped, as Pages serves it, the whole is about 7 MB.
 
