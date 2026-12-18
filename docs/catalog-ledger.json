@@ -8934,7 +8934,7 @@
         "Q1": "Yes: the student predicts which of the Hubble constant and the chi-square a calibration shift moves, then sets four shifts of their own and reads the Hubble constant move while the chi-square stays where it was, and finds the percent per tenth of a magnitude from their own readings. A paragraph could say the offset absorbs the shift; the readout shows it.",
         "Q2": "The canvas is quiet, so only the Hubble-diagram instrument is on screen. The first step introduces the Error in the supernovae's absolute magnitude control as a stand-in for the calibration the rungs below would supply; the scan step names the control and the two rows (Hubble constant implied, Chi-square of the curve you chose) and each reading keeps the settings it was taken at.",
         "Q3": "The implied Hubble constant, the chi-square, the shift and the percent per 0.1 magnitude are one set of readings of one instrument; 70 × 10^(−shift ÷ 5), the unchanged chi-square at every shift and the 4.5 percent are recomputed in tests/cosmologyInvestigations.test.js (the per-0.1 figure from any shift of ±0.1 to ±0.3 lies between 3.9 and 5, the bounds the step accepts).",
-        "Q4": "The student decides which four shifts to set (positive or negative, at least 0.2 mag apart; a scan at one value, a zero shift or two readings at one shift is refused in words), that the matter density and the curve's Hubble constant stay where they are (a moved control is told so), and which percent per tenth of a magnitude their readings give (a percent for a whole magnitude, or a fraction, is told which). Decision flag: YES.",
+        "Q4": "The student decides which four shifts to set (positive or negative, at least 0.2 mag apart; a scan at one value, a zero shift or two readings at one shift is refused in words, and so is a Hubble constant reading at or below zero, since #1041), that the matter density and the curve's Hubble constant stay where they are (a moved control is told so), and which percent per tenth of a magnitude their readings give (a percent for a whole magnitude, or a fraction, is told which). Decision flag: YES.",
         "Q5": "The quantitative step is a consistency check of the student's own scan (the distance factor gives the same 4.5 percent fall); the advanced steps check the logarithms against the student's scan constant and keep the reasoning in magnitudes; and-the-hubble-constant, which repeated the scan, is retired."
       },
       "leak": {
@@ -8948,14 +8948,14 @@
         "T1: the-sample and the scan take their numbers with Take reading (row ids n, chi2, chi2at, implied), each with its provenance; the percent per 0.1 mag is the student's own inference from their readings.",
         "T3: the scan changes one thing (the shift) and holds the rest (Ωm and the curve's Hubble constant), and the step says so.",
         "T4: not required: the lesson is itself a transfer of the calibration idea to the ladder (the-rung-below), and no honest second case exists on this instrument.",
-        "T5: the scan step names its plausible slips (a percent for a whole magnitude, a fraction, a moved control, a repeated shift); the predict step's wrong options are the plausible wrong turns.",
+        "T5: the scan step names its plausible slips (a percent for a whole magnitude, a fraction, a moved control, a repeated shift, and since #1041 a Hubble constant at or below zero); the predict step's wrong options are the plausible wrong turns.",
         "T6: the medium is the Hubble-diagram instrument over a quiet canvas (K7).",
         "T7: the control is introduced at step 1 as a stand-in, not a property of the universe, and the closing step says what the instrument leaves out.",
-        "Consolidation: D-R4-375-09 is KEEP. This lesson owns what a calibration shift moves (the implied Hubble constant, not the chi-square) and the-shape-of-expansion owns what the matter density moves; the remaining overlap, a degeneracy-check step that reads the chi-square and the implied H0 at one shift, belongs to the next prompt."
+        "Consolidation: D-R4-375-09 is KEEP. This lesson owns what a calibration shift moves (the implied Hubble constant, not the chi-square) and the-shape-of-expansion owns what the matter density moves. The overlap that was left open when this row was written, a degeneracy-check step that read the chi-square and the implied H0 at one shift, was resolved since by D-R4-402-01 (#936): the-shape-of-expansion retired the-degeneracy-check for scan-at-a-shift and predict-the-degeneracy for predict-the-best-density-with-a-shift."
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Changed since 3.0 (D-R4-401-03): the canvas is quiet, and the first step introduces the Error in the supernovae’s absolute magnitude control as a stand-in for the calibration the rungs below would supply. predict-a-calibration-error is retired for predict-what-calibration-moves: the sentence that every distance is too small is gone and the options ask whether the Hubble constant, the chi-square, both or neither moves. a-calibration-error (set 0.10, read 66.85 and 4.5 percent) is retired for a-calibration-shift: the student sets four shifts of their own, takes the implied Hubble constant four times and the chi-square twice with Take reading, and works out the percent per 0.1 magnitude; a zero or repeated shift and a scan under 0.2 magnitude wide are refused in words. and-the-hubble-constant is retired into the worked answer of the-distance-factor. The instrument opens at zero shift and withholds its explanation and the percent-per-0.1 row while an answer is held. Later and deeper steps cite the student’s scan. The Spanish follows.",
+      "reason": "Changed since 3.0 (D-R4-401-03): the canvas is quiet, and the first step introduces the Error in the supernovae’s absolute magnitude control as a stand-in for the calibration the rungs below would supply. predict-a-calibration-error is retired for predict-what-calibration-moves: the sentence that every distance is too small is gone and the options ask whether the Hubble constant, the chi-square, both or neither moves. a-calibration-error (set 0.10, read 66.85 and 4.5 percent) is retired for a-calibration-shift: the student sets four shifts of their own, takes the implied Hubble constant four times and the chi-square twice with Take reading, and works out the percent per 0.1 magnitude; a zero or repeated shift and a scan under 0.2 magnitude wide are refused in words. and-the-hubble-constant is retired into the worked answer of the-distance-factor. The instrument opens at zero shift and withholds its explanation and the percent-per-0.1 row while an answer is held. Later and deeper steps cite the student’s scan. Since the review recorded here, #1041 added one refusal to a-calibration-shift: a Hubble constant reading at or below zero is told it is not a reading (‘A Hubble constant is above zero. Take each reading from the panel again.’), and the Spanish check messages (js/data/investigations/messages/standard-candles.js, added in #945) carry the same sentence; no other step text, answer or tolerance changed in #945, #1007 or #1041 for this lesson. The Spanish follows. No walk is recorded here, so none covered these steps.",
       "step_revisions": [
         {
           "step": "a-candle-and-its-distance",
@@ -8972,6 +8972,10 @@
         {
           "step": "a-calibration-error",
           "change": "Retired with successor a-calibration-shift (release 3.1): the student sets four shifts of their own, takes the implied Hubble constant and the chi-square, and works out the percent per 0.1 magnitude from their readings."
+        },
+        {
+          "step": "a-calibration-shift",
+          "change": "REVISED (#1041, after the review recorded here): a Hubble constant reading at or below zero is refused in words before the shifts are judged; the question, the fields, the answer and the accepted range (3.9 to 5 percent per 0.1 mag) are unchanged."
         },
         {
           "step": "the-degeneracy",
@@ -9007,7 +9011,7 @@
       "hash": "e8e14cee9dd0a0840764fcf3e30f4338ab7f6a132d0d53c9b1da0345f9a4654d",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps (core, deeper, Spanish) and git diff v3.0..origin/v4 of its four files for the reason text; Q1-Q5, leak and task cells read only for staleness"
+        "note": "Read standard-candles (core, deeper, Spanish, Spanish check messages), #918/#936/#945/#1007/#1041/#1017 diffs, revision record, register, cosmology readout. Changed Q4, T5, consolidation item, reason, a step revision: #1041 refusal; overlap resolved by #936."
       }
     },
     {
@@ -9305,12 +9309,12 @@
         "Q2": "The canvas is quiet, so only the Hubble-law instrument is on screen. The first step names the Sample and Supernovae out to controls and says the slope is in the readout; every reading is taken with Take reading from a named row and keeps the sample and range it was taken at.",
         "Q3": "The slope, its error, the sample, the range and the object count are read from one instrument; the 424 ± 42, 66.33 ± 0.24 and 59.35 ± 0.20 are recomputed from the kernel in tests/cosmologyInvestigations.test.js, which also checks that the slope falls at every step of the control from z ≤ 0.05 to z ≤ 0.50.",
         "Q4": "The student decides which five ranges to take (a scan in one corner, or one that repeats a range, is refused in words), whether a reading came from the supernovae and not Hubble's table, and which range to quote as the Hubble constant (and why the farthest or an average is not it). The quantitative step asks which of two slopes to trust at 150 Mpc, and the advanced step whether 22 standard deviations is credible when the samples overlap. Decision flag: YES.",
-        "Q5": "The deeper steps add reasoning, not arithmetic on supplied numbers: what the slope's error does to the age (the fraction carries over), which slope to trust at a distance neither sample reached and checking it on the plot, and whether the independence the 22 assumes holds for samples that share 197 supernovae."
+        "Q5": "The deeper steps add reasoning, not arithmetic on supplied numbers: what the slope's error does to the age (the fraction carries over), which slope to trust at 150 Mpc, a distance beyond Hubble's table and inside the supernovae's, and checking it on the plot, and whether the independence the 22 assumes holds for samples that share 197 supernovae."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the five scan fields carry no expected value at all.",
-        "L2": "HOLDS: every supernova step opens at the supernovae out to z ≤ 0.25, a range none of them asks for (the readings asked for are z ≤ 0.10, z ≤ 0.05 to z ≤ 0.50 and Hubble's table); the steps that ask for Hubble's slope open on the supernovae and the student chooses the table.",
-        "L3": "HOLDS: predict-the-slope no longer gives the 1,090 km/s, the 2 megaparsecs or the 70, and its hint no longer computes the slope; predict-the-trend states neither the direction nor the cause, and the readout's own sentence that far supernovae lie below a line is withheld (`withhold: ['how']`) on every step up to and including why-it-changes.",
+        "L2": "HOLDS: every core step that opens on the supernovae, except the closing one, opens at the supernovae out to z ≤ 0.25, a range none of them asks for (the closing step opens at z ≤ 0.50, the range it quotes, and each deeper step on the sample whose numbers its body uses; the readings asked for are z ≤ 0.10, z ≤ 0.05 to z ≤ 0.50 and Hubble's table); the steps that ask for Hubble's slope open on the supernovae and the student chooses the table.",
+        "L3": "DOES NOT HOLD at hubbles-slope: predict-the-slope no longer gives the 1,090 km/s, the 2 megaparsecs or the 70, and its hint no longer computes the slope; predict-the-trend states neither the direction nor the cause. The readout's own sentence that far supernovae lie below a line is withheld (`withhold: ['how']`) on a-line-through-the-origin, predict-the-slope, a-modern-sample, predict-the-trend, scan-the-range, which-range-to-quote and why-it-changes, but not on hubbles-slope, which opens on the supernovae without the withhold, so the sentence is printed on arrival there, two steps before predict-the-trend asks for the trend and it is held until scan-the-range (read from the step definitions and the readout code, not run in a browser; found in this re-read and not repaired here).",
         "L4": "HOLDS: the hint of predict-the-slope gives no value; the first rung of every hint locates a comparison; the 22 standard deviations is out of the core feedback and appears only in the advanced step that computes it.",
         "L5": "HOLDS: the instrument's readout rows 'How to read it' are withheld on the held steps, the plot description reads the held mark, and docs/lesson-acceptance.json records leakFree for the lesson."
       },
@@ -9324,7 +9328,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Changed since 3.0 (D-R4-401-02): the canvas is quiet and the two placeholder galaxies are gone; the instrument opens on the supernovae at z ≤ 0.25, a range no step asks for, and the first step names the Sample and Supernovae out to controls, Hubble’s table being chosen later. predict-the-slope loses the 1,090 km/s, the 2 megaparsecs, the 70 and the hint that worked out 500; its options compare Hubble’s slope with the slope on the screen, and it is held until hubbles-slope, where the student chooses the table and takes 424 ± 42 with Take reading. predict-further-out and further-out are retired for predict-the-trend and scan-the-range: five ranges of the student’s own, spread over the control, refused if repeated or all in one corner. which-range-to-quote is new, with an authored answer to each wrong option. a-velocity-from-a-distance is retired for a transfer at 150 megaparsecs. why-it-changes no longer states twenty-two errors. Two deeper steps are new. The Spanish follows.",
+      "reason": "Changed since 3.0 (D-R4-401-02): the canvas is quiet and the two placeholder galaxies are gone; the instrument opens on the supernovae at z ≤ 0.25, a range no step asks for, and the first step names the Sample and Supernovae out to controls, Hubble’s table being chosen later. predict-the-slope loses the 1,090 km/s, the 2 megaparsecs, the 70 and the hint that worked out 500; its options compare Hubble’s slope with the slope on the screen, and it is held until hubbles-slope, where the student chooses the table and takes 424 ± 42 with Take reading. predict-further-out and further-out are retired for predict-the-trend and scan-the-range: five ranges of the student’s own, spread over the control, refused if repeated or all in one corner. which-range-to-quote is new, with an authored answer to each wrong option. a-velocity-from-a-distance is retired for a transfer at 150 megaparsecs. why-it-changes no longer states twenty-two errors. Two deeper steps are new. Since the review recorded here, #1032 wrote the Hubble slope as 424 (it was 423.9) in the check of hubbles-slope and in the worked answer of the-hubble-time, English and Spanish, with no change to a question, option or answer, and #945 added the Spanish check messages (js/data/investigations/messages/the-expanding-universe.js). The Spanish follows. No walk is recorded here, so none covered these steps.",
       "step_revisions": [
         {
           "step": "a-line-through-the-origin",
@@ -9380,7 +9384,7 @@
       "hash": "30952773167ec94dc3fd6b66ca2083c0045ac88fd881e586e4d0f70f6fc8afb5",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps (core, deeper, Spanish) and git diff v3.0..origin/v4 of its four files for the reason text; Q1-Q5, leak and task cells read only for staleness"
+        "note": "Read the-expanding-universe (core, deeper, Spanish, check messages), #918/#936/#945/#1007/#1017/#1032 diffs, revision record, register, hubble-law readout and test. Changed Q5 (150 Mpc is inside the supernovae), L2, L3 (hubbles-slope does not withhold), reason (#1032, #945)."
       }
     },
     {
@@ -9821,7 +9825,7 @@
         "Q1": "The student finds, by switching the weighting, that counting every star alike hides the double wave in the same data, tries a stars-only fit by hand and meets the disk's bound, and judges a reduced chi-square above 1 for themselves; a paragraph could not show that the bound is what makes the stars-only fit fail or let the student fail to beat the best fit by hand.",
         "Q2": "The shape prediction shows no instrument; the instrument opens at the fit that fails, the curve opens on the sliders and the best fits are chosen, and each step names its control (the weighting, the model parameters, the four sliders) and what to take; the instrument's own rows no longer state why the weighting matters or how A − B becomes a speed before the questions that ask.",
         "Q3": "Plot, list, step and prose name the same Oort constants, reduced chi-square, disk mass and speed at 8.3 kpc; the points the lesson says the fit uses are the 15 between 2.6 and 18.6 kpc the model uses (the lesson said 2 to 25 kpc); every number quoted is the model's (tests/galacticInvestigations.test.js).",
-        "Q4": "The student decides which weighting gives a curve that follows the points (the all-alike fit is named in words), how to move the disk mass and scale length with the halo at zero (a halo left on, a disk heavier than the bound and the opening guess are each refused), whether a reduced chi-square above 1 is good enough, and, deeper, which two radii to read the speed at and how light a disk to try; each can be made badly.",
+        "Q4": "The student decides which weighting gives a curve that follows the points (the all-alike fit is named in words), how to move the disk mass and scale length with the halo at zero (a halo left on, a disk heavier than the bound and the opening guess are each refused, and since #1041 so is a disk mass or a reduced χ² at or below zero), whether a reduced chi-square above 1 is good enough, and, deeper, which two radii to read the speed at (since #944 a speed that does not match the plotted points at that radius is refused) and how light a disk to try; each can be made badly.",
         "Q5": "Quantitative: the mass inside two radii the student chooses, worked out by the page, and whether it should still be growing (a model check, not a division). Advanced: the halo's share under the best-fit disk and under a lighter disk the student fits by hand, and what range to report; why the disk is bounded is kept. The arithmetic steps were retired."
       },
       "leak": {
@@ -9836,12 +9840,12 @@
         "T2: the shape prediction returns at the first reading of A and B; the stars-only prediction returns at the best fit beside the student's own hand fit (K3).",
         "T3: the weighting is changed with the rest held; the hand fit changes two sliders with the halo at zero.",
         "T4: the lighter disk in the deeper steps is a case the lesson has not worked, fitted by hand and then compared.",
-        "T5: authored feedback on the all-alike fit (both fields), a halo left on, a disk above the bound, the wrong fit setting, a unit slip for A − B, and the two wrong readings of a reduced chi-square above 1.",
+        "T5: authored feedback on the all-alike fit (both fields), a halo left on, a disk above the bound, the wrong fit setting, a unit slip for A − B, the two wrong readings of a reduced chi-square above 1, and, since #944 and #1041, a speed read off the plot that does not match the points and a disk mass or reduced χ² at or below zero.",
         "T6: the instrument is the central medium and the canvas behind it is quiet (K7); the placeholder stars are gone."
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED. The shape prediction shows no instrument until its reveal, the reading steps no longer copy a printed number, the student judges the fit, and the lesson says the 15 points the fit uses span 2.6 to 18.6 kpc, not 2 to 25 (register D-R4-398-06 to 10). Six steps were retired with successors, so the task is REVISED. Core grows from 12 to 14 steps (a hand fit and a verdict were added); the stated time band 25-40 min is left as it is and the maintainer is asked whether it should read 30-45. The open item D-R10-235-06 (the asymmetric-drift limit of the Oort fit stated nowhere a student reads) is met by the confirmation of measure-a-and-b, which already says the lag of the older stars can shift A by about 2 km/s/kpc; that text is kept. `fit` 0 reads the sliders: confirmed in the code (js/galacticWidgets.js diskView) and in the browser (the hand-fit step takes the reduced chi-square of the student's own sliders). The where-the-halo-matters text and the 270 against 244 km/s wording of the earlier correction are kept. The student walk ran in a locally served browser at 1366x800 and 375x812 in English and Spanish by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED.",
+      "reason": "FOCUSED. The shape prediction shows no instrument until its reveal, the reading steps no longer copy a printed number, the student judges the fit, and the lesson says the 15 points the fit uses span 2.6 to 18.6 kpc, not 2 to 25 (register D-R4-398-06 to 10). Six steps were retired with successors, so the task is REVISED. Core grows from 12 to 14 steps (a hand fit and a verdict were added); the stated time band 25-40 min is left as it is and the maintainer is asked whether it should read 30-45. The open item D-R10-235-06 (the asymmetric-drift limit of the Oort fit stated nowhere a student reads) is met by the confirmation of measure-a-and-b, which already says the lag of the older stars can shift A by about 2 km/s/kpc; that text is kept. `fit` 0 reads the sliders: confirmed in the code (js/galacticWidgets.js diskView) and in the browser (the hand-fit step takes the reduced chi-square of the student's own sliders). The where-the-halo-matters text and the 270 against 244 km/s wording of the earlier correction are kept. The student walk ran in a locally served browser at 1366x800 and 375x812 in English and Spanish by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED. That walk covered the lesson as it stood at the review recorded here. Since then #944 (mass-at-two-radii checks the speeds read against the plotted points), #1041 (fit-by-hand refuses a disk mass or reduced χ² at or below zero) and #1050 (mass-at-two-radii and should-it-still-grow follow fit-stars-only) changed steps, and #1007 (a table of what the canvas draws) and #1017 (readings printed at the place their error sets) changed the instrument, so a re-walk is owed.",
       "step_revisions": [
         {
           "sid": "predict-the-shape",
@@ -9909,12 +9913,24 @@
         },
         {
           "sid": "mass-at-two-radii",
-          "change": "REWORDED in place (mass-at-two-radii and should-it-still-grow): the two quantitative steps now follow fit-stars-only instead of the-rotation-curve, so the step that says what a flat curve asks of the mass no longer comes before predict-stars-alone. Order only: no id, text or answer changed."
+          "change": "REWORDED in place (mass-at-two-radii and should-it-still-grow): mass-at-two-radii now follows fit-stars-only instead of the-rotation-curve (#1050), and should-it-still-grow, which follows it, moves with it, so the step that says what a flat curve asks of the mass no longer comes before predict-stars-alone. Order only: no id, text or answer changed."
+        },
+        {
+          "sid": "mass-at-two-radii",
+          "change": "REVISED (#944, after the review recorded here; register D-R4-AUD2-11): the speeds the student reads are checked against the plotted points at the radii chosen (within 15 km/s of the point at that radius, or between the two neighbouring points when it lies between them) and a swapped or off-axis reading is refused in words; the radius rules, the fields and the mass the page works out are unchanged."
+        },
+        {
+          "sid": "fit-by-hand",
+          "change": "REVISED (#1041, after the review recorded here; register D-R4-AUD2-104-01): a disk mass or a reduced χ² at or below zero is refused in words before the halo, bound and opening-guess checks; the fields and those checks are unchanged."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "3ad1c926a08e6161cfc08b443fa3292b9f1dd9acadd8c7b12df575f7cd8620bf"
+      "hash": "3ad1c926a08e6161cfc08b443fa3292b9f1dd9acadd8c7b12df575f7cd8620bf",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the-rotating-disk (core, deeper, Spanish, check messages), #944/#945/#1007/#1017/#1041/#1050 diffs, tests, register D-R4-398-08, -AUD2-11, -104-01, disk readout. Changed Q4, T5, reason (walk predates later changes, re-walk owed), two step revisions added, one made exact."
+      }
     },
     {
       "id": "investigation:the-saturated-star",
@@ -13453,14 +13469,14 @@
         "Q1": "Partly: the student predicts the shells' densities, counts and scatters them, and works out how far a galaxy of a brightness they choose can be seen through the limit; the cut by true brightness, which would show what the limit does to the shells, is DEFERRED because the strip holds no brightness.",
         "Q2": "The canvas is quiet, so only the wedge instrument is on screen. The decision step names the two shells and the rows to read; the calculation step names the premise (17.77), the formula, what is ignored and the distance used.",
         "Q3": "Density, count, scatter and per-shell variance over mean are rows of one instrument (92 and 217 galaxies, 15,800 and 4,860 per million cubic Mpc, 10.4 and 6.8 percent, 5.01 and 4.57); the greatest distance for an absolute magnitude is 10^((17.77 - M - 25)/5) Mpc, recomputed in tests/cosmologyInvestigations.test.js, with the luminosity distance 7 percent above the comoving one at 300 Mpc and the shells in comoving distance.",
-        "Q4": "The student decides which absolute magnitude to ask about (one seen at 100 to 125 Mpc and lost by 300 to 325; a choice outside is told so and not penalised) and which statement the numbers support; the key is that the limit must thin the sample while the strip cannot say the share, and 'structure only', 'the limit alone' and 'an accident of counting' fail against the student's own numbers.",
+        "Q4": "The student decides which absolute magnitude to ask about (one seen at 100 to 125 Mpc and lost by 300 to 325; a choice outside is told so and not penalised; since #1041 the density step also refuses a count that is not a whole number of at least 1, a density or scatter at or below zero, a count and density that do not fit their shell's volume, and a fall under three times the scatter of the two counts) and which statement the numbers support; the key is that the limit must thin the sample while the strip cannot say the share, and 'structure only', 'the limit alone' and 'an accident of counting' fail against the student's own numbers.",
         "Q5": "The deeper steps add reasoning: how the greatest distance scales with brightness, what a luminosity function adds, what the Euclidean 2.4 magnitudes omits (about 2.5 with the luminosity distance) and the limits of the variance-over-mean ratio in words."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
         "L2": "HOLDS: the prediction opens on the wedge with the density and count rows withheld; the density step opens on the density picture only after the prediction.",
         "L3": "HOLDS: predict-the-thinning states no cause and no factor; the readout's explanation row, which named the cause, is withheld on every step before the closing one and is reworded so that it no longer claims the fall is selection and not structure.",
-        "L4": "HOLDS: the densities and counts are stated at densities-and-counts; the key of what-the-fall-allows is in its reveal, after the answer.",
+        "L4": "HOLDS for the prediction, with one exception at a deeper step since #1041: the refusal in densities-and-counts for a count and density that do not fit their shell prints the shell volumes, 5,810 and 44,600 cubic megaparsecs, and 5,810 is within the tolerance (40) of the answer of the quantitative step the-volume-of-a-shell (5,807), so a student who enters unfitting numbers is handed that answer (read from the step definitions, not run in a browser; found in this re-read and not repaired here). the densities and counts are stated at densities-and-counts; the key of what-the-fall-allows is in its reveal, after the answer.",
         "L5": "HOLDS: the row 'How to read it' is withheld (tests/cosmologyInvestigations.test.js checks every step before the last); docs/lesson-acceptance.json records leakFree."
       },
       "task_rule_items": [
@@ -13468,7 +13484,7 @@
         "T2: not required: the thinning prediction returns at densities-and-counts beside the student's readings.",
         "T3: not required: the dependence is on distance, which the shells vary; the matter density used for the distances is held and the step says so.",
         "T4: DEFERRED: the transfer is the cut by brightness, which the strip cannot do (D-R4-402-02).",
-        "T5: the density step names the root-of-the-count slip; the distance step names parsecs, a sign error and a choice outside the shells; the decision steps name the plausible wrong readings.",
+        "T5: the density step names the root-of-the-count slip and, since #1041, refuses the readings listed under Q4; the distance step names parsecs, a sign error and a choice outside the shells; the decision steps name the plausible wrong readings.",
         "T6: the medium is the redshift-wedge instrument over a quiet canvas (K7).",
         "T7: the calculation names the premise (17.77), what is left out (K-correction, evolution, dust) and which distance it uses; the closing step names what the strip cannot do."
       ],
@@ -13491,6 +13507,10 @@
         {
           "step": "the-thinning",
           "change": "Retired with successor densities-and-counts (release 3.1): the densities with the counts behind them and the scatter of each."
+        },
+        {
+          "step": "densities-and-counts",
+          "change": "REVISED (#1041, after the review recorded here): refuses a count that is not a whole number of at least 1, a density or scatter at or below zero, a count and density that do not fit their shell's volume (5,810 and 44,600 cubic megaparsecs, within 3 percent) and a fall under three times the scatter of the two counts, in place of the earlier check that the two densities were in a different proportion to their counts; the ok message now gives the fall in units of that scatter. The fields and the scatter rule are unchanged."
         },
         {
           "step": "how-far-can-it-be-seen",
@@ -13523,7 +13543,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "124a896f9812ce11a82e3e5b3912fedb76d3b493c8db77285ce5aab1fcedc095"
+      "hash": "124a896f9812ce11a82e3e5b3912fedb76d3b493c8db77285ce5aab1fcedc095",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read where-galaxies-live (core, deeper, Spanish, check messages), #1041/#945/#1007/#1017 diffs, tests, register D-R4-402-02/-05, wedge readout. Changed Q4, T5, L4 and a step revision for #1041's new refusals in densities-and-counts; L4 notes the volume leak."
+      }
     },
     {
       "id": "investigation:which-instrument-for-which-question",
