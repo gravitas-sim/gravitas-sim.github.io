@@ -167,7 +167,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
       // which the step asks for: the readings it asks for are not on the panel when it opens.
       tool: {
         ...SNR_HELD({}, ['dominant']),
-        start: { mag: 17, exposure: 30, radius: 4, sky: 1 },
+        start: { mag: 17, exposure: 30, radius: 4, sky: 1, target: 100 },
       },
     },
     {
@@ -259,7 +259,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
         };
       },
       // It opens at the minute the question starts from, so the 240 seconds are the student's to set.
-      tool: { ...SNR({ exposure: 240 }), start: { exposure: 60 } },
+      tool: {
+        ...SNR({ exposure: 240 }),
+        start: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100 },
+      },
     },
     {
       sid: 'a-faint-star',
@@ -304,7 +307,7 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
       // the step asks for are the student's to set.
       tool: {
         ...SNR({ mag: 19, exposure: 10, radius: 3 }),
-        start: { mag: 17, exposure: 30, radius: 5 },
+        start: { mag: 17, exposure: 30, radius: 5, sky: 0, target: 100 },
       },
     },
     {
@@ -425,7 +428,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
       },
       // It opens at 20 seconds and a 3 pixel aperture, so the faintest star at 60 seconds is the
       // student's to set and read.
-      tool: { ...SNR({ exposure: 60 }), start: { exposure: 20, radius: 3 } },
+      tool: {
+        ...SNR({ exposure: 60 }),
+        start: { mag: 15, exposure: 20, radius: 3, sky: 0, target: 100 },
+      },
     },
     {
       sid: 'what-you-worked-out',

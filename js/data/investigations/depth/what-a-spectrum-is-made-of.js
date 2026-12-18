@@ -57,7 +57,7 @@ export default {
       // It opens on another pair of temperatures, so the row it checks against is set by the student.
       tool: KF(
         { mode: 0, Ts: 8000, Tc: 4000, tau: 10, view: 1 },
-        { Ts: 6000, Tc: 4000, tau: 10 }
+        { mode: 0, Ts: 6000, Tc: 4000, tau: 10, view: 1 }
       ),
     },
     {

@@ -195,6 +195,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       // It opens with no offset, five marks and the truth hidden: the offset is the student's to set.
       tool: FM({ n: 30, blur: 4, offset: 1, truth: 1 }, [], {
         n: 5,
+        blur: 4,
         offset: 0,
         truth: 0,
       }),

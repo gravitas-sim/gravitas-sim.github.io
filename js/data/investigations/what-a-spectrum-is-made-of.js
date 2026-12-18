@@ -275,7 +275,10 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
         'Bright lines, at the wavelengths of the Sun’s dark lines. Seen against the bright surface the layer absorbs; seen alone against the dark sky it glows. It was first recorded this way in 1870, and it showed that the same atoms make both.',
       // The readout of the cloud alone says what the detector sees, which is the answer: the step
       // opens on the source alone, and the student may set the cloud alone to test an answer.
-      tool: KF({ mode: 1, Tc: 6000, tau: 3, view: 0 }, { mode: 2 }),
+      tool: KF(
+        { mode: 1, Tc: 6000, tau: 3, view: 0 },
+        { mode: 2, Tc: 6000, tau: 3, view: 0 }
+      ),
     },
     {
       sid: 'what-you-worked-out',

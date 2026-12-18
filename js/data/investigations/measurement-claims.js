@@ -366,7 +366,7 @@ export const WHAT_IS_A_MEASUREMENT = {
         };
       },
       // It opens at five marks, so the twenty marks and their standard error are the student's to set and read.
-      tool: FM({ n: 20, blur: 4 }, undefined, { n: 5 }),
+      tool: FM({ n: 20, blur: 4 }, undefined, { n: 5, blur: 4 }),
     },
     {
       sid: 'predict-the-truth',

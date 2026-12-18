@@ -95,7 +95,7 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
         };
       },
       tool: CRG({ pair: 0, view: 1, dmin: 50, circles: 1 }, [], {
-        start: { view: 0, dmin: 30 },
+        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
       }),
     },
     {
@@ -164,7 +164,7 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
         };
       },
       tool: CRG({ pair: 1, view: 0, dmin: 60, circles: 1 }, [], {
-        start: { dmin: 20 },
+        start: { pair: 1, view: 0, dmin: 20, circles: 1 },
       }),
     },
     {
@@ -195,7 +195,7 @@ export const WHICH_SURFACE_IS_OLDER_DEEPER = {
         };
       },
       tool: CRG({ pair: 0, view: 0, dmin: 100, circles: 1 }, [], {
-        start: { dmin: 30 },
+        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
       }),
     },
   ],
@@ -232,7 +232,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
         };
       },
       tool: CSF({ region: 0, dmin: 60, miss: 0 }, ['miss'], {
-        start: { dmin: 30 },
+        start: { region: 0, dmin: 30, miss: 0 },
       }),
     },
     {
@@ -260,7 +260,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
         };
       },
       tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
-        start: { region: 0, dmin: 50 },
+        start: { region: 0, dmin: 50, miss: 0 },
       }),
     },
     {

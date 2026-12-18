@@ -166,7 +166,7 @@ export const WHICH_SURFACE_IS_OLDER = {
         };
       },
       tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
-        start: { pair: 1, dmin: 50 },
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
       }),
     },
     {
@@ -200,7 +200,7 @@ export const WHICH_SURFACE_IS_OLDER = {
         };
       },
       tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
-        start: { pair: 1, dmin: 50 },
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
       }),
     },
     {
@@ -238,7 +238,7 @@ export const WHICH_SURFACE_IS_OLDER = {
         };
       },
       tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }, [], {
-        start: { pair: 1, dmin: 50 },
+        start: { pair: 1, view: 0, dmin: 50, circles: 1 },
       }),
     },
     {
@@ -311,7 +311,7 @@ export const WHICH_SURFACE_IS_OLDER = {
         };
       },
       tool: CRG({ pair: 1, view: 0, dmin: 20, circles: 1 }, [], {
-        start: { pair: 0, dmin: 30 },
+        start: { pair: 0, view: 0, dmin: 30, circles: 1 },
       }),
     },
     {
@@ -478,7 +478,7 @@ export const CRATERS_BY_SIZE = {
         };
       },
       tool: CSF({ region: 0, dmin: 30, miss: 0 }, ['miss'], {
-        start: { region: 1, dmin: 50 },
+        start: { region: 1, dmin: 50, miss: 0 },
       }),
     },
     {
@@ -552,7 +552,7 @@ export const CRATERS_BY_SIZE = {
         };
       },
       tool: CSF({ region: 2, dmin: 20, miss: 0 }, ['miss'], {
-        start: { region: 0, dmin: 30 },
+        start: { region: 0, dmin: 30, miss: 0 },
       }),
     },
     {
@@ -581,7 +581,7 @@ export const CRATERS_BY_SIZE = {
         };
       },
       tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
-        start: { region: 0, dmin: 50 },
+        start: { region: 0, dmin: 50, miss: 0 },
       }),
     },
     {

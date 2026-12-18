@@ -257,7 +257,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
         off: 'The mass sum with the parallax set to 80 mas.',
       },
       // Opens at the 100 mas the lesson started with, so the mass at 80 mas is the student's to read.
-      tool: BO({ n: 12, model: 0, plx: 80 }, [], { plx: 100 }),
+      tool: BO({ n: 12, model: 0, plx: 80 }, [], { n: 12, model: 0, plx: 100 }),
     },
     {
       sid: 'eight-epochs',
