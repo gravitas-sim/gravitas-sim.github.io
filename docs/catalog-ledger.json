@@ -11628,10 +11628,10 @@
       ],
       "walk": "NOT RUN",
       "pr": 698,
-      "hash": "eb15eb7b54f5b0d217c6be30cba4523597877cc3b99dea5d1b9edd6e0e1aaa99",
+      "hash": "79122759e0b25d1fd05d2c590bc6d72589360b977d0aa0dbea6a052068d78a50",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the opening sentence of the-extreme-case-running-live in English and Spanish against the scenario in js/scenarios.js (one star, a 2,000 solar-mass hole, no planet); the sentence now says so; the rest of the step, the checklist and the readout were not changed."
+        "note": "Re-read the opening sentence of the-extreme-case-running-live after it was reflowed to three lines so tides.js stays at its 1,500-line ceiling: the English now reads one star on a plunging orbit and a 2,000 solar-mass intermediate-mass hole with no planet, the Spanish says the same, and the scenario source (js/scenarios.js) agrees; no other step changed."
       }
     },
     {

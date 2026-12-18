@@ -1356,10 +1356,9 @@ const TIDES = {
       bind: DISRUPTION,
       type: 'explore',
       title: 'The extreme case, running live',
-      body: `The simulation has switched to a scenario built around one star on
-             a plunging orbit and a black hole of 2,000 solar masses, an
-             intermediate-mass hole rather than a supermassive one. There is no
-             planet in it. Watch for a while. Bodies that pass close enough are stripped:
+      body: `The simulation has switched to a scenario built around one star on a plunging
+             orbit and a 2,000 solar-mass intermediate-mass hole, with no planet.
+             Watch for a while. Bodies that pass close enough are stripped:
              material is pulled off them and drawn out into streams that wind
              around the hole.
              \n\n<strong>Read what you are seeing carefully.</strong> Gravitas
