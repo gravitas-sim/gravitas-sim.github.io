@@ -323,9 +323,12 @@ describe('the instruction on a scenario card', () => {
     }
   );
 
-  test.each(open)('%s, still open, gets no new claim', id => {
-    expect(EN_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
-    expect(ES_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+  // No sandbox row is open any longer; a row that is opened again gets no line.
+  test('a row still open gets no new claim', () => {
+    for (const id of open) {
+      expect(EN_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+      expect(ES_SCENARIOTRY[`scenario.${id}.try`]).toBeUndefined();
+    }
   });
 
   test('no instruction is written for anything but an Explore scenario', () => {
@@ -342,7 +345,7 @@ describe('the instruction on a scenario card', () => {
     expect(scenarioTry(settled[0])).toBe(
       EN_SCENARIOTRY[`scenario.${settled[0]}.try`]
     );
-    expect(scenarioTry(open[0])).toBe('');
+    expect(scenarioTry(open[0] ?? 'no-such-scenario')).toBe('');
   });
 });
 

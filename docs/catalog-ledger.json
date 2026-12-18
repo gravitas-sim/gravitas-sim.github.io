@@ -14767,7 +14767,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Mars reverses twice in each of three 72.6-day episodes in 5.03 years in the Earth frame and the Sun's frame never turns back (Earth 5.03 turns, Mars 2.68); the card's Tools and reference-frame words are in both languages; first station at 4.6 s of play. No card, world or setting changed (D-R4-462-02, D-R4-REPAIR-04-03)",
+      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Mars reverses twice in each of three 72.6-day episodes in 5.03 years in the Earth frame and the Sun's frame never turns back (Earth 5.03 turns, Mars 2.68); the card's Tools and reference-frame words are in both languages; first station at 4.6 s of play. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-462-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14789,7 +14789,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card asked whether the student can keep the system stable, but as shipped only the star pulls on the planets and the semi-major axis of b changes by 6.5e-6, so the question has a fixed answer. It now says only the star pulls on them, so the orbits hold as built, and that the real planets also pull on one another, which is how their masses were weighed (with mutual gravity the chain holds for 1,000 orbits of b, a changing by 0.12%). Period of b 1.503 d, axes and masses match js/data/trappist1.js (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card asked whether the student can keep the system stable, but as shipped only the star pulls on the planets and the semi-major axis of b changes by 6.5e-6, so the question has a fixed answer. It now says only the star pulls on them, so the orbits hold as built, and that the real planets also pull on one another, which is how their masses were weighed (with mutual gravity the chain holds for 1,000 orbits of b, a changing by 0.12%). Period of b 1.503 d, axes and masses match js/data/trappist1.js. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -14800,7 +14800,7 @@
       "planning": "REVIEW",
       "owner": 463,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second): KEEP, every claim within tolerance. Three six-solar-mass stars on a triangle 130 million km across; it comes apart after 7.7 to 7.8 turns, and two runs 1,500 km apart part at 48.73, 48.82 and 48.87 time units at the three rates (a 0.3% spread), 320 steps a period at 60 frames a second. No card, world or setting changed (D-R4-463-02, D-R4-REPAIR-04-03)",
+      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second): KEEP, every claim within tolerance. Three six-solar-mass stars on a triangle 130 million km across; it comes apart after 7.7 to 7.8 turns, and two runs 1,500 km apart part at 48.73, 48.82 and 48.87 time units at the three rates (a 0.3% spread), 320 steps a period at 60 frames a second. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-463-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14855,7 +14855,7 @@
       "planning": "KEEP",
       "owner": 463,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second, seed 1): KEEP, every claim within tolerance. Two stars of two solar masses, 4 AU apart, period 4.000 years, the balance point drifting 0 of the separation, no body lost. No card, world or setting changed (D-R4-463-02, D-R4-REPAIR-04-03)",
+      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second, seed 1): KEEP, every claim within tolerance. Two stars of two solar masses, 4 AU apart, period 4.000 years, the balance point drifting 0 of the separation, no body lost. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-463-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14866,7 +14866,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Perihelion 0.256 AU, 87.3 km/s against the card's 87.7 (0.4%), e = 1.201 against 1.20, energy positive throughout (smallest 3.9), Earth in for scale, perihelion at 23.3 s of play. No card, world or setting changed (D-R4-462-02, D-R4-REPAIR-04-03)",
+      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Perihelion 0.256 AU, 87.3 km/s against the card's 87.7 (0.4%), e = 1.201 against 1.20, energy positive throughout (smallest 3.9), Earth in for scale, perihelion at 23.3 s of play. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-462-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14877,7 +14877,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "One card figure corrected (both languages; no world, row or setting changed): the radius ratio is 12.3% (12.28%), not 12%. The Light Curve prints a 1.83% dip against the card's 1.8%, deeper than the radius ratio squared (1.51%) by limb darkening, so 1.8% stands; period 1.918 t = 3.526 d; first dip at 3.0 s of play (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "One card figure corrected (both languages; no world, row or setting changed): the radius ratio is 12.3% (12.28%), not 12%. The Light Curve prints a 1.83% dip against the card's 1.8%, deeper than the radius ratio squared (1.51%) by limb darkening, so 1.8% stands; period 1.918 t = 3.526 d; first dip at 3.0 s of play. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -14921,7 +14921,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "One card figure corrected (both languages; no world, row or setting changed): the star's orbit radius is 27 millionths of an AU (2.72e-5), not 2.7 millionths; 84.4 m/s, the shared center of mass and the period within 0.034% of the Transit Lab's hold (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "One card figure corrected (both languages; no world, row or setting changed): the star's orbit radius is 27 millionths of an AU (2.72e-5), not 2.7 millionths; 84.4 m/s, the shared center of mass and the period within 0.034% of the Transit Lab's hold. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -14932,7 +14932,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Same host and planet as the Transit Lab, the companion half a magnitude fainter at 300 AU, the Light Curve's depth 1.12% against the Transit Lab's 1.827% (0.613, host flux over total flux), equal to the Transit Lab's with the companion removed; a reader inferring the radius from the blended depth gets 0.78 of the true ratio, which is what the card says. No card, world or setting changed (D-R4-462-02, D-R4-REPAIR-04-03)",
+      "reason": "Read against its card and re-measured on this tree (60 frames a second, seed 1): nothing to correct. Same host and planet as the Transit Lab, the companion half a magnitude fainter at 300 AU, the Light Curve's depth 1.12% against the Transit Lab's 1.827% (0.613, host flux over total flux), equal to the Transit Lab's with the companion removed; a reader inferring the radius from the blended depth gets 0.78 of the true ratio, which is what the card says. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-462-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14976,7 +14976,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "CORRECT the opening speed: revision 2 sets sim_speed 5 instead of 60, because one transfer was 0.54 s of play at 60 frames a second, too fast to plan a burn by hand (about six seconds at 5). The world, every other setting and the Hohmann lesson, which sets its own speed 60, are unchanged; revision 1 is retained (row), so older links reopen at 60. A hand-planned burn arrives 0.018 AU from the station, 0.7% of the outer radius, at the planned time. World golden: this scenario's settings hash only; settings golden: this scenario's two hashes only; the maneuver and conservation browser specs (26 tests) pass (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-02)",
+      "reason": "CORRECT the opening speed: revision 2 sets sim_speed 5 instead of 60, because one transfer was 0.54 s of play at 60 frames a second, too fast to plan a burn by hand (about six seconds at 5). The world, every other setting and the Hohmann lesson, which sets its own speed 60, are unchanged; revision 1 is retained (row), so older links reopen at 60. A hand-planned burn arrives 0.018 AU from the station, 0.7% of the outer radius, at the planned time. World golden: this scenario's settings hash only; settings golden: this scenario's two hashes only; the maneuver and conservation browser specs (26 tests) pass. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-02)",
       "pr": null
     },
     {
@@ -14987,7 +14987,7 @@
       "planning": "KEEP",
       "owner": 463,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second): KEEP, every claim within tolerance. Stars of 1 and 0.5 solar masses, 10 AU apart on e = 0.4, an Earth-mass planet at 1.5 AU about the heavier one, stable for 20 periods; moving the planet outward in steps of 0.05 separations, it stops returning between 0.25 and 0.30. No card, world or setting changed (D-R4-463-02, D-R4-REPAIR-04-03)",
+      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second): KEEP, every claim within tolerance. Stars of 1 and 0.5 solar masses, 10 AU apart on e = 0.4, an Earth-mass planet at 1.5 AU about the heavier one, stable for 20 periods; moving the planet outward in steps of 0.05 separations, it stops returning between 0.25 and 0.30. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-463-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -14998,7 +14998,7 @@
       "planning": "KEEP",
       "owner": 463,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second, seed 1): KEEP, every claim within tolerance. The planet at 40 AU stays between 37.6 and 40.4 AU for 50 binary periods; every start inward on the grid walks outward and leaves within 2 to 32 periods, as the card says. No card, world or setting changed (D-R4-463-02, D-R4-REPAIR-04-03)",
+      "reason": "Written reason (there was none): read against its card and re-measured on this tree (30, 60 and 120 frames a second, seed 1): KEEP, every claim within tolerance. The planet at 40 AU stays between 37.6 and 40.4 AU for 50 binary periods; every start inward on the grid walks outward and leaves within 2 to 32 periods, as the card says. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-463-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -15009,7 +15009,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is only a marker, about 800,000 times its horizon (8.1e5), so the horizon is read from the readout, not the picture (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is only a marker, about 800,000 times its horizon (8.1e5), so the horizon is read from the readout, not the picture. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15020,7 +15020,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "CORRECT the masses and REFRAME the zone sentence: revision 2 gives Venus 0.815, Mars 0.107 and Ceres 1.6e-4 Earth masses (all four were 1 Earth mass; star-only gravity ignores them, so no orbit differs); revision 1 is retained (geometry). The card (both languages) no longer says Mars is outside the conservative zone: the zone is 0.98 to 1.69 AU, so Venus (0.72) lies sunward of it, Earth and Mars (1.52) lie inside it and Ceres (2.77) beyond; the optimistic band is 0.75 to 1.77 AU, widening both edges, from the page's own prescription. World golden: this scenario's masses, total mass, momentum label and body hash only (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-02)",
+      "reason": "CORRECT the masses and REFRAME the zone sentence: revision 2 gives Venus 0.815, Mars 0.107 and Ceres 1.6e-4 Earth masses (all four were 1 Earth mass; star-only gravity ignores them, so no orbit differs); revision 1 is retained (geometry). The card (both languages) no longer says Mars is outside the conservative zone: the zone is 0.98 to 1.69 AU, so Venus (0.72) lies sunward of it, Earth and Mars (1.52) lie inside it and Ceres (2.77) beyond; the optimistic band is 0.75 to 1.77 AU, widening both edges, from the page's own prescription. World golden: this scenario's masses, total mass, momentum label and body hash only. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-02)",
       "pr": null
     },
     {
@@ -15031,7 +15031,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "REVIEWED CLEAR",
-      "reason": "Read against its card, re-measured on this tree (60 frames a second, seed 1) and run in a browser: nothing to correct. A planet at e = 0.02 and an eccentric body at e = 0.65 that clears the star at 3.57 radii; equal areas to 0.16% over 40 windows; speed ratio 4.7144 against (1+e)/(1-e) = 4.7143; one orbit in 13.6 s of play. The overlay's automatic start, NOT RUN before, now ran (headless Chromium 158, the page opened on the scenario): the area sweep turns on by itself for the Eccentric Orbiter, eight wedges about Kepler Star. No card, world or setting changed (D-R4-462-02, D-R4-REPAIR-04-03)",
+      "reason": "Read against its card, re-measured on this tree (60 frames a second, seed 1) and run in a browser: nothing to correct. A planet at e = 0.02 and an eccentric body at e = 0.65 that clears the star at 3.57 radii; equal areas to 0.16% over 40 windows; speed ratio 4.7144 against (1+e)/(1-e) = 4.7143; one orbit in 13.6 s of play. The overlay's automatic start, NOT RUN before, now ran (headless Chromium 158, the page opened on the scenario): the area sweep turns on by itself for the Eccentric Orbiter, eight wedges about Kepler Star. No card summary, world or setting changed; the card gains its what-to-try line in both languages, which a settled card carries (D-R4-462-02, D-R4-REPAIR-04-03)",
       "pr": null
     },
     {
@@ -15042,7 +15042,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the holes emit gravitational waves while spiralling in; the inspiral emits none (no ripple before the merger, one at it). It now says the model draws one ripple, at the merger. The holes merge at t = 75.7 into 65 Msun after 15.1 s of play; 144 steps a period at 60 frames a second, under 200, is a finding left as it was (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the holes emit gravitational waves while spiralling in; the inspiral emits none (no ripple before the merger, one at it). It now says the model draws one ripple, at the merger. The holes merge at t = 75.7 into 65 Msun after 15.1 s of play; 144 steps a period at 60 frames a second, under 200, is a finding left as it was. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15053,7 +15053,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card promised relativistic jets, and none are drawn (the row is accreting and sets no jet orientation). It now says no jets are drawn, that 42 small bodies orbit the pair, and that the model draws one ripple, at the merger. The world is sound (all 42 stay bound at 500 t; merger at t = 266.8 after 53.4 s of play) (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card promised relativistic jets, and none are drawn (the row is accreting and sets no jet orientation). It now says no jets are drawn, that 42 small bodies orbit the pair, and that the model draws one ripple, at the merger. The world is sound (all 42 stay bound at 500 t; merger at t = 266.8 after 53.4 s of play). The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15064,7 +15064,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the configuration will eventually eject one hole while two merge; in 3,000 t, at any rate under either seed, no hole is ejected and none merges. It now says that, and that 60 smaller bodies share the system. The start (speeds of 12.6 to 17.6 u/t against 9.6 for an equal triangle) is unchanged: the card makes no claim about it, and a start that does break up is a change of the world left to the maintainer (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the configuration will eventually eject one hole while two merge; in 3,000 t, at any rate under either seed, no hole is ejected and none merges. It now says that, and that 60 smaller bodies share the system. The start (speeds of 12.6 to 17.6 u/t against 9.6 for an equal triangle) is unchanged: the card makes no claim about it, and a start that does break up is a change of the world left to the maintainer. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15097,7 +15097,7 @@
       "planning": "CORRECT",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "REFRAME as schematic (card, both languages; no world, row or setting changed): the card called it an accurate simulation. It now says the eight named objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their published masses and their true order from the Sun but circle at 2.0 to 3.4 AU instead of 39 to 507, so Pluto's year is 3.3 years here against 248, and that a dozen small bodies are named. Measured: the 300 small bodies lie at 1.5 to 9.9 AU, none in 30 to 55 AU; no zoom shows the eight apart (0.17 px at 1366x800 and 0.08 px at 375x812 for the closest pair, from geometry; the browser looks NOT RUN). Stability at 50,000 t holds where run (30 fps, 60 fps), NOT RUN at 120 fps (time budget). The world is unchanged: rebuilding it to real scale is the maintainer's question (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME as schematic (card, both languages; no world, row or setting changed): the card called it an accurate simulation. It now says the eight named objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their published masses and their true order from the Sun but circle at 2.0 to 3.4 AU instead of 39 to 507, so Pluto's year is 3.3 years here against 248, and that a dozen small bodies are named. Measured: the 300 small bodies lie at 1.5 to 9.9 AU, none in 30 to 55 AU; no zoom shows the eight apart (0.17 px at 1366x800 and 0.08 px at 375x812 for the closest pair, from geometry; the browser looks NOT RUN). Stability at 50,000 t holds where run (30 fps, 60 fps), NOT RUN at 120 fps (time budget). The world is unchanged: rebuilding it to real scale is the maintainer's question. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15185,7 +15185,7 @@
       "planning": "CORRECT",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card claimed the planets of PSR B1257+12 in tight orbits. The world has three planets all at about 2.1 AU of 0.17 to 0.68 Earth masses (published 0.19, 0.36 and 0.46 AU and 0.02, 4.3 and 3.9) and a spin period of 0.19 to 1.6 s against 6.2 ms. The card now says it stands in for that system and not for its measurements, with those figures. The world is unchanged: building the published orbits, or milliseconds of spin, is a change of the world left to the maintainer (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card claimed the planets of PSR B1257+12 in tight orbits. The world has three planets all at about 2.1 AU of 0.17 to 0.68 Earth masses (published 0.19, 0.36 and 0.46 AU and 0.02, 4.3 and 3.9) and a spin period of 0.19 to 1.6 s against 6.2 ms. The card now says it stands in for that system and not for its measurements, with those figures. The world is unchanged: building the published orbits, or milliseconds of spin, is a change of the world left to the maintainer. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15251,7 +15251,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card called the star extremely fast-spinning; its spin period is 0.19 to 1.6 s, not milliseconds, and 15% of the 27 bodies about the pair stay bound (the white dwarf stays bound at about 227 u for 20 periods). The card now says real recycled pulsars spin in milliseconds, this one turns once every 0.2 to 1.6 s, and most of the debris does not stay bound. The world is unchanged (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card called the star extremely fast-spinning; its spin period is 0.19 to 1.6 s, not milliseconds, and 15% of the 27 bodies about the pair stay bound (the white dwarf stays bound at about 227 u for 20 periods). The card now says real recycled pulsars spin in milliseconds, this one turns once every 0.2 to 1.6 s, and most of the debris does not stay bound. The world is unchanged. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15262,7 +15262,7 @@
       "planning": "CORRECT",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card spoke of multiple objects, planets and gas giants about a supermassive hole. The world has one star and no planet, and a 2,000 Msun hole is intermediate, not supermassive. The card now says a star on a plunging orbit falls toward a 2,000 Msun intermediate-mass hole and keeps about 80% of its mass (it leaves 391 u at t = 6.25), trailing a stream of debris (17 to 19 bodies). Periapsis after 1.3 s of play against the aim of 5 s is a finding left as it was (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card spoke of multiple objects, planets and gas giants about a supermassive hole. The world has one star and no planet, and a 2,000 Msun hole is intermediate, not supermassive. The card now says a star on a plunging orbit falls toward a 2,000 Msun intermediate-mass hole and keeps about 80% of its mass (it leaves 391 u at t = 6.25), trailing a stream of debris (17 to 19 bodies). Periapsis after 1.3 s of play against the aim of 5 s is a finding left as it was. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15284,7 +15284,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "Card REFRAMED for the hole masses earlier (1,200 and 1,000 solar masses in this scale model; D-R4-466-03); now also CORRECT the start overlaps and REFRAME the populations: revision 2 moves every body that starts in contact out of it, the heavier body staying put, so the three planets that began inside the second hole's drawn disc move 17 to 30 units (the same three under every seed tried: audit, audit-2, 1 and 2; 972 bodies before and after; no speed, mass or hole moved; 0 pairs in contact after); revision 1 is retained (geometry). The card (both languages) says the first hole starts with more than twice as many nearby bodies as the second (670 against 300 nearest to each under all three seeds measured; 55% of the bodies bound to the first and 7% to the second in the review's measure); the generator that deals them is shared and left as it was. Stepped claims NOT RUN beyond one rate and seed (a 970-body run is about an hour a rate and seed); the 30 fps 'audit' run is not cited as a pass (D-R4-466-02, D-R4-REPAIR-04-02). | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
+      "reason": "Card REFRAMED for the hole masses earlier (1,200 and 1,000 solar masses in this scale model; D-R4-466-03); now also CORRECT the start overlaps and REFRAME the populations: revision 2 moves every body that starts in contact out of it, the heavier body staying put, so the three planets that began inside the second hole's drawn disc move 17 to 30 units (the same three under every seed tried: audit, audit-2, 1 and 2; 972 bodies before and after; no speed, mass or hole moved; 0 pairs in contact after); revision 1 is retained (geometry). The card (both languages) says the first hole starts with more than twice as many nearby bodies as the second (670 against 300 nearest to each under all three seeds measured; 55% of the bodies bound to the first and 7% to the second in the review's measure); the generator that deals them is shared and left as it was. Stepped claims NOT RUN beyond one rate and seed (a 970-body run is about an hour a rate and seed); the 30 fps 'audit' run is not cited as a pass. The card also gains its what-to-try line in both languages (D-R4-466-02, D-R4-REPAIR-04-02). | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
       "pr": null
     },
     {

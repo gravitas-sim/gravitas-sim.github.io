@@ -858,8 +858,10 @@ const populationRules = {
     const all = Object.entries(generated).flatMap(([type, list]) =>
       list.map((body, i) => ({ type, i, body }))
     );
+    // `order` keeps a heavier body where it is (js/world/separate.js).
     const bodies = all.map(a => a.body);
-    const at = separateAll(bodies, p.gap, p.order);
+    const { gap, order } = p;
+    const at = separateAll(bodies, gap, order);
     return all.map(({ type, i, body }, k) => ({
       type,
       from: { generated: i },
