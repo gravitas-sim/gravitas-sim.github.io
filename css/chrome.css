@@ -1818,15 +1818,18 @@
       );
     }
 
-    /* A toast over a lesson rides above the sheet, not over its Back and Next:
-       it is a live region wherever it sits, so what is announced is unchanged. */
-    body.investigation-open .toast {
-      bottom: calc(
-        var(--transport-reserve, 76px) + var(--lesson-sheet) + var(--space-2)
-      );
-      width: max-content;
-      max-width: calc(100vw - var(--space-4));
-      text-align: center;
+    /* On a phone a toast over a lesson rides above the sheet, not over its Back
+       and Next: it is a live region wherever it sits, so what is announced is
+       unchanged. From 768 px the lesson is docked beside the canvas instead. */
+    @media (max-width: 767px) {
+      body.investigation-open .toast {
+        bottom: calc(
+          var(--transport-reserve, 76px) + var(--lesson-sheet) + var(--space-2)
+        );
+        width: max-content;
+        max-width: calc(100vw - var(--space-4));
+        text-align: center;
+      }
     }
 
     /* Three panels do not fit one above another on a phone, so on a tool step
