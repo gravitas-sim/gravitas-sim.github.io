@@ -113,8 +113,9 @@ const MINIMUM = {
   draw(canvas, v, _ctx, tool) {
     const m = minimumView(v);
     const series = [];
-    // A prediction about which star swings farther draws the axes only: the curves are the answer.
-    if (m.fit && !holds(tool, 'rv')) {
+    // A prediction about which star swings farther draws star 1 alone: set beside star 2 the curves are the answer.
+    const second = !holds(tool, 'rv2');
+    if (m.fit) {
       const run = solveView({ system: SYSTEMS.indexOf(m.system), lines: 2 });
       const f = run.folded;
       series.push({
@@ -126,7 +127,7 @@ const MINIMUM = {
         mode: 'points',
         radius: 3,
       });
-      if (f.rv2.length)
+      if (f.rv2.length && second)
         series.push({
           id: 'd2',
           label: t('masW.legend.star2'),
@@ -148,7 +149,7 @@ const MINIMUM = {
         width: 2,
         mode: 'line',
       });
-      if (f.rv2.length)
+      if (f.rv2.length && second)
         series.push({
           id: 'm2',
           label: t('masW.legend.model2'),

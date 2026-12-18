@@ -9175,7 +9175,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "b4d03caf27be56811f456647cc7cb14044b7d50d3af5f0eda1e298dcf3491daa"
+      "hash": "ac79c85aff0db28c8e19921317ba4744a2525c90d61b3e1f23ebda760222804f"
     },
     {
       "id": "investigation:the-expanding-universe",
@@ -11944,7 +11944,7 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "FIXED: the velocity curves and K1, K2, the mass ratio and the minimum masses were printed on the introduction and on who-moves-faster; they are now held until read-the-amplitudes (D-R4-REPAIR-05-01). Before: HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
+        "L2": "FIXED: star 2's velocity curve and K1, K2, the mass ratio and the minimum masses were printed on the introduction and on who-moves-faster; they are now held until read-the-amplitudes (D-R4-REPAIR-05-01). Before: HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
         "L3": "HOLDS: `who-moves-faster` is predicted before the amplitudes are read and `the-mass-ratio` no longer restates them.",
         "L4": "HOLDS: no body states the amplitudes that the student reads one step earlier; the card summary no longer gives them.",
         "L5": "HOLDS: the readout rows print only the model's rows; docs/lesson-acceptance.json records leakFree for the lesson."
@@ -11966,12 +11966,12 @@
         },
         {
           "sid": "two-stars-one-center",
-          "change": "REWORDED in place (two-stars-one-center and who-moves-faster): REWORDED in place, same id and task (presentation only): the minimum-mass panel no longer draws the two velocity curves or prints K1, K2, the mass ratio, a sin i and the two minimum masses before read-the-amplitudes (`withhold` on the introduction and the prediction); the introduction says the panel draws the velocities once the prediction is made; Spanish regenerated."
+          "change": "REWORDED in place (two-stars-one-center and who-moves-faster): REWORDED in place, same id and task (presentation only): the minimum-mass panel still draws star 1's velocities (axes, data and fit, so the panel is not blank) but no longer draws star 2's curve or prints K1, K2, the mass ratio, a sin i and the two minimum masses before read-the-amplitudes (`withhold` on the introduction and the prediction); the introduction says star 2's velocity is drawn once the prediction is made; Spanish rebuilt."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "49a1594ce14b3f0da35fbda985fa759be3e5c26e1d7c6aa89520b10d2f2ed982"
+      "hash": "cd916075d26c395a84b1c680410bf2771c2a0bf1630b9a25e9ccc5e7fe772841"
     },
     {
       "id": "investigation:what-a-ccd-records",
@@ -13785,7 +13785,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c5a30721a8e7db5e3bee8938dca90bda2f3ba28d6e80965bf1d1b6f6931a6d45"
+      "hash": "e5e1e196559a256edeba07955fb98d543ab51cc073b567888ccc876b90b74944"
     },
     {
       "id": "investigation:why-rings",
@@ -13991,12 +13991,12 @@
         },
         {
           "sid": "the-same-survey-by-distance",
-          "change": "REWORDED in place (the-same-survey-by-distance and predict-the-shells): the introduction and predict-the-shells withhold the bias of each shell (rows, bars and table), the mean of the counted stars and the overall bias until measure-the-shells. Presentation only: same ids, tasks and answers."
+          "change": "REWORDED in place (the-same-survey-by-distance and predict-the-shells): the introduction and predict-the-shells withhold the bias of each shell (rows, bars and table), the mean of the counted stars and the overall bias until measure-the-shells; the chart still draws its axes, a fixed scale and the shell edges. Presentation only: same ids, tasks and answers."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "7589f290e27b914cd4de6e08d11b067cbcea078c8bf3562194f476e9d66ed1c5"
+      "hash": "2d9d43f4dc8867b9c070d70863f572c1b50ea2d68bdcb40eb2ec0ad7201c1386"
     },
     {
       "id": "investigation:why-the-period-is-wrong",
