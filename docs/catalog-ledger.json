@@ -1497,7 +1497,7 @@
         {
           "ref": "D-R4-LEAKS-BEND-02",
           "owner": 400,
-          "note": "predict-a-new-body (quantitative) asks the student to predict the bending of a body of their choice and then take the reading, and the instrument prints the reading as soon as the body is set. There is no keyed answer to hold (the check compares the student's own number with the reading), so the step now says so instead of holding the row. A split into a prediction step and a reading step would need grading that reads the first step's answer; it is not built."
+          "note": "predict-a-new-body (quantitative) asks the student to predict the bending of a body of their choice and then take the reading, and the instrument prints the reading as soon as the body is set. There is no keyed answer to hold (the check compares the student's own number with the reading), so the step now says to write the prediction first instead of holding the row. A split into a prediction step and a reading step would need grading that reads the first step's answer; it is not built."
         }
       ],
       "questions": {
@@ -1545,7 +1545,7 @@
         },
         {
           "sid": "predict-a-new-body",
-          "change": "INSERTED (quantitative): a transfer to a body the lesson has not used. Since review the body says the instrument prints the bending as soon as the body is set, so the prediction is written before that row is looked at; it used to say not to read the bending yet, while the row was on screen."
+          "change": "INSERTED (quantitative): a transfer to a body the lesson has not used. Since review the body tells the student to write the prediction before reading the bending; it used to say not to read the bending yet, while the row was on screen."
         },
         { "sid": "a-line-of-foci", "change": "INSERTED (advanced)." },
         {
@@ -1587,10 +1587,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "9d6ad86df3c28ab9a2308a1fe0ec3c1795f77e6c837246d0136254eb196a93ed",
+      "hash": "36b907eb32aec10c31b3618cd173b84620082263eda4f1e56fe18cf200f0ce4b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (bending-light.js, depth/bending-light.js and the Spanish) against every cell; ran steps 1, 2, 4, 5, 6 and 15 in Chromium before and after: the label 'Bending of the ray, 4GM/(c² b)' and the closing row printed the rule before the mass prediction, and print without it after. Corrected L3, Q2, the step revisions, the reason and one open item for predict-a-new-body. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (bending-light.js, depth/bending-light.js and the Spanish) against every cell; ran steps 1, 2, 4, 5, 6 and 15 in Chromium before and after: the label 'Bending of the ray, 4GM/(c² b)' and the closing row printed the rule before the mass prediction, and print without it after. Corrected L3, Q2, the step revisions, the reason and one open item for predict-a-new-body. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (11 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. Read once more after the closing wording of the changed steps was shortened again (the readout sentence, the guidance and a worked answer); the held rows and their effect on the panel are as described."
       }
     },
     {
@@ -2762,7 +2762,7 @@
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
         "L2": "FIXED: predict-the-ring opens with no ring and with the radius rows withheld; every measuring step opens away from its answer (the detector's heuristic found a control value equal to the star ring's answer and the start was moved). the-speed-spread (advanced) withholds the speed-spread row, which printed 265 km/s, inside the accepted 263 ± 3.",
-        "L3": "FIXED: the opener's text no longer carries the size, and (found in review) its panel, which printed the ring's radius (0.638 arcsec, 3.09 kpc, the answers of a-galaxy-ring), now lists only the mass and the number of images; the formula in the opener names the dependence but not any number.",
+        "L3": "FIXED: the opener's text no longer carries the size, and (found in review) its panel, which printed the ring's radius (0.638 arcsec, 3.09 kpc, the answers of a-galaxy-ring), now lists only the mass; the formula in the opener names the dependence but not any number.",
         "L4": "FIXED: no hint gives a value; the first rung of the ring prediction compares with angles the student knows.",
         "L5": "HOLDS for the lesson text."
       },
@@ -2817,7 +2817,7 @@
         },
         {
           "sid": "a-lens-makes-a-ring",
-          "change": "REWORDED in place: says the question of the investigation; opens on the galaxy's ring. Since review its panel lists only the mass and the number of images; the rows that print the ring's radius are first on screen at a-star-ring and a-galaxy-ring."
+          "change": "REWORDED in place: says the question of the investigation; opens on the galaxy's ring. Since review its panel lists only the mass; the rows that print the ring's radius are first on screen at a-star-ring and a-galaxy-ring."
         },
         {
           "sid": "what-you-worked-out",
@@ -2825,15 +2825,15 @@
         },
         {
           "sid": "the-speed-spread",
-          "change": "REWORDED in place (presentation only, same id): the speed-spread row is withheld, and the worked answer says the instrument lists it in the steps after this one."
+          "change": "REWORDED in place (presentation only, same id): the speed-spread row is withheld, and the worked answer no longer says the instrument lists it."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "9ee2f410255318693c191c2fa832fc1e044976ca41be6b787bb4796dab1e59a4",
+      "hash": "f2f3a46a0dabe40b626e870f23e915a6839969fb2ea93bc5bb9c4f0f4ea5f83d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (einstein-rings-and-arcs.js, depth/einstein-rings-and-arcs.js and the Spanish) against every cell; ran a-lens-makes-a-ring and the-speed-spread in Chromium before and after: the opener printed 0.638 arcsec and 3.09 kpc and the speed step 265 km/s; after, the opener lists the mass and the image count and the speed row is absent. Corrected L2, L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (einstein-rings-and-arcs.js, depth/einstein-rings-and-arcs.js and the Spanish) against every cell; ran a-lens-makes-a-ring and the-speed-spread in Chromium before and after: the opener printed 0.638 arcsec and 3.09 kpc and the speed step 265 km/s; after, the opener lists the mass and the image count and the speed row is absent. Corrected L2, L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. Read once more after the closing wording of the changed steps was shortened again (the readout sentence, the guidance and a worked answer); the held rows and their effect on the panel are as described."
       }
     },
     {
@@ -4999,8 +4999,8 @@
       "hash": "9e0c1f7b22b76043458d522a0c2611b5f323d2fbdebcd7c3ae47b7a4466aa99a",
       "depth_guidance": {
         "quantitative": {
-          "en": "Students work out how many times below the model's largest k2/Q the needed k2/Q lies, and how much the k2/Q that fits varies across the observed heat.",
-          "es": "Los estudiantes calculan cuántas veces por debajo del mayor k2/Q del modelo está el k2/Q necesario, y cuánto varía el k2/Q que ajusta en el calor observado."
+          "en": "Students divide the model's largest k2/Q by the one the heat needs, and compare the k2/Q that fits across the observed range.",
+          "es": "Los estudiantes dividen el mayor k2/Q del modelo entre el que necesita el calor, y comparan el k2/Q que ajusta en el rango observado."
         },
         "advanced": {
           "en": "Students name an observation that could separate the two interiors, and what the formula leaves out.",
@@ -9402,10 +9402,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "769c7a065d6c4f28f391b95fb653f4e52623fd767e1ee2090cfc3b5ecf2deaf8",
+      "hash": "d113971d2717a91af076b2323d8087c25af83f6bd04c4994102e423d5b4ca02d",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (standard-candles.js, depth/standard-candles.js and the Spanish) against every cell; ran the-distance-factor and the-degeneracy in Chromium before and after: 'How to read it' (the degeneracy, stated) printed on both and is absent after. The opener now counts three steps to the calibration control (it is first changed at a-calibration-shift, the fourth step). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (standard-candles.js, depth/standard-candles.js and the Spanish) against every cell; ran the-distance-factor and the-degeneracy in Chromium before and after: 'How to read it' (the degeneracy, stated) printed on both and is absent after. The opener now counts three steps to the calibration control (it is first changed at a-calibration-shift, the fourth step). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (7 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. Read once more after the closing wording of the changed steps was shortened again (the readout sentence, the guidance and a worked answer); the held rows and their effect on the panel are as described."
       }
     },
     {
@@ -9791,10 +9791,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "48e0a8515cdf1eaf682f1d6738417d5f2735aba4ec6708c1276d75dbc9cd41d2",
+      "hash": "801b2056384852d6e572ec6ca407b5ba13f8f61b68b9f8c1f495c5f5ba679141",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the diff of this change (the-expanding-universe.js, depth/the-expanding-universe.js, js/i18n/en.cosmology.js and es.cosmology.js) against every cell; ran hubbles-slope in Chromium before and after: the row 'How to read it' printed 'Far supernovae lie below a straight line', the answer of predict-the-trend, and is absent after; the Hubble's-table sentence now says six times and 424, as the step's message does (424 / 70 = 6.06). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out."
+        "note": "Read the diff of this change (the-expanding-universe.js, depth/the-expanding-universe.js, js/i18n/en.cosmology.js and es.cosmology.js) against every cell; ran hubbles-slope in Chromium before and after: the row 'How to read it' printed 'Far supernovae lie below a straight line', the answer of predict-the-trend, and is absent after; the Hubble's-table sentence now says six times and 424, as the step's message does (424 / 70 = 6.06). Corrected L3, the step revisions and the reason. walked 2026-12-18: e2e/authorWalk.spec.js on this tree, Chromium at 1440x900, English, core depth: every step ran and the report opened; deeper steps opened one at a time through the lesson viewer. Spanish, phone width, keyboard and screen reader not run: walk status unchanged (10 core steps). Read again after the added wording was shortened to hold the shipped size: the same steps, rows and figures, with the new comments and a longer sentence taken out. Read once more after the closing wording of the changed steps was shortened again (the readout sentence, the guidance and a worked answer); the held rows and their effect on the panel are as described."
       }
     },
     {

@@ -149,7 +149,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       type: 'read',
       title: 'A ring made of a lens',
       body: `If a source lies exactly behind a lens, light can reach us all the way around it. We see a <strong>ring</strong>, with an angular radius called the <strong>Einstein radius</strong>: θ<sub>E</sub> = √(4GM ÷ c² × D<sub>ls</sub> ÷ (D<sub>l</sub>D<sub>s</sub>)), where D<sub>l</sub>, D<sub>s</sub> and D<sub>ls</sub> are the distances to the lens, to the source and between them. \n\nThe question for this investigation is how big the ring of a star and of a galaxy are, whether a ring can weigh a lens, and what an image of a lens tells you about it. The instrument draws the sky around a lens in units of the Einstein radius (the dashed ring). The orange disk is the source and the blue shapes are its images. It is a <strong>model</strong>: one thin lens, a source at twice its distance, ordinary Euclidean distances and no cosmology.`,
-      tool: LP(GALAXY, { rows: ['mass', 'count'] }),
+      tool: LP(GALAXY, { rows: ['mass'] }),
     },
     {
       sid: 'predict-the-ring',

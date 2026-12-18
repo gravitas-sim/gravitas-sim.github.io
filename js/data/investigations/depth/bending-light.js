@@ -145,7 +145,7 @@ export default {
       depth: 'quantitative',
       type: 'measure',
       title: 'A body of your choice',
-      body: `Choose a body this investigation has not used: a mass of at least 30 solar masses (a star cluster, a galaxy’s center) and a closest approach where you think the formula holds. Set them on the instrument, which prints the bending at once, so write your prediction first. Predict it with the rule, starting from the Sun’s value at one solar mass and one solar radius, and write your prediction in the first box. Then take the instrument’s bending and compare.`,
+      body: `Choose a body this investigation has not used: a mass of at least 30 solar masses (a star cluster, a galaxy’s center) and a closest approach where you think the formula holds. Set them on the instrument and write your prediction before you read the bending. Predict it with the rule, starting from the Sun’s value at one solar mass and one solar radius, and write your prediction in the first box. Then take the instrument’s bending and compare.`,
       fields: [
         {
           id: 'pred',

@@ -42,7 +42,7 @@ export default {
     },
     {
       title: 'Un cuerpo a tu elección',
-      body: 'Elige un cuerpo que esta investigación no ha usado: una masa de al menos 30 masas solares (un cúmulo de estrellas, el centro de una galaxia) y un máximo acercamiento donde creas que vale la fórmula. Ponlos en el instrumento, que imprime la desviación de inmediato, así que escribe antes tu predicción. Predícela con la regla, partiendo del valor del Sol a una masa solar y un radio solar, y escribe tu predicción en la primera casilla. Luego toma la desviación del instrumento y compara.',
+      body: 'Elige un cuerpo que esta investigación no ha usado: una masa de al menos 30 masas solares (un cúmulo de estrellas, el centro de una galaxia) y un máximo acercamiento donde creas que vale la fórmula. Ponlos en el instrumento y escribe tu predicción antes de leer la desviación. Predícela con la regla, partiendo del valor del Sol a una masa solar y un radio solar, y escribe tu predicción en la primera casilla. Luego toma la desviación del instrumento y compara.',
       fields: [
         {
           label: 'Tu desviación predicha',

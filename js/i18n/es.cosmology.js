@@ -32,7 +32,7 @@ export const ES_COSMOLOGY = {
   'cosW.h.row.times': 'Pendiente entre 70 km/s/Mpc',
   'cosW.h.row.how': 'Cómo leerlo',
   'cosW.h.value.how.0':
-    'Las distancias de Hubble eran unas seis veces demasiado pequeñas, así que su pendiente es unas seis veces demasiado grande. Su propia tabla da una pendiente cercana a 424, y él citó unos 500, no 70.',
+    'Las distancias de Hubble eran unas seis veces demasiado pequeñas, así que su pendiente es unas seis veces demasiado grande: cercana a 424, no 70 (él citó unos 500).',
   'cosW.h.value.how.1':
     'Las distancias de las supernovas están en una escala fijada por la publicación, así que la pendiente muestra cómo cambia el ajuste con la muestra, no mide la escala: eso lo da la escala de distancias. Las supernovas lejanas quedan bajo una recta, porque la expansión no es constante.',
   'cosW.d.title': 'El diagrama de Hubble de supernovas',

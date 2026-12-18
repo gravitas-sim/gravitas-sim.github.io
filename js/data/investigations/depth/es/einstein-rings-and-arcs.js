@@ -24,7 +24,7 @@ export default {
         'σ = c √(θ_E D_s ÷ (4π D_ls)), con θ_E en radianes y D_s ÷ D_ls = 2.',
       ],
       worked:
-        'σ = 299.792 × √(4,848 × 10⁻⁶ × 2 ÷ (4π)) = 299.792 × 8,78 × 10⁻⁴ = 263 km/s: una dispersión de velocidades típica de una galaxia elíptica masiva, y por eso esas galaxias son las lentes comunes. El instrumento indica la dispersión de velocidades para su propio anillo en pasos posteriores.',
+        'σ = 299.792 × √(4,848 × 10⁻⁶ × 2 ÷ (4π)) = 299.792 × 8,78 × 10⁻⁴ = 263 km/s: una dispersión de velocidades típica de una galaxia elíptica masiva, y por eso esas galaxias son las lentes comunes.',
       feedback: {
         close: 'Casi. El cociente D_s ÷ D_ls es 2, y θ_E está en radianes.',
         'wrong-order-of-magnitude':
