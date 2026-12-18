@@ -36,6 +36,8 @@ const PR = (values = {}, hide = ['terms'], withhold = null) => ({
   ...(withhold ? { withhold } : {}),
 });
 const COUNT = ['hits', 'coverage', 'se'];
+/** The count, and the truth the bars are held against (its row, the line, the first five repeats), until the step that counts. */
+const SEEN = [...COUNT, 'truth', 'first'];
 const LIMITS = ['curve', 'low1', 'low2', 'high'];
 /** A field read from the instrument row `tool` by Take reading (a reading with its provenance, not a typed number). */
 const TAKE = (id, label, tool, extra = {}) => ({
@@ -363,7 +365,8 @@ export const WHAT_IS_A_MEASUREMENT = {
             'You stopped at the first count that meets your target. Twenty marks brought the standard error to about half of its value with five: four times the marks is a factor of two. Each further step down costs more marks than the last.',
         };
       },
-      tool: FM({ n: 20, blur: 4 }),
+      // It opens at five marks, so the twenty marks and their standard error are the student's to set and read.
+      tool: FM({ n: 20, blur: 4 }, undefined, { n: 5 }),
     },
     {
       sid: 'predict-the-truth',
@@ -600,9 +603,10 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
              \n\nThat claim can be checked, because here the data are
              <strong>synthetic</strong> and the true value is known (10.0). The
              picture shows the first forty of a seeded ensemble of repeats:
-             each bar is the interval one repeat stated, the line is the truth.
-             The steps after your prediction mark the bars that miss it and count them.`,
-      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, COUNT),
+             each bar is the interval one repeat stated. A line at the truth is drawn from the
+             step that counts. The steps after your prediction mark the bars that miss it and count
+             them.`,
+      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, SEEN),
     },
     {
       sid: 'predict-one-sigma',
@@ -642,7 +646,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       ],
       because:
         'About two thirds. An interval of one sigma either side holds the truth for 68 percent of repeats when the stated sigma is the real scatter. The next step counts them.',
-      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, COUNT),
+      tool: CR({ case: 0, k: 1, repeats: 2000 }, undefined, SEEN),
     },
     {
       sid: 'coverage-at-one-sigma',
@@ -755,7 +759,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       tool: CR(
         { case: 1, k: 1, repeats: 2000 },
         ['case', 'form', 'rate', 'repeats'],
-        COUNT
+        SEEN
       ),
     },
     {
@@ -950,7 +954,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       tool: CR(
         { case: 3, repeats: 2000, rate: 3 },
         ['case', 'k', 'form', 'repeats'],
-        COUNT
+        SEEN
       ),
     },
     {
@@ -964,7 +968,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
           id: 'at3',
           label: 'Share that hold the rate at 3.0',
           unit: '%',
-          want: '95.6',
+          want: '95.5',
         },
         {
           id: 'at4',
@@ -975,7 +979,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
       ],
       validate: v => {
         if (![v.at3, v.at4].every(Number.isFinite)) return null;
-        if (near(v.at3, 95.6, 1) && near(v.at4, 98.7, 1)) {
+        if (near(v.at3, 95.5, 1) && near(v.at4, 98.7, 1)) {
           return {
             level: 'ok',
             message:

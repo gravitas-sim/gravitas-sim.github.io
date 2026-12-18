@@ -6357,6 +6357,11 @@
           "kind": "measure"
         },
         {
+          "id": "raise-the-floor",
+          "title": "Fit only the largest",
+          "kind": "measure"
+        },
+        {
           "id": "roll-off",
           "title": "A count that stops short",
           "kind": "measure"
@@ -6364,6 +6369,11 @@
         {
           "id": "thin-mare",
           "title": "A slope from seven craters",
+          "kind": "measure"
+        },
+        {
+          "id": "unbiased-form",
+          "title": "The unbiased form",
           "kind": "measure"
         }
       ],
@@ -7818,7 +7828,8 @@
       "reworded": [
         "a-claim-to-check",
         "an-asymmetric-interval",
-        "predict-one-sigma"
+        "predict-one-sigma",
+        "why-not-exactly-95"
       ],
       "setupChanged": [
         {

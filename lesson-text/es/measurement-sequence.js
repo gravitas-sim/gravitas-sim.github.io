@@ -205,7 +205,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   steps: {
     'a-claim-to-check': {
       title: 'Una afirmación que puedes comprobar',
-      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Los pasos que siguen a tu predicción marcan las barras que la fallan y las cuentan.',
+      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición. Una línea en la verdad se dibuja desde el paso que cuenta. Los pasos que siguen a tu predicción marcan las barras que la fallan y las cuentan.',
     },
     'predict-one-sigma': {
       title: '¿Cuántas repeticiones contienen la verdad?',

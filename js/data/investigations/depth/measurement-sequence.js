@@ -231,7 +231,9 @@ export const CRATERS_BY_SIZE_DEEPER = {
             'Choose the lunar highland (0), set “Fit craters at least” to 60 km and read the number of craters in the fit and the upper end of the interval.',
         };
       },
-      tool: CSF({ region: 0, dmin: 60, miss: 0 }, ['miss']),
+      tool: CSF({ region: 0, dmin: 60, miss: 0 }, ['miss'], {
+        start: { dmin: 30 },
+      }),
     },
     {
       sid: 'unbiased-form',
@@ -257,7 +259,9 @@ export const CRATERS_BY_SIZE_DEEPER = {
             'Choose the lunar mare (1), set “Fit craters at least” to 30 km and read “Index, unbiased form”.',
         };
       },
-      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss']),
+      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss'], {
+        start: { region: 0, dmin: 50 },
+      }),
     },
     {
       sid: 'why-not-a-line',
@@ -1060,7 +1064,7 @@ export const INSTRUCTOR = {
         {
           claim: 'An upper limit is exactly its stated confidence.',
           response:
-            'It is at least that: 95.6 percent at one rate and 98.7 at another.',
+            'It is at least that: 95.5 percent at one rate and 98.7 at another.',
         },
       ],
       teachingNotes: [
@@ -1684,7 +1688,7 @@ export const INSTRUCTOR = {
       'the-symmetric-shortcut':
         'Symmetric form at one sigma: 78.3 percent (within 1.5).',
       'upper-limit-coverage':
-        'Upper limits: 95.6 percent at a true rate of 3.0 and 98.7 at 4.0 (each within 1).',
+        'Upper limits: 95.5 percent at a true rate of 3.0 and 98.7 at 4.0 (each within 1).',
     },
     'when-the-method-must-refuse': {
       'try-a-mass':

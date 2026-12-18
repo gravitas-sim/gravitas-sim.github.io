@@ -121,7 +121,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
     },
     'why-not-exactly-95': {
       title: 'Por qué un límite superior no alcanza su nivel',
-      body: 'Con una tasa verdadera de 3,0 los límites cumplieron el 95,6 por ciento, y con 4,0 cumplieron el 98,7. Las cuentas de sucesos son números enteros.',
+      body: 'Con una tasa verdadera de 3,0 los límites cumplieron el 95,5 por ciento, y con 4,0 cumplieron el 98,7. Las cuentas de sucesos son números enteros.',
       prompt: '¿Qué muestra el salto entre las dos coberturas?',
       options: [
         'Una cuenta solo puede tomar valores enteros, así que el límite toma pocos valores discretos y la cobertura no se puede ajustar a exactamente 95 por ciento; es al menos 95 por construcción',
@@ -145,7 +145,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
         'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
       hints: ['Resta al producto 2,576 veces el error del producto.'],
       worked:
-        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. Con la masa de prueba en 0,695, el instrumento da un chi cuadrado de 6,6, la subida que representa el intervalo. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
+        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. A esa masa el perfil cuesta un chi cuadrado de 6,6, que es 2,576 al cuadrado: la subida que representa el intervalo. La masa de prueba del instrumento avanza de 0,5 en 0,5 y marca 34 en 0,5, así que la cota queda entre sus pasos. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
       feedback: {
         close: 'Casi. La cota queda por debajo del producto, no por encima.',
         off: 'm = 0,85 − 2,576 × 0,06.',
