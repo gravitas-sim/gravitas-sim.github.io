@@ -17,7 +17,12 @@
 
 const SC = (values = {}) => ({ id: 'survey-counts', values });
 /** Until the means are read, the panel does not print the mean of the counted stars. */
-const SCH = (values = {}) => ({ ...SC(values), withhold: ['meanCounted'] });
+const SCH = (values = {}, withhold = []) => ({
+  ...SC(values),
+  withhold: ['meanCounted', ...withhold],
+});
+/** Before the student has predicted what a shallow survey misses: no share of faint missed stars, no gray dots. */
+const SCHM = (values = {}) => SCH(values, ['faint', 'missed']);
 
 const WHO_GETS_COUNTED = {
   id: 'who-gets-counted',
@@ -58,9 +63,10 @@ const WHO_GETS_COUNTED = {
              population of red dwarfs, Sun-like stars and bright giants in the
              proportions that stars are born, and spread evenly through
              1,000&nbsp;parsecs. Because we made them, we know every star the
-             survey missed. A real survey never does. Gray dots are missed
-             stars, colored dots are counted; the orange line is the limit.`,
-      tool: SCH({ limit: 14, view: 0 }),
+             survey missed. A real survey never does. Colored dots are counted
+             stars and the orange line is the limit; the missed stars are drawn gray
+             once you have made the prediction that comes next.`,
+      tool: SCHM({ limit: 14, view: 0 }),
     },
     {
       sid: 'predict-what-is-missed',
@@ -82,7 +88,7 @@ const WHO_GETS_COUNTED = {
       ],
       because:
         'The faint ones. A star looks faint when it is intrinsically faint or far away, and red dwarfs are both the commonest and the faintest stars, so they are what a shallow survey loses. The next steps measure how many.',
-      tool: SCH({ limit: 14, view: 0 }),
+      tool: SCHM({ limit: 14, view: 0 }),
     },
     {
       sid: 'count-a-shallow-survey',
@@ -176,16 +182,15 @@ const WHO_GETS_COUNTED = {
       sid: 'reach-of-your-limit',
       type: 'measure',
       decides:
-        'Which limit from 14 to 18 to work at, and the arithmetic of the distance for each star: a swapped pair or a distance far too large is refused in words, and the reach rows are read only after the student has a number of their own.',
+        'Which limit from 14 to 18 to work at, and the arithmetic of the distance for each star: a swapped pair or a distance far too large is refused in words, and the two reach rows stay off the panel, so the student works the distance out; the check then gives the instrument\'s own two distances.',
       title: 'How far can a star be?',
       body: `A star of absolute magnitude M looks like apparent magnitude m at a
              distance d, where m − M = 5 log<sub>10</sub>(d ÷ 10&nbsp;pc). It is
              counted while m is at or below the limit. Choose a limit from 14 to 18
              and set it. Then work out, with that relation, the distance beyond
              which a star like the Sun (M = 4.74) and a red dwarf (M = 10) fall
-             below your limit. Enter your limit and your two distances, and only
-             then compare them with the two rows that list how far each star is
-             counted.`,
+             below your limit. Enter your limit and your two distances: the check
+             then gives how far each star is counted in the instrument.`,
       fields: [
         { id: 'limit', label: 'The limit you set', unit: 'mag', want: '14' },
         {
@@ -219,8 +224,7 @@ const WHO_GETS_COUNTED = {
         ) {
           return {
             level: 'ok',
-            message:
-              'Your two distances agree with the rows. The Sun-like star can be a long way off and still be counted; the red dwarf, eleven times less far, only if it is near. The dwarfs a survey counts are the ones that happen to be close.',
+            message: `Your two distances agree with the instrument: at a limit of ${v.limit} a star like the Sun is counted out to ${Math.round(sun)} pc and a red dwarf out to ${Math.round(dwarf)} pc. The Sun-like star can be a long way off and still be counted; the red dwarf, eleven times less far, only if it is near. The dwarfs a survey counts are the ones that happen to be close.`,
           };
         }
         if (v.sun > 20 * sun || v.dwarf > 20 * dwarf) {
@@ -240,10 +244,11 @@ const WHO_GETS_COUNTED = {
         return {
           level: 'error',
           message:
-            'Check the arithmetic: d = 10 pc × 10 raised to ((limit − M) ÷ 5), with M = 4.74 for the Sun-like star and 10 for the red dwarf, then compare with “A star like the Sun is lost beyond” and “A red dwarf is lost beyond”.',
+            'Check the arithmetic: d = 10 pc × 10 raised to ((limit − M) ÷ 5), with M = 4.74 for the Sun-like star and 10 for the red dwarf.',
         };
       },
-      tool: { ...SCH({ limit: 14, view: 0 }) },
+      // The two rows that list how far each star is counted are what this step asks the student to work out.
+      tool: SCH({ limit: 14, view: 0 }, ['sun', 'dwarf']),
     },
     {
       sid: 'predict-the-shallow-mean',
