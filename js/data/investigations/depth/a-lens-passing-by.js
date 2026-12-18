@@ -6,7 +6,7 @@
 // event by the inference core's fitter, with the blend held and free, and the
 // student's choice of which to believe. The synthetic event is a model curve with
 // seeded noise (truth t0 = 0, u0 = 0.15, tE = 25 days, source share 0.6, noise
-// 2 percent), which the last advanced step reveals; no authentic light curve
+// 2 percent), which the-truth-of-the-event reveals; no authentic light curve
 // ships, because its terms of use could not be confirmed (D-LENS-01). Every
 // expected value is recomputed in tests/lensingInvestigations.test.js.
 // =============================================================================
@@ -138,7 +138,8 @@ export default {
         close: 'Close. √4.25 is 2.062.',
         off: 'A = (0.25 + 2) ÷ (0.5 × √(0.25 + 4)).',
       },
-      tool: LM({ ...TYPICAL, u0: 0.5 }),
+      // The row that prints the magnification is held: the step asks the student to work it out first.
+      tool: LM({ ...TYPICAL, u0: 0.5 }, { withhold: ['peak'] }),
     },
     {
       sid: 'read-both-fits',

@@ -63,7 +63,7 @@ export default {
       ],
       tool: LB(
         { logM: 0, logB: 1 },
-        { presets: false, withhold: ['newton', 'valid'] }
+        { presets: false, withhold: ['newton', 'valid', 'formula'] }
       ),
       validate: (v, _ctx, how) => {
         if (![v.b1, v.a1, v.b2, v.a2].every(Number.isFinite)) return null;
@@ -128,11 +128,14 @@ export default {
         },
       ],
       hints: [
-        'A slope of −1 on a log-log plot: by what factor does the bending change when the closest approach changes by a factor of ten?',
+        'Read the slope you worked out: by what factor does the bending change when the closest approach changes by a factor of ten?',
       ],
       because:
         'Equal steps in the closest approach, multiplied by ten, change the bending by one tenth each time: the bending is inversely proportional to the closest approach, which is what 4GM ÷ (c²b) says. The slope is the same wherever you read it, so the line is straight.',
-      tool: LB({ logM: 0, logB: 1 }, { withhold: ['newton', 'valid'] }),
+      tool: LB(
+        { logM: 0, logB: 1 },
+        { withhold: ['newton', 'valid', 'formula'] }
+      ),
     },
     {
       sid: 'predict-a-new-body',
@@ -142,7 +145,7 @@ export default {
       depth: 'quantitative',
       type: 'measure',
       title: 'A body of your choice',
-      body: `Choose a body this investigation has not used: a mass of at least 30 solar masses (a star cluster, a galaxy’s center) and a closest approach where you think the formula holds. Set them on the instrument but do not read the bending yet. Predict it with the rule, starting from the Sun’s value at one solar mass and one solar radius, and write your prediction in the first box. Then take the instrument’s bending and compare.`,
+      body: `Choose a body this investigation has not used: a mass of at least 30 solar masses (a star cluster, a galaxy’s center) and a closest approach where you think the formula holds. Set them on the instrument. It prints the bending as soon as the body is set, so write your prediction in the first box before you look at that row. Predict it with the rule, starting from the Sun’s value at one solar mass and one solar radius, and write your prediction in the first box. Then take the instrument’s bending and compare.`,
       fields: [
         {
           id: 'pred',

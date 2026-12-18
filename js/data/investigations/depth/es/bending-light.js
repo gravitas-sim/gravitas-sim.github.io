@@ -35,14 +35,14 @@ export default {
         },
       ],
       hints: [
-        'Una pendiente de −1 en una gráfica logarítmica: ¿en qué factor cambia la desviación cuando el máximo acercamiento cambia en un factor diez?',
+        'Lee la pendiente que calculaste: ¿en qué factor cambia la desviación cuando el máximo acercamiento cambia en un factor diez?',
       ],
       because:
         'Pasos iguales en el máximo acercamiento, multiplicado por diez, cambian la desviación en una décima parte cada vez: la desviación es inversamente proporcional al máximo acercamiento, que es lo que dice 4GM ÷ (c²b). La pendiente es la misma allí donde la leas, así que la línea es recta.',
     },
     {
       title: 'Un cuerpo a tu elección',
-      body: 'Elige un cuerpo que esta investigación no ha usado: una masa de al menos 30 masas solares (un cúmulo de estrellas, el centro de una galaxia) y un máximo acercamiento donde creas que vale la fórmula. Ponlos en el instrumento pero todavía no leas la desviación. Predícela con la regla, partiendo del valor del Sol a una masa solar y un radio solar, y escribe tu predicción en la primera casilla. Luego toma la desviación del instrumento y compara.',
+      body: 'Elige un cuerpo que esta investigación no ha usado: una masa de al menos 30 masas solares (un cúmulo de estrellas, el centro de una galaxia) y un máximo acercamiento donde creas que vale la fórmula. Ponlos en el instrumento. Imprime la desviación en cuanto fijas el cuerpo, así que escribe tu predicción en la primera casilla antes de mirar esa fila. Predícela con la regla, partiendo del valor del Sol a una masa solar y un radio solar, y escribe tu predicción en la primera casilla. Luego toma la desviación del instrumento y compara.',
       fields: [
         {
           label: 'Tu desviación predicha',
