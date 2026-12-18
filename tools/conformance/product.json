@@ -3,6 +3,7 @@
   "standard": "WCAG 2.1 and 2.2, Levels A and AA",
   "evaluation": "The project's own evaluation. It is not an external audit, and no assistive-technology user has validated it (OWNER_ACTIONS.md lists the external work).",
   "date": "2026-10-17",
+  "basis": "The 3.0.0 release and the changes made on the `v4` branch since it. Some checks named below (the instrument walks, the lesson spacing, zoom and focus checks) were added after 3.0.0, so this is not a statement about the 3.0.0 release alone.",
   "scope": {
     "student": [
       {

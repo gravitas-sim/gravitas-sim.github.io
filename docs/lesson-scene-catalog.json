@@ -54895,7 +54895,7 @@
      "recovery": []
     },
     {
-     "sid": "predict-tomorrow",
+     "sid": "predict-tomorrow-on-two-stars",
      "index": 2,
      "type": "predict",
      "title": "Predict tomorrow night",
@@ -55471,7 +55471,7 @@
    ],
    "loops": [
     {
-     "predict": "predict-tomorrow",
+     "predict": "predict-tomorrow-on-two-stars",
      "predictCollects": true,
      "heldUntil": "shift-on-two-stars",
      "experiment": [
@@ -72189,7 +72189,7 @@
      ]
     },
     {
-     "sid": "predict-the-maser-check",
+     "sid": "predict-the-maser-gap",
      "index": 3,
      "type": "predict",
      "title": "How far apart",
@@ -72654,7 +72654,7 @@
    ],
    "loops": [
     {
-     "predict": "predict-the-maser-check",
+     "predict": "predict-the-maser-gap",
      "predictCollects": true,
      "heldUntil": "the-maser-check",
      "experiment": [
@@ -80648,7 +80648,7 @@
      "recovery": []
     },
     {
-     "sid": "refuse-a-short-run",
+     "sid": "predict-which-runs-are-refused",
      "index": 7,
      "type": "question",
      "title": "A run that is too short",

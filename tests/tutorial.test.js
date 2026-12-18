@@ -4,6 +4,7 @@ import path from 'node:path';
 import { TUTORIAL_STEPS } from '../js/tutorial.js';
 import { EN } from '../js/i18n/en.js';
 import { ES } from '../js/i18n/es.js';
+import { SCENARIO_INFO } from '../js/data/scenarioInfo.js';
 import { assembledIndexHtml } from '../tools/index-fragments.mjs';
 
 // =============================================================================
@@ -119,7 +120,25 @@ describe('the tour does not describe an interface that is gone', () => {
     // settings. Both are asserted exactly below, so an unexplained third is a
     // sign something drifted.
     expect(claimed && claimed.length).toBeLessThanOrEqual(3);
-    expect(bodies).toMatch(/fifty-three scenarios/i);
+    // The scenario count is the catalog's own, in words (21 to 99).
+    const ones = [
+      '',
+      'one',
+      'two',
+      'three',
+      'four',
+      'five',
+      'six',
+      'seven',
+      'eight',
+      'nine',
+    ];
+    const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty'];
+    const n = Object.keys(SCENARIO_INFO).length;
+    expect(n).toBeGreaterThan(20);
+    expect(n).toBeLessThan(70);
+    const inWords = `${tens[Math.floor(n / 10)]}${n % 10 ? '-' + ones[n % 10] : ''}`;
+    expect(bodies.toLowerCase()).toContain(`${inWords} scenarios`);
     expect(bodies).toMatch(/sixty-three settings/i);
   });
 

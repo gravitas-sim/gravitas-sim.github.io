@@ -331,7 +331,10 @@ function libraryFacts() {
   const { entries } = JSON.parse(
     readFileSync(new URL('../library/library.json', import.meta.url), 'utf8')
   );
-  const inv = entries.filter(e => e.kind === 'investigation');
+  // Four entries are redirects: the page of a retired lesson that points at
+  // the lesson it moved into (`movedTo`). They are listed so an old link still
+  // lands, but they are not investigations, so they are not counted.
+  const inv = entries.filter(e => e.kind === 'investigation' && !e.movedTo);
   return {
     libraryInvestigations: inv.length,
     guidedInvestigations: inv.filter(e => e.format !== 'lesson').length,

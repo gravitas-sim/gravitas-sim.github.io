@@ -14,7 +14,7 @@ export default {
       title: 'Un cielo que gira',
       body: 'Quédate una hora al aire libre y verás las estrellas girar sobre ti. Dos maneras de decir dónde está una estrella ayudan a no confundirse. Sus <strong>coordenadas horizontales</strong>, la altura sobre el horizonte y el acimut alrededor de él, cambian toda la noche y son distintas para cada persona. Sus <strong>coordenadas ecuatoriales</strong>, ascensión recta y declinación, están fijas en el cielo como la latitud y la longitud en la Tierra, y una estrella las conserva de una noche a otra.\n\nEl instrumento de abajo es un modelo calculado del cielo (el núcleo del Laboratorio del Cielo), no una observación. Sigue una estrella durante una noche desde un lugar en el meridiano de Greenwich, así que la hora del reloj es el Tiempo Universal. La curva es la altura de la estrella a lo largo del día; el punto es el momento en que sale.',
     },
-    'predict-tomorrow': {
+    'predict-tomorrow-on-two-stars': {
       title: 'Predice la noche de mañana',
       body: 'Una estrella sale a cierta hora esta noche. Todavía no muevas los controles. Piensa también en una segunda estrella, a otra latitud.',
       prompt: 'Mañana por la noche cada una saldrá&hellip;',

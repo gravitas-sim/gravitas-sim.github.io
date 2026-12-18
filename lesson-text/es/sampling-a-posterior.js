@@ -101,7 +101,7 @@ export default {
       because:
         'Un intervalo está condicionado a lo que se mantiene fijo. Fijar la época, el periodo, a/R* y el oscurecimiento del limbo hace el intervalo de Rp/R* unas doce veces más estrecho, y ninguno se conoce tan bien. El a/R* que fijaste movió la mediana muchas semianchuras del intervalo, y la anchura no lo notó. Estrecho no es lo mismo que conocido.',
     },
-    'refuse-a-short-run': {
+    'predict-which-runs-are-refused': {
       title: 'Una ejecución demasiado corta',
       body: `El cuaderno acepta cualquier número de pasos de 1000 a 10000. Antes de ejecutar ninguno, decide para cuáles se negará a dar un intervalo. Luego comprueba tu predicción con dos ejecuciones: pon los <strong>pasos</strong> en un número que esperes que rechace y ejecútalo, y después en uno que esperes que acepte y ejecútalo. Antes de ambas, devuelve <strong>a/R*</strong> a 9,21, el valor por defecto del cuaderno: dónde cae el límite depende de él. Una ejecución rechazada es rápida; una aceptada tarda aproximadamente un minuto.`,
       prompt: '¿Para qué números de pasos se negará el cuaderno?',

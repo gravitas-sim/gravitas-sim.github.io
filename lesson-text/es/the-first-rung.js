@@ -20,7 +20,7 @@ export default {
       body: `Elige <strong>NGC 4258</strong>, una galaxia espiral de los Perros de Caza. Lee su <strong>módulo de distancia</strong> y su <strong>distancia</strong> en megapársecs.`,
       fields: [{ label: 'Módulo de distancia' }, { label: 'Distancia' }],
     },
-    'predict-the-maser-check': {
+    'predict-the-maser-gap': {
       title: 'A qué distancia',
       body: `NGC 4258 tiene una segunda distancia, independiente. Los máseres de agua de su núcleo orbitan el agujero negro central, y su movimiento da la distancia geométricamente, sin ninguna cefeida; el instrumento la lista como módulo de distancia con su propio error. Todavía no cambies el instrumento.`,
       prompt:

@@ -119,7 +119,7 @@ export const OBSERVING_LAB = {
           lesson: 'the-turning-sky',
           objectives: ['plan'],
           pin: {
-            fp: '2d98c0cc',
+            fp: '5adaa77f',
             n: 10,
           },
         },

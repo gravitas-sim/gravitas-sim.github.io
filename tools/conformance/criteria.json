@@ -293,7 +293,7 @@
     "status": "Partially supports",
     "methods": ["manual", "sweep2"],
     "axeRules": [],
-    "remarks": "Decorative animation stops with prefers-reduced-motion and the simulation can be paused from the transport bar or the space bar. The orbital motion itself does not stop for the media query because it is the content. Every keyframes and scheduler in the sources is in tools/motion-inventory.json, and no page has a running animation or transition with reduced motion; four families of lesson instruments now start still under it. Six instruments (the resonance and exoplanet ones) start by themselves with no pause control, and the reader's own Motion setting reaches only the application page.",
+    "remarks": "Decorative animation stops with prefers-reduced-motion and the simulation can be paused from the transport bar or the space bar. The orbital motion itself does not stop for the media query because it is the content. Every keyframes and scheduler in the sources is in tools/motion-inventory.json, and no page has a running animation or transition with reduced motion; four families of lesson instruments now start still under it. The six instruments that advance by themselves (the four resonance ones and the two exoplanet ones) each have a Run and Pause control and open held under reduced motion and Step by step; no row of the motion inventory is a gap (tests/instrumentAccess.test.js). The reader's own Motion setting reaches every page that carries the shell's head (tools/motion-inventory.json, `override`).",
     "gaps": ["motion-is-content"]
   },
   {

@@ -99,7 +99,7 @@ const BASELINE_FINGERPRINTS = {
     'did-it-converge': 'measure|-|-|-|rhat+ess+acceptance|-|-',
     'profile-and-posterior': 'question|choice|-|-|-|4|a=0;c=0',
     'why-narrower': 'question|choice|-|-|-|4|a=0;c=0',
-    'refuse-a-short-run': 'question|choice|-|-|-|4|a=0;c=0',
+    'predict-which-runs-are-refused': 'question|choice|-|-|-|4|a=0;c=0',
     'what-you-worked-out': 'read|-|-|-|-|-|-',
   },
 };
@@ -1157,7 +1157,7 @@ describe('Sampling a Posterior', () => {
       'did-it-converge',
       'profile-and-posterior',
       'why-narrower',
-      'refuse-a-short-run',
+      'predict-which-runs-are-refused',
       'what-you-worked-out',
     ]);
     expect(SAMPLING.steps[0].canvas).toBe('quiet');
@@ -1302,7 +1302,7 @@ describe('Sampling a Posterior', () => {
     expect(Math.max(...refused)).toBeLessThan(Math.min(...accepted));
     for (const n of refused)
       expect(refusals[n].message).toMatch(/the run is refused/);
-    const q = step(SAMPLING, 'refuse-a-short-run');
+    const q = step(SAMPLING, 'predict-which-runs-are-refused');
     // The text names the generated refusals as one checked build's at a/R* 9.21, and says the line depends on both.
     expect(refused).toEqual(expect.arrayContaining([1000, 2000]));
     for (const n of [1000, 2000, 3000, 4000, 5000])

@@ -42,7 +42,7 @@ export default {
       because:
         'Unas cuatro masas solares, con la incertidumbre que dieron tus propios tiempos.',
     },
-    'which-measurement-limits-you': {
+    'which-reading-limits-the-mass': {
       title: '¿Qué medida te limita?',
       body: 'En el paso anterior moviste una lectura cada vez por su barra de error. Lee cuánto desplazó cada movimiento tu masa, y di qué lectura la limita: la que más la mueve.',
       fields: [

@@ -1749,7 +1749,7 @@ const CONTENT = {
   ),
   'the-transit-that-was-a-star': GUIDE(
     'Four candidates whose dips were a star: alternating depths, an equal pair that passes every test it is given, the difference-image test that rejects one, a blend inside its exclusion radius; and the two ways a neighbor changes a transit',
-    'Students read the odd and even depths of a blend (0.93 and 0.44 percent, 98 times the uncertainty), say what an equal pair does to the odd-even test, read the centroid offset that rejects a blend (1.8 pixels against 0.41), say why one at 0.17 passes (exclusion 0.30), and compute what a companion one magnitude fainter does to a planet of 2.0 Earth radii (2.37).',
+    'Students read the odd and even depths of a blend (0.93 and 0.44 percent, 98 times the uncertainty), say what an equal pair does to the odd-even test, read the centroid offset that rejects a blend (1.8 pixels against 0.41), say why one at 0.17 passes (exclusion 0.30), and compute what a companion one magnitude fainter does to a planet of 2.0 Earth radii (2.36).',
     'Majors exoplanet unit (the quantitative depth adds the depth ratio and the diluted radius; the advanced depth the share of the light and the faintest harmless companion)',
     'After Planet or Not?; before or beside the investigation that connects the methods.',
     [
