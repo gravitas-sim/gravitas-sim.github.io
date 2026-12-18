@@ -3,12 +3,12 @@
  "static": {
   "en": {
    "units": [
-    ["steps.the-zero-point-under-cuts.fields.0.unit","mas"],
-    ["steps.the-velocity-scatter.fields.0.unit","km/s"],
     ["steps.the-distance-before-and-after.fields.0.unit","kpc"],
     ["steps.the-distance-before-and-after.fields.1.unit","kpc"],
     ["steps.the-distance-before-and-after.fields.2.unit","kpc"],
-    ["steps.the-distance-before-and-after.fields.3.unit","kpc"]
+    ["steps.the-distance-before-and-after.fields.3.unit","kpc"],
+    ["steps.the-zero-point-under-cuts.fields.0.unit","mas"],
+    ["steps.the-velocity-scatter.fields.0.unit","km/s"]
    ],
    "numbered": []
   },
@@ -27,6 +27,9 @@
    "read-what-is-left": {
     "validate": {"calls":232,"distinct":2,"digest":"f7b431c255c553e2","samples":[null,{"level":"error","message":"Set the magnitude limit to 15.0 with every other cut off and read the “Cuts on” and “Stars left” lines; the two numbers add up to 993."}]}
    },
+   "the-distance-before-and-after": {
+    "validate": {"calls":242,"distinct":3,"digest":"4af5d1cda4a05785","samples":[null,{"level":"error","message":"Your two distances are the same. Set “Parallax over error: keep at least” to 10 for the second reading and leave the other cuts off."},{"level":"error","message":"Read the “Distance of the cluster” line twice, with every cut off and with “Parallax over error: keep at least” at 10, zero point per star on: a distance, then its lower and upper ends."}]}
+   },
    "cuts-overlap": {
     "validate": {"calls":232,"distinct":2,"digest":"d5a91855fc2db3ad","samples":[null,{"level":"error","message":"Set G below 16, parallax over error at least 5 and RUWE below 1.10 and read the second cut’s line: “removed alone” and “of those the earlier cuts left”."}]}
    },
@@ -35,9 +38,6 @@
    },
    "the-velocity-scatter": {
     "validate": {"calls":97,"distinct":3,"digest":"3077246206e78177","samples":[null,{"level":"ok","message":"About 1.04 km/s along right ascension and 0.97 along declination. These include the proper-motion errors, so the stars’ real internal motion is smaller; the cluster hangs together to about a kilometre per second at 2.3 kpc."},{"level":"error","message":"Choose the velocities picture, with every cut off, and read the “Tangential velocities” line: the first of the two scatters."}]}
-   },
-   "the-distance-before-and-after": {
-    "validate": {"calls":242,"distinct":3,"digest":"4af5d1cda4a05785","samples":[null,{"level":"error","message":"Your two distances are the same. Set “Parallax over error: keep at least” to 10 for the second reading and leave the other cuts off."},{"level":"error","message":"Read the “Distance of the cluster” line twice, with every cut off and with “Parallax over error: keep at least” at 10, zero point per star on: a distance, then its lower and upper ends."}]}
    }
   },
   "es": "same"
