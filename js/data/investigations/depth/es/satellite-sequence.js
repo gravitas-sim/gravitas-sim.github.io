@@ -138,7 +138,7 @@ export const TIDES_DEEPER = {
   steps: [
     {
       title: 'Cuánto tarda en bloquearse la Luna',
-      body: 'El mismo par que mueve a la Luna frena el giro propio de la Luna: la marea de la Tierra sobre la Luna. El tiempo para quitar un giro ω es t = Iω/N, con I = α m R&sup2; el momento de inercia de la Luna (α = 0,393) y N = (3/2)(k2/Q) G M&sup2; R&sup5; / a&sup6; el par. Para la Luna (k2 = 0,024, Q = 100, radio 1 737,4 km) a 384 400 km, desde un giro de una vuelta en diez horas, el núcleo de cálculo da el tiempo de abajo.',
+      body: 'El mismo par que mueve a la Luna frena el giro propio de la Luna: la marea de la Tierra sobre la Luna. El tiempo para quitar un giro ω es t = Iω/N, con I = α m R&sup2; el momento de inercia de la Luna (α = 0,393) y N = (3/2)(k2/Q) G M&sup2; R&sup5; / a&sup6; el par. Para la Luna (k2 = 0,024, Q = 100, radio 1 737,4 km) a 384 400 km, desde un giro de una vuelta en diez horas, calcula el tiempo. Usa G = 6,674 × 10<sup>&minus;11</sup> m<sup>3</sup> kg<sup>&minus;1</sup> s<sup>&minus;2</sup>, la masa de la Tierra M = 5,972 × 10<sup>24</sup> kg y la masa de la Luna m = 7,342 × 10<sup>22</sup> kg.',
       prompt:
         '¿Cuál es el tiempo para bloquear la Luna, en unidades de 10⁸ años?',
       hints: [

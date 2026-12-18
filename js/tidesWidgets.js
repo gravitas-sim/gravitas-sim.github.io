@@ -545,9 +545,10 @@ const HEATING = {
     hostOf(canvas, t('tideW.h.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = heatingView(v);
-    return [
+    // A step that asks the student to find a pair that fits the observed heat holds back the ratio that fits it.
+    const rows = [
       {
         label: t('tideW.row.model'),
         value: t('tideW.h.model'),
@@ -571,9 +572,16 @@ const HEATING = {
         label: t('tideW.h.row.observed'),
         value: `${sci(IO_OBSERVED.low)} – ${sci(IO_OBSERVED.high)} W`,
       },
-      { label: t('tideW.h.row.need'), value: fixed(f.need.k2OverQ, 4) },
+      {
+        id: 'need',
+        label: t('tideW.h.row.need'),
+        value: fixed(f.need.k2OverQ, 4),
+      },
       { label: t('tideW.row.assumes'), value: t('tideW.a.heating') },
     ];
+    return Array.isArray(spec?.withhold)
+      ? rows.filter(r => !spec.withhold.includes(r.id))
+      : rows;
   },
 };
 
