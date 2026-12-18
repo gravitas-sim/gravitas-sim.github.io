@@ -105,6 +105,32 @@ export const WHAT_IS_A_MEASUREMENT = {
   tags: ['observing'],
   lock: { placement: true, inspector: true },
   canvas: 'quiet',
+  retired: {
+    'twenty-marks': {
+      to: 'marks-to-a-target',
+      release: '3.1',
+      was: {
+        en: 'Set the number of marks to 20, read the standard error of x, and work out how many times smaller it is than with five marks (0.36 pixel): 0.17 pixel, a factor of 2.06.',
+        es: 'Poner el número de marcas en 20, leer el error estándar de x y calcular cuántas veces menor es que con cinco marcas (0,36 píxeles): 0,17 píxeles, un factor de 2,06.',
+      },
+    },
+    'how-many-marks-by-hand': {
+      to: 'marks-for-a-target',
+      release: '3.1',
+      was: {
+        en: 'Work out, from a spread of 0.8 pixel given in the step, how many marks a standard error of 0.1 pixel needs (64).',
+        es: 'Calcular, a partir de una dispersión de 0,8 píxeles dada en el paso, cuántas marcas necesita un error estándar de 0,1 píxeles (64).',
+      },
+    },
+    'a-pointer-offset': {
+      to: 'the-offset-pointer',
+      release: '3.1',
+      was: {
+        en: 'Set an offset of 1.0 pixel, take 30 marks and read the standard error of x and the error of the mean in standard errors.',
+        es: 'Poner un desplazamiento de 1,0 píxel, tomar 30 marcas y leer el error estándar de x y el error de la media en errores estándar.',
+      },
+    },
+  },
   objectives: [
     'Say why five marks of one star are five different numbers, and that the spread belongs to the marking and is not a mistake',
     'Read the mean of the marks and its standard error from the spread and the number of marks',
@@ -153,7 +179,7 @@ export const WHAT_IS_A_MEASUREMENT = {
         {
           id: 'scatter-means-mistakes',
           option: 2,
-          say: 'A mistake would be a cross placed on something other than the star. Look at whether any cross sits away from the spot: they all sit on it, and they still differ.',
+          say: 'A mistake would be a cross placed on something other than the star. When the five marks are shown in the next step, look at whether any cross sits away from the spot: they all sit on it, and they still differ.',
         },
         {
           id: 'only-a-poor-frame',
@@ -161,7 +187,9 @@ export const WHAT_IS_A_MEASUREMENT = {
           say: 'A poorer frame changes how large the scatter is. It does not decide whether there is any: even a sharp frame leaves careful marks a little apart.',
         },
       ],
-      hints: ['Look at where the crosses sit on the blurred spot.'],
+      hints: [
+        'Look at where the one cross sits on the blurred spot, and ask where a second careful mark would go.',
+      ],
       because:
         'Scattered a little. The star is a blur several pixels wide, so even a careful mark lands a little to one side or the other, and no single mark is the truth. The spread is a property of the marking. The next step measures it.',
       tool: FM({ n: 1, blur: 4 }),

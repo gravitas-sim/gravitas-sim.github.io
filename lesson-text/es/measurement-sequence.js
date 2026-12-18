@@ -31,13 +31,15 @@ export const WHAT_IS_A_MEASUREMENT = {
           say: 'El cuidado reduce dónde cae una marca, pero no quita el desenfoque: una mancha de varios píxeles de ancho no tiene un único píxel que sea su centro, así que dos marcas cuidadosas rara vez caen en el mismo sitio.',
         },
         {
-          say: 'Un error sería una cruz puesta sobre algo que no es la estrella. Mira si alguna cruz está lejos de la mancha: todas están sobre ella, y aun así difieren.',
+          say: 'Un error sería una cruz puesta sobre algo que no es la estrella. Cuando se muestren las cinco marcas en el paso siguiente, mira si alguna cruz está lejos de la mancha: todas están sobre ella, y aun así difieren.',
         },
         {
           say: 'Un cuadro peor cambia cuán grande es la dispersión, pero no decide si la hay: incluso un cuadro nítido deja las marcas cuidadosas un poco separadas.',
         },
       ],
-      hints: ['Mira dónde están las cruces sobre la mancha borrosa.'],
+      hints: [
+        'Mira dónde está la única cruz sobre la mancha borrosa y piensa dónde pondría una segunda marca cuidadosa.',
+      ],
       because:
         'Algo dispersas. La estrella es una mancha de varios píxeles de ancho, así que incluso una marca cuidadosa cae un poco a un lado u otro, y ninguna marca es la verdad. La dispersión es una propiedad del marcado. El paso siguiente la mide.',
     },

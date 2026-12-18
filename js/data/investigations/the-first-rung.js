@@ -39,6 +39,16 @@ const THE_FIRST_RUNG = {
   tags: ['observing', 'stars', 'galaxies'],
   lock: { placement: true, inspector: true },
   canvas: 'quiet',
+  retired: {
+    'predict-the-maser-check': {
+      to: 'predict-the-maser-gap',
+      release: '3.1',
+      was: {
+        en: 'Predict whether the Cepheid distance modulus of NGC 4258 will agree with the maser one within the errors of both, differ by about two combined errors or by many (it agrees, within the combined error).',
+        es: 'Predecir si el módulo de distancia por cefeidas de NGC 4258 coincidirá con el de los máseres dentro de los errores de ambos, o diferirá en unos dos errores combinados o en muchos (coincide, dentro del error combinado).',
+      },
+    },
+  },
   objectives: [
     'Measure a galaxy’s distance modulus by sliding the Cepheid relation onto its Cepheids, and turn it into a distance',
     'Check a Cepheid distance against an independent one and say whether they agree within their errors',
@@ -107,7 +117,7 @@ const THE_FIRST_RUNG = {
       tool: LEAVITT({ host: 2 }),
     },
     {
-      sid: 'predict-the-maser-check',
+      sid: 'predict-the-maser-gap',
       type: 'predict',
       reveal: 'the-maser-check',
       title: 'How far apart',

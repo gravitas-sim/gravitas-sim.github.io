@@ -272,9 +272,9 @@ export default {
         text: "Posterior against profile, and why both are narrower than the fit panel's sigma.",
       },
       {
-        from: 'refuse-a-short-run',
-        to: 'refuse-a-short-run',
-        text: 'A 1,000-step run is refused, and what the refusal says.',
+        from: 'predict-which-runs-are-refused',
+        to: 'predict-which-runs-are-refused',
+        text: 'A prediction of which step counts the notebook refuses, then a refused run and an accepted one, and what the refusal says.',
       },
       {
         from: 'what-you-worked-out',
@@ -1303,7 +1303,7 @@ export default {
     'the-turning-sky': [
       {
         from: 'a-sky-that-turns',
-        to: 'predict-tomorrow',
+        to: 'predict-tomorrow-on-two-stars',
         text: 'The two coordinate systems and the instrument, then a held prediction of tomorrow’s rising time.',
       },
       {
@@ -1678,7 +1678,7 @@ export default {
         text: 'Sliding the relation; NGC 4258 is 7.59 Mpc.',
       },
       {
-        from: 'predict-the-maser-check',
+        from: 'predict-the-maser-gap',
         to: 'the-maser-check',
         text: 'Students predict how far the Cepheid modulus lies from the maser one; 29.397 ± 0.032 against 29.403 ± 0.051, 0.19 of the maser error.',
       },

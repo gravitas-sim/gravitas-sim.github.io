@@ -8479,8 +8479,8 @@
           "change": "REWORDED: refers to the interval the student found, whichever a/R* they held; the because adds that the held a/R* moved the median by many half-widths while the width did not notice."
         },
         {
-          "sid": "refuse-a-short-run",
-          "change": "REWORDED: now a choice made before two runs about which step counts the notebook refuses, with new options and wrong-option messages, a/R* reset to 9.21 first, and the because carries the refusal limits generated for 1,000 to 5,000 steps."
+          "sid": "predict-which-runs-are-refused",
+          "change": "REVISED (was refuse-a-short-run, now retired to this id): the question moved from what one 1,000-step run does to which step counts the notebook refuses, tested with a refused and an accepted run; options 2 and 3 now state other claims, so a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "what-you-worked-out",
@@ -8489,7 +8489,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "60317abe92e64df861c730a2ba06b4b0d3c3f1dc0cfde5099d9c13a05f84684d"
+      "hash": "d58e5ea4b492a4d44cfacf2c747ce93fe2b8dea68b1ec8fe9a60d583659b88f4"
     },
     {
       "id": "investigation:scaling-the-main-sequence",
@@ -9324,8 +9324,8 @@
           "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at M101."
         },
         {
-          "sid": "predict-the-maser-check",
-          "change": "REWORDED: asks how far from the maser value, in units of the maser's own error, the Cepheid modulus will lie; the instrument opens on the Cloud, where no maser row shows."
+          "sid": "predict-the-maser-gap",
+          "change": "REVISED (was predict-the-maser-check, now retired to this id): the yardstick moved from the combined error of both measurements to the maser value's own error, so options 2 and 3 no longer map onto the old ones; a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "the-maser-check",
@@ -9382,7 +9382,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2ec79db02b338e37bd61bd4da584e4c49477ced96d5ba355262dace6f57fcca4"
+      "hash": "6e6cb51a126ef360488b6e2e372964e4fc5d08dbcf48261ce03f119f9fd51d13"
     },
     {
       "id": "investigation:the-gaps-in-the-belt",
@@ -10649,8 +10649,8 @@
           "change": "REVISED (was time-above-the-horizon, advanced): classify the eight stars at latitude 60 as always up, rising and setting, or never up, then infer the rule."
         },
         {
-          "sid": "predict-tomorrow",
-          "change": "REWORDED: 'four minutes' out of the options and the because; the prediction is now also about a second star or latitude."
+          "sid": "predict-tomorrow-on-two-stars",
+          "change": "REVISED (was predict-tomorrow, now retired to this id): the prediction is about two stars at two latitudes, and options 1 to 2 state different claims ('later' became 'earlier by an amount that depends on the star and the latitude'), so a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "why-four-minutes",
@@ -10663,7 +10663,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2086b5c56cdf7f438387549ea08d84e08282307e2d4204dbe7e29f9d26040426"
+      "hash": "557d2957dcf80fc56111b7908e8e308fd02a887e43b88670de44ba7335d456bb"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -12573,7 +12573,7 @@
       "step_revisions": [
         {
           "sid": "twenty-marks",
-          "change": "RETIRED to marks-to-a-target (REVISE: the task adds a target the student sets and the count that meets it; the typed factor is dropped)."
+          "change": "RETIRED to marks-to-a-target (REVISE: the task adds a target the student sets and the count that meets it; the typed factor is dropped). The retired map of the lesson now holds this id; before, no map did, and the two deeper ids below sat in a map nothing read, so they are moved to the lesson's own map. marks-for-a-target is laid after marks-to-a-target, so no deeper step comes before predict-more-marks."
         },
         {
           "sid": "how-many-marks-by-hand",
@@ -12606,11 +12606,15 @@
         {
           "sid": "a-blurrier-star",
           "change": "REWORD: Take reading; opens at the unblurred width."
+        },
+        {
+          "sid": "predict-the-marks",
+          "change": "REWORD: the hint no longer says 'the crosses' (one mark is shown) and the feedback for the mistakes option points at the five marks of the next step."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "21a45b30b3488eb51b4e2ae14ff2648aa1ffc78d55bd0809f4ce364ba2d67c15"
+      "hash": "235ff0b2f4d08a917c76ee0e1034dd70b1761e49cee18adc7ea48680f0965fff"
     },
     {
       "id": "investigation:what-is-in-this-field",

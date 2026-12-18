@@ -67,24 +67,6 @@ const SE4 = [
 
 export const WHAT_IS_A_MEASUREMENT_DEEPER = {
   id: 'what-is-a-measurement',
-  retired: {
-    'how-many-marks-by-hand': {
-      to: 'marks-for-a-target',
-      release: '3.1',
-      was: {
-        en: 'Work out, from a spread of 0.8 pixel given in the step, how many marks a standard error of 0.1 pixel needs (64).',
-        es: 'Calcular, a partir de una dispersión de 0,8 píxeles dada en el paso, cuántas marcas necesita un error estándar de 0,1 píxeles (64).',
-      },
-    },
-    'a-pointer-offset': {
-      to: 'the-offset-pointer',
-      release: '3.1',
-      was: {
-        en: 'Set an offset of 1.0 pixel, take 30 marks and read the standard error of x and the error of the mean in standard errors.',
-        es: 'Poner un desplazamiento de 1,0 píxel, tomar 30 marcas y leer el error estándar de x y el error de la media en errores estándar.',
-      },
-    },
-  },
   steps: [
     {
       sid: 'a-position-with-an-error-bar',
@@ -113,7 +95,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
     },
     {
       sid: 'marks-for-a-target',
-      after: 'a-position-with-an-error-bar',
+      after: 'marks-to-a-target',
       depth: 'quantitative',
       type: 'measure',
       title: 'How many marks for a target?',

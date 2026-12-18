@@ -414,7 +414,7 @@
       "quantity": "the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-tomorrow", "shift-on-two-stars"],
+      "loop": ["predict-tomorrow-on-two-stars", "shift-on-two-stars"],
       "evidenceFrom": "model",
       "decision": "Which star and which latitude to read the rising times for, and which second star or latitude to read them for again; a star that never rises at the chosen latitude gives no rising time to take and has to be changed, and a star that rises just after noon on night 0 shows its next rising on night 30, which the student has to recognise.",
       "leakFree": true
@@ -687,7 +687,7 @@
       "quantity": "the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-maser-check", "a-maser-galaxy"],
+      "loop": ["predict-the-maser-gap", "a-maser-galaxy"],
       "evidenceFrom": "model",
       "decision": "Which galaxy to slide the relation onto and read, how far from the maser value the student expects the Cepheid modulus to lie, which budget term the student expects to be largest, and, deeper, whether averaging ten galaxies shrinks every term of the budget or only the independent ones.",
       "leakFree": true
