@@ -365,11 +365,11 @@ export const HOW_FAST_DOES_IT_SPIN = {
   steps: {
     'a-flickering-point': {
       title: 'Un punto de luz que parpadea',
-      body: 'Un asteroide es un punto de luz que se hace más brillante y más débil al girar, porque un cuerpo irregular nos muestra un área distinta al rotar. Los datos de aquí son <strong>sintéticos</strong>: un elipsoide que gira, simulado para esta investigación con ruido, en cinco noches de 40 medidas cada una en una noche de 7 horas. No es la curva de luz de un asteroide real (la medida que el proyecto buscó no estaba disponible), y su periodo y su forma verdaderos quedan ocultos hasta que los pidas. Arriba: las medidas contra el tiempo. En medio: cuán bien explica cada periodo de rotación de prueba las medidas (un <strong>periodograma</strong>). Abajo: las medidas plegadas con el mejor periodo.',
+      body: 'Un asteroide es un punto de luz que se hace más brillante y más débil al girar, porque un cuerpo irregular nos muestra un área distinta al rotar. Los datos de aquí son <strong>sintéticos</strong>: un elipsoide que gira, simulado para esta investigación con ruido, en cinco noches de 40 medidas cada una en una noche de 7 horas. No es la curva de luz de un asteroide real (la medida que el proyecto buscó no estaba disponible), y su periodo y su forma verdaderos quedan ocultos hasta que los pidas. Arriba: las medidas contra el tiempo. En medio: cuán bien explica cada periodo de rotación de prueba las medidas (un <strong>periodograma</strong>). Abajo: las medidas plegadas con un periodo, que el panel dibuja cuando hayas hecho la predicción que viene a continuación.',
     },
     'two-maxima-predict': {
       title: 'Del periodo de la luz al de la rotación',
-      body: 'El panel de en medio es el periodograma: su pico más fuerte dice cada cuánto se repite la luz, cerca de cada tres horas. El panel de abajo pliega las medidas con ese periodo.',
+      body: 'El panel de en medio es el periodograma: su pico más fuerte dice cada cuánto se repite la luz, cerca de cada tres horas. El panel de abajo pliega las medidas con un periodo cuando hayas hecho tu predicción.',
       prompt: 'El periodo de rotación del asteroide será de unas&hellip;',
       options: [
         'el doble del periodo de la luz, unas 6 horas',

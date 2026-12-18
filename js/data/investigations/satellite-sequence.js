@@ -796,6 +796,15 @@ const SC = (values = {}, hide = [], start) => ({
 });
 const BELT_ONLY_GAP = ['hlimit', 'width', 'degree', 'classes', 'survey'];
 const SPIN_ONLY_TARGET = ['hours', 'noise', 'cadence', 'truth'];
+/**
+ * The spin panel before the student has predicted the rotation period from the light's: the
+ * rotation period, the one-maximum alternative, the fold and the marker that shows the rotation
+ * period on the periodogram stay off the panel until `rotation-period`, the step that reads them.
+ */
+const SPIN_HELD = () => ({
+  ...SC({ target: 0 }, SPIN_ONLY_TARGET),
+  withhold: ['period', 'alternative', 'fold'],
+});
 
 // -----------------------------------------------------------------------------
 // 8. The Gaps in the Belt
@@ -1125,8 +1134,9 @@ export const HOW_FAST_DOES_IT_SPIN = {
              investigation with noise, over five nights of 40 measurements each in a night of 7 hours. It is not a real
              asteroid&rsquo;s light curve (the measured one the project looked for was not available), and its true period and
              shape are withheld until you ask. Top: the measurements against time. Middle: how well each trial rotation
-             period explains them (a <strong>periodogram</strong>). Bottom: the measurements folded on the best period.`,
-      tool: SC({ target: 0 }, SPIN_ONLY_TARGET),
+             period explains them (a <strong>periodogram</strong>). Bottom: the measurements folded on a period, which
+             the panel draws once you have made the prediction that comes next.`,
+      tool: SPIN_HELD(),
     },
     {
       sid: 'two-maxima-predict',
@@ -1134,7 +1144,7 @@ export const HOW_FAST_DOES_IT_SPIN = {
       reveal: 'rotation-period',
       title: 'From the light’s period to the rotation’s',
       body: `The middle panel is the periodogram: its strongest peak says how often the light repeats, about every three
-             hours. The bottom panel folds the measurements on that period.`,
+             hours. The bottom panel folds the measurements on a period once you have made your prediction.`,
       prompt: 'The asteroid&rsquo;s rotation period will be about&hellip;',
       options: [
         'twice the light’s period, about 6 hours',
@@ -1148,7 +1158,7 @@ export const HOW_FAST_DOES_IT_SPIN = {
       ],
       because:
         'Twice the light’s period. An elongated body shows its long side to us twice in each turn, once at each end, so the light repeats twice a turn and two maxima fit into each. That is the two-maxima rule, and it holds for a body that is roughly an ellipsoid; the next step reads the number, and the deeper steps return to what the rule assumes.',
-      tool: SC({ target: 0 }, SPIN_ONLY_TARGET),
+      tool: SPIN_HELD(),
     },
     {
       sid: 'rotation-period',
