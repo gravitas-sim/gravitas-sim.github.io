@@ -32,7 +32,7 @@ export const EN_COSMOLOGY = {
   'cosW.h.row.times': 'Slope over 70 km/s/Mpc',
   'cosW.h.row.how': 'How to read it',
   'cosW.h.value.how.0':
-    "Hubble's distances were about seven times too small, so his slope is about seven times too large. His own table gives a slope near 450 to 500, not 70.",
+    "Hubble's distances were about six times too small, so his slope is about six times too large. His own table gives a slope near 424, and he quoted about 500, not 70.",
   'cosW.h.value.how.1':
     'The supernova distances are on a scale fixed by the release, so the slope shows how the fit changes with the sample, not a measurement of the scale: that comes from the distance ladder. Far supernovae lie below a straight line, because the expansion is not constant.',
   'cosW.d.title': 'The supernova Hubble diagram',

@@ -96,7 +96,7 @@ const STANDARD_CANDLES = {
              for a mistake in how bright the supernovae truly are, the thing the
              rungs below would supply. The instrument cannot measure that brightness,
              so it lets you put in a shift and read what it would imply. You will use
-             it two steps from now.`,
+             it three steps from now.`,
       tool: DIAGRAM(BASE, HOLD),
     },
     {
@@ -331,7 +331,8 @@ const STANDARD_CANDLES = {
       ],
       because:
         'The curve of distance modulus against redshift has a shape and a vertical position. The supernovae fix the shape; the vertical position is the Hubble constant and the calibration, together. To pin it down you need a distance to a few supernova hosts by another route, such as Cepheids, and that is the ladder.',
-      tool: DIAGRAM({ ...BASE, calib: 0.1 }),
+      // The readout's own explanation states the answer, so it is held on the step that asks for it.
+      tool: DIAGRAM({ ...BASE, calib: 0.1 }, ['how']),
     },
     {
       sid: 'the-rung-below',

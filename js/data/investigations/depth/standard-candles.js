@@ -8,7 +8,11 @@
 // Every expected value is recomputed in tests/cosmologyInvestigations.test.js.
 // =============================================================================
 
-const DIAGRAM = (values = {}) => ({ id: 'hubble-diagram', values });
+const DIAGRAM = (values = {}, withhold) => ({
+  id: 'hubble-diagram',
+  values,
+  ...(withhold ? { withhold } : {}),
+});
 
 export default {
   id: 'standard-candles',
@@ -37,7 +41,8 @@ export default {
           'A power of ten out: a tenth of a magnitude is a few percent in distance.',
         off: '(10^(0.1 ÷ 5) − 1) × 100.',
       },
-      tool: DIAGRAM({ om: 0.3, h0: 70, calib: 0.1, view: 0 }),
+      // The readout's own explanation answers the-degeneracy, which follows, so it is held here too.
+      tool: DIAGRAM({ om: 0.3, h0: 70, calib: 0.1, view: 0 }, ['how']),
     },
     {
       sid: 'the-calibration-for-one-percent',

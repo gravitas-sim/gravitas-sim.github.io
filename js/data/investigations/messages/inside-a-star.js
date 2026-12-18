@@ -8,8 +8,8 @@ export default {
     'Pon «Índice politrópico n» en {0}, la masa en {1} y el radio en {2}, y lee «Densidad central» y «Temperatura central, en millones de kelvin».',
   '17ztd69':
     'La mitad de la masa está dentro del {0} por ciento del radio, que es solo el {1} por ciento del volumen. Una estrella así es sobre todo un centro denso con un exterior largo y delgado.',
-  knqhjz:
-    'Mantén n = {0}, masa {1} y radio {2}, y lee «Radio que contiene la mitad de la masa» y «Densidad central dividida por la densidad media».',
+  l1kotq:
+    'Pon n = {0}, masa {1} y radio {2}, y lee «Radio que contiene la mitad de la masa» y «Densidad central dividida por la densidad media».',
   s5duk9: 'Las masas, los radios y las temperaturas son números positivos.',
   dzl8n3:
     'La fila {0} tiene una masa o un radio que no es el que marcaban los deslizadores cuando tomaste su temperatura. Escribe los ajustes que usaste o vuelve a tomar la lectura.',

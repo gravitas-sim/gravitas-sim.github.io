@@ -166,7 +166,8 @@ const THE_EXPANDING_UNIVERSE = {
             'With Hubble’s 24 nebulae chosen, read “Slope through the origin (Hubble constant)” and “Error on the slope”.',
         };
       },
-      tool: HUBBLE(OPENING),
+      // The readout's own explanation holds the answer of predict-the-trend (and, for Hubble's table, this step's slope), so it is held here.
+      tool: HUBBLE(OPENING, HOW),
     },
     {
       sid: 'does-it-need-the-origin',
