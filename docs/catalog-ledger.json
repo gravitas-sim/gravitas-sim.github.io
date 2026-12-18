@@ -766,11 +766,11 @@
         "Q5": "Quantitative: the cubic check by hand and a nearer star (a 20 percent parallax error doubles the mass); advanced: the student's own period uncertainties at 8 and 12 epochs give their ratio, the node and the reference frame stay questions."
       },
       "leak": {
-        "L1": "HOLDS: no field cue or placeholder holds a numeral; the instrument opens away from every answer.",
+        "L1": "HOLDS: no field cue or placeholder holds a numeral. The core measure steps open away from their answers (a-circle-tried and the-orbit-at-three-counts at six epochs, the-mass-of-the-pair at 60 mas). DOES NOT HOLD for the deeper a-nearer-star (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): it opens at 80 mas with the panel's mass sum, 7.33, already showing, and its answer is 7.3.",
         "L2": "FIXED: predict-the-circle opens at six epochs (no fit shown); the circle step opens on a different refusal; the three-counts step opens on the circular model at six epochs.",
-        "L3": "FIXED: the prediction of the circle's chi-square is asked before any fit is shown; the 13.3 year period is gone from the options.",
-        "L4": "FIXED: the hints of the circle and mass steps point at where the panel says what is constrained; the refusal below eight epochs is found, not announced.",
-        "L5": "HOLDS."
+        "L3": "FIXED: the prediction of the circle's chi-square is asked before the circular fit is shown (the first step opens on the elliptical fit at twelve epochs, with its own chi-square, 17.9 for 17 degrees of freedom); the 13.3 year period is gone from the options.",
+        "L4": "FIXED: the hints of the circle and mass steps point at where the panel says what is constrained; the refusal below eight epochs is found, not announced. The body of the deeper step the-reference-frame still says that the mass sum reads high, which is the direction it asks for (see L5).",
+        "L5": "DOES NOT HOLD at one row (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): Reference frame says that the distance and the mass sum read high by the reference stars' mean parallax, and it is on the panel from the first step; the deeper step the-reference-frame asks whether the true mass sum is higher or lower."
       },
       "task_rule_items": [
         "T1: the chi-square of the circle, the periods and their uncertainties, the axis, the parallax and the mass sum are taken from the panel with their provenance.",
@@ -780,7 +780,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVIEWED CLEAR",
-      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts whether a circle fits (predict-the-circle, held until what-the-refusal-says; it opens on the elliptical model at six epochs, which the panel refuses, so no chi-square shows), reads 5225 from the circle's refusal (a-circle-tried), takes the period and its uncertainty at 8, 10 and 12 epochs (the-orbit-at-three-counts), says which count to trust, and takes the axis, period, parallax and mass sum from the panel (the-mass-of-the-pair, opening at 60 mas). Five ids are retired (predict-the-shape, a-circle-first, the-elliptical-fit, the-mass-sum, six-epochs); a-nearer-star is kept. from-arcseconds-to-au, the-mass-by-hand and eight-epochs no longer print 0.908, 9.08 au or 0.06 years. Cues moved from hint to want; quiet canvas. The Spanish has the same steps. Deferred: which epochs to use (D-R4-404-05). Register D-R4-404-04 to -06.",
+      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts whether a circle fits (predict-the-circle, held until what-the-refusal-says; it opens on the elliptical model at six epochs, which the panel refuses, so no chi-square shows), reads 5225 from the circle's refusal (a-circle-tried), takes the period and its uncertainty at 8, 10 and 12 epochs (the-orbit-at-three-counts), says which count to trust, and takes the axis, period, parallax and mass sum from the panel (the-mass-of-the-pair, opening at 60 mas). Five ids are retired (predict-the-shape, a-circle-first, the-elliptical-fit, the-mass-sum, six-epochs); a-nearer-star is kept. from-arcseconds-to-au, the-mass-by-hand and eight-epochs no longer print 0.908, 9.08 au or 0.06 years in their bodies (their worked answers still do, and the feedback on a wrong answer of the-mass-by-hand still prints 9.08 and 14.13 and that of eight-epochs 0.064). Cues moved from hint to want; quiet canvas. The Spanish has the same steps. Deferred: which epochs to use (D-R4-404-05). Register D-R4-404-04 to -06. The student walk is NOT RUN; the register records a browser walk by script, not committed, of a-circle-tried, the-orbit-at-three-counts and the-mass-of-the-pair in English and Spanish (D-R4-404-09), which did not cover the quantitative or advanced steps. Since this review #1007 gave the instrument a text table of the positions and the fitted track and spelled periodo in the Spanish, and #1041, #1049 and #1050 changed other lessons in the same shared files; no English step, answer, tolerance or instrument row of this lesson changed.",
       "step_revisions": [
         {
           "sid": "predict-the-shape",
@@ -808,7 +808,19 @@
         },
         {
           "sid": "eight-epochs",
-          "change": "REWORD: the factor is taken from the student's own two uncertainties."
+          "change": "REWORD: the factor is taken from the student's own two uncertainties, and the instrument opens at twelve epochs (it opened at eight)."
+        },
+        {
+          "sid": "from-arcseconds-to-au",
+          "change": "REWORD: the body no longer prints the 0.908 arcsecond; the student turns the semi-major axis they read from the twelve-epoch fit."
+        },
+        {
+          "sid": "the-mass-by-hand",
+          "change": "REWORD: the body no longer prints 9.08 au and 14.13 years; it names the axis in au and the period the student took from the twelve-epoch fit."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORD: the recap says that below eight epochs the tool gave nothing (it said that six epochs gave nothing)."
         }
       ],
       "walk": "NOT RUN",
@@ -816,7 +828,7 @@
       "hash": "466a79783406b5366279f3b6255a2c9568a739a08985182ee2ec1923d0b1287a",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson's core, deeper and Spanish steps at the tip and the v3.0 to v4 diff of them, the instrument row ids and the instructor notes; Q1-Q5 and leak cells read once."
+        "note": "Read the lesson (10 core and 5 deeper steps; English, Spanish, instructor text) at the tip against #939, the instrument's rows at every opening state, D-R4-404-04 to -09, the revision record and #1007 to #1050. Changed reason, step_revisions and L1, L3, L4, L5; the English lesson is unchanged since #939."
       }
     },
     {
@@ -1269,34 +1281,63 @@
           "ref": "D-R4-406-02",
           "owner": 406,
           "note": "the period is no longer called good to about two percent: the instrument prints no error on it and the span over the period does not give that figure; a derivation would need a period error from the fit."
+        },
+        {
+          "ref": "D-R4-REPAIR-05-01",
+          "owner": 406,
+          "note": "the fitted period, amplitude and chi-square are withheld on predict-the-curve and predict-the-amplitude only; forty-frames, the-star-alone, where-the-wander-comes-from, against-the-comparison and, at the quantitative depth, magnitudes-to-percent open on the same panel without the hold, so the amplitude 0.0417 is on the panel before the estimate."
         }
       ],
       "questions": {
         "Q1": "Differential photometry removes the cloud, a check star gives the precision, and the uncalibrated night shows calibration is not optional; the student finds each from the instrument. In the advanced pipeline the student chooses the comparison star and sees a variable one spoil the curve.",
         "Q2": "Each step names the picture to choose in the instrument; the amplitude estimate is committed before the fit and held until it is compared.",
-        "Q3": "Scene, plot, table and text agree: the same 0.070, 0.0088 and 0.042 magnitude, and the same period of 0.122 day.",
-        "Q4": "The student chooses the picture, estimates the amplitude before the fit and, at the advanced depth, chooses the comparison star in the Observatory pipeline and judges it by its steadiness, the pipeline’s check star.",
+        "Q3": "Plot, table and text agree (the one-Sun stage is gone, so there is no scene to agree): the same 0.070, 0.0088 and 0.042 magnitude, and the same period of 0.122 day.",
+        "Q4": "The student chooses the picture, estimates the amplitude before the fit and, at the advanced depth, ticks in the Observatory pipeline the one comparison star the table calls unsteady (its steadiness is the pipeline’s check star), runs the pipeline again and says what changed and what warned of it.",
         "Q5": "Quantitative is unchanged in kind; advanced keeps how-many-errors and the-uncalibrated-night and adds the comparison choice as an inference about a variable comparison."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "FIXED: the fitted amplitude (0.0417) was printed on the two predictions and stated in an option and a message before the estimate; held and reworded (D-R4-REPAIR-05-01). Before: HOLDS: each step opens at the picture it names.",
+        "L2": "PARTIAL: the fitted amplitude (0.0417) was printed on the two predictions and stated in an option and a message before the estimate; the two predictions now withhold the fitted period, amplitude and chi-square and the option and message are reworded (D-R4-REPAIR-05-01), but the same readout rows still print them on forty-frames, the-star-alone, where-the-wander-comes-from and against-the-comparison, laid before the predictions, and on the quantitative step magnitudes-to-percent (found in review, not fixed: see open items). Before: HOLDS: each step opens at the picture it names.",
         "L3": "HOLDS: predict-the-curve no longer states that the variable changes by 0.04 magnitude or its ratio to the check star’s scatter; the estimate is held until the fit.",
         "L4": "HOLDS: the amplitude and its ratio to the scatter are stated at the step that settles the estimate, after the fit.",
-        "L5": "HOLDS: no accessible description states the amplitude."
+        "L5": "PARTIAL: no accessible description states the amplitude on the two predictions, where the readout rows are withheld; the readout row 'Amplitude of the best sine' (0.0417 ± 0.0018) prints on the steps named under L2 (found in review, not fixed)."
       },
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "predict-the-curve and the new step predict-the-amplitude now open on a panel with the fitted period, amplitude and chi-square withheld until the-sine; predict-the-amplitude asks for an estimate in magnitudes before the fit, and is-it-real sets it beside the fit. The 0.04 magnitude amplitude no longer appears before that estimate: the option reads \"no pattern: the variation is too small to see\", the predict-the-curve body no longer says the star changes by 0.04 magnitude, and the message after the-star-alone says the star's own variation is \"much smaller than this wander\". the-sine no longer calls the period good to about two percent; it says the instrument prints no error on it. In the deeper steps the-whole-pipeline became the choice choose-the-comparison-star, and the-period-in-hours now answers 2.94 (was 2.93). The one-Sun stage is removed; the Spanish follows, with a new messages file for its check messages.",
+      "reason": "predict-the-curve and the new step predict-the-amplitude now open on a panel with the fitted period, amplitude and chi-square withheld until the-sine; predict-the-amplitude asks for an estimate in magnitudes before the fit, and is-it-real sets it beside the fit. The 0.04 magnitude amplitude no longer appears in a step body, option or message before that estimate (the panel's amplitude row still does on the steps named in leak L2): the option reads \"no pattern: the variation is too small to see\", the predict-the-curve body no longer says the star changes by 0.04 magnitude, and the message after the-star-alone says the star's own variation is \"much smaller than this wander\". the-sine no longer calls the period good to about two percent; it says the instrument prints no error on it. In the deeper steps the-whole-pipeline became the choice choose-the-comparison-star, and the-period-in-hours now answers 2.94 (was 2.93). The one-Sun stage is removed; the Spanish follows, with a new messages file for its check messages. Since the review recorded here, #1041 corrected the-period-in-hours to 2.94 and #1050 added the withhold on the two predictions. Walk: NOT VERIFIED; D-R4-406-02 records that the Observatory panel step of choose-the-comparison-star was not walked in a browser, and #1041 and #1050 changed steps after that record.",
       "step_revisions": [
         {
           "sid": "the-whole-pipeline",
-          "change": "RETIRED to choose-the-comparison-star: the student chooses the comparison star in the Observatory pipeline and judges it by its steadiness test instead of retyping the period."
+          "change": "RETIRED to choose-the-comparison-star: the student chooses the comparison star in the Observatory pipeline and judges it by its steadiness test instead of retyping the period. The body has the student tick only the candidate the table calls unsteady, run again, and compare the two light curves and their reduced chi-squares."
+        },
+        {
+          "sid": "where-the-wander-comes-from",
+          "change": "REWORDED: the body no longer says 'Both wander, and in step'; it asks the student to watch how each star moves and whether the two move together. Same question and answer."
+        },
+        {
+          "sid": "the-star-alone",
+          "change": "REWORDED: the check message no longer says the star's own variation is 0.04 magnitude either side of its mean; it says the variation is much smaller than the wander (#1050 replaced the Spanish message key for it)."
         },
         {
           "sid": "predict-the-curve",
-          "change": "REWORDED in place (predict-the-curve, predict-the-amplitude and the-star-alone): predict-the-curve and predict-the-amplitude withhold the fitted period, amplitude and chi-square until the-sine; the option 'no pattern: 0.04 magnitude is too small to see' no longer states the amplitude, and the message after the-star-alone no longer says the variation is 0.04 magnitude (one Spanish message key replaced). Presentation only: same ids, tasks and answers (the keyed option is unchanged)."
+          "change": "REWORDED in place: the body no longer says the star changes by 0.04 magnitude, about four times the check star's scatter; the option 'no pattern: 0.04 magnitude is too small to see' now reads 'no pattern: the variation is too small to see'; the step withholds the fitted period, amplitude and chi-square until the-sine (#1050). Same id, task and keyed option."
+        },
+        {
+          "sid": "predict-the-amplitude",
+          "change": "INSERTED: new core step after predict-the-curve, an estimate in magnitudes committed before the fit and revealed at is-it-real beside the student's own amplitude reading; it withholds the fitted period, amplitude and chi-square until the-sine (#1050)."
+        },
+        {
+          "sid": "the-sine",
+          "change": "REWORDED: the check message no longer calls the period good to about two percent; it says the instrument prints no error on it. The graded values are unchanged."
+        },
+        {
+          "sid": "is-it-real",
+          "change": "Now the reveal of predict-the-amplitude: it carries the student's amplitude reading from the-sine as evidence and one compare sentence putting the estimate beside the fit. Same question and keyed option."
+        },
+        {
+          "sid": "the-period-in-hours",
+          "change": "The answer is 2.94 hours (was 2.93; 0.1223 day times 24, tolerance 0.1 unchanged) in #1041, and the worked text says the table prints no error on the period."
         }
       ],
       "walk": "NOT VERIFIED",
@@ -1304,7 +1345,7 @@
       "hash": "d7692832494ee68543e391f114b4d4301c6c82731c95bf8110e482b74825515b",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of its four files plus the new messages file; Q and leak cells skimmed."
+        "note": "Read #1041 and #1050 and v3.0..HEAD for the lesson, deeper file, both Spanish files and messages, detectorWidgets.js (readout run in Node), record and register D-R4-406-02, D-R4-REPAIR-05-01. Fixed L2 and L5 (amplitude row prints earlier), Q3, Q4, reason, step revisions (insert missing), open item."
       }
     },
     {
@@ -2305,8 +2346,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "CHANGED (392): the fit row Craters in the fit carries the id n, so that the count is taken by button; no value or state was edited.",
-        "L3": "HOLDS (392): narrower-predict no longer prints 40 and 91; the student takes both counts first (count-both-highlands).",
+        "L2": "CHANGED (392): the fit row Craters in the fit carries the id n, so that the count is taken by button; no value or state was edited. DOES NOT HOLD for the other steps (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): highland-slope, mars-slope, thin-mare and roll-off open on the state the step asks the student to set, so the index, the interval ends and, for roll-off, z are already on the panel, and so are the numbers of the deeper raise-the-floor and unbiased-form. count-both-highlands opens on the lunar mare, away from both counts, but setting the Martian highland from 20 km, as it asks, puts that fit's interval (1.39 to 2.09) on the panel, which is what narrower-predict then asks the student to predict.",
+        "L3": "HOLDS (392): narrower-predict no longer prints 40 and 91; the student takes both counts first (count-both-highlands). DOES NOT HOLD for the panel: the Martian interval is on screen at count-both-highlands, before narrower-predict (see L2).",
         "L4": "HOLDS (392): no body gives a number the step accepts as its answer before the reading; z is explained in one sentence in roll-off.",
         "L5": "UNCHANGED (392): no readout row text was edited."
       },
@@ -2345,7 +2386,7 @@
       "hash": "46235da6e21f2a4677a275ff03a7cc5b2a6252f043001ac308689b02f74957f9",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson's core, deeper and Spanish steps at the tip, the v3.0 to v4 diff of them, the crater instrument's diff and the instructor notes; Q1-Q5 and leak cells read once."
+        "note": "Read the lesson at the tip (10 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-02 and -04, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers."
       }
     },
     {
@@ -8792,27 +8833,32 @@
         {
           "ref": "D-R4-406-01",
           "owner": 406,
-          "note": "the faintest-star step still asks the student to subtract two printed limits (T1 open item); the validators’ feedback messages are English in both languages."
+          "note": "the faintest-star step still asks the student to subtract two printed limits (T1 open item)."
+        },
+        {
+          "ref": "D-R4-406-01",
+          "owner": 406,
+          "note": "the 45 and 30 percent thresholds of test-the-pairs are an open judgement: a pair at V = 21 for 48 s reads 45.8 percent, which the check calls read-limited, while the instrument says the sky limits it (sky 2,113 against read 2,001); and shares of 35, 40 and 50 percent are told that all three pairs are read-limited."
         }
       ],
       "questions": {
-        "Q1": "The student predicts which of four magnitude and exposure pairs are read-limited and tests three pairs of their own choosing in the ccd-snr instrument; the share of the noise squared that belongs to the read noise changes from pair to pair, which a paragraph could not show.",
-        "Q2": "The instrument opens at a magnitude and exposure none of the listed pairs uses; the step names the three controls and the Read noise’s share row, and says to choose pairs that can show where the answer changes.",
-        "Q3": "The scene is quiet and the panel carries the numbers; the instrument rows, the steps and the Spanish agree on read-limited meaning the read noise squared is the largest term.",
-        "Q4": "The student decides which pairs to test (advanced) and the target and the sky for the exposure (core); three pairs on one side fail with an authored message, and so do repeated pairs.",
-        "Q5": "Advanced is one cross-regime prediction, the test of three pairs, the inference of what decided it, the gain of 0.96 magnitude against the square-root law’s 0.75, and the crossover as a check; the share and exposure steps ask for inference, not arithmetic on printed numbers."
+        "Q1": "Yes: at the core the student predicts what four times the exposure does to the signal-to-noise of a V = 15 star and reads it (a ratio of 2.10, a little above two), then reads a faint star where four times the exposure gives three times the signal-to-noise; at the advanced depth the student predicts which of four magnitude and exposure pairs are read-limited and tests three pairs of their own choosing in the ccd-snr instrument; the share of the noise squared that belongs to the read noise changes from pair to pair, which a paragraph could not show.",
+        "Q2": "The instrument opens at a magnitude and exposure none of the listed pairs uses (V = 13, 30 s); test-the-pairs names the magnitude, the exposure, the 3 pixel aperture and the dark site, and the Read noise’s share row, and says to choose pairs that can show where the answer changes.",
+        "Q3": "The scene is quiet and the panel carries the numbers; the instrument rows, the steps and the Spanish agree on read-limited meaning the read noise squared is the largest term. The exception is test-the-pairs, whose check calls a pair read-limited at a share of 45 percent or more rather than when the read noise squared is the largest term (found in review, not fixed: see open items).",
+        "Q4": "The student decides which pairs to test (advanced); in the core steps the magnitude, exposure, target and sky are named by the step, and the student sets them and reads the result; three pairs on one side fail with an authored message, and so do repeated pairs and, since #1041, a share at or below 0 or at or above 100 percent.",
+        "Q5": "Advanced is one cross-regime prediction, the test of three pairs, the inference of what decided it, the gain of 0.96 magnitude against the square-root law’s 0.75, the crossover as a check, and what-the-moon-costs, a ratio of two exposures (3.05); quantitative is only-the-stars-photons (the square root of the printed electrons, 183) and two choices about the read noise. The share steps ask for inference; only-the-stars-photons, what-the-moon-costs and read-noise-crossover are arithmetic on numbers the step or the instrument prints."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "HOLDS: the instrument opens at a neutral setting (the cross-regime steps at V = 13 and 30 s, the exposure step at a dark site with a target of 50); no step is answered by the opening state.",
-        "L3": "HOLDS: the explanation of the cross-regime prediction is held until the step that settles it, and no earlier body names which pairs are read-limited; why-more-than-double no longer says which term limits.",
-        "L4": "HOLDS: the hint of what-limits-the-bright-star says to compare the four terms and gives no value; no misconception text prints a term’s value.",
-        "L5": "HOLDS: the instrument table prints terms and shares as a calculator does; no accessible description states which pairs are read-limited."
+        "L2": "PARTIAL: the instrument opens at a neutral setting where the step asks the student to set it (the cross-regime steps at V = 13 and 30 s, the exposure step at a dark site with a target of 50); the core read steps one-star-one-minute, four-times-longer, a-faint-star and faintest-star open at the setting they name, so a reading they ask for is on the panel when the step opens (found in review, not fixed).",
+        "L3": "PARTIAL: the explanation of the cross-regime prediction is held until the step that settles it, and no earlier body names which pairs are read-limited; why-more-than-double no longer says which term limits, but the check message of a-faint-star, shown after the reading and before it, still says the read noise dominates and the signal-to-noise then grows nearly as fast as the exposure (found in review, not fixed).",
+        "L4": "PARTIAL: the hint of what-limits-the-bright-star says to compare the four terms and gives no value; no misconception text prints a term’s value; but the check message of one-star-one-minute, shown just before that step, says the star’s own photons are most of the noise (found in review, not fixed).",
+        "L5": "HOLDS: the instrument’s readout table prints terms and shares as a calculator does, and since #1007 its plot has a data table of the signal-to-noise against exposure; no accessible description states which pairs are read-limited."
       },
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Six steps were retired. the-square-root-promise became the prediction which-pairs-are-read-limited (\"Which of the four pairs are read-limited?\": V = 15 for 60 s, V = 17 for 10 s, V = 19 for 10 s, V = 19 for 300 s; its explanation is held until what-sets-the-regime). budget-bright-dark, budget-faint-short and budget-faint-moon became one measuring step, test-the-pairs: the student sets three pairs and takes the read noise's share from a new instrument row, with messages for repeated pairs and for pairs all on one side. what-sets-the-regime asks what decided it and gain-against-the-law asks why 0.96 magnitude exceeds 0.75; the two share steps became the choices the-read-noise-role-bright and -faint. The new steps open at V = 13 and 30 s, and exposure-for-the-target opens at a dark site with a target of 50. what-limits-the-bright-star and why-more-than-double no longer say which term is largest. The one-Sun stage is removed; the Spanish follows.",
+      "reason": "Six steps were retired. the-square-root-promise became the prediction which-pairs-are-read-limited (\"Which of the four pairs are read-limited?\": V = 15 for 60 s, V = 17 for 10 s, V = 19 for 10 s, V = 19 for 300 s; its explanation is held until what-sets-the-regime). budget-bright-dark, budget-faint-short and budget-faint-moon became one measuring step, test-the-pairs: the student sets three pairs and takes the read noise's share from a new instrument row, with messages for repeated pairs, for pairs all on one side and, since #1041, for a share at or below 0 or at or above 100 percent. what-sets-the-regime asks what decided it and gain-against-the-law asks why 0.96 magnitude exceeds 0.75; the two share steps became the choices the-read-noise-role-bright and -faint. The new steps open at V = 13 and 30 s, and exposure-for-the-target opens at a dark site with a target of 50. what-limits-the-bright-star and why-more-than-double no longer say which term is largest. The one-Sun stage is removed; the Spanish follows, with a Spanish catalogue of the check messages of the core and of the deeper steps (#945; #1041 added the key for the new message). Walk: NOT VERIFIED; D-R4-406-01 records a browser walk of the prediction and the test at 1366x800 and 375x812 in English and Spanish, and #1041 changed test-the-pairs after that record.",
       "step_revisions": [
         {
           "sid": "the-square-root-promise",
@@ -8834,6 +8880,34 @@
         {
           "sid": "the-read-noise-share-faint",
           "change": "RETIRED to the-read-noise-role-faint: the regime and why, not the printed share."
+        },
+        {
+          "sid": "what-limits-the-bright-star",
+          "change": "REWORDED: the body asks the student to compare the four terms in the table; the hint says to compare the four terms and gives no value, and the misconception texts no longer print a term’s value."
+        },
+        {
+          "sid": "why-more-than-double",
+          "change": "REWORDED: the body no longer says the table shows the read noise limiting the star at 10 seconds; it asks the student to look at what each of the four noise terms does between 10 and 40 seconds."
+        },
+        {
+          "sid": "exposure-for-the-target",
+          "change": "Set-up changed: it opens at a dark site and a target of 50 (tool.start), and the two exposures are taken from the instrument’s Exposure for the target row, which gained the id needed."
+        },
+        {
+          "sid": "test-the-pairs",
+          "change": "Since #1041 a share at or below 0 or at or above 100 percent is refused with its own message (with its Spanish key)."
+        },
+        {
+          "sid": "what-sets-the-regime",
+          "change": "INSERTED (advanced): the reveal of which-pairs-are-read-limited, with the student’s three shares as evidence and one compare sentence; a choice with two authored misconceptions."
+        },
+        {
+          "sid": "gain-against-the-law",
+          "change": "INSERTED (advanced): a choice on why the instrument’s 0.96 magnitude exceeds the square-root law’s 0.75."
+        },
+        {
+          "sid": "read-noise-crossover",
+          "change": "REWORDED: the body opens from the student’s own pairs and names the step a check on the crossover they bracketed; the answer 42.4 seconds is unchanged."
         }
       ],
       "walk": "NOT VERIFIED",
@@ -8841,7 +8915,7 @@
       "hash": "fcd54daa94bba608679a3d838b5fafbed1a04cc65832d5a7e2136b39a48fa16f",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps and git diff v3.0..v4 of its four files, and the SNR instrument hunks of detectorWidgets.js; Q and leak cells skimmed."
+        "note": "Read #945 #1007 #1041 #1050 and v3.0..HEAD for both lesson files and both Spanish catalogues, detectorWidgets.js (readout run in Node for every pair), record, register D-R4-406-01. Fixed Q1-Q5, L2-L5 (message and opening-state leaks), reason, missing step revisions, a stale open item."
       }
     },
     {
@@ -12312,8 +12386,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "CHANGED (392): the largest-term row carries the id big and a plain-digit text, so that its size is taken by button; the rim control opens at 5 percent.",
-        "L3": "HOLDS (392): the option that said the rim is the fraction the reader sets is now 'the rim, a weathered ridge with no sharp edge', and the hint that suggested the rim is a neutral comparison of the four terms.",
+        "L2": "CHANGED (392): the largest-term row carries the id big and a plain-digit text, so that its size is taken by button; the rim control opens at 5 percent. DOES NOT HOLD for the other steps (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): a-circle-and-a-scale and read-the-diameter, the steps before the held largest-term-predict, show the four terms and the row The largest term (where the rim is) on the panel. the-correction opens with the correction off, and the row The view's correction prints the uncorrected diameter (101.1 km) whatever the setting. The deeper a-small-circle, coin-toss and against-the-catalog open on the state they ask for, with their numbers on the panel.",
+        "L3": "HOLDS (392): the option that said the rim is the fraction the reader sets is now 'the rim, a weathered ridge with no sharp edge', and the hint that suggested the rim is a neutral comparison of the four terms. DOES NOT HOLD for the panel: the largest term is on screen before largest-term-predict (see L2).",
         "L4": "HOLDS (392): the-budget-by-setting no longer reads back the 5 percent the student set; the largest-term answer depends on the setting.",
         "L5": "UNCHANGED (392): no readout row text was edited."
       },
@@ -12349,7 +12423,7 @@
       "hash": "c4cb6cf0a2590b9c60e8f957029d847d109223c3ab777d59dd4899d58ad663bc",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson's core, deeper and Spanish steps at the tip, the v3.0 to v4 diff of them, the crater instrument's diff and the instructor notes; Q1-Q5 and leak cells read once."
+        "note": "Read the lesson at the tip (8 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-03 and -04, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers."
       }
     },
     {
@@ -13889,8 +13963,8 @@
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "UNCHANGED (392): no instrument state was edited.",
-        "L3": "HOLDS (392): two-surfaces no longer says that more craters per area means older, and the hint of the prediction no longer gives the lava rationale; the principle is stated in the reveal sentence beside the student's own densities.",
+        "L2": "UNCHANGED (392): no instrument state was edited. DOES NOT HOLD (found in review at the tip, from the step definitions and the instrument's readout at each step's opening state; not run in a browser): count-the-moon, per-area, ratio-moon and mars-pair open on the state the step asks the student to set, so every number they ask for is already on the panel, and so is every number of the deeper harder-craters, the-flip and no-craters-at-all. two-surfaces, the step before the held prediction, opens on the Moon at 30 km with both densities, the ratio and the verdict on the panel.",
+        "L3": "HOLDS (392): two-surfaces no longer says that more craters per area means older, and the hint of the prediction no longer gives the lava rationale; the principle is stated in the reveal sentence beside the student's own densities. DOES NOT HOLD for the panel: the row that says what the interval says reads that the highland has the higher density, on screen at two-surfaces before which-is-older-predict (see L2).",
         "L4": "HOLDS (392): reading-the-interval and fewer-craters ask first; the ratio, the interval and the verdict are in the because.",
         "L5": "UNCHANGED (392): no readout row was edited; the instructor flow lines name the reveal."
       },
@@ -13928,7 +14002,7 @@
       "hash": "2b70cee2741a0bf9eabf6398a3ad95a3ab03cfc5797826ce753c2e74811baec1",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson's core, deeper and Spanish steps at the tip, the v3.0 to v4 diff of them, the crater instrument's diff and the instructor notes; Q1-Q5 and leak cells read once."
+        "note": "Read the lesson at the tip (10 core and 4 deeper steps; English, Spanish, instructor text) against #839 and #939, the instrument's readout at each opening state, D-R4-392-01, and #1041, #1049, #1050 in the shared files (other lessons only). No sentence was false; L2 and L3 now record that the panel shows answers."
       }
     },
     {
