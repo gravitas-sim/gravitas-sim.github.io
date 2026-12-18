@@ -12,32 +12,6 @@ const LEAVITT = (values = {}) => ({ id: 'leavitt-law', values });
 
 export default {
   id: 'the-first-rung',
-  retired: {
-    'from-modulus-to-distance': {
-      to: 'the-clouds-distance',
-      release: '3.1',
-      was: {
-        en: 'Use NGC 4258’s distance modulus of 29.403 to work out its distance in megaparsecs and check the instrument’s figure.',
-        es: 'Usar el módulo de distancia de NGC 4258, 29,403, para calcular su distancia en megaparsecs y comprobar la cifra del instrumento.',
-      },
-    },
-    'the-error-in-percent': {
-      to: 'from-the-rung-to-the-hubble-constant',
-      release: '3.1',
-      was: {
-        en: 'Take NGC 4258’s total error of 0.051 magnitudes and give the distance’s error in percent.',
-        es: 'Tomar el error total de NGC 4258, 0,051 magnitudes, y dar el error de la distancia en porcentaje.',
-      },
-    },
-    'ten-hosts': {
-      to: 'the-ten-host-mean',
-      release: '3.1',
-      was: {
-        en: 'For ten galaxies like NGC 4258 calibrated on the same Cloud, divide the host term by √10, keep the calibration and the Cloud’s distance as they are, and add the three in quadrature to find the error of the mean modulus.',
-        es: 'Para diez galaxias como NGC 4258 calibradas con la misma Nube, dividir el término del anfitrión por √10, dejar la calibración y la distancia de la Nube como están y sumar los tres en cuadratura para hallar el error del módulo medio.',
-      },
-    },
-  },
   steps: [
     {
       sid: 'the-clouds-distance',
