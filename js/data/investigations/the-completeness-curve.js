@@ -233,7 +233,7 @@ const THE_COMPLETENESS_CURVE = {
           return {
             level: 'ok',
             message:
-              'Three stars stand for the whole bin, and the corrected value, 0.78, comes with an error of 0.46: it says almost nothing. A correction can put a fraction back, but only if some stars of that kind were counted.',
+              'Three stars stand for the whole bin, and the corrected value, 0.77, comes with an error of 0.46: it says almost nothing. A correction can put a fraction back, but only if some stars of that kind were counted.',
           };
         }
         return {

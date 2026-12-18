@@ -168,9 +168,10 @@ const INSIDE_A_STAR = {
       sid: 'half-the-mass',
       type: 'measure',
       title: 'Where the mass is',
-      body: `The dot on the gray curve marks the radius that holds half of the
-             star’s mass. Read it, as a fraction of the star’s radius, and
-             read how many times denser the center is than the average.`,
+      body: `With <em>n</em> = 3, one solar mass and one solar radius, the dot on the
+             gray curve marks the radius that holds half of the star’s mass. Read
+             it, as a fraction of the star’s radius, and read how many times denser
+             the center is than the average.`,
       fields: [
         {
           id: 'half',
@@ -202,7 +203,7 @@ const INSIDE_A_STAR = {
         return {
           level: 'error',
           message:
-            'Keep n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”.',
+            'Set n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”.',
         };
       },
       tool: PT(SUN, { start: { n: 1.5, logM: 0, logR: 0 } }),

@@ -58,8 +58,8 @@ export const TEACH_LEDGER = {
     decision: true,
     guidance: {
       quantitative: [
-        'Students judge how far an interior sits from the heating maximum and how wide the band of acceptable Q is at fixed k2.',
-        'Los estudiantes juzgan a qué distancia está un interior del máximo de calentamiento y qué ancho tiene la banda de Q aceptables con k2 fijo.',
+        "Students divide the model's largest k2/Q by the one the heat needs, and compare the k2/Q that fits across the observed range.",
+        'Los estudiantes dividen el mayor k2/Q del modelo entre el que necesita el calor, y comparan el k2/Q que ajusta en el rango observado.',
       ],
       advanced: [
         'Students name an observation that could separate the two interiors, and what the formula leaves out.',

@@ -21,7 +21,7 @@ export default {
       options: ['hidrógeno', 'calcio', 'sodio', 'hierro'],
       misconceptions: [
         {
-          say: 'La línea más profunda del calcio está en 3.934 Å, en el violeta. Compara cada longitud de onda de la lista con el nombre que tiene al lado.',
+          say: 'La línea más profunda del calcio está en 3.935 Å, en el violeta. Compara cada longitud de onda de la lista con el nombre que tiene al lado.',
         },
       ],
       hints: [

@@ -2,7 +2,7 @@
 // The Expanding Universe, deeper (Prompt 91)
 // -----------------------------------------------------------------------------
 // The same instrument. Quantitative: the Hubble time from a slope, what the slope's
-// error does to it, and a velocity at a distance neither sample reached. Advanced: a
+// error does to it, and a velocity at a distance beyond Hubble’s table. Advanced: a
 // slope's error as a share of the slope, how many of those errors separate the near
 // sample from the far one, and whether that number is credible when the samples
 // overlap.
