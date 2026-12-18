@@ -58,8 +58,9 @@ const WHY_THE_BRIGHT_ONES_WIN = {
              (Malmquist, 1920 and 1936): in a magnitude-limited sample, the
              average star is brighter than the average star there is. Read it
              as magnitudes; a larger number means the counted stars are
-             brighter by that much.`,
-      tool: MM({ limit: 16, lf: 0, snr: 5 }),
+             brighter by that much. The panel shows it for each shell once you have
+             made the prediction that comes next.`,
+      tool: MMH({ limit: 16, lf: 0, snr: 5 }),
     },
     {
       sid: 'predict-the-shells',
