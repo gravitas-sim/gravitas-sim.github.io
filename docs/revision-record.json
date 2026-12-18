@@ -3765,7 +3765,13 @@
       "added": [],
       "removed": [],
       "reworded": [],
-      "setupChanged": [],
+      "setupChanged": [
+        {
+          "id": "the-problem",
+          "title": "A spacecraft, a station, and no fuel to waste",
+          "kind": "read"
+        }
+      ],
       "movedInto": [],
       "activities": []
     },

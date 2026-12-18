@@ -39,7 +39,7 @@ Each scene below is built in Node at both tiers from the same seed. The builder 
 | keplers-2nd-law | orbital-energy | energy-lab | - | 1 star, 2 planet (3) | 1 star, 2 planet (3) | no | identical |
 | lagrange-point-lab | lagrange-points | lagrange | - | 2 star, 1 planet (3) | 2 star, 1 planet (3) | no | identical |
 | milky-way-rotation | missing-mass | missing-mass | - | 91 star (91) | 91 star (91) | no | identical |
-| orbital-transfer-lab | hohmann-transfer | transfer | - | 1 star, 2 planet (3) | 1 star, 2 planet (3) | no | identical |
+| orbital-transfer-lab | hohmann-transfer | transfer | sim_speed=60 | 1 star, 2 planet (3) | 1 star, 2 planet (3) | no | identical |
 | pluto-and-neptune | when-orbits-lock | resonance-lab | - | 1 star, 3 planet (4) | 1 star, 3 planet (4) | no | identical |
 | retrograde-mars | retrograde-motion | retrograde-lab | - | 1 star, 2 planet (3) | 1 star, 2 planet (3) | no | identical |
 | ring-gap | why-rings | ring-gap | - | 2 planet, 1 giant, 200 asteroid (203) | 2 planet, 1 giant, 200 asteroid (203) | no | identical |
