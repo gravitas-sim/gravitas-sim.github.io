@@ -2194,9 +2194,9 @@
       "questions": {
         "Q1": "The student estimates the air’s cost with the plot withheld, then reads the slope of a synthetic night of standards, and finds what a narrow airmass range, a cited coefficient and too few standards do to the calibration; a paragraph could not show a night that cannot fix the extinction.",
         "Q2": "Each measuring step names the night, the row and the control; the estimate step says the plot is not shown on it and that the next step measures the cost.",
-        "Q3": "The plot, the rows and the prose name the same quantities (magnitudes per airmass, zero point at airmass 1, color term) and say the extinction is the atmosphere’s, not the dust between the stars.",
+        "Q3": "The plot, the rows and the prose name the same quantities (magnitudes per airmass, zero point at airmass 1, color term) and say the extinction is the atmosphere’s, not the dust between the stars. At the quantitative depth the zero point outside the atmosphere is Z1 plus k in the body, in the computed field and in the check (the kernel’s Z0 = Z1 + k, js/kernels/detector/photcal.js, whose own comment and variance agree), and the panel’s equation Z1 − k (X − 1) is a different statement about the airmass, so the two do not conflict.",
         "Q4": "Which night of standards to use for the extinction, and the smallest number of standards the student trusts, judged against the target’s uncertainty the tool reports (a stated bar of 0.02 magnitudes); both can be made badly.",
-        "Q5": "Quantitative keeps the zero point, the calibration, the refusals and the narrow night; advanced keeps color-dependent extinction and the cost of the bigger model."
+        "Q5": "Quantitative keeps the zero point (Z1 24.803, and 25.016 with 0.005 outside the atmosphere as Z1 plus k, computed from the student’s two readings), the calibration, the refusals and the narrow night; advanced keeps color-dependent extinction and the cost of the bigger model."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral in either language.",
@@ -2208,7 +2208,7 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "The lesson's steps are in photometric-calibration-sequence.js. low-in-the-sky-predict became low-in-the-sky-estimate: the student commits a number of magnitudes for airmass 2.4 against overhead with no plot shown, held until why-fainter, which sets it beside the bouguer readings. narrow-night became narrow-and-clear-night (take the clear night's uncertainty of k as a reading), a new choice which-night-fixes-k follows it, and how-few-standards became how-few-would-you-trust (choose a number of standards against a 0.02 magnitude bar). the-zero-point now computes Z1 + k and its message gives 25.016 outside the atmosphere with 0.005, where it gave 24.590 from Z1 minus k; the kernel (photcal.js, version 1.0.1) was corrected to Z0 = Z1 + k and its variance. why-fainter and not-the-dust no longer repeat the 0.21 value. The one-Sun stage is removed; the Spanish follows, including \"Z1 más k\".",
+      "reason": "The lesson's steps are in photometric-calibration-sequence.js. low-in-the-sky-predict became low-in-the-sky-estimate: the student commits a number of magnitudes for airmass 2.4 against overhead with no plot shown, held until why-fainter, which sets it beside the bouguer readings. narrow-night became narrow-and-clear-night (take the clear night's uncertainty of k as a reading), a new choice which-night-fixes-k follows it, and how-few-standards became how-few-would-you-trust (choose a number of standards against a 0.02 magnitude bar). the-zero-point now computes Z1 + k and its message gives 25.016 outside the atmosphere with 0.005, where it gave 24.590 from Z1 minus k; the kernel (photcal.js, version 1.0.1) was corrected to Z0 = Z1 + k and its variance. why-fainter and not-the-dust no longer repeat the 0.21 value. The one-Sun stage is removed; the Spanish follows, including \"Z1 más k\". Re-read at v4 8db4b001e against the step definitions, the kernel’s zero-point comment and variance, the Spanish message bundle and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1041 changed this lesson (the-zero-point; the reason above already gave its figures). Q3, Q5 and the step revision added; the other cells were read against the steps and need no change. The walk column stays NOT VERIFIED and no walk is claimed over the changed step.",
       "step_revisions": [
         {
           "sid": "low-in-the-sky-predict",
@@ -2229,6 +2229,10 @@
         {
           "sid": "why-fainter",
           "change": "REWORDED in place (same task and answer): names the student’s readings as evidence beside the estimate; the because text no longer repeats the extinction value."
+        },
+        {
+          "sid": "the-zero-point",
+          "change": "CORRECTED (#1041): the body said the instrument gives the zero point outside the atmosphere as Z1 minus k and the computed field was Z1 − k, so the check printed 24.590; the body now says Z1 plus k, the field computes Z1 + k and the check gives 25.016 with an uncertainty of 0.005 and says it is an extrapolation, no star having been seen there (English and Spanish, and the Library overview’s figure). The readings asked for (Z1 and k) and their tolerances are unchanged; the answer that changed is the derived field. The same id keeps a task whose derived answer changed, which the lesson’s review should know."
         }
       ],
       "walk": "NOT VERIFIED",
@@ -2236,7 +2240,7 @@
       "hash": "40c8865e9b7a9e9c7950855941e7db485d5642da4252e3b9aabde61d1bf12644",
       "reread": {
         "date": "2026-12-18",
-        "note": "read the lesson steps, git diff v3.0..v4 of the shared sequence and the photcal.js hunk for the reason text; Q and leak cells skimmed."
+        "note": "Read the lesson at v4 8db4b001e (photometric-calibration-sequence.js, the kernel zero-point comment and variance, the Spanish message bundle) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1041 changed it, correcting the-zero-point from Z1 minus k (24.590) to Z1 plus k (25.016 with 0.005, an extrapolation), which the kernel agrees with; the reason already said so, so Q3, Q5 and a step revision are added; the other cells were checked against the steps and hold; walk stays NOT VERIFIED."
       }
     },
     {
