@@ -334,12 +334,15 @@ test.describe('the Settings row', () => {
       }) => {
         await page.setViewportSize({ width: size.width, height: size.height });
         await open(page, '/', locale);
-        const bodies = () =>
-          page.evaluate(async () => {
-            const { captureShareState } = await import('/js/world.js');
-            return captureShareState({ kind: 'full' }).b?.length ?? 0;
-          });
-        const before = await bodies();
+        // The page says in its own words that Apply did not rebuild the world
+        // (a rebuild never says it). A count of bodies would not do: the
+        // world runs on, and a merger or an escape changes the count.
+        await page.evaluate(() => {
+          window.__applied = [];
+          window.addEventListener('gravitasSettingsApplied', e =>
+            window.__applied.push(e.detail.rebuilt)
+          );
+        });
         if (size.width < 800) await page.locator('#mobileMenuToggle').click();
         await page.locator('#settingsBtn').click();
         const select = page.getByRole('combobox', { name: ROW[locale] });
@@ -361,7 +364,7 @@ test.describe('the Settings row', () => {
         expect(await stored(page)).toBe('schematic');
         expect(await styleNow(page)).toBe('schematic');
         // The world was not rebuilt by it.
-        expect(await bodies()).toBe(before);
+        expect(await page.evaluate(() => window.__applied)).toEqual([false]);
       });
 });
 
