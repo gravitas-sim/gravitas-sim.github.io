@@ -15065,7 +15065,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is only a marker, about 800,000 times its horizon (8.1e5), so the horizon is read from the readout, not the picture. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is a marker about 800,000 times its horizon (8.1e5), so the horizon is read from the readout; the card text was cut to 495 characters (English) and 496 (Spanish), the card limit being 500. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
