@@ -345,7 +345,7 @@ export const STELLAR_ASTROPHYSICS = {
           objectives: ['distance'],
           needs: ['leavitts-law'],
           pin: {
-            fp: '94df1734',
+            fp: '751b87a0',
             n: 9,
           },
         },

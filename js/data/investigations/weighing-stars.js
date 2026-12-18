@@ -74,6 +74,14 @@ const WEIGHING = {
         es: 'Para un par a 3 UA con un periodo de 3 años, escribir a y P, elevarlos al cubo y al cuadrado, y hallar la masa total.',
       },
     },
+    'which-measurement-limits-you': {
+      to: 'which-reading-limits-the-mass',
+      release: '3.1',
+      was: {
+        en: 'With a = 4.0 ± 0.1 AU and P = 4.0 ± 0.2 years, choose which contributes more to the uncertainty of the mass (the period).',
+        es: 'Con a = 4,0 ± 0,1 UA y P = 4,0 ± 0,2 años, elegir cuál aporta más a la incertidumbre de la masa (el periodo).',
+      },
+    },
   },
   objectives: [
     'Explain why both stars in a binary move, rather than one going round the other',

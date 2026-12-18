@@ -8,11 +8,11 @@
     ["steps.the-standard-error.fields.0.unit","px"],
     ["steps.the-standard-error.fields.1.unit","px"],
     ["steps.a-position-with-an-error-bar.unit","px"],
-    ["steps.marks-for-a-target.fields.0.unit",""],
-    ["steps.marks-for-a-target.fields.1.unit","px"],
     ["steps.marks-to-a-target.fields.0.unit","px"],
     ["steps.marks-to-a-target.fields.1.unit","px"],
     ["steps.marks-to-a-target.fields.2.unit",""],
+    ["steps.marks-for-a-target.fields.0.unit",""],
+    ["steps.marks-for-a-target.fields.1.unit","px"],
     ["steps.reveal-the-truth.fields.0.unit","px"],
     ["steps.reveal-the-truth.fields.1.unit",""],
     ["steps.a-blurrier-star.fields.0.unit","px"],
@@ -56,11 +56,11 @@
    "the-standard-error": {
     "validate": {"calls":232,"distinct":2,"digest":"a7b28f3dd4af9551","samples":[null,{"level":"error","message":"Read the rows “Standard error of x” and “Standard error of y” with 5 marks."}]}
    },
-   "marks-for-a-target": {
-    "validate": {"calls":232,"distinct":2,"digest":"819d0e5aeae1de3a","samples":[null,{"level":"error","message":"Divide the spread of one mark by the standard error you want, and square it. The frame allows 30 marks, so choose a count from 25 to 30 and set “How many marks” to it."}]}
-   },
    "marks-to-a-target": {
     "validate": {"calls":242,"distinct":2,"digest":"9581b1b584551677","samples":[null,{"level":"error","message":"Set “How many marks” to 20 and read “Standard error of x” first."}]}
+   },
+   "marks-for-a-target": {
+    "validate": {"calls":232,"distinct":2,"digest":"819d0e5aeae1de3a","samples":[null,{"level":"error","message":"Divide the spread of one mark by the standard error you want, and square it. The frame allows 30 marks, so choose a count from 25 to 30 and set “How many marks” to it."}]}
    },
    "reveal-the-truth": {
     "validate": {"calls":232,"distinct":2,"digest":"91124f8d58ee80a6","samples":[null,{"level":"error","message":"Show the truth, then read “Error of the mean in x” and “That error in standard errors”, with 5 marks and the sign shown."}]}

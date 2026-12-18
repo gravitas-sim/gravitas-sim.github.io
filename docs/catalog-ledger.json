@@ -354,11 +354,11 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #975 (e156385b0). Register D-R4-424-01 to -03. Readings are titled as readings, the 21 lesson items revised since 1.0.0 are re-pinned, the dataset items carry a task and a question (both languages) and the course is 1.1.0; no item names a retired lesson. D-R4-424-02 records the reading load for the maintainer, nothing changed. Sizes: D-R4-424-03. No walk is recorded for this course, so the walk is NOT RUN.",
+      "reason": "Merged in #975 (e156385b0). Register D-R4-424-01 to -03. Readings are titled as readings, the 21 lesson items revised since 1.0.0 are re-pinned, the dataset items carry a task and a question (both languages) and the course is 1.1.0; no item names a retired lesson. D-R4-424-02 records the reading load for the maintainer, nothing changed. Sizes: D-R4-424-03. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-turning-sky after its prediction step took a new id (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 975,
-      "hash": "4c751f00454530542b59ae5f14269d1144ecf17550ec3ad3ea95e5b92fafb241"
+      "hash": "bf548b72371b4f76ff2ac597d73db9b6a62f2cd757a3f74d8fca02e261f4e0ab"
     },
     {
       "id": "course:intro-astronomy",
@@ -434,11 +434,11 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01, -02 and -05. The six dataset items carry a task, a question and the title of the Observatory investigation that teaches it (outcome B of D-R4-425-01: no format change, a clickable link is the maintainer's to take), the readings are titled as readings, and the course moves 1.1.0 to 1.2.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01, -02 and -05. The six dataset items carry a task, a question and the title of the Observatory investigation that teaches it (outcome B of D-R4-425-01: no format change, a clickable link is the maintainer's to take), the readings are titled as readings, and the course moves 1.1.0 to 1.2.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-turning-sky after its prediction step took a new id (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "b2be86e3b92b4318f82a3617ebb0caf31f38e40df5126e5e47a6f965d5fd8d3b"
+      "hash": "a82d5b1d7d2b84b4d0ef421f2c633f6222d3572ef294ace388397b82f64b5c6f"
     },
     {
       "id": "course:solar-system-and-the-sun",
@@ -514,11 +514,11 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-02 and -05. Four items on retired ids leave (the survivors are already in the course), the readings are titled as readings and corrected where a note contradicted its course, and the course moves 1.0.0 to 2.0.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-02 and -05. Four items on retired ids leave (the survivors are already in the course), the readings are titled as readings and corrected where a note contradicted its course, and the course moves 1.0.0 to 2.0.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-first-rung after its prediction step took a new id (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "01d05796c8883f292900e35f9ac571db8ffa12ed559976eb87385e2c180a6f2e"
+      "hash": "ee3a473224e4d5a0326ee86a44789a1829453028ea709e0612d0fa34918a3c7a"
     },
     {
       "id": "course:upper-level-modules",
@@ -554,11 +554,11 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01 to -05. One item on a retired id leaves, one is re-pointed to a-universe-of-stars, the three dataset items carry a task and a question, the windows, budgets and libration note agrees with the unit beside it (D-R4-425-03), and the course moves 1.7.0 to 2.0.0. D-R4-425-04 records for the maintainer that the guides stay optional, nothing changed. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN.",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01 to -05. One item on a retired id leaves, one is re-pointed to a-universe-of-stars, the three dataset items carry a task and a question, the windows, budgets and libration note agrees with the unit beside it (D-R4-425-03), and the course moves 1.7.0 to 2.0.0. D-R4-425-04 records for the maintainer that the guides stay optional, nothing changed. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-first-rung and sampling-a-posterior after their prediction steps took new ids (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "2408c8605b0ef929535225879a3ab377c5b1bd05f94ceeb919f843836faadcaf"
+      "hash": "8c2160a731f0d966810537f36f6844a65998595bc8c74298d4541f49515ec530"
     },
     {
       "id": "experiment:binary-planet-lab",
@@ -809,7 +809,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a12f4c87b376a02fa5594b3a91682896cddc2c12e095f62fbd5a9e10595e83d2"
+      "hash": "88c2d5f11c13fbe7700a7ca4b0eac4ad099ceca183f7643e3bb3daafb9e40a8b"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -2294,7 +2294,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "dd8e828a64587b4deeef20677c9639c7406f87911be615353fe646464e3e04fc"
+      "hash": "1fd056750a0993b7082f218ba2222111efd8187a2407e0b4b7fd99862f3eed92"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3966,7 +3966,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "47fa238f4e2c63b908bc5fca28fe0bbac2ee663e487f6bd02d56fa95400bd4d6"
+      "hash": "319ed526b31c91e9f0116a553c1b82477e4fb35a73d11b0f0c5cad86a495eb6a"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -6067,7 +6067,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "597300870fcca21ef114d005e9ad06cbb5fb05b80ae149d2b5f2bbac899572ec",
+      "hash": "1fe8e4a9d323295b54b63e9160598b590d45701791bbc1c93fd5942ab55ddd81",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -8479,8 +8479,8 @@
           "change": "REWORDED: refers to the interval the student found, whichever a/R* they held; the because adds that the held a/R* moved the median by many half-widths while the width did not notice."
         },
         {
-          "sid": "refuse-a-short-run",
-          "change": "REWORDED: now a choice made before two runs about which step counts the notebook refuses, with new options and wrong-option messages, a/R* reset to 9.21 first, and the because carries the refusal limits generated for 1,000 to 5,000 steps."
+          "sid": "predict-which-runs-are-refused",
+          "change": "REVISED (was refuse-a-short-run, now retired to this id): the question moved from what one 1,000-step run does to which step counts the notebook refuses, tested with a refused and an accepted run; options 2 and 3 now state other claims, so a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "what-you-worked-out",
@@ -8489,7 +8489,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "60317abe92e64df861c730a2ba06b4b0d3c3f1dc0cfde5099d9c13a05f84684d"
+      "hash": "988e6c6c9ef4629392207644a43a1c6d169161fc9c5b309113c3b78f8ddd4b0f"
     },
     {
       "id": "investigation:scaling-the-main-sequence",
@@ -9324,8 +9324,8 @@
           "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at M101."
         },
         {
-          "sid": "predict-the-maser-check",
-          "change": "REWORDED: asks how far from the maser value, in units of the maser's own error, the Cepheid modulus will lie; the instrument opens on the Cloud, where no maser row shows."
+          "sid": "predict-the-maser-gap",
+          "change": "REVISED (was predict-the-maser-check, now retired to this id): the yardstick moved from the combined error of both measurements to the maser value's own error, so options 2 and 3 no longer map onto the old ones; a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "the-maser-check",
@@ -9382,7 +9382,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2ec79db02b338e37bd61bd4da584e4c49477ced96d5ba355262dace6f57fcca4"
+      "hash": "9fc54900cfddf12f6f13828e060803c08e659dad20576a6b518c606cde833ef4"
     },
     {
       "id": "investigation:the-gaps-in-the-belt",
@@ -10649,8 +10649,8 @@
           "change": "REVISED (was time-above-the-horizon, advanced): classify the eight stars at latitude 60 as always up, rising and setting, or never up, then infer the rule."
         },
         {
-          "sid": "predict-tomorrow",
-          "change": "REWORDED: 'four minutes' out of the options and the because; the prediction is now also about a second star or latitude."
+          "sid": "predict-tomorrow-on-two-stars",
+          "change": "REVISED (was predict-tomorrow, now retired to this id): the prediction is about two stars at two latitudes, and options 1 to 2 state different claims ('later' became 'earlier by an amount that depends on the star and the latitude'), so a saved answer under the old id is read as an earlier one."
         },
         {
           "sid": "why-four-minutes",
@@ -10663,7 +10663,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2086b5c56cdf7f438387549ea08d84e08282307e2d4204dbe7e29f9d26040426"
+      "hash": "f68a5cac358bcfe10c070d40118238d071dde2ae7091276f78b237b740a1445c"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -12118,7 +12118,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "91dfa85016962b111fe6ad3bc8875c91b97a520d51d08a8f003f3e436eb75dd9"
+      "hash": "e1a1afaa3723d68750b46e4975135c9ee4cd6db6f53ffc7c0b5444dbcc4c4fac"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -12351,7 +12351,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1a1f07208c5bef1f09337cdabd975d63825c4303a063546fb7b17f03c029bfab"
+      "hash": "bd6d25eae260cbf39157646f35511c1f1143fe8a4b4d6987f6ce3021e288c30f"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -12573,7 +12573,7 @@
       "step_revisions": [
         {
           "sid": "twenty-marks",
-          "change": "RETIRED to marks-to-a-target (REVISE: the task adds a target the student sets and the count that meets it; the typed factor is dropped)."
+          "change": "RETIRED to marks-to-a-target (REVISE: the task adds a target the student sets and the count that meets it; the typed factor is dropped). The retired map of the lesson now holds this id; before, no map did, and the two deeper ids below sat in a map nothing read, so they are moved to the lesson's own map. marks-for-a-target is laid after marks-to-a-target, so no deeper step comes before predict-more-marks."
         },
         {
           "sid": "how-many-marks-by-hand",
@@ -12606,11 +12606,15 @@
         {
           "sid": "a-blurrier-star",
           "change": "REWORD: Take reading; opens at the unblurred width."
+        },
+        {
+          "sid": "predict-the-marks",
+          "change": "REWORD: the hint no longer says 'the crosses' (one mark is shown) and the feedback for the mistakes option points at the five marks of the next step."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "21a45b30b3488eb51b4e2ae14ff2648aa1ffc78d55bd0809f4ce364ba2d67c15"
+      "hash": "262b4f3fe86f7741670c0f633347160048e6ff715548fbb3c757db479912fc6a"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -12706,7 +12710,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "677d62554fc8c47f41dd8dc37c14f1655df325d493a194e31f2a7f4267b2ee6d"
+      "hash": "88aac212f2af54dac339258e96c42b477b483ed9fff3971a1259bee8aa72c691"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -13204,7 +13208,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fb4755e3fbfb0d778d01c42686d3e6d40d8654dc7a8d8d568fa54cdc8d8c0cb8"
+      "hash": "975a8c557e1b2402159aa033f5f10bbc5c2c254a51d706d22cdc9def665a00f5"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -13625,7 +13629,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "553df6586dbb5dc18d0df7d566a9b6e445ca48c7a7badaf6ad93f2899fd6e9cb"
+      "hash": "28e5c225285499b5d57b7c122da36d03229731fb2524656098a608fe7de8d96e"
     },
     {
       "id": "investigation:who-gets-counted",
