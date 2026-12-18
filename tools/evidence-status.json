@@ -33,7 +33,18 @@
       "ACCESSIBILITY.md",
       "ACCESSIBILITY_CONFORMANCE.md",
       "library/library.json",
-      "library/README.md"
+      "library/README.md",
+      "paper.md",
+      "CITATION.cff",
+      ".zenodo.json",
+      "OFFLINE_AND_LOW_END.md",
+      "PHYSICS_VALIDATION.md",
+      "manual/facts.tex",
+      "manual/gravitas-user-manual.tex",
+      "manual/investigations.tex",
+      "manual/scenarios.tex",
+      "js/i18n/en.js",
+      "js/i18n/en.scenarioTry.js"
     ],
     "directories": [
       {
@@ -102,6 +113,10 @@
         {
           "file": "CHANGELOG.md",
           "text": "The scientific kernels have internal validation against cited references"
+        },
+        {
+          "file": "PHYSICS_VALIDATION.md",
+          "text": "- **The gravitational-wave inspiral.** Left unvalidated against general relativity by decision"
         }
       ]
     },
@@ -179,6 +194,10 @@
         {
           "file": "teaching/adopt/index.html",
           "text": "it makes no claim about what students gain from it."
+        },
+        {
+          "file": "paper.md",
+          "text": "of learning. No formal classroom deployment has taken place, no learning gains"
         }
       ]
     },
@@ -1854,15 +1873,15 @@
     {
       "id": "r4-sandbox-reference-cases",
       "claim": "The sandbox reproduces its stated reference cases within tolerances fixed before any run, independent of frame rate and camera.",
-      "scope": "the 61 sandbox scenarios and the reference cases Roadmap IV Prompt 445 fixes",
+      "scope": "six of the 61 sandbox scenarios (solar-system, keplers-2nd-law, binary-pair, gravity-assist-heliocentric, three-body-sensitivity-lab, tidal-disruption-event) and the one camera case in tests/fixtures/reference-cases/thresholds.json",
       "version": "4.0 candidate",
       "class": "V-internal",
-      "status": "UNKNOWN",
-      "method": "planned: reference cases and tolerances committed first, then headless runs at three frame rates; nothing run yet",
-      "evaluator": "none",
-      "artifact": "INTEGRATION.md",
-      "limitations": "Internal reference cases only; no external reviewer or published benchmark comparison is run.",
-      "date": "2026-11-13",
+      "status": "partial",
+      "method": "run: the cases and their bounds were committed first (thresholds.json, 2026-11-13, before the runner existed); tools/reference-cases.mjs then steps each scenario the way the page steps it, at 120, 60 and 30 frames a second and at the clamped step, and judges it against an exact Kepler solution or a fourth-order Runge-Kutta reference written in the runner. The committed record (tests/fixtures/reference-cases/record.json, rewritten 2026-12-01) holds 120 judged rows: 112 pass and 8 fail (the three-body energy case R4x and the tidal-disruption position case R5, each at all four steps). The bounds were not moved; tests/referenceCases.test.js holds the record and the bounds. The step study (reported, not judged) is recorded beside them.",
+      "evaluator": "the project's own runner (tools/reference-cases.mjs) and tests/referenceCases.test.js; no external reviewer",
+      "artifact": "tests/fixtures/reference-cases/record.json",
+      "limitations": "Internal reference cases only, on six scenarios and not on all 61; eight of the 120 judged rows fail and stay recorded as failing; no external reviewer and no published benchmark comparison is run.",
+      "date": "2026-12-18",
       "anchors": [
         {
           "file": "INTEGRATION.md",
@@ -1876,12 +1895,12 @@
       "scope": "the main sandbox workspace",
       "version": "4.0 candidate",
       "class": "S",
-      "status": "UNKNOWN",
-      "method": "planned: automated browser specs at desktop and phone width; nothing run yet",
-      "evaluator": "none",
-      "artifact": "INTEGRATION.md",
-      "limitations": "Emulation only; no real device and no observed student session.",
-      "date": "2026-11-13",
+      "status": "partial",
+      "method": "run: browser specs under e2e/ cover placing, editing, inspecting, measuring and recovering in the sandbox (bodyPlacement, bodyEdit, inspector, measure, sandboxMeasureKit, sandboxWorkspace, presetRecovery and others), by mouse and by keyboard, in the desktop projects (Chromium on every pull request; Firefox and WebKit weekly); an emulated phone project (Pixel 7 profile, 375 px) runs the touch and layout specs (mobile, responsiveLayout, twoActivationNavTouch) and the lesson walks, not the sandbox editing specs. The phone-width layout of Home, the lesson panel and the toast was also looked at by the author at 375x812 and 1366x800 in English and Spanish (register rows D-R4-PHONE-01 to 03); that look is not a recorded walk.",
+      "evaluator": "the project's own CI and the author's looks; no external reviewer",
+      "artifact": "playwright.config.js",
+      "limitations": "Emulation only: the phone profile is a Chromium emulation with a touch screen, not a real device; sandbox selecting, editing and saving by touch are not run in the phone project; no observed student session.",
+      "date": "2026-12-18",
       "anchors": [
         {
           "file": "INTEGRATION.md",
@@ -1895,12 +1914,12 @@
       "scope": "the 178 stamped pages and the surfaces inside the application",
       "version": "4.0 candidate",
       "class": "S",
-      "status": "UNKNOWN",
-      "method": "planned: surface ledger, matched before-and-after captures, the page-design criteria of the roadmap; nothing run yet",
-      "evaluator": "none",
-      "artifact": "INTEGRATION.md",
-      "limitations": "Automated and author-read captures only; no learner or instructor has used the redesigned pages.",
-      "date": "2026-11-13",
+      "status": "partial",
+      "method": "run: the surface ledger (docs/surface-ledger.json) holds 93 rows, each closed by its owner: 47 revised with before-and-after measures and the redesign landed, 33 reviewed clear, 9 deferred with the foundations landed and a reason, 4 not surfaces. tools/surface-measure.mjs recorded 232 rows over 58 states at 1366x800 and 375x812 in English and Spanish (docs/surface-measurements.json, commit 464601ab, 2026-12-18, one machine, Chromium); 8 of those rows report an error (a primary action covered or not rendered, on four surfaces in two languages). Pages and the menu button changed after that measurement and are not re-measured.",
+      "evaluator": "the project's own tools; no external reviewer",
+      "artifact": "docs/surface-ledger.json",
+      "limitations": "Not every family is redesigned: nine rows are deferred with foundations only. Automated captures and author reading only; the measurements predate later page changes; no learner or instructor has used the redesigned pages.",
+      "date": "2026-12-18",
       "anchors": [
         {
           "file": "INTEGRATION.md",

@@ -103,6 +103,17 @@ export async function loadAuthoringInputs() {
   } catch {
     /* a copy of the tools without the regions: the rows are not checked */
   }
+  // The small-body catalog is fetched by URL, which Node cannot do; from disk, so the belt instrument's rows exist to be checked.
+  try {
+    const belt = await import('../../js/smallBodiesWidgets.js');
+    belt.provideBelt(
+      JSON.parse(
+        await readFile('js/data/smallbodies/numbered-h13.json', 'utf8')
+      )
+    );
+  } catch {
+    /* a copy of the tools without the catalog: the rows are not checked */
+  }
   // The Sun instruments read their picture record from a file the page fetches; from disk, so their rows exist to be checked.
   try {
     const sun = await import('../../js/sunWidgets.js');

@@ -869,10 +869,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "85dc00dc4b7eda2fe1615dbc81506865f91bee4cdc4001e17741503e83d3e7da",
+      "hash": "d72ee6e39ce5953895d196a41480f3e0745c63b49694e9390112596a973c2eeb",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip against the PR that listed four faults; Read in a browser at desktop width in English (base and tip): a-nearer-star opened at 80 mas with the mass sum 7.33 on the panel and now opens at 100 mas; the Reference frame row no longer says the mass sum reads high; the feedback of the-mass-by-hand and eight-epochs no longer prints 9.08, 14.13 or 0.064; eight-epochs asks against 12 epochs. Corrected L1, L4, L5 and the reason; added four step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -1482,7 +1482,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2c8edb6539bd11d14a2e91014b84298e4f4b1aef645fce4b127590ba9b8dbd38"
+      "hash": "2c8edb6539bd11d14a2e91014b84298e4f4b1aef645fce4b127590ba9b8dbd38",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the diff of #945 (2b6b22abc) for js/data/investigations/es/architectures.js: a messages loader export added, six lines of wiring that load the shared imaging-sequence messages; no text, step, task or answer changed, so the row stands."
+      }
     },
     {
       "id": "investigation:bending-light",
@@ -2487,10 +2491,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "90ed22bd29d8f31a0167bb9a5f3e8f89066f6a54eaa14ad13f0413fc247f77c2",
+      "hash": "e57b3301e3fa78cca6d10eb825eb818dbdf57d0b5f97d98c12f1ead3b47cc016",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): count-both-highlands now shows 'Craters in the fit' alone (the index row with its interval printed at the lunar mare); the six steps that opened on the readings they ask for open on another region or diameter; the headless check still cannot see the crater lists (tools/lesson-standard.mjs). Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -3918,11 +3922,19 @@
         {
           "sid": "what-this-leaves-out",
           "change": "Reworded: the closing screen states the spacecraft’s mass as a millionth of the planet’s, about 10^22 kilograms."
+        },
+        {
+          "sid": "explain-the-sweep",
+          "change": "Reworded (optional step, both languages): a sentence added that points the student who wants to fly more passes, on either side of the planet, to Gravity Assist Lab on the Experiments page and gives the lab’s question (how much a probe’s speed depends on which side of a planet it passes, and how close); the task, the prompt and the rubric are unchanged."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": 765,
-      "hash": "b141224446bb4bd62c5efffe20c8076bcb0e941630371ea6365e666658064554"
+      "hash": "b141224446bb4bd62c5efffe20c8076bcb0e941630371ea6365e666658064554",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the diffs of #945 (Spanish loader export only) and #981 (the lab sentence in explain-the-sweep, js/data/investigations/gravity-assist.js:790 and es/gravity-assist.js:413); the sentence is now written into step_revisions; no task, answer or prompt changed."
+      }
     },
     {
       "id": "investigation:hohmann-transfer",
@@ -4247,10 +4259,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e514762283eecdaa1ef4d483633bff7afd8e80da04ac52b9b6003b51dad49952",
+      "hash": "dd277c911bdd48046cbddb04403acb4f9058cb8bf568fe339477f8b61c8533b6",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the shift panel printed 'Parallax the shift could hide, per 100 mas: 30 mas' beside the held prediction, and now withholds it with the label until the-shift; the-parallax-error-share says the panel prints the parallax over its uncertainty (39.5), of which the share is the reciprocal. Corrected the task rule item and a step revision; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -8321,7 +8333,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6cfaa368f0410350d9cb57e1ec605a24d1aa8b0d80c277130b338dba46ba8b44"
+      "hash": "6cfaa368f0410350d9cb57e1ec605a24d1aa8b0d80c277130b338dba46ba8b44",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the diff of #844 (dcd064dbd) for js/data/retiredInvestigations.js and retiredInvestigationWords.js: three more retired lessons were added to the shared files (reading-the-hr-diagram, a-stars-life-in-numbers, spectra-tell-temperature-and-gravity); the populations-i-and-ii entry and its words are unchanged, so this row stands."
+      }
     },
     {
       "id": "investigation:power-law-gravity",
@@ -11604,11 +11620,19 @@
         {
           "sid": "take-the-center-away",
           "change": "REWORDED: the same probe row label as three-points-three-pulls."
+        },
+        {
+          "sid": "the-extreme-case-running-live",
+          "change": "CORRECTED (both languages): the opening sentence named a supermassive hole with stars and planets falling past it; the Tidal Disruption Event scenario is one star on a plunging orbit and a 2,000 solar-mass (intermediate-mass) hole, with no planet (js/scenarios.js, the same figures as the scenario card). The task, the checklist and the readout are unchanged; the checklist's second item still speaks of bodies passing further out, which a one-star scene cannot show (left for the owner)."
         }
       ],
       "walk": "NOT RUN",
       "pr": 698,
-      "hash": "b07980ea5c4f9ee72f9eba5a2d3a3aed25f35b5799f349b2e178f8e7b3836766"
+      "hash": "79122759e0b25d1fd05d2c590bc6d72589360b977d0aa0dbea6a052068d78a50",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Re-read the opening sentence of the-extreme-case-running-live after it was reflowed to three lines so tides.js stays at its 1,500-line ceiling: the English now reads one star on a plunging orbit and a 2,000 solar-mass intermediate-mass hole with no planet, the Spanish says the same, and the scenario source (js/scenarios.js) agrees; no other step changed."
+      }
     },
     {
       "id": "investigation:tides-that-move-the-moon",
@@ -12934,10 +12958,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b8cd44d218480d96b6e6abd3c784c66b881a12ab3d3a821d73479d7727873727",
+      "hash": "9de1be7b46444f376a2999c15f6048f03288388247a1c251f3b2a0cd50beafe6",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the four term rows and the largest term printed at the first step and at read-the-diameter and are now withheld; the correction row printed the uncorrected diameter and the-correction opened with the correction off, and now opens with it on and prints the factor alone; the scale and view terms print 0.06 percent (the panel read 0.1). Deeper a-small-circle, coin-toss and against-the-catalog open away from their answers. Corrected L2 and L3; added three step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -13207,10 +13231,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5e0cd9f0fad0617e2ea1747e79428bee815cd98c9c5b69c9f94294c72d9a98da",
+      "hash": "6691777b08066094966eda603a708bfe40ee5c72594c7415a085353a6655acd1",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the biased-instrument prediction printed 'True value 10.00' and the five repeats with four of five missing the truth, and drew the truth line; the truth row, the line and the first five repeats are withheld on the introduction and the three predictions. upper-limit-coverage is keyed 95.5 (1911 of 2000 prints as 95.5; run in Node). The instrument note says the bars that miss are dashed once the count is shown (both languages). Corrected L4, L5 and the reason; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js: the instructor overview said an upper limit covers 95.6 percent at a true rate of 3.0; the lesson step upper-limit-coverage (measurement-claims.js:967, 978) and lines 1053 and 1677 say 95.5, so the overview now says 95.5; no student text, task or answer changed."
       }
     },
     {
@@ -13380,7 +13404,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "fb843aea547cc98d8137dc23598eb34d8050a12de857d23f345f6c24e6fce58f"
+      "hash": "fb843aea547cc98d8137dc23598eb34d8050a12de857d23f345f6c24e6fce58f",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the diff of #945 (2b6b22abc) for js/data/investigations/es/what-is-a-gravitational-wave.js: a messages loader export added, seven lines of wiring; no text, step, task or answer changed, so the row stands."
+      }
     },
     {
       "id": "investigation:what-is-a-measurement",
@@ -13498,10 +13526,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "55e21feb5a103adf9aab904c1c0a1061eb6e882a73fb68644bd5e692396d696b",
+      "hash": "a2c77625e8e473d042e73b3852d96ae4b1ec194f675a3f4056020a4e7b04375b",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; Read in a browser at desktop width in English: marks-to-a-target opens at five marks (standard error 0.36 px) and the-offset-pointer with no offset, five marks and the truth hidden. what-the-standard-error-leaves-out is unchanged on purpose (it asks what the reading just taken describes). Corrected L2; added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -13610,10 +13638,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3a9e41a84f0f3558691cf9cf68099571225e7645078173ad7e82b42089dc717c",
+      "hash": "d15fedbe90ef90a323010a74af3ae98d23df4e4be179e340ec66f3d045d2e251",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and imagingWidgets.js at the tip; Read in a browser at desktop width in English: the 'What is left out' row printed 'The list is of what stands out of the noise at this threshold, not of what is there' on a-field-of-stars and predict-the-list, ruling out two options; it now prints only its sentence about the width until how-many-sources; why-the-width has an answer for the option that says the width sets the brightness (English and Spanish). Corrected T5; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -14140,10 +14168,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1e331bb330de4d11fb0dd94fd8e2dae6ec83d2e7697891d4c95094217037e7cc",
+      "hash": "bf67b3d4a57366271a37c446fb395cdf46e0703700b8013b222b9029c118a8d6",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and claimWidgets.js at the tip; the trial-mass control runs from 0.5 in steps of 0.5 (so 0.695 cannot be set) and profileAt(0.695) is 6.67 (run in Node); the worked answer of the-99-percent-bound-by-hand now says 6.6 is 2.576 squared and the control's steps, in both languages. No panel or step of this lesson changed. Added a step revision. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -14593,10 +14621,10 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1fa4d0d4d42a9134efacd3ca85899e1a735e9be573f2a66334617c3e9f6d048e",
+      "hash": "1dadba1edf9edffb9b68e7828c195d527f4b016ae40d902b542288b01acda6d2",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the lesson files, the Spanish files and craterWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): two-surfaces printed both densities, the ratio 6.39 and the verdict before the held prediction and now withholds them; count-the-moon opens on Mars at 50 km; seven core and deeper steps open on another world or diameter; per-area and ratio-moon name the Moon at 30 km in both languages. Corrected L2 and L3; added two step revisions. Then, to hold the first-visit tier under its size ceiling, comment lines, the file-header paragraph about step ids and one-use helper constants were taken out or inlined in the shared lesson files and detectorWidgets.js, and the worked answer of the-99-percent-bound-by-hand was shortened (English and Spanish, same figures); read that diff: no panel, step, check, answer or tolerance changed. Last, the deeper crater helpers in depth/measurement-sequence.js were folded into one (and the starting states of its six deeper crater steps reduced to the fields that differ from the instrument's defaults) and gaia-sequence.js reuses its existing NO_CUT constant, to keep both modules within their line ceilings; read that diff: the same opening states, no step, text, check, answer or tolerance changed."
+        "note": "Read the diff of js/data/investigations/depth/measurement-sequence.js shared by nine lessons: one number in the instructor overview of what-does-plus-minus-claim changed from 95.6 to 95.5 percent; this lesson is not the one it describes and no step, answer or student text of it changed, so the row stands."
       }
     },
     {
@@ -15332,7 +15360,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "8131b70cec2844c14f23a2419c816123497941eeba9b3fa43c6b7b89207a3ebf"
+      "hash": "8131b70cec2844c14f23a2419c816123497941eeba9b3fa43c6b7b89207a3ebf",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the diff of #945 (2b6b22abc) for js/data/investigations/es/why-we-cannot-see-earth.js: the same messages loader export added to the Spanish shadow; no text, step, task or answer changed, so the row stands."
+      }
     },
     {
       "id": "sequence:galaxies-and-the-universe",
