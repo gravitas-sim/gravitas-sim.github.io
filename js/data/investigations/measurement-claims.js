@@ -110,8 +110,8 @@ export const WHAT_IS_A_MEASUREMENT = {
       to: 'marks-to-a-target',
       release: '3.1',
       was: {
-        en: 'Set the number of marks to 20, read the standard error of x, and work out how many times smaller it is than with five marks (0.36 pixel): 0.17 pixel, a factor of 2.06.',
-        es: 'Poner el número de marcas en 20, leer el error estándar de x y calcular cuántas veces menor es que con cinco marcas (0,36 píxeles): 0,17 píxeles, un factor de 2,06.',
+        en: 'Read the standard error of x at 20 marks (0.17 pixel) and how many times smaller it is than at five (0.36): a factor of 2.06.',
+        es: 'Leer el error estándar de x con 20 marcas (0,17 píxeles) y cuántas veces menor es que con cinco (0,36): un factor de 2,06.',
       },
     },
     'how-many-marks-by-hand': {
@@ -188,7 +188,7 @@ export const WHAT_IS_A_MEASUREMENT = {
         },
       ],
       hints: [
-        'Look at where the one cross sits on the blurred spot, and ask where a second careful mark would go.',
+        'Look at where the one cross sits on the blurred spot: where would a second careful mark go?',
       ],
       because:
         'Scattered a little. The star is a blur several pixels wide, so even a careful mark lands a little to one side or the other, and no single mark is the truth. The spread is a property of the marking. The next step measures it.',

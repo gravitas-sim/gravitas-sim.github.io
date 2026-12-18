@@ -38,7 +38,7 @@ export const WHAT_IS_A_MEASUREMENT = {
         },
       ],
       hints: [
-        'Mira dónde está la única cruz sobre la mancha borrosa y piensa dónde pondría una segunda marca cuidadosa.',
+        'Mira dónde está la única cruz sobre la mancha borrosa: ¿dónde pondría una segunda marca cuidadosa?',
       ],
       because:
         'Algo dispersas. La estrella es una mancha de varios píxeles de ancho, así que incluso una marca cuidadosa cae un poco a un lado u otro, y ninguna marca es la verdad. La dispersión es una propiedad del marcado. El paso siguiente la mide.',

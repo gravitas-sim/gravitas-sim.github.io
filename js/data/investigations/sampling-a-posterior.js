@@ -430,8 +430,8 @@ const SAMPLING_A_POSTERIOR = {
       to: 'predict-which-runs-are-refused',
       release: '3.1',
       was: {
-        en: 'Set the notebook’s steps to 1000, run it again and say what it does (it stops with an error and reports no interval, naming the convergence limit that failed).',
-        es: 'Poner los pasos del cuaderno en 1000, ejecutarlo de nuevo y decir qué hace (se detiene con un error y no da ningún intervalo, e indica el límite de convergencia que falló).',
+        en: 'Set the notebook’s steps to 1000, run it, and say what it does: it refuses and reports no interval.',
+        es: 'Poner los pasos del cuaderno en 1000, ejecutarlo y decir qué hace: se niega y no da intervalo.',
       },
     },
   },

@@ -44,8 +44,8 @@ const THE_FIRST_RUNG = {
       to: 'predict-the-maser-gap',
       release: '3.1',
       was: {
-        en: 'Predict whether the Cepheid distance modulus of NGC 4258 will agree with the maser one within the errors of both, differ by about two combined errors or by many (it agrees, within the combined error).',
-        es: 'Predecir si el módulo de distancia por cefeidas de NGC 4258 coincidirá con el de los máseres dentro de los errores de ambos, o diferirá en unos dos errores combinados o en muchos (coincide, dentro del error combinado).',
+        en: 'Predict whether the Cepheid and maser distance moduli of NGC 4258 agree within both errors (they do).',
+        es: 'Predecir si los módulos de distancia de NGC 4258 por cefeidas y por máseres coinciden dentro de ambos errores (coinciden).',
       },
     },
   },

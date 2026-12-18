@@ -3389,7 +3389,7 @@
           "from": "predict-tomorrow",
           "to": "predict-tomorrow-on-two-stars",
           "release": "3.1",
-          "was": "Predict whether the same star will rise at the same time, about four minutes earlier, about four minutes later or about an hour earlier tomorrow night (about four minutes earlier).",
+          "was": "Predict how much earlier or later the same star rises tomorrow night (about four minutes earlier).",
           "nowTitle": "Predict tomorrow night",
           "nowKind": "prediction"
         },
@@ -4206,7 +4206,7 @@
           "from": "which-measurement-limits-you",
           "to": "which-reading-limits-the-mass",
           "release": "3.1",
-          "was": "Given a = 4.0 ± 0.1 AU and P = 4.0 ± 0.2 years and a mass that goes as a³ / P², choose which of the two contributes more to the uncertainty of the mass (the period: 10 percent against 7.5 percent).",
+          "was": "With a = 4.0 ± 0.1 AU and P = 4.0 ± 0.2 years, choose which contributes more to the uncertainty of the mass (the period).",
           "nowTitle": "Which measurement limits you?",
           "nowKind": "measure"
         }
@@ -5404,7 +5404,7 @@
           "from": "refuse-a-short-run",
           "to": "predict-which-runs-are-refused",
           "release": "3.1",
-          "was": "Set the notebook’s steps to 1000, run it again and say what it does (it stops with an error and reports no interval, naming the convergence limit that failed).",
+          "was": "Set the notebook’s steps to 1000, run it, and say what it does: it refuses and reports no interval.",
           "nowTitle": "A run that is too short",
           "nowKind": "question"
         },
@@ -7080,7 +7080,7 @@
           "from": "predict-the-maser-check",
           "to": "predict-the-maser-gap",
           "release": "3.1",
-          "was": "Predict whether the Cepheid distance modulus of NGC 4258 will agree with the maser one within the errors of both, differ by about two combined errors or by many (it agrees, within the combined error).",
+          "was": "Predict whether the Cepheid and maser distance moduli of NGC 4258 agree within both errors (they do).",
           "nowTitle": "How far apart",
           "nowKind": "prediction"
         }
@@ -7481,7 +7481,7 @@
           "from": "twenty-marks",
           "to": "marks-to-a-target",
           "release": "3.1",
-          "was": "Set the number of marks to 20, read the standard error of x, and work out how many times smaller it is than with five marks (0.36 pixel): 0.17 pixel, a factor of 2.06.",
+          "was": "Read the standard error of x at 20 marks (0.17 pixel) and how many times smaller it is than at five (0.36): a factor of 2.06.",
           "nowTitle": "Twenty marks, then a target",
           "nowKind": "measure"
         }

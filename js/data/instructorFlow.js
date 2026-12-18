@@ -274,7 +274,7 @@ export default {
       {
         from: 'predict-which-runs-are-refused',
         to: 'predict-which-runs-are-refused',
-        text: 'A prediction of which step counts the notebook refuses, then a refused run and an accepted one, and what the refusal says.',
+        text: 'Which step counts are refused: a prediction, then a refused run and an accepted one.',
       },
       {
         from: 'what-you-worked-out',

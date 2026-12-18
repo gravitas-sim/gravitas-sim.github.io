@@ -51,8 +51,8 @@ const THE_TURNING_SKY = {
       to: 'predict-tomorrow-on-two-stars',
       release: '3.1',
       was: {
-        en: 'Predict whether the same star will rise at the same time, about four minutes earlier, about four minutes later or about an hour earlier tomorrow night (about four minutes earlier).',
-        es: 'Predecir si mañana por la noche la misma estrella saldrá a la misma hora, unos cuatro minutos antes, unos cuatro minutos después o una hora antes (unos cuatro minutos antes).',
+        en: 'Predict how much earlier or later the same star rises tomorrow night (about four minutes earlier).',
+        es: 'Predecir cuánto antes o después sale mañana por la noche la misma estrella (unos cuatro minutos antes).',
       },
     },
   },

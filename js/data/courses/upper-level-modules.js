@@ -901,7 +901,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['time'],
           needs: ['leavitts-law'],
           pin: {
-            fp: '94df1734',
+            fp: '751b87a0',
             n: 9,
           },
         },
@@ -1161,7 +1161,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['compute'],
           needs: ['refitting-a-transit'],
           pin: {
-            fp: 'b884d524',
+            fp: '75a219e5',
             n: 8,
           },
         },
