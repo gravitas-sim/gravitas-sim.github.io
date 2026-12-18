@@ -19,6 +19,14 @@
 // a pair of staged stars it does not drive would only look like part of it.
 const MS = (values = {}, more = {}) => ({ id: 'ms-scaling', values, ...more });
 const MASSIVE = { quantity: 0, opacity: 1, energy: 1, idx: 5 };
+/**
+ * Before the student has predicted whether the models follow the scaling: the exponents, their
+ * scatter and the model dots stay off the panel until `the-prediction`, the step that reads them.
+ */
+const MS_HELD = () =>
+  MS(MASSIVE, {
+    withhold: ['predicted', 'fitLow', 'rmsLow', 'fitHigh', 'rmsHigh', 'models'],
+  });
 
 /** The step this lesson replaced, with its successor and what it asked, in both languages. */
 const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
@@ -77,8 +85,9 @@ const SCALING_THE_MAIN_SEQUENCE = {
              \n\nThe instrument sets the prediction (lines) against the
              zero-age stars of the MIST models (dots, eight masses from 0.2 to
              40 times the Sun). Both are models: one is a scaling argument,
-             the other a full stellar-evolution calculation.`,
-      tool: MS(MASSIVE),
+             the other a full stellar-evolution calculation. The models are drawn
+             once you have made the prediction that comes next.`,
+      tool: MS_HELD(),
     },
     {
       sid: 'predict-the-slope',
@@ -106,7 +115,7 @@ const SCALING_THE_MAIN_SEQUENCE = {
       ],
       because:
         'Within ten percent of it: the scaling gives 3 and the fit over 2 to 40 solar masses gives 3.16, five percent above. The scatter of 0.14 dex about the line is the part the scaling does not capture. The next step reads both.',
-      tool: MS(MASSIVE),
+      tool: MS_HELD(),
     },
     {
       sid: 'the-prediction',
