@@ -48,7 +48,7 @@
         "requests": 135
       },
       "experiments": {
-        "kb": 1170.9,
+        "kb": 1172.0,
         "requests": 67
       },
       "observatory": {
@@ -68,11 +68,11 @@
         "requests": 10
       },
       "studio": {
-        "kb": 1042.6,
+        "kb": 1045.3,
         "requests": 55
       },
       "composer": {
-        "kb": 555.4,
+        "kb": 555.7,
         "requests": 32
       },
       "course-builder": {
@@ -80,7 +80,7 @@
         "requests": 50
       },
       "course-home": {
-        "kb": 335.5,
+        "kb": 337.9,
         "requests": 21
       },
       "lab3d": {
@@ -174,7 +174,7 @@
         "requests": 66
       },
       "experiments": {
-        "kb": 322.7,
+        "kb": 323.1,
         "requests": 4
       },
       "observatory": {
@@ -194,19 +194,19 @@
         "requests": 4
       },
       "studio": {
-        "kb": 236.5,
+        "kb": 238.0,
         "requests": 3
       },
       "composer": {
-        "kb": 300.3,
+        "kb": 300.5,
         "requests": 16
       },
       "course-builder": {
-        "kb": 752.8,
+        "kb": 754.0,
         "requests": 14
       },
       "course-home": {
-        "kb": 123.4,
+        "kb": 124.7,
         "requests": 4
       },
       "lab3d": {
