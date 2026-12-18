@@ -3826,7 +3826,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "4a66a9d617e5ead9f07d319448912cdc6684b782c136a7bdd2193f978b24c037"
+      "hash": "4a66a9d617e5ead9f07d319448912cdc6684b782c136a7bdd2193f978b24c037",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (27 core steps, retired map of second-burn-size and total-cost, Spanish shadow) against every cell, with the #1007 Spanish diff (the travesía checklist now arms the event watch, as the English step already did) and the #1050 diff (settings sim_speed 60 in the lab). The #1050 reason text on the setup pin matches the code; the open items (first-burn-size still prints 29.787 and 35.60 km/s) still hold. No cell was false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:how-far-and-how-sure",
@@ -5926,7 +5930,7 @@
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
         "L2": "FIXED (360): the prediction steps that opened on their phase (predict-protostar-power, predict-direction, predict-the-red-dwarf, predict-massive-lifetime, predict-core-and-envelope) open at the start of the track, paused, with no phase preselected; the new two-moment step names no phase; the measuring steps keep the phase they name. not-a-supernova still opens on the post-AGB phase, which the readout does not mark as an ending (checked in the browser).",
         "L3": "HOLDS (360): the Sun comparison and 56 solar luminosities (predict-protostar-power), the direction and the area argument (predict-direction, and the two sentences of core-in-envelope-out that stated them), and the 'it is not' of not-a-supernova are in the becauses, shown at each reveal; the detector finds no prediction stated earlier.",
-        "L4": "HOLDS (360): the 8.65 Myr tip of predict-massive-lifetime is in its because; no body or tip gives a result before the step that measures it; the validators speak only after a reading.",
+        "L4": "HOLDS (360): the 8.65 Myr tip of predict-massive-lifetime is in its because; no body or tip gives a result before the step that measures it; the validators speak only after a reading. One sentence is the exception: the body of compare-young-and-old says the star grows 'nearly three quarters as big again' before the two radii are read (a ratio, not a reading; 0.90 and 1.56 solar radii stay in the message after the reading).",
         "L5": "UNCHANGED (360): readout text was not edited; the added feedback shows only with the verdict or after an answer."
       },
       "task_rule_items": [
@@ -6023,11 +6027,19 @@
         {
           "sid": "the-turnoff-as-a-clock",
           "change": "ADDED as an advanced step (382), from A Star's Life in Numbers, id and answer unchanged; the panel is the evolution playback, the age is given in the step."
+        },
+        {
+          "sid": "compare-young-and-old",
+          "change": "REWORDED (#946): the message for an end radius that is not larger than the start now says the radius at the end should be the larger of the two and to check that each reading is in the right box; it said only 'The later one is larger. Check the order.'"
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "afd8491983a85e241e0d65c0993906623b961592020398f90cf050309cbd8202"
+      "hash": "afd8491983a85e241e0d65c0993906623b961592020398f90cf050309cbd8202",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (33 core steps, the two deeper steps, Spanish shadow) against every cell, with the #945 Spanish and #946 diffs and the instrument changes since (stellarEvolutionWidgets.js, stellarWidgets.js: table hooks, shared type size, remnant redraw); tests livesOfStarsMoments, hrEvolutionLessons and stellarCloseout pass. Added the #946 message correction of compare-young-and-old to the step revisions; L4 said no body gives a result before its step and now names the one sentence in compare-young-and-old that gives the growth ratio. Other cells hold. Browser walk not run."
+      }
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -6197,7 +6209,7 @@
         {
           "ref": "D-R4-358-06",
           "owner": 358,
-          "note": "Computed validate messages of the new fit-comparison, error-bar and outer-ratio steps are English only (line ceilings on the deferred catalogues)."
+          "note": "Computed validate messages of the new fit-comparison, error-bar and outer-ratio steps were English only (line ceilings on the deferred catalogues). Resolved in the Spanish lesson since #945: it loads messages/missing-mass.js (2 sentences) and messages/depth/missing-mass.js (7), and node tools/lesson-messages.mjs lists no unresolved sentence for either file; the register item stays for the maintainer to close."
         },
         {
           "ref": "D-R4-358-05",
@@ -6272,6 +6284,14 @@
           "sid": "a-different-way-to-read",
           "from": "a-different-way-to-read",
           "change": "MOVED: the four MOND steps now sit in the advanced path."
+        },
+        {
+          "sid": "what-the-speed-tells-you",
+          "change": "REWORDED (#798, #803; checklist only): the checklist no longer tells the student to switch to Flat curve or A real galaxy; it asks for the 'go out twice as far' row for this curve, checked against the top plot, and leaves the flat curve and the real galaxy to the next step, which asks what a flat curve requires first. Task, answer and fields unchanged."
+        },
+        {
+          "sid": "what-the-halo-is-holding",
+          "change": "REWORDED (#798, #803): the body and checklist keep the halo on and say the student commits to the next prediction before switching it off (the halo comes off in take-the-halo-away-from); the 8 kpc relaunch compares the two speeds; the tip no longer says the visible mass 'really cannot hold' the stars. Task, answer and fields unchanged."
         }
       ],
       "walk": "NOT RUN",
@@ -6286,6 +6306,10 @@
           "en": "Students test a competing explanation, MOND, against the halo on real data and ask whether the curve decides between them.",
           "es": "Los estudiantes ponen a prueba una explicación alternativa, MOND, frente al halo con datos reales y se preguntan si la curva decide entre ellas."
         }
+      },
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (31 core steps, two quantitative, eight advanced, Spanish shadow and both check catalogues) against every cell, with the #798, #803 and #945 diffs and the instrument changes since (darkMatterWidgets.js, galacticWidgets.js: tables, printed precision, readings taken at their digits); tests missingMassFits, darkMatterWidgets and galacticInvestigations pass. Added step revisions for the checklist and body rewording of what-the-speed-tells-you and what-the-halo-is-holding; the open item saying the computed check messages are English only is out of date (all nine sentences have Spanish since #945) and now says so. Other cells hold. Browser walk not run."
       }
     },
     {
@@ -6764,7 +6788,7 @@
         "Q1": "The student finds the dividing speed by firing shots (one control, the launch speed) and brackets it between two they fired, which a paragraph could not show; the escape speeds of four bodies are read from the panel and set beside the prediction made first.",
         "Q2": "The launch tool says what it is (a cannon 320 km up) and opens at 9 km/s, between the two shots the student already fired; the step says the speed slider is the one thing to change and what to give back.",
         "Q3": "The prose, the \"Does it come back?\" line, the energy bars and the checked pair name the same shot; the 7.7 km/s circular speed and 10.92 km/s escape speed 320 km up were recomputed (sqrt(GM/r), sqrt(2GM/r) at 1.05 Earth radii = 7.72 and 10.916) and no longer appear in the text.",
-        "Q4": "Which speeds to fire, when the gap is small enough to stop, and which two shots to report; a pair on one side of the line is refused with the side named, and the width is the reported uncertainty, not a grade.",
+        "Q4": "Which speeds to fire, when the gap is small enough to stop, and which two shots to report; a pair on one side of the line is refused with the side named, and the width is the reported uncertainty, not a grade: a wide bracket that still straddles the line is accepted and said to be wide, with the loose end named when only one end is far from the line.",
         "Q5": "Not applicable: the lesson has core steps only and no depth is added (recorded, not skipped)."
       },
       "leak": {
@@ -6801,7 +6825,7 @@
         {
           "sid": "bracket-the-dividing-speed",
           "from": "write-down-the-dividing-speed",
-          "change": "REVISED: the tool opens neutral at 9 km/s, the student brackets the speed, and a pair on one side of the line is refused with the side named."
+          "change": "REVISED: the tool opens neutral at 9 km/s, the student brackets the speed, and a pair on one side of the line is refused with the side named. A pair that straddles the line is accepted at any width: a gap over 0.5 km/s is called a wide uncertainty and, when only one end is far from the line (more than 0.5 km/s), the check says which end is the loose one without giving the line's value (#798, after 8bc7aa738)."
         },
         {
           "sid": "where-is-the-line",
@@ -6830,7 +6854,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f5262e49ef9973d5cf8972ae7ca880f860a5757b3a5582d8d6929082c8d75174"
+      "hash": "f5262e49ef9973d5cf8972ae7ca880f860a5757b3a5582d8d6929082c8d75174",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (24 core steps, no deeper depth, retired map, Spanish shadow and its check catalogue) against every cell, with the #798 English diff (the bracket check now accepts a wide bracket that straddles the line and names the loose end), the #945 and #1007 Spanish diffs (checklists now match the English: choose the Eccentric Orbiter, arm the event watch) and the instrument changes since (energyWidgets.js: tables and printed precision). Added the wide-bracket rule to the step revision and to Q4, which said only that a one-sided pair is refused. The speeds the cells quote (9 km/s opening, 10.916 km/s line) match the check. Other cells hold. Browser walk not run."
+      }
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -8636,55 +8664,55 @@
       "reason": "FOCUSED: since 3.0 the canvas is quiet and the card duration is 30-35 min. `the-wrong-law` is retired (successor `the-wrong-law-both-ways`: scatter of each law on the wrong stars, taken by button with the settings checked) and `the-effective-exponent` is retired (successor `where-the-exponent-bends`: the student chooses three of the eight masses). New held predictions: `predict-the-wrong-pairing` (verdict at `the-wrong-pairing-and-the-scatter`) and `predict-the-lightest-star` (a luminosity estimate at 0.2 solar masses, verdict at `the-lightest-star-compared`), with `read-the-lightest-star` between them. The exponent 3 is out of `predict-the-slope`, whose options now say “the exponent the scaling gives”; the introduction withholds the exponents, scatter and model dots until `the-prediction`. Homology, electron scattering, Kramers opacity and the Eddington limit are each defined where first needed. Spanish follows.",
       "step_revisions": [
         {
-          "step": "the-wrong-law",
+          "sid": "the-wrong-law",
           "change": "Retired with successor the-wrong-law-both-ways (release 3.1): each law is now used on the wrong stars, in both directions."
         },
         {
-          "step": "the-effective-exponent",
+          "sid": "the-effective-exponent",
           "change": "Retired with successor where-the-exponent-bends (release 3.1): the student chooses three masses and finds the biggest change of the effective exponent."
         },
         {
-          "step": "predict-the-wrong-pairing",
+          "sid": "predict-the-wrong-pairing",
           "change": "New step: a held prediction of which wrong pairing fits worse and by more than a factor of ten."
         },
         {
-          "step": "the-wrong-law-both-ways",
+          "sid": "the-wrong-law-both-ways",
           "change": "Replaces the-wrong-law; two scatters read by button with the settings checked from the capture."
         },
         {
-          "step": "the-wrong-pairing-and-the-scatter",
+          "sid": "the-wrong-pairing-and-the-scatter",
           "change": "New read step: the prediction beside the two scatters."
         },
         {
-          "step": "predict-the-lightest-star",
+          "sid": "predict-the-lightest-star",
           "change": "New step: an estimate of the luminosity at 0.2 solar masses from the student's own fitted line."
         },
         {
-          "step": "read-the-lightest-star",
+          "sid": "read-the-lightest-star",
           "change": "New step: the model read at 0.5 and 0.2 solar masses and the residual from the student's own numbers; where the law stops."
         },
         {
-          "step": "the-lightest-star-compared",
+          "sid": "the-lightest-star-compared",
           "change": "New read step: the estimate beside the model."
         },
         {
-          "step": "where-the-exponent-bends",
+          "sid": "where-the-exponent-bends",
           "change": "Replaces the-effective-exponent."
         },
         {
-          "step": "predict-the-slope",
+          "sid": "predict-the-slope",
           "change": "REWORDED: the exponent 3 is out of the body and options; electron scattering defined."
         },
         {
-          "step": "stars-as-scaled-copies",
+          "sid": "stars-as-scaled-copies",
           "change": "REWORDED: homology defined."
         },
         {
-          "step": "low-mass-stars",
+          "sid": "low-mass-stars",
           "change": "REWORDED: Kramers opacity defined where it first matters."
         },
         {
-          "step": "the-ratio-by-hand",
+          "sid": "the-ratio-by-hand",
           "change": "REWORDED: Eddington limit defined; hints give no readings."
         },
         {
@@ -8697,7 +8725,7 @@
       "hash": "0b464665cef2b83c8a3ea04a0343294377557f9113ae25c1eeb139ffc6597889",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the tip lesson steps (core, deeper, Spanish) and git diff v3.0..origin/v4 of its four own files for the reason text; Q1-Q5 and L1-L5 read once and not re-verified."
+        "note": "Read the lesson at the tip (15 core steps, two deeper, retired map, Spanish shadow) against every cell, with the #945 and #1050 diffs (MS_HELD on stars-as-scaled-copies and predict-the-slope; the Spanish introduction). The #1050 text in L2, the step revision and the reason matches the steps and the held panel rows. Thirteen step_revisions entries named the step under the key step and the last under sid, so the last showed as undefined to a reader of step; all fourteen now use sid. No cell was false. Browser walk not run."
       }
     },
     {
@@ -14158,7 +14186,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the closed form is withheld from core bodies, the single bias-at-the-limit reading plus a retyped formula becomes two readings at two limits, and the doubling is predicted before the formula; the canvas is quiet. The scatter-control request of the brief could not be met without a new control (register D-R4-411-03).",
+      "reason": "FOCUSED: the closed form is withheld from core bodies, the single bias-at-the-limit reading plus a retyped formula becomes two readings at two limits, and the doubling is predicted before the formula; the canvas is quiet. The request for a scatter control could not be met without a new control (register D-R4-411-03).",
       "step_revisions": [
         {
           "sid": "bias-at-two-limits",
@@ -14192,7 +14220,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "2d9d43f4dc8867b9c070d70863f572c1b50ea2d68bdcb40eb2ec0ad7201c1386"
+      "hash": "2d9d43f4dc8867b9c070d70863f572c1b50ea2d68bdcb40eb2ec0ad7201c1386",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (ten core steps, formula-by-hand and the two advanced steps, Spanish shadow) against every cell, with the #1050 diffs (MMH withholding shells, meanCounted and bias on the-same-survey-by-distance and predict-the-shells; the Spanish introduction). The #1050 text in L2 and the last step revision matches the steps and the held rows; the step list, the 15 to 17 limit range and the 0.7 scatter match. No cell was false; the reason now says the request for a scatter control instead of naming a brief. Browser walk not run."
+      }
     },
     {
       "id": "investigation:why-the-period-is-wrong",
