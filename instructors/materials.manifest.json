@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "2b876179f20c6b420bbe10d6b2cebc61594f47c3cfe028c5b3fb6e1ddd4bdaf2",
+  "sourceDigest": "fddb67432d7354f8fb64cd1ee9b61e4ba08856926c3d77a8e62e7ef693a6a653",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -206,7 +206,7 @@
     "js/data/investigations/es/the-rotating-disk.js": "8ac97c767b81feadbb4329378c15da1e7ae72fc7f9d625a79b5a5dae3c9e2720",
     "js/data/investigations/es/the-shape-of-expansion.js": "c51e307ad5262e89721bc83d2cd2a988ecde35a09e17909dc509f7af8c53b349",
     "js/data/investigations/es/the-sun-through-the-year.js": "e1e1c0b4ddb983f99fe4ecc4aad11408c21ac6f19446bd152a9ee676d413a50d",
-    "js/data/investigations/es/the-suns-motion.js": "fdc80527b310bbc5c583bbac1883d3fb15715ceec04f9c2bf9126df07d0e147c",
+    "js/data/investigations/es/the-suns-motion.js": "15b366346b93e8032a72e88a013c42b8d5cd8c728c752a38b18db1a4e7b1b856",
     "js/data/investigations/es/the-turning-sky.js": "3feb5deb4927a2f75d31fd016e6c31d52cbfd5c49bc2fa31b981ef1537d60a41",
     "js/data/investigations/es/tides.js": "db6cff9a92256bffeaf8a6c15d1a776456619f2e158d7d513a29d6325a133fc4",
     "js/data/investigations/es/transit-photometry.js": "242cadc7b38b9130233a08e414e444dae67317d94b8bc00ffda0ab40e5601f4a",
@@ -287,7 +287,7 @@
     "js/data/investigations/the-rotating-disk.js": "7cb1ca82206c4743583de5354b19c6db4f55064c443878fb0bf7cfc3cb5d741e",
     "js/data/investigations/the-shape-of-expansion.js": "3177118b9915fb085b7fbb714624ba71f76154cbee39a9fd857c8f64926b32e5",
     "js/data/investigations/the-sun-through-the-year.js": "7891b969c0fb35547928a159356519173cc0193e1c3ae6a4d2974214f643ccd4",
-    "js/data/investigations/the-suns-motion.js": "b547f3b5afeed3acdd76de3cfa0401a2c3627559a67c71058ed1e598bdef6fec",
+    "js/data/investigations/the-suns-motion.js": "2b75f23cc210f12d14292cebe7e152ef15d926396a3e3e823aacc172e3d3c1c5",
     "js/data/investigations/the-turning-sky.js": "283274b78955d3e154f7c9dd9756af4ffa94acc42b967ccd7adc4ce0b350920e",
     "js/data/investigations/tides.js": "bda0426e266e2eb433796e0e08142e83afa4118e24d791323a8b2cae721ed852",
     "js/data/investigations/transit-photometry.js": "e48b3fae8b3e620d93501b99f87a9a2dce62f93c8fffd17b6b23b461f251c309",
@@ -373,5 +373,5 @@
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a",
     "docs/revision-record.json": "cc32f1487d62e0977989312b58baf6cf2f2f88871cf7d504181a7a218dd9fb30"
   },
-  "contentDigest": "8894fde4ac5de822b208b48fdf2c7ad39d964befb8bcfb4e116e8036ca39459c"
+  "contentDigest": "345d9ac62b3b0a6eb1626bbaf3076f4c0998e81fb6cda67d1f40a331adc4ee3c"
 }
