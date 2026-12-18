@@ -358,7 +358,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 975,
-      "hash": "bf548b72371b4f76ff2ac597d73db9b6a62f2cd757a3f74d8fca02e261f4e0ab"
+      "hash": "bf548b72371b4f76ff2ac597d73db9b6a62f2cd757a3f74d8fca02e261f4e0ab",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the course at the tip (version 1.1.0, eight units, 36 lesson items, two readings, two dataset items) against every cell, with the #1049 diff: the only change is the re-pin of the-turning-sky (fp 2d98c0cc to 5adaa77f, n 10), which the reason already says. Every pin audits as the same at the tip (tests/coursePack.test.js), both dataset notes carry a task and a question in English and Spanish, and no item names a retired lesson. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "course:intro-astronomy",
@@ -434,11 +438,15 @@
       "task_rule_items": [],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01, -02 and -05. The six dataset items carry a task, a question and the title of the Observatory investigation that teaches it (outcome B of D-R4-425-01: no format change, a clickable link is the maintainer's to take), the readings are titled as readings, and the course moves 1.1.0 to 1.2.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-turning-sky after its prediction step took a new id (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
+      "reason": "Merged in #981 (b5c15f957). Register D-R4-425-01, -02 and -05. The six dataset items carry a task, a question and the title of the guided investigation that teaches it (five name an Observatory investigation; the Gaia item names the lesson Cluster Membership by Motion, which is in this course) (outcome B of D-R4-425-01: no format change, a clickable link is the maintainer's to take), the readings are titled as readings, and the course moves 1.1.0 to 1.2.0. Sizes: D-R4-425-05. No walk is recorded for this course, so the walk is NOT RUN. Re-pinned the-turning-sky after its prediction step took a new id (D-R4-REPAIR-RETIRE-01); no item, version or wording changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "a82d5b1d7d2b84b4d0ef421f2c633f6222d3572ef294ace388397b82f64b5c6f"
+      "hash": "a82d5b1d7d2b84b4d0ef421f2c633f6222d3572ef294ace388397b82f64b5c6f",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the course at the tip (version 1.2.0, 30 lesson items, three readings, six dataset items) against every cell, with the #1049 diff: the only change is the re-pin of the-turning-sky (fp 5adaa77f, n 10), which the reason already says. Every pin audits as the same at the tip, and all six dataset notes carry Task: and Question: in both languages. The reason said every dataset note names the Observatory investigation that teaches it; five do and the Gaia note names the lesson Cluster Membership by Motion, so the reason now says that. Browser walk not run."
+      }
     },
     {
       "id": "course:solar-system-and-the-sun",
@@ -518,7 +526,11 @@
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": 981,
-      "hash": "ee3a473224e4d5a0326ee86a44789a1829453028ea709e0612d0fa34918a3c7a"
+      "hash": "ee3a473224e4d5a0326ee86a44789a1829453028ea709e0612d0fa34918a3c7a",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the course at the tip (version 2.0.0, six units, 23 lesson items, twelve readings, no dataset item) against every cell, with the #1049 diff: the only change is the re-pin of the-first-rung (fp 94df1734 to 751b87a0, n 9), which the reason already says. Every pin audits as the same at the tip (tests/coursePack.test.js) and no item names a retired lesson. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "course:upper-level-modules",
@@ -2884,7 +2896,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "5d5d781c770145d94c6db22aa06515511d68a9b703a02e1c3368a3eb9a0620e3"
+      "hash": "5d5d781c770145d94c6db22aa06515511d68a9b703a02e1c3368a3eb9a0620e3",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (exo-find: eleven steps, the predict-count retirement to predict-by-eye, search, folds at half and twice the period) against every cell, with the #981 diff of the shared exoplanet files and the #1007 Spanish diff. #981 changed only the dilution and planet guides (their words, the vetted and published rows) and removed two runner phrases now carried by en.guides.js; #1007 respelled the Spanish of other guides. Nothing in this guide, its text or its Spanish changed, so no cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:exo-fit",
@@ -2968,7 +2984,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": 675,
-      "hash": "d901e0f6d0aefd72b52e4f69d48ed1706766446f2967da2f0b82fe9711dbb862"
+      "hash": "d901e0f6d0aefd72b52e4f69d48ed1706766446f2967da2f0b82fe9711dbb862",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (exo-fit: 14 steps, the retired map fit, radius and torres, the fit and radius checks with their 7 day window and the two published stellar radii, the advanced steps) against every cell, with the #975 and #981 diffs of the shared exoplanet files and the #1007 Spanish diff. #975 and #981 changed the star, find, dilution and planet guides and shared rows; none of the exo-fit steps, checks or rows changed, and #1007 only respelled period as periodo in the Spanish of the advanced steps. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:exo-planet",
@@ -3157,7 +3177,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "e50d6a0ebc1a36f7d744d2c370ff2642f109987063618ef5c84c4f4874a4fcc3"
+      "hash": "e50d6a0ebc1a36f7d744d2c370ff2642f109987063618ef5c84c4f4874a4fcc3",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (exo-star: twelve steps, quality-share and quality-fake, aperture, predict-share with its after links on share and wrap, crowdsap, why-not-equal) against every cell, with the #981 diff of the shared exoplanet files and the #1007 Spanish diff. #981 changed the dilution and planet guides and moved two runner phrases to en.guides.js; the crowding rows of this guide did not change, and #1007 respelled the Spanish of other guides only. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:extending-an-experiment",
@@ -5099,7 +5123,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "81ef9c288d5e8102a54cc884bb060f625dadc00659c11df000d4144a1309fddd"
+      "hash": "81ef9c288d5e8102a54cc884bb060f625dadc00659c11df000d4144a1309fddd",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read l3-elements: its 26 steps in js/lab3d/guides/data.js, the twelve retired ids and their successors, and the Spanish words, against every cell, with the #981, #985 and #1007 diffs of the shared lab3d files. #981 moved the data of three other guides into data.js and rewrote the eclipse and mutual-inclination steps, #985 changed the tilts, Kozai and resonance guides and added the pointer on a read step, and #1007 respelled periodo in the Spanish of the elements and planes guides; none of them changed a step, check, answer or word of this guide. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:l3-frames",
@@ -5169,7 +5197,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d2b55ef3f33a13d25f69f58f5f1a3b93ff8889bd747e9baa8844c2d01b1dd0c1"
+      "hash": "d2b55ef3f33a13d25f69f58f5f1a3b93ff8889bd747e9baa8844c2d01b1dd0c1",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read l3-frames: its steps and the invariable-plane prediction in js/lab3d/guides/data.js, and the Spanish words, against every cell, with the #981, #985 and #1007 diffs of the shared lab3d files. #981 moved the data of three other guides into data.js and rewrote the eclipse and mutual-inclination steps, #985 changed the tilts, Kozai and resonance guides and added the pointer on a read step, and #1007 respelled periodo in the Spanish of the elements and planes guides; none of them changed a step, check, answer or word of this guide. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:l3-kozai",
@@ -5253,7 +5285,7 @@
         "Q1": "The student measures the angle between two planes that have equal inclinations and sees it is not zero; a paragraph cannot show two tilts in different directions.",
         "Q2": "Each step names the instrument and the two orbits; the target's title no longer gives the inclinations.",
         "Q3": "The instrument, the orbits table and the prose all name inclination, node and mutual inclination in degrees.",
-        "Q4": "The student reads both inclinations, predicts one plane or two, measures, and then decides what job a flat model is good enough for from their own figure; a wrong job is a wrong turn with its own message.",
+        "Q4": "The student reads both inclinations, predicts one plane or two, measures, and then decides what job a flat model is good enough for (the grade comes from the mutual inclination of the system on screen, which the advanced path first turns into the error of a flat model at flat-error); a wrong job is a wrong turn with its own message.",
         "Q5": "The advanced path adds the error of a flat model as a fraction, a model limit the student produced."
       },
       "leak": {
@@ -5271,7 +5303,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the target's title gave both inclinations, the formula step graded the same number as the measured one, and the flat-model step was a yes or no after the arithmetic. Now the title names two tilted planets with no values, the duplicate step is retired with no successor, the flat-model question asks what job it is good enough for with a message for each wrong turn graded from the student's own figure, the prediction returns beside the measurement, and the guide closes with one written reflection. The uncertainty is asked in the mutual-inclination reading of the second system, which both paths measure. Stepped through in a locally served headless Chromium at 1366 and 375 wide in both languages (no page overflow; axe clean on the closing step); no phone, screen reader or fluent Spanish reader was used.",
+      "reason": "FOCUSED: the target's title gave both inclinations, the formula step graded the same number as the measured one, and the flat-model step was a yes or no after the arithmetic. Now the title names two tilted planets with no values, the duplicate step is retired with no successor, the flat-model question asks what job it is good enough for with a message for each wrong turn graded from the mutual inclination of the system on screen (the page recomputes the error of a flat model, 1 minus cos I, from the instrument; only the advanced path types that error first, at flat-error), the prediction returns beside the measurement, and the guide closes with one written reflection. The uncertainty is asked in the mutual-inclination reading of the second system, which both paths measure. Stepped through in a locally served headless Chromium at 1366 and 375 wide in both languages (no page overflow; axe clean on the closing step); no phone, screen reader or fluent Spanish reader was used.",
       "step_revisions": [
         {
           "sid": "formula",
@@ -5279,7 +5311,7 @@
         },
         {
           "sid": "flat-enough",
-          "change": "REVISE: retired, successor flat-job (what job a flat model is good enough for, graded from the student's own figure)."
+          "change": "REVISE: retired, successor flat-job (what job a flat model is good enough for, graded from the error of a flat model that the page recomputes from the mutual inclination on screen; the answer is the sketch, and the advanced path types that error first at flat-error)."
         },
         {
           "sid": "mutual",
@@ -5300,7 +5332,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f8945720de5e8dd617839cbb5844ae4967c78c8b7c7f927c52f21e224a2caedc"
+      "hash": "f8945720de5e8dd617839cbb5844ae4967c78c8b7c7f927c52f21e224a2caedc",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (15 core steps in MUTUAL in js/lab3d/guides/data.js, the formula and flat-enough retirements, the flatError and flatJob answers in curriculum.js, the Spanish words) against every cell, with the #985 and #1007 diffs of the shared lab3d files. #985 changed the tilts, Kozai and resonance guides and #1007 respelled periodo elsewhere; neither changed a step, answer or word of this guide. The reason, the flat-enough step revision and Q4 said the flat-job answer is graded from the student figure; it is graded from the mutual inclination of the system on screen (the advanced path types the flat error first), and now say so. Browser walk not run."
+      }
     },
     {
       "id": "investigation:l3-planes",
@@ -5370,7 +5406,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a1eb82c78c836f2fd1af423893b1ffdf3ef26c2f041cd3331ed5f1dcafbac878"
+      "hash": "a1eb82c78c836f2fd1af423893b1ffdf3ef26c2f041cd3331ed5f1dcafbac878",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read l3-planes: its steps, the tilt estimate and reading, the inclination retirement and the Spanish words, against every cell, with the #981, #985 and #1007 diffs of the shared lab3d files. #981 moved the data of three other guides into data.js and rewrote the eclipse and mutual-inclination steps, #985 changed the tilts, Kozai and resonance guides and added the pointer on a read step, and #1007 respelled periodo in the Spanish of the elements and planes guides; none of them changed a step, check, answer or word of this guide. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:l3-resonant",
@@ -7595,7 +7635,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d158cc7595aac5ee98abe5de634846997ea2a3b799554cb3c89a06bc50872b93"
+      "hash": "d158cc7595aac5ee98abe5de634846997ea2a3b799554cb3c89a06bc50872b93",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (pop-cmd: its 12 steps (color, the core and giants questions, the whys, the reductions)) against every cell, with the #985 diff of js/observatory/guides/populations.js and js/i18n/en.populations.js; the row's step revisions all name steps in the guide. #985 rewrote the isochrone-age guide and added steps to the variable-star guide, and only moved this file's retired records into a one-line helper (same targets, release and words); no step, check, answer or word of this guide changed, and the Spanish file was not changed for it. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:pop-members",
@@ -7669,7 +7713,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "0fd4c23f57ce0cf8b84174688a5c6f45c98783ea8fda624d51f1d882bef524e7"
+      "hash": "0fd4c23f57ce0cf8b84174688a5c6f45c98783ea8fda624d51f1d882bef524e7",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (pop-members: its 12 steps (crop, the window checks and window-why, predict-rv, the field and giants counts)) against every cell, with the #985 diff of js/observatory/guides/populations.js and js/i18n/en.populations.js; the row's step revisions all name steps in the guide. #985 rewrote the isochrone-age guide and added steps to the variable-star guide, and only moved this file's retired records into a one-line helper (same targets, release and words); no step, check, answer or word of this guide changed, and the Spanish file was not changed for it. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:pop-spectra",
@@ -7779,7 +7827,11 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "80636ae88e74104f55db86caa2c9223f698972ffd316e8384c9d6a21fa5b57ce"
+      "hash": "80636ae88e74104f55db86caa2c9223f698972ffd316e8384c9d6a21fa5b57ce",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the guide at the tip (pop-spectra: its 19 steps, the rank, gravity and halo retirements and the template panels) against every cell, with the #985 diff of js/observatory/guides/populations.js and js/i18n/en.populations.js; the row's step revisions all name steps in the guide. #985 rewrote the isochrone-age guide and added steps to the variable-star guide, and only moved this file's retired records into a one-line helper (same targets, release and words); no step, check, answer or word of this guide changed, and the Spanish file was not changed for it. No cell is false. Browser walk not run."
+      }
     },
     {
       "id": "investigation:pop-variable",
