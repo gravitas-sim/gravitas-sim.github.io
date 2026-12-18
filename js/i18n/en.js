@@ -1085,7 +1085,7 @@ export const EN = {
     "A rare intermediate-mass black hole (400 M☉) among stars on orbits about it. It holds about 70% of the mass, far more than a real cluster's 1%. It bridges stellar-mass and supermassive holes.",
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
-    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',
+    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision, the first hole starting with more than twice as many nearby bodies as the second. Watch tidal streams form and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
     'A swarm of 12 hypothetical black holes of 0.6 to 1.8 M☉, lighter than any a collapsing star leaves, with planets and gas giants in chaotic orbits. The holes interact and merge.',

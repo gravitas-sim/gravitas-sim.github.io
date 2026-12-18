@@ -1612,7 +1612,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     // to support that; Verlet holds it.
     integrator: 'Velocity Verlet',
     max_timestep: 0.4,
-    sim_speed: 60,
+    sim_speed: 5, // one transfer was 0.54 s of play at 60: too fast to plan a burn
     min_interaction_distance: 0.01,
     sim_size: 'Large',
     preset_zoom: 0.55,

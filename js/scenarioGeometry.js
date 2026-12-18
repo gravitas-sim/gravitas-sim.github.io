@@ -106,8 +106,8 @@ export const GEOMETRY_RULES = Object.freeze({
   'pin-pair': spec({ type: Object.freeze(['NeutronStar', 'WhiteDwarf']), x: P, speed: P }),
   // The generated stars at `fraction` of the circular speed about the first generated black hole.
   'slow-orbits': spec({ fraction: P }),
-  // Every drawn body that starts inside another is moved out of it, `gap` clear.
-  'separate-overlaps': spec({ gap: P }),
+  // Every drawn body that starts inside another is moved out of it, `gap` clear; with `order` the heavier body stays put.
+  'separate-overlaps': spec({ gap: P, order: optional(Object.freeze(['heaviest-first'])) }),
   'triangle-holes': spec({ radius: P, speed: P }), 'hole-and-planet': spec({ planetX: P, planetSpeed: P }),
   // Names for the first two neutron stars or white dwarfs.
   'name-pair': spec({ type: Object.freeze(['NeutronStar', 'WhiteDwarf']), names: list(T, 2) }),

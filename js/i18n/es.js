@@ -1126,7 +1126,7 @@ export const ES = {
     'Un raro agujero negro de masa intermedia (400 M☉) entre estrellas que lo orbitan. Tiene el 70 % de la masa, mucho más que el 1 % de un cúmulo real. Une los agujeros negros estelares y los supermasivos.',
   'scenario.galactic-collision.title': 'Colisión galáctica',
   'scenario.galactic-collision.summary':
-    'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',
+    'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión, con el primer agujero rodeado al comienzo por más del doble de cuerpos que el segundo. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',
   'scenario.micro-bh-swarm.title': 'Enjambre de microagujeros negros',
   'scenario.micro-bh-swarm.summary':
     'Un enjambre de 12 agujeros negros hipotéticos de 0,6 a 1,8 M☉, más ligeros que cualquiera que deje una estrella al colapsar, con planetas y gigantes gaseosos en órbitas caóticas. Los agujeros interaccionan y se fusionan.',
