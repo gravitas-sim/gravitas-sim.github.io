@@ -8065,9 +8065,34 @@
       ],
       "setupChanged": [
         {
+          "id": "against-the-comparison",
+          "title": "Against a comparison star",
+          "kind": "measure"
+        },
+        {
+          "id": "forty-frames",
+          "title": "Forty frames of one night",
+          "kind": "read"
+        },
+        {
+          "id": "magnitudes-to-percent",
+          "title": "A scatter as a share of the light",
+          "kind": "question"
+        },
+        {
           "id": "predict-the-curve",
           "title": "The variable against the comparison",
           "kind": "prediction"
+        },
+        {
+          "id": "the-star-alone",
+          "title": "The star alone",
+          "kind": "measure"
+        },
+        {
+          "id": "where-the-wander-comes-from",
+          "title": "Where the wander comes from",
+          "kind": "question"
         }
       ],
       "movedInto": [],

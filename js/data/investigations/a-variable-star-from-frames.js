@@ -27,6 +27,17 @@ const DIFF_HELD = (values = {}) => ({
   withhold: ['period', 'amplitude', 'chi2'],
 });
 
+/**
+ * The same panel on the two predictions: "The variable against the comparison" draws the fitted
+ * sine and lists its points, which is what the predictions ask about, so the picture control and
+ * the presets that set it are off the panel too. The steps say not to change the instrument.
+ */
+const DIFF_PREDICT = (values = {}) => ({
+  ...DIFF_HELD(values),
+  hide: ['mode'],
+  presets: false,
+});
+
 const A_VARIABLE_STAR_FROM_FRAMES = {
   id: 'a-variable-star-from-frames',
   thumbnail: 'images/investigations/a-variable-star-from-frames.webp',
@@ -82,7 +93,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
              \n\nThe frames are <strong>synthetic</strong>, from a stated model of
              a CCD with a variable star that varies as a sine, and thin cloud that
              changes from frame to frame and dims every star at once.`,
-      tool: DIFF(),
+      tool: DIFF_HELD(),
     },
     {
       sid: 'the-star-alone',
@@ -113,7 +124,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
             'Choose “The variable star alone” with “all, with cosmic rays masked”, and read “Scatter of the variable star alone”, in magnitudes.',
         };
       },
-      tool: DIFF({ mode: 0 }),
+      tool: DIFF_HELD({ mode: 0 }),
     },
     {
       sid: 'where-the-wander-comes-from',
@@ -148,7 +159,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
       ],
       because:
         'Thin cloud, or air mass, multiplies every star’s light by the same factor in one frame. The factor changes from frame to frame, so every star moves together. A star measured alone cannot tell the cloud from its own variation; a star measured against another does not suffer it, because the factor cancels in the ratio.',
-      tool: DIFF({ mode: 1 }),
+      tool: DIFF_HELD({ mode: 1 }),
     },
     {
       sid: 'against-the-comparison',
@@ -185,7 +196,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
             'Choose “The check star against the comparison” and read “Scatter of the check star against the comparison”, in magnitudes; divide 0.070 by it.',
         };
       },
-      tool: DIFF({ mode: 3 }),
+      tool: DIFF_HELD({ mode: 3 }),
     },
     {
       sid: 'predict-the-curve',
@@ -208,7 +219,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
       ],
       because:
         'A smooth rise and fall. The cloud multiplies both stars and divides out; the variable star’s own change belongs to it alone, and stays. Four times the scatter of one point is easily seen across forty points.',
-      tool: DIFF_HELD({ mode: 3 }),
+      tool: DIFF_PREDICT({ mode: 3 }),
     },
     {
       sid: 'predict-the-amplitude',
@@ -222,7 +233,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
              the fit and can compare.`,
       prompt:
         'The variable star’s best-fit amplitude, in magnitudes, will be about',
-      tool: DIFF_HELD({ mode: 3 }),
+      tool: DIFF_PREDICT({ mode: 3 }),
     },
     {
       sid: 'the-sine',
