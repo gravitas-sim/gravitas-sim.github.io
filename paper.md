@@ -187,8 +187,9 @@ Because the deployment target includes classrooms with unreliable networks and
 old machines, the application precaches its shell, its modules and its
 scenario thumbnails through a service worker whose cache name is a hash of the
 precached contents, so a partially updated build cannot activate. The initial
-download is held under a fixed budget enforced by the release gate; the budget
-has never been raised.
+download is held under a budget enforced by the release gate. The budget has
+been raised and lowered since it was first set, and the reason for each change
+is recorded in the file that sets it (`tools/bundle-budget.mjs`).
 
 # Testing and validation
 

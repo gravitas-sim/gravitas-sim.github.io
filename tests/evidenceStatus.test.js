@@ -1,5 +1,6 @@
 import { describe, test, expect } from '@jest/globals';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import { loadRecord, render, OUT } from '../tools/evidence-status.mjs';
 
 const record = loadRecord();
@@ -49,19 +50,64 @@ describe('the evidence-status record', () => {
         ]).toEqual([c.id, a.file, true]);
   });
 
+  // Every file under a directory of the scan, repository-relative.
+  const under = (dir, extension) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap(e =>
+      e.isDirectory()
+        ? under(path.join(dir, e.name), extension)
+        : e.name.endsWith(extension)
+          ? [path.join(dir, e.name)]
+          : []
+    );
+
+  // The scanned files, each with the text to scan: the whole file, or only the
+  // sections of it the record names (a file may name more than one).
+  const scanned = () => {
+    const files = [
+      ...record.scan.files,
+      ...record.scan.directories.flatMap(d => under(d.dir, d.extension)),
+    ];
+    return files.map(file => {
+      const text = readFileSync(file, 'utf8');
+      const starts = [].concat(record.scan.section[file] ?? []);
+      if (!starts.length) return { file, text };
+      return {
+        file,
+        text: starts
+          .map(start => {
+            const i = text.indexOf(start);
+            const j = text.indexOf('\n## [', i + 1);
+            return i < 0 ? '' : text.slice(i, j < 0 ? undefined : j);
+          })
+          .join('\n'),
+      };
+    });
+  };
+
+  test('the scan reaches the Unreleased changelog, the accessibility documents, the teaching pages and the Library cards', () => {
+    const files = scanned().map(x => x.file);
+    expect(record.scan.section['CHANGELOG.md']).toContain('## [Unreleased]');
+    expect(readFileSync('CHANGELOG.md', 'utf8')).toContain('## [Unreleased]');
+    for (const f of [
+      'ACCESSIBILITY.md',
+      'ACCESSIBILITY_CONFORMANCE.md',
+      'library/library.json',
+      'teaching/index.html',
+      'teaching/adopt/index.html',
+    ])
+      expect(files).toContain(f);
+    // The Unreleased section is not empty, so the scan is reading something.
+    const changelog = scanned().find(x => x.file === 'CHANGELOG.md');
+    expect(changelog.text).toContain('## [Unreleased]');
+    expect(changelog.text.length).toBeGreaterThan(1000);
+  });
+
   test('a claim-bearing line on a public page without a record fails', () => {
     const re = new RegExp(record.scan.patterns.join('|'), 'i');
     const anchors = record.claims.flatMap(c => c.anchors);
     const missing = [];
-    for (const file of record.scan.files) {
-      let text = readFileSync(file, 'utf8');
-      const start = record.scan.section[file];
-      if (start) {
-        const i = text.indexOf(start);
-        const j = text.indexOf('\n## [', i + 1);
-        text = text.slice(i, j < 0 ? undefined : j);
-      }
-      text.split('\n').forEach((line, n) => {
+    for (const { file, text } of scanned()) {
+      text.split('\n').forEach(line => {
         if (!re.test(line)) return;
         const covered = anchors.some(
           a =>
