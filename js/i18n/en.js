@@ -936,7 +936,7 @@ export const EN = {
     'Earth and the Moon with their real masses (the Moon has 0.0123 of the Earth mass), diameters and a circular orbit, but not their real distance: the Moon is drawn 2.9 Earth radii away where the truth is 60, and the gravitational constant is raised to carry that exaggeration, so read the distances as in a diagram. Use it to see an orbit and a tide-raising pull, not the true scale.',
   'scenario.trappist-1-system.title': 'TRAPPIST-1 System',
   'scenario.trappist-1-system.summary':
-    'A compact planetary system with seven Earth-sized worlds orbiting a cool red dwarf star just 40 light-years away. All planets are packed close to their tiny sun, with several in the habitable zone. Here only the star pulls on them, so the orbits hold as built; the real planets also pull on one another, which is how their masses were weighed.',
+    'A compact planetary system with seven Earth-sized worlds orbiting a cool red dwarf star just 40 light-years away. All planets are packed close to their tiny sun, with several in the habitable zone. Here only the star pulls on them, so the orbits hold; the real planets also tug on each other.',
   'scenario.three-body-sensitivity-lab.title':
     'Three-Body Sensitivity Lab: the same start, twice',
   'scenario.three-body-sensitivity-lab.summary':
@@ -1009,23 +1009,23 @@ export const EN = {
   'scenario.black-hole-lab.title':
     'Black Hole Lab: a ten solar mass hole, and four things orbiting it',
   'scenario.black-hole-lab.summary':
-    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Gravity a long way from a black hole is the same gravity as anywhere else, and an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, average density, Hawking temperature and remaining life. The drawn hole is a marker about 800,000 times its horizon: read the horizon from the readout.',
+    'A single stellar-mass black hole with four bodies on stable circular orbits around it. Nothing is falling in. Far from a black hole gravity is the same as anywhere else: an object with sideways motion goes round it exactly as it would go round a star of the same mass. Select the black hole to read its Schwarzschild radius, average density, Hawking temperature and remaining life. The drawn hole is a marker about 800,000 times its horizon: read the horizon from the readout.',
   'scenario.habitable-zone-lab.title':
     'Habitable Zone Lab: the inner Solar System, with the zone drawn',
   'scenario.habitable-zone-lab.summary':
-    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. On the conservative definition, which runs from 0.98 to 1.69 AU, Venus lies sunward of the zone, Earth and Mars lie inside it and Ceres lies beyond it; only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band, 0.75 to 1.77 AU, which widens the zone at both edges.',
+    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. On the conservative definition, 0.98 to 1.69 AU, Venus lies sunward of the zone, Earth and Mars inside it and Ceres beyond it; only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band.',
   'scenario.keplers-2nd-law.title': "Kepler's 2nd Law - Equal Areas",
   'scenario.keplers-2nd-law.summary':
     'A planet in a nearly circular orbit and an eccentric orbiter around a central star. The area sweep visualization starts automatically for the eccentric body - watch how the wedges change shape but maintain equal area, showing why objects move faster at periapsis than at apoapsis.',
   'scenario.gw150914.title': 'GW150914: First Gravitational Wave Merger',
   'scenario.gw150914.summary':
-    'Simulates the historic merger of two massive black holes (36 & 29 M☉) detected by LIGO in 2015. Watch as they spiral together and merge into a single, more massive black hole. The model draws one gravitational-wave ripple, at the merger; the inspiral before it emits none.',
+    'Simulates the historic merger of two massive black holes (36 & 29 M☉) detected by LIGO in 2015. Watch as they spiral together and merge into a single, more massive black hole; the model draws one gravitational-wave ripple, at the merger.',
   'scenario.binary-bh.title': 'Binary Black Hole',
   'scenario.binary-bh.summary':
     'Two stellar-mass black holes (15 & 10 M☉) locked in mutual orbit, with 42 small bodies around them. Watch as they spiral together and eventually merge into a single, more massive black hole; the model draws one gravitational-wave ripple, at the merger. No jets are drawn.',
   'scenario.triple-bh-system.title': 'Triple Black Hole',
   'scenario.triple-bh-system.summary':
-    'A three-body dance of massive black holes (20, 15 & 10 M☉) in a complex orbital arrangement, among 60 smaller bodies. In the 3,000 time units checked, no hole is ejected and none merges: a chaotic system can hold together a long time before it breaks up. Demonstrates the chaotic nature of multi-body gravitational systems.',
+    'A three-body dance of massive black holes (20, 15 & 10 M☉) among 60 smaller bodies. In the 3,000 time units checked, none is ejected and none merges: a chaotic system can hold together a long time.',
   'scenario.supermassive-bh.title': 'Supermassive Core',
   'scenario.supermassive-bh.summary':
     'One enormous black hole (80 M☉, a scaled-down stand-in for the millions of solar masses in a real galactic nucleus) dominates a dense swarm of 50 planets, 5 gas giants and 100 asteroids, tearing some into tidal debris. Spectacular accretion disks, as around real supermassive black holes.',
@@ -1034,7 +1034,7 @@ export const EN = {
     'A bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars. Where they crowd they merge, and few remain by t = 2,000.',
   'scenario.kuiper-belt.title': 'Kuiper Belt',
   'scenario.kuiper-belt.summary':
-    "A schematic of the Kuiper Belt, not a scale model. Eight real dwarf planets and large objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) have their published masses and their true order from the Sun, but circle at 2.0 to 3.4 AU instead of 39 to 507, so Pluto's year here is 3.3 years against 248. A dozen small bodies are named (Ixion, Huya, 2002 AW197 and others).",
+    "A schematic of the Kuiper Belt, not a scale model. Eight real dwarf planets and large objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their masses and their order from the Sun but circle at 2.0 to 3.4 AU, not 39 to 507: Pluto's year is 3.3 years here, 248 in life.",
   'scenario.ring-gap.title': 'Ring Gap: a moon and a ring',
   'scenario.ring-gap.summary':
     'A Saturn-mass planet, a ring of 200 particles, a resonant moon whose 2:1 resonance falls inside the ring and a shepherd moon inside it. A scale model: lengths are stretched and G carries the exaggeration, and both moons are far heavier than Mimas and Pan. The ring thins at the resonance, the shepherd opens no clear lane, and the ring does not empty, because its particles do not collide.',
@@ -1058,7 +1058,7 @@ export const EN = {
     'Two neutron stars (1.4 M☉ each) start on a bound orbit and merge on their first close pass, with a gravitational-wave ripple and a kilonova flash. The model makes no gamma-ray burst or heavy elements. Based on LIGO event GW170817.',
   'scenario.pulsar-system.title': 'Pulsar with Planets',
   'scenario.pulsar-system.summary':
-    'A neutron star flagged as a pulsar and named PSR B1257+12, with three planets named for the first confirmed exoplanets, found around that pulsar. It stands in for that system, not for its measurements: the three planets all orbit at about 2.1 AU with 0.17 to 0.68 Earth masses (the real ones are at 0.19, 0.36 and 0.46 AU), and the star turns once every 0.2 to 1.6 seconds, slow enough to watch, not every 6.2 milliseconds.',
+    "A pulsar named PSR B1257+12, with three planets named for the first confirmed exoplanets. A stand-in, not that system's measurements: the planets all orbit near 2.1 AU (the real ones: 0.19, 0.36 and 0.46 AU) and the star turns every 0.2 to 1.6 seconds, not every 6.2 milliseconds.",
   'scenario.white-dwarf-binary.title': 'White Dwarf Binary',
   'scenario.white-dwarf-binary.summary':
     'Two white dwarfs (0.5 to 1.1 M☉ each, at random) start on a bound orbit and merge on their first pass. No mass moves between them before then, and a merger over 1.4 M☉ leaves a neutron star, no supernova. A debris disk circles them.',
@@ -1076,7 +1076,7 @@ export const EN = {
     'A diverse collection of compact objects: multiple black holes, neutron stars, and white dwarfs of various masses interacting in a dense environment. Perfect for studying the different types of stellar endpoints and their interactions.',
   'scenario.millisecond-pulsar.title': 'Millisecond Pulsar',
   'scenario.millisecond-pulsar.summary':
-    'A recycled pulsar: a neutron star with a white dwarf companion and 27 bodies of planetary debris. Real recycled pulsars are spun up by accretion to periods of milliseconds and are among the most precise timekeepers in the universe; this one turns once every 0.2 to 1.6 seconds, slow enough to watch, and most of the debris about the pair does not stay bound.',
+    'A recycled pulsar: a neutron star with a white dwarf companion and 27 bodies of debris. Real ones are spun up by accretion to millisecond periods and are among the most precise timekeepers in the universe; this one turns every 0.2 to 1.6 seconds, and most of the debris does not stay bound.',
   'scenario.tidal-disruption-event.title': 'Tidal Disruption',
   'scenario.tidal-disruption-event.summary':
     'A star on a plunging orbit falls toward a 2,000 M☉ black hole, an intermediate-mass hole, not a supermassive one. Its tides tear part of the star away: it keeps about 80% of its mass and flies on, trailing a stream of debris.',

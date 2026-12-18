@@ -3721,7 +3721,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: burns set from the student's own readings and conversions, the second-burn and total-cost steps revised, the first-burn answers no longer printed, and a late burn run so the student sees the miss. Planner timing: Apply adds the impulse at the moment the clock stands (js/maneuverPlanner.js applyBurn), so the late burn needed no planner change. The craft stays at the top of its arc, paused, when second-burn-from-readings opens. Undo rebuilds the world and the lesson binds its roles when a screen opens, so the undo is its own screen.",
+      "reason": "FOCUSED: burns set from the student's own readings and conversions, the second-burn and total-cost steps revised, the first-burn answers no longer printed, and a late burn run so the student sees the miss. Planner timing: Apply adds the impulse at the moment the clock stands (js/maneuverPlanner.js applyBurn), so the late burn needed no planner change. The craft stays at the top of its arc, paused, when second-burn-from-readings opens. Undo rebuilds the world and the lesson binds its roles when a screen opens, so the undo is its own screen. Setup pin (D-R4-REPAIR-04-02): the Orbital Transfer Lab now opens at speed 5 instead of 60, which would have changed this lesson's pacing; its setup declares settings sim_speed 60, so every step runs at the speed it was written for. No step id, text, answer or tolerance changed.",
       "step_revisions": [
         {
           "sid": "apply-the-first-burn",
@@ -14845,7 +14845,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card asked whether the student can keep the system stable, but as shipped only the star pulls on the planets and the semi-major axis of b changes by 6.5e-6, so the question has a fixed answer. It now says only the star pulls on them, so the orbits hold as built, and that the real planets also pull on one another, which is how their masses were weighed (with mutual gravity the chain holds for 1,000 orbits of b, a changing by 0.12%). Period of b 1.503 d, axes and masses match js/data/trappist1.js. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card asked whether the student can keep the system stable, but as shipped only the star pulls on the planets and the semi-major axis of b changes by 6.5e-6, so the question has a fixed answer. It now says only the star pulls on them, so the orbits hold, and that the real planets also tug on each other (with mutual gravity the chain holds for 1,000 orbits of b, a changing by 0.12%). Period of b 1.503 d, axes and masses match js/data/trappist1.js. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15065,7 +15065,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is a marker about 800,000 times its horizon (8.1e5), so the horizon is read from the readout; the card text was cut to 495 characters (English) and 496 (Spanish), the card limit being 500. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the world is sound (four circular orbits hold for 700 t, the Kepler period to 0.02%, the four horizon figures within 0.1% of independent values); the card now says the drawn hole is a marker about 800,000 times its horizon (8.1e5), so the horizon is read from the readout; the card text was cut to 476 characters (English) and 494 (Spanish), the card limit being 500. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15120,7 +15120,7 @@
       "planning": "REVIEW",
       "owner": 465,
       "disposition": "REVISED",
-      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the configuration will eventually eject one hole while two merge; in 3,000 t, at any rate under either seed, no hole is ejected and none merges. It now says that, and that 60 smaller bodies share the system. The start (speeds of 12.6 to 17.6 u/t against 9.6 for an equal triangle) is unchanged: the card makes no claim about it, and a start that does break up is a change of the world left to the maintainer. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME (card, both languages; no world, row or setting changed): the card said the configuration will eventually eject one hole while two merge; in 3,000 t, at any rate under either seed, no hole is ejected and none merges. It now says that, among 60 smaller bodies. The start (speeds of 12.6 to 17.6 u/t against 9.6 for an equal triangle) is unchanged: the card makes no claim about it, and a start that does break up is a change of the world left to the maintainer. The card also gains its what-to-try line in both languages (D-R4-465-02, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
@@ -15153,7 +15153,7 @@
       "planning": "CORRECT",
       "owner": 462,
       "disposition": "REVISED",
-      "reason": "REFRAME as schematic (card, both languages; no world, row or setting changed): the card called it an accurate simulation. It now says the eight named objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their published masses and their true order from the Sun but circle at 2.0 to 3.4 AU instead of 39 to 507, so Pluto's year is 3.3 years here against 248, and that a dozen small bodies are named. Measured: the 300 small bodies lie at 1.5 to 9.9 AU, none in 30 to 55 AU; no zoom shows the eight apart (0.17 px at 1366x800 and 0.08 px at 375x812 for the closest pair, from geometry; the browser looks NOT RUN). Stability at 50,000 t holds where run (30 fps, 60 fps), NOT RUN at 120 fps (time budget). The world is unchanged: rebuilding it to real scale is the maintainer's question. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
+      "reason": "REFRAME as schematic (card, both languages; no world, row or setting changed): the card called it an accurate simulation. It now says the eight named objects (Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna) keep their published masses and their true order from the Sun but circle at 2.0 to 3.4 AU instead of 39 to 507, so Pluto's year is 3.3 years here against 248. Measured: the 300 small bodies lie at 1.5 to 9.9 AU, none in 30 to 55 AU; no zoom shows the eight apart (0.17 px at 1366x800 and 0.08 px at 375x812 for the closest pair, from geometry; the browser looks NOT RUN). Stability at 50,000 t holds where run (30 fps, 60 fps), NOT RUN at 120 fps (time budget). The world is unchanged: rebuilding it to real scale is the maintainer's question. The card also gains its what-to-try line in both languages (D-R4-462-02, D-R4-462-03, D-R4-REPAIR-04-01)",
       "pr": null
     },
     {
