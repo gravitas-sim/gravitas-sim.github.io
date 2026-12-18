@@ -17,9 +17,9 @@ The work plan for the next catalog builders. `npm run ledger:check` stays green 
 
 ## Counts
 
-- Stale rows: 130 (122 investigations, 4 bench labs, 4 courses).
-- Stamp: 77 rows whose later changes were only to the Spanish shadows.
-- Real re-read: 53 rows (5 with walk VERIFIED over changed sources, 22 more changed by the second review's fixes, 26 others).
+- Stale rows: 65 (130 before the 65 stamps; the counts of the method above are the 130).
+- Stamp: 0 rows left; 65 of the 77 were stamped after a read, 12 moved to the real re-read.
+- Real re-read: 65 rows: the 53 listed first (5 with walk VERIFIED over changed sources, 22 more changed by the second review's fixes, 26 others) and the 12 moved from the stamp list.
 - Rows whose reason or walk text this change wrote from a read of the lesson's diff (not a re-read of the whole row): 39; they are marked in the lists and still owe the full re-read where they are in the real list.
 - Not stale: 43 rows (6 activity, 2 course, 11 sequence and 24 investigation rows).
 
@@ -87,85 +87,24 @@ The work plan for the next catalog builders. `npm run ledger:check` stays green 
 - `weighing-stars`: #1049 (English: depth/weighing-stars.js, weighing-stars.js). Instrument modules changed since: binaryWidgets.js x1
 - `why-the-bright-ones-win`: #1050 (English: why-the-bright-ones-win.js; Spanish). Notes: row text edited since: #1050 (leak, step_revisions). Instrument modules changed since: surveyWidgets.js x4
 
-## Stamp: only the Spanish shadows changed (77)
+### Moved to the real re-read from the stamp list (12)
 
-- `binary-planet-lab` (bench lab): #1007 (Spanish)
-- `circumbinary-planet-lab` (bench lab): #1007 (Spanish)
-- `gravity-assist-heliocentric` (bench lab): #1007 (Spanish)
-- `gravity-assist-lab` (bench lab): #1007 (Spanish)
-- `a-night-at-the-telescope`: #1032 (Spanish). Notes: changed by the second review (#1032 or #1041); reason or walk text written in this change (not a full re-read). Instrument modules changed since: exposureWidgets.js x1, photcalWidgets.js x1, skyWidgets.js x1, strategyWidgets.js x2
-- `binary-star-planets`: #1007 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041)
-- `butterfly-effect`: #1007 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: chaosWidgets.js x1
-- `cluster-membership`: #945 (Spanish). Instrument modules changed since: galacticWidgets.js x3
-- `color-and-temperature`: #945 (Spanish). Instrument modules changed since: lightWidgets.js x2
-- `comets-and-the-sun`: #945 (Spanish)
-- `coordinates-and-time`: #945 (Spanish); #949 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: skyWidgets.js x1
-- `counts-to-magnitudes`: #989 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2; reason or walk text written in this change (not a full re-read). Instrument modules changed since: photcalWidgets.js x1
-- `deep-or-wide`: #1041 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: surveyDesignWidgets.js x1
-- `design-the-schedule`: #1007 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: strategyWidgets.js x2
-- `detect-this-planet`: #1007 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: exoplanetWidgets.js x2
-- `exo-dilution`: #1007 (Spanish)
-- `exo-planet`: #1007 (Spanish)
-- `from-photons-to-a-number`: #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: exposureWidgets.js x1, photcalWidgets.js x1
-- `from-star-to-remnant`: #945 (Spanish). Instrument modules changed since: remnantsWidgets.js x1
-- `goldilocks-question`: #1007 (Spanish). Instrument modules changed since: habitabilityLimitsWidgets.js x1, habitabilityWidgets.js x2
-- `how-far-and-how-sure`: #945 (Spanish); #1050 (Spanish). Notes: walk VERIFIED over changed sources; row text edited since: #1050 (reason); reason or walk text written in this change (not a full re-read). Instrument modules changed since: gaiaWidgets.js x1
-- `how-hot-is-the-day-side`: #1007 (Spanish). Instrument modules changed since: atmosphereWidgets.js x1
-- `how-many-earths`: #1007 (Spanish). Notes: walk VERIFIED over changed sources; reason or walk text written in this change (not a full re-read). Instrument modules changed since: occurrenceWidgets.js x1
-- `how-old-is-this-white-dwarf`: #945 (Spanish). Instrument modules changed since: remnantsWidgets.js x1
-- `integrators-in-practice`: #1007 (Spanish)
-- `l3-eclipse`: #1007 (Spanish)
-- `l3-kozai`: #1007 (Spanish)
-- `l3-resonant`: #1007 (Spanish)
-- `l3-seen`: #1007 (Spanish)
-- `l3-tilts`: #1007 (Spanish)
-- `lagrange-points`: #1007 (Spanish). Notes: walk VERIFIED over changed sources; reason or walk text written in this change (not a full re-read)
-- `measuring-the-moon`: #1007 (Spanish); #1041 (Spanish); #1049 (Spanish). Notes: walk VERIFIED over changed sources; changed by the second review (#1032 or #1041); row text edited since: #1050 (reason); reason or walk text written in this change (not a full re-read). Instrument modules changed since: imagingWidgets.js x2
-- `ml-cruise`: #1016 (Spanish)
-- `ml-orbit`: #1016 (Spanish)
-- `ml-window`: #1016 (Spanish)
-- `moons-of-the-giants`: #945 (Spanish). Instrument modules changed since: jovianWidgets.js x1
-- `one-planet-every-method`: #1007 (Spanish); #1032 (Spanish); #1041 (Spanish); #1049 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2. Instrument modules changed since: atmosphereWidgets.js x1, jointWidgets.js x1, vettingWidgets.js x2
-- `phases-and-albedo`: #1007 (Spanish). Instrument modules changed since: atmosphereWidgets.js x1
-- `phases-and-eclipses`: #945 (Spanish). Instrument modules changed since: skyWidgets.js x2
-- `plan-a-night`: #945 (Spanish). Instrument modules changed since: skyWidgets.js x3
-- `plan-an-exposure`: #1020 (Spanish). Instrument modules changed since: exposureWidgets.js x1
-- `planet-or-not`: #1007 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: vettingWidgets.js x2
-- `planning-a-transit-campaign`: #1007 (Spanish); #1032 (Spanish); #1041 (Spanish); #1049 (Spanish). Notes: walk VERIFIED over changed sources; changed by the second review (#1032 or #1041); reason or walk text written in this change (not a full re-read). Instrument modules changed since: strategyWidgets.js x2
-- `power-law-gravity`: #945 (Spanish). Instrument modules changed since: powerLawWidgets.js x2
-- `propose-an-observation`: #1041 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: surveyDesignWidgets.js x1
-- `radial-velocity`: #989 (Spanish); #1007 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: exoplanetWidgets.js x2, jointWidgets.js x1
-- `refitting-a-transit`: #1007 (Spanish)
-- `retrograde-motion`: #1007 (Spanish)
-- `the-beat-of-a-star`: #945 (Spanish). Instrument modules changed since: variableWidgets.js x1
-- `the-clock-that-drifts`: #989 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2. Instrument modules changed since: ttvWidgets.js x2
-- `the-limit`: #945 (Spanish). Notes: row text edited since: #1050 (reason); reason or walk text written in this change (not a full re-read). Instrument modules changed since: interiorsWidgets.js x2
-- `the-metallicity-term`: #1007 (Spanish); #1050 (Spanish). Notes: row text edited since: #1050 (leak, step_revisions). Instrument modules changed since: variablesIIWidgets.js x2
-- `the-saturated-star`: #989 (Spanish). Notes: reason or walk text written in this change (not a full re-read). Instrument modules changed since: effectsWidgets.js x1
-- `the-scale-of-the-solar-system`: #945 (Spanish)
-- `the-shape-of-expansion`: #945 (Spanish). Notes: reason or walk text written in this change (not a full re-read). Instrument modules changed since: cosmologyWidgets.js x2
-- `the-sky-background`: #945 (Spanish); #949 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: exposureWidgets.js x1, skyWidgets.js x1
-- `the-sun-through-the-year`: #945 (Spanish). Instrument modules changed since: skyWidgets.js x3
-- `the-suns-power`: #1007 (Spanish). Instrument modules changed since: sunWidgets.js x1
-- `the-transit-that-was-a-star`: #1007 (Spanish); #1032 (Spanish); #1041 (Spanish); #1049 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2. Instrument modules changed since: transitWidgets.js x2, vettingWidgets.js x2
-- `the-turning-sun`: #1007 (Spanish). Instrument modules changed since: sunWidgets.js x1
-- `twelve-nights`: #1007 (Spanish). Instrument modules changed since: observingWidgets.js x2
-- `two-clusters-two-ages`: #945 (Spanish); #1032 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: clusterFitWidgets.js x1, stellarEvolutionWidgets.js x1
-- `two-greenhouse-models`: #1007 (Spanish). Notes: reason or walk text written in this change (not a full re-read). Instrument modules changed since: atmosphereWidgets.js x1
-- `two-periodograms`: #1007 (Spanish)
-- `two-stars-eclipsing`: #1007 (Spanish). Notes: named in record section 5.2. Instrument modules changed since: eclipseWidgets.js x2
-- `two-telescopes-one-question`: #1041 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: surveyDesignWidgets.js x1
-- `wanderers-on-the-sky`: #945 (Spanish). Instrument modules changed since: skyWidgets.js x2
-- `weighing-the-stars-for-real`: #1007 (Spanish); #1050 (Spanish). Notes: row text edited since: #1050 (leak, step_revisions). Instrument modules changed since: massesWidgets.js x2
-- `what-a-telescope-resolves`: #989 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2; reason or walk text written in this change (not a full re-read). Instrument modules changed since: telescopeWidgets.js x2
-- `what-gaia-does-not-see`: #945 (Spanish); #1050 (Spanish). Notes: walk VERIFIED over changed sources; row text edited since: #1050 (leak, step_revisions); reason or walk text written in this change (not a full re-read). Instrument modules changed since: gaiaWidgets.js x1
-- `what-kinds-of-planets-exist`: #1007 (Spanish); #1032 (Spanish); #1041 (Spanish); #1049 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2. Instrument modules changed since: jointWidgets.js x1, occurrenceWidgets.js x1
-- `when-a-star-explodes`: #945 (Spanish). Instrument modules changed since: remnantsWidgets.js x1
-- `when-orbits-lock`: #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: resonanceWidgets.js x1
-- `which-instrument-for-which-question`: #945 (Spanish); #949 (Spanish); #1032 (Spanish). Notes: changed by the second review (#1032 or #1041). Instrument modules changed since: exposureWidgets.js x1
-- `which-kind-of-variable`: #1007 (Spanish). Notes: row text edited since: #1050 (reason); its reason carries the hash-only sentence. Instrument modules changed since: variableWidgets.js x1, variablesIIWidgets.js x2
-- `why-the-period-is-wrong`: #1007 (Spanish); #1041 (Spanish). Notes: changed by the second review (#1032 or #1041); named in record section 5.2. Instrument modules changed since: strategyWidgets.js x2
-- `why-venus-is-hot`: #1007 (Spanish). Notes: reason or walk text written in this change (not a full re-read). Instrument modules changed since: atmosphereWidgets.js x1
+- `counts-to-magnitudes`: #1041 English: the deeper zero-point step changes its rule from Z1 minus k (24.590) to Z1 plus k (25.016, an extrapolation) (photometric-calibration-sequence.js).
+- `one-planet-every-method`: #1032 English: the step on two methods and one planet no longer says the depth is 1.40 percent (exoplanet-sequence.js); Spanish edited to match.
+- `planet-or-not`: #1032 English: the decide-g and decide-h steps lose the 0.17 pixel, 2 sigma and 37 percent figures and reword the validator message (vetting-sequence.js).
+- `propose-an-observation`: #1041 English and Spanish: step what-the-plan-reaches gains a rule that rejects a depth at or below zero or a negative count (survey-propose.js).
+- `the-clock-that-drifts`: #1041 English: step A second planet shows the earlier pair until the next step switches it (TIMING system 2, system hidden); the because text and the deeper step are reworded (ttv-sequence.js).
+- `the-metallicity-term`: #1050 English: a new PLZ_HELD panel withholds gamma, the two moduli, the shift and the factor until the-distance-twice (variables-ii-sequence.js).
+- `the-transit-that-was-a-star`: #1041 and #1049 English: the deeper diluted-radius answer 2.37 becomes 2.36 R⊕ in the answer, worked text and guide summary (exoplanet-sequence.js).
+- `weighing-the-stars-for-real`: #1050 English: the Two stars, one center step holds back star 2 and the mass rows until the prediction (MIN_HELD in binary-masses-sequence.js, massesWidgets.js).
+- `what-a-telescope-resolves`: #1041 English: the deeper Rayleigh step changes the expected FWHM 0.77 to 0.767, its uncertainty and tolerance, and refuses a zero uncertainty (telescope-sequence.js).
+- `what-gaia-does-not-see`: #1050 English: step cuts-overlap moves from after read-what-is-left to after the-distance-moves (gaia-sequence.js).
+- `what-kinds-of-planets-exist`: #1032 and #1041 English: the survey-bin because text, the Jupiter density removed from a misconception, and a validate message that now says about 2 percent transit and 0.4 percent are listed (exoplanet-sequence.js).
+- `why-the-period-is-wrong`: #1041 English: the deeper verify-on-a-series step accepts an uncertainty of 0.0001 to 0.0004 (was 0.0002 within 0.0002) and refuses zero (strategy-sequence.js).
+
+## Stamp: only the Spanish shadows changed (0 left)
+
+All 77 rows were read. 65 were stamped with a note of what was read (`reread` in each row); the other 12 changed in English text, data or steps and are listed under 'Moved to the real re-read' above.
 
 ## Browser re-walk owed
 
