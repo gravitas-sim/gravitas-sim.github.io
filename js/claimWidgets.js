@@ -983,6 +983,7 @@ const PROFILE = {
         { label: t('claimW.p.row.dof'), value: String(f.dof) },
         f.terms === 2
           ? {
+              id: 'slope',
               label: t('claimW.p.row.slope'),
               value: `${fix(f.beta[1], 3)} ± ${fix(f.sigma[1], 3)}`,
               emphasis: true,
@@ -993,16 +994,19 @@ const PROFILE = {
               emphasis: true,
             },
         {
+          id: 'chi2',
           label: t('claimW.p.row.chi2'),
           value: fix(f.chi2, 1),
           emphasis: true,
         },
         {
+          id: 'reduced',
           label: t('claimW.p.row.reduced'),
           value: fix(f.reduced, 2),
           emphasis: true,
         },
         {
+          id: 'pvalue',
           label: t('claimW.p.row.pvalue'),
           value: f.p < 0.001 ? '< 0.001' : fix(f.p, 3),
           emphasis: true,
