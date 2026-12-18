@@ -4094,7 +4094,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "78eee1698361486c140cfc109849ef60680dc9cd1323e1c0b4cdd48c7c9121f3"
+      "hash": "78eee1698361486c140cfc109849ef60680dc9cd1323e1c0b4cdd48c7c9121f3",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (six core steps, eight deeper, the Spanish shadow of #1007 and #1050) against every cell, with the diffs of #1050 (SPIN_HELD on a-flickering-point and two-maxima-predict, the introduction and the Spanish bodies), #1041 and #1007 to the spin panel. The #1050 edit already wrote the L2 note and the a-flickering-point step revision; both match the steps and the panel (withhold period, alternative and fold until rotation-period). No cell was false; the spin panel now also offers tables (#1007), which omit the fold while it is withheld. Browser walk not run."
+      }
     },
     {
       "id": "investigation:how-fast-does-the-star-spin",
@@ -8526,21 +8530,21 @@
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
         "L2": "HOLDS (362): the a/R* menu opens on 'Choose…' (D-R4-362-08), so no orbit size is chosen for the student, and a numeric option is written in the reader's decimal mark (D-R4-362-17); the notebook's own settings (8,000 steps, a/R* 9.21) are named as the notebook's defaults and are not an answer; the refusal step tells the student to reset a/R* to 9.21 so the line they test is the one named.",
-        "L3": "PARTIAL (362): the width prediction is held and returns at the-draws-at-your-ratio; the posterior and profile ratios (0.99) and the interval figures left the bodies (tested). Recorded for the editorial pass: (1) the because of pick-the-ratio-predict-the-width, shown at the reveal, gives the cause (the held numbers are correlated with Rp/R* and a fit that frees them carries their uncertainty into it) that why-narrower then asks as a graded choice; (2) did-it-converge's body says 'A sampler's draws mean something only if the chain has run long enough to forget where it started', which is the content of the right option of refuse-a-short-run, a prediction the student has not yet made. Not walked in order as a student against every earlier tip.",
+        "L3": "PARTIAL (362): the width prediction is held and returns at the-draws-at-your-ratio; the posterior and profile ratios (0.99) and the interval figures left the bodies (tested). Recorded for the editorial pass: (1) the because of pick-the-ratio-predict-the-width, shown at the reveal, gives the cause (the held numbers are correlated with Rp/R* and a fit that frees them carries their uncertainty into it) that why-narrower then asks as a graded choice; (2) did-it-converge's body says 'A sampler's draws mean something only if the chain has run long enough to forget where it started', which is the content of the right option of predict-which-runs-are-refused (was refuse-a-short-run), a prediction the student has not yet made. Not walked in order as a student against every earlier tip.",
         "L4": "PARTIAL (362): no median, width or diagnostic is printed in a body before the student's own table; the fit panel's 0.1193 and 0.0016 are given as the reference to compare with, and did-it-converge gives the limits the notebook holds, not the values. Recorded: profile-and-posterior's body says of the two ratios the student is told to read 'both are close to one', and its question then asks what 'that agreement' says.",
         "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict; the instructor expectations carry the key for instructors (js/data/instructorExpectations.js, not re-read line by line here); the lesson has no panel readout."
       },
       "task_rule_items": [
         "T1: the readings are the student's own runs of the notebook, typed back from its table and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-14, -05); the run's capsule records the notebook's hash and the light curve's. The two refusal runs are not captured.",
-        "T2: pick-the-ratio-predict-the-width is held and returns at the-draws-at-your-ratio as the plain verdict, after the menu choice; the reveal does not set it beside the student's own width, which sits in the same step's fields. refuse-a-short-run is a graded choice answered before the runs, not a held prediction (D-R4-362-17).",
+        "T2: pick-the-ratio-predict-the-width is held and returns at the-draws-at-your-ratio as the plain verdict, after the menu choice; the reveal does not set it beside the student's own width, which sits in the same step's fields. predict-which-runs-are-refused (was refuse-a-short-run) is a graded choice answered before the runs, not a held prediction (D-R4-362-17).",
         "T3: the draws run changes a/R* only; the refusal runs change the step count only, with a/R* reset to 9.21.",
         "T4: why-narrower and profile-and-posterior are answered from the interval and the ratios the student found in their own run, whichever a/R* they held.",
-        "T5: authored feedback on profile-and-posterior (3 wrong options), why-narrower (2) and refuse-a-short-run (2), and validate messages that name the slip (another a/R*'s medians named; right medians with the width not yet read); the width prediction carries a because only.",
+        "T5: authored feedback on profile-and-posterior (3 wrong options), why-narrower (2) and predict-which-runs-are-refused (2), and validate messages that name the slip (another a/R*'s medians named; right medians with the width not yet read); the width prediction carries a because only.",
         "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-12) and the experiment is the notebook on /compute/, online only (about 9 MB of Python the first time, a run about a minute); how long a run takes on a slow machine was not measured here."
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: the orbit size the notebook holds is the student's own choice from a menu and the width of the interval is predicted before it is run, the profile ratios are read from the student's own run, the refusal question is now a prediction made before two runs with the generated refusal limits in its because, and the lesson stays on a quiet canvas to its last step (register D-R4-362-10 to -14, -17, -18, -21; PR 717, with 738 for the Spanish check messages). Two steps were retired with successors, so the task is REVISED. L3 and L4 carry recorded residuals, and the refusal prediction is a graded choice, not a held one (D-R4-362-17). No student walk is claimed; the walk column stays NOT RUN.",
+      "reason": "FOCUSED: the orbit size the notebook holds is the student's own choice from a menu and the width of the interval is predicted before it is run, the profile ratios are read from the student's own run, the refusal question is now a prediction made before two runs with the generated refusal limits in its because, and the lesson stays on a quiet canvas to its last step (register D-R4-362-10 to -14, -17, -18, -21; PR 717, with 738 for the Spanish check messages). Three steps were retired with successors (how-wide, the-draws and, in #1049, refuse-a-short-run, D-R4-REPAIR-RETIRE-01), so the task is REVISED. L3 and L4 carry recorded residuals, and the refusal prediction is a graded choice, not a held one (D-R4-362-17). No student walk is claimed; the walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "what-a-sampler-does",
@@ -8577,7 +8581,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "988e6c6c9ef4629392207644a43a1c6d169161fc9c5b309113c3b78f8ddd4b0f"
+      "hash": "988e6c6c9ef4629392207644a43a1c6d169161fc9c5b309113c3b78f8ddd4b0f",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (eight core steps, both retired maps, the Spanish shadow and its check catalogue) against every cell of the row, with the diffs of #1007 and #1049. #1049 retired refuse-a-short-run to predict-which-runs-are-refused: the reason said two steps were retired (now three), and the leak L3 note and rule items T2 and T5 still used the old step id; all corrected. Quantities, limits and the held prediction match the lesson. Browser walk not run."
+      }
     },
     {
       "id": "investigation:scaling-the-main-sequence",
@@ -9417,7 +9425,7 @@
         "T2: predict-the-maser-check and which-term-dominates are held and revealed at the steps that read the evidence (the existing verdict box); predict-ten-hosts is held and revealed at the ten-galaxy mean.",
         "T4: the Cloud's distance picked as the largest term, a modulus compared as if it were a distance, and every term divided by the root of ten each get an authored message.",
         "T6: canvas quiet for the whole lesson (K7).",
-        "RECORDED: validate messages are English in both languages (an accepted gap, not widened)."
+        "RECORDED: the check messages of the four reading steps (a-maser-galaxy, the-maser-check, the-budget, another-galaxy: eight sentences, ok and error) are Spanish in the Spanish lesson since #945 (js/data/investigations/messages/the-first-rung.js, loaded by the Spanish module); the deeper steps carry no authored check message."
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
@@ -9490,7 +9498,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "9fc54900cfddf12f6f13828e060803c08e659dad20576a6b518c606cde833ef4"
+      "hash": "9fc54900cfddf12f6f13828e060803c08e659dad20576a6b518c606cde833ef4",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (nine core steps, five deeper, retired map, Spanish shadow and its message catalogue) against every cell of the row, with the diffs of #945 and #1049. The step_revisions already name the #1049 retirement of predict-the-maser-check; the line saying the check messages are English in both languages was out of date (eight check sentences are Spanish since #945) and now says so. Other cells hold. Browser walk not run."
+      }
     },
     {
       "id": "investigation:the-gaps-in-the-belt",
@@ -9523,7 +9535,7 @@
       "open_items": [],
       "questions": {
         "Q1": "Yes: the student chooses how deep the 3:1 gap is, counts the window, reads the depletion with its interval, then changes the window, the cut and the baseline and watches a real catalog's depletion move; a paragraph could not show that a depth belongs to a stated window, cut and baseline.",
-        "Q2": "The canvas is quiet, so only the histogram instrument is on screen; each step names the window, width, H limit or degree to set and the row to read; the instrument's own description names its controls and no value.",
+        "Q2": "The canvas is quiet, so only the histogram instrument is on screen; each step names the window, width, H limit or degree to set and the row to read; the instrument's own description names its controls and no value. Since #1007 the instrument also offers what its canvas draws as two tables for use without the picture (the count and the baseline in each bin, and the resonance windows); the controls, rows and the steps that name them are unchanged.",
         "Q3": "The counts, the depletion and its interval are one catalog read through one instrument; every stated figure is recomputed from the kernel and the committed pack in tests/smallBodiesLessons.test.js.",
         "Q4": "The student decides what to say from a catalog of what was found, how deep a gap is before counting it, whether a thinning is a hole, which window is resolved, and what the verdict promises; each can be answered badly.",
         "Q5": "Met by the deeper steps: the window, the cut, the baseline, the two windows the method cannot measure, and what a depletion does not say about Jupiter."
@@ -9541,7 +9553,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: the student changes the window, the cut and the baseline and watches a real catalog's depletion move. Hash re-recorded for a shared file only (js/data/investigations/es/satellite-sequence.js, js/data/investigations/satellite-sequence.js, js/smallBodiesWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff).",
+      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: the student changes the window, the cut and the baseline and watches a real catalog's depletion move. The shared files changed again after this review: #1007 respelled the Spanish and added the instrument's tables; #1050 and #1041 edited only the How Fast Does It Spin steps and the spin panel (the rotation period and fold held back), and no step of this lesson names `withhold`. Re-read against the lesson at the tip: its steps, answers and panels are unchanged.",
       "step_revisions": [
         {
           "sid": "a-catalog-of-whats-found",
@@ -9566,7 +9578,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b1cc16711dd71b2954609739954d781b9732bd859f58ff79ad44df5ccc19150b"
+      "hash": "b1cc16711dd71b2954609739954d781b9732bd859f58ff79ad44df5ccc19150b",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (eight core steps, the deeper steps, Spanish shadow) against every cell, with the diffs of #1007, #1041 and #1050 to the shared satellite-sequence files and smallBodiesWidgets.js. Only the How Fast Does It Spin steps and the spin panel changed in substance; this lesson did not. The reason no longer says the hash was re-recorded for a shared file; Q2 now notes the belt-panel tables of #1007. Other cells hold. Browser walk not run."
+      }
     },
     {
       "id": "investigation:the-limit",
@@ -10758,7 +10774,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "FOCUSED: redesigned so the student picks the star and the latitude and finds the shift (register D-R4-376-01 and 02). Three steps carry new ids with the 3.0 text in `retired` (release 3.1).",
+      "reason": "FOCUSED: redesigned so the student picks the star and the latitude and finds the shift (register D-R4-376-01 and 02). Five steps carry new ids with the 3.0 text in `retired` (release 3.1): three core (rise-shift to shift-on-two-stars, a-month-on to when-it-rises-earlier, predict-tomorrow to predict-tomorrow-on-two-stars) and two deeper (sidereal-day to shift-against-the-year, time-above-the-horizon to sort-the-stars). The core prediction was retired last, in #1049 (D-R4-REPAIR-RETIRE-01), because its options changed meaning; the course pins of the-turning-sky were re-pinned with it. Re-read against the lesson at the tip: the other cells hold.",
       "step_revisions": [
         {
           "sid": "shift-on-two-stars",
@@ -10791,7 +10807,11 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f68a5cac358bcfe10c070d40118238d071dde2ae7091276f78b237b740a1445c"
+      "hash": "f68a5cac358bcfe10c070d40118238d071dde2ae7091276f78b237b740a1445c",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (core and deeper steps, retired maps, Spanish shadow) against every cell of the row, with the diff of #945 and #1049; the reason said three steps carry new ids and now says five, and names the predict-tomorrow retirement of #1049. The other cells hold. Browser walk not run."
+      }
     },
     {
       "id": "investigation:the-turning-sun",
@@ -11855,8 +11875,8 @@
       ],
       "questions": {
         "Q1": "The student identifies the four Galilean moons in frame 13 of 51 synthetic frames (made from Horizons positions; the opening says no picture of Jupiter was observed for the lesson) with the ephemeris overlay as the check, reads how far Ganymede moves between frames 14 and 16 (0.89 Jupiter radii), reads Io’s period and orbit radius from the sinusoid the fit panel has fitted (1.768 days at 5.89 radii on the designed sampling), predicts what one frame a night will give, reads that period at Sampling 0 (2.30 days, an alias of Io’s) and sees the prediction beside their own reading. The deeper steps fit Ganymede, turn its period and radius into Jupiter’s GM and mass by hand, set the GM against JPL’s value, correct the period for the motion of the Earth and Jupiter and weigh the four moons together. Every position, period, radius, GM, weighted mean and chi-square is a readout of the instrument panels, computed by the page from the frames; the student computes only the hand calculations of the quantitative and advanced steps, which the panel then checks. The core never weighs Jupiter: its eight steps end at the alias, and the weighing is the quantitative depth.",
-        "Q2": "Each step names its panel and controls: Frame and Ephemeris overlay on the frames panel (frame 13; then frames 14 and 16); Moon (1 to 4) and Sampling (0 or 1) on the fit panel, with its Period and Amplitude rows; Moon (0 to 4) and Correct (0 or 1) on the Jupiter-weigh panel, with its “Weighted mean of the four” and “Do the four agree?” rows. The canvas is quiet and stages nothing (the placeholder star is gone), so the panels are the only instruments. The prediction at once-a-night is held and returns at what-once-a-night-gave beside the period the student read at try-once-a-night, with a compare line; the step bodies say the period read is the one the Earth sees. At the quantitative and advanced depths the reveal does not follow the reading directly (L3).",
-        "Q3": "Panel rows, field labels and prose use the same names (Frame, Moon, Sampling, Period, Amplitude, Correct), days for periods, Jupiter radii for distances and amplitudes, millions of km³/s² for GM and 10²⁷ kg for the mass, and the moons in the panel’s order (Io, Europa, Ganymede, Callisto). Every number the lesson states (Callisto 26.3 radii east in frame 13; Ganymede 9.66 radii in frame 14 and 0.89 closer in frame 16; Io 1.768 days and 5.89 radii, 2.30 days from once a night, 0.565 and 0.435 turns a day; GM 127.2 million and mass 1.905 × 10²⁷ kg; 127.17 ± 0.17 against JPL’s 126.69; 0.38 percent; 126.85 ± 0.13 with chi-square 6.1 and p = 0.11; 0.63 radii north-south) is recomputed in tests/galileanMoons.test.js, which passes. The Spanish file has the English steps one for one (8 core, 9 deeper); its own header says no fluent reader has read it and that the validator messages stay in English.",
+        "Q2": "Each step names its panel and controls: Frame and Ephemeris overlay on the frames panel (frame 13; then frames 14 and 16); Moon (1 to 4) and Sampling (0 or 1) on the fit panel, with its Period and Amplitude rows; Moon (0 to 4) and Correct (0 or 1) on the Jupiter-weigh panel, with its “Weighted mean of the four” and “Do the four agree?” rows. The canvas is quiet and stages nothing (the placeholder star is gone), so the panels are the only instruments. The prediction at once-a-night is held and returns at what-once-a-night-gave beside the period the student read at try-once-a-night, with a compare line; the step bodies say the period read is the one the Earth sees. At the quantitative and advanced depths the reveal does not follow the reading directly (L3). Since #1007 the fit panel also offers what its canvas draws as two tables (the measured points, then the fitted sinusoid over the 40 days), for use without the picture (js/jovianWidgets.js); the panel's rows, controls and the steps that name them are unchanged.",
+        "Q3": "Panel rows, field labels and prose use the same names (Frame, Moon, Sampling, Period, Amplitude, Correct), days for periods, Jupiter radii for distances and amplitudes, millions of km³/s² for GM and 10²⁷ kg for the mass, and the moons in the panel’s order (Io, Europa, Ganymede, Callisto). Every number the lesson states (Callisto 26.3 radii east in frame 13; Ganymede 9.66 radii in frame 14 and 0.89 closer in frame 16; Io 1.768 days and 5.89 radii, 2.30 days from once a night, 0.565 and 0.435 turns a day; GM 127.2 million and mass 1.905 × 10²⁷ kg; 127.17 ± 0.17 against JPL’s 126.69; 0.38 percent; 126.85 ± 0.13 with chi-square 6.1 and p = 0.11; 0.63 radii north-south) is recomputed in tests/galileanMoons.test.js, which passes. The Spanish file has the English steps one for one (8 core, 9 deeper); its own header still says no fluent reader has read it and that the validator messages stay in English, but the header is out of date on the second point: since #945 the Spanish lesson loads the check catalogues messages/satellite-sequence.js and messages/depth/satellite-sequence.js, so the check messages are Spanish too (the header is listed under Found in the re-read PR). #1007 changed the Spanish only in spelling (periodo for período) and accents.",
         "Q4": "Not applicable: the measure steps dictate their settings (frame 14 then frame 16, Moon 1 at Sampling 1, Sampling 0, Moon 3, all four moons with the correction on) and a value taken at another setting is refused with the setting named, which is a slip and not a decision; no step lets the student choose a moon, a sampling or a frame to measure at. What the student does commit to are judgments: the once-a-night prediction (four options, judged beside the reading), who is farthest (one named misconception) and, at the deeper depths, what the comparison with JPL’s value tells (one named misconception) and a short answer on what Galileo’s nightly drawings could and could not show (rubric). None of them chooses what to measure or how.",
         "Q5": "The quantitative depth (4 steps) fits Ganymede (7.141 days, 14.97 radii), has the student apply GM = 4π²a³/P² by hand (127.2 million km³/s²), report Jupiter’s mass as a value ± its uncertainty (1.905 × 10²⁷ kg, uncertainty at most 0.04) and judge the comparison with JPL’s 126.69 (Ganymede’s value is almost three of its own uncertainties above it). The advanced depth (5 steps) works out how far the Earth’s and Jupiter’s motion shifts Callisto’s period (0.38 percent), has the student weigh all four moons with the correction on and read the weighted mean and chi-square (126.85, 6.1), find Callisto’s north-south offset seen 1.37 degrees off the equatorial plane (0.63 radii), derive Io’s once-a-night alias by hand (2.30 days) and write two or three sentences on what Galileo’s nightly drawings could and could not establish."
       },
@@ -11877,7 +11897,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "STRONG: the once-a-night prediction no longer meets its answer on the screen (the question and its option stop saying which periods are searched and that the period is not Io’s, the fit panel opens on the designed sampling) and is held and revealed at a new read step beside the student’s own reading; against-the-ephemeris asks for the comparison before it gives the numbers, the uncorrected chi-square waits for the student, Ganymede’s step is titled two hours, and the canvas is quiet (register D-R4-390-01; PR 857, with PR 613 for the field cues and the mass step’s placeholder). One step was inserted and no existing step id changed, so the task is REVISED for its added comparison and its quiet scene. Leaks remain and are recorded in L2, L3 and L5 (the reading steps and the hand calculations open on their own answers; at the deeper depths the reveal comes after four or nine deeper steps; the instructor text shares the deeper-step module), left for a wording and layout pass; the walk column stays NOT RUN. Hash re-recorded for a shared file only (js/data/investigations/es/satellite-sequence.js, js/data/investigations/satellite-sequence.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff).",
+      "reason": "STRONG: the once-a-night prediction no longer meets its answer on the screen (the question and its option stop saying which periods are searched and that the period is not Io’s, the fit panel opens on the designed sampling) and is held and revealed at a new read step beside the student’s own reading; against-the-ephemeris asks for the comparison before it gives the numbers, the uncorrected chi-square waits for the student, Ganymede’s step is titled two hours, and the canvas is quiet (register D-R4-390-01; PR 857, with PR 613 for the field cues and the mass step’s placeholder). One step was inserted and no existing step id changed, so the task is REVISED for its added comparison and its quiet scene. Leaks remain and are recorded in L2, L3 and L5 (the reading steps and the hand calculations open on their own answers; at the deeper depths the reveal comes after four or nine deeper steps; the instructor text shares the deeper-step module), left for a wording and layout pass; the walk column stays NOT RUN. The shared satellite-sequence files changed again after this review: #1050 edited only the How Fast Does It Spin steps (a held spin panel) and no step of this lesson names `withhold`; #1007 respelled the Spanish. Re-read against the lesson at the tip: this lesson's panels, steps and answers are unchanged, and the numbers the cells quote pass tests/galileanMoons.test.js.",
       "step_revisions": [
         {
           "sid": "a-sequence-of-frames",
@@ -11934,7 +11954,11 @@
       ],
       "walk": "NOT RUN",
       "pr": 857,
-      "hash": "04e6ebb75d7afef027b77fdafaa17adf1b39bb5340f19c4bccf9a59ba3484af1"
+      "hash": "04e6ebb75d7afef027b77fdafaa17adf1b39bb5340f19c4bccf9a59ba3484af1",
+      "reread": {
+        "date": "2026-12-18",
+        "note": "Read the lesson at the tip (core, quantitative and advanced steps, Spanish shadow and its check catalogues) against the row, with the diffs of #945, #1007 and #1050. #1050 touched only How Fast Does It Spin in the shared file; the old sentence that the hash was re-recorded for a shared file only is replaced by what was read. Q2 now notes the fit-panel tables added in #1007; Q3 no longer implies the Spanish check messages are English (they are Spanish since #945). Open items and leak notes still describe the lesson. Browser walk not run."
+      }
     },
     {
       "id": "investigation:weighing-stars",
@@ -11983,7 +12007,7 @@
       ],
       "editorial": "OPEN",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand. Phone and tablet walk (emulated touch, Chromium; no real device): a star's mass slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); I-8 over every step that uses the scene: the staged pair is in view on every step at 375x812 and 412x915; seven instrument steps fail the instrument clause at both phone sizes (the instrument clause reads the whole canvas, which scrolls inside a box that stands clear of the sheet; owner tools/visual-criteria.mjs, not changed here) and at 768x1024 the scene clause fails where the 320 px dock leaves under a third of the width open (owner css/chrome.css, a recorded decision), so the walk column is NOT VERIFIED.",
+      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand. Phone and tablet walk (emulated touch, Chromium; no real device): a star's mass slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); I-8 over every step that uses the scene: the staged pair is in view on every step at 375x812 and 412x915; seven instrument steps fail the instrument clause at both phone sizes (the instrument clause reads the whole canvas, which scrolls inside a box that stands clear of the sheet; owner tools/visual-criteria.mjs, not changed here) and at 768x1024 the scene clause fails where the 320 px dock leaves under a third of the width open (owner css/chrome.css, a recorded decision), so the walk column is NOT VERIFIED. Read again against the lesson at the tip after #1049 (core, deeper, Spanish deeper): the step revisions now list the six steps retired with successors, the last of them (which-measurement-limits-you) in #1049; the row stays OPEN, so it carries no re-read stamp, and the browser walk was not run.",
       "step_revisions": [
         {
           "sid": "you-cannot-put-a-star",
@@ -11992,6 +12016,30 @@
         {
           "sid": "what-you-can-now-say",
           "change": "REWORDED: titled Why it matters and shortened to why binaries calibrate stellar masses; the student's own summary is in say-how-the-weighing-worked and the ending."
+        },
+        {
+          "sid": "compare-the-two-arms",
+          "change": "REVISED (was back-to-the-balance-point, now retired to this id, release 3.1): the student reads the two arms and takes how many times further out Star B swings, then decides which star is the heavier; the old task only said which star stays closer to the balance point."
+        },
+        {
+          "sid": "take-the-orbit-readings",
+          "change": "REVISED (was measurement-one-how-big-is, now retired to this id, release 3.1): the student reads the two arm lengths and the star-to-star distance off the panel's rows and is not told which of them is the orbit size; that is said in the weighing step."
+        },
+        {
+          "sid": "time-the-laps",
+          "change": "REVISED (was measurement-two-how-long-does, now retired to this id, release 3.1): the student chooses how many laps to time, takes the stopwatch reading and the page works out the period of one lap, then captures the orbit; the old task timed one lap."
+        },
+        {
+          "sid": "share-the-total-out",
+          "change": "REVISED (was now-weigh-each-one, now retired to this id, release 3.1): the total comes from the student's own weighing and the ratio from their own arms (computed fields), and they write the two masses; the old task shared a given four solar masses in a given ratio of three to one."
+        },
+        {
+          "sid": "weigh-a-new-pair",
+          "change": "REVISED (was one-on-your-own, now retired to this id, release 3.1): the body gives only the separation and the period (3 AU, 3 years) and asks for the total mass; the old task said to put in a and P, cube and square them."
+        },
+        {
+          "sid": "which-reading-limits-the-mass",
+          "change": "REVISED (was which-measurement-limits-you, now retired to this id in #1049, advanced, release 3.1): the task moved from choosing which of two given uncertainties (a to 0.1 AU, P to 0.2 years: the period) contributes more, to reading how far each reading's move shifted the student's own mass in the previous step and typing which reading, a or P, limits it, so a saved answer under the old id is read as an earlier one. The check accepts the reading that moves the mass more."
         }
       ],
       "walk": "NOT VERIFIED",
