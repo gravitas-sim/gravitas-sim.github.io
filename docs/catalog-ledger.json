@@ -10922,7 +10922,7 @@
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads. The fields the student takes from the list carry no `want` at all where the value is the student's own choice (the two samples).",
         "L2": "HOLDS: read-the-mean-cross opens at 250 pc in the Schönrich frame, read-both-frames at 250 pc in the mean-of-stars frame and choose-two-samples at 250 pc, so none opens on the answer (tools/authoring/neutralStart.mjs reports no opens-at-answer finding); the first two steps and the mean prediction open on the sky map, where the stars' mean is not drawn; the frame prediction opens on the velocity plot at 100 pc in the mean-of-stars frame, where the cross is drawn but is not what that prediction asks about.",
-        "L3": "DOES NOT HOLD at one step's feedback: the refusal of read-the-mean-cross for Sun values with the stars' signs says 'The Sun's own motion is minus that mean', and the sign misconceptions of its fields say the same; that is the answer of predict-the-mean, held until why-v-is-big, and it shows after a wrong sign only (read from the step definitions, not run in a browser; found in this re-read and not repaired here). The rest HOLDS for the two predictions: the instrument's note no longer says the Sun's motion is minus the stars' mean and its frame row no longer says the stars lag the Galaxy's rotation (both stated before a question that asks for them); the frame prediction gives the Strömberg lag as a row to read and the adopted value only as adopted, with no number. Not walked in order as a student against every earlier tip.",
+        "L3": "HOLDS for the two predictions since this change. Before it the refusal of read-the-mean-cross for Sun values with the stars' signs said 'The Sun's own motion is minus that mean', the sign feedback of the three Sun fields said the same, and the two cross fields said the typed sign was the Sun's, not the cross's: that is the answer of predict-the-mean, held until why-v-is-big (seen in a browser before and after: typing the stars' signs showed it, now the refusal tells the student to take the readings with the buttons and compare each sign with the cross). The hint of predict-which-frame told the student to ask what they had been told about the adopted value's size, and the step gives none; it now says the list does not give that size until the frame is chosen (seen in a browser before and after). Open and left: the second objective of the lesson says the Sun's motion is minus the stars' mean velocity, shown on the lesson card before any step. The rest HOLDS for the two predictions: the instrument's note no longer says the Sun's motion is minus the stars' mean and its frame row no longer says the stars lag the Galaxy's rotation (both stated before a question that asks for them); the frame prediction gives the Strömberg lag as a row to read and the adopted value only as adopted, with no number. Not walked in order as a student against every earlier tip.",
         "L4": "HOLDS: no V value or gap is stated before the step that takes it (the-lsr-problem follows read-both-frames and no longer prints 4, 12.24 or 8 km/s); the first hint rungs locate controls and rows. The step feedback names the slip, never the value.",
         "L5": "HOLDS: the generated description of the velocity plot and the sky map is unchanged; the evidence box and the instructor text show the answers only after the reveal and to the instructor. Since #1007 the canvas also has a table of each star as drawn (U and V, or l and b); it holds no held answer."
       },
@@ -10941,6 +10941,10 @@
         {
           "sid": "measure-the-sun",
           "change": "REVISED: retired to read-the-mean-cross: the student reads the cross, takes the Sun's U, V and W with the press and checks the signs; the instrument opens in another frame and limit."
+        },
+        {
+          "sid": "read-the-mean-cross",
+          "change": "REWORDED in place (presentation only, same id): the refusal of Sun readings with the stars' signs and the sign feedback of the fields no longer state that the Sun's motion is minus the stars' mean, which predict-the-mean holds until why-v-is-big; they send the student to the list and the cross."
         },
         {
           "sid": "measure-farther",
@@ -10976,7 +10980,7 @@
         },
         {
           "sid": "predict-which-frame",
-          "change": "INSERTED: a held choice of which frame lowers V more, revealed at the-lsr-problem beside the two readings (K3)."
+          "change": "INSERTED: a held choice of which frame lowers V more, revealed at the-lsr-problem beside the two readings (K3). Since review (presentation only, same id) its hint says the list does not give the adopted value's size until the frame is chosen, where it pointed at a size the step does not give."
         },
         {
           "sid": "the-lsr-problem",
@@ -11001,10 +11005,10 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ba0d24de6b4726a44e6ee1d77d174e758e9053048369396cd0ac3537fb8d954b",
+      "hash": "4bc72556f2ba404a84e475dc6b664793c74552bedda356bb8063e5ec3adcfea5",
       "reread": {
         "date": "2026-12-18",
-        "note": "Read the-suns-motion (core, deeper, Spanish, check messages), #935/#945/#1007/#1017/#1032 diffs, tests, register D-R4-398-01 to -05, solar readout. Changed L1 (stray 'lighter disk'), L2 (frame prediction opens on the plot), L3 (sign feedback gives the held answer), L5, reason (walk, re-walk owed), a step revision."
+        "note": "Read the diff of this change (the-suns-motion.js, the Spanish and the check messages) against every cell and ran the lesson in Chromium before and after: typing the stars' signs for the Sun's readings showed 'The Sun's own motion is minus that mean' (and a cross typed with the Sun's sign said it was the Sun's, not the cross's), now neither does; the predict-which-frame hint pointed at a size the step does not give and now says the list gives it only once the frame is chosen. Corrected L3 (it said the leak was not repaired) and two step revisions; no walk was run, so the walk stays NOT VERIFIED."
       }
     },
     {

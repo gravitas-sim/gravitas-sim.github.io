@@ -134,13 +134,20 @@ describe('the Sun’s motion', () => {
       sunW: -f.W,
     });
     expect(starsSign.level).toBe('error');
-    expect(starsSign.message).toMatch(/opposite/);
+    // predict-the-mean holds that the Sun's motion is minus the stars' mean
+    // until why-v-is-big, so the refusal sends the reader to the list and the
+    // cross and does not state it.
+    expect(starsSign.message).toMatch(/reading buttons/);
+    expect(starsSign.message).not.toMatch(/opposite|minus/);
     const crossSign = s.validate({ ...good, crossU: f.U, crossV: f.V });
     expect(crossSign.level).toBe('error');
     expect(crossSign.message).toMatch(/side of each axis/);
     // The fields say the same, for the value the stars’ sign gives.
     const U = s.fields.find(x => x.id === 'sunU');
     expect(U.misconceptions[0].factor).toBe(-1);
+    for (const f2 of s.fields)
+      for (const mc of f2.misconceptions ?? [])
+        expect(mc.say).not.toMatch(/opposite|minus|sign of the Sun/);
     expect(U.want).toBe('10.5');
     // Taken in the wrong frame, V is the adopted value and the step sends the reader to the frame control.
     const sch = solarView(m(), { maxPc: 100, frame: 2 });
