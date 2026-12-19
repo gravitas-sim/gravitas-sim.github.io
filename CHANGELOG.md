@@ -13,6 +13,84 @@ the release rather than in the tag.
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-19
+
+**Gravitas 4.0.0** is the release of the `v4` integration branch as it stood on
+2026-12-19. It follows 3.0.0 (2026-11-12), the last archived release; the
+entries below are this release's notes.
+
+**What a reader gets.** The work of the roadmap that ran on `v4`, as the
+repository's own records state it
+([`docs/roadmap-truth.md`](docs/roadmap-truth.md),
+[`docs/readiness-checkpoint.md`](docs/readiness-checkpoint.md)): lessons that
+ask before they tell and that were corrected where their own readout
+contradicted them, in English and Spanish; the sandbox's selecting, editing,
+placing, measuring, saving and recovering, with a scene table and the same
+actions by keys alone; one clock for the sandbox; drawings told apart by shape
+as well as colour, in a schematic or a richer style; instruments that can be
+read as tables, and text written for screen-reader users that says what changed
+without giving away the answer (no screen reader was run on it); saved worlds
+and shared links that record what they were built with; and scenario cards
+corrected where a review contradicted them. The roadmap's own prompts, by
+stream: of the sandbox stream's 39, 37 landed and two (458, 486) were not run;
+of the page stream's 14, all landed; of the learning stream's 149, 137 landed,
+three more landed with no register row of their own, seven are checkpoint
+records and two (423, 433) have no record in the tree. "Landed" means a
+register row or a checkpoint records the prompt as on `v4`; it is not a
+ratification. Five page families were not redesigned, their redesign recorded as
+foundations only (the lesson family, authoring, the instructor materials, the
+mission diagnostics page and the manual), by the maintainer's decisions; no
+direction for any of them is chosen. The readiness check of 2026-12-19 returned READY for
+the tip it measured, `e90929ce`, with the sandbox-quality group recorded as
+FAIL, waived by the maintainer's decision (D-R4-MAINT-03); the tree since
+differs from that tip by documents only. That is a record of checks the project
+made on itself, not a claim about how anyone learns, adopts or is served by it.
+
+**Version number.** 4.0.0 is the maintainer's choice (decision, 2026-12-19),
+the same convention as 3.0.0. What a 3.0.0 build refuses of what this version
+writes is small. A course, a lesson pack, a question bank, a result envelope, a
+saved world, a link or a workspace file that needs nothing new opens in 3.0.0
+and in 4.0.0 alike ([FORMATS.md](FORMATS.md), "The 3.0.0 boundary" and
+"Compatibility with 2.0.0" give the rule and the table). What a 3.0.0 build
+does refuse is a scenario that has been corrected: 24 scenarios are at revision
+2, and a link to one of them is world share link version 3, which a 3.0.0 (or
+2.0.0) build refuses in the words it already has, "This link was made by a
+newer version of Gravitas"; a scenario pack, an investigation pack's step setup
+and a course pack's scenario item that name a revision of 2 or more carry a key
+a 3.0.0 build refuses by name. A link, pack or file for a scenario still at
+revision 1 is the bytes 3.0.0 wrote. The shared link's settings block `k`,
+`x.clock`, and the new top-level fields of the progress record (`drafts`,
+`counted`, `link`) are ignored by a 3.0.0 build, which opens the record with
+the same answers, attempts and position. Every format keeps its reader; no
+support period has started. Nothing is converted in place. The entries below
+are this release's notes.
+
+**What is not done.** These stay NOT RUN and UNKNOWN, exactly as the readiness
+record (section T4) and the roadmap record (section 5) list them, and none is a
+pass: a fluent reader of Spanish has not read the Spanish text; no real phone,
+tablet or on-screen keyboard was run; no screen reader or other assistive
+technology was run on any page, instrument or lesson; no accessibility
+practitioner has reviewed the product, whose conformance report (0 Supports, 39
+Partially supports, 10 Not applicable and 7 Not evaluated of 56 criteria) does
+not claim conformance; and the 13 scenario captures that need a real graphics
+card were not taken, so sandbox appearance on real graphics hardware is
+UNKNOWN. No learning gain was measured, no outside adoption is recorded and no
+external scientist has reviewed the validation. `npm run instructors:check`,
+which needs the owner's passphrase, was not run for this release edit.
+
+**The tag.** The release is tagged `v4.0`, annotated, on the `main` commit that
+carries this section and the files the release edit sets, so the tagged tree
+declares 4.0.0 and 2026-12-19. The semantic version is 4.0.0 (npm and
+`release:check` read it as a string); `release:check` looks for a tag named
+`v4.0.0` or `4.0.0` and, with `v4.0`, prints a note and does not fail, as for
+`v3.0`.
+
+**The DOI.** `RELEASE.doi` is null until Zenodo mints the 4.0.0 version DOI, so
+`CITATION.cff` and `.zenodo.json` claim none for this version and the README
+citation block names the concept DOI, which is the one the 3.0.0 record holds
+and does not change. A follow-up change records the version DOI after the
+release exists, as for 3.0.0; the 4.0 archive holds `doi: null` by design.
+
 ### Added
 
 - A screen-reader user is told what changed when a lesson keeps a reading, shows a comparison, selects a point, replays an event, saves a run or lowers the sheet, without being told the answer: a reading is announced by what was kept and where from, never its value, a run by its number, a comparison only when it is shown, Replay by started, at the event and finished, and Rewind to here says that later history is discarded (register row D-R4-431P-01; visible). No screen-reader session was run.
@@ -2449,7 +2527,8 @@ listed here because this is the release that first carries it.
 - `aria-hidden="true"` from the 3-D viewport, which had been hiding two
   focusable buttons from assistive technology.
 
-[Unreleased]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v3.0...HEAD
+[Unreleased]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v4.0...HEAD
+[4.0.0]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v3.0...v4.0
 [3.0.0]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v2.1.0...v3.0
 [2.1.0]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/gravitas-sim/gravitas-sim.github.io/compare/v1.0.0...v2.0.0

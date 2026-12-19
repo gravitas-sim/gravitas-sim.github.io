@@ -144,7 +144,7 @@ reader's side:
   - a new capability package.
 - **Patch:** a fix that changes no stored state and no format.
 
-**The next release is 3.0.0 (Prompt 176).** The compatibility corpus
+**The release after 2.0.0 was 3.0.0 (Prompt 176).** The compatibility corpus
 (`tests/compat/`) found changes that a 2.0.0 build refuses or misreads: the
 course package's collection profile, term and outcomes, the result envelope's
 extended states, an investigation pack's or question bank's criterion kinds,
@@ -180,6 +180,25 @@ as strings, and `release:check` looks for a tag named `v3.0.0` or `3.0.0`, so
 with the tag named `v3.0` it prints a note that no matching tag exists and does
 not fail. The release is called v3.0 in prose and its tag is `v3.0`. If the release date slips, change
 `RELEASE.dateReleased` and regenerate before tagging.
+
+**4.0.0.** The release edit for 4.0.0 (2026-12-19) is the same edit. The
+maintainer decided (chat, 2026-12-19) that the release is named v4.0: the git
+tag is `v4.0` and the semantic version is `4.0.0`, as for v3.0 and 3.0.0. The
+edit sets `RELEASE.version` to `4.0.0` and `RELEASE.dateReleased` to
+`2026-12-19` and puts `RELEASE.doi` back to null in `tools/project-metadata.mjs`
+(the concept DOI is stable across versions and is kept), with `package.json` and
+`package-lock.json`, the rebuilt `CITATION.cff`, `.zenodo.json`,
+`manual/facts.tex`, the README citation block, `ACCESSIBILITY_CONFORMANCE.md`
+and `validation/data.json`, and `CHANGELOG.md`'s `[Unreleased]` entries cut into
+`[4.0.0]`. The 4.0 archive will hold `doi: null` by design, like 3.0's: the
+version DOI is recorded afterwards by a later commit. `release:check` looks for
+a tag named `v4.0.0` or `4.0.0`, so with the tag named `v4.0` it prints a note
+and does not fail. The release is called v4.0 in prose. If the release date
+slips past 2026-12-19, change `RELEASE.dateReleased` and rebuild before tagging.
+What a 3.0.0 build refuses of what 4.0.0 writes is the compatibility paragraph
+of the `[4.0.0]` changelog section, read from [FORMATS.md](FORMATS.md): a link
+to a corrected scenario (world share link version 3) and the packs that name a
+scenario revision.
 
 **The changelog.** `CHANGELOG.md`'s `[Unreleased]` section collects entries as
 pull requests land. It is cut into a dated, versioned section **by the release,
