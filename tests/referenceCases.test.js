@@ -258,6 +258,13 @@ describe('the record', () => {
       expect(r.value).toBeLessThanOrEqual(r.bound);
   });
 
+  test('states a limit for every failing row, in the product', () => {
+    for (const r of rows.filter(x => !x.pass)) {
+      expect(r.limit.trim()).not.toBe('');
+      expect(r.limit).toMatch(/model page/);
+    }
+  });
+
   test('holds the step study at four steps for each of the six cases, with the observed order', () => {
     for (const id of ['R1', 'R2', 'R3', 'R4', 'R4x', 'R5']) {
       const s = RECORD.study.filter(x => x.case === id);

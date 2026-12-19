@@ -994,7 +994,7 @@
       "value": 0.04667,
       "bound": 0.02,
       "pass": false,
-      "limit": ""
+      "limit": "Fixed-step first-order scheme: a hard three-body pass loses 5, 8, 17 and 26 percent of the energy (4.67, 7.73, 16.8 and 25.7) at 120, 60, 30 frames a second and the clamp before any pair is within 0.3 of the starting separation; a step of one eightieth of the pair timescale still leaves 2.0 to 2.3 percent. Stated on the model page (English and Spanish); no bound or step policy changed."
     },
     {
       "id": "R4x.energy@30",
@@ -1005,7 +1005,7 @@
       "value": 0.1675,
       "bound": 0.02,
       "pass": false,
-      "limit": ""
+      "limit": "Fixed-step first-order scheme: a hard three-body pass loses 5, 8, 17 and 26 percent of the energy (4.67, 7.73, 16.8 and 25.7) at 120, 60, 30 frames a second and the clamp before any pair is within 0.3 of the starting separation; a step of one eightieth of the pair timescale still leaves 2.0 to 2.3 percent. Stated on the model page (English and Spanish); no bound or step policy changed."
     },
     {
       "id": "R4x.energy@60",
@@ -1016,7 +1016,7 @@
       "value": 0.07727,
       "bound": 0.02,
       "pass": false,
-      "limit": ""
+      "limit": "Fixed-step first-order scheme: a hard three-body pass loses 5, 8, 17 and 26 percent of the energy (4.67, 7.73, 16.8 and 25.7) at 120, 60, 30 frames a second and the clamp before any pair is within 0.3 of the starting separation; a step of one eightieth of the pair timescale still leaves 2.0 to 2.3 percent. Stated on the model page (English and Spanish); no bound or step policy changed."
     },
     {
       "id": "R4x.energy@clamp",
@@ -1027,7 +1027,7 @@
       "value": 0.2572,
       "bound": 0.02,
       "pass": false,
-      "limit": ""
+      "limit": "Fixed-step first-order scheme: a hard three-body pass loses 5, 8, 17 and 26 percent of the energy (4.67, 7.73, 16.8 and 25.7) at 120, 60, 30 frames a second and the clamp before any pair is within 0.3 of the starting separation; a step of one eightieth of the pair timescale still leaves 2.0 to 2.3 percent. Stated on the model page (English and Spanish); no bound or step policy changed."
     },
     {
       "id": "R5.fragmentSpread",
@@ -1070,7 +1070,7 @@
       "value": 0.01081,
       "bound": 0.01,
       "pass": false,
-      "limit": ""
+      "limit": "Step follows the frame: the star's position at its first periapsis is off the exact Kepler orbit by 1.08, 2.14, 4.24 and 6.24 percent of the periapsis distance at 120, 60, 30 frames a second and the clamp. Stated on the model page (English and Spanish); fragment count and mass kept do not depend on the rate; no bound or step policy changed."
     },
     {
       "id": "R5.position@30",
@@ -1081,7 +1081,7 @@
       "value": 0.04239,
       "bound": 0.01,
       "pass": false,
-      "limit": ""
+      "limit": "Step follows the frame: the star's position at its first periapsis is off the exact Kepler orbit by 1.08, 2.14, 4.24 and 6.24 percent of the periapsis distance at 120, 60, 30 frames a second and the clamp. Stated on the model page (English and Spanish); fragment count and mass kept do not depend on the rate; no bound or step policy changed."
     },
     {
       "id": "R5.position@60",
@@ -1092,7 +1092,7 @@
       "value": 0.02143,
       "bound": 0.01,
       "pass": false,
-      "limit": ""
+      "limit": "Step follows the frame: the star's position at its first periapsis is off the exact Kepler orbit by 1.08, 2.14, 4.24 and 6.24 percent of the periapsis distance at 120, 60, 30 frames a second and the clamp. Stated on the model page (English and Spanish); fragment count and mass kept do not depend on the rate; no bound or step policy changed."
     },
     {
       "id": "R5.position@clamp",
@@ -1103,7 +1103,7 @@
       "value": 0.06244,
       "bound": 0.01,
       "pass": false,
-      "limit": ""
+      "limit": "Step follows the frame: the star's position at its first periapsis is off the exact Kepler orbit by 1.08, 2.14, 4.24 and 6.24 percent of the periapsis distance at 120, 60, 30 frames a second and the clamp. Stated on the model page (English and Spanish); fragment count and mass kept do not depend on the rate; no bound or step policy changed."
     },
     {
       "id": "R6.deleted@120.z0.25.p0",
