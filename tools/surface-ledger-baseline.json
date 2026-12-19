@@ -2,11 +2,9 @@
  "about": "REVISED rows redesigned before the before-and-after rule that have no measured state to read the figures from. Each owner fills its own row (measures.before and measures.after) and takes it out of this list; the check fails if a listed row stops being REVISED without measures. The list only shrinks.",
  "revisedWithoutMeasures": [
   "route:course-draft",
-  "mode:library-start",
   "mode:sandbox-rail",
   "mode:sandbox-fragment-panels",
   "mode:observatory-panels",
-  "mode:my-work-sections",
   "dialog:sound",
   "dialog:settings",
   "dialog:object-inspector",
