@@ -267,3 +267,80 @@ test.describe('on a phone', () => {
     expect(toolBox.x + toolBox.width).toBeLessThanOrEqual(viewport.width + 2);
   });
 });
+
+// The Pause at Event panel on a phone. Kepler's Laws docks it at one of its
+// middle steps. Its selects once ran past the right edge of a 375 px screen in
+// Spanish (the longest option, "Velocidad radial en su valor más negativo",
+// sized the grid column), and its title stayed English.
+test.describe('the Pause at Event panel on a narrow phone', () => {
+  const CASES = [
+    { locale: 'es', width: 375, title: 'Pausar en evento' },
+    { locale: 'en', width: 375, title: 'Pause at Event' },
+    { locale: 'es', width: 320, title: 'Pausar en evento' },
+    { locale: 'en', width: 320, title: 'Pause at Event' },
+  ];
+
+  for (const { locale, width, title } of CASES) {
+    test(`fits ${width} px wide and is titled in ${locale}`, async ({
+      page,
+      app,
+    }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await page.addInitScript(l => {
+        try {
+          window.localStorage.setItem('gravitas_locale', l);
+          window.localStorage.setItem('gravitas_orientation_seen_v1', '1');
+        } catch {
+          /* storage unavailable; the app copes and so does the test */
+        }
+      }, locale);
+      await app.boot({ url: '/#investigation=keplers-laws' });
+
+      // Walk the lesson to the step that docks the panel, rather than naming
+      // its number, so a reordered lesson does not break the test.
+      const panel = page.locator('#pauseEventContainer');
+      const next = page.locator('#investigationNext');
+      await expect(next).toBeVisible();
+      for (let i = 0; i < 40 && !(await panel.isVisible()); i += 1) {
+        await next.click();
+      }
+      await expect(panel).toBeVisible();
+
+      const box = await page.evaluate(() => {
+        const rect = id =>
+          document.getElementById(id).getBoundingClientRect().right;
+        return {
+          panel: rect('pauseEventContainer'),
+          selects: ['pauseEventKind', 'pauseEventBody', 'pauseEventPrimary']
+            .filter(id => {
+              const el = document.getElementById(id);
+              return el.offsetParent !== null;
+            })
+            .map(id => ({ id, right: rect(id) })),
+          kindTitle: document.getElementById('pauseEventKind').title,
+          kindText:
+            document.getElementById('pauseEventKind').selectedOptions[0]
+              .textContent,
+          scroll: document.documentElement.scrollWidth,
+          viewport: window.innerWidth,
+        };
+      });
+
+      // The event select is always shown; the two body selects belong to the
+      // events that need a pair, which is this one.
+      expect(box.selects.map(s => s.id)).toContain('pauseEventKind');
+      for (const s of box.selects) {
+        expect(s.right, `${s.id} right edge`).toBeLessThanOrEqual(box.viewport);
+        expect(s.right, `${s.id} inside the panel`).toBeLessThanOrEqual(
+          box.panel + 1
+        );
+      }
+      expect(box.scroll).toBeLessThanOrEqual(box.viewport);
+      // Narrower than the longest option, so the whole text is in the title.
+      expect(box.kindTitle).toBe(box.kindText.trim());
+
+      // The panel's title follows the language, as the fields beside it do.
+      await expect(page.locator('#pauseEventTitle')).toHaveText(title);
+    });
+  }
+});

@@ -83,6 +83,22 @@ function cacheElements() {
   return els;
 }
 
+/**
+ * Put each select's chosen option text in its title. On a phone the selects
+ * are narrower than the longest option (the radial-velocity events, or a long
+ * body name), so the closed select can cut its text; the title keeps the whole
+ * of it available to a pointer, and the label still names the field.
+ */
+function titleSelects() {
+  const e = cacheElements();
+  for (const select of [e.kind, e.body, e.primary]) {
+    if (!select) continue;
+    const text = select.selectedOptions[0]?.textContent?.trim();
+    if (text) select.title = text;
+    else select.removeAttribute('title');
+  }
+}
+
 /** Fill the two body selects, keeping whatever was chosen if it still exists. */
 function fillBodies() {
   const e = cacheElements();
@@ -113,6 +129,7 @@ function fillBodies() {
       if (primary) e.primary.value = String(primary.id);
     }
   }
+  titleSelects();
 }
 
 const escapeText = s =>
@@ -131,6 +148,7 @@ const resolveBody = id =>
 /** Show or hide the fields the chosen event actually uses. */
 function syncFields() {
   const e = cacheElements();
+  titleSelects();
   const kind = e.kind?.value;
   // A transit names one body; everything else a pair (the radial-velocity
   // kinds too: the watch needs the star the spectrograph is on).
@@ -505,8 +523,10 @@ export function initPauseAtEvent({ signal } = {}) {
   });
   e.body?.addEventListener('change', () => {
     e.body.dataset.touched = '1';
+    titleSelects();
     say('', 'info');
   });
+  e.primary?.addEventListener('change', titleSelects);
   e.note?.addEventListener('input', () => annotateLastEvent(e.note.value));
 
   // A rebuilt world reuses ids for different objects.
