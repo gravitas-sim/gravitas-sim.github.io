@@ -41,7 +41,7 @@ export const MANIFEST = [
     id: 'transit-photometry',
     title: 'Encontrar planetas por sus sombras',
     subtitle:
-      'Mide un tránsito, calibra lo que te dice y descubre lo que se esconde',
+      'Mide un tránsito, sopesa lo que te dice y descubre lo que se esconde',
     duration: '50-70 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/transit-lab.webp',
