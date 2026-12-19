@@ -11503,6 +11503,7 @@
     "pauseEvent.status.armed": "c56e0440:ed70b7fa",
     "pauseEvent.status.fired": "faf52f84:c385ed28",
     "pauseEvent.status.idle": "9376eb81:be34c6e5",
+    "pauseEvent.title": "4208b912:693e0cc9",
     "pcW.a": "63e0635c:c6c16211",
     "pcW.action.keep": "ad35ee61:b580350d",
     "pcW.axis.airmass": "fe36edbb:86cdb111",

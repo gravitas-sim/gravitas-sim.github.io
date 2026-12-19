@@ -1302,6 +1302,7 @@ export const ES = {
 
   'rail.togglePauseAtEvent.hint':
     'Abre Pausar en evento: detiene la simulación en el momento en que ocurre algo elegido — el siguiente periastro o apoastro de un cuerpo respecto a su primario, un cruce de una separación indicada, o el siguiente punto medio de tránsito. El evento se localiza a partir de los pasos de integración, no de los fotogramas, así que el panel puede decirte con qué precisión lo encontró.',
+  'pauseEvent.title': 'Pausar en evento',
   'pauseEvent.close.hint': 'Ocultar el panel de pausar en evento',
   'pauseEvent.kind': 'Evento',
   'pauseEvent.kind.periapsis': 'Siguiente periastro',

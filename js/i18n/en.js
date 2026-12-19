@@ -1300,6 +1300,7 @@ export const EN = {
 
   'rail.togglePauseAtEvent.hint':
     'Open Pause at Event: stop the simulation the moment a chosen thing happens — the next periapsis or apoapsis of a body about its primary, a crossing of a stated separation, or the next transit midpoint. The event is found from the integration steps, not the frames, so the panel can tell you how precisely it was located.',
+  'pauseEvent.title': 'Pause at Event',
   'pauseEvent.close.hint': 'Hide the pause-at-event panel',
   'pauseEvent.kind': 'Event',
   'pauseEvent.kind.periapsis': 'Next periapsis',
