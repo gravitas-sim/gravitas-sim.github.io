@@ -8018,9 +8018,15 @@
    alone so it survives a color-blind reader and a printout.
    ========================================================================== */
 @layer components {
+  /* One column that may be narrower than its content. A bare grid column is
+     sized to the widest field's content, so the longest option text (the
+     Spanish "Velocidad radial en su valor más negativo") held every select
+     14 px past the right edge of a 375 px phone; minmax(0, 1fr) and a field
+     with no minimum width let the selects shrink to the panel instead. */
   .pause-event-form {
     display: grid;
     gap: 0.45rem;
+    grid-template-columns: minmax(0, 1fr);
     padding: 0.5rem 0;
   }
 
@@ -8029,6 +8035,7 @@
     display: flex;
     font-size: 0.75rem;
     gap: 0.4rem;
+    min-width: 0;
   }
 
   .pause-event-field > span:first-child {
