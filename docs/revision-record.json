@@ -3770,7 +3770,14 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": ["the-extreme-case-running-live"],
+      "reworded": [
+        "change-what-the-moon-is",
+        "locking-and-what-this-simulation",
+        "seven-real-tides-on-one",
+        "the-extreme-case-running-live",
+        "the-relationship-written-down",
+        "what-the-mass-graph-says"
+      ],
       "setupChanged": [],
       "movedInto": [],
       "activities": []
@@ -4277,8 +4284,10 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["what-kepler-found-and-what"],
+      "setupChanged": [
+        { "id": "try-it", "title": "Try it", "kind": "explore" }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -4963,7 +4972,7 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
+      "reworded": ["try-it-on-some-real"],
       "setupChanged": [],
       "movedInto": [],
       "activities": []
@@ -7288,8 +7297,15 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": [],
-      "setupChanged": [],
+      "reworded": ["five-kinds-of-star", "why-the-eclipsers-are-lost"],
+      "setupChanged": [
+        {
+          "id": "add-the-amplitude",
+          "title": "Period and amplitude",
+          "kind": "measure"
+        },
+        { "id": "the-shape", "title": "Add the shape", "kind": "measure" }
+      ],
       "movedInto": [],
       "activities": []
     },
@@ -7406,7 +7422,11 @@
       "retired": [],
       "added": [],
       "removed": [],
-      "reworded": ["a-term-for-the-gas"],
+      "reworded": [
+        "a-term-for-the-gas",
+        "the-distance-twice",
+        "what-a-term-this-size-does"
+      ],
       "setupChanged": [
         {
           "id": "a-term-for-the-gas",

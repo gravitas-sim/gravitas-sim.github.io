@@ -2056,7 +2056,10 @@
       "decision": "",
       "decider": "",
       "evidence": [],
-      "measures": null,
+      "measures": {
+        "before": "This row has no state of its own; the figures are those of its parent row page:library, the same address with no query (/library/). Before (committed record at 7cfb52df): page 1366x800 en: 2.7 screens, y 331, 10 Tab, contents no; page 1366x800 es: 2.8 screens, y 331, 10 Tab, contents no; page 375x812 en: 5.9 screens, y 393, 4 Tab, contents no; page 375x812 es: 6 screens, y 393, 4 Tab, contents no. The start cards, the note \"Up to two for each way in.\" and the course links are the part of that page that changed.",
+        "after": "Parent row page:library, measured again on this tree (node tools/surface-measure.mjs --only page:library --print), the same as the committed record: page 1366x800 en: 2.7 screens, y 333, 10 Tab, contents yes; page 1366x800 es: 2.7 screens, y 333, 10 Tab, contents yes; page 375x812 en: 5.9 screens, y 393, 4 Tab, contents yes; page 375x812 es: 6.1 screens, y 393, 4 Tab, contents yes. Conditions: node tools/surface-measure.mjs, headless Chromium through the pre-installed browser on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; not a Mac, not a phone, not a screen reader, no fluent Spanish reader."
+      },
       "note": "",
       "measure": []
     },
@@ -2210,7 +2213,10 @@
       "decision": "",
       "decider": "",
       "evidence": [],
-      "measures": null,
+      "measures": {
+        "before": "This row has no state of its own; the figures are those of its parent row page:my-work (/my-work/), which holds the fourteen sections. Before (committed record at 7cfb52df): page 1366x800 en: 5.4 screens, y 997, 12 Tab, contents no; page 1366x800 es: 5.4 screens, y 997, 12 Tab, contents no; page 375x812 en: 7.3 screens, y 1962, 6 Tab, contents no; page 375x812 es: 7.7 screens, y 2215, 6 Tab, contents no.",
+        "after": "Parent row page:my-work, measured again on this tree (node tools/surface-measure.mjs --only page:my-work --print): page 1366x800 en: 4.3 screens, y 2659, 13 Tab, contents no; page 1366x800 es: 4.4 screens, y 2723, 13 Tab, contents no; page 375x812 en: 6.4 screens, y 3422, 7 Tab, contents no; page 375x812 es: 6.8 screens, y 3532, 7 Tab, contents no. The committed record reads 6.7 screens for the last one; every other figure is the same. Conditions: node tools/surface-measure.mjs, headless Chromium through the pre-installed browser on one 4-vCPU Linux container, Node 22.23.5, Playwright 1.64.0, software rendering, service workers blocked, local static server, unthrottled; not a Mac, not a phone, not a screen reader, no fluent Spanish reader."
+      },
       "note": "",
       "measure": []
     },

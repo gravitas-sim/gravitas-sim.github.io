@@ -28,8 +28,8 @@ export default {
   steps: [
     {
       title: 'No puedes poner una estrella en una balanza',
-      body: '¿Cómo se pesa una estrella que no se puede tocar? Probarás un método en la vista en directo.\n\nUna báscula de baño funciona empujando hacia arriba: súbete a ella y mide con cuánta fuerza te está tirando la Tierra hacia abajo. No existe ninguna versión de eso para una estrella, y sin embargo cualquier libro de texto de astronomía da la masa de decenas de estrellas, con dos decimales.',
-      tip: 'Aquí no hace falta álgebra. Leerás dos números de una pantalla y harás una división.',
+      body: '¿Cómo se pesa una estrella que no se puede tocar? Elegirás un método, lo probarás en la vista en directo y tomarás tú las medidas.\n\nUna báscula de baño funciona empujando hacia arriba: súbete a ella y mide con cuánta fuerza te está tirando la Tierra hacia abajo. No existe ninguna versión de eso para una estrella, y sin embargo cualquier libro de texto de astronomía da la masa de decenas de estrellas, con dos decimales.',
+      tip: 'Aquí no hace falta álgebra. Leerás unos cuantos números de una pantalla y harás un poco de aritmética con ellos.',
     },
     {
       title: '¿Cómo lo harías tú?',
@@ -88,7 +88,7 @@ export default {
     },
     {
       title: '¿Dónde se sitúa?',
-      body: 'Estas dos estrellas tienen la misma masa. Mira dónde está la cruz, y los dos números de debajo de la imagen.',
+      body: 'Estas dos estrellas tienen la misma masa. Mira dónde está la cruz, y las dos distancias del panel.',
       prompt: 'Con dos estrellas iguales, el baricentro se sitúa…',
       options: [
         'justo al lado de la Estrella A',
@@ -115,10 +115,10 @@ export default {
     },
     {
       title: 'Pruébalo',
-      body: 'Ambos deslizadores de masa están desbloqueados. Empieza con ellos iguales, después sube la masa de la Estrella A y observa la cruz.\n\nVe al extremo: pon la Estrella A en 4 masas solares y la Estrella B en 1. Mira el tamaño de las dos estelas.',
+      body: 'Ambos deslizadores de masa están desbloqueados, y son las masas de las dos estrellas del lienzo. Empieza con ellas iguales, después sube la masa de la Estrella A y observa cómo se mueve la cruz.\n\nVe al extremo: pon la Estrella A en 4 masas solares y la Estrella B en 1. Mira el tamaño de las dos órbitas.\n\nHay una cosa que conviene saber sobre lo que hace el deslizador. No hace más pesada una estrella a mitad de órbita: hace que el par empiece de nuevo con las masas nuevas. Una estrella cuya masa cambiara a medio camino iría por una trayectoria que ya no se cierra, y estarías viendo una espiral lenta mientras esta investigación la llama círculo.',
       tool: {
         title: 'Cambia las masas',
-        note: 'Arrastra un deslizador de masa y la imagen vuelve a empezar con las masas nuevas. La cruz es el punto de equilibrio.',
+        note: 'Son las masas de las dos estrellas del lienzo. Mueve una y el par vuelve a empezar con las masas nuevas.',
       },
       checklist: [
         'Empieza con ambas estrellas a 2 M☉ y observa que la cruz está en el medio',
@@ -187,7 +187,7 @@ export default {
     },
     {
       title: 'Lo que encontró Kepler, y lo que añadió Newton',
-      body: 'En la investigación de Kepler mediste las órbitas de los planetas y descubriste que el tamaño de una órbita y el tiempo que tarda van juntos:\n\n<strong><em>a</em>³ = <em>P</em>²</strong>\n\ncon el tamaño orbital <em>a</em> en UA y el [[period|periodo]] <em>P</em> en años. Órbita mayor, año más largo, siempre.\n\nEsa relación funciona de maravilla para los planetas, y lleva dentro un supuesto oculto: todos los planetas del Sistema Solar giran alrededor del mismo Sol. Kepler nunca tuvo que preocuparse por la masa, porque la masa nunca cambiaba.\n\nNewton dedujo qué ocurre cuando sí cambia. Más masa significa gravedad más fuerte, y gravedad más fuerte significa que un objeto es arrastrado más rápido por su órbita. Dos estrellas separadas cuatro UA tardarán tiempos distintos en darse la vuelta la una a la otra según lo pesadas que sean.\n\nEsa es la segunda idea, y es la que convierte una órbita en una balanza.',
+      body: 'Kepler descubrió, a partir de las órbitas de los planetas, que el tamaño de una órbita y el tiempo que tarda van juntos:\n\n<strong><em>a</em>³ = <em>P</em>²</strong>\n\ncon el tamaño orbital <em>a</em> en UA y el [[period|periodo]] <em>P</em> en años. Órbita mayor, año más largo, siempre.\n\nEsa relación funciona de maravilla para los planetas, y lleva dentro un supuesto oculto: todos los planetas del Sistema Solar giran alrededor del mismo Sol. Kepler nunca tuvo que preocuparse por la masa, porque la masa nunca cambiaba.\n\nNewton dedujo qué ocurre cuando sí cambia. La masa de las estrellas fija lo intensa que es su gravedad, y la gravedad es lo que mantiene a una estrella en su órbita. Así que dos estrellas separadas cuatro UA no tienen por qué tardar lo mismo en darse la vuelta la una a la otra.\n\nEsa es la segunda idea, y es la que convierte una órbita en una balanza.',
     },
     {
       title: '¿Qué par es más rápido?',
@@ -418,7 +418,7 @@ export default {
         'Llega hasta el año 2000 y confirma que vuelve a recorrer el mismo camino',
         'Fíjate en que los puntos están más separados en la parte rápida de la órbita',
       ],
-      tip: 'Esa órbita dura 50,1 años y mide 19,8 UA de diámetro. Mételos en tu fórmula: 19,8 al cubo es 7762, y 50,1 al cuadrado es 2510. Divide, y el par pesa 3,1 masas solares. El valor aceptado, tras un siglo de trabajo cuidadoso, es 3,06.',
+      tip: 'Esa órbita dura 50,1 años y su tamaño, a, es de 19,8 UA. Mételos en tu fórmula: 19,8 al cubo es 7762, y 50,1 al cuadrado es 2510. Divide, y el par pesa 3,1 masas solares. El valor aceptado, tras un siglo de trabajo cuidadoso, es 3,06.',
     },
     {
       title: 'Y las estrellas no son lo único que lo hace',
@@ -454,7 +454,7 @@ export default {
       prompt:
         'En dos o tres frases, explica cómo la separación y el periodo te dieron la masa total, y cómo las dos longitudes de brazo repartieron después esa masa entre las estrellas. Nombra algo de este par que lo hizo más fácil que uno real.',
       rubric:
-        'La tercera ley de Kepler en la forma de Newton, M_A + M_B = a\u00b3/P\u00b2 con a en UA y P en a\u00f1os, convierte el tama\u00f1o de la \u00f3rbita y el periodo en la masa total. El punto de equilibrio la reparte: la distancia de cada estrella al baricentro es inversamente proporcional a su masa, as\u00ed que M_A/M_B = r_B/r_A, y las dos relaciones juntas dan ambas masas. Lo que hizo f\u00e1cil este par: la \u00f3rbita se ve de frente, as\u00ed que la separaci\u00f3n medida es la verdadera; una binaria real est\u00e1 inclinada un \u00e1ngulo desconocido y la separaci\u00f3n que mides es una proyecci\u00f3n, por lo que el trabajo real necesita la inclinaci\u00f3n o una correcci\u00f3n estad\u00edstica.',
+        'La tercera ley de Kepler en la forma de Newton, M_A + M_B = a\u00b3/P\u00b2 con a en UA y P en a\u00f1os, convierte el tama\u00f1o de la \u00f3rbita y el periodo en la masa total. El punto de equilibrio la reparte: la distancia de cada estrella al baricentro es inversamente proporcional a su masa, as\u00ed que M_A/M_B = r_B/r_A, y las dos relaciones juntas dan ambas masas. Lo que hizo f\u00e1cil este par: la \u00f3rbita se ve de frente, as\u00ed que la separaci\u00f3n medida es la verdadera; una binaria real est\u00e1 inclinada un \u00e1ngulo desconocido y la separaci\u00f3n que mides es una proyecci\u00f3n, por lo que el trabajo real necesita la inclinaci\u00f3n o una correcci\u00f3n estad\u00edstica. Se valora tambi\u00e9n notar que la \u00f3rbita se dibuja con el baricentro marcado, algo que un telescopio no da.',
     },
     {
       title: 'Por qué importa',

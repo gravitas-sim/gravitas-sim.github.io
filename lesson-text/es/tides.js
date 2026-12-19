@@ -142,7 +142,7 @@ export default {
     },
     'bring-the-companion-closer': {
       title: 'Acerca el compañero',
-      body: 'Están a punto de darte un deslizador de distancia, y una gráfica que registra lo que leas en él. Antes de tocar ninguno de los dos, comprométete.\n\nSupón que la Luna se moviera a la mitad de su distancia actual de la Tierra, sin cambiar nada más.',
+      body: 'Estás a punto de recibir un deslizador de distancia, y una gráfica que registra lo que leas en él. Antes de tocar ninguno de los dos, comprométete.\n\nSupón que la Luna se moviera a la mitad de su distancia actual de la Tierra, sin cambiar nada más.',
       prompt: 'A la mitad de distancia, la marea que levanta la Luna sería…',
       options: [
         'el doble de intensa',
@@ -155,7 +155,7 @@ export default {
     },
     'the-relationship-written-down': {
       title: 'La relación, escrita',
-      body: 'Has medido las dos, así que aquí está en símbolos. No se te pide deducirla ni calcular con ella, solo reconocer las tres cosas que hay en ella.\n\nPara un cuerpo de radio <em>R</em> situado a una distancia <em>d</em> de un compañero de masa <em>M</em>, el estiramiento de marea a lo largo de él es aproximadamente\n\n<strong>2 G M R ÷ d³</strong>\n\nLéelo como tres afirmaciones que ya crees:\n\n<strong>M arriba.</strong> Un compañero más pesado te estira más, en proporción: la recta que dibujaste.\n\n<strong>R arriba.</strong> Un objeto más grande se estira más, porque sus dos extremos están más separados y por tanto difieren más. Un guijarro no siente prácticamente ninguna marea.\n\n<strong>d³ abajo.</strong> El cubo que encontraste. La distancia importa muchísimo más que cualquier otra cosa de la expresión.\n\nUna salvedad honesta: esto es una aproximación, buena cuando el objeto es pequeño comparado con su distancia. Es excelente para la Luna sobre la Tierra, y empeora a medida que un cuerpo se acerca a algo. El primer panel de esta investigación usó la diferencia exacta; los paneles del equilibrio y de la ruptura que vienen después usan esta aproximación, así que lee sus distancias como buenas estimaciones.',
+      body: 'Has medido las dos, así que aquí está en símbolos. No se te pide deducirla ni calcular con ella, solo reconocer las tres cosas que hay en ella.\n\nPara un cuerpo de radio <em>R</em> situado a una distancia <em>d</em> de un compañero de masa <em>M</em>, el estiramiento de marea a lo largo de él es aproximadamente\n\n<strong>2 G M R ÷ d³</strong>\n\nLéelo como tres afirmaciones que ya crees:\n\n<strong>M arriba.</strong> Un compañero más pesado te estira más, en proporción: la recta que dibujaste.\n\n<strong>R arriba.</strong> Un objeto más grande se estira más, porque sus dos extremos están más separados y por tanto difieren más. Un guijarro no siente prácticamente ninguna marea.\n\n<strong>d³ abajo.</strong> El cubo que encontraste: cada vez que reducías la distancia a la mitad, el estiramiento se multiplicaba por ocho.\n\nUna salvedad honesta: esto es una aproximación, buena cuando el objeto es pequeño comparado con su distancia. Es excelente para la Luna sobre la Tierra, y empeora a medida que un cuerpo se acerca a algo. El primer panel de esta investigación usó la diferencia exacta; los paneles del equilibrio y de la ruptura que vienen después usan esta aproximación, así que lee sus distancias como buenas estimaciones.',
       tip: 'El 2 no es importante. Las tres letras y dónde están sí.',
       compare:
         'Divide cada uno de tus estiramientos entre su masa: si sale lo mismo cada vez, la masa aparece una sola vez.',
@@ -171,11 +171,11 @@ export default {
         'ocho veces más intensa',
       ],
       because:
-        'El doble de intensa. La masa entra una sola vez, sin más: dóblala y la marea se dobla. Esto es mucho menos espectacular que la relación con la distancia, y ese contraste es el sentido de las siguientes pantallas. Dónde está un compañero importa enormemente más que lo pesado que sea.',
+        'El doble de intensa. La masa entra una sola vez, sin más: dóblala y la marea se dobla. Las siguientes pantallas lo comprueban con tus propias lecturas.',
     },
     'what-the-mass-graph-says': {
       title: 'Qué dice la gráfica de masas',
-      body: 'Compara las dos gráficas que has hecho. Una se apartaba del eje con tanta pendiente que hubo que volver a representarla para que se enderezara. La otra no necesitó nada.',
+      body: 'Compara las dos gráficas que has hecho: la de la distancia, que se alejaba del eje cada vez más deprisa al reducirse la distancia, y la de la masa.',
       prompt: 'El estiramiento de marea que levanta un compañero es…',
       options: [
         'proporcional a su masa: doble masa, doble marea',
@@ -184,7 +184,7 @@ export default {
         'independiente de su masa una vez que está lo bastante lejos',
       ],
       because:
-        'Simplemente proporcional. Ambas relaciones están ya en tus propios números: una potencia de masa arriba, tres potencias de distancia abajo. Por eso la respuesta a «qué levanta la marea más grande» casi nunca es «lo más pesado que hay cerca».',
+        'Simplemente proporcional. Ambas relaciones están ya en tus propios números: una potencia de masa arriba, tres potencias de distancia abajo.',
     },
     'the-sun-against-the-moon': {
       title: 'El Sol contra la Luna',
@@ -201,7 +201,7 @@ export default {
     },
     'seven-real-tides-on-one': {
       title: 'Siete mareas reales en una escala',
-      body: 'El panel lista siete parejas reales, con la marea que el primer cuerpo levanta en el segundo. Abarcan catorce potencias de diez, así que las barras se dibujan en una escala donde cada línea de rejilla es diez veces la anterior: la longitud de la barra cuenta ceros, no unidades.\n\nMueve el deslizador de selección por ellas y lee cada una.\n\n<strong>La Luna y el Sol sobre la Tierra.</strong> Tu predicción, medida: la Luna gana por 2,2. Cuando el Sol y la Luna se alinean, en luna nueva y llena, las dos mareas se suman y se obtienen las mareas <em>vivas</em>, inusualmente grandes; cuando forman ángulo recto la marea solar cancela en parte a la lunar y se obtienen las pequeñas mareas <em>muertas</em>. Las tablas de mareas costeras son esa suma, más una buena cantidad de costa local.\n\n<strong>La Tierra sobre la Luna.</strong> La misma separación, la otra dirección, y 22 veces más intensa, porque la Tierra tiene 81 veces la masa de la Luna. La misma física, leída al revés.\n\n<strong>Júpiter sobre Ío.</strong> Cinco mil veces la marea lunar. Ío es comprimida y liberada a medida que su órbita, ligeramente no circular, la lleva y la trae, y el rozamiento de ese amasado mantiene fundido su interior. Es el cuerpo volcánicamente más activo del Sistema Solar, y lo calienta una diferencia de gravedad.',
+      body: 'El panel lista siete parejas reales, con la marea que el primer cuerpo levanta en el segundo. Abarcan catorce potencias de diez, así que las barras se dibujan en una escala donde cada línea de rejilla es diez veces la anterior: la longitud de la barra cuenta ceros, no unidades.\n\nMueve el deslizador de selección por ellas y lee cada una.\n\n<strong>La Luna y el Sol sobre la Tierra.</strong> Tu predicción, medida: la Luna gana por 2,2. Cuando el Sol y la Luna se alinean, en luna nueva y llena, las dos mareas se suman y se obtienen las mareas <em>vivas</em>, inusualmente grandes; cuando forman ángulo recto la marea solar cancela en parte a la lunar y se obtienen las pequeñas mareas <em>muertas</em>. Las tablas de mareas costeras son esa suma, más una buena cantidad de costa local.\n\n<strong>La Tierra sobre la Luna.</strong> La misma separación, la otra dirección, y 22 veces más intensa. La Tierra tiene 81 veces la masa de la Luna, pero la Luna, al ser más pequeña, se estira menos con la misma atracción, y eso rebaja el 81 a 22. La misma física, leída al revés.\n\n<strong>Júpiter sobre Ío.</strong> Cinco mil veces la marea lunar. Ío es comprimida y liberada a medida que su órbita, ligeramente no circular, la lleva y la trae, y el rozamiento de ese amasado mantiene fundido su interior. Es el cuerpo volcánicamente más activo del Sistema Solar, y lo calienta una diferencia de gravedad.',
       tool: {
         title: 'Siete mareas reales',
         note: 'Recorre las siete con el selector. Las dos últimas son el mismo agujero negro a dos distancias distintas, que es la relación con la distancia haciendo su trabajo otra vez.',
@@ -210,7 +210,7 @@ export default {
     },
     'locking-and-what-this-simulation': {
       title: 'El anclaje, y lo que esta simulación no hace',
-      body: 'Siempre ves la misma cara de la Luna. Eso no es una casualidad ni una casualidad del ángulo de visión: la Luna gira sobre su eje exactamente una vez por órbita. Está <strong>anclada por mareas</strong>.\n\nEl mecanismo, a grandes rasgos. La Tierra levanta un abultamiento de marea en la Luna, como acabas de medir. Si la Luna girara a un ritmo distinto del orbital, ese abultamiento se arrastraría ligeramente fuera de la línea con la Tierra, y la atracción de la Tierra sobre el abultamiento desalineado actuaría como freno. El frenado continúa hasta que el giro coincide con la órbita y el abultamiento se queda quieto, momento en el que ya no hay nada que arrastrar. A la Tierra le está pasando lo mismo, más despacio: nuestro día se alarga unos 1,7 milisegundos por siglo, y la Luna se aleja 3,8 cm al año.\n\n<strong>Una nota honesta sobre el modelo.</strong> Esta es una explicación conceptual, no algo que esté ocurriendo en tu pantalla. Gravitas es una simulación newtoniana de N cuerpos: mueve masas puntuales bajo gravedad mutua. No deforma cuerpos, no modela el rozamiento interno que hace funcionar el frenado de marea, y no hace evolucionar la rotación por pares de marea. Todos los números de marea de esta investigación se calculan a partir de las posiciones y masas de la imagen, lo cual es legítimo, y la deformación que se te muestra está dibujada, no simulada. Esa distinción merece conservarse.',
+      body: 'Siempre ves la misma cara de la Luna. Eso no es una casualidad ni una casualidad del ángulo de visión: la Luna gira sobre su eje exactamente una vez por órbita. Está <strong>anclada por mareas</strong>.\n\nEl mecanismo, a grandes rasgos. La Tierra levanta un abultamiento de marea en la Luna, como acabas de medir. Si la Luna girara a un ritmo distinto del orbital, ese abultamiento se arrastraría ligeramente fuera de la línea con la Tierra, y la atracción de la Tierra sobre el abultamiento desalineado actuaría como freno. El frenado continúa hasta que el giro coincide con la órbita y el abultamiento se queda quieto, momento en el que ya no hay nada que arrastrar. A la Tierra le está pasando lo mismo, más despacio: nuestro día se alarga unos 1,7 milisegundos por siglo, y la Luna se aleja 3,8 cm al año.\n\n<strong>Una nota honesta sobre el modelo.</strong> Esta es una explicación conceptual, no algo que esté ocurriendo en tu pantalla. Gravitas es una simulación newtoniana de N cuerpos: mueve masas puntuales bajo gravedad mutua. No deforma cuerpos, no modela el rozamiento interno que hace funcionar el frenado de marea, y no hace evolucionar la rotación por pares de marea. Todos los números de marea de esta investigación se calculan a partir de masas y distancias, tomadas de la imagen en unas pantallas y fijadas con los deslizadores del panel en otras, lo cual es legítimo, y la deformación que se te muestra está dibujada, no simulada. Esa distinción merece conservarse.',
       tip: 'El anclaje por mareas es el resultado normal, no la excepción: la mayoría de las lunas grandes del Sistema Solar están ancladas a sus planetas, y Plutón y Caronte están anclados el uno al otro.',
     },
     'choose-four-distances': {
@@ -279,7 +279,7 @@ export default {
       compare:
         'Pon el factor que dan tus lecturas para cada mitad junto al que predijiste.',
       because:
-        'Ocho, que es dos al cubo: cada vez que la distancia se reduce a la mitad, la marea se multiplica otra vez por ocho, sean cuales sean las distancias de las que partiste. La distancia entra tres veces, no dos: la marea va como uno partido por la separación al cubo. Por eso la gráfica transformada se endereza, y por eso los efectos de marea casi siempre son despreciables hasta que algo se acerca, y entonces de repente no lo son.',
+        'Ocho, que es dos al cubo: cada vez que la distancia se reduce a la mitad, la marea se multiplica otra vez por ocho, sean cuales sean las distancias de las que partiste. La distancia entra tres veces, no dos: la marea va como uno partido por la separación al cubo. Por eso los efectos de marea casi siempre son despreciables hasta que algo se acerca, y entonces de repente no lo son.',
       tool: {
         title: 'La curva que mediste',
         note: 'El punto es tu deslizador. Úsalo para leer un par de distancias, una la mitad de la otra, si tu tabla no tiene ninguno.',
@@ -350,13 +350,13 @@ export default {
         title: 'Tus tres lecturas',
         xLabel: 'masa del compañero  (× la de la Luna)',
         yLabel: 'estiramiento  (× marea lunar)',
-        note: 'No hace falta ninguna transformación: si estos tres puntos caen sobre una recta que pasa por la esquina tal como están, la relación es todo lo sencilla que puede ser una relación.',
+        note: 'Fíjate en la forma que hacen los tres puntos y en dónde corta los ejes.',
       },
       tool: {
         title: 'Lee aquí cada masa',
         note: 'El deslizador de masa va de un cuarto de la de la Luna a cuatro veces la de la Luna. La distancia se mantiene en la distancia real de la Luna.',
       },
-      tip: 'Si tus tres puntos forman una recta que pasa por la esquina de la gráfica y no empieza a media altura de un eje, las dos magnitudes son sencillamente proporcionales.',
+      tip: 'Fíjate en cómo caen tus tres puntos: en una recta o en una curva, y si pasa por la esquina de la gráfica o empieza a media altura de un eje.',
     },
     'stretch-against-grip': {
       title: 'Estiramiento contra agarre',
@@ -449,7 +449,7 @@ export default {
     },
     'change-what-the-moon-is': {
       title: 'Cambia de qué está hecha la luna',
-      body: 'Deja la distancia en paz un momento y cambia el material. Observa cómo se mueven los dos arcos.\n\nEste es el sentido de la pantalla, y es lo que más a menudo se entiende mal: <strong>un límite de Roche no es una sola distancia.</strong> No hay un radio alrededor de Saturno dentro del cual todo se destroce. Hay un límite distinto para cada cuerpo, y depende de de qué está hecho ese cuerpo y de la masa de aquello hacia lo que cae.\n\nLos cuerpos más densos se agarran a sí mismos con más fuerza para su tamaño, así que sus límites quedan más adentro. Sube la densidad lo suficiente y el arco interior desaparece dentro del propio Saturno, que es la respuesta honesta de que un cuerpo lo bastante denso podría orbitar dentro de las capas de nubes de Saturno sin que la marea lo molestara en absoluto.',
+      body: 'Deja la distancia en paz un momento y cambia el material. Observa cómo se mueven los dos arcos y pregúntate si alguno de ellos se queda donde estaba.\n\nLos cuerpos más densos se agarran a sí mismos con más fuerza para su tamaño, así que sus límites quedan más adentro. Sube la densidad lo suficiente y el arco interior desaparece dentro del propio Saturno, que es la respuesta honesta de que un cuerpo lo bastante denso podría orbitar dentro de las capas de nubes de Saturno sin que la marea lo molestara en absoluto.',
       checklist: [
         'Pulsa Hielo poroso y fíjate en dónde queda el arco exterior',
         'Pulsa Hielo sólido y observa cómo ambos arcos se mueven hacia dentro',
@@ -489,15 +489,15 @@ export default {
     },
     'what-a-roche-limit-does': {
       title: 'Lo que un límite de Roche no te dice',
-      body: 'Cuatro salvedades, porque esta es la idea de la investigación con más probabilidad de aplicarse en exceso.\n\n<strong>Va de gravedad propia, no de pegamento.</strong> Todo el argumento compara la marea con la gravedad propia de un cuerpo. Los cuerpos pequeños se mantienen unidos sobre todo por la resistencia del material: una roca de un metro no va a ser desgarrada por Saturno a ninguna distancia, porque las fuerzas que mantienen unida una roca no tienen nada que ver con su gravedad. El límite se aplica a cuerpos lo bastante grandes como para que sea la gravedad la que los sujeta.\n\n<strong>Cruzarlo no es una explosión.</strong> Nada detona a un radio. Un cuerpo llevado dentro de su límite pierde material de los extremos primero, y la disrupción lleva tiempo: un paso de ida y vuelta, en una órbita que vuelve a salir, puede dejar un cuerpo estirado y agrietado en lugar de destruido.\n\n<strong>El giro y la forma importan.</strong> Los dos límites de aquí acotan la respuesta real para un cuerpo redondo y que no gira deprisa. Un cuerpo en rotación rápida o alargado se comporta de otra manera.\n\n<strong>El cometa Shoemaker-Levy 9 es lo que esto parece de verdad.</strong> En julio de 1992 pasó a unos 40 000 km sobre las nubes de Júpiter, dentro de su límite de Roche, y no se desvaneció. Se deshizo en una hilera de unos veinte fragmentos, alineados a lo largo de su órbita, que después chocaron contra Júpiter uno tras otro en 1994. Una hilera de trozos, no una nube de polvo.',
+      body: 'Cuatro salvedades, porque esta es la idea de la investigación con más probabilidad de aplicarse en exceso.\n\n<strong>Va de gravedad propia, no de pegamento.</strong> Todo el argumento compara la marea con la gravedad propia de un cuerpo. Los cuerpos pequeños se mantienen unidos sobre todo por la resistencia del material: una roca de un metro no va a ser desgarrada por Saturno a ninguna distancia, porque las fuerzas que mantienen unida una roca no tienen nada que ver con su gravedad. El límite se aplica a cuerpos lo bastante grandes como para que sea la gravedad la que los sujeta.\n\n<strong>Cruzarlo no es una explosión.</strong> Nada detona a un radio. Un cuerpo llevado dentro de su límite pierde material de los extremos primero, y la disrupción lleva tiempo: un paso a través del límite, en una órbita que vuelve a salir, puede dejar un cuerpo estirado y agrietado en lugar de destruido.\n\n<strong>El giro y la forma importan.</strong> Los dos límites de aquí acotan la respuesta real para un cuerpo redondo y que no gira deprisa. Un cuerpo en rotación rápida o alargado se comporta de otra manera.\n\n<strong>El cometa Shoemaker-Levy 9 es lo que esto parece de verdad.</strong> En julio de 1992 pasó a unos 40 000 km sobre las nubes de Júpiter, dentro de su límite de Roche, y no se desvaneció. Se deshizo en una hilera de unos veinte fragmentos, alineados a lo largo de su órbita, que después chocaron contra Júpiter uno tras otro en 1994. Una hilera de trozos, no una nube de polvo.',
       tip: 'Los montones de escombros son el caso interesante: muchos asteroides son agregados sueltos mantenidos unidos por poco más que su propia gravedad, y esos sí se comportan como predice este argumento.',
     },
     'the-extreme-case-running-live': {
       title: 'El caso extremo, en vivo',
-      body: 'La simulación ha pasado a un escenario construido en torno a una estrella en una órbita de caída y un agujero negro de 2000 masas solares, de masa intermedia y no supermasivo. No hay ningún planeta. Observa un rato. Los cuerpos que pasan lo bastante cerca son despojados: se les arranca material y se estira en regueros que se enrollan alrededor del agujero.\n\n<strong>Lee con cuidado lo que estás viendo.</strong> Gravitas mueve masas puntuales bajo gravedad newtoniana. Cuando un cuerpo pasa dentro de un radio de disrupción, la simulación desprende de él partículas de escombros y las deja orbitar por su cuenta, lo cual es una caricatura razonable del despojamiento por marea y no un cálculo de él. En este modelo no hay fluido, ni presión, ni calentamiento por choque, ni radiación. El reguero que ves es una imagen plausible de la geometría, producida por una regla y no por la física.\n\nLo que sí es real en la imagen es la gravedad: las órbitas, el hecho de que los pasos más cercanos hacen más daño, y el hecho de que los escombros acaban en un abanico de órbitas distintas porque distintas partes del cuerpo estaban a distintas distancias cuando se deshizo. Esto último es la misma resta con la que empezaste la investigación.',
+      body: 'La simulación ha pasado a un escenario construido en torno a una estrella en una órbita de caída y un agujero negro de 2000 masas solares, de masa intermedia y no supermasivo. No hay ningún planeta. Observa un rato. Un cuerpo que pasa lo bastante cerca es despojado: se le arranca material y se estira en regueros que se enrollan alrededor del agujero.\n\n<strong>Lee con cuidado lo que estás viendo.</strong> Gravitas mueve masas puntuales bajo gravedad newtoniana. Cuando un cuerpo pasa dentro de un radio de disrupción, la simulación desprende de él partículas de escombros y las deja orbitar por su cuenta, lo cual es una caricatura razonable del despojamiento por marea y no un cálculo de él. En este modelo no hay fluido, ni presión, ni calentamiento por choque, ni radiación. El reguero que ves es una imagen plausible de la geometría, producida por una regla y no por la física.\n\nLo que sí es real en la imagen es la gravedad: las órbitas, el hecho de que los pasos más cercanos hacen más daño, y el hecho de que los escombros acaban en un abanico de órbitas distintas porque distintas partes del cuerpo estaban a distintas distancias cuando se deshizo. Esto último es la misma resta con la que empezaste la investigación.',
       checklist: [
         'Observa a un cuerpo hacer un paso cercano y sigue lo que se desprende de él',
-        'Fíjate en que los cuerpos que pasan más lejos quedan intactos',
+        'Observa cómo crecen en la lectura las diferencias entre el lado cercano y el lejano a medida que la estrella cae',
         'Sigue un reguero de escombros y observa que se extiende a lo largo de la órbita en vez de mantenerse agrupado',
         'Busca material que acabe ligado al agujero y material que se marche',
       ],

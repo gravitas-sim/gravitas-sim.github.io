@@ -54,7 +54,7 @@ const WHICH_KIND_OF_VARIABLE = {
              measured from the light curve: the <strong>period</strong>, the
              <strong>amplitude</strong> and the <strong>shape</strong> (here the
              number R21, the strength of the curve’s second harmonic over its
-             first, as in the first investigation).
+             first, as the fold panel of The Beat of a Star listed it).
              \n\nThe instrument holds 120 stars, 24 each of five kinds: RR Lyrae
              stars with a sawtooth curve (RRab) and a smoother one (RRc),
              Cepheids, delta Scuti stars and eclipsing binaries. The sample is
@@ -145,8 +145,8 @@ const WHICH_KIND_OF_VARIABLE = {
       type: 'question',
       kind: 'choice',
       title: 'Why the binaries are lost',
-      body: `Look at the picture: with period alone, the eclipsing binaries
-             spread across the same periods as the pulsators.`,
+      body: `Look at the picture: it sets each star of the sample at its
+             period, with a different mark for each kind.`,
       prompt:
         'Why can the period alone not tell an eclipsing binary from a pulsator?',
       options: [
@@ -194,7 +194,7 @@ const WHICH_KIND_OF_VARIABLE = {
         'Which kind does the period alone confuse most, and what does the amplitude add?',
       ],
       because:
-        'The eclipsing binaries: they had the most room to improve, and a typical eclipse is deeper or shallower than a pulsation, which separates them from several pulsators. The next step reads the new numbers.',
+        'The eclipsing binaries: they had the most room to improve, and a typical eclipse is deeper or shallower than a pulsation, which separates them from several pulsators. This step reads the new numbers.',
       tool: CLASS({ features: 0, view: 0 }),
     },
     {
@@ -227,7 +227,7 @@ const WHICH_KIND_OF_VARIABLE = {
             'Choose “the period and the amplitude” and read “Share classified correctly (leave one out)” and the eclipsing binary’s “share found”.',
         };
       },
-      tool: CLASS({ features: 1, view: 0 }),
+      tool: CLASS({ features: 0, view: 0 }),
     },
     {
       sid: 'the-shape',
@@ -260,7 +260,7 @@ const WHICH_KIND_OF_VARIABLE = {
             'Choose “the period, the amplitude and the shape” and read “Share classified correctly (leave one out)” and the eclipsing binary’s “share found”.',
         };
       },
-      tool: CLASS({ features: 2, view: 1 }),
+      tool: CLASS({ features: 1, view: 0 }),
     },
     {
       sid: 'what-a-single-number-hides',
