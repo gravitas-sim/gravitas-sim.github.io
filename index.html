@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-awYtDweaaCcmXqy0FIz/SrY8GCiiaI1Gxuo160Iel58=' 'sha256-KVWuDmsCLLIUHJyGub/dvXqfrLK4WMDibZoja4uEQrk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+      content="default-src 'self'; script-src 'self' 'sha256-wnNFQlnyeMXCNV15ElXodaaQ4mU2dWwUbagqQISzs2c=' 'sha256-awYtDweaaCcmXqy0FIz/SrY8GCiiaI1Gxuo160Iel58=' 'sha256-KVWuDmsCLLIUHJyGub/dvXqfrLK4WMDibZoja4uEQrk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
     />
     <meta
       name="viewport"
@@ -82,6 +82,18 @@
     <link rel="stylesheet" href="css/presentation.css?v=3" />
     <link rel="stylesheet" href="css/chrome.css?v=3" />
     <link rel="stylesheet" href="css/icons.css?v=3" />
+    <!-- Entry modules, here so they load beside the stylesheets. -->
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/physics.js"></script>
+    <script type="module" src="js/render.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/lightCurve.js"></script>
+    <script type="module" src="js/radialVelocity.js"></script>
+    <script type="module" src="js/astrometry.js"></script>
+    <script type="module" src="js/main.js"></script>
+<!-- lesson-hint:head -->
+<script>(function(d,l,s,i){if(/^#investigation=[\w-]+(\/\w+)?$/.test(location.hash)){try{l=String(localStorage.gravitas_locale||navigator.language).slice(0,2)}catch(e){}s='investigations answerFeedback answerParse data/investigations/loaders i18n/lesson investigations/chooser investigations/engineParts investigations/progressSchema investigations/separatorHint investigations/stepView lesson/stageGate lessonBranch lessonFrame lessonMarkup lessonScene rotationCurveState storage/local widgets data/investigations/catalog data/investigations/provenance lesson/binding lesson/branchContract lesson/held lesson/stage platform/catalog.generated'.split(' ');s.push('i18n/'+(l=='es'?'es':'en')+'.opening');s.map(function(n){return['modulepreload','js/'+n+'.js']}).concat([['preload','js/fragments/lesson.html']]).forEach(function(a){i=d.createElement('link');i.rel=a[0];i.href=a[1];i.setAttribute('fetchpriority','low');a[0]=='preload'&&(i.as='fetch',i.crossOrigin='');d.head.append(i)})}})(document)</script>
+<!-- /lesson-hint:head -->
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="favicon.png" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
@@ -184,13 +196,10 @@ try {
     </main>
 
     <!--
-      The recording indicator. Not in the rail, because the rail can be
-      collapsed and Lecture Mode hides it outright, and a recording nobody can
-      see is running is the one state that must never be in doubt. Not inside
-      .simulation-container either: that element animates its own opacity and
-      so opens a stacking context, which would trap the badge underneath the
-      panels it has to sit above. It is HTML, so it does not appear in the
-      recording itself.
+      The recording indicator. Not in the rail (it can be collapsed, and Lecture
+      Mode hides it) and not inside .simulation-container (its opacity animation
+      opens a stacking context that would trap the badge under the panels it
+      must sit above). It is HTML, so it is not in the recording itself.
     -->
     <div
       id="recordingBadge"
@@ -204,13 +213,10 @@ try {
     </div>
 
     <!--
-      A new version is installed and waiting for permission to take over.
-
-      Deliberately a badge and not a dialog. The reader may be twenty minutes
-      into an investigation, and the one thing an update must not do is
-      interrupt that - so this waits in a corner, takes no focus, and the old
-      version keeps running until somebody presses Reload. Dismissing it does
-      not discard the update; the new worker is still there on the next visit.
+      A new version is installed and waiting to take over. A badge, not a
+      dialog: it must not interrupt an investigation, so it waits in a corner,
+      takes no focus, and the old version runs until Reload is pressed.
+      Dismissing it keeps the update for the next visit.
     -->
     <div
       id="updateBadge"
@@ -1191,13 +1197,10 @@ try {
     </div>
 
     <!--
-      The front door. Shown once, on a first visit, between the splash and the
-      sandbox; reopened later from "About Gravitas" in the footer. Everything
-      inside #welcomeBody is written by js/welcome.js from the live scenario and
-      investigation registries, so no title or summary is duplicated here.
-
-      It starts `hidden` so it cannot flash before the module runs, and the
-      splash covers the whole screen until the moment it is shown.
+      The front door. Shown once on a first visit, between the splash and the
+      sandbox; reopened from "About Gravitas" in the footer. js/welcome.js writes
+      #welcomeBody from the live registries, so no title is duplicated here. It
+      starts `hidden` so it cannot flash before the module runs.
     -->
     <div id="welcomeScreen" class="welcome-screen" hidden="">
       <div
@@ -1224,15 +1227,9 @@ try {
     <template data-host="home"></template>
 
     <!--
-      The live readout. A header row that says what the simulation is doing and
-      carries the two controls that belong to the panel itself, then a body
-      written by js/render.js.
-
-      Nothing about *how to drive the application* is in here any more. A crib
-      of the arrow keys and the mouse wheel is worth one reading, and it was
-      costing five permanent lines of the one panel that shows live numbers;
-      the same list is in the Shortcuts dialog, where somebody who wants it can
-      find it. What is here instead is what changes as the simulation runs.
+      The live readout: a header row with the panel's own two controls, then a
+      body written by js/render.js. How to drive the application is not here;
+      the Shortcuts dialog has it. This panel shows what changes as it runs.
     -->
     <div
       id="overlay"
@@ -1249,12 +1246,10 @@ try {
         </span>
         <div class="readout-head-actions">
           <!--
-            The speaker. It opens a panel rather than toggling directly,
-            because there are now two entirely different things it can be
-            playing - the sandbox's designed sonification, and a computed
-            gravitational-wave signal - and a single icon cannot say which,
-            nor whether anything is audible at all. Mute stays one keystroke
-            away on M, and the first control inside the panel is the switch.
+            The speaker opens a panel rather than toggling: it can play the
+            sandbox's sonification or a computed gravitational-wave signal, and
+            one icon cannot say which. Mute stays on M; the first control in
+            the panel is the switch.
           -->
           <button
             id="sonificationToggle"
@@ -1571,11 +1566,9 @@ try {
           <span class="rail-chevron" aria-hidden="true"></span>
         </button>
         <!--
-          Tools is the section that grew: twenty controls in one flat column,
-          which is a list nobody reads to the end of. It is now four named
-          sub-groups, and within each the controls that are the same shape as
-          each other share a row. The section is the same twenty controls; it
-          is a third of the height and can be scanned instead of read.
+          Tools had grown to twenty controls in one flat column. It is now four
+          named sub-groups, controls of the same shape sharing a row: the same
+          twenty controls at a third of the height, scanned rather than read.
         -->
         <div
           id="railToolsBody"
@@ -1952,14 +1945,9 @@ try {
 
     <!--
       Placement status. Shown only while placement is armed, and never over the
-      transport bar, the lesson sheet or an observing panel: the whole point is
-      that it tells you what the next click will do without taking anything
-      away from you. js/ui.js fills in the type and toggles [hidden].
-
-      It exists because arming was previously invisible from the canvas. On a
-      phone the rail dismisses itself once a type is chosen, which left the
-      reader looking at an unchanged screen that would nonetheless create a
-      black hole on the next tap.
+      transport bar, the lesson sheet or an observing panel. It says what the
+      next click will do: on a phone the rail closes once a type is chosen, and
+      arming was otherwise invisible. js/ui.js fills in the type and [hidden].
     -->
     <div
       id="placementStatus"
@@ -2172,11 +2160,10 @@ try {
               >
             </p>
             <!--
-              The other door into the same content. These are the complete
-              topics; a classroom activity is one of them cut to a teaching
-              format and a length. Said in a sentence rather than as a bare
-              link, because "Classroom activities" on its own does not tell an
-              instructor how it differs from the grid underneath it.
+              The other door into the same content: these are the complete
+              topics, and a classroom activity is one cut to a teaching format
+              and length. A sentence, not a bare link, so an instructor can
+              tell how it differs from the grid below.
             -->
             <p class="inv-browser-links">
               <!--
@@ -2229,11 +2216,9 @@ try {
         </p>
 
         <!--
-          Search and filters. Every option in every one of these menus is
-          written by js/investigations.js from the manifest: the subjects are
-          the tags the lessons declare, and the lengths are bucketed from the
-          durations they declare. Nothing about a lesson is spelled out here,
-          so nothing here can disagree with the catalog.
+          Search and filters. js/investigations.js writes every option from the
+          manifest (the lessons' tags and bucketed durations), so nothing here
+          can disagree with the catalog.
         -->
         <div class="inv-browser-tools">
           <div class="inv-search">
@@ -2284,11 +2269,10 @@ try {
             listitems, and the scenario grid above carries no role either.
           -->
           <!--
-            Curated orders through the catalog. The order and the reasons
-            come from js/data/investigations/sequences.js; the titles,
-            durations and "fits a demonstration" labels are read off the
-            manifest, so a lesson that gets longer stops being called short
-            without anybody editing a sequence.
+            Curated orders through the catalog. The order and reasons come from
+            js/data/investigations/sequences.js; titles, durations and "fits a
+            demonstration" are read off the manifest, so a lesson that grows
+            stops being called short without editing a sequence.
           -->
           <section
             id="investigationSequences"
@@ -2657,14 +2641,6 @@ try {
 
     <!-- JavaScript modules in dependency order -->
     <!-- Every chart is js/plot/chart.js, fetched the first time one is drawn. -->
-    <script type="module" src="js/utils.js"></script>
-    <script type="module" src="js/physics.js"></script>
-    <script type="module" src="js/render.js"></script>
-    <script type="module" src="js/ui.js"></script>
-    <script type="module" src="js/lightCurve.js"></script>
-    <script type="module" src="js/radialVelocity.js"></script>
-    <script type="module" src="js/astrometry.js"></script>
-    <script type="module" src="js/main.js"></script>
     <!--
       Credit and license only. The documentation links that used to live here
       moved to the rail's Learn group: seven items made this too wide to sit in

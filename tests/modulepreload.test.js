@@ -189,14 +189,24 @@ describe('the precache', () => {
     }
   });
 
-  test('is the only reason the application page has no links: its room is not enough either', () => {
-    const plan = preloadPlan('index.html', read('index.html'), {
-      precached: new Set(),
-    });
-    // The deepest level of Home's closure is larger than the room under the
-    // served-size ceiling, so the rule takes none (and never a part of one).
-    expect(plan.files).toEqual([]);
-    expect(plan.skipped.length).toBeGreaterThan(0);
+  test('is the reason the application page has no links: lifted, it takes whole levels only', () => {
+    const html = read('index.html');
+    const held = preloadPlan('index.html', html);
+    expect(held.precached).toBe(true);
+    expect(held.files).toEqual([]);
+    // The lesson hint's script is the page's own early fetch (tools/modulepreload.mjs,
+    // tests/lessonHint.test.js), so the page does not pay for this region as well.
+    const lifted = preloadPlan('index.html', html, { precached: new Set() });
+    const depths = new Set(
+      lifted.files.map(f => lifted.levels.findIndex(l => l.includes(f)))
+    );
+    for (const d of depths)
+      expect(lifted.files).toEqual(expect.arrayContaining(lifted.levels[d]));
+    expect(
+      Buffer.byteLength(
+        withPreload('index.html', html, { precached: new Set() })
+      )
+    ).toBeLessThanOrEqual(PAGE_CEILINGS['index.html']);
   });
 
   test('a page with room takes whole levels, deepest first, and stops at the first that does not fit', () => {
