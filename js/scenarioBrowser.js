@@ -441,7 +441,17 @@ function renderResults() {
 /** Repaint the concept chips. Only needed when the catalog or filter changes. */
 function renderChips() {
   if (!els.chips) return;
+  // The chips are rebuilt, so a focused one is a removed element. Note its tag
+  // and put focus back on the new chip with that tag (found in review: a
+  // keyboard press left focus on the page).
+  const focused = els.chips.contains(document.activeElement)
+    ? document.activeElement.closest('[data-tag]')?.dataset.tag
+    : null;
   els.chips.innerHTML = chipsHtml();
+  if (focused == null) return;
+  for (const chip of els.chips.querySelectorAll('[data-tag]')) {
+    if (chip.dataset.tag === focused) chip.focus({ preventScroll: true });
+  }
 }
 
 // --- Behavior ----------------------------------------------------------------
