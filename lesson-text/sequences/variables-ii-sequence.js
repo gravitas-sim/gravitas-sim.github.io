@@ -28,11 +28,11 @@ export const THE_METALLICITY_TERM_ES = {
         '¿En qué sentido cambia el metal el brillo de una cefeida de un periodo dado?',
       ],
       because:
-        'Un poco más brillante. El coeficiente es negativo, así que un [O/H] mayor da una magnitud menor, que es una estrella más brillante: &minus;0,217 mag por dex por una galaxia 0,2 dex más rica son &minus;0,04 mag. Una galaxia más rica que aquella en que se calibró la ley tiene cefeidas más brillantes de lo que dice esa ley, así que si omites el término las tomas por más cercanas de lo que están. No es polvo: la magnitud Wesenheit ya lo quita. El paso siguiente lo mide.',
+        'Un poco más brillante. El coeficiente es negativo, así que un [O/H] mayor da una magnitud menor, que es una estrella más brillante: &minus;0,217 mag por dex por una galaxia 0,2 dex más rica son &minus;0,04 mag. Una galaxia más rica que aquella en que se calibró la ley tiene cefeidas más brillantes de lo que dice esa ley, así que si omites el término las tomas por más cercanas de lo que están. No es polvo: la magnitud Wesenheit ya lo quita. Este paso lo mide.',
     },
     'the-distance-twice': {
       title: 'La distancia dos veces',
-      body: `El panel está en <strong>NGC 4258</strong>, con sus cefeidas puestas frente a las de la GNM. Lee el <strong>módulo de distancia</strong> con el término <strong>omitido</strong>, luego pon el término en <strong>incluido</strong> y léelo otra vez.`,
+      body: `El panel está en <strong>NGC 4258</strong>, con sus cefeidas puestas frente a las de la GNM. Lista el <strong>módulo de distancia</strong> con el término <strong>omitido</strong> y con el término <strong>incluido</strong>: lee los dos. El control del término mueve la imagen entre ambos.`,
       fields: [
         { label: 'Módulo, sin el término' },
         { label: 'Módulo, con el término' },
@@ -40,7 +40,7 @@ export const THE_METALLICITY_TERM_ES = {
     },
     'what-a-term-this-size-does': {
       title: 'Lo que hace un término de este tamaño',
-      body: `Un cambio de 0,041 mag en el módulo parece pequeño. Un módulo es cinco veces el logaritmo de la distancia, así que un cambio de <em>s</em> magnitudes cambia la distancia en un factor diez elevado a <em>s</em> sobre cinco. Las filas de <strong>distancia</strong> dan las dos distancias; el cociente es la última fila de la lectura.`,
+      body: `Un cambio de 0,041 mag en el módulo parece pequeño. Un módulo es cinco veces el logaritmo de la distancia, así que un cambio de <em>s</em> magnitudes cambia la distancia en un factor diez elevado a <em>s</em> sobre cinco. El panel muestra la distancia para el término tal como esté puesto, y la fila <em>Distancia, con el término sobre sin él</em> da el cociente de las dos.`,
       prompt:
         '¿En qué porcentaje, aproximadamente, cambia la distancia al incluir el término?',
       options: [
@@ -150,7 +150,7 @@ export const THE_METALLICITY_TERM_DEEPER_ES = {
       prompt: 'La diferencia de los dos cambios, en magnitudes',
       hints: ['(0,280 − 0,217) × 0,19.'],
       worked:
-        '0,063 × 0,19 = 0,012 mag, la cuarta parte del error de 0,047 del módulo corregido: la elección del coeficiente está dentro del balance que el panel ya lleva (el error del propio coeficiente aporta 0,009 mag), así que dos valores publicados que coinciden dentro de sus errores no cambian la distancia más que su error.',
+        '0,063 × 0,19 = 0,012 mag, la cuarta parte del error de 0,053 del módulo corregido: la elección del coeficiente está dentro del balance que el panel ya lleva (el error del propio coeficiente aporta 0,009 mag), así que dos valores publicados que coinciden dentro de sus errores no cambian la distancia más que su error.',
       feedback: {
         close:
           'Casi. Toma la diferencia de los dos coeficientes y multiplica por 0,19.',

@@ -626,7 +626,7 @@ const TIDES = {
       compare:
         'Set the factor your readings give for a halving beside the one you predicted.',
       because:
-        'Eight, which is two cubed: every halving of the distance multiplies the tide by eight again, whichever distances you started from. Distance enters three times over, not twice: the tide goes as one divided by the separation cubed. That is why the transformed plot straightens, and it is why tidal effects are almost always negligible until something gets close, and then suddenly are not.',
+        'Eight, which is two cubed: every halving of the distance multiplies the tide by eight again, whichever distances you started from. Distance enters three times over, not twice: the tide goes as one divided by the separation cubed. That is why tidal effects are almost always negligible until something gets close, and then suddenly are not.',
       tool: {
         id: 'tide-strength',
         values: { dist: 1, mass: 1 },
@@ -797,7 +797,7 @@ const TIDES = {
       ],
       answer: 1,
       because:
-        'Twice as strong. Mass enters once, plainly: double it and the tide doubles. This is much less dramatic than the distance relationship, and that contrast is the point of the next few screens. Where a companion sits matters enormously more than how heavy it is.',
+        'Twice as strong. Mass enters once, plainly: double it and the tide doubles. The next screens check that against your own readings.',
     },
 
     {
@@ -881,9 +881,8 @@ const TIDES = {
           { x: v.m2, y: v.s2, label: '2' },
           { x: v.m3, y: v.s3, label: '3' },
         ],
-        note: `No transformation is needed: if these three land on a straight
-               line through the corner as they are, the relationship is as
-               simple as a relationship gets.`,
+        note: `Look at the shape the three points make, and where it meets
+               the axes.`,
       },
       tool: {
         id: 'tide-strength',
@@ -893,7 +892,7 @@ const TIDES = {
         title: 'Read each mass here',
         note: 'The mass slider runs from a quarter of the Moon’s to four times it. The distance is held at the Moon’s real distance.',
       },
-      tip: 'If your three points make a straight line that goes through the corner of the graph rather than starting partway up an axis, the two quantities are simply proportional.',
+      tip: 'Look at how your three points fall: on a line or on a curve, and whether it goes through the corner of the graph or starts partway up an axis.',
     },
 
     {
@@ -901,9 +900,9 @@ const TIDES = {
       type: 'question',
       title: 'What the mass graph says',
       kind: 'choice',
-      body: `Compare the two graphs you have now made. One of them bent away
-             from the axis so steeply that it needed re-plotting before it would
-             straighten. The other did not need anything.`,
+      body: `Compare the two graphs you have now made: the distance graph,
+             which climbed away from the axis faster and faster as the distance
+             shrank, and the mass graph.`,
       prompt: 'The tidal stretch a companion raises is…',
       options: [
         'proportional to its mass: double the mass, double the tide',
@@ -913,7 +912,7 @@ const TIDES = {
       ],
       answer: 0,
       because:
-        'Simply proportional. Both relationships are now in your own numbers: one power of mass on top, three powers of distance underneath. Which is why the answer to "what raises the biggest tide" is almost never "the heaviest thing nearby".',
+        'Simply proportional. Both relationships are now in your own numbers: one power of mass on top, three powers of distance underneath.',
     },
 
     {
@@ -933,8 +932,8 @@ const TIDES = {
              \n\n<strong>R on top.</strong> A bigger object gets stretched
              harder, because its two ends are further apart and so differ more.
              A pebble feels essentially no tide at all.
-             \n\n<strong>d³ underneath.</strong> The cube you found.
-             Distance matters far more than anything else in the expression.
+             \n\n<strong>d³ underneath.</strong> The cube you found: each
+             halving of the distance multiplied the stretch by eight.
              \n\nOne honest caveat: this is an approximation, good when the
              object is small compared with its distance. It is excellent for the
              Moon on the Earth, and it gets worse as a body closes in on
@@ -987,8 +986,10 @@ const TIDES = {
              <em>neap</em> tides. Coastal tide tables are that sum, plus a great
              deal of local coastline.
              \n\n<strong>The Earth on the Moon.</strong> Same separation, other
-             direction, and 22 times stronger, because the Earth is 81 times the
-             Moon’s mass. Same physics, read backwards.
+             direction, and 22 times stronger. The Earth is 81 times the Moon’s
+             mass, and the Moon, being smaller, is stretched less by the same
+             pull, which brings the 81 down to 22. Same physics, read
+             backwards.
              \n\n<strong>Jupiter on Io.</strong> Five thousand times the lunar
              tide. Io is squeezed and released as its slightly non-circular
              orbit carries it in and out, and the friction from that kneading
@@ -1026,9 +1027,10 @@ const TIDES = {
              under mutual gravity. It does not deform bodies, does not model the
              internal friction that makes tidal braking work, and does not
              evolve rotation from tidal torques. Every tidal number in this
-             investigation is computed from the positions and masses in the picture,
-             which is legitimate, and the deformation you are shown is drawn
-             rather than simulated. That distinction is worth keeping.`,
+             investigation is computed from masses and distances, taken from
+             the picture on some screens and set on the panel’s sliders on the
+             others, which is legitimate, and the deformation you are shown is
+             drawn rather than simulated. That distinction is worth keeping.`,
       tip: 'Tidal locking is the normal outcome, not the exception: most large moons in the Solar System are locked to their planets, and Pluto and Charon are locked to each other.',
     },
 
@@ -1257,12 +1259,8 @@ const TIDES = {
       type: 'explore',
       title: 'Change what the moon is made of',
       body: `Leave the distance alone for a moment and change the material
-             instead. Watch the two arcs move.
-             \n\nThis is the point of the screen, and it is the thing most
-             often got wrong: <strong>a Roche limit is not one distance.</strong>
-             There is no radius around Saturn inside which everything shatters.
-             There is a different limit for every body, and it depends on what
-             that body is made of and on the mass of what it is falling toward.
+             instead. Watch the two arcs move, and
+             ask whether either of them stays where it was.
              \n\nDenser bodies grip themselves harder for their size, so their
              limits sit closer in. Push the density high enough and the
              inner arc disappears inside Saturn itself, which is the honest
@@ -1358,8 +1356,8 @@ const TIDES = {
       title: 'The extreme case, running live',
       body: `The simulation has switched to a scenario built around one star on a plunging
              orbit and a 2,000 solar-mass intermediate-mass hole, with no planet.
-             Watch for a while. Bodies that pass close enough are stripped:
-             material is pulled off them and drawn out into streams that wind
+             Watch for a while. A body that passes close enough is stripped:
+             material is pulled off it and drawn out into streams that wind
              around the hole.
              \n\n<strong>Read what you are seeing carefully.</strong> Gravitas
              moves point masses under Newtonian gravity. When a body passes
@@ -1382,7 +1380,7 @@ const TIDES = {
       allowInspector: true,
       checklist: [
         'Watch one body make a close pass and follow what comes off it',
-        'Notice that bodies passing further out are left alone',
+        'Watch the near-side and far-side differences in the readout grow as the star falls in',
         'Follow a debris stream and notice it spreads out along the orbit rather than staying in a clump',
         'Look for material that ends up bound to the hole and material that leaves',
       ],
