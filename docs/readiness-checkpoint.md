@@ -1,5 +1,7 @@
 # Readiness check of the release candidate
 
+> **This file holds two runs.** The text from here to section 9 is the first run (2026-12-19, tip `89ff35d37`, verdict HOLD) and is kept as it was written. The second run, on tip `b6e5fa571`, is the section "Second run" at the end of the file; its verdict and tables replace the first run's for the current tip and do not edit it.
+
 Prompt 443 (Roadmap IV). A record only: this pull request adds this file, one register row and one line of `INTEGRATION.md`. It changes no code, test, threshold, ceiling, setting, lesson or generated file, edits none of `tools/bundle-budget.mjs`, `tools/route-budgets.json`, `tools/data-budget.json`, `tools/budget-policy.json`, `tools/e2e-timings.json` or `.github/workflows/ci.yml`, ran neither `instructors:check` nor anything that needs the passphrase, and merges, tags, deploys and publishes nothing. It applies the Readiness criteria and the groups ST, SQ, PD, CC and CO exactly as they were fixed before the measurements, cites them and does not restate a threshold. No register row is marked ratified by it.
 
 ## 1. Verdict
@@ -278,3 +280,16 @@ Node v22.23.5, the tip's working tree plus this file, nothing written to a track
 | `e2e/a11ySweep.spec.js` | 192 pass, 5 fail (R8) |
 | Sandbox browser specs (12 files) and `e2e/deviceProfiles.spec.js` | 117 of 117 pass |
 | `e2e/pageFamilyWalks.spec.js`, `e2e/homeLibraryWalk.spec.js` | 256 of 256 pass |
+
+---
+
+# Second run, 2026-12-19
+
+Prompt 443 repeated on the tip that carries the repairs the first run named. This section is the record of the second run; section 1 to 9 above are the first run and are not rewritten. Every row below was measured again on the new tip; no PASS of the first run was carried forward.
+
+(Work in progress: the tables of this run are being filled in.)
+
+## S1. The candidate and how it was measured
+
+- **Candidate.** The exact tip of `v4`, `b6e5fa571c5cbb22d0c6e3360444774d87b01358` (Merge #1083, train #1083). `git fetch --unshallow` and `--tags` were run first; `origin/v4`, the branch start and the working tree agreed on that SHA, so the start SHA is `b6e5fa571c5cbb22d0c6e3360444774d87b01358` and v4 had not moved when the run started.
+- **Machine of this run.** One Linux container, 4 vCPUs, 15 GiB, Linux 6.18, Node v22.23.5 (the major in `.nvmrc` is 22), Playwright 1.64.0 with headless Chromium 158.0.8127.88 (build 1243 linked at the 1248 path the pinned Playwright asks for, outside the repository), software rendering and no GPU, trace recording off. The heavy measurements ran one at a time.
