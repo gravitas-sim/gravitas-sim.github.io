@@ -147,6 +147,96 @@ test.describe('the sheet handle', () => {
   });
 });
 
+// A wrong value in an answer box is answered when the box loses focus, and the
+// answer is a longer step. On the tablet's fixed-height column the footer used
+// to sit under a short step and drop to the panel's edge when the step grew, so
+// Next moved from under the pointer between the press and the release, and the
+// first press was lost. The press is made on the top of the button, which is
+// where the old layout lost it; the walk in e2e/authorWalk.spec.js presses its
+// centre, which the move only just missed.
+test.describe('Next, after a wrong value is typed', () => {
+  test.use({ hasTouch: true });
+  const sizes = [
+    TABLET_SIZE,
+    { width: 820, height: 1180 },
+    { width: 375, height: 812 },
+  ];
+  const lesson = {
+    lesson: 'einstein-rings-and-arcs',
+    sid: 'weigh-the-lens',
+    subject: 'instrument',
+  };
+  const stepNumber = page =>
+    page.evaluate(
+      () =>
+        Number(
+          /(\d+)/.exec(
+            document.querySelector('.inv-step-count')?.textContent
+          )?.[1]
+        ) || 0
+    );
+  for (const size of sizes) {
+    for (const how of ['mouse', 'touch']) {
+      test(`stays under a ${how} press at ${size.width}x${size.height}`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width: size.width, height: size.height });
+        await openLessonStep(page, lesson);
+        // The slip is named once the lesson's prediction has been answered and
+        // its result seen, as it has been by the time a reader reaches here.
+        await page.evaluate(l => {
+          const key = `gravitas_investigation_${l.lesson}`;
+          const saved = JSON.parse(localStorage.getItem(key));
+          saved.responses[`${l.lesson}:predict-the-ring`] = '0';
+          saved.visited = [
+            'a-lens-makes-a-ring',
+            'predict-the-ring',
+            'a-star-ring',
+            'a-galaxy-ring',
+          ];
+          localStorage.setItem(key, JSON.stringify(saved));
+        }, lesson);
+        await page.reload({ waitUntil: 'load' });
+        await page.waitForFunction(
+          () =>
+            window.splashScreenEnded === true &&
+            document.querySelector('#investigationBody input[data-field]'),
+          null,
+          { timeout: 30000 }
+        );
+        await frames(page);
+        expect(await stepNumber(page)).toBe(5);
+        // 1 is the step's "the radius, not the mass" slip: it earns feedback,
+        // and the feedback arrives as focus leaves the box.
+        await page.locator('#investigationBody input[data-field]').fill('1');
+        const next = page.locator('#investigationNext');
+        await next.scrollIntoViewIfNeeded();
+        const before = await next.boundingBox();
+        const x = before.x + before.width / 2;
+        const y = before.y + 4;
+        if (how === 'touch') {
+          await page.touchscreen.tap(x, y);
+        } else {
+          await page.mouse.move(x, y);
+          await page.mouse.down();
+          await expect(
+            page.locator('#investigationBody [data-slip]')
+          ).toBeVisible();
+          const during = await next.boundingBox();
+          expect(
+            Math.abs(during.y - before.y),
+            'Next moved between the press and the release'
+          ).toBeLessThan(1);
+          await page.mouse.up();
+        }
+        await expect
+          .poll(() => stepNumber(page), { message: 'Next advanced' })
+          .toBe(6);
+      });
+    }
+  }
+});
+
 test.describe('the readout in a lesson', () => {
   test('folds to a tab on a phone and does not leave the row', async ({
     page,
