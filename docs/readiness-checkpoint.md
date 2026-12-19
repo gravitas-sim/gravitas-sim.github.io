@@ -576,3 +576,22 @@ Node v22.23.5, the tip's working tree plus this file, nothing written to a track
 | `e2e/a11ySweepII.spec.js`, `accessibilityManual`, `instrumentAccess`, `a11y3dMission`, `accessibilityParity` | 318 of 319 pass; the outline of `lesson.finish` fails here and passes on CI (R8) |
 | The quick tier of `tools/checks.mjs`, 43 of its 44 members one at a time (`instructors` left out), in the order of the file | **43 of 43 exit 0** (format, lint, architecture, author:strict, i18n, links, test policy, deps, ephemeris, mission, sw, capabilities, registries, catalog, catalog review, sdk, docs, instructors validate and digest, vendor, thumbnails, manual, teaching, library, adoption, activities, tripwire, tools index, storage matrix, budget policy, lesson golden, docs map, cards, scene, ledger, surface ledger, irreversible, engine runs and the five structure checks), about 3 minutes. The first pass read 42 of 43: `i18n` failed because of the report directory named above, and passed when the directory was gone; this is the pass on a clean tree. |
 | Release metadata (`validateCitationFiles`) | 0 problems; `package.json` and `tools/project-metadata.mjs` both read 3.0.0 (dated 2026-11-12) |
+
+## S10. Added after the pull request was opened (2026-12-19)
+
+Nothing in S1 to S9 is changed by this section: no row below is a measurement of this run's own, and none changes a score.
+
+**The scheduled CI jobs, dispatched by the queue on the same SHA.** They are monitors, not criterion rows. Results are on `gh run list --workflow ci.yml --branch v4 --event workflow_dispatch`. Read from the run records on 2026-12-19:
+
+| Job (dispatch input) | Run | State when read |
+| --- | --- | --- |
+| `Lessons walked at tablet size` (`tablet-walk`) | 50472464361 | completed, **failure**: 119 passed and 1 failed, `[tablet] e2e/authorWalk.spec.js` "walking einstein-rings-and-arcs: all 10 steps run, and the report opens" (the report never became visible; it failed again on its retry). The cause was not investigated here. The run's other 40 jobs (unit, browser, accessibility, engine compatibility) were green. |
+| `Navigation, the whole matrix` (`nav-matrix`) | 50477569705 | the job completed, success; the run was still in progress when read |
+| `Observatory interaction budgets (report only)` (`observatory`) | not yet dispatched when read | DISPATCHED, NOT FINISHED, or not dispatched |
+| `Datasets against their pinned sources` (`provenance`) | not yet dispatched when read | DISPATCHED, NOT FINISHED, or not dispatched |
+
+The tablet walk's failure is a fact for the maintainer and the queue; it is not one of the Readiness rows, and the tablet lesson walk is not a row of S3. `Refresh the e2e timings` and `Deploy to Pages` were not run and are never marked as run.
+
+**Decisions reported as taken by the maintainer, 2026-12-19, not yet on the base.** The queue reports that the maintainer decided the four owed rulings on 2026-12-19 and that their register rows (`D-R4-MAINT-01` to `-04`) are being written on the branch `docs/record-release-decisions`, which holds two commits ahead of `v4` that change only `DECISION_REGISTER.md` and has not landed. As reported: H-2 (`page:manual` and `route:author` DEFERRED, redesign FOUNDATIONS ONLY, no direction chosen); H-1 (`where-galaxies-live` and `scenario:3d-r4` count as closed with their stated reasons); H-7 (the 13 scenario GPU captures waived like the device runs; sandbox appearance stays UNKNOWN, never a pass); S-9 (`test-the-pairs` keeps its id) and S-11 (the conformance stamp accepted as is); and a repair of the gallery chip focus defect (S5.7) before the release, as its own change. This run writes none of those rows and counts none of them: no decision row is on the base, so R1, R2, R3, SQ and PD keep the scores of S3. When the rows land, R3 and PD read the maintainer's recorded decision as the criterion's own text allows, R1 and R2 read the decision to count the two rows as closed, and SQ reads FAIL, WAIVED by maintainer decision: a waiver is not a measurement and the sandbox's appearance on those 13 scenarios stays UNKNOWN.
+
+**The verdict stays HOLD.** The clearing checks, in order: the record pull request lands on `v4`; the gallery chip focus repair (RP-6) lands; the tablet lesson walk is repaired or explained (the failure above); this checkpoint is repeated on the tip that carries them.
