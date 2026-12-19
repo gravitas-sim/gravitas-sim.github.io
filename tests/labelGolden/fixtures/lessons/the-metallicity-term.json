@@ -43,7 +43,7 @@
  "steps": {
   "en": {
    "the-distance-twice": {
-    "validate": {"calls":232,"distinct":2,"digest":"f1d9bf770041b87c","samples":[null,{"level":"error","message":"Keep the galaxy on NGC 4258 and the metallicity on the cited value: 29.403 with the term left out and 29.444 with it included."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"1351d0100d2608f7","samples":[null,{"level":"error","message":"Keep the galaxy on NGC 4258 and the metallicity on the cited value, and read the rows “Distance modulus, term left out” and “Distance modulus, term included”."}]}
    }
   },
   "es": "same"

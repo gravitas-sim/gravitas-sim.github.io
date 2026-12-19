@@ -70,7 +70,7 @@ export default {
         '¿Qué tipo confunde más el periodo solo, y qué añade la amplitud?',
       ],
       because:
-        'Las binarias eclipsantes: eran las que más margen tenían, y un eclipse típico es más profundo o más somero que una pulsación, lo que las separa de varios pulsadores. El paso siguiente lee los números nuevos.',
+        'Las binarias eclipsantes: eran las que más margen tenían, y un eclipse típico es más profundo o más somero que una pulsación, lo que las separa de varios pulsadores. Este paso lee los números nuevos.',
     },
     'add-the-amplitude': {
       title: 'Periodo y amplitud',

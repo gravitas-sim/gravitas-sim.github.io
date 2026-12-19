@@ -194,7 +194,7 @@ const WHICH_KIND_OF_VARIABLE = {
         'Which kind does the period alone confuse most, and what does the amplitude add?',
       ],
       because:
-        'The eclipsing binaries: they had the most room to improve, and a typical eclipse is deeper or shallower than a pulsation, which separates them from several pulsators. The next step reads the new numbers.',
+        'The eclipsing binaries: they had the most room to improve, and a typical eclipse is deeper or shallower than a pulsation, which separates them from several pulsators. This step reads the new numbers.',
       tool: CLASS({ features: 0, view: 0 }),
     },
     {

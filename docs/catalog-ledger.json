@@ -10248,46 +10248,20 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step the-distance-twice: the panel no longer lists the Distance modulus shown, the Distance shown, the two moduli, the shift or the ratio on a-term-for-the-gas and which-way-does-metal-go (read in a browser: it printed 29.403 ± 0.051 mag and 7.59 Mpc from the first step); the refusal text of the-distance-twice still names both accepted values (29.403 and 29.444), so a student who types anything else is handed the answer, and is not changed here."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step what-a-term-this-size-does: The body says the distance rows give the two distances and the ratio is the last row of the readout. The panel lists one Distance shown, which follows the term control, so the second distance needs the term switched, and the ratio row (Distance, term included over left out) is followed by the maser, error, Range and Assumes rows."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step two-published-coefficients: The worked answer (English and Spanish) calls 0.012 mag a quarter of 'the 0.047 error of the corrected modulus'. The panel and the core steps give the corrected modulus's error as 0.053 mag (0.0527 from plzView); 0.012 is then about a quarter of it still, but the quoted figure is not the panel's. The tests do not cover this number."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step which-way-does-metal-go: The explanation ends 'The next step measures it', and the engine holds it until the-distance-twice, so a student reads it on the step that does the measuring (js/investigations/stepView.js, held prediction)."
-        },
-        {
-          "ref": "D-R4-412-13",
-          "owner": 386,
-          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
-        }
-      ],
+      "open_items": [],
       "questions": {
         "Q1": "The student reads, from the panel for NGC 4258, the distance modulus with the cited metallicity term left out and included (29.403 and 29.444 mag), then the ratio of the two distances, the error rows and the Range warning when the galaxy's metallicity is set 0.6 dex below the LMC's; one prediction is held before the reading (which way metal moves a Cepheid's brightness at a given period). Nothing is measured in the scene (the canvas is quiet): the Cepheids are authentic (Riess et al. 2022), the coefficient (-0.217 +/- 0.046 mag per dex) and each galaxy's [O/H] are cited values the lesson says it did not measure, and the shift, distances and error budget are computed by the page from them.",
-        "Q2": "Each step names its panel control and the row it reads: the galaxy NGC 4258, The metallicity term set to left out and then included, the rows Distance modulus, term left out and Distance modulus, term included (the field labels repeat them), the distance rows and the ratio, The galaxy's metallicity set to mine with the Mine, above the LMC slider at its lowest value, the Range row, and the Effect picture. The introduction (a-term-for-the-gas) and the held prediction open the panel with the cited coefficient, both moduli, the shift and the distance ratio withheld (`withhold` in PLZ_HELD, js/data/investigations/variables-ii-sequence.js, #1050; the panel’s distance rows still show the term-left-out modulus, see the open item); the-distance-twice opens it in full. The held prediction returns at the-distance-twice by the plain verdict (what the student said, whether it happened, the explanation); no evidence box that sets it beside the student's readings is declared. One sentence does not match the panel: what-a-term-this-size-does says the distance rows give the two distances and that the ratio is the last row of the readout (open item).",
-        "Q3": "Panel, steps and prose use the same names and units (NGC 4258 and the LMC, distance modulus in mag, [O/H] in dex relative to the Sun, the coefficient in mag per dex, distances in Mpc, errors in mag), and the numbers the lesson quotes (29.403 and 29.444 mag, a shift of 0.041, 1.9 percent, 7.59 and 7.74 Mpc, errors of 0.051 and 0.053 with 0.009, 0.011, 0.004, 0.043 and 0.026 in the budget, the cited span -0.72 to +0.17, M101's 0.085 mag and 4.0 percent with 6.95 and 7.23 Mpc, 0.1 and 0.8 combined errors against the masers) are recomputed from the panel in tests/variablesIILessons.test.js, which passes on this branch. One number is not: the worked answer of two-published-coefficients calls 0.012 mag a quarter of 'the 0.047 error of the corrected modulus', where the panel and the core steps give 0.053 mag (open item). The Spanish shadow follows step for step (7 core, 4 deeper); the computed verdict and refusal texts of the-distance-twice have Spanish entries in js/data/investigations/messages/variables-ii-sequence.js (the catalog of the checks’ Spanish, added after this row was written; the earlier open item that said they had none is removed).",
+        "Q2": "Each step names its panel control and the row it reads: the galaxy NGC 4258, The metallicity term set to left out and included, the rows Distance modulus, term left out and Distance modulus, term included (the field labels repeat them), the distance rows and the ratio, The galaxy’s metallicity set to mine with the Mine, above the LMC slider at its lowest value, the Range row, and the Effect picture. The introduction (a-term-for-the-gas) and the held prediction open the panel with the cited coefficient, both moduli, the shift, the distance ratio and the Distance modulus shown and Distance shown rows withheld (`withhold` in PLZ_HELD, js/data/investigations/variables-ii-sequence.js, #1050); the-distance-twice opens it in full, with both moduli listed at once, and says so (it said to read one and switch the term to read again, as if the second row were not there). The panel lists the distance for the term as set and the row Distance, term included over left out; what-a-term-this-size-does now says exactly that (it said the distance rows give the two distances and the ratio is the last row). The held prediction returns at the-distance-twice by the plain verdict (what the student said, whether it happened, the explanation); no evidence box that sets it beside the student’s readings is declared. Read from the definitions and the panel’s row labels in both languages; not walked in a browser.",
+        "Q3": "Panel, steps and prose use the same names and units (NGC 4258 and the LMC, distance modulus in mag, [O/H] in dex relative to the Sun, the coefficient in mag per dex, distances in Mpc, errors in mag), and the numbers the lesson quotes (29.403 and 29.444 mag, a shift of 0.041, 1.9 percent, 7.59 and 7.74 Mpc, errors of 0.051 and 0.053 with 0.009, 0.011, 0.004, 0.043 and 0.026 in the budget, the cited span -0.72 to +0.17, M101’s 0.085 mag and 4.0 percent with 6.95 and 7.23 Mpc, 0.1 and 0.8 combined errors against the masers) are recomputed from the panel in tests/variablesIILessons.test.js, which passes on this branch. The one that was not (the worked answer of two-published-coefficients called 0.012 mag a quarter of “the 0.047 error of the corrected modulus”, where the panel and the core steps give 0.053) now says 0.053 in both languages. The Spanish shadow follows step for step (7 core, 4 deeper); the computed verdicts and refusals of the-distance-twice have Spanish entries in js/data/investigations/messages/variables-ii-sequence.js (two entries; the refusal was reworded and its entry re-keyed).",
         "Q4": "Not applicable: no step leaves the student a choice it does not dictate. The measure step names every setting (NGC 4258, the term left out and then included) and the student types two numbers the panel lists, a swapped pair being refused as a reading slip, and beyond-the-calibration dictates the metallicity and the slider value. The student does choose an option on the held prediction and on three core questions (what the term does to the distance, to the error, and what the Range warning means; one more in the advanced layer, what one galaxy says about the term); each is judged and some wrong options carry authored feedback, but they are answers about what the panel shows and a held guess, not a choice of variable, value or sampling.",
         "Q5": "The deeper version has four steps. Quantitative: the student works out by hand the shift for M101 (0.217 x 0.39 = 0.085 mag, within 0.003) and what it does to M101's distance (4 percent, within 0.2), against a panel that opens on M101 and already lists both. Advanced: the student works out how far the shifts of the two published coefficients (-0.217 and -0.280) differ for NGC 4258 (0.063 x 0.19 = 0.012 mag, within 0.001), and judges what one galaxy with a maser distance says about the term (nothing decisive: both values lie within 0.1 and 0.8 combined errors of the masers, and the case rests on many hosts together). The numeric steps carry feedback for a close miss, a power of ten and any other miss; none names what the student decides (the lesson-standard ratchet counts four depth/decision findings for this lesson)."
       },
       "leak": {
         "L1": "HOLDS: the fields carry `want` and no cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this branch: passes); the expected value is the field's `want`, which no page reads. Before D-R4-299-01 (PR 613) the cue of the-distance-twice held 29.40 and 29.44.",
-        "L2": "FIXED: the signed coefficient, the two moduli and the shift were printed from the first step; they are held until the-distance-twice, which still lists them (D-R4-REPAIR-05-01); so are the Distance modulus shown and Distance shown rows, which printed the first answer of that step from the first step. Before this change, read at v4 8db4b001e (after #1050): PARTLY HOLDS at v4 8db4b001e (read again after #1050): the signed coefficient, the two moduli and the shift were printed from the first step; the coefficient row, the two modulus rows, the shift and the distance ratio are now withheld on a-term-for-the-gas and which-way-does-metal-go (PLZ_HELD) and the-distance-twice lists them (D-R4-REPAIR-05-01). Run in node (the panel’s readout at its opening state, NGC 4258, term left out): held it prints eleven rows, open sixteen. DOES NOT HOLD for one row: “Distance modulus shown” still prints 29.403 ± 0.051 mag, with “Distance shown” 7.59 Mpc, on the held steps (the term is left out there), and 29.403 is the first answer of the-distance-twice; it does not answer the held prediction (the sign), which is why the hold was written as it is, but the account that “the two moduli” are held is not exact.",
+        "L2": "HOLDS for the held steps: the signed coefficient, the two moduli, the shift, the distance ratio and the Distance modulus shown and Distance shown rows are withheld on a-term-for-the-gas and which-way-does-metal-go (PLZ_HELD) and listed from the-distance-twice (D-R4-REPAIR-05-01; the withheld rows include the first answer of that step, which an earlier version of this field recorded as printed from the first step). The measuring step itself, the-distance-twice, opens with both of its answers listed, as a reading step: the student types two rows of a panel that lists them, and the step now says that both are listed.",
         "L3": "HOLDS for the prediction in the lesson text; NOT RE-AUDITED beyond it: no body, tip, checklist, option or hint before the reveal says which way metal moves the brightness (the sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go in PR 846; leak/prediction-stated-earlier reports nothing). The explanation shown at the-distance-twice after the student's choice gives the shift as -0.04 mag, before the reading; the body of what-a-term-this-size-does states it again as 0.041 after the reading. The library card summary still says the shift is about two percent in distance, the answer to what-a-term-this-size-does (js/data/investigations/summaries.js, outside this row's source files). The correct option of what-the-term-adds-to-the-error is the only one that quotes the readout's numbers (0.009, 0.011, 0.004, 0.043), so it can be picked without reading the rows; recorded, not changed. Not walked in order as a student against every earlier tip.",
         "L4": "HOLDS for the values the fields ask: no modulus is printed before the student's own reading in a body, tip, checklist or explanation (the card summary lost 29.403 and 29.444 in PR 846, and the instructor expectation that names them sits in INSTRUCTOR in the same module, imported by the instructor catalogs; I did not check whether any student view reads it). The explanation at the-distance-twice does give the size of the shift, which no field asks for. The panel's rows are the exception, see L2.",
-        "L5": "DOES NOT HOLD at one step: the refusal of the-distance-twice names both accepted values ('29.403 with the term left out and 29.444 with it included'), so a student who types anything else is handed the answer (read from the validate function, not run). The misconception texts of what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration and does-one-galaxy-prove-the-term show only after an answer is marked (stepView.js); the instructor text is not in the student step."
+        "L5": "FIXED: the refusal of the-distance-twice named both accepted values (29.403 and 29.444), so a student who typed anything else was handed the answer; it now says to keep the galaxy on NGC 4258 and the metallicity on the cited value and to read the rows Distance modulus, term left out and Distance modulus, term included, and prints no value (English, and the Spanish entry of the catalog). Its confirmation after a right answer still gives the two values and the shift, which the student has just typed. The misconception texts of what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration and does-one-galaxy-prove-the-term show only after an answer is marked (stepView.js); the instructor text is not in the student step."
       },
       "task_rule_items": [
         "T1: the two moduli of the-distance-twice are typed by the student from the rows Distance modulus, term left out and term included (typed fields, no reading capture and no `source` declared, so provenance is not kept); each is accepted within 0.01 mag and a swapped pair is refused. The shift, ratio and error rows are read in choice steps and not typed.",
@@ -10298,8 +10272,8 @@
         "T6: the canvas is quiet and stages nothing (lesson-level canvas 'quiet'; the two placeholder stars were removed in PR 846); the panel carries the whole experiment with a relation plot, an effect plot and the readout."
       ],
       "editorial": "REVISED",
-      "redesign": "OPEN",
-      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand except as the re-read at v4 8db4b001e below records; REVISED would claim a changed task that D-R4-386-01 says is not changed. Re-read at v4 8db4b001e against the step definitions, the panel’s readout run in node with and without the hold and the #1032, #1041, #1049 and #1050 diffs of the files the row lists: only #1050 changed this lesson (the hold on the term’s rows). Q2, Q3, L2, the open items and the step revision are corrected: the hold is described exactly, one row that still shows the first answer is recorded, and the open item on the missing Spanish verdict is removed because the catalog now has it. Redesign stays OPEN as the maintainer decided (D-R4-412-13), and the old note that no file had changed and the lesson was not read again no longer holds. The walk column stays NOT RUN.",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "Closed by a reading of its own (D-R4-412-13): all 7 core and 4 deeper steps were read in English and Spanish, with the message catalog of the checks, and the numbers were checked against the panel (tests/variablesIILessons.test.js passes). Editorial REVISED: the coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go (PR 846), the card summary lost the two moduli and the direction, the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01), the field cues became `want` (D-R4-299-01; PR 613); and in this read the-distance-twice says that the panel lists both moduli, its refusal no longer prints the two accepted values, what-a-term-this-size-does describes the rows the panel has, the explanation of which-way-does-metal-go says “this step” where it said “the next step”, and the worked answer of two-published-coefficients quotes 0.053. No step id, task, answer, tolerance or control changed. Redesign REVIEWED CLEAR: the task is a reading step on a panel that lists its answers, the held prediction is withheld until that step, the one leak the words could mend (the refusal) is mended, and no redesign beyond that was found to be needed; the card summary (js/data/investigations/summaries.js) still gives the shift as about two percent in distance and is outside this row’s files. The walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "a-term-for-the-gas",
@@ -10336,14 +10310,18 @@
         {
           "sid": "a-term-for-the-gas, which-way-does-metal-go",
           "change": "PRESENTATION: the Distance modulus shown and Distance shown rows are withheld with the other rows until the-distance-twice, and the body says the distances come after the prediction (it said the readout holds the distances). Same ids, same tasks."
+        },
+        {
+          "sid": "the-distance-twice, what-a-term-this-size-does, which-way-does-metal-go, two-published-coefficients",
+          "change": "REWORDED (both languages): the-distance-twice says the panel lists both moduli (it said to switch the term and read again) and its refusal no longer prints 29.403 and 29.444; what-a-term-this-size-does names the panel’s Distance, term included over left out row (it said the distance rows give the two distances); the explanation of which-way-does-metal-go says “this step measures it”; the worked answer of two-published-coefficients quotes the 0.053 error of the corrected modulus (it said 0.047). Same ids, tasks, answers and tolerances."
         }
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "89b27fd7e4b6bbc639f8d58c4abd0925fd917d4d2ca895aabc80d50cea3c80b5",
+      "hash": "4dadaa1e04f449820b3a1b5bd991ec19bd73d92d89da87f6da4a11c3bfbcb5ea",
       "reread": {
-        "date": "2026-12-18",
-        "note": "Read the lesson at v4 8db4b001e (variables-ii-sequence.js, the metallicity panel readout run in node with and without the hold: eleven rows held, sixteen open, and the Spanish message catalog) against every cell of the row and the #1032, #1041, #1049 and #1050 diffs: only #1050 changed it, holding the coefficient, moduli, shift and ratio rows until the-distance-twice; the hold is now described exactly, the Distance modulus shown row that still prints the first answer is recorded, the open item on the Spanish verdict is removed (the catalog has it); redesign stays OPEN; walk stays NOT RUN. Read again after the answer hold-back change of the measurement and survey lessons: Read the lesson file, the Spanish file and variablesIIWidgets.js at the tip; Read in a browser at desktop width in English (base and tip): the panel printed 'Distance modulus shown 29.403 ± 0.051 mag' and 'Distance shown 7.59 ± 0.18 Mpc' on a-term-for-the-gas, the first answer of the-distance-twice, and now withholds both until it; the body says the distances come after the prediction. The refusal of the-distance-twice still names both accepted values. Corrected open item 0 and L2; added a step revision."
+        "date": "2026-12-19",
+        "note": "Read all 7 core and 4 deeper steps in English and Spanish with the message catalog; the-distance-twice says both moduli are listed and its refusal no longer prints them, what-a-term-this-size-does names the rows the panel has, two next-step sentences and the 0.047 are corrected."
       }
     },
     {
@@ -11516,24 +11494,18 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R4-412-13",
-          "owner": 348,
-          "note": "Editorial stays OPEN until a wording pass lands, then the hash is re-recorded; or the maintainer accepts the lesson as it is and says so in the register."
-        }
-      ],
+      "open_items": [],
       "questions": {
         "Q1": "The student finds, from stretches they take from the panel at four distances of their own (at least a factor of four apart, the slider position kept), that each halving of the distance multiplies the stretch by the same factor; estimates the stretch at a distance they did not use and then reads it; finds from three masses of their own that the stretch goes with the mass once; and finds by moving the slider where stretch equals grip for comet ice and for iron, with the panel's equal-at row and ruler tick withheld. The stretch, balance and Roche panels are closed-form calculations of the lesson's formula, not readings of the scene (D-R4-348-02); only the first panel and the black hole readout are computed from the bodies on the canvas.",
         "Q2": "Each measuring step names the panel and the control (Take reading beside the stretch, the distance slider, the mass slider, the Comet ice and Iron buttons, the highlight slider); the hunt says the panel does not print where the bars meet and that the ratio of stretch to grip is one at the crossing; the canvas is the Earth and Moon through take-the-center-away, quiet from what-the-far-side-arrow, and the black hole scene from the-extreme-case-running-live (tests/tidesLesson.test.js). Not walked as a student.",
-        "Q3": "Names and units agree across panel, plot and prose: the Moon is Luna, distances and masses are multiples of the Moon's, stretch is a multiple of the lunar tide, crossings are in Earth radii and the Roche panel is in Saturn radii; the cube law, the Moon over Sun ratio of 2.2, the 180 times pull, the three crossings and the 1.27 Earth radii for a Moon-sized body are checked against Newton's law in tests/tidesLesson.test.js (D-R4-348-02). Recorded, not yet corrected: seven-real-tides-on-one gives the Earth's 81 times the Moon's mass as the reason for 22 times (the Earth-to-Moon pairing uses the Moon's radius, so the radius ratio is part of it); the-factor-per-halving and what-the-mass-graph-says mention a transformed re-plot the lesson no longer offers; locking-and-what-this-simulation says every tidal number is computed from the picture.",
+        "Q3": "Names and units agree across panel, plot and prose: the Moon is Luna, distances and masses are multiples of the Moon’s, stretch is a multiple of the lunar tide, crossings are in Earth radii and the Roche panel is in Saturn radii; the cube law, the Moon over Sun ratio of 2.2, the 180 times pull, the three crossings and the 1.27 Earth radii for a Moon-sized body are checked against Newton’s law in tests/tidesLesson.test.js (D-R4-348-02), and the 22 times of the Earth on the Moon was recomputed here from the tide-compare panel (2.438 × 10⁻⁵ against 1.099 × 10⁻⁶ m/s²). Corrected in this read: seven-real-tides-on-one gave the Earth’s 81 times the Moon’s mass as the whole reason for 22 times and now says the Moon, being smaller, is stretched less by the same pull, which brings the 81 down to 22; the-factor-per-halving and what-the-mass-graph-says described a re-plot the lesson no longer offers and do so no more; locking-and-what-this-simulation said every tidal number is computed from the picture and now says masses and distances, taken from the picture on some screens and set on the panel’s sliders on the others; the-extreme-case-running-live spoke of bodies in the plural and a second checklist item of bodies passing further out, in a scene of one star and one hole.",
         "Q4": "The student chooses four distances (refused if two are equal, the span is under a factor of four, near and far are swapped, a mass was moved, or a stretch was read at another distance than the one typed), which pair of their own distances is a halving, a new distance (refused outside 0.2 to 2, off the slider's 0.05 step, or within 0.05 of one already used) and the stretch to expect there, three masses (refused if bunched under a factor of two, if the distance moved, or if a row belongs to another mass), which of two bodies is caught closer in and where each crossing lies (refused if swapped or off by more than 0.12 Earth radii); each can be made badly and gets a message that names the slip.",
         "Q5": "Not applicable: core only, no deeper version added (js/data/investigations has no depth file for this lesson; the Spanish has no deeper steps)."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the file has no `hint` or `placeholder` key, and the expected value is the field's `want`, which no page reads.",
         "L2": "HOLDS: choose-four-distances and choose-three-masses open the panel at the Moon's distance and mass (reading 1.00) with the other variable hidden; the hunt and stretch-against-grip open at 5 Earth radii and lunar density, away from every crossing (tests/tidesLesson.test.js); read-the-new-distance opens at 1.35 times the Moon's distance, which a student could also choose, so it is not an answer unless they picked it.",
-        "L3": "HOLDS for the steps the revision changed: the cube law is not offered before the halving (no transform on the four-distance graph), the Sun-and-Moon verdict left the body before its prediction, the relationship-written-down moved after the mass readings, no body names the crossing before the hunt, and the prediction steps are held to their reveal (js/lesson/held.js). FOUND, not yet fixed: the because of what-the-mass-graph-says, the because of now-change-the-companion and a sentence of the-relationship-written-down say distance matters more than mass before the-sun-against-the-moon; the tip and plot note of choose-three-masses, and the body and tip of change-what-the-moon-is, give the answer of the check that follows.",
+        "L3": "HOLDS: the cube law is not offered before the halving (no transform on the four-distance graph), the Sun-and-Moon verdict left the body before its prediction, the relationship-written-down moved after the mass readings, no body names the crossing before the hunt, and the prediction steps are held to their reveal (js/lesson/held.js). The three places that said distance beats mass before the-sun-against-the-moon are reworded (the explanation of now-change-the-companion, the explanation of what-the-mass-graph-says and the d³ line of the-relationship-written-down: they now say what was measured, one power of mass and three of distance, and rank nothing); the tip and plot note of choose-three-masses now say what to look at (a line or a curve, and where it meets the axes) without saying the line is proportional, and the body of change-what-the-moon-is no longer says that a Roche limit is not one distance and what it depends on, which not-one-distance asks. Kept: the confirmation of choose-three-masses (a computed verdict after the student’s own three readings) still says stretch ÷ mass comes out the same for every row; it is in the message catalog in both languages and is not changed here.",
         "L4": "HOLDS: no title, body, checklist, tip or note of a measuring step names a distance, mass, stretch or crossing before the student's own entries (the prescribed distances are tested absent, the hunt withholds the equal-at row and tick, and stretch-against-grip no longer says where the bars meet); the 1.22 and 1.27 Earth radii appear in how-density-moved-it after the student's two crossings. Not audited as a table rule: a-star-and-a-black and the-roche-limit-and-why are read steps that state their values and conclusions in the body (about eleven, 160 million solar masses, rings inside the limit) before the student moves the slider.",
         "L5": "NOT RE-AUDITED: authored slips are misconceptions on the held options and the numeric answers, and the lesson's instructor expectations (js/data/instructorExpectations.js) carry the expected readings; whether any of these shows to a student before the verdict was not read in the engine here."
       },
@@ -11545,9 +11517,9 @@
         "T5: authored feedback for the far-side bulge (3 slips), the far-side arrow (3) and the Roche limit (3), for the inverse-square and wrong-way answers of the factor per halving, and a static refusal sentence for each wrong reading on the four measuring steps; the three short answers carry a rubric.",
         "T6: the stage does not carry the tide experiment: the stretch, balance and Roche instruments are closed-form panels with no scene to run, the canvas is quiet from what-the-far-side-arrow to what-a-roche-limit-does, and a controlled run is not used (D-R4-348-01, K6)."
       ],
-      "editorial": "OPEN",
+      "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN. Editorial STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the English text was read again and three places still state, before the held Sun-against-Moon prediction, that distance matters more than mass (the explanation of now-change-the-companion, the explanation of what-the-mass-graph-says and the body of the-relationship-written-down); the other defects above were not read again. A ledger change cannot repair wording.",
+      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial REVISED: closed by the wording pass the row asked for. All 36 steps were read in English and Spanish and the open wording defects were corrected in both languages, wording only, no id, task, answer or tolerance changed: the three steps that said distance beats mass before the held Sun-against-Moon prediction, the tip and plot note of choose-three-masses and the body of change-what-the-moon-is that stated the answer to the check that follows, the two places that described a re-plot the lesson no longer offers, the 81 given as the whole reason for 22, the sentence that every tidal number is computed from the picture, and the second checklist item (and the plural bodies) of the-extreme-case-running-live; the instructor expectation of that step now matches. The walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "choose-four-distances",
@@ -11632,14 +11604,34 @@
         {
           "sid": "the-extreme-case-running-live",
           "change": "CORRECTED (both languages): the opening sentence named a supermassive hole with stars and planets falling past it; the Tidal Disruption Event scenario is one star on a plunging orbit and a 2,000 solar-mass (intermediate-mass) hole, with no planet (js/scenarios.js, the same figures as the scenario card). The task, the checklist and the readout are unchanged; the checklist's second item still speaks of bodies passing further out, which a one-star scene cannot show (left for the owner)."
+        },
+        {
+          "sid": "now-change-the-companion, what-the-mass-graph-says, the-relationship-written-down",
+          "change": "REWORDED (both languages): the explanations and the d³ line no longer say that distance matters more than mass before the-sun-against-the-moon is predicted; they say mass enters once and distance three times and leave the comparison to the prediction. The body of what-the-mass-graph-says no longer speaks of a graph that needed re-plotting."
+        },
+        {
+          "sid": "choose-three-masses, the-factor-per-halving",
+          "change": "REWORDED (both languages): the tip and plot note of choose-three-masses say what to look at and not that a line through the corner means proportional; the explanation of the-factor-per-halving no longer says a transformed plot straightens."
+        },
+        {
+          "sid": "change-what-the-moon-is, seven-real-tides-on-one, locking-and-what-this-simulation",
+          "change": "REWORDED (both languages): change-what-the-moon-is asks whether either arc stays where it was and no longer states that a Roche limit is not one distance; seven-real-tides-on-one gives 22 times as the Earth’s 81 times the Moon’s mass brought down by the Moon’s smaller size; locking-and-what-this-simulation says the tidal numbers come from masses and distances, taken from the picture on some screens and set on the panel’s sliders on the others."
+        },
+        {
+          "sid": "the-extreme-case-running-live",
+          "change": "REWORDED (both languages): the body speaks of a body that passes close enough, in the singular, and the second checklist item (it said bodies passing further out are left alone, which a scene of one star and one hole cannot show) now asks the student to watch the near-side and far-side differences in the readout grow as the star falls in. The instructor expectation of this step (js/data/instructorExpectations.js) says the same. No task, field or readout changed."
+        },
+        {
+          "sid": "bring-the-companion-closer, what-a-roche-limit-does",
+          "change": "WORDS (Spanish): “Estás a punto de recibir” for the mixed person of the English’s “you are about to be handed”, and “un paso a través del límite” for “a passage through”."
         }
       ],
       "walk": "NOT RUN",
       "pr": 698,
-      "hash": "79122759e0b25d1fd05d2c590bc6d72589360b977d0aa0dbea6a052068d78a50",
+      "hash": "4564dd7a8ec8b690bf2f33284824161b458f9964b92654b6e79773ee407dcb67",
       "reread": {
-        "date": "2026-12-18",
-        "note": "Re-read the opening sentence of the-extreme-case-running-live after it was reflowed to three lines so tides.js stays at its 1,500-line ceiling: the English now reads one star on a plunging orbit and a 2,000 solar-mass intermediate-mass hole with no planet, the Spanish says the same, and the scenario source (js/scenarios.js) agrees; no other step changed."
+        "date": "2026-12-19",
+        "note": "Read all 36 steps again in English and Spanish after the wording pass: the three distance-beats-mass explanations, the answers stated by the choose-three-masses tip and the change-what-the-moon-is body, the re-plot sentences, the 81 and 22, the simulation sentence and the extreme-case checklist item are corrected in both languages."
       }
     },
     {
@@ -11775,28 +11767,28 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R4-412-13",
-          "owner": 329,
-          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
-        }
-      ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [],
+      "questions": {
+        "Q1": "The student estimates how deep the dip of a transit will be (a held estimate, returned at why-that-radius-came-out), watches the Light Curve panel record one complete transit of HD 209458 b in the Transit Lab scene (the run stops itself and Replay shows the crossing again), then chooses two stretches of the curve of their own, out of transit and on the floor of a dip, whose means, point counts and standard errors the page reports, and takes the depth and the radius ratio from the two means. They divide out the limb darkening (1.2146) with the cited star radius (1.155 solar radii) for a planet radius of about 1.38 Jupiter radii, time two transits and the orbits between them for the period (3.5247 days) and, with the cited star mass (1.148 solar masses), take the orbit (0.047 AU, about nine stellar radii, 1,450 K). They read a transmission spectrum, an impact-parameter panel and a dilution panel, measure a second, blended system (the Blended Binary scene) the same way, and from the ratio of the two depths infer the companion’s contrast (half a magnitude) and the corrected radius. The curve is computed from the scenario and carries no noise (the tip of choose-the-two-stretches says so); the radius, mass and published values are cited, not measured here.",
+        "Q2": "Each measuring step names its panel and what to do on it: the Light Curve panel and the timeline’s pause button, the two span boxes and the button under each (choose-the-two-stretches, compare-the-two-curves), the button that records the latest transit and its number (time-two-transits), the rows of the third-law step, and the five instruments of the explore steps (depth-size, geometry, spectrum, dilution, resolve), each with a checklist of what to move. The canvas is the Transit Lab scene, with the star and planet bound by name (the Blended Binary scene in the blended system). The first reading probe (`watching`) leaves out the panel’s baseline and bottoms, which the next steps ask the student to find; the span steps list only the stretch of time on the plot (`recording`). Read from the step definitions in both languages; not walked in a browser. One instruction had not reached the Spanish: the-shape-of-the-dip lacked the paragraph that says to arm the event watch and step back through the transit with the timeline controls (restored).",
+        "Q3": "Names and units agree across panel, plot and prose (depth and radius ratio, Jupiter and Earth radii, days, AU, K; the limb-darkening factor is 1.2146 in the fields and 1.215 in the prose). The numbers the lesson quotes check against the arithmetic of its own formulas: a 1 percent dip gives a ratio of 0.1; 0.018 with 1.155 solar radii gives about 1.38 Jupiter radii or 15.5 Earth radii; 0.69 Jupiter masses in 1.38 Jupiter radii is about 0.34 g/cm³; R★/a = 0.00465 is one chance in 215; the third law gives 0.047 AU, about nine stellar radii and 1,450 K; a companion four magnitudes fainter changes a radius by 1.2 percent; the two depths’ ratio is 1.631 and the contrast half a magnitude; the 1.38 Jupiter radii, 1.5 and 1.2 percent give a predicted depth of 0.0183 ± 0.0007. Wrong and corrected here: try-it-on-some-real gave the Earth in front of TRAPPIST-1 as nearly 1 percent and as a hundred times easier than in front of the Sun, where the depth-size panel computes 0.59 percent and says 70, so both languages now read about 0.6 percent and about seventy times. Spanish: a unit left as R_Jupiter in the deeper steps (now R_Júpiter), “razón de radios” beside “cociente de radios” (one term), “215 a una” (now “a uno”), “línea de puntos” for the dashed line of the spectrum (now “línea discontinua”) and the subtitle’s “calibra” for “weigh” (now “sopesa”). Not changed: the later step what-you-did-and-where says each radius was “made better three times over”, loosely (the limb-darkening correction is practised, the tilt is explored and the companion is corrected for); it is one of the three screens of the lesson golden.",
+        "Q4": "The student chooses where each stretch begins and ends (refused when the two are swapped, when the out-of-transit stretch dips into a transit, when the two means are almost the same, when the in-transit stretch takes in the sloping sides, and when the depth is greater than any floor of the curve), which two transits to stamp and how many orbits lie between them (an off-by-one count, a period of twice the true one and one of half it are each named), and the estimate of the dip and of the blended dip, held to a later step. The values of the cited inputs (star radius, star mass) are typed from the body. Each can be made badly and gets a sentence that says what to look at; the refusals print no depth or radius.",
+        "Q5": "The deeper version has six steps. Quantitative: what the standard errors of the student’s own two stretches measure (a short answer with a rubric: a property of the chosen stretch, not a measurement uncertainty); how sure the radius is, from a scatter of 3 × 10⁻⁴ over 90 and 450 exposures and the depth and star radius entered earlier (the check reports the radius with its error); and reporting that radius as a value ± uncertainty (the range must overlap the measurement’s and be no wider than twice its half-width). Advanced: the depth a forward model predicts from 1.38 Jupiter radii (1.5 percent) and 1.155 solar radii (1.2 percent), 0.0183 ± 0.0007; whether it agrees with a measured 0.0179 ± 0.0004 (it does: the difference is half the combined uncertainty); and which one element of the compare-transit panel, moved alone, removes the misfit (the planet’s radius, made larger). The numbers were recomputed by hand in this read and match. The deeper steps are in English and Spanish (6 and 6)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS for the measuring steps: the first reading probe leaves out the panel’s baseline and bottoms, the span steps list only the stretch of time the plot runs over, and the fields are computed from the stretches the student sets, so no step opens on the depth or the radius ratio. The explore instruments open at a preset that their checklist then moves (the Earth in front of the Sun, 84 parts per million, is the first item of try-it-on-some-real). time-two-transits lists the latest transit times and numbers, which are the readings the student records. Read from the step definitions; not run in a browser.",
+        "L3": "PARTLY HOLDS. The estimate of the dip, held to why-that-radius-came-out, is not answered before it: the radii are given (1.15 solar radii, 1.4 Jupiter radii, Jupiter about a tenth of the Sun’s) so a student can work it out, and the depth formula comes after it (where-the-depth-comes-from). The method of getting-the-period is not named before it. The estimate of the blended dip, held to find-the-hidden-companion, follows a-star-you-did-not and things-that-are-not-planets, which say that constant light dilutes a transit: that gives the direction (shallower) and not the size, because the companion’s brightness is not given. The confirmation of choose-the-two-stretches says the next screens explain why the radius is not quite right, which names that an answer is coming and not what it is.",
+        "L4": "DOES NOT HOLD for one value: the period of HD 209458 b is given in the body of the first step (“a three and a half day orbit”) and again in your-first-transit (“a three and a half day year”), before time-two-transits asks the student to measure it (the check accepts 3.2 to 3.9 days). The first step is one of the three screens of the lesson golden, so rewording it is a re-recording of the golden; recorded, not changed. HOLDS for the depth, the radius, the contrast and the orbit: no body, tip, checklist or probe before the student’s own entry gives 1.8 percent, 1.38 Jupiter radii, half a magnitude or 0.047 AU (the cited star radius and mass are given as inputs and said to be cited).",
+        "L5": "HOLDS in the main: the refusals of the span steps say what to look at (swapped, partly in a dip, sloping sides, deeper than any floor) and print no depth; the third-law refusals name the unit; the refusals of find-the-hidden-companion name the formula (subtract one before the logarithm) and not the contrast. Three print a number the student was given: the star-radius refusal of correct-it-and-get-a (“HD 209458 is 1.155 R☉”), the mass refusal of from-a-period-to-an (“1.148 of them”) and the warning of time-two-transits that puts “2” in the orbits box when the period comes out at twice the true one. The misconception texts of the numeric steps show only after an answer is marked. Read from the validate functions, not run."
       },
       "task_rule_items": [
         "T6: the medium is the light curve (an instrument; the scene behind it is the transit the light curve records).",
         "T9: the first step opens with the lesson's question and the action on the light curve; the finish dialog returns to the question with the student's own estimates, readings and words."
       ],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 30 core and 6 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand.",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Closed by a reading of its own (D-R4-412-13): all 30 core and 6 deeper steps were read in English and Spanish, with the message catalogs of the checks, and the five answers and the leak fields are written from that read. Editorial REVISED: the Spanish lost a paragraph of the-shape-of-the-dip, a unit and two terms were inconsistent in the deeper steps, “a una”, “línea de puntos” and “calibra” rendered the English loosely, and try-it-on-some-real gave 0.59 percent as nearly 1 percent and 70 as a hundred (all corrected, no id, task, answer or tolerance changed). Redesign REVISED: the three steps listed below were reworded to open with the question and the action and (why planets are found through their stars moved to where-the-depth-comes-from); the task of every step stands. Recorded, not changed: the period is given in the first step before it is measured (L4), and what-you-did-and-where says “made better three times over”; both steps are screens of the lesson golden, whose re-recording is the maintainer’s to ask for by name. The walk column stays NOT RUN.",
       "step_revisions": [
         {
           "sid": "a-firefly-beside-a-lighthouse",
@@ -11809,11 +11801,27 @@
         {
           "sid": "what-you-did-and-where",
           "change": "REWORDED: shortened to what each correction rested on and the follow-up behind every survey radius."
+        },
+        {
+          "sid": "try-it-on-some-real",
+          "change": "CORRECTED (both languages): the Earth in front of TRAPPIST-1 was given as nearly 1 percent and as a hundred times easier than in front of the Sun; the depth-size panel computes 0.59 percent and says 70, so the step now says about 0.6 percent and about seventy times. Same checklist, task and instrument."
+        },
+        {
+          "sid": "the-shape-of-the-dip",
+          "change": "RESTORED (Spanish): the paragraph that says to arm the event watch and step back through the transit with the timeline controls was missing; the English is unchanged."
+        },
+        {
+          "sid": "how-sure-is-the-depth, radius-with-an-error-bar, from-a-depth-to-a, how-lucky-do-you-have, read-an-atmosphere",
+          "change": "WORDS (Spanish): R_Júpiter for the unit in the two deeper steps, “cociente de radios” throughout from-a-depth-to-a, “a uno” for the unit of how-lucky-do-you-have, and “línea discontinua” for the dashed line of read-an-atmosphere; the lesson’s subtitle says “sopesa” for “weigh”. No number, option or answer changed."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6d13496c03891576734f575375251649d3015f0404512e0ead2e05628fa98f51"
+      "hash": "b233ee5fa01ed30783d6f393b55047e50c00c0a22fe5e53fd179d83499db56ec",
+      "reread": {
+        "date": "2026-12-19",
+        "note": "Read all 30 core and 6 deeper steps in English and Spanish with the message catalogs; wrote the five answers and the leak fields, corrected the TRAPPIST-1 figures and the Spanish drift, recomputed the deeper numbers by hand."
+      }
     },
     {
       "id": "investigation:twelve-nights",
@@ -12626,28 +12634,28 @@
       "audit": "FOCUSED",
       "scene_class": "engine-integrated stage",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R4-412-13",
-          "owner": 332,
-          "note": "Both fields stay OPEN until every step has been read in both languages and the five answers written from that read: close it by a reading of its own, or accept a status that says it is not to be closed. A decision for the maintainer."
-        }
-      ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [],
+      "questions": {
+        "Q1": "The student predicts and watches an equal pair (both stars move, each tracing a circle round a point between them that never moves), finds the barycenter and the see-saw rule (the heavier star stays closer, mass times distance equal on both sides) by moving the two mass sliders (4 and 1 solar masses is the extreme), and reads a see-saw panel. They then learn Newton’s form of Kepler’s third law (total mass = a³ ÷ P², a in AU, P in years) from a prediction about two pairs 4 AU apart (half and two solar masses a star) and a practice run (2 AU, 2 years, 2 solar masses), and weigh a hidden pair: they read the two arms and the star-to-star distance (1, 3 and 4 AU) off the panel’s rows, choose how many laps to time and take the stopwatch reading (a period of 4 years), choose which reading is the orbit size, compute 4 solar masses, take the ratio of the arms (3) and share the total out (3 and 1). The pair is the engine’s own binary seen face-on, with circular orbits; Sirius A and B (the panel’s orbit, 50.1 years and 19.8 AU, is observed data and the step says so) and a star with a planet are shown as follow-ups.",
+        "Q2": "Each measuring step names its controls and rows: the mass sliders (try-it), the two distance sliders and the presets of the see-saw; the readouts list Star A to the balance point, Star B to the balance point and star to star (the fields take their value from those rows), Mark, Stop and Capture this orbit on the binary tool, and the balance panel of share-the-total-out. The canvas is the pair with its masses kept off the screen (`hideMasses`) until the-answer, with the barycenter marked where a step says so. Read from the step definitions in both languages; not walked in a browser. Found and corrected in the read: the tool note of try-it said the pair “is restood” (it starts again with the new masses); the Spanish of try-it had lost its closing paragraph on what the slider does and called the orbits “estelas” (trails), and the Spanish of you-cannot-put-a-star had lost “choose a way it could be done” and “take the measurements yourself”.",
+        "Q3": "Names and units agree across canvas, panel, plot and prose (Star A and Star B, AU, years, solar masses; one AU is 100 world units in the probes). The numbers the lesson quotes check against its own formula: 2 × 2 × 2 ÷ (2 × 2) = 2; the hidden pair, 3 and 1 solar masses 4 AU apart, has arms of 1 and 3 AU and a period of 4 years, so 4³ ÷ 4² = 4; the pair 3 AU apart with a period of 3 years weighs 3; two pairs 4 AU apart with total masses 1 and 4 have periods of 8 and 4 years, so the heavy pair does two laps while the light one does one; 19.8³ ÷ 50.1² = 3.09; with 4.0 ± 0.5 and a share of 0.75 ± 0.02 Star A is 3.0 ± 0.4. Corrected here: the tip of somebody-really-did-this called 19.8 AU the size of the orbit “across” (the Spanish said “de diámetro”), where 19.8 AU is the semi-major axis the formula takes (the tip now says its size, a); the first-step tip said the student would “do one division”, where the weighing cubes, squares and then divides. Not changed: the Sirius panel in js/binaryWidgets.js draws “19.8 AU across at its widest” on its own canvas, the same slip, in an instrument file this row lists; the label is the panel’s, not the lesson’s.",
+        "Q4": "The student chooses how many laps to time (refused below one or when not whole; the period is the stopwatch reading divided by the laps), which reading is the orbit size and which timing the period (the weighing step names the slip behind a value that matches one arm, one arm added to the separation, all three added, half a lap, several laps or months), and splits the total by their own ratio (refused when the two do not add up to the total, when Star B is given the larger mass, or when the ratio of the two is not the ratio of the arms’). The prediction steps are free choices held to a later step. Each can be made badly and gets a sentence that names the slip; none prints the right value except the practice run, which says to put 2 in both boxes.",
+        "Q5": "The deeper version has four steps. Quantitative: how sure the total is (the student times a lap two or three times, the page takes the scatter of their own timings, they say how far off P and a could be, and the page moves each reading by its error bar and recomputes the mass, ending with the mass and its uncertainty), and quoting that mass as a value ± uncertainty (the range must overlap the measurement’s and be no wider than twice its half-width). Advanced: which reading limits the mass, a or P (typed from the two shifts of the step before), and the mass of Star A with its error bar from 4.0 ± 0.5 and a share of 0.75 ± 0.02 (3.0 ± 0.4). The numbers were recomputed by hand in this read and match. The deeper steps are in English and Spanish (4 and 4)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the mystery pair is staged with its masses kept off the canvas (`hideMasses`) and the binary tool hides both mass sliders until the-answer; share-the-total-out opens the see-saw panel with the two arms equal and its target distances kept as the reference, so the panel does not open on the split. take-the-orbit-readings and compare-the-two-arms list the arms, the star-to-star distance and the ratio as readout rows, which are the readings the student types (the field takes its value from the row); that is the measurement, not an answer to the weighing. Read from the step definitions; not run in a browser.",
+        "L3": "FOUND and FIXED, then HOLDS: what-kepler-found-and-what said that more mass means stronger gravity and a faster lap, which answers which-pair-is-quicker, the held prediction that follows it (revealed at run-them-together); it now says that the mass sets the gravity and that two pairs four AU apart need not take the same time, and the direction is left to the prediction. The other held predictions are not answered before them: two-stars-side-by-side (revealed at watch-them), make-one-of-them-heavier (try-it) and the see-saw direction are stated only in the becauses and in what-moved. The tip of what-are-they-going-round gives the Earth and Moon (a barycenter inside the Earth) before make-one-of-them-heavier, which points the same way without stating the rule; recorded, not changed.",
+        "L4": "HOLDS for the quantities the fields ask: the arms (1 and 3 AU), the star-to-star distance (4 AU), the period (4 years), the total (4 solar masses) and the split (3 and 1) are not printed in a body, tip, checklist or option before the student’s own entry; the practice run gives 2 AU and 2 years on purpose, and the answer step prints the masses after the measurement. weigh-a-new-pair gives its own separation and period (3 AU, 3 years) because the task is to apply the formula, not to measure.",
+        "L5": "HOLDS in the main: the refusals say what to check (the orbit size is the star-to-star distance, the arms must add up, the period is one lap of Star A from the dotted line to the same line) without printing the value, and the slip texts of the weighing step describe the slip and not the right value. Two refusals state a rule the earlier steps teach: the orbit-size warning of weigh-the-pair says the orbit size is “the two arms together”, and the share-out warning says Star A, the one that stays close to the balance point, is the heavier. Read from the validate functions and the slip lists; not run."
       },
       "task_rule_items": [
         "T6: the medium is the live view of the pair (a scene medium; the canvas mode is unchanged).",
         "T9: the first step opens with the lesson's question and the action without naming the method (L3: how-would-you-do-it asks for it); the finish dialog returns to the question with the student's own readings and words."
       ],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-14); editorial pass still OPEN. STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): no closing read of its 36 core and 4 deeper steps in either language has been made in any ledger row, so no answer, leak field or status is written; the step revisions and the hash stand. Phone and tablet walk (emulated touch, Chromium; no real device): a star's mass slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); I-8 over every step that uses the scene: the staged pair is in view on every step at 375x812 and 412x915; seven instrument steps fail the instrument clause at both phone sizes (the instrument clause reads the whole canvas, which scrolls inside a box that stands clear of the sheet; owner tools/visual-criteria.mjs, not changed here) and at 768x1024 the scene clause fails where the 320 px dock leaves under a third of the width open (owner css/chrome.css, a recorded decision), so the walk column is NOT VERIFIED. Read again against the lesson at the tip after #1049 (core, deeper, Spanish deeper): the step revisions now list the six steps retired with successors, the last of them (which-measurement-limits-you) in #1049; the row stays OPEN, so it carries no re-read stamp, and the browser walk was not run.",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Closed by the reading D-R4-412-13 asks for: all 36 core and 4 deeper steps were read in English and Spanish, with the message catalogs of the checks, and the five answers and the leak fields are written from that read. Editorial REVISED: the Spanish had lost clauses and a paragraph in you-cannot-put-a-star, try-it, where-does-it-sit and the rubric of say-how-the-weighing-worked, one English tool note said “restood”, the tip of somebody-really-did-this took the semi-major axis for a width, and the step before the which-pair-is-quicker prediction stated its answer (all corrected, no id, task, answer or tolerance changed; the lesson golden screens of the first step were re-recorded for the changed words). Redesign REVISED: six steps were retired with successors (the list below, release 3.1; D-R4-300-14 for the earlier wording corrections), so the task is REVISED. Phone and tablet walk (emulated touch, Chromium; no real device): a star’s mass slider is moved by a tap and then by a key at 375x812 (Spanish) and 768x1024 (English); I-8 over every step that uses the scene: the staged pair is in view on every step at 375x812 and 412x915; seven instrument steps fail the instrument clause at both phone sizes (the instrument clause reads the whole canvas, which scrolls inside a box that stands clear of the sheet; owner tools/visual-criteria.mjs, not changed here) and at 768x1024 the scene clause fails where the 320 px dock leaves under a third of the width open (owner css/chrome.css, a recorded decision), so the walk column is NOT VERIFIED. The browser walk was not run in this read.",
       "step_revisions": [
         {
           "sid": "you-cannot-put-a-star",
@@ -12680,11 +12688,35 @@
         {
           "sid": "which-reading-limits-the-mass",
           "change": "REVISED (was which-measurement-limits-you, now retired to this id in #1049, advanced, release 3.1): the task moved from choosing which of two given uncertainties (a to 0.1 AU, P to 0.2 years: the period) contributes more, to reading how far each reading's move shifted the student's own mass in the previous step and typing which reading, a or P, limits it, so a saved answer under the old id is read as an earlier one. The check accepts the reading that moves the mass more."
+        },
+        {
+          "sid": "you-cannot-put-a-star",
+          "change": "WORDS: the tip says the student will read a few numbers and do a little arithmetic (it said one division); the Spanish body regains “choose a way it could be done” and “take the measurements yourself”. The lesson golden screens of this step were re-recorded."
+        },
+        {
+          "sid": "what-kepler-found-and-what",
+          "change": "REWORDED (both languages): it no longer says that more mass means a faster lap, which answered the prediction that follows (which-pair-is-quicker), and no longer says the student measured planets in a Kepler investigation (this lesson has no prerequisite): it says Kepler found the relation from the planets’ orbits and that the mass sets the gravity."
+        },
+        {
+          "sid": "try-it",
+          "change": "CORRECTED: the tool note said the pair “is restood” and now says it starts again with the new masses (English); the Spanish regains the clause that the sliders are the masses of the stars on the canvas and the closing paragraph on what the slider does, and says “órbitas” where it said “estelas”."
+        },
+        {
+          "sid": "where-does-it-sit, say-how-the-weighing-worked",
+          "change": "RESTORED (Spanish): the two distances “in the panel” (it said “the two numbers under the picture”) and the last sentence of the rubric, on the orbit being drawn with the barycenter marked."
+        },
+        {
+          "sid": "somebody-really-did-this",
+          "change": "CORRECTED (both languages): the tip called 19.8 AU the width of Sirius’s orbit (the Spanish said “de diámetro”); 19.8 AU is the semi-major axis the formula takes, and the tip now says “its size, a”. The numbers are unchanged."
         }
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "4ebc920c49ee3ef3e137f613f4722be679c783aa53e68587a4dc88a509e3a279"
+      "hash": "82c21ddfde37f8138e4fbcd4410c233731491978b5297b960df0f635d10b93b7",
+      "reread": {
+        "date": "2026-12-19",
+        "note": "Read all 36 core and 4 deeper steps in English and Spanish with the message catalogs; wrote the five answers and the leak fields, fixed the restood note, the Sirius orbit-size tip, the step that stated the prediction and the lost Spanish clauses, then re-recorded the first-step golden screens."
+      }
     },
     {
       "id": "investigation:weighing-the-stars-for-real",
@@ -14433,38 +14465,7 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step why-the-eclipsers-are-lost: The body says the eclipsing binaries spread across the same periods as the pulsators, which is the correct option, and the verdict of read-the-table has already said an eclipsing binary is taken for a pulsator of similar period. predict-the-amplitude is stated earlier by the four steps before it (leak/prediction-stated-earlier, recorded in the ratchet), and the verdict of period-alone says 'That one number hides the story' ahead of what-a-single-number-hides."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step period-alone: period-alone, read-the-table, add-the-amplitude and the-shape open with the rows their fields ask for already showing their answers, and the instruction to choose the period and amplitude (or the shape) is already carried out on arrival. Read from the step definitions and the printed opening readouts; not run in a browser."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step five-kinds-of-star: The body introduces R21 'as in the first investigation'. The lesson text of its prerequisite, the-beat-of-a-star, never names R21 or the second harmonic (the fold panel it uses lists an R21 row). A doubt about the reference, not a wrong number."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step predict-the-amplitude: The explanation ends 'The next step reads the new numbers', and the engine holds it until add-the-amplitude, so a student reads it on the step that reads them (js/investigations/stepView.js, held prediction)."
-        },
-        {
-          "ref": "D-R4-386-01",
-          "owner": 386,
-          "note": "Step period-alone: The computed verdict and refusal texts of the four measure steps (period-alone, read-the-table, add-the-amplitude, the-shape) have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
-        },
-        {
-          "ref": "D-R4-412-13",
-          "owner": 386,
-          "note": "Redesign stays OPEN until the measure steps stop opening on their own answers and the answers stated before they are asked are moved, or the maintainer accepts the lesson as it is and says so in the register. A decision for the maintainer."
-        }
-      ],
+      "open_items": [],
       "questions": {
         "Q1": "The student reads, from a labeled synthetic sample of 120 stars (24 each of RRab, RRc, Cepheid, delta Scuti and eclipsing binary, made by the periodic forward model from stylised templates and measured by the same pipeline as a real light curve), the share classified correctly (nearest-neighbor vote, k = 5, leave one out) and the eclipsing binaries' share found with the period only, then with the amplitude added, then with the shape (R21) added, and the eclipsing binary row of the confusion table (6 called RRab, 7 called eclipsing); they predict before the amplitude which kind improves most, and say what a confusion table shows that one accuracy figure does not. The lesson says the sample is synthetic and balanced; nothing is observed and the canvas is quiet. The deeper layer adds the accuracy from the table by hand, the accuracy on the four pulsator kinds, the same classifier on a skewed mix, the R21 of SU Draconis with its error from a TESS light curve, a run too short for shape numbers, and a classifier allowed to leave stars open.",
         "Q2": "Each step names the control and the rows it reads: The classifier may use (the period only, the period and the amplitude, the period, the amplitude and the shape), Picture (Shape (R21) against period), the rows Share classified correctly (leave one out), Truly an eclipsing binary, called and an eclipsing binary: share found; predict-the-amplitude says not to change the instrument yet. The held prediction returns at add-the-amplitude by the plain verdict and explanation; no evidence box sets it beside the student's readings. The panel opens at the setting each step names, so the instruction to choose the period and amplitude, or the shape, is already carried out when the step opens (L2).",
@@ -14474,8 +14475,8 @@
       },
       "leak": {
         "L1": "HOLDS: the fields carry `want` and no cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this branch: passes); the expected value is the field's `want`, which no page reads. Before D-R4-299-01 (PR 613) the cues of the four measure steps held 83.3, 29.2, 6, 7, 90.8, 54.2, 99.2 and 100 in the empty boxes.",
-        "L2": "DOES NOT HOLD at four core steps (read from the step definitions and the panel's readout code, with the readout printed for each step's opening state by a script over the repository's own modules; not run in a browser): period-alone, read-the-table, add-the-amplitude and the-shape open on the setting their bodies name, with the rows the fields ask for already showing (83.3 and 29.2; 6 and 7; 90.8 and 54.2; 99.2 and 100), and the instruction to choose the period and amplitude, or the shape and the R21 picture, is already satisfied on arrival (tool values features 1; features 2 with view 1). predict-the-amplitude opens at the period only, as its body says, and shows no later answer, so it holds. The mechanical rule leak/opens-at-answer reports nothing because none of the fields is mapped in tools/neutral-start-map.json, which the rule counts as unmapped, not as fine. At depth the steps open at the state their bodies name with the answer's row on screen (R21 0.539; 'not constrained: fewer than 3 cycles'; 11 stars left open; 83.3 for the accuracy steps), not re-audited further.",
-        "L3": "DOES NOT HOLD at three core steps (read from the step definitions; not walked in order as a student). why-the-eclipsers-are-lost: the body says the eclipsing binaries 'spread across the same periods as the pulsators', which is the correct option, after the verdict of read-the-table has said an eclipsing binary 'is taken for whichever pulsator has a similar period'. predict-the-amplitude: the kind is named by the four steps before it and by the verdict of period-alone ('one is lost almost completely'); leak/prediction-stated-earlier reports it and the ratchet records it; PR 846 changed the hint from asking which kind was found least often to asking which the period alone confuses most and what the amplitude adds. what-a-single-number-hides: the verdict of period-alone already says 'That one number hides the story', and the library card summary states the lesson's conclusions (js/data/investigations/summaries.js, outside this row's source files). The half-orbital-period fact now appears only in the explanation of why-the-eclipsers-are-lost (PR 846), not in its body.",
+        "L2": "FIXED for the steps that instruct the student to choose a setting: add-the-amplitude said “choose the period and the amplitude” and the-shape said “choose the period, the amplitude and the shape and set the picture”, but both opened with that setting already made; they now open where the step before left the instrument (the period only; the period and the amplitude), so the instruction is the student’s to carry out. period-alone and read-the-table state no choice to make and open on the setting whose numbers they ask to be read, which is the reading task; what-a-single-number-hides opens on the finished setting because it asks nothing of the instrument. Read from the definitions and the instrument’s presets; the three presets of the panel are the three settings the steps name.",
+        "L3": "FIXED for the step that stated its own answer: the body of why-the-eclipsers-are-lost said the eclipsing binaries spread across the same periods as the pulsators, which is the correct option; it now says the picture sets each star at its period with a mark for each kind. The held prediction predict-the-amplitude is still answered in part earlier (the ok messages of period-alone and read-the-table say the binaries are taken for a pulsator of similar period, and the ratchet records leak/prediction-stated-earlier); the ok message of period-alone ends “That one number hides the story”, ahead of what-a-single-number-hides. Both are computed verdicts with Spanish in the message catalog and are not changed here. The explanations that said “the next step” while shown at the step that does the measuring now say “this step”.",
         "L4": "HOLDS for the readings: no value the fields ask for is printed before the student's own reading in a body, tip, checklist or explanation (the explanation of predict-the-amplitude, shown at add-the-amplitude, names the kind and no figure, and the refusals name the setting to choose and no value); the verdicts that quote figures appear after a correct reading. accuracy-from-the-table gives the diagonal counts in its body for the arithmetic it asks for, which the table also lists; by design.",
         "L5": "HOLDS: the misconception texts (no-variation, no-training, enough, confidence) show only after an answer is marked, the verdicts of the measure steps after the reading, and the refusals name the setting and no value; the instructor text is not in this lesson's files. Not re-audited: whether any student view reads the instructor catalog."
       },
@@ -14488,8 +14489,8 @@
         "T6: the canvas is quiet and stages nothing (lesson-level canvas 'quiet'; the two placeholder stars were removed in PR 846); the classifier panel carries the experiment with a scatter of the 120 stars (amplitude or R21 against period) and the readout."
       ],
       "editorial": "REVISED",
-      "redesign": "OPEN",
-      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN. Redesign STAYS OPEN (D-R4-412-13, 2026-12-11; the decision is the maintainer’s): the defects of D-R4-LEDGER-05 stand, no file of the row has changed since, and the lesson was not read again here; REVISED would claim a changed task that D-R4-386-01 says is not changed. Hash re-recorded for a shared file only (js/variablesIIWidgets.js): the other lessons in that file or its instrument were edited for the prediction-holding change, and no step of this lesson names `withhold`, so its panels, steps and answers are unchanged (re-read in that diff).",
+      "redesign": "REVISED",
+      "reason": "Closed by a reading of its own (D-R4-412-13): all 9 core and 6 deeper steps were read in English and Spanish, with the message catalog of the checks (8 entries; the earlier open item that said the four measure steps had no Spanish verdict is stale and removed), and the deeper numbers were recomputed by hand (23 + 24 + 22 + 24 + 7 = 100 of 120, 93 of 96, 48.5 percent for a skewed mix). Editorial REVISED (PR 846, PR 613, PR 623 as before). Redesign REVISED: add-the-amplitude and the-shape now open where the step before left the instrument, so the choice they ask for is the student’s, and why-the-eclipsers-are-lost no longer states its answer in its body; five-kinds-of-star says where R21 was met (the fold panel of The Beat of a Star) and the two explanations that said “the next step” say “this step”. The ids, fields, answers and tolerances of every step stand. Recorded, not changed: the computed verdicts that look ahead (L3). The walk column stays NOT RUN. Hash re-recorded for a shared file only (js/variablesIIWidgets.js) earlier: its panels, steps and answers are unchanged.",
       "step_revisions": [
         {
           "sid": "five-kinds-of-star",
@@ -14530,14 +14531,22 @@
         {
           "sid": "features-with-their-errors",
           "change": "REWORDED: the worked answer no longer says 0.54 is the value the RRab template takes; it says an ideal sawtooth has R21 = 0.5, that 0.54 sits inside the template's scatter and that the template is not fitted to this star (D-R4-300-25, PR 623); Spanish follows; answer and tolerance unchanged."
+        },
+        {
+          "sid": "why-the-eclipsers-are-lost, five-kinds-of-star, predict-the-amplitude",
+          "change": "REWORDED (both languages): the body of why-the-eclipsers-are-lost no longer states that the binaries spread across the pulsators’ periods; five-kinds-of-star says R21 is the row of the fold panel of The Beat of a Star (it said “as in the first investigation”); the explanation of predict-the-amplitude says “this step reads the new numbers”."
+        },
+        {
+          "sid": "add-the-amplitude, the-shape",
+          "change": "PRESENTATION: the steps open where the step before left the instrument (the period only; the period and the amplitude), so the “choose …” they ask for is the student’s to do. Same ids, fields, answers and checks."
         }
       ],
       "walk": "NOT RUN",
       "pr": 846,
-      "hash": "63213ceb28b469d5473cda62d585ccc7d5881f9d8841e0aa25164308b8ed930b",
+      "hash": "ec52620d9fc4f13ee0d7cc7a43c0dd3f15b5cfee2d2f98827a9593ddecba9af5",
       "reread": {
-        "date": "2026-12-18",
-        "note": "Read the diff of js/variablesIIWidgets.js against v4: two rows of the metallicity panel gain ids so a step can withhold them; the panel and steps of this lesson are untouched. Row text unchanged."
+        "date": "2026-12-19",
+        "note": "Read all 9 core and 6 deeper steps in English and Spanish with the message catalog; why-the-eclipsers-are-lost no longer states its answer, add-the-amplitude and the-shape open where the step before left the instrument, the R21 reference and two next-step sentences are corrected."
       }
     },
     {

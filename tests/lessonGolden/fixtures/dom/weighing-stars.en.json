@@ -9,7 +9,7 @@
   ],
   "title": "Weighing the Stars",
   "subtitle": "Use an orbit to measure something you cannot put on a scale",
-  "body": "<p class=\"inv-step-count\">Step 1 of 36 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read two numbers off a screen and do one division.</p>",
+  "body": "<p class=\"inv-step-count\">Step 1 of 36 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read a few numbers off a screen and do a little arithmetic with them.</p>",
   "previousDisabled": true,
   "nextDisabled": false,
   "depthState": "Core version"
@@ -69,7 +69,7 @@
   ],
   "title": "Weighing the Stars",
   "subtitle": "Use an orbit to measure something you cannot put on a scale",
-  "body": "<p class=\"inv-step-count\">Step 1 of 38 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read two numbers off a screen and do one division.</p>",
+  "body": "<p class=\"inv-step-count\">Step 1 of 38 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read a few numbers off a screen and do a little arithmetic with them.</p>",
   "previousDisabled": true,
   "nextDisabled": false,
   "depthState": "Quantitative version"
@@ -129,7 +129,7 @@
   ],
   "title": "Weighing the Stars",
   "subtitle": "Use an orbit to measure something you cannot put on a scale",
-  "body": "<p class=\"inv-step-count\">Step 1 of 40 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read two numbers off a screen and do one division.</p>",
+  "body": "<p class=\"inv-step-count\">Step 1 of 40 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">You cannot put a star on a scale</h3><div class=\"inv-step-body\"><p>How can anyone weigh a star they can never touch? You will choose a way it could be done, then try it in the live view and take the measurements yourself.</p><p>A bathroom scale works by pushing back: stand on it, and it measures how hard the Earth is pulling you down. There is no version of that for a star, and yet any astronomy textbook gives the masses of dozens of stars, to two decimal places.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Nothing here needs algebra. You will read a few numbers off a screen and do a little arithmetic with them.</p>",
   "previousDisabled": true,
   "nextDisabled": false,
   "depthState": "Advanced version"

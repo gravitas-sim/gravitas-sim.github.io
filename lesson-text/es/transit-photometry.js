@@ -14,7 +14,7 @@ export default {
   series: 'Detección de exoplanetas',
   title: 'Encontrar planetas por sus sombras',
   subtitle:
-    'Mide un tránsito, calibra lo que te dice y descubre lo que se esconde',
+    'Mide un tránsito, sopesa lo que te dice y descubre lo que se esconde',
   question:
     '¿Cómo puedes encontrar un planeta que no puedes ver, y medir lo grande que es?',
   medium: { name: 'la curva de luz' },
@@ -66,7 +66,7 @@ export default {
     },
     'try-it-on-some-real': {
       title: 'Pruébalo con planetas reales',
-      body: 'El instrumento de la derecha dibuja la silueta a escala a la izquierda y el tránsito que produce a la derecha, en una escala vertical fija para que los cambios se lean como cambios.\n\nRecorre los ajustes predefinidos. La investigación está en los dos extremos: una Tierra delante del Sol son 84 partes por millón, una profundidad que exigió un telescopio espacial dedicado para alcanzarla, mientras que la misma Tierra delante de TRAPPIST-1 es casi el 1 %, cómodamente al alcance de un telescopio terrestre pequeño. Nada del planeta cambió. Cambió la estrella.',
+      body: 'El instrumento de la derecha dibuja la silueta a escala a la izquierda y el tránsito que produce a la derecha, en una escala vertical fija para que los cambios se lean como cambios.\n\nRecorre los ajustes predefinidos. La investigación está en los dos extremos: una Tierra delante del Sol son 84 partes por millón, una profundidad que exigió un telescopio espacial dedicado para alcanzarla, mientras que la misma Tierra delante de TRAPPIST-1 es alrededor del 0,6 %, cómodamente al alcance de un telescopio terrestre pequeño. Nada del planeta cambió. Cambió la estrella.',
       checklist: [
         'Halla la profundidad de una Tierra delante del Sol',
         'Halla la profundidad de un Júpiter delante del Sol',
@@ -74,7 +74,7 @@ export default {
         'Encoge la estrella y observa cómo la profundidad sube como 1 / R★²',
         'Convéncete de que doblar el radio del planeta cuadruplica la profundidad',
       ],
-      tip: 'Por esto la búsqueda de planetas pequeños se trasladó a estrellas pequeñas. Perseguir una Tierra alrededor de una estrella parecida al Sol te cuesta una misión espacial; perseguir una alrededor de una enana M es cien veces más fácil en señal y puede hacerse desde el suelo.',
+      tip: 'Por esto la búsqueda de planetas pequeños se trasladó a estrellas pequeñas. Perseguir una Tierra alrededor de una estrella parecida al Sol te cuesta una misión espacial; perseguir una alrededor de una enana M es unas setenta veces más fácil en señal y puede hacerse desde el suelo.',
     },
     'from-a-depth-to-a': {
       title: 'De una profundidad a un tamaño',
@@ -87,14 +87,14 @@ export default {
       hints: [
         'La profundidad es la fracción de luz estelar que se bloquea. ¿Qué parte del disco de la estrella cubre el planeta?',
         'La luz bloqueada va con el área, y el área va con el cuadrado de un radio.',
-        'Así que la profundidad es la razón de radios al cuadrado. Deshaz eso para obtener la razón.',
+        'Así que la profundidad es el cociente de radios al cuadrado. Deshaz eso para obtener el cociente.',
       ],
       feedback: {
         close:
           'Cerca, pero fuera de la tolerancia. Eleva tu respuesta al cuadrado y compárala con la profundidad dada.',
         'wrong-order-of-magnitude':
-          'Te pasas o te quedas en una potencia de diez. Comprueba si usaste la profundidad como razón de radios, o si elevaste al cuadrado donde hacía falta una raíz.',
-        off: 'Compruébalo: eleva tu razón de radios al cuadrado. Si no devuelve la profundidad, parte de la profundidad con la operación contraria.',
+          'Te pasas o te quedas en una potencia de diez. Comprueba si usaste la profundidad como cociente de radios, o si elevaste al cuadrado donde hacía falta una raíz.',
+        off: 'Compruébalo: eleva tu cociente de radios al cuadrado. Si no devuelve la profundidad, parte de la profundidad con la operación contraria.',
         correct:
           'Para comprobar un resultado así, elévalo al cuadrado y verifica que recuperas la profundidad.',
       },
@@ -162,7 +162,7 @@ export default {
     },
     'the-shape-of-the-dip': {
       title: 'La forma de la caída',
-      body: 'Un tránsito no es una función escalón. Tiene cuatro puntos de contacto, y la forma entre ellos lleva información.\n\nLa <strong>entrada</strong> empieza cuando el borde delantero del planeta toca por primera vez el disco estelar y termina cuando su borde trasero ha cruzado del todo. En ese intervalo el área bloqueada sube de nada a su valor completo. En un tránsito central la entrada dura <em>k</em>/(1 + <em>k</em>) de todo el suceso, con <em>k</em> = <em>R</em><sub>p</sub>/<em>R</em><sub>★</sub>, así que la pendiente de los hombros es en sí misma una medida del cociente de radios, independiente de la profundidad.\n\nEl <strong>fondo</strong> entre el segundo y el tercer contacto es donde el planeta está enteramente sobre el disco. No es plano: el oscurecimiento del limbo lo curva, y es más profundo a mitad del tránsito, donde el planeta cubre la parte más brillante de la estrella.\n\nLa <strong>salida</strong> es el espejo de la entrada.\n\nLa <strong>duración total</strong> depende de con qué rapidez se mueve el planeta y de lo larga que sea la cuerda que corta a través del disco. Combina la duración con el [[period|periodo]] y puedes extraer la densidad de la estrella, sin resolverla nunca.',
+      body: 'Un tránsito no es una función escalón. Tiene cuatro puntos de contacto, y la forma entre ellos lleva información.\n\nLa <strong>entrada</strong> empieza cuando el borde delantero del planeta toca por primera vez el disco estelar y termina cuando su borde trasero ha cruzado del todo. En ese intervalo el área bloqueada sube de nada a su valor completo. En un tránsito central la entrada dura <em>k</em>/(1 + <em>k</em>) de todo el suceso, con <em>k</em> = <em>R</em><sub>p</sub>/<em>R</em><sub>★</sub>, así que la pendiente de los hombros es en sí misma una medida del cociente de radios, independiente de la profundidad.\n\nEl <strong>fondo</strong> entre el segundo y el tercer contacto es donde el planeta está enteramente sobre el disco. No es plano: el oscurecimiento del limbo lo curva, y es más profundo a mitad del tránsito, donde el planeta cubre la parte más brillante de la estrella.\n\nNo tienes que captar nada de esto a ojo. Activa abajo la vigilancia del suceso y la simulación se detiene en cuanto se ha registrado un tránsito completo. Después retrocede por él con los controles de la línea de tiempo: la lectura te sigue, así que puedes ir de «fuera del disco» a «cruzando el limbo» y a «completamente sobre el disco» y volver, leyendo el brillo en cada punto.\n\nLa <strong>salida</strong> es el espejo de la entrada.\n\nLa <strong>duración total</strong> depende de con qué rapidez se mueve el planeta y de lo larga que sea la cuerda que corta a través del disco. Combina la duración con el [[period|periodo]] y puedes extraer la densidad de la estrella, sin resolverla nunca.',
     },
     'reading-the-floor': {
       title: 'Leer el fondo',
@@ -194,7 +194,7 @@ export default {
       body: 'Para una órbita orientada al azar, la probabilidad de que resulte estar lo bastante de canto para transitar es muy próxima a R<sub>★</sub> / a: el radio de la estrella dividido por el tamaño de la órbita.\n\nEl radio del Sol es 0,00465 UA. La Tierra orbita a 1 UA.',
       prompt:
         'Un astrónomo alienígena elige una dirección al azar desde la que mirar el Sol. ¿Aproximadamente una probabilidad entre cuántas de que vea transitar la Tierra?',
-      unit: 'a una',
+      unit: 'a uno',
       because:
         'R★/<em>a</em> = 0,00465, o alrededor de 1 entre 215. Ese es el hecho más duro del método del tránsito: incluso un sondeo con fotometría perfecta observando todas las estrellas del cielo para siempre encontraría menos de uno entre doscientos de los planetas tipo Tierra que hay. Todo lo que el método informa sobre lo comunes que son los planetas tiene que dividirse por este factor geométrico antes de significar algo.',
       hints: [
@@ -285,7 +285,7 @@ export default {
     },
     'read-an-atmosphere': {
       title: 'Lee una atmósfera',
-      body: 'El instrumento representa la profundidad del tránsito frente a la longitud de onda para un júpiter caliente como este. La línea de puntos es donde estaría la profundidad si el planeta no tuviera atmósfera alguna; cada bulto por encima de ella es una molécula que vuelve opaca la atmósfera a ese color.\n\nEl deslizador de nubes es la parte honesta. Las capas altas de nubes y bruma quedan por encima de las capas donde se forman los rasgos moleculares y los apagan hacia una línea plana. Una fracción grande de los júpiteres calientes bien observados tiene al menos parcialmente este aspecto, y distinguir una atmósfera genuinamente seca de una húmeda con nubes es una dificultad real y actual.',
+      body: 'El instrumento representa la profundidad del tránsito frente a la longitud de onda para un júpiter caliente como este. La línea discontinua es donde estaría la profundidad si el planeta no tuviera atmósfera alguna; cada bulto por encima de ella es una molécula que vuelve opaca la atmósfera a ese color.\n\nEl deslizador de nubes es la parte honesta. Las capas altas de nubes y bruma quedan por encima de las capas donde se forman los rasgos moleculares y los apagan hacia una línea plana. Una fracción grande de los júpiteres calientes bien observados tiene al menos parcialmente este aspecto, y distinguir una atmósfera genuinamente seca de una húmeda con nubes es una dificultad real y actual.',
       checklist: [
         'Encuentra el rasgo del sodio y lee su tamaño en partes por millón',
         'Compara la banda de agua de 1,4 μm con la de dióxido de carbono de 4,3 μm',
