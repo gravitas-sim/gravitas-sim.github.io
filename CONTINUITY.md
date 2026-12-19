@@ -30,7 +30,9 @@ usually".
   project as it was at that release, not as it is later. Anyone who has a clone
   or GitHub's tag zipball of `v3.0` has the 3.0.0 tree;
   [`RELEASING.md`](RELEASING.md), "Recovering from `v3.0`", says how to take and
-  check it.
+  check it. The release metadata for the next release, `v4.0` (version 4.0.0),
+  was set on 2026-12-19; until its GitHub release exists and Zenodo has archived
+  it, the latest archived release is still 3.0.0.
 - **The site needs no service.** It is static files on GitHub Pages: no server
   to run, no database, no account, no tracking. The simulations, the lessons
   and the validation page run from the files alone, offline once loaded

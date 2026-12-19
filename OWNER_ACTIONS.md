@@ -5,6 +5,13 @@ project owner has. None of it can be done by a script or by a contributor, which
 is why it is a separate file from [`RELEASING.md`](RELEASING.md) — that one is
 the procedure, this one is the set of things the procedure waits on.
 
+**v4.0 is prepared and not released** (2026-12-19): the release metadata is set to
+version `4.0.0` and the date `2026-12-19`, with `RELEASE.doi` null until Zenodo
+mints the version DOI, and the release is named `v4.0` (maintainer decision,
+2026-12-19). No `v4.0` tag, GitHub release or Zenodo record exists yet; making
+them is yours, by the steps in [`RELEASING.md`](RELEASING.md) ("4.0.0" under
+"What was released"), and the version DOI is recorded afterwards.
+
 **v3.0 is released** (2026-11-12): tag `v3.0` on commit `ce1d59561963338645b880aecb20e89ed899c396`, GitHub release <https://github.com/gravitas-sim/gravitas-sim.github.io/releases/tag/v3.0>, Zenodo record <https://zenodo.org/records/24181005> (version `3.0.0`), version DOI [10.5281/zenodo.24181005](https://doi.org/10.5281/zenodo.24181005), under the same concept DOI. "What 3.0 produced" in [`RELEASING.md`](RELEASING.md) has the rest, including a webhook delivery that returned `500`.
 
 **v2.0.0 is released** (2026-10-16): tag `v2.0.0` on commit `a71f73f50f30ec6a81d398d2cd54f474e87ddd85`, version DOI [10.5281/zenodo.23425533](https://doi.org/10.5281/zenodo.23425533), under the same concept DOI. "What 2.0.0 produced" in [`RELEASING.md`](RELEASING.md) has the rest.

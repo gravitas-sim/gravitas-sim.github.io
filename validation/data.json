@@ -1,9 +1,9 @@
 {
- "generatedAt": "2026-12-09",
- "version": "3.0.0",
+ "generatedAt": "2026-12-19",
+ "version": "4.0.0",
  "passed": 517,
  "failed": 0,
- "elapsedMs": 210792,
+ "elapsedMs": 218797,
  "checks": [
   {
    "group": "Unit system",
@@ -953,13 +953,13 @@
    "group": "Radial velocity",
    "kind": "analytic",
    "name": "Minimum mass inverts the semi-amplitude relation",
-   "measured": 0.6899999999999851,
+   "measured": 0.6900000000000018,
    "expected": 0.69,
    "unit": "Jupiter masses",
    "tolerance": 0.000001,
-   "why": "The planet mass appears on both sides of the relation, so the inverse is solved by fixed-point iteration. Four passes is far more than a planetary-mass companion needs; the residual is the iteration's own convergence, not physics.",
+   "why": "The planet mass appears on both sides of the relation, so the inverse is solved numerically to a stated residual. The residual is the solver's own convergence, not physics.",
    "toleranceKind": "relative",
-   "error": 2.1560852941995796e-14,
+   "error": 2.735332089656183e-15,
    "pass": true
   },
   {
@@ -4522,26 +4522,26 @@
    "group": "Lesson scenario numerics",
    "kind": "integration",
    "name": "habitable-zone-lab@3:habitable_zone_optimism=1.7: energy drift over the lesson run",
-   "measured": 0.000003553128831568153,
+   "measured": 0.000004530477867243699,
    "expected": 0,
    "unit": "relative; 7200 frames at 3x, 1/60 s a frame (5 steps of 0.05 each)",
    "tolerance": 0.00002,
    "toleranceKind": "absolute",
    "why": "The energy the model conserves, relative to its start (to the sum of its terms where the start is nearly zero), at its largest over 7200 frames at 3x, 1/60 s a frame (5 steps of 0.05 each). Measured 0.000003553 when the budget was set; the budget is three times that, rounded up. The schemes in use (symplectic Euler, Velocity Verlet, RK4) have an error that shrinks with the step; a budget that fails means the engine, the scenario or the step changed.",
-   "error": 0.000003553128831568153,
+   "error": 0.000004530477867243699,
    "pass": true
   },
   {
    "group": "Lesson scenario numerics",
    "kind": "integration",
    "name": "habitable-zone-lab@3:habitable_zone_optimism=1.7: angular momentum drift over the lesson run",
-   "measured": 1.0632950941825405e-14,
+   "measured": 4.994971929225812e-15,
    "expected": 0,
    "unit": "relative; 7200 frames at 3x, 1/60 s a frame (5 steps of 0.05 each)",
    "tolerance": 1e-12,
    "toleranceKind": "absolute",
    "why": "About the centre of mass, or about the source where the scene is a fixed field. Pair forces that are equal and opposite conserve it to round-off at any step, so the budget sits at the round-off floor (1e-12) unless the measurement was above it. Measured 1.063e-14 when the budget was set.",
-   "error": 1.0632950941825405e-14,
+   "error": 4.994971929225812e-15,
    "pass": true
   },
   {
@@ -4574,13 +4574,13 @@
    "group": "Lesson scenario numerics",
    "kind": "integration",
    "name": "spiral-galaxy: energy drift over the lesson run",
-   "measured": 0.0036268911975805783,
+   "measured": 0.00035524337683950853,
    "expected": 0,
    "unit": "relative; 1800 frames at 2x, 1/60 s a frame (17 steps of 0.009804 each)",
    "tolerance": 0.02,
    "toleranceKind": "absolute",
    "why": "The energy the model conserves, relative to its start (to the sum of its terms where the start is nearly zero), at its largest over 1800 frames at 2x, 1/60 s a frame (17 steps of 0.009804 each). Measured 0.003627 when the budget was set; the budget is three times that, rounded up. The schemes in use (symplectic Euler, Velocity Verlet, RK4) have an error that shrinks with the step; a budget that fails means the engine, the scenario or the step changed.",
-   "error": 0.0036268911975805783,
+   "error": 0.00035524337683950853,
    "pass": true
   },
   {
