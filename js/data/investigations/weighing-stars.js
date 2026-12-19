@@ -104,7 +104,7 @@ const WEIGHING = {
              measures how hard the Earth is pulling you down. There is no
              version of that for a star, and yet any astronomy textbook gives
              the masses of dozens of stars, to two decimal places.`,
-      tip: 'Nothing here needs algebra. You will read two numbers off a screen and do one division.',
+      tip: 'Nothing here needs algebra. You will read a few numbers off a screen and do a little arithmetic with them.',
     },
     {
       sid: 'how-would-you-do-it',
@@ -297,7 +297,7 @@ const WEIGHING = {
         rows: ['masses', 'distances', 'which'],
         presets: false,
         title: 'Change the masses',
-        note: 'These are the masses of the two stars on the canvas. Move one and the pair is restood with the new masses.',
+        note: 'These are the masses of the two stars on the canvas. Move one and the pair starts again with the new masses.',
       },
       checklist: [
         'Start with both stars at 2 M☉ and note the cross is in the middle',
@@ -427,8 +427,8 @@ const WEIGHING = {
       stage: EQUAL_PAIR,
       type: 'read',
       title: 'What Kepler found, and what Newton added',
-      body: `In the Kepler investigation you measured the orbits of planets and
-             found that the size of an orbit and the time it takes go together:
+      body: `Kepler found, from the orbits of the planets, that the size of an
+             orbit and the time it takes go together:
              \n\n<strong><em>a</em>³ = <em>P</em>²</strong>
              \n\nwith the orbit size <em>a</em> in AU and the [[period|period]] <em>P</em> in years. Bigger
              orbit, longer year, every time.
@@ -436,11 +436,10 @@ const WEIGHING = {
              a hidden assumption in it: every planet in the Solar System is going
              round the same Sun. Kepler never had to worry about the mass, because
              the mass never changed.
-             \n\nNewton worked out what happens when it does. More mass means
-             stronger gravity, and stronger gravity means an object is pulled
-             round its orbit faster. Two stars four AU apart will take a
-             different amount of time to get round each other depending on how
-             heavy they are.
+             \n\nNewton worked out what happens when it does. The mass of
+             the stars sets how strong their gravity is, and gravity is what
+             holds a star on its orbit. So two stars four AU apart need not take
+             the same time to get round each other.
              \n\nThat is the second idea, and it is the one that turns an orbit
              into a scale.`,
     },
@@ -1123,7 +1122,7 @@ const WEIGHING = {
         'Go all the way to 2000 and confirm it retraces the same path',
         'Notice the dots are further apart on the fast part of the orbit',
       ],
-      tip: 'That orbit is 50.1 years round and 19.8 AU across. Put those into your formula: 19.8 cubed is 7,762, and 50.1 squared is 2,510. Divide, and the pair weighs 3.1 solar masses. The accepted value, from a century of careful work, is 3.06.',
+      tip: 'That orbit takes 50.1 years, and its size, a, is 19.8 AU. Put those into your formula: 19.8 cubed is 7,762, and 50.1 squared is 2,510. Divide, and the pair weighs 3.1 solar masses. The accepted value, from a century of careful work, is 3.06.',
     },
     {
       sid: 'and-stars-are-not-the',

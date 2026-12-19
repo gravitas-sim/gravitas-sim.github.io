@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'Cinco tipos de estrella',
-      body: `Los sondeos encuentran millones de estrellas cuyo brillo cambia, y nadie puede mirar cada una. Un <strong>clasificador</strong> las ordena por números medidos en la curva de luz: el <strong>periodo</strong>, la <strong>amplitud</strong> y la <strong>forma</strong> (aquí el número R21, la fuerza del segundo armónico de la curva sobre el primero, como en la primera investigación).
+      body: `Los sondeos encuentran millones de estrellas cuyo brillo cambia, y nadie puede mirar cada una. Un <strong>clasificador</strong> las ordena por números medidos en la curva de luz: el <strong>periodo</strong>, la <strong>amplitud</strong> y la <strong>forma</strong> (aquí el número R21, la fuerza del segundo armónico de la curva sobre el primero, como la listaba el panel de plegado de El latido de una estrella).
              \n\nEl instrumento guarda 120 estrellas, 24 de cada uno de cinco tipos: estrellas RR Lyrae con curva en diente de sierra (RRab) y otra más suave (RRc), cefeidas, estrellas delta Scuti y binarias eclipsantes. La muestra es <strong>sintética</strong>: hecha por un modelo directo a partir de plantillas estilizadas de cada tipo, con ruido, y medida con la misma tubería que una curva de luz real, así que las etiquetas se conocen. El clasificador da a cada estrella el tipo mayoritario de sus cinco vecinas más próximas entre las otras 119, y el instrumento muestra una <strong>tabla de confusión</strong>: para cada tipo verdadero, cómo se le llamó.`,
     },
     {
@@ -33,7 +33,7 @@ export default {
     },
     {
       title: 'Por qué se pierden las binarias',
-      body: `Mira la imagen: con solo el periodo, las binarias eclipsantes se reparten por los mismos periodos que los pulsadores.`,
+      body: `Mira la imagen: coloca cada estrella de la muestra en su periodo, con una marca distinta para cada tipo.`,
       prompt:
         '¿Por qué el periodo solo no distingue una binaria eclipsante de un pulsador?',
       options: [
@@ -70,7 +70,7 @@ export default {
         '¿Qué tipo confunde más el periodo solo, y qué añade la amplitud?',
       ],
       because:
-        'Las binarias eclipsantes: eran las que más margen tenían, y un eclipse típico es más profundo o más somero que una pulsación, lo que las separa de varios pulsadores. El paso siguiente lee los números nuevos.',
+        'Las binarias eclipsantes: eran las que más margen tenían, y un eclipse típico es más profundo o más somero que una pulsación, lo que las separa de varios pulsadores. Este paso lee los números nuevos.',
     },
     {
       title: 'Periodo y amplitud',

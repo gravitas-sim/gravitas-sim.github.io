@@ -5557,7 +5557,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'After Why the Bright Ones Win. It supports OpenStax Astronomy 2e chapter 19 and is the introduction to correcting a survey; the advanced steps serve an upper-level statistics-of-surveys module.',
     overview:
-      "Students see that a raw count of faint stars is too low (96 and 57 percent of the truth in the two faintest bins even for a sharp edge at 20), that weighting each counted star by 1 over the volume it could be seen in recovers the truth (0.97 +/- 0.06 for a survey 50 percent complete at 17, where the raw count gets 13 percent), that three stars cannot carry a bin (0.78 +/- 0.46), and that working the absolute magnitudes out from the catalog's own parallaxes leaves a 60 percent bias (1.60 against 1.00) in the faintest bin.",
+      "Students see that a raw count of faint stars is too low (96 and 57 percent of the truth in the two faintest bins even for a sharp edge at 20), that weighting each counted star by 1 over the volume it could be seen in recovers the truth (0.97 +/- 0.06 for a survey 50 percent complete at 17, where the raw count gets 13 percent), that three stars cannot carry a bin (0.77 +/- 0.46), and that working the absolute magnitudes out from the catalog's own parallaxes leaves a 60 percent bias (1.60 against 1.00) in the faintest bin.",
     priorKnowledge: [
       'Who Gets Counted and Why the Bright Ones Win',
       'Poisson counting (the error of N is the square root of N)',

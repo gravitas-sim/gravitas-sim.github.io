@@ -100,7 +100,7 @@
       "kind": "measure/-",
       "depths": ["advanced"],
       "rule": "expectation",
-      "assesses": "reading",
+      "assesses": "decision",
       "marking": "reported",
       "decides": true,
       "misconceptions": [],

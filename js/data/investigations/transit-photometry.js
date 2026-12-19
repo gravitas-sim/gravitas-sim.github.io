@@ -419,7 +419,7 @@ const TRANSITS = {
              \n\nWork through the presets. The investigation is in the two extremes: an
              Earth in front of the Sun is 84 parts per million, a depth that took
              a dedicated space telescope to reach, while the same Earth in front
-             of TRAPPIST-1 is nearly 1%, easily within reach of a small ground
+             of TRAPPIST-1 is about 0.6%, easily within reach of a small ground
              telescope. Nothing about the planet changed. The star did.`,
       tool: { id: 'depth-size' },
       checklist: [
@@ -429,7 +429,7 @@ const TRANSITS = {
         'Shrink the star and watch the depth climb as 1 / R★²',
         'Convince yourself that doubling the planet radius quadruples the depth',
       ],
-      tip: 'This is why the search for small planets moved to small stars. Chasing an Earth around a Sun-like star costs you a space mission; chasing one around an M dwarf is a hundred times easier in signal and can be done from the ground.',
+      tip: 'This is why the search for small planets moved to small stars. Chasing an Earth around a Sun-like star costs you a space mission; chasing one around an M dwarf is about seventy times easier in signal and can be done from the ground.',
     },
     {
       sid: 'from-a-depth-to-a',
