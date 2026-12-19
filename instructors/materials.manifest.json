@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 345,
-  "sourceDigest": "26dbbf4d2da817df826a3c9d691714568dbd1be608d2fdc4af965fd5a7fe7d59",
+  "sourceDigest": "a2f0aa0c3ec9a2328e97e77c349544828273346f10a0180c175d249e9fd92f62",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -213,7 +213,7 @@
     "js/data/investigations/es/twelve-nights.js": "d74bf8e2fb6b26798eb83a56856e9dcaf4969d870398be95c13e87f3c5f5a019",
     "js/data/investigations/es/two-periodograms.js": "74cd60f07868e3b68a396a2f2b1fd32fc2a2fcee1ebeca26a53d09f58efa2910",
     "js/data/investigations/es/wanderers-on-the-sky.js": "378e3b40b45f680f18b3e5eab5af0b37fc1bc13ac8bd89d06423135778575bef",
-    "js/data/investigations/es/weighing-stars.js": "9fc33de9a3d8b248de18757f4e11a77d4ceb6cd876fdeebe11cf9ffec3dfecde",
+    "js/data/investigations/es/weighing-stars.js": "cc85102d6fa988449943ed28fd69cdd484c622e3c32d45466a1bb16cdeff02a7",
     "js/data/investigations/es/what-a-ccd-records.js": "8c87de0b40645acaaa7eaf529a54206cfb0d2a7fa426251e83cd8b0c4273bbb4",
     "js/data/investigations/es/what-a-spectrum-is-made-of.js": "474692280bccb73d9354b724b64cb7094e47db1e17c2cb5f904076f238e442ee",
     "js/data/investigations/es/what-is-a-gravitational-wave.js": "c10db1d5aa302aca9d94a49282fbabc456ce9687b34d6ae7ef779f3515455125",
