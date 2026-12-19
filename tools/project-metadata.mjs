@@ -77,27 +77,29 @@ export const COPYRIGHT = { year: 2025, holder: 'Carl Ziegler' };
  */
 export const RELEASE = {
   // Set by RELEASING.md when a tag is cut. `null` means unreleased.
-  version: '3.0.0',
+  version: '4.0.0',
   // ISO date of the GitHub release, not the day the file was edited. If the
   // tag slips past this date, change this and regenerate before tagging: a
   // citation that names the wrong day is a citation nobody can check against
   // the archive.
-  dateReleased: '2026-11-12',
+  dateReleased: '2026-12-19',
   // Minted by Zenodo when the release is archived, and copied from the record
   // rather than composed by hand. It cannot be inside the tag: with the
   // GitHub-Zenodo workflow the identifier does not exist until the release is
   // published, so it is recorded afterwards and the archive does not contain
   // it. That is expected - see RELEASING.md.
   //
-  // The 3.0.0 version DOI, copied from the Zenodo record
-  // (https://zenodo.org/records/24181005). The 2.0.0 version DOI
-  // (10.5281/zenodo.23425533) and the 1.0.0 one (10.5281/zenodo.22800610) are
-  // not this release's and stay out of every file generated from this
-  // constant; RELEASING.md records them as what those releases produced. 2.1.0
-  // was never archived and has none.
-  doi: '10.5281/zenodo.24181005',
-  // The concept DOI, which is stable across versions: it resolves to whichever
-  // release is newest. Right for a badge or a "cite the software" link, wrong
+  // Null until Zenodo mints the 4.0.0 version DOI, so no generated file claims
+  // the 3.0.0 version DOI (10.5281/zenodo.24181005) for 4.0.0. The 4.0 archive
+  // holds `doi: null` by design, as the 3.0 archive does: the identifier does
+  // not exist when the tag is made, and the repository records it afterwards.
+  // The 3.0.0 DOI, the 2.0.0 one (10.5281/zenodo.23425533) and the 1.0.0 one
+  // (10.5281/zenodo.22800610) are not this release's and stay out of every
+  // file generated from this constant; RELEASING.md records them as what those
+  // releases produced. 2.1.0 was never archived and has none.
+  doi: null,
+  // The concept DOI, which is stable across versions (the 3.0.0 record's concept
+  // DOI is kept for 4.0.0): it resolves to whichever release is newest. Right for a badge or a "cite the software" link, wrong
   // for citing the version somebody actually ran.
   conceptDoi: '10.5281/zenodo.22800609',
 };
