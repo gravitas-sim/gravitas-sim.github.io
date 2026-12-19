@@ -2,6 +2,8 @@
 
 > **This file holds two runs.** The text from here to section 9 is the first run (2026-12-19, tip `89ff35d37`, verdict HOLD) and is kept as it was written. The second run, on tip `b6e5fa571`, is the section "Second run" at the end of the file; its verdict and tables replace the first run's for the current tip and do not edit it.
 
+> **A third run is added at the end of the file (2026-12-19, tip `e90929ce7`, verdict READY with SQ waived by maintainer decision).** Its verdict and tables replace the second run's for the current tip; the first and second runs are kept as written.
+
 Prompt 443 (Roadmap IV). A record only: this pull request adds this file, one register row and one line of `INTEGRATION.md`. It changes no code, test, threshold, ceiling, setting, lesson or generated file, edits none of `tools/bundle-budget.mjs`, `tools/route-budgets.json`, `tools/data-budget.json`, `tools/budget-policy.json`, `tools/e2e-timings.json` or `.github/workflows/ci.yml`, ran neither `instructors:check` nor anything that needs the passphrase, and merges, tags, deploys and publishes nothing. It applies the Readiness criteria and the groups ST, SQ, PD, CC and CO exactly as they were fixed before the measurements, cites them and does not restate a threshold. No register row is marked ratified by it.
 
 ## 1. Verdict
@@ -595,3 +597,321 @@ The tablet walk's failure is a fact for the maintainer and the queue; it is not 
 **Decisions reported as taken by the maintainer, 2026-12-19, not yet on the base.** The queue reports that the maintainer decided the four owed rulings on 2026-12-19 and that their register rows (`D-R4-MAINT-01` to `-04`) are being written on the branch `docs/record-release-decisions`, which holds two commits ahead of `v4` that change only `DECISION_REGISTER.md` and has not landed. As reported: H-2 (`page:manual` and `route:author` DEFERRED, redesign FOUNDATIONS ONLY, no direction chosen); H-1 (`where-galaxies-live` and `scenario:3d-r4` count as closed with their stated reasons); H-7 (the 13 scenario GPU captures waived like the device runs; sandbox appearance stays UNKNOWN, never a pass); S-9 (`test-the-pairs` keeps its id) and S-11 (the conformance stamp accepted as is); and a repair of the gallery chip focus defect (S5.7) before the release, as its own change. This run writes none of those rows and counts none of them: no decision row is on the base, so R1, R2, R3, SQ and PD keep the scores of S3. When the rows land, R3 and PD read the maintainer's recorded decision as the criterion's own text allows, R1 and R2 read the decision to count the two rows as closed, and SQ reads FAIL, WAIVED by maintainer decision: a waiver is not a measurement and the sandbox's appearance on those 13 scenarios stays UNKNOWN.
 
 **The verdict stays HOLD.** The clearing checks, in order: the record pull request lands on `v4`; the gallery chip focus repair (RP-6) lands; the tablet lesson walk is repaired or explained (the failure above); this checkpoint is repeated on the tip that carries them.
+
+---
+
+# Third run, 2026-12-19, on the final tip
+
+Prompt 443 repeated a third time, on the exact tip of `v4`, `e90929ce73cc5155c0472813084082a00b6eb812`, which carries the four maintainer rulings (D-R4-MAINT-01 to -04), the gallery chip focus repair (#1085), the tablet lesson footer repair (#1088) and the first-visit ceiling raise (D-R4-T4-CI-76). Sections 1 to 9 are the first run and sections S1 to S10 the second; neither is rewritten. Every row below was measured again on this tip: no PASS of an earlier run was carried forward without a measurement, except the five CI runs named by id in T2, which are cited and were read here with `gh run view`. As before, this is a record only: it adds this section, one register row and one line of `INTEGRATION.md`; it changes no code, test, threshold, ceiling, setting, lesson or generated file; it edits none of `tools/bundle-budget.mjs`, `tools/route-budgets.json`, `tools/data-budget.json`, `tools/budget-policy.json`, `tools/e2e-timings.json` or `.github/workflows/ci.yml`; it ran neither `instructors:check` nor anything that needs the passphrase and never built the instructor bundle; it merges, tags, deploys and publishes nothing. No register row is marked ratified by it. No threshold was moved after a result was seen, and no row is passed by another row.
+
+How a row passes in this run: the criterion's own text, a recorded RATIFIED maintainer row on the base, or a measurement. Where a row passes by a maintainer row, the row is named in the cell and the cell says so; a decision is not counted as a measurement.
+
+## T1. Verdict
+
+**READY, for the exact tip `e90929ce73cc5155c0472813084082a00b6eb812` and for that tip only.** Of 12 Readiness rows, 12 pass and none fails; of the five groups, ST, PD, CC and CO pass and SQ is FAIL, WAIVED BY MAINTAINER DECISION (D-R4-MAINT-03), which is recorded as such and is not counted as a pass (section T3). No HOLD item is open (T7). The red scheduled monitor, `Datasets against their pinned sources`, is not a Readiness row: it is released red by the maintainer's decision D-R4-MAINT-05 (in #1090, landing in the same train as this record) and is listed in T5.6 with its three causes and its owner. Every NOT RUN item stays UNKNOWN and is not done (T4). No threshold was moved after a result was seen, no ceiling was edited, and no passing row was used to offset another.
+
+| | First run | Second run | Third run |
+| --- | ---: | ---: | ---: |
+| Readiness rows R1 to R12: PASS | 8 | 9 | **12** |
+| Readiness rows R1 to R12: FAIL | 4 | 3 | **0** |
+| Groups ST, PD, CC, CO: PASS | 1 (CO) | 3 | **4** |
+| Group SQ | FAIL | FAIL pending a decision | **FAIL, WAIVED BY MAINTAINER DECISION (D-R4-MAINT-03)**: not a pass, not a measurement |
+
+What changed from the second run, row by row:
+
+| Row or group | Second run | Third run | Why |
+| --- | --- | --- | --- |
+| R1 catalog ledger | FAIL pending a decision (H-1) | **PASS** | `where-galaxies-live` counts as closed with its stated reason: D-R4-MAINT-02, RATIFIED, on the base. The tree did not change; the ledger still reads 0 OPEN and one DEFERRED row. |
+| R2 scenarios sheet | FAIL pending a decision (H-1) | **PASS** | `scenario:3d-r4` counts as closed with its stated reason: D-R4-MAINT-02. |
+| R3 surface ledger | FAIL pending a decision (H-2) | **PASS** | `page:manual` and `route:author` stay DEFERRED with redesign FOUNDATIONS ONLY, by the maintainer's own decision: D-R4-MAINT-01, RATIFIED. All nine FOUNDATIONS ONLY rows now rest on a maintainer decision. |
+| PD | FAIL pending a decision (H-2) | **PASS** | The same row. The families are listed as not redesigned (T5.4). |
+| SQ | FAIL pending a decision (H-7) | **FAIL, WAIVED BY MAINTAINER DECISION** | The 13 scenario GPU captures are waived: D-R4-MAINT-03, RATIFIED. The group stays recorded as FAIL; sandbox appearance on real graphics hardware stays UNKNOWN. |
+| R6 lesson route | PASS | **PASS** | Measured again on this tip here (T3.1) and the recorded-machine reading is cited again (T3.1). |
+| R8 access sweeps | PASS | **PASS** | `a11ySweep` 197 of 197 again; the CI accessibility shards pass on the final tip. |
+| ST, CC, CO and R4, R5, R7, R9 to R12 | PASS | **PASS** | Measured again. |
+
+**Why READY and what it rests on.** Every measurement on this tip passes, every Readiness row passes by the criterion's own text, a measurement or a RATIFIED maintainer row on the base, and no HOLD item is open. SQ is the one group that is not a pass: it is recorded FAIL, waived by the maintainer's decision D-R4-MAINT-03, which says in its own words that it closes item H-7 (the one HOLD item SQ had) and that the waiver is never counted as a measurement or a pass. This record reads that decision as the maintainer's to make, as the second run's S7 said it would ("no criterion row would remain failing ... the verdict would then be READY on a repeat"). A reader who wants SQ to be a pass can not have it from this record: the verdict is READY with SQ waived, not READY with SQ passed. The decision D-R4-MAINT-05 (the provenance report job released red) is not in the base: it is in #1090, which lands in the same train as this record; the red job is a scheduled monitor, not a Readiness row (T5.6).
+
+The candidate's name and version number are the maintainer's to choose (T8). Nothing here is an authorization to release and nothing here starts another prompt.
+
+## T2. The candidate and how it was measured
+
+- **Candidate and start SHA.** The exact tip of `v4`, `e90929ce73cc5155c0472813084082a00b6eb812` (Merge #1089). `git fetch --unshallow` and `git fetch --tags` were run first (749 commits became 10,114), and `origin/v4`, the branch start and the working tree agreed on that SHA, the SHA the task named, so the start SHA of this run is `e90929ce73cc5155c0472813084082a00b6eb812`; `v4` had not moved when the run started and had not moved when it was read again before the push. Since the second run's tip (`b6e5fa571`) `v4` gained 24 commits; the only code files that changed are `js/scenarioBrowser.js` (10 lines: the chip focus), `css/components.css` (8 lines: the lesson footer at tablet width), `sw-manifest.js` (the offline list) and `tools/data-budget.json` (one number), with `e2e/lessonLayout.spec.js` and `tests/scenarioBrowserChipFocus.test.js` as the tests and the register, README, manual and the second run's record as documents. `git diff --diff-filter=A b6e5fa571 e90929ce7` adds one file, the chip focus test: no lesson, scenario or page.
+- **Pull request #1090** (`docs/record-provenance-decision`, head `979af475a`, open, not merged) adds one register row and nothing else (`git diff e90929ce7 979af475a` changes `DECISION_REGISTER.md` by one line): D-R4-MAINT-05, RATIFIED, maintainer decision 2026-12-19. It is **decided; its row is in #1090, landing in the same train as this record**, and is not counted here as being on the base.
+- **CI on the exact SHA.** Five runs of `ci.yml`, each dispatched by hand on `v4` at exactly `e90929ce7` (the workflow file was not edited), each read here with `gh run view <id> --json jobs,conclusion`; `headSha` is `e90929ce73cc5155c0472813084082a00b6eb812` in all five.
+
+| Run | Dispatch | Conclusion | Jobs | Created to last job done |
+| --- | --- | --- | --- | --- |
+| **50511138363** | none (the full class) | **success** | 42: 36 success, 6 skipped, 0 failed; the aggregate `CI` job, `Production build`, both `Engine compatibility` jobs (firefox and webkit), the 20 source browser shards, the production-build browser job, both `Accessibility (axe + keyboard)` shards and the three unit shards all success; skipped: the five scheduled-only jobs and `Deploy to Pages` | 16:28:13 to 17:03:26 UTC, 35.2 minutes |
+| **50496481367** | `tablet-walk` | **success** | 42: 37 success, 5 skipped; `Lessons walked at tablet size` (job 155810229457) success, **120 passed of 120** (30.1 minutes) | 14:03:37 to 14:39:10, 35.6 minutes |
+| **50500064369** | `nav-matrix` | **success** | 42: 37 success, 5 skipped; `Navigation, the whole matrix` (job 155821223477) success | 14:39:27 to 15:14:09, 34.7 minutes |
+| **50503563508** | `observatory` | **success** | 42: 37 success, 5 skipped; `Observatory interaction budgets (report only)` (job 155832008697) success | 15:14:26 to 15:48:48, 34.4 minutes |
+| **50507096829** | `provenance` | **failure** | 42: 36 success, 5 skipped, **1 failure**: `Datasets against their pinned sources` (job 155842985213); every other job success | 15:49:10 to 16:27:15, 38.1 minutes |
+
+  In the full run the unit totals job reads "3 shards, 839 suites, 26315 tests: every listed suite ran in exactly one shard" (279 suites and 9,964 tests, 280 and 7,576, 280 and 8,775). `Refresh the e2e timings` and `Deploy to Pages` are jobs of a push to `main`: **not run, never run** by any of the five. The e2e count, read here with `playwright test --list` on the tip: **5,348 tests in 307 files**.
+- **Machine of this run.** One Linux container, 4 vCPUs (Intel Xeon at 2.30 GHz), 15 GiB, Linux 6.18, Node v22.23.5 (the major in `.nvmrc` is 22; the known Mac-only failures of Node 24 do not arise), Playwright 1.64.0 with headless Chromium 158.0.8127.88 (build 1243 linked at the 1248 path the pinned Playwright asks for, in `/opt/pw-browsers`, outside the repository), software rendering and no GPU. Trace recording off. A fresh port for every browser run (4411 to 4421; 4173 was never used). The heavy measurements (build, reference cases, the whole Jest suite, the harness, the browser specs, the frame-time probes, the surface measurement) ran one at a time. Local figures are labelled local; CI's are CI's. This is not the machine the 15.0 s baseline was recorded on.
+- **Waived by the maintainer, so NOT RUN and UNKNOWN, never a pass and never a failure by themselves** (decisions of 2026-12-16 and 2026-12-17; the sandbox GPU captures by D-R4-MAINT-03): a fluent reader of Spanish, runs on real devices, runs with assistive technology (screen readers), an accessibility practitioner's review, and the 13 scenario GPU captures. They stay NOT RUN here (T4). **They are not done.**
+- **Maintainer decisions on the base, RATIFIED, 2026-12-19:** D-R4-MAINT-01 (H-2: `page:manual` and `route:author` stay DEFERRED, redesign FOUNDATIONS ONLY, no direction chosen), D-R4-MAINT-02 (H-1: `where-galaxies-live`, D-R4-402-02, and `scenario:3d-r4` count as closed with their stated reasons), D-R4-MAINT-03 (H-7: the 13 scenario GPU captures are waived; sandbox quality is FAIL, WAIVED BY MAINTAINER DECISION, never a measurement or a pass; sandbox appearance on real graphics hardware stays UNKNOWN) and D-R4-MAINT-04 (S-9: `test-the-pairs` keeps its id; S-11's conformance stamp is accepted as it stands). The maintainer rulings of 2026-12-18 stand unchanged.
+- **The execution contract** (section 7.4 of the roadmap) is outside the repository, like the roadmap; the brief's own constraints were applied: read-only apart from this one record, quick tier member by member without `instructors`, Jest only as `NODE_OPTIONS=--experimental-vm-modules node node_modules/jest/bin/jest.js`, heavy runs one at a time, no edit of the six protected files, no force push, no merge, tag or deploy.
+
+## T3. The criteria, one row each
+
+The same reading of the Readiness row and of the groups ST-II, SQ-II, PD-III/IV, CC-II and CO-I as sections 3 and S3; no threshold is restated or moved. PASS or FAIL, with the measurement and its conditions. "Sandbox", "page" and "learning" are separate lines inside each group; a learning line is UNKNOWN wherever it appears (no learning measurement exists: evidence register class L is UNKNOWN and none was made).
+
+### T3.1 The Readiness rows
+
+| # | Criterion | Result | Measurement and conditions |
+| --- | --- | --- | --- |
+| R1 | Every row of the investigation ledger closed (`docs/catalog-ledger.json`, 173 rows) | **PASS** (by D-R4-MAINT-02 for the one DEFERRED row) | `npm run ledger:check` exits 0 (173 rows, 69 scenarios; it checks each closed row's hash against its source, so a stale row would fail it). Read from the file: editorial REVISED 169, REVIEWED CLEAR 4, **OPEN 0**; redesign REVIEWED CLEAR 36, REVISED 132, CONSOLIDATED 4, DEFERRED 1, **OPEN 0**. The DEFERRED row is `where-galaxies-live` (the pinned raw SDSS file is not cached and no fetch was approved, D-R4-402-02; the lesson keeps its fallback form and says in words that the strip holds no brightness). The maintainer's recorded decision D-R4-MAINT-02 (RATIFIED, on the base) counts it as closed with that reason; it is a decision and not a measurement, and the row stays listed (T5.4). Activities 6, bench labs 4, courses 6 and sequences 11 closed. |
+| R2 | Every row of the scenarios sheet closed (69 rows: 61 sandbox, 8 3-D lab) | **PASS** (by D-R4-MAINT-02 for the one DEFERRED row) | REVISED 49, REVIEWED CLEAR 19, DEFERRED 1, **OPEN 0**; the 61 sandbox rows all carry a disposition (49 REVISED, 12 REVIEWED CLEAR). The DEFERRED row, `scenario:3d-r4` (the lab runs only the L4 particle while the card's summary names L1; a lab change, not a catalog edit, would answer it), counts as closed with that reason by D-R4-MAINT-02, as R1. |
+| R3 | No surface row OPEN; a DEFERRED row with redesign FOUNDATIONS ONLY is not a miss when it is the maintainer's recorded decision (`docs/surface-ledger.json`, 93 rows) | **PASS** (by D-R4-MAINT-01 and the earlier maintainer rows) | `npm run surface-ledger:check` exits 0 (93 rows). REVISED 47, REVIEWED CLEAR 33, DEFERRED 9, NOT A SURFACE 4, **OPEN 0**; redesign LANDED 47, NOT APPLICABLE 37, FOUNDATIONS ONLY 9. All nine DEFERRED rows are FOUNDATIONS ONLY with `decider` the maintainer, and each now has a recorded maintainer decision: `page:mission-diagnostics` D-R4-412K-04, `mode:instructor-materials` D-R4-412M-07, the five lesson-family rows (`route:investigation`, `route:activity`, `route:lab3d-guide`, `route:mission-guide`, `mode:lesson-panel`) D-R4-497-03, and **`page:manual` and `route:author` D-R4-MAINT-01** (RATIFIED, on the base). All nine are listed as not redesigned (T5.4). |
+| R4 | The reconciliation against a fresh inventory shows no missing or stale row (`docs/catalog-reconciliation.md`, second pass section 13 at `c61b3c26d`) | **PASS** | On the tip: `ledger:check` and `surface-ledger:check` exit 0, so no row is missing or stale by the generator's own rule (146 investigation rows against the Library's 146, 69 scenario rows, 93 surface rows). `git diff --diff-filter=A c61b3c26d e90929ce7` adds the loading note, the phone-width captures, the power-law message catalogs and three tests, **no lesson, scenario or page**, so the inventories stand. The five rows that were stale by the history rule carry the `reread` stamp of 2026-12-18 (D-R4-SECOND-01). **Not repeated here:** a second full recomputation of the history rule over every landing since 3.0 and a rewritten inventory of the tree (their scripts live outside the repository); the result rests on the second pass plus the generator checks. |
+| R5 | The compatibility corpus green (`tests/compat/`) | **PASS** | Local, `NODE_OPTIONS=--experimental-vm-modules node node_modules/jest/bin/jest.js tests/compat`: 11 suites, 345 tests, all pass. The whole unit suite was run too (`--silent --json`, 4 workers, 17.5 minutes): **839 suites; 836 ran and passed with 26,289 tests, 0 failed; three suites did not run because a Jest worker ran out of memory** (`tests/remixDelivery.test.js`, `tests/scenarioClaimsNursery.test.js`, `tests/scenarioClaimsQuasar.test.js`; the second run lost two different ones the same way); run again alone with the chip focus test, **4 suites, 27 tests, all pass** (26 tests of the three, plus the one already counted), so 26,289 + 26 = **26,315 tests in 839 suites, all pass**, the count CI's totals job reads. The `offlineTiers` and `budgetPolicy` suites, which the first-visit raise touches, pass in the whole run. CI ran the unit suite in three shards on the exact tip, all success. |
+| R6 | Lesson route time to usable at most 60% of the 298 baseline if the tree is still published, at most 50% if the publication model was switched | **PASS** | **Publication model (Prompt 316's recorded outcome, D-R4-316-01, RATIFIED 2026-11-19): the tree is still published**; only the Observatory was prepared and the switch was not made, and the deploy step stays gated on `DEPLOY_BUILT_ROUTES` and off in `ci.yml`. The repository variable cannot be read from here and the live site cannot corroborate it (`deployed-revision.json` names `main` at `71a5ecfc`, deployed 2026-11-13), so the 60% bar applies. Recorded baseline (`STUDENT_ROUTE_BASELINE.md`): 15.0 s, `mid-range-phone` profile, **bar 9.0 s**. **The recorded machine (the maintainer's Mac, the machine the baseline was taken on), measured 2026-12-19 on #1082's head `606342cd2`, the merged code: `keplers-laws` cold 7.7 s, `ios-fire` cold 8.0 s**, against 9.0 s (51.3 and 53.3 percent). I could not take that reading: it is the recorded machine's, cited from the register (D-R4-443-02) and the maintainer's report; it was taken before the tip, and from `606342cd2` to the tip the start-up files changed by 8 lines of CSS in `css/components.css` (the lesson footer rule inside the tablet-width block) and 10 lines in `js/scenarioBrowser.js` (a deferred chunk, not start-up), and no file of `index.html`, `build.js`, `tools/modulepreload.mjs` or the rest of `js/` outside `js/data/` and `js/i18n/` differs. **My own reading, a second data point on a different machine** (this container, Node 22.23.5, Chromium 158.0.8127.88, the tip's working tree served by the repository's compressed static server, `node tools/route-harness.mjs --routes keplers-laws,ios-fire --runs 3`, three runs, median, worker blocked and an empty cache): **`keplers-laws` 8.2 s cold (8.1 to 8.8) = 54.7 percent of 15.0 s; `ios-fire` 8.5 s (8.4 to 8.7) = 56.7 percent**, both under 9.0 s. Requests, bytes and modules at usable: 149, 1,089 kB, 136 (`keplers-laws`) and 155, 1,092 kB, 142 (`ios-fire`), against 167, 1,439 kB, 149 recorded for `keplers-laws`. The first run read 9.48 s and 10.09 s on this container and the second 8.5 s and 8.4 s; the Mac reading is the one the bar is a figure of, and this container is the slower machine (the first run measured about 1.21 times). The input delay (p95) reads 37.4 ms on `keplers-laws` and 335.4 ms on `ios-fire` here (second run: 44.4 and 374.6; the recorded Mac, 258 and 253.7 on `ios-fire`): not a committed budget, listed only. |
+| R7 | Warm second-visit time to usable at most 40% of the cold figure | **PASS** | Same harness, worker installed, second visit. This container: `keplers-laws` 3.0 s warm (2.7 to 3.0) against 8.2 s cold = **36.6 percent**; `ios-fire` 2.7 s (2.4 to 3.3) against 8.5 s = **31.8 percent**. Offline with the HTTP cache off: 3.0 s and 2.7 s from the worker alone. The `keplers-laws` figure is 3.4 points under the bar. The recorded machine (the maintainer's Mac, head `606342cd2`): warm 2.2 s and 2.1 s against cold 7.7 s and 8.0 s = 28.6 and 26.3 percent. Home was not measured (it is not a lesson route). |
+
+| R8 | The access sweeps green, with their NOT RUN items listed | **PASS** | CI on the exact tip, run 50511138363: both `Accessibility (axe + keyboard)` shards success. Local, `e2e/a11ySweep.spec.js` (197 tests, the keyboard walk of every surface in both languages): **197 of 197 pass** in 10.3 minutes. Also run here: `a11ySweepII` (251 tests), `accessibilityManual` (30), `instrumentAccess` (13), `a11y3dMission` (10) and `accessibilityParity` (15): **318 of 319 pass** in 5.3 minutes. **The one that fails is the outline of `lesson.finish` in `a11ySweepII`, the same test and the same cause as in the second run** (it reads the finish dialog's outline before the What next list has arrived, so one language reads `3 4` and the other `3 4+` by timing; a missing wait in the test, not a page defect, RP-7 of the second run, still not started); it passes in CI (the whole run, including both accessibility shards and the browser shards, is success) and no test was skipped, loosened or made conditional. It is a known failure of this machine class, listed and not scored. NOT RUN, listed in T4: screen readers, real devices, an accessibility practitioner. The gallery chip focus defect of the second run's S5.7 is repaired (T5.7). |
+| R9 | The language sweeps green, with their NOT RUN items listed | **PASS** | `npm run i18n:check` exit 0 (English 15,972 messages, Spanish 16,301, 102 percent; 0 not yet translated); `npm run i18n:structure` exit 0 (215 lessons, 2,074 steps, 138 differences, **0 unexplained**, 0 untranslated, 0 missing files); `npm run i18n:freshness` exit 0 (page:es 1,597 of 1,601 fresh, 0 stale past grace, 0 English entries with no translation in the catalog); the language Jest suites pass inside the whole-suite run (R5); `e2e/lessonEnding.spec.js` (32 tests, the opening of each lesson fits the first screen in both languages) passes inside the 288 of 288 of PD. NOT RUN, listed in T4: a fluent reader of Spanish (the Spanish of the power-law catalogs is marked as not read by a fluent speaker, D-R4-WORDS-LAB-04). |
+| R10 | The instructor bundle's rebuild flagged for the owner | **PASS** | `npm run instructors:validate` exit 0 (1,185 documents, 36,988 KB of PDF, throwaway key, nothing written); `npm run instructors:audit` exit 0 (345 repository modules in the digest); **every one of the 346 source hashes of `instructors/materials.manifest.json` equals the file on disk** (a SHA-256 read here, not the tool's word) and **no file of that closure changed after the last bundle commit `d2f77758b`** (`git diff --name-only d2f77758b e90929ce7` meets none of the 346). The ciphertext was last committed in `78d37a964`, restamped with the manifest in `d2f77758b`. `instructors:check` was **not** run and the passphrase was not handled: whether the ciphertext decrypts to the current documents is NOT RUN and is the owner's. **Flag for the owner:** confirm the bundle with `npm run instructors:check` before promotion (RELEASING.md step 4 and INTEGRATION.md promotion step 1), and rebuild it first if any instructional change lands after `d2f77758b`. |
+| R11 | The budget and ratchet checks | **PASS** | See group CO (T3.2). `npm run budget:check`, `budget:composition`, `budget:routes`, `budget:policy` and `budget:data` all exit 0 locally. **Sizes at the final tip, from CI** (run 50511138363, `Production build`): initial download **803,179 bytes (784.4 of 784.5 KB)**; deferred JavaScript **3,808,190 bytes gzipped (3718.9 of 3719.0 KB)**; first-visit precache **5,957,014 bytes at its ceiling of 5,957,014** (the figure the unit shards' `offlineTiers` and `budgetPolicy` suites hold; read here locally too). Local: initial 803,179 (the same), deferred 3,808,211 (21 bytes more than CI's, the local zlib; 45 bytes under the 3,808,256 limit), first-visit 5,957,014 of 5,957,014, idle precache 1,728,491 of 1,730,156. The ratchets are at or below their start. |
+| R12 | The surface measurements and walkthrough records of each page family (`docs/surface-measurements.json`, `docs/captures/`) | **PASS** | `node tools/surface-measure.mjs --print` (writes nothing) was run on the tip, 1366x800 and 375x812, English and Spanish: **232 rows, 58 states, 8 with an error (the same 8 states that cannot be set up at 375x812)**, against the committed record (measured on `26c28af6`). 30 fields differ from the record and none is structural: 21 word counts (the model page 42,511 to 42,635 and 46,134 to 46,278 for the new paragraph; the lab guide, the two Home tabs, the embed view and the sandbox page by 2 to 6 words), the model page's height (130.4 to 130.7 and 140.0 to 140.3 viewport heights at 1366, 220.7 to 221.2 and 235.2 to 235.8 at 375) and scroll height, and the lab guide's scroll height by 25 px; the table of contents, the horizontal scroll, the Tab presses and the first-control positions are all the same. The record is not rewritten here (a record only). The phone-width walk is in `docs/captures/phone-walk/`. |
+
+### T3.2 The groups
+
+#### ST: scientific trust (II)
+
+Result: **PASS.**
+
+| Line | Result | Measurement and conditions |
+| --- | --- | --- |
+| Sandbox | **PASS** | `node tools/reference-cases.mjs` on the tip, local: **120 judged rows, 112 pass, 8 fail, 0 differences from the committed record** (bounds committed in `tests/fixtures/reference-cases/thresholds.json` before the runner existed; none changed). The 8 failing rows are R4x energy and R5 position at 120, 60, 30 frames a second and the slow-frame clamp, and they are what the criterion calls a stated model limit: **all 8 carry a non-empty `limit` in `tests/fixtures/reference-cases/record.json`** (read here from the file) and **the statement is in the product**, on the model page in English and Spanish (`model/index.html`: R4x in one paragraph and the tidal periapsis dependence, 1.08 to 6.24 percent of the periapsis distance, in the next). A failing case that is neither fixed nor stated holds the candidate; none is left. The fix of R5 itself is not available under D-R4-446-01 (verdict C). As before, R1's results across frame rates differ by more than the step-policy gate's own 0.5 percent of `a`, stated and not met under that verdict; the same world under two cameras and across the three tiers matches (0 differences). The scientific-trust Jest suites (reference cases, tier invariance, camera independence, frame rate, step policy gate, inspector and conservation readouts, overlays, orbit geometry, barycentre, reference frame, follow camera, drawing style, encounter bookkeeping, model figures) pass inside the whole-suite run. |
+| Page | **PASS** | The model page's figures agree with the engine (`tests/modelFigureReference.test.js` passes in the whole run; `npm run docs:check` exit 0, "Documentation matches the source (300 files)"), and it carries both stated limits. |
+| Learning | UNKNOWN | No claim about learning is part of ST and none was measured. |
+
+#### SQ: sandbox quality (II and III)
+
+Result: **FAIL, WAIVED BY MAINTAINER DECISION (D-R4-MAINT-03).** Not a measurement and not a pass.
+
+| Line | Result | Measurement and conditions |
+| --- | --- | --- |
+| Sandbox | **FAIL, WAIVED BY MAINTAINER DECISION** | All 61 sandbox scenarios have a recorded disposition after being run (49 REVISED, 12 REVIEWED CLEAR, 0 OPEN). The restore test of the lesson-sandbox contract, `tests/lessonBranch.test.js` and its neighbours, passes in the whole run, and the browser task walkthroughs pass: **117 of 117** in 8.2 minutes (Chromium, 1366x800: `sandboxWalkthrough` 6, `sandboxWorkspace` 12, `objectPicker` 21, `bodyEdit` 3, `placementOrbit` 11, `resetEffects` 7, `presetRecovery` 3, `savedAndSaid` 5, `shareWorld` 5, `sandboxMeasureKit` 7, `captureMeasure` 5, `lessonSandbox` 8 and `deviceProfiles` 24, the enforced time-to-usable, interaction and heap budgets of six workflows on three device profiles); the phone profile of the walkthroughs and a real device were not run. Object families have matched captures on scene records (18 scene records in `tests/fixtures/scene-records/`) and a label of what is modelled. **The miss:** the criterion asks for before-and-after captures for each corrected member, and the 13 captures that need a real GPU were never taken (`galactic-center`, `supernova-remnant`, `compact-object-zoo`, `intermediate-mass-bh`, `sagittarius-a`, `binary-star-system`, `solar-system`, `slingshot`, `rogue-encounter`, `alien-dyson-swarm-collapse`, `hungry-hungry-holes`, `black-hole-billiards`, `lagrange-point-lab`). D-R4-MAINT-03 waives them, as the device runs were waived; software-rendered captures are not offered in their place (they are not a GPU). **Sandbox appearance on real graphics hardware stays UNKNOWN** and goes to the owner-led list (T4); no public claim may rest on it. |
+| Page | PASS | The sandbox's own pages and panels: `docs/workspace-states.md` and `docs/workspace-walkthrough.json` hold the states and the before-and-after presses; `npm run audit:scene:check` exits 0. |
+| Learning | UNKNOWN | The lesson-sandbox contract is tested for restoration, not for learning. |
+
+#### PD: page design and length (I to IV)
+
+Result: **PASS.** The two deferrals that were the only miss are the maintainer's recorded decision (D-R4-MAINT-01).
+
+| Line | Result | Measurement and conditions |
+| --- | --- | --- |
+| Page: walkthroughs | PASS | Local, Chromium, `e2e/pageFamilyWalks.spec.js` (220), `e2e/homeLibraryWalk.spec.js` (36) and `e2e/lessonEnding.spec.js` (32): **288 of 288 pass** in 4.1 minutes. Every page-family walk runs four ways (1366x800 and 375x812, English and Spanish) by keyboard: Tab reaches every control and the family's task is done. Families: courses and the sequence view (489), the teaching and investigation pages (490), the Teach pages (491), authoring (492), the Observatory (493), the labs (494), the reference pages (495), Home and the Library (487, 488). The sandbox workspace's walkthroughs are under SQ. |
+| Page: composition | PASS where chosen | The direction is recorded for the sandbox workspace and the instructor family (D-R4-DIRECTION-01), Home and the Library (D-R4-DIRECTION-02), courses and sequences (D-R4-489-01 to -03), the Observatory (D-R4-493-01), the reference pages (D-R4-DIRECTION-03, D-R4-454-02) and the labs (D-R4-494-01). The surface ledger holds 47 REVISED rows (redesign LANDED), 33 REVIEWED CLEAR and the nine FOUNDATIONS ONLY rows. |
+| Page: length and navigation effort, before and after | **PASS** | All 47 REVISED rows are covered by before and after figures: **39 carry a `measures` field** (page length in screens, first-control position, Tab presses, contents list; the two rows that had none in the first run, `mode:library-start` and `mode:my-work-sections`, carry their parent pages' figures, D-R4-SURFACE-FIGURES-01) and **eight are measured in the record of their owning prompt** (`docs/workspace-states.md`: `mode:sandbox-rail`, `mode:sandbox-fragment-panels`, `dialog:sound`, `dialog:settings`, `dialog:object-inspector`; `docs/performance/page-family-measurements.md`: `route:course-draft`, `route:course-add`, `mode:observatory-panels`; each id found in its record here). The second run's S3.2 said all 47 carry a `measures` field; the count of the field is 39 and the eight above are the rest. `npm run surface-ledger:check` exits 0; the tip's pages measured again are in R12. |
+| Page: families not redesigned | listed | Five families, nine rows: T5.4. Every one now rests on a maintainer decision, `page:manual` and `route:author` on D-R4-MAINT-01. |
+| Sandbox | PASS | The sandbox workspace family: 9 rows closed (6 REVISED, 3 REVIEWED CLEAR), and the walks under SQ. |
+| Learning | UNKNOWN | Nothing about pages in PD measures learning. |
+
+#### CC: coverage and compatibility, with V-1 to V-4
+
+Result: **PASS.**
+
+| Line | Result | Measurement and conditions |
+| --- | --- | --- |
+| Sandbox | PASS | Share links and saved worlds: the compatibility and share-link suites (retired investigations and depth maps, step pins, scenario ids, revisions, packs, world link, share state, catalog, settings, geometry) pass inside the whole-suite run; no scenario id changed (`tests/scenarioIds.test.js`); a link made at revision 2 is refused by a 3.0 reader in words (the documented migration, `SCENARIO_REVISIONS.md`). The second pass's 61-of-61 link sweep (its own scripts, outside the repository) was not repeated. |
+| Page | PASS | Old links, assignments, reports and progress: `tests/compat` 11 suites, 345 tests; every retired or merged investigation id resolves and every step id removed since 3.0 is in a `retired` map with a successor (suites in the whole run). |
+| Ledger | **PASS** | "Every investigation, scenario and surface touched so far has a ledger disposition": **0 OPEN rows in the three ledgers** (R1, R2, R3). The two DEFERRED rows of the catalog and scenario ledgers have a disposition and count as closed by D-R4-MAINT-02. |
+| Learning | UNKNOWN | No learning measurement. |
+
+| V row | Result | Measurement |
+| --- | --- | --- |
+| V-1 guide, activity, lab, course and sequence rows of the catalog ledger closed | PASS | `ledger:check`: 0 OPEN among the 146 investigation rows, 6 activity, 4 bench lab, 6 course and 11 sequence rows. |
+| V-2 every course item resolves to a reachable activity at a stated depth | PASS | The course checks are quick-tier members and exit 0 (catalog, teaching, library, activities; T9). |
+| V-3 keys, rubrics and notes current for every revised task; the change guide generated from the revision record | PASS | `instructors:validate` and `instructors:audit` exit 0; the manifest's 346 hashes match (R10). |
+| V-4 no surface row OPEN | PASS | `surface-ledger:check`: 0 OPEN; the nine DEFERRED rows with FOUNDATIONS ONLY are the maintainer's recorded decisions (R3). |
+
+#### CO: cost
+
+Result: **PASS.**
+
+| Line | Result | Measurement and conditions |
+| --- | --- | --- |
+| Sandbox: frame time at each tier | PASS | The committed rule (D-R4-450-01 and `docs/performance/rich-scene-cost.md`: at the full tier and under the automatic tier the tip's median mean frame time at most 1.10 times the baseline's, or 1.00 where the baseline median is at or above 16.7 ms; at the low tier the tip's median not above the baseline's highest of five; a cell is REAL only when the tip's median is over the budget and its lowest run is above the baseline's highest) was judged again on the four cells of the earlier runs, on this container, `node tools/perf-probe.mjs --scene tests/fixtures/scene-records/<record>.json --seconds 5 --port 0 <setting> --json <file>`, five interleaved runs of the tip and of the baseline `a32511b52` (the tip's probe in both trees, the baseline extracted with `git archive` outside the repository; the order alternated by round), medians of the mean frame time: **`solar-system-midnight-1366`, full tier: 9.11 ms against 9.09 (1.002), inside 1.10; `star-cluster-midnight-1366`, full tier: five rounds 14.35 ms against 12.77 (1.124), over 1.10 (and over the accepted exception of 1.12, D-R4-PERF-R-05, by 0.004) by the median alone, the tip's lowest run (11.87) not above the baseline's highest (19.40), so NOISE under the rule as written; fifteen paired rounds, in the pattern of the rule's own extension and chosen after seeing the five-round figure, 15.02 ms against 13.93 (1.078), inside 1.10 and inside the exception, the tip slower in 11 of 15 paired rounds (paired median 1.102); `solar-system-midnight-1366`, low tier with the CPU throttled 4x: 29.35 ms against 27.93 (1.051), the tip's median not above the baseline's highest of five (31.87), inside, the tip slower in 5 of 5 paired rounds (paired median 1.110); `star-cluster-midnight-1366`, ultra tier at device pixel ratio 2: 49.81 ms against 50.03 (0.996, reported: the rule names no limit for it).** All inside by the rule; no cell is REAL. The solar-system cells lean slower at the tip in the paired rounds, the pattern the page records for that family and settles (O-1, option A, D-R4-PERF-R-06); no render-path file changed since the second run (the only `js/` file that changed is the gallery's, `js/scenarioBrowser.js`), and this container drifts from round to round by more than the ratios (the low-tier baseline alone ranged from 24.05 to 31.87 ms). Absolute figures are not comparable with the earlier runs' (the machine is not the same one); the ratios are. The advisory thresholds in `tools/perf-thresholds.json` were recorded on a Mac with GPU raster and are not enforced. Not re-run: the other 27 cells of that page. |
+| Sandbox: route, interaction and memory budgets | PASS | `npm run budget:routes` exit 0 ("every route within its ceiling"); `e2e/deviceProfiles.spec.js` **24 of 24 pass** (inside the 117 of SQ). The `Observatory interaction budgets (report only)` job ran as a scheduled dispatch, run 50503563508, success (a report, not a row). The initial download reads 784.4 of 784.5 KB on CI. |
+| Page: ratchets | PASS | The lesson-standard ratchet, the number and design ratchets and `author:strict` pass (the ratchet suites are in the whole run; `author:strict` is a quick-tier member). No lesson is above its starting count on any rule that existed at the seed. |
+| Page: ceilings and the policy | PASS | No ceiling was raised outside the budget policy: since the second run one row, D-R4-T4-CI-76, raised the first-visit ceiling by the exact measured overrun under the standing approval, and none was edited here (T5.1). Facts, not a ruling (the policy is in `exact` mode and the cumulative cap is non-binding): deferred JavaScript 3,808,190 of 3,808,256 bytes on CI (66 bytes of room; 45 locally); first-visit precache 5,957,014 of 5,957,014 (0 bytes of room); idle precache 1,728,491 of 1,730,156 (1,665 bytes); initial download 784.4 of 784.5 KB. |
+| Learning | UNKNOWN | Cost is not measured against learning; the evidence register's `timing-estimates` claim is UNKNOWN. |
+
+## T4. NOT RUN and UNKNOWN: the owner-led list
+
+These are UNKNOWN. They go to the owner-led Appendix A and are never counted as a pass. **The five waived by the maintainer's decisions (2026-12-16 and 2026-12-17; D-R4-MAINT-03 for the fifth) are not done and are not failures by themselves:**
+
+1. **Assistive technology.** No screen reader was run on any page, instrument or lesson.
+2. **Real devices.** No real phone or tablet, no real on-screen keyboard; the emulated touch phone at 375x812 and the emulated tablet of CI's walk are not device runs. `touch-real-device`, `offline-phone-paths` and `low-end-profiles` stay UNKNOWN.
+3. **A fluent reader of Spanish.** Nobody fluent read the Spanish text; `spanish-review` stays UNKNOWN.
+4. **An accessibility practitioner.** `accessibility-audit` and `chart-descriptions-sonification` stay UNKNOWN (class V-external).
+5. **The 13 scenario captures that need a real GPU** (waived, D-R4-MAINT-03). **Sandbox appearance on real graphics hardware is UNKNOWN**; no public claim may rest on it.
+
+**Not run here, with the reason (not waived):**
+
+6. `npm run instructors:check` and the passphrase: the passphrase is the owner's only; forbidden for this record (R10). Whether the ciphertext decrypts to the current documents is the owner's to confirm.
+7. `npm run release:check` as one command: it cannot leave out `instructors:check`. Its quick tier was run member by member without it (T9); its slow, provenance and platform tiers are skipped by `--fast`, and the unit suite, the browser suites and the engine jobs were run (locally in part, and on CI in full on the exact tip).
+8. Cross-browser beyond the `Engine compatibility` jobs (firefox and webkit) that CI ran in run 50511138363, both success; no other engine, no other version, no real browser on a real device.
+9. `Refresh the e2e timings` and `Deploy to Pages`: jobs of a push to `main`; **not run, never run**.
+10. Locally: `e2e/accessibility.spec.js` (512 tests; CI ran it in the two accessibility shards of the full run on the exact tip; exact command `GRAVITAS_E2E_PORT=<a free port> node node_modules/.bin/playwright test e2e/accessibility.spec.js --project=chromium --trace off`), the tablet walk (CI ran it, run 50496481367: 120 of 120), the navigation matrix (CI, run 50500064369), the Observatory interaction budgets (CI, run 50503563508), the world golden and `e2e/worldConstruction.spec.js`, a second `a11ySweep` pass, and the frame-time cells not paired in CO (T3.2).
+11. A second full recomputation of the history rule for stale rows over all landings since 3.0, and a rewritten inventory of the tree (R4); the second pass's 61-of-61 link sweep (CC).
+12. Class L and A claims, and external review: `learning-gain`, `evaluation-instrument`, `timing-estimates`, `outside-adoption` and `external-science-review` are UNKNOWN in `tools/evidence-status.json`; `cartridge-lms-import` is partial. Nothing here upgrades one.
+
+## T5. Listed without scoring
+
+### T5.1 Ceilings raised and lowered
+
+Read from the rows `D-R4-T4-CI-*` of `DECISION_REGISTER.md`: **74 rows** between CI-01 and CI-76 (CI-23 and CI-63 are unused), **all DELEGATED, none ratified**. One row is new since the second run: **D-R4-T4-CI-76**, the first-visit precache ceiling in `tools/data-budget.json` raised by the exact measured overrun, 5,956,870 to 5,957,014 (+144 bytes), for the gallery chip focus code and the tablet footer rule (CI of the combined train, head `61bdbca06`, `tests/offlineTiers.test.js`), under the standing approval of 2026-10-10. With it, the raises under the standing approval are 70 of the 74 rows; the four not citing it are CI-08, CI-18, CI-38 and CI-56, as before. **The raises in this stretch (CI-66 to CI-76), each with its row:**
+
+| Row | What was raised, to what |
+| --- | --- |
+| D-R4-T4-CI-66 | the first-visit install limit, to 5,951,664 (retired maps, reordered deeper steps) |
+| D-R4-T4-CI-67 | the route request and build limits, to the measured figures (the phone-width menu label) |
+| D-R4-T4-CI-68 | the first-visit install limit, to 5,953,259 |
+| D-R4-T4-CI-69 | the budget policy's proposed route limits kept level with the raised route limits (nothing granted) |
+| D-R4-T4-CI-70 | the deferred limit, to 3716.9 KB (measurement and survey lesson answers) |
+| D-R4-T4-CI-71 | the deferred limit, to 3718.8 KB (catalog corrections, held predictions, power-law widget text) |
+| D-R4-T4-CI-72 | the power-law instrument route ceilings, to 2784.2 KB in 155 tool requests (sources) and 974.4 KB (build) |
+| D-R4-T4-CI-73 | the first-visit ceiling, to 5,956,439 |
+| D-R4-T4-CI-74 | the first-visit ceiling, to 5,956,870 (Pause at Event phone-width fix) |
+| D-R4-T4-CI-75 | the deferred limit, to **3719.0 KB** (+0.2 KB; the cumulative cap 1733.0 to 1733.2 KB) |
+| D-R4-T4-CI-76 | the first-visit ceiling, to **5,957,014** (+144 bytes) |
+
+**Lowered:** none in the CI rows (they lower floors, not ceilings: CI-14, CI-17, CI-18; 27 route ceilings were lowered by D-R4-317-01 and the lesson route ceilings by `docs/LOADING_II.md`). Between the second run's tip and this one `tools/data-budget.json` changed once (CI-76); `tools/budget-policy.json`, `tools/bundle-budget.mjs`, `tools/route-budgets.json`, `tools/e2e-timings.json` and `.github/workflows/ci.yml` did not change, and none was edited by this record. The policy is in `exact` mode and the cumulative cap is non-binding; the figures are facts.
+
+### T5.2 CI against the target in force
+
+The target in force: aggregate CI at or under 22 minutes, created to last job completed, judged on runs that did not overlap another (`docs/CI_TRENDS.md`, D-R10-292-11). The five dispatched runs on the exact tip took 35.2 (the full class), 35.6, 34.7, 34.4 and 38.1 minutes (T2); each was created within seconds of the end of the one before, so they did not overlap one another, and whether another run overlapped any of them was not checked. All over the target; not scored.
+
+### T5.3 Public claims against the evidence register
+
+`node tools/evidence-status.mjs --check`: `docs/evidence-status.md` is current; `tools/evidence-status.json` has not changed since the second run. The register holds 91 claim records, the same counts:
+
+| Class | established | partial | UNKNOWN |
+| --- | ---: | ---: | ---: |
+| S (software works) | 3 | 9 | 3 |
+| V-internal (science valid, by the project's own checks) | 17 | 45 | 5 |
+| V-external | 0 | 0 | 4 |
+| A (adopted) | 0 | 1 | 1 |
+| L (learning measured) | 0 | 0 | 3 |
+
+Class A and L claims are UNKNOWN and none is upgraded: `learning-gain`, `evaluation-instrument`, `timing-estimates`, `outside-adoption` (and `cartridge-lms-import`, partial). The sixteen UNKNOWN records are `external-science-review`, `outside-adoption`, `learning-gain`, `evaluation-instrument`, `spanish-review`, `accessibility-audit`, `chart-descriptions-sonification`, `offline-phone-paths`, `timing-estimates`, `kernel-stellar-dynamics`, `kernel-sed`, `cosmology-gates-ii`, `supernova-likelihood-gate`, `compute-page-gate-ii`, `touch-real-device` and `low-end-profiles`. Roadmap IV produces software and internal-science evidence only; adoption and learning stay UNKNOWN. D-R4-MAINT-03 adds that no public claim may rest on sandbox appearance on real graphics hardware.
+
+### T5.4 Families not redesigned (FOUNDATIONS ONLY) and rows counted closed by decision
+
+Nine surface rows are DEFERRED with redesign FOUNDATIONS ONLY, in five families. They are **not redesigned**, not reverted, and each rests on a maintainer decision now. The truth report (Prompt 444) does not exist yet; D-R4-MAINT-01 says it lists both of its rows as not redesigned, and this table is the list it is to carry.
+
+| Family | Rows | Record |
+| --- | --- | --- |
+| The lesson family: investigation pages, the lesson panel, activity and the two guide routes | `route:investigation`, `mode:lesson-panel`, `route:activity`, `route:lab3d-guide`, `route:mission-guide` | D-R4-497-03 (maintainer, 2026-12-12) |
+| Authoring | `route:author` (the preview bar is squeezed to 41 px of its 185 at 1366 by 800); the other authoring pages are REVISED | **D-R4-MAINT-01** (maintainer, 2026-12-19, RATIFIED) |
+| The instructor materials | `mode:instructor-materials` | D-R4-412M-07 (maintainer, 2026-12-11) |
+| The mission diagnostics page | `page:mission-diagnostics` | D-R4-412K-04 (maintainer, 2026-12-11) |
+| The manual | `page:manual` (a PDF made from LaTeX; no engine is installed here) | **D-R4-MAINT-01** (maintainer, 2026-12-19, RATIFIED) |
+
+Two other rows are DEFERRED and count as closed by the maintainer's decision D-R4-MAINT-02, listed and not hidden: `where-galaxies-live` (the pinned raw SDSS file is not cached; the lesson keeps its fallback form and says so) and `scenario:3d-r4` (the lab runs only the L4 particle while the card's summary names L1).
+
+### T5.5 The register at the tip
+
+`DECISION_REGISTER.md` has 2,668 rows (nine more than the second run's tip): RATIFIED 1,043, DELEGATED 1,517, PROPOSED 105, SUPERSEDED 3 (D-R4-MAINT-01 to -04 are the four new RATIFIED rows; D-RP4-WALK-05, D-R4-TABLET-01 and -02, D-R4-T4-CI-76 and D-R4-443-02 the five new DELEGATED ones). The DELEGATED and PROPOSED rows await the maintainer's ratification, as do the lowered test floors and the cumulative-cap policy; none is ratified here. D-R4-MAINT-05 is in #1090 and not counted. This record's row, D-R4-443-03, is DELEGATED.
+
+### T5.6 Scheduled monitors: one RED, by the maintainer's decision
+
+The scheduled report jobs are monitors, not Readiness rows. Their results on the exact SHA are in T2: the tablet walk (`Lessons walked at tablet size`, 120 of 120, the failure of the second run's S10 repaired by #1088), the navigation matrix and the Observatory interaction budgets are success. **One is RED: `Datasets against their pinned sources` (run 50507096829, job 155842985213), a RED SCHEDULED MONITOR, released red by the maintainer's decision of 2026-12-19, D-R4-MAINT-05 (the row is in #1090, landing in the same train as this record, and is not on the base).** Causes, read from the job's log here:
+
+| # | Cause | What the log says | Owner and repair |
+| --- | --- | --- | --- |
+| 1 | SDSS spectra: a transient timeout | `https://dr18.sdss.org/optical/spectrum/view/data/format=csv/spec=lite?plateid=3138&mjd=54740&fiberid=433: The operation was aborted due to timeout (TimeoutError)` | The maintainer, after the release: it is the archive's own timeout; the job needs a run that reaches the archive (no code change). |
+| 2 | Observation packs: an upstream URL has gone or moved | `node tools/catalog.mjs fetch` read `https://cdsarc.cds.unistra.fr/ftp/J/A+A/649/A3/passband.dat: HTTP 404`; the passbands pack pins that URL. A gap in the provenance check, not in what students see: the pack ships its committed copy | The maintainer, after the release: a **new pinned source** for the passband file (open-ended: a source is chosen and its hash pinned), in a small data change. |
+| 3 | `Nothing committed was rewritten by the fetch` | `data-packs/ngc3198-synthetic-curve.json` is rebuilt by the fetch with `origin` and `dataType` in the other key order (key order only; committed 2026-11-12) | The maintainer, after the release: a small data change (commit the file in the generator's key order, or fix the generator's order). |
+
+The same job on `main`'s schedule also failed on 2026-12-01, 12-07 and 12-14, as reported to this run (not read here). **Clearing check:** `gh workflow run ci.yml --ref v4 -f scheduled=provenance` and the job `Datasets against their pinned sources` succeeds, with `git status` clean after the fetch. The decision covers this job only; it makes no other red acceptable.
+
+### T5.7 The repairs' own evidence, read and not trusted
+
+- **The gallery chip keyboard focus (#1085, D-RP4-WALK-05)**: `js/scenarioBrowser.js` `renderChips` notes the focused chip's tag and focuses the new chip with that tag (read in the diff, 10 lines). `tests/scenarioBrowserChipFocus.test.js` passes (inside the whole run and again alone). A browser check of my own, outside the repository (the sources served by the repository's static server on port 4421 and 4422, Chromium 158, 1440x900): a concept chip focused and pressed with Enter, twice in each of two browser contexts, **on the base of the second run (`b6e5fa571`) focus is left on the page in 4 of 4 presses; on this tip focus stays on the pressed chip, with `aria-pressed` true, in 4 of 4.** This was the defect of the second run's S5.7; it is not a Readiness row (no row covers it) and the sweep still does not press a chip.
+- **The tablet lesson footer (#1088, D-R4-TABLET-01 and -02)**: a real student defect, the Next click lost at 768 to 900 px width: at that width the footer rested under a short step and dropped to the panel's edge when a wrong value's feedback grew the step, so Next moved 22 px from under the pointer between the press and the release. The repair is `margin-top: auto` on `.inv-footer` in `css/components.css` (read in the diff, 8 lines with the comment). `e2e/lessonLayout.spec.js` here: the six cells (mouse and touch at 768x1024, 820x1180 and 375x812) pass, 20 of 20 in the file, no test skipped, loosened or made conditional; the weekly tablet walk on the exact SHA (run 50496481367) reads **120 passed of 120**, where the second run's reading was 119 of 120.
+- **The first-visit ceiling (D-R4-T4-CI-76)**: raised by exactly the 144-byte measured overrun; the local `budget:data` reads 5,957,014 of 5,957,014.
+- **R6 on the recorded Mac** and **on this container**: T3.1 (7.7 s and 8.0 s; 8.2 s and 8.5 s).
+
+## T6. The second run's items, one by one
+
+| Item | State at the tip | Evidence |
+| --- | --- | --- |
+| H-1 count `where-galaxies-live` and `scenario:3d-r4` as closed | **decided, RATIFIED** | D-R4-MAINT-02 (R1, R2) |
+| H-2 `page:manual` and `route:author` DEFERRED, FOUNDATIONS ONLY | **decided, RATIFIED** | D-R4-MAINT-01 (R3, PD) |
+| H-7 the 13 GPU captures | **waived by decision, RATIFIED** | D-R4-MAINT-03 (SQ: FAIL, WAIVED; UNKNOWN stays) |
+| S-9 `test-the-pairs` keeps its id; S-11 the conformance stamp | **decided, RATIFIED** | D-R4-MAINT-04 |
+| RP-6 the gallery chip focus | **closed** | #1085, D-RP4-WALK-05 (T5.7) |
+| The tablet walk failure of S10 | **closed** | #1088, D-R4-TABLET-01 and -02; run 50496481367 120 of 120 |
+| RP-7 the missing wait in the `lesson.finish` outline test | **open, optional, not started** | one `a11ySweepII` test fails on this machine class and passes on CI (R8); it clears no row |
+| S-12 the zlib of the deferred ceiling | **open, a fact** | `tools/budget-environment.json` still records no zlib; the gate's figure is CI's (3,808,190), 21 more locally |
+
+## T7. HOLD list
+
+**None.** No Readiness row fails and no row is owed a decision, a repair or a revert; this record names no failing row, so it names no repair, revert, owner or clearing check for one. What follows is carried and **holds nothing**; each is listed so that nobody reads the verdict as more than it is:
+
+| # | Item | Why it holds nothing | Owner | The exact check |
+| --- | --- | --- | --- | --- |
+| C-1 | The red scheduled monitor `Datasets against their pinned sources` (run 50507096829) | Not a Readiness row; released red by the maintainer's decision D-R4-MAINT-05 (in #1090, not yet on the base) | The maintainer (a small data change after the release; the 404 needs a new pinned source) | `gh workflow run ci.yml --ref v4 -f scheduled=provenance`, job success, `git status` clean after the fetch (T5.6) |
+| C-2 | SQ is FAIL, WAIVED BY MAINTAINER DECISION; sandbox appearance on real graphics hardware is UNKNOWN | The maintainer's recorded decision D-R4-MAINT-03 closes H-7; a waiver is not a pass | The owner-led Appendix A (a person with a GPU) | Before-and-after captures of the 13 scenarios committed under `docs/captures/` and named by their ledger rows |
+| C-3 | `instructors:check` | The passphrase is the owner's only; the manifest hashes match and no closure file changed since the last bundle commit (R10) | The owner | `npm run instructors:check`, with the passphrase, before promotion |
+| C-4 | One `a11ySweepII` test (the outline of `lesson.finish`) fails on this machine class and passes on CI | A missing wait in the test (RP-7 of the second run), not a page defect; R8 passes on the sweep and on CI | The queue, optional | `GRAVITAS_E2E_PORT=<free port> node node_modules/.bin/playwright test e2e/a11ySweepII.spec.js --project=chromium --trace off` passes 251 of 251 |
+| C-5 | The four waived or unavailable owner-led runs (T4 items 1 to 4) and the other NOT RUN items | UNKNOWN, never a pass | The owner | Appendix A |
+| C-6 | The measured tip is `e90929ce7`; this record and #1090 add documentation and a register row, so the tip moves | The gate on the exact tip SHA is step 4 of T8 and is run again on the frozen tip | The queue and the maintainer | A dispatched CI run on the frozen tip with the aggregate job success, as run 50511138363 was on `e90929ce7` |
+
+
+## T8. The steps to a release, in order, with who performs each
+
+**None is performed here.** The candidate's name and version number are the maintainer's to choose (RELEASING.md, "Before you start: the decisions a tool cannot make"; the project instructions record release naming as the maintainer's, and the maintainer has authorized `v4.0` conditionally). The release metadata reads 3.0.0, dated 2026-11-12; the next number is the maintainer's. INTEGRATION.md, "Promotion of a train", and RELEASING.md's checklist, in the order a release would take them:
+
+1. **Land the record and the register-only #1090 together** in one documentation train, and merge current `v4` before the gate; the tip then moves, and the exact tip of the freeze is the SHA the gate reads (the maintainer; the queue lands them).
+2. **Rebuild the instructor ciphertext** if any instructional pull request landed after `d2f77758b` (INTEGRATION.md promotion step 1; the owner, who holds the passphrase). None has landed since (R10).
+3. **Freeze the train**: state `frozen` in the model block of INTEGRATION.md, no new work (INTEGRATION.md step 2; the merge queue).
+4. **Run the release gate on the exact tip SHA** (INTEGRATION.md step 3): a dispatched CI run on the frozen tip, as run 50511138363 was on `e90929ce7` (a new run if the tip moves, which it will, by the documentation train), and `npm run release:check` in full, **including `npm run instructors:check` with the passphrase** (the queue dispatches CI; the owner runs the check).
+5. **Decide the version and say so in one place**: `RELEASE.version` and `RELEASE.dateReleased` in `tools/project-metadata.mjs` (RELEASING.md step 1; the maintainer). The name of the candidate is also the maintainer's.
+6. **Rebuild everything derived**: `npm run docs:sync -- --full`, `npm run manifest`, `npm run vendor` if a vendored dependency moved, `npm run manual` (RELEASING.md step 2; the release editor).
+7. **Write the changelog entry**: cut `[Unreleased]` into a dated `[x.y.z]` section with its comparison link (RELEASING.md step 3; the release editor).
+8. **Run `npm run release:check`** and read it (RELEASING.md step 4; the owner), then re-run the gate's CI on any commit that step 5 to 7 added.
+9. **Push to `main`**: a merge commit of the frozen SHA goes into `main` and the deploy fires (INTEGRATION.md step 4; RELEASING.md step 5; the maintainer; the repository variable `DEPLOY_BUILT_ROUTES` decides whether the Observatory is published from the build, and is the maintainer's).
+10. **Wait for the deployment**: every required CI job passes and the aggregate `CI` job is green; `curl -s https://gravitas-sim.online/deployed-revision.json` names the commit to tag (RELEASING.md step 5; the maintainer).
+11. **Run the smoke list on the live site** (INTEGRATION.md step 5; RELEASING.md step 5.3): the sandbox loads and its canvas is drawn; an investigation opens (`/#investigation=transit-photometry` shows step 1); the service worker activates and a second load works offline; the instructor portal asks for its passphrase, refuses a wrong one and accepts the right one (the maintainer and the owner).
+12. **Tag** (`v4.0` if the maintainer chooses that name) **and create the GitHub release** that mints the Zenodo DOIs (RELEASING.md step 6; INTEGRATION.md step 6; the maintainer), after checking that the Zenodo connection is live (`OWNER_ACTIONS.md`).
+13. **A follow-up pull request with the DOIs**: record both in `RELEASE`, run `npm run docs:sync -- --full`, commit, and put the version DOI into the papers (RELEASING.md step 7; the maintainer). That commit is not part of the archived tag.
+14. **The owner deletes the train branch** (INTEGRATION.md step 7; `BRANCHING.md`).
+15. **After the release, repair the three causes of the red monitor** (T5.6) in a small data change (the maintainer).
+
+Promotion, tag, deploy and deletion are the maintainer's actions (INTEGRATION.md); a green closeout, a READY verdict or landed prerequisites are never an authorization.
+
+## T9. What was run, and what it read
+
+Node v22.23.5, the tip's working tree plus this file, nothing written to a tracked file by any command (`git status` clean after each). Jest as `NODE_OPTIONS=--experimental-vm-modules node node_modules/jest/bin/jest.js <paths>`; the browser specs as `GRAVITAS_E2E_PORT=<a free port> node node_modules/.bin/playwright test <specs> --project=chromium --trace off --reporter=list` (port 4173 never used). The report directory that `playwright test --list` and the browser runs leave in the working tree (`playwright-report/`, untracked) makes `i18n:check` fail, because the audit reads it; it was removed after every browser run (the first pass of the quick tier read 42 of 43 for that reason, and 43 of 43 on a clean tree).
+
+| Command | Result |
+| --- | --- |
+| `git fetch --unshallow`, `git fetch --tags`, `git rev-parse origin/v4` | `e90929ce73cc5155c0472813084082a00b6eb812` |
+| `gh run view <id> --json jobs,conclusion` for 50511138363, 50496481367, 50500064369, 50503563508, 50507096829 | T2; the failing job's log read for T5.6 |
+| `node build.js` | builds `dist/` (6 s) |
+| `npm run budget:check`, `budget:composition`, `budget:policy`, `budget:data`, `budget:routes` | exit 0; deferred JavaScript 3,808,211 of 3,808,256 bytes (CI: 3,808,190); initial download 784.4 of 784.5 KB (803,179 bytes); first-visit precache 5,957,014 of 5,957,014; idle 1,728,491 of 1,730,156; every route within its ceiling |
+| `npm run ledger:check`, `surface-ledger:check`, `instructors:validate`, `instructors:audit` | pass (173 rows and 69 scenarios; 93 rows; 1,185 documents; 345 modules in the digest) |
+| `node tools/reference-cases.mjs` | 120 rows, 112 pass, 8 fail, 0 differences from the record (158 s) |
+| `npm run i18n:check`, `i18n:structure`, `i18n:freshness`, `docs:check`, `audit:scene:check`; `node tools/evidence-status.mjs --check` | exit 0 |
+| Jest, the whole suite (`--silent --json`, 4 workers) | 839 suites; 836 ran, 26,289 tests pass, 0 fail; three suites lost to a worker's memory crash |
+| Jest, the three lost suites and the chip focus test, alone | 4 suites, 27 tests pass; with the above, 26,315 tests in 839 suites |
+| Jest, `tests/compat` | 11 suites, 345 tests pass |
+| `node tools/route-harness.mjs --routes keplers-laws,ios-fire --runs 3` | R6 and R7: `keplers-laws` 8.2 s cold, 3.0 s warm; `ios-fire` 8.5 s cold, 2.7 s warm (11.7 minutes) |
+| `node tools/surface-measure.mjs --print` | 232 rows, 58 states, 8 with an error; 30 non-structural differences from the committed record (R12) |
+| `e2e/a11ySweep.spec.js` | 197 of 197 pass (10.3 minutes) |
+| Sandbox browser specs (12 files) and `e2e/deviceProfiles.spec.js` | 117 of 117 pass (8.2 minutes) |
+| `e2e/pageFamilyWalks.spec.js`, `e2e/homeLibraryWalk.spec.js`, `e2e/lessonEnding.spec.js` | 288 of 288 pass (4.1 minutes) |
+| `e2e/lessonLayout.spec.js` | 20 of 20 pass, the six Next-after-a-wrong-value cells among them |
+| `e2e/a11ySweepII.spec.js`, `accessibilityManual`, `instrumentAccess`, `a11y3dMission`, `accessibilityParity` | 318 of 319 pass; the outline of `lesson.finish` fails here and passes on CI (R8) |
+| `node tools/perf-probe.mjs --scene ... --seconds 5` against `a32511b52`, four cells | CO: 15 paired rounds for the star-cluster full-tier cell and 5 for the other three; ratios 1.002, 1.078 (1.124 at five rounds), 1.051 and 0.996 |
+| `npx playwright test --list` (as `node node_modules/.bin/playwright test --list`) | 5,348 tests in 307 files |
+| The quick tier of `tools/checks.mjs`, 43 of its 44 members one at a time (`instructors` left out), in the order of the file | **43 of 43 exit 0** (the first pass 42 of 43 for the report directory named above), about 4 minutes |
+| SHA-256 of the 346 source files of `instructors/materials.manifest.json`, and `git diff --name-only d2f77758b e90929ce7` | 346 of 346 match; none of the 346 changed since `d2f77758b` |
+| Release metadata (`validateCitationFiles`) | 0 problems; `package.json` and `tools/project-metadata.mjs` both read 3.0.0 (dated 2026-11-12) |
