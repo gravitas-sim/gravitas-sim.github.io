@@ -21,7 +21,7 @@ import { stripRuntimeImports } from './tools/strip-runtime-imports.mjs';
 import { keyGroupsPlugin } from './tools/key-groups.mjs';
 import { proseWhitespacePlugin } from './tools/prose-whitespace.mjs';
 import { threeShadersPlugin } from './tools/three-shaders.mjs';
-import { withoutPreload } from './tools/modulepreload.mjs';
+import { withoutLessonHint, withoutPreload } from './tools/modulepreload.mjs';
 
 const OUT = 'dist';
 
@@ -504,9 +504,10 @@ async function buildHtml() {
     '\n    <script type="module" src="js/app.js"></script>'
   );
 
-  // The unbundled tree's early module fetches name files the bundle does not
-  // have (tools/modulepreload.mjs).
-  html = withoutPreload(html);
+  // The unbundled tree's early module fetches, and the lesson hint that names
+  // the engine's modules, name files the bundle does not have
+  // (tools/modulepreload.mjs).
+  html = withoutLessonHint(withoutPreload(html));
 
   await writeFile(path.join(OUT, 'index.html'), html);
   return html.length;
