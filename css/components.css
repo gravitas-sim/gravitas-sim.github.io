@@ -4536,6 +4536,14 @@
     .inv-footer {
       position: sticky;
       bottom: 0;
+      /* In the tablet's column, which has a fixed height, the footer rests on
+         the panel's bottom edge whether or not the step fills it. Left in the
+         flow it sat under a short step and jumped to the edge when the step
+         grew, and a step grows when a field loses focus (the feedback for a
+         wrong value arrives on the change): Next moved from under the pointer
+         between the press and the release, and the first press was lost. A
+         phone sheet is as tall as its step, so this changes nothing there. */
+      margin-top: auto;
       background: var(--panel-bg);
       /* Its buttons keep their touch height; the rows above give back the
          padding so the step has more of the sheet. */
