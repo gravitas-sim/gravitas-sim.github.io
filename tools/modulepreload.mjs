@@ -39,14 +39,21 @@
 //      have added 1.9 KB. The rule's answer for such a page is the empty list, and --report
 //      says what was left out.
 //
-// What this does not do: preload a lesson engine. A `#investigation=<id>` link
-// opens the application page, whose static closure is Home's; the engine
-// is reached by a dynamic import() and is not on it. A 175-byte inline script
-// that links the engine's root module when the address names a lesson fits the
-// page's served-size room, and moves the engine's first request from 6.2 s to
-// 1.2 s on the phone profile's link, but time to usable does not move and the
-// page is precached, so the script is not written (PLATFORM_MODEL.md, "Early
-// module fetches", has the figures).
+// What the rule does not do, and the second region that does it: a
+// `#investigation=<id>` link opens the application page, whose static closure is
+// Home's; the lesson engine is reached by a dynamic import() and is not on it,
+// so the links above never name it. The page carries one more region, between
+// `<!-- lesson-hint:head -->` and `<!-- /lesson-hint:head -->`: a small inline
+// script that, when the address names a lesson, links the engine's static
+// closure (what `js/investigations.js` imports and the start-up graph does not),
+// the opening words in the interface's language and the lesson's markup, all at
+// low priority, so they fill the idle gaps of the start-up download and never
+// queue ahead of it. Without the hint the engine is first asked for when the
+// start-up code has run, and its import levels are walked one round trip at a
+// time after that (docs/LOADING_III.md has the figures). The list is the
+// closure, computed here (`lessonHintFiles`) and held by tests/lessonHint.test.js;
+// the page has no room for a hand-kept list. The script is a region of its own
+// so the rule above, which leaves a precached page without links, is unchanged.
 //
 // Why not the walker in tools/source-closure.mjs: it answers a set question for
 // the instructor digest and sits inside that digest, so extending it would mark
@@ -65,6 +72,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { withPolicy } from './csp.mjs';
 import { hasShell, precachedPages, shellPages } from './shell.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,6 +88,15 @@ export const BEGIN = '<!-- preload:head -->';
 export const END = '<!-- /preload:head -->';
 const REGION = /\n?<!-- preload:head -->[\s\S]*?<!-- \/preload:head -->/;
 const AFTER_SHELL = '<!-- /shell:head -->';
+
+export const HINT_BEGIN = '<!-- lesson-hint:head -->';
+export const HINT_END = '<!-- /lesson-hint:head -->';
+const HINT_REGION =
+  /\n?<!-- lesson-hint:head -->[\s\S]*?<!-- \/lesson-hint:head -->/;
+/** The page that carries the hint, the module it starts from, and where it sits. */
+export const HINT_PAGE = 'index.html';
+export const HINT_ROOT = 'js/investigations.js';
+const HINT_AFTER = '<script type="module" src="js/main.js"></script>';
 
 /**
  * Static import and re-export forms with a relative or root-absolute specifier;
@@ -219,6 +236,66 @@ export function withPreload(page, html, options) {
   return stamp(bare, regionFor(files));
 }
 
+/** The page's HTML without its lesson hint. */
+export const withoutLessonHint = html => html.replace(HINT_REGION, '');
+
+/**
+ * The modules a lesson link's engine needs that the start-up graph does not
+ * bring: the static closure of the engine's root, less the closure of the page's
+ * entries, in the order a browser would meet them (level by level, sorted).
+ */
+export function lessonHintFiles(html, { root = ROOT } = {}) {
+  const started = new Set(
+    closureLevels(pageEntries(HINT_PAGE, withoutLessonHint(html)), {
+      root,
+    }).flat()
+  );
+  return closureLevels([HINT_ROOT], { root })
+    .flat()
+    .filter(f => !started.has(f));
+}
+
+/**
+ * The inline script for these modules. The names are written without their
+ * `js/` and `.js`, one string split on spaces, because the page's bytes are
+ * counted twice (served and precached) against ceilings that are not raised.
+ * The locale is read as js/i18n/deferredMessages.js `intendedLocale` reads it
+ * before any choice is made: the stored language, else the browser's, and Spanish
+ * only when it says so. The address test is `lessonInHash`'s
+ * (js/investigationsLoader.js).
+ */
+export function lessonHintScript(files) {
+  const names = files.map(f => {
+    const m = /^js\/([\w/.-]+)\.js$/.exec(f);
+    if (!m) throw new Error(`${f} is not a js/ module the hint can name`);
+    return m[1];
+  });
+  return (
+    `(function(d,l,s,i){if(/^#investigation=[\\w-]+(\\/\\w+)?$/.test(location.hash)){` +
+    `try{l=String(localStorage.gravitas_locale||navigator.language).slice(0,2)}catch(e){}` +
+    `s='${names.join(' ')}'.split(' ');s.push('i18n/'+(l=='es'?'es':'en')+'.opening');` +
+    `s.map(function(n){return['modulepreload','js/'+n+'.js']}).concat([['preload','js/fragments/lesson.html']]).forEach(function(a){` +
+    `i=d.createElement('link');i.rel=a[0];i.href=a[1];i.setAttribute('fetchpriority','low');` +
+    `a[0]=='preload'&&(i.as='fetch',i.crossOrigin='');d.head.append(i)})}})(document)`
+  );
+}
+
+/** The region's text for these modules. */
+export const lessonHintRegion = files =>
+  `${HINT_BEGIN}\n<script>${lessonHintScript(files)}</script>\n${HINT_END}`;
+
+/**
+ * The application page with its lesson hint written after its entry scripts
+ * (any other page is returned as it is). The policy is the caller's: the
+ * script is hashed into it (tools/csp.mjs).
+ */
+export function withLessonHint(page, html, options) {
+  if (page !== HINT_PAGE || !html.includes(HINT_AFTER)) return html;
+  const bare = withoutLessonHint(html);
+  const region = lessonHintRegion(lessonHintFiles(bare, options));
+  return bare.replace(HINT_AFTER, `${HINT_AFTER}\n${region}`);
+}
+
 /** The pages that carry the shell, which are the ones that get links. */
 export function stampedPages() {
   return shellPages().filter(p =>
@@ -248,7 +325,10 @@ if (
     }
     total++;
     if (plan.files.length) linked++;
-    const next = withPreload(page, html);
+    const next = withPolicy(
+      page,
+      withLessonHint(page, withPreload(page, html))
+    );
     if (next === html) continue;
     if (write) writeFileSync(file, next);
     else stale.push(page);
