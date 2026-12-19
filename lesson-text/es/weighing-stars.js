@@ -28,7 +28,7 @@ export default {
   steps: {
     'you-cannot-put-a-star': {
       title: 'No puedes poner una estrella en una balanza',
-      body: '¿Cómo se pesa una estrella que no se puede tocar? Elegirás una manera de hacerlo, luego la probarás en la vista en directo y tomarás tú mismo las medidas.\n\nUna báscula de baño funciona empujando hacia arriba: súbete a ella y mide con cuánta fuerza te está tirando la Tierra hacia abajo. No existe ninguna versión de eso para una estrella, y sin embargo cualquier libro de texto de astronomía da la masa de decenas de estrellas, con dos decimales.',
+      body: '¿Cómo se pesa una estrella que no se puede tocar? Elegirás un método, lo probarás en la vista en directo y tomarás tú las medidas.\n\nUna báscula de baño funciona empujando hacia arriba: súbete a ella y mide con cuánta fuerza te está tirando la Tierra hacia abajo. No existe ninguna versión de eso para una estrella, y sin embargo cualquier libro de texto de astronomía da la masa de decenas de estrellas, con dos decimales.',
       tip: 'Aquí no hace falta álgebra. Leerás unos cuantos números de una pantalla y harás un poco de aritmética con ellos.',
     },
     'how-would-you-do-it': {
