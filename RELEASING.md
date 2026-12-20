@@ -5,12 +5,13 @@ serves, and every merge is live. A *release* is a different thing — a tagged,
 archived, citable point in that history — and this is the checklist for making
 one.
 
-**There have been three archived releases, `v1.0.0`** (2026-09-16)**,
-`v2.0.0`** (2026-10-16) **and `v3.0`** (2026-11-12): each a tag, a GitHub release
-and a Zenodo archive with its version DOI, under one concept DOI. "What 1.0.0
-produced", "What 2.0.0 produced" and "What 3.0 produced" below have every
-identifier. (2.1.0 is a git tag only and has no archive.) `CITATION.cff` and `.zenodo.json` name the newest
-version, because it is the one a reader can check out.
+**There have been four archived releases, `v1.0.0`** (2026-09-16)**,
+`v2.0.0`** (2026-10-16)**, `v3.0`** (2026-11-12) **and `v4.0`** (2026-12-19):
+each a tag, a GitHub release and a Zenodo archive with its version DOI, under
+one concept DOI. "What 1.0.0 produced", "What 2.0.0 produced", "What 3.0
+produced" and "What 4.0.0 produced" below have every identifier. (2.1.0 is a
+git tag only and has no archive.) `CITATION.cff` and `.zenodo.json` name the
+newest version, because it is the one a reader can check out.
 
 **The second, `v2.0.0`,** was the release of `v2`, the integration branch of the next major
 version. It is one release at the end, decided by Carl after Roadmap II's
@@ -98,8 +99,8 @@ holds contains `doi: null`. This is not a mistake and it is not fixable within
 this workflow — it is the consequence of letting Zenodo mint the identifier from
 the release. The repository will say what the DOI is; the archive of v1.0.0 will
 not. Anyone comparing the two should know why. The same holds for every later
-release: the 3.0 archive holds `doi: null` in `RELEASE`, by design, and the DOI
-is recorded in the repository by a later commit.
+release: the 3.0 and 4.0 archives hold `doi: null` in `RELEASE`, by design, and
+the DOI is recorded in the repository by a later commit.
 
 Chosen anyway because it is the workflow with the fewest manual steps and the
 fewest ways to publish the wrong bytes, and because the archive's *content* is
@@ -190,8 +191,8 @@ edit sets `RELEASE.version` to `4.0.0` and `RELEASE.dateReleased` to
 `package-lock.json`, the rebuilt `CITATION.cff`, `.zenodo.json`,
 `manual/facts.tex`, the README citation block, `ACCESSIBILITY_CONFORMANCE.md`
 and `validation/data.json`, and `CHANGELOG.md`'s `[Unreleased]` entries cut into
-`[4.0.0]`. The 4.0 archive will hold `doi: null` by design, like 3.0's: the
-version DOI is recorded afterwards by a later commit. `release:check` looks for
+`[4.0.0]`. The 4.0 archive holds `doi: null` by design, like 3.0's: the
+version DOI was recorded afterwards by a later commit ("What 4.0.0 produced"). `release:check` looks for
 a tag named `v4.0.0` or `4.0.0`, so with the tag named `v4.0` it prints a note
 and does not fail. The release is called v4.0 in prose. If the release date
 slips past 2026-12-19, change `RELEASE.dateReleased` and rebuild before tagging.
@@ -378,9 +379,9 @@ someone else could do this unaided. The second is Prompt 291's.
 `v3.0` is an annotated tag on commit `ce1d59561963338645b880aecb20e89ed899c396`
 of `main` (tag object `f622234e39eed643baeefde682a7340be0c7254e`; "What 3.0
 produced" says how it came to replace the first tag, `af32ab21` on `f9277ff8`).
-It has a GitHub release and a Zenodo archive, version DOI 10.5281/zenodo.24181005,
-so the newest Zenodo archive is this release's. To recover it, from the
-archive or from the tag:
+It has a GitHub release and a Zenodo archive, version DOI 10.5281/zenodo.24181005;
+the newest Zenodo archive is now 4.0.0's ("What 4.0.0 produced"), and `v4.0` is
+recovered the same way. To recover 3.0, from the archive or from the tag:
 
 1. Take GitHub's zipball of the tag,
    `https://github.com/gravitas-sim/gravitas-sim.github.io/archive/refs/tags/v3.0.zip`
@@ -435,6 +436,28 @@ expected deduplication. Here the `published` delivery was answered `500`, not
 mattered. The cause on Zenodo's side is not known from the repository; if a
 future release shows no record after a `500`, redeliver from the webhook's page
 before assuming the release failed.
+
+## What 4.0.0 produced
+
+| | |
+| --- | --- |
+| Tag | `v4.0`, annotated (tag object `7e029812f4fcfe94e03eb30ff45fa5fc55084398`), on commit `065d6a3615cb37ecde12d06adbc2a227d3f89b29`, where `main` and `v4` held the same commit |
+| GitHub release | <https://github.com/gravitas-sim/gravitas-sim.github.io/releases/tag/v4.0>, "Gravitas 4.0", published 2026-12-20 (03:17:52 UTC), no attached assets |
+| Zenodo record | <https://zenodo.org/records/25437190>, version `4.0.0`, publication date 2026-12-19, creator *Ziegler, Carl* |
+| Version DOI | 10.5281/zenodo.25437190 |
+| Concept DOI | 10.5281/zenodo.22800609 (unchanged) |
+| Archived file | `gravitas-sim/gravitas-sim.github.io-v4.0.zip`, 87,950,267 bytes, md5 `61ec66f18cb8b3c9cafebb703e69e684` (from the Zenodo API, 2026-12-20) |
+
+The archive holds `doi: null` in `RELEASE`, by design: the DOI did not exist
+when the tag was made, so it is recorded in the repository by the commit that
+follows the release (this section is part of it) and is not inside the archived
+`v4.0`. That commit is not in the archive either.
+
+The live site served `065d6a3615cb37ecde12d06adbc2a227d3f89b29` from its
+deployment of 2026-12-20 01:42 UTC, before the release was published, so the tag
+names the commit that was live. The release date in `RELEASE` is 2026-12-19, as
+the maintainer chose; GitHub's release time is 2026-12-20 in UTC, and Zenodo's
+publication date is 2026-12-19.
 
 ## What 2.0.0 produced
 
