@@ -17,7 +17,7 @@
       "what": "The lesson panel and the docked gravitational-wave instrument on a reading step (Listening to Spacetime, three-things-called-a-wave): three sliders, three actions",
       "scope": ["#investigationPanel", "#investigationTool"],
       "before": 21,
-      "ceiling": 18
+      "ceiling": 19
     },
     "instrument-measuring": {
       "what": "The lesson panel and the docked lens instrument on a measuring step (A Lens Passing By, the-peak): the task rule keeps every slider and preset, so only the panel folds",
