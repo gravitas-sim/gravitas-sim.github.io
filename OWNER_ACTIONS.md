@@ -5,12 +5,7 @@ project owner has. None of it can be done by a script or by a contributor, which
 is why it is a separate file from [`RELEASING.md`](RELEASING.md) — that one is
 the procedure, this one is the set of things the procedure waits on.
 
-**v4.0 is prepared and not released** (2026-12-19): the release metadata is set to
-version `4.0.0` and the date `2026-12-19`, with `RELEASE.doi` null until Zenodo
-mints the version DOI, and the release is named `v4.0` (maintainer decision,
-2026-12-19). No `v4.0` tag, GitHub release or Zenodo record exists yet; making
-them is yours, by the steps in [`RELEASING.md`](RELEASING.md) ("4.0.0" under
-"What was released"), and the version DOI is recorded afterwards.
+**v4.0 is released** (2026-12-19 by the release metadata; the GitHub release was published 2026-12-20 03:17 UTC): tag `v4.0` on commit `065d6a3615cb37ecde12d06adbc2a227d3f89b29`, GitHub release <https://github.com/gravitas-sim/gravitas-sim.github.io/releases/tag/v4.0>, Zenodo record <https://zenodo.org/records/25437190> (version `4.0.0`), version DOI [10.5281/zenodo.25437190](https://doi.org/10.5281/zenodo.25437190), under the same concept DOI. "What 4.0.0 produced" in [`RELEASING.md`](RELEASING.md) has the rest. The branch `v4` is still on `origin`; deleting it is step 7 of "Promotion of a train" in [`INTEGRATION.md`](INTEGRATION.md) and is yours.
 
 **v3.0 is released** (2026-11-12): tag `v3.0` on commit `ce1d59561963338645b880aecb20e89ed899c396`, GitHub release <https://github.com/gravitas-sim/gravitas-sim.github.io/releases/tag/v3.0>, Zenodo record <https://zenodo.org/records/24181005> (version `3.0.0`), version DOI [10.5281/zenodo.24181005](https://doi.org/10.5281/zenodo.24181005), under the same concept DOI. "What 3.0 produced" in [`RELEASING.md`](RELEASING.md) has the rest, including a webhook delivery that returned `500`.
 
@@ -214,8 +209,9 @@ records it cites the date.
 | Domain `gravitas-sim.online` (registrar, DNS, renewal) | UNKNOWN | never stated |
 | Instructor passphrase, second holder | **Owner-confirmed: none, Carl is the only holder** | Carl, chat 2026-10-21, D-R10-43 |
 | Instructor passphrase, where it is kept; the support email | UNKNOWN | never stated |
-| Zenodo login that owns records 23425533 and 24181005 and the integration | UNKNOWN | observed 2026-11-12: both public records list the same single owner by numeric id; which login, and whether anyone else can administer them, not stated |
+| Zenodo login that owns records 23425533, 24181005 and 25437190 and the integration | UNKNOWN | observed 2026-11-12 and 2026-12-20: the 3.0.0 and 4.0.0 public records list the same single owner by numeric id (the 2.0.0 record was read 2026-11-12); which login, and whether anyone else can administer them, not stated |
 | GitHub release and Zenodo archive of `v3.0` | **Published 2026-11-12** | observed: the GitHub release and Zenodo record 24181005 exist (maintainer decision, 2026-11-12) |
+| GitHub release and Zenodo archive of `v4.0` | **Published 2026-12-20** | observed: the GitHub release and Zenodo record 25437190 exist (maintainer decision, 2026-12-19) |
 | ORCID and who could correct a record | UNKNOWN | never stated |
 | Repository secrets | UNKNOWN (none observed) | observed: 0 Actions secrets by the API, 2026-11-12; not owner-confirmed |
 | `gravitas-compute` organization (the Compute frame's origin) | UNKNOWN who besides the owner could act | observed: one member and one admin, `gravitas-sim` |
@@ -265,7 +261,8 @@ records it cites the date.
       Zenodo's settings allow. Without it nobody else can publish a version to
       the concept DOI. State on 2026-11-12 (Prompt 291, read from the public
       API): the 2.0.0 record lists one owner by numeric user id and nothing
-      else, and on 2026-11-12 the 3.0.0 record lists the same id; which login
+      else, and the 3.0.0 record (2026-11-12) and the 4.0.0 record
+      (2026-12-20) list the same id; which login
       that is, and whether anyone else can administer the records, is
       **UNKNOWN** until you confirm it. The repository's webhook list
       (read 2026-11-12 with the owner's GitHub login, no Zenodo credential
@@ -275,7 +272,9 @@ records it cites the date.
       the 3.0.0 release metadata (the first tag declared 2.1.0 and was moved
       once; D-R10-291-03), and Zenodo archived it as record 24181005. Its
       webhook deliveries on that day were `202`, `409` and `500`; the record
-      exists regardless ("What 3.0 produced" in `RELEASING.md`).
+      exists regardless ("What 3.0 produced" in `RELEASING.md`). `v4.0` was
+      published on 2026-12-20 and Zenodo archived it as record 25437190
+      ("What 4.0.0 produced"); its webhook deliveries were not read.
 - [ ] **ORCID and the citation identity.** The ORCID in `CITATION.cff` and
       `.zenodo.json` is yours; note who could correct a record if it needed
       correcting. **Recorded: UNKNOWN.**

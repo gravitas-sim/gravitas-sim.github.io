@@ -21,18 +21,18 @@ usually".
   archived on Zenodo, with a version DOI for the exact release and a concept
   DOI for the whole project (`CITATION.cff`, [`RELEASING.md`](RELEASING.md)).
   The archive holds the full source tree, the teaching material and the
-  vendored libraries, under their licenses. As of 2026-11-12 the latest archived
-  release is 3.0.0 (the `v3.0` tag, published 2026-11-12, version DOI
-  10.5281/zenodo.24181005; `RELEASING.md`, "What 3.0 produced"). Release 2.1.0
+  vendored libraries, under their licenses. As of 2026-12-20 the latest archived
+  release is 4.0.0 (the `v4.0` tag, published 2026-12-20, version DOI
+  10.5281/zenodo.25437190; `RELEASING.md`, "What 4.0.0 produced"). The one
+  before it is 3.0.0 (the `v3.0` tag, 2026-11-12, version DOI
+  10.5281/zenodo.24181005; "What 3.0 produced"). Release 2.1.0
   (tagged 2026-10-24) is a plain git tag with no GitHub release and no version
   DOI, so it is not in the archive; its work is in 3.0.0. If the site and the
-  repository both vanished, the latest archived release, 3.0.0, rebuilds the
+  repository both vanished, the latest archived release, 4.0.0, rebuilds the
   project as it was at that release, not as it is later. Anyone who has a clone
-  or GitHub's tag zipball of `v3.0` has the 3.0.0 tree;
-  [`RELEASING.md`](RELEASING.md), "Recovering from `v3.0`", says how to take and
-  check it. The release metadata for the next release, `v4.0` (version 4.0.0),
-  was set on 2026-12-19; until its GitHub release exists and Zenodo has archived
-  it, the latest archived release is still 3.0.0.
+  or GitHub's tag zipball of `v4.0` has the 4.0.0 tree, and of `v3.0` the 3.0.0
+  tree; [`RELEASING.md`](RELEASING.md), "Recovering from `v3.0`", says how to
+  take and check a tag's tree.
 - **The site needs no service.** It is static files on GitHub Pages: no server
   to run, no database, no account, no tracking. The simulations, the lessons
   and the validation page run from the files alone, offline once loaded
@@ -52,8 +52,9 @@ The site is the committed tree, published as it is, so a copy is a checkout.
 Nothing below needs the maintainer, an account on any service, or a build.
 
 1. Take a release from the archive (the Zenodo record) or a tag of the
-   repository, and unpack it. The newest Zenodo archive is 3.0.0, the
-   same release as the tag `v3.0` (RELEASING.md, "Recovering from `v3.0`").
+   repository, and unpack it. The newest Zenodo archive is 4.0.0, the
+   same release as the tag `v4.0` (RELEASING.md, "What 4.0.0 produced"; the
+   steps in "Recovering from `v3.0`" apply to either tag).
 2. Serve the folder as static files from any host. With Node installed,
    `node tools/static-server.mjs --root . --port 8003` serves it for a trial;
    a department's web server or a file share behind one does the same job.
